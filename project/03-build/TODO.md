@@ -9,21 +9,40 @@
 ## Order
 
 - [ ] **CH-103 / PCB-17 balance-tap fuse cards — designed ([D-117](decisions.md#d-117)).** Boards go in the D-064 batch, panelled with PCB-11/15. Order 3 × Littelfuse 0466001.NRHF + 2 spares. On receipt of the TIFPS0629: check pad corners and full height (re-place the cards and reliefs if needed). Then pot the cards, do the strap check at pack build, and run N5 (D-116) before connecting W02P
+- [ ] **CH-080 + BO-037 M2.5 × 4 brass heat-set inserts (OD 3.9, Ø3.5 pilot), 8 + spares.** Out of stock at OnlyScrews (builder, 2026-11-19). Out of stock online too; buy at Lamington Road (builder, 2026-11-21), else re-size the pilots to the OD actually bought
+- [x] **BO-065 PCB-09 standoffs, 2 (+1): Mouser India RAF M2106-2545-N, 3 ordered 2026-11-20** (M2.5 M-F nylon hex, 4.5 mm A/F; confirm the listing says 11 mm body and about 6 mm male). Hole 3 as bought; **file the hole-4 standoff's corners round to Ø ≤ 4.6** (cooler is 2.495 mm from its axis; probe 2026-11-20). OnlyScrews had no 11 mm; 12 mm is rejected (the socket half-engages)
+- [x] **OnlyScrews second order (builder, 2026-11-20).** Recorded in the BOM.csv `procurement` column for HD-006/010/011/014/032/033/007, BO-048/068 and CH-034/036/055/059/095. It also covers the first order's shortfalls: M3 × 6 button head ×10 (8 short), M3 × 16 button head ×5 (1 short), M3 × 6 brass inserts ×30 (23 short; slant or plain not stated). **Lines with no BOM row (ask the builder what they are for):** M2 × 25 socket head 12.9 ×8, M3 × 50 socket head ×10, M4 × 6 button head ×5, M2.5 × 5 socket head ×10 (possibly the BO-061 horn screws), M2 × 8 countersunk SS ×10, M2 × 8 pan head ×10, M2 × 5 pan head ×5, M2 plain washers (ID 2.1, OD 5; quantity cut off in the paste)
+- [x] **Ordered elsewhere (builder, 2026-11-20; seller not named):** 6 more M2.5 washers (OD 6 preferred; HD-007/BO-068 need 16); M3 × 5 socket head ×2 (HD-003); M3 × 5 cup-point grub ×1 (HD-012); M2 × 3 heat-set inserts (HD-016, plus the inserts for HD-010/011/024); up to 4 × M3 × 8 button head; M2 × 10 screw (CH-069)
+- [x] **Thread-forming rows: decided 2026-11-20, machine screws accepted (builder):** BO-013, CH-039, CH-062, CH-069, CH-110, BO-049. They specify plastic thread-forming screws, but the M2 pan and countersunk screws ordered are machine screws. Pull-test one on a coupon at first assembly. CH-110's M2 × 5 demand (about 14) is more than the 5 ordered: use M2 × 6 spares where the thread depth allows
+- [x] **Mechanical stock, ordered 2026-11-21 (builder):** 5 mm D-shaft (BO-047), 6 mm hardened rod (HD-009 + new HD-034 roll spindle), 696ZZ bearings (new HD-035), copper flat for CH-013. Cutting, flats and tapping go with the made parts (another session)
+- [ ] **BO-048 torsion spring:** builder to source at a Lamington Road / CP Tank spring shop (music wire Ø1.2, OD 8.0, 4 coils, axial legs, 0.23 N·m/rad); draw the leg lengths/angles from the yaw-stage CAD first. Fallback Fastdep (MOQ 10)
 - [ ] **BO-068 DIN 9021 M2 washers (Ø6), 8.** Clamp the INMP441 edges under the BO-013 screws. Skip if they came with the screw order
-- [ ] **CH-110 non-screw items:** 4 × M2 × 5 F-F round standoffs (S13V30F5 modules) and VHB foam tape. Skip if already in hand
+- [ ] **CH-110 non-screw items:** 4 × M2 × 5 F-F round standoffs (S13V30F5 modules) and VHB foam tape. VHB foam tape ordered 2026-11-21; standoffs out of stock online, buy at Lamington Road (builder, 2026-11-21)
+
+- [ ] **SN65HVD31DR (D-122), ordered from Mouser India 2026-11-20.** On receipt: check the HVD31 marking and SOIC-8 package, then record qty and price on CH-044/CH-084/CH-086.
+- [x] **D-122 design-source regeneration (2026-11-20).** PCB-09/10/12 values and MPN tables now use SN65HVD31DR; schematics, netlists, ERC/DRC, fab BOM/position data and Gerbers regenerated. Copper, placement, connections and rev letters unchanged; [audit](04-pcbs/d122-regeneration-audit.json) passes.
 
 ## Order after the 05-harness review (part B)
 
 - [x] CH-101 charge port: 3 × AMASS XT30 pairs + 2 × HOTA XT60F→XT30M adapters, fioparts, ordered 2026-11-21. On receipt: XT30 (not XT30U) body vs the rear-panel opening; PD60 output must be XT60 male
-- [ ] CH-102 JST PA 3P balance break (PAP-03V-S / PALR-03VF, pre-crimped SPHD/SPAL AWG24) + JST XH 3P rear balance port (XHP-3, pre-crimped SXH AWG24)
-- [ ] HN-006 tub pair: 2 × WAGO 221-415 ([D-113](decisions.md#d-113)); four rear splices still to select
-- [ ] CH-099 shunt: Littelfuse WPC2512QLR004FWR 4 mΩ 3 W ([D-112](decisions.md#d-112))
-- [ ] Micro-Fit+ 2-way pairs for `J-BAT` and `J-CHASSIS` (206460/215953 series, AWG16); exact gender/key/PN open
-- [ ] Micro-Fit 3.0 2-way pairs for `J-S18-H` and `J-S18-Y` (43030/43025 + 43031/43020)
-- [ ] Crimp tools (Molex 213309-4400 MF+, 63819-0900 MF3; check PN) or professionally terminated pairs
-- [ ] AWG16 UL1061 red/black wire; rated multi-wire AWG16 splices (charge splice, rear ± star, tub branch)
+- [x] CH-102 balance break: hobby JST-PH 2.0 3-pin set (female with silicone leads + loose male header), one pack of 2 sets, ordered 2026-11-21 ([D-123](decisions.md#d-123); replaces JST PA, MOQ 100). On receipt: click, cavity order, measure the mated pair with soldered tails, refit the CAD envelope and run `check_balance_channel.py`
+- [x] CH-102 rear balance port: 7 × 2S JST-XH balance extension leads, 20 cm (XHP-3 end kept) + 3 × AB buckle 2S protectors, fioparts, ordered 2026-11-21
+- [x] HN-004 JST GH: 28AWG silicone double-ended pre-crimped cables (70-pc pack, Rs 649) + GHR-02/04/05/06/07/08/10V-S housings (4/5/3/10/3/3/3), ordered 2026-11-21. On receipt: wire length ≥ 250 mm, pin click and latch on a genuine JST header
+- [x] HN-006 tub pair: WAGO 221-415 ordered 2026-11-21 ([D-113](decisions.md#d-113)); qty not reported (3 advised)
+- [ ] HN-006 rear splices (charge ±, switched star ±, shared 5 V ±), [D-124](decisions.md#d-124): soldered inline splices under 3:1 adhesive heat-shrink (6.4 mm for charge/5 V, 9.5 mm for the stars); make one practice splice and measure its OD against the CAD envelopes (charge Ø6.5, shared 5 V Ø5.0) before building. **Star sleeve ordered 2026-11-21: WOER HST 10 mm (2:1, no adhesive), builder's choice instead of 9.5 mm 3:1 adhesive**: put 6.4 mm 3:1 adhesive under it on the star splices
+- [x] CH-099 shunt: Littelfuse WPC2512QLR004FWR 4 mΩ 3 W, ordered 2026-11-21 ([D-112](decisions.md#d-112))
+- [x] Micro-Fit+ 2-way pairs for `J-PK`, `J-BAT`, `J-CHASSIS`, ordered 2026-11-21 ([D-123](decisions.md#d-123)): 5 × 215759-1002, 5 × 223794-0201, 20 × 206460-0041, 20 × 215953-0041. Receptacle on the live side
+- [x] Micro-Fit 3.0 housings and terminals for J8-1, J8-9, J10-1, motor and S18 pairs and the J6 break, ordered 2026-11-21 ([D-123](decisions.md#d-123)): 3 × 43025-0600, 7 × 43645-0200, 6 × 43640-0201, 2 × 43645-0600, 2 × 43640-0601, 30 × 43030-0007, 15 × 43031-0007, 20 × 43030-0010, 15 × 43031-0010. On receipt: measure W47 silicone AWG26 OD (≤1.27 mm for 43030-0010)
+- [x] Crimp tools: **not buying** (Molex 213309-4400 ≈ ₹60k, builder 2026-11-21). Crimp the ordered Micro-Fit+/3.0 contacts later at a Lamington Road harness shop (or the lab's tool) during the harness build; pull-test per 05-harness §9 (HN-008/HN-009)
+- [x] AWG16 UL1061 red/black wire (splices settled: WAGO tub D-113, soldered rear D-124); add 0.5 m 9.5 mm 3:1 adhesive heat-shrink — HN-007 wire, heat-shrink and sleeve ordered 2026-11-21
 - [ ] **Lamington Road trip** ([05-harness/lamington-road-shopping.md](05-harness/lamington-road-shopping.md)): AWG16 thin-wall teflon OD ≤ 2.0 mm (UL1061 not found by builder, 2026-11-21), HN-010 right-angle USB-C cable, cable clips, VHB, 9.5 mm heat-shrink, M2.5 × 4 inserts, BO-065 and CH-110 standoffs
 - [ ] Sample each connector first: confirm mate/key, pull-test three per wire/contact combination ([05-harness §9](05-harness/README.md#9-open-and-acceptance))
+
+## D-123 CAD changes (droid edits in `final/v1/cad`)
+
+- [ ] **PH balance break envelope.** When the PH set arrives, measure the mated pair with the soldered W02B tails (L × W × H) and the lead OD. Replace `M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR` in `makad-v1.step.py` (DROID_CUTS area, PA comment near line 845) with a `M12_JST_PH_3P_BALANCE_BREAK_MATED_PAIR` of the measured size; update its mass row in `check_d095_mass.py` (was 0.5 g E) and the name in every check that matches it: `check_balance_channel.py`, `check_chassis_harness.py` (W02P/W02B patterns), `check_bay_rear.py`, `check_bay_tray.py`, `check_bay_tub.py`. Run `check_balance_channel.py`; if it fails, re-turn the pair in the 13.5 mm channel before touching the walls
+- [ ] **J-BAT gender label.** D-123 puts the receptacle on J-BAT's chassis half. Rename `J_BAT_MICROFIT_PLUS_1X2_RECEPTACLE_HALF` (body side) to the plug half and the chassis side to the receptacle in `makad-v1.step.py`, `body_harness_endpoints.py` and the chassis harness labels; geometry unchanged. J-PK (pack half receptacle) and J-CHASSIS (body half receptacle) already match; confirm while editing
+- [ ] Rebuild `makad-v1.step` after both edits; run `check_balance_channel.py`, `check_chassis_harness.py`, `check_d106_harness.py` and the three `check_bay_*.py` rather than the full check_layout
 
 ## On receipt (ordered 2026-11-08)
 
@@ -33,6 +52,7 @@
 - [ ] BO-016 adapter: BIS CRS number on the label and a 15 V PDO
 - [ ] Measure outlines of M6 (CH-099), M8 (BO-007) and M9 (BO-066) and compare with the D-095 UNMEASURED envelopes
 - [ ] CH-039 (old 2 × M2 × 5 IMU screw row): check whether CH-110 covers it, then retire or order
+- [ ] D-121 M2 pan heads (HD-006/010/011/032): heads ≤ Ø4.0 × 1.6 and machine thread; HD-032 horn hub ≤ Ø9.6; taller HD-006 heads clear beside the ear slots; cut 3–4 of the M2 × 6 pan heads to 3.0 ± 0.1 mm for HD-010 (nut on while cutting; no M2 × 3 sold locally)
 
 ## Feetech release order (moved from the retired feetech-migration-status.md, 2026-10-07)
 
@@ -47,6 +67,9 @@ Bench protocol: [03-head/v1/feetech-bench-protocol.md](03-head/v1/feetech-bench-
 - [ ] Add the yaw servo to the AR-61 mic noise test (gate 3.10)
 
 ## D-107 physical integration (current)
+
+- [ ] **HD-028 HDMI plug vs the Ø18 liner (2026-11-20).** No slim HDMI-A cable surveyed publishes a plug that clears Ø18: Kramer C-HM/HM/PICO is 16 × 8 mm (17.9 mm diagonal, 0.05 mm spare) and Lindy CROMO Slim is 19 × 7 mm. The fdealz 50 cm 2-pack being bought is a bench/measurement cable (flat). On receipt, measure plug W × T and boot; if the diagonal is over about 17.3 mm, design split inserts for the bare Ø21 bore ([d107-corrections.md](final/v1/d107-corrections.md)). Buy a round thin 0.5 m A–A cable for the neck before the motion tests
+- [x] **Camera chain ordered 2026-11-20:** B0091 pack of 2 (HD-023), 150 mm 15-pin FFC (HD-026), Arducam B0210 (HD-027), 50 cm HDMI (HD-028), W47 silicone wire (HD-021). Seller/price still to record on receipt
 
 CAD/electrical implementation is recorded in [d107-execution.md](final/v1/d107-execution.md). Before release: receive and measure the slim HDMI plugs, B0091 adapters, GH/Micro-Fit housings and gauge-compatible contacts; verify all cavity and servo pin orders; identify D1 power inlet (K3) and PCB11 LED driver (K2); run C0–C4 camera gates, head-link/servo-bus/rail checks, strain-relief pull checks and first-hour wear inspection. The moved servo-wire anchor has at least1.54mm nominal screw clearance in the CAD sweep; verify actual wire dress before motion. Weigh printed parts and the cable; confirm tipping. No board, cable or print has been ordered by this work.
 
@@ -68,8 +91,8 @@ CAD Levels 0–6 done ([review](05-harness/body-design-review.md)). Remaining:
 - [x] Tie lugs: none qualify; frame runs tie to each other/module cradles, shell runs use adhesive clips
 - [x] J10-1 lead exit: the J101 box is its own lead reserve
 - [ ] 2-way header at the button buffer for the W40 mushroom lead
-- [ ] Adhesive cable clips for the shell-dressed W27 (about 12)
-- [ ] Order samples: Molex C-Grid III 2×3 latching headers/housings ×4 + spares, Micro-Fit 3.0 1×6 inline pair with AWG26–28 contacts, 2-way speaker inline pair
+- [x] Adhesive cable clips for the shell-dressed W27: 20 ordered 2026-11-21
+- [x] Order samples: Molex C-Grid III 2×3 latching headers/housings ×4 + spares, 2-way speaker inline pair (the Micro-Fit 3.0 1×6 J6 pair and AWG26–30 contacts were ordered 2026-11-21, D-123) — ordered 2026-11-21: 6 × 90142-0006 housings + 30 × 28–26 AWG C-Grid III female terminals; speaker and W40 breaks are 2 × 43645-0200 + 2 × 43640-0201 (HN-003). Hub-side mating header PN still to confirm on receipt
 - [ ] Weigh the built harness; re-run `MAKAD_D109_MASS=1 check_d107_mass.py`; keep copper ballast until steel shows ≥ 3 %
 - [x] Rebuild `makad-v1.step` (inspection)
 - [x] Rebuild the presentation STEP

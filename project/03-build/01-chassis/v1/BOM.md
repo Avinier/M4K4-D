@@ -41,8 +41,8 @@ The purchased **Pololu #2691 caster** is a separate row (CH-016). It includes th
 | CH-016 | [Pololu #2691 1-inch plastic ball with plastic rollers](https://www.mgsuperlabs.co.in/estore/Pololu-Ball-Caster-with-1-Plastic-Ball) (not #2692) | 1 | SELECTED |
 | CH-017 | [Adafruit #3297 DRV8833 breakout](https://www.adafruit.com/product/3297); one board per motor, both bridges paralleled within each board | 2 | SELECTED |
 | CH-018 | [Robocraze Sharp GP2Y0A21YK0F](https://robocraze.com/products/robocraze-sharp-gp2y0a21yk0f-distance-sensor) | 1 | SELECTED |
-| CH-019 | [TI DRV5055A3QDBZR bare linear Hall sensor](https://evelta.com/drv5055a3qdbzr-ratiometric-linear-hall-effect-sensor-with-analog-output-sot-23-3/) ([datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf)) | 1 | SELECTED |
-| CH-064 | Custom nose Hall carrier PCB-15 (D-057), 6.0 × 4.6 × 0.8 mm, for TI DRV5055A3 and filter | 1 | DESIGN |
+| CH-019 | TI **DRV5055Z3QDBZR** bare linear Hall sensor, ordered from Mouser India 2026-11-19 in place of the backordered DRV5055A3QDBZR (same footprint and 15 mV/mT; no magnet temperature compensation) ([datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf)) | 1 | SELECTED; ordered |
+| CH-064 | Custom nose Hall carrier PCB-15 (D-057), 6.0 × 4.6 × 0.8 mm, for the TI DRV5055 (Z3 fitted) and filter | 1 | DESIGN |
 | CH-065 | N35 Ø3 × 1.5 mm cap magnet | 1 | SELECTED |
 | CH-066 | [Industrybuying RS PRO 821245 stainless compression spring](https://www.industrybuying.com/compression-spring-rs-pro-OFF.STO.223805403), pack of 10 listing; OD 2.75 × 0.25 wire × 15.7 free, 0.18 N/mm | 2 | SELECTED |
 | CH-020 | Vishay TCRT5000 bare sensor with a soldered 350 mm GH4 lead to J10-10 ([spec](research/rear-tcrt-lead.md), D-016/D-021) | 1 assembly | SELECTED |
@@ -52,7 +52,7 @@ The purchased **Pololu #2691 caster** is a separate row (CH-016). It includes th
 | CH-024 | Bourns AC72ABD resettable thermal breaker | 1 | HOLD |
 | CH-025 | SEMITEC 103AT-2 10 kΩ NTC thermistor — retired by D-093 | 1 | RETIRED |
 | CH-026 | Cell straps, insulation, heat-shrink sleeve, and AWG16 pack leads | 1 lot | HOLD |
-| CH-027 | Micro-Fit+ 1×2 pack disconnect with terminals | 1 pair | HOLD |
+| CH-027 | Micro-Fit+ 1×2 pack disconnect: 215759-1002 + 206460-0041 (pack side), 223794-0201 + 215953-0041 (body side) | 1 pair | SELECTED; ordered 2026-11-21 (D-123) |
 | CH-028 | ATOF main fuse holder | 1 | HOLD |
 | CH-029 | ATOF fuse: final rating open; [5 A 0287005.PXCN test candidate](https://in.element14.com/littelfuse/0287005-pxcn/automotive-fuse-5a-32v/dp/2137127) | 1 | HOLD on final rating |
 

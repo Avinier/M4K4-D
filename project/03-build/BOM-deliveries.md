@@ -70,7 +70,7 @@ This is the order pasted on 2026-11-01 and reconciled in [04-print hardware-orde
 | Supplier | Article | Qty | Status | BOM consequence |
 |---|---|---:|---|---|
 | Tanotis | 16 mm red metal mushroom-head pushbutton | 1 | Pending | BO-018 |
-| Fab.to.Lab | Adafruit #3297 DRV8833 breakout | 2 | **Payment failed** | CH-017 has no order. Reorder; the base cannot drive without it |
+| Fab.to.Lab | Adafruit #3297 DRV8833 breakout | 2 | **Payment failed**; re-ordered 2026-11-20 (builder) | CH-017 re-ordered, not yet received |
 | element14 | Infineon IM73D122V01XTMA1 PDM mic | 4 | Cancelled | Fine: BO-012 is `SUPERSEDED` (D-093) |
 | element14 | ADAU7002ACBZ-R7 | 4 | Cancelled | Fine: BO-004 is `SUPERSEDED` (D-093) |
 | element14 | Visaton K 50 WP 2915 speaker | 1 | Cancelled | **BO-001 is still needed** and now has no source |

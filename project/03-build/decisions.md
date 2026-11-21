@@ -103,8 +103,11 @@ The central record of every decision and change made during the build phase. New
 | [D-115](#d-115) | 2026-11-18 | CH-103 balance taps | Option A: low-profile fuse card on the PCB-01 BMS, taps from its pads, 0.6 mm relief in CH-106 | **Revised by [D-116](#d-116)** (two cards) |
 | [D-116](#d-116) | 2026-11-18 | CH-103 card split | HW-391 pads are at both ends: BM fuse card at +Y, B−/B+ card at −Y; card build spec and N5 procedure | Cards become PCB-17 by [D-117](#d-117) |
 | [D-117](#d-117) | 2026-11-18 | PCB-17 | The CH-103 cards become custom board PCB-17 rev A, 0.8 mm, panelised with PCB-11/15; CH-106 reliefs 0.8 mm | DESIGNED; procure in the D-064 batch |
+| [D-118](#d-118) | 2026-11-19 | Head camera | Camera Module 3 Standard SC0872 replaces the sold-out SC0874 Wide; "come here" stops once the face is 50° above level (0.6–1.2 m); CAD unchanged | SELECTED; supplier to confirm |
 | [D-120](#d-120) | 2026-11-19 | Head roll output (HD-004) | Probots 25T disc horn + turned 6061 hub collar replace the goBILDA 4001-0025-0006 coupler (not sold in India); 4 × M2 × 6 from the servo side, 2 × M3 × 3 set screws on a new +Y spindle flat; droid edit in final/v1 | ACTIVE; CAD and check 19/19; HOLD on received horn (hub Ø, PCD) and spline fit |
 | [D-121](#d-121) | 2026-11-20 | Head M2 screw heads (HD-006/010/011/032) | M2 hex button heads not available: Phillips pan heads (≤ Ø4.0 × 1.6) replace ISO 7380 at all four rows; HD-010 becomes M2 × 3 in 0.4 mm counterbores in the retainer lugs; droid edit in final/v1 | ACTIVE; check 15/15; HOLD on received screw heads and the HD-032 horn hub (≤ Ø9.6) |
+| [D-123](#d-123) | 2026-11-21 | Harness connectors (HN-002, HN-003, CH-027, CH-102) | Micro-Fit+ and Micro-Fit 3.0 part numbers fixed and ordered, receptacle on the live side (J-BAT/J-CHASSIS genders opposite so they cannot cross-mate); JST PA balance break (MOQ 100) replaced by a hobby JST-PH 3-pin set | ACTIVE; ordered; CAD still models PA until the PH pair is measured |
+| [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered) | ACTIVE; practice-splice OD check open |
 | [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
@@ -4491,6 +4494,27 @@ Built headless as PCB-16: `build_schematic.py` → Nightly ERC 0/0 → netlist �
 
 **Open.** Received HW-391 pad corners and height (if they differ, re-place the cards and reliefs, roof ≥ 1.5 mm). Panel layout at DFM. Swap the board STEP in through `pcb_integration.py`. Potting ≤ 0.6 mm. N5 per D-116. W02P stays unbuilt until N5 passes.
 
+## D-118
+
+**2026-11-19 · Head camera becomes the Camera Module 3 Standard, SC0872 · SELECTED (builder).** Replaces the SC0874 Wide lock in the [camera candidate study](../01-system/camera-candidate-study.md). The builder reports that every Indian Wide listing is sold out or on back order, and that the one Wide they can buy costs about ₹2,000 more than the Standard (about ₹3,200). The study's reopen rule allows this: procurement unavailability is a recorded hard failure.
+
+**What changes.** The sensor (IMX708), driver, Pi 5 pipeline, autofocus, HDR, board outline, M2 holes, CSI connector and the D-107 B0091 link are all the same. The lens is narrower: **66° horizontal × 41° vertical (75° diagonal)** instead of 102° × 67° (120°). The narrower lens has about 1.5× the pixels per degree: a face at 3 m is about 45–70 px wide instead of 30–45. It is also a brighter lens (f/1.8 instead of f/2.2) with less distortion. The module is 0.9 mm shallower (11.5 mm against 12.4 mm).
+
+**Side to side.** The narrower view is made up for by aiming: head yaw ±55° plus the body turning on the spot. Finding someone again takes slightly longer: the robot pans to search instead of seeing the whole room at once.
+
+**Up and down: the stop distance follows the face.** The camera is about 0.28 m off the floor, looks straight ahead in the crown, and the head looks up at most +40° (hard stop +43°, positive = chin up). With the head fully up, the Standard's view reaches 60.5° above level; the Wide's reached 73.5°. A standing adult's face (eyes about 1.55 m up) is 65° up at 0.6 m and 55° up at 0.9 m, so the Standard can't see it at 0.6 m and only just fits it at 0.9 m. Nothing can aim higher, so the robot stands back instead:
+
+- **Stop rule for "come here":** stop at 0.6 m, or earlier, as soon as the face is **50° above level**. The angle comes from head pitch plus the face's pixel offset through the calibrated lens, so no range sensor is needed. Never stop farther than **1.2 m**.
+- Resulting stops: standing adult with eyes at 1.55 m, about 1.07 m; eyes at 1.70 m, about 1.19 m; seated adult (eyes about 1.15 m), about 0.73 m; small child (eyes about 1.0 m), 0.6 m. At 50° with the head at +40°, the face sits halfway between the centre and the top of the frame. A face at the top edge (54.5°) still fits eyes up to about 1.96 m at 1.2 m.
+- CON-19's "approximately 0.6–0.9 m" stop band becomes **0.6–1.2 m, set by this rule** (note added to CON-19).
+- On a table the camera is about 1 m up, and seated people are within about 15° of level, so the tabletop case is unchanged.
+
+**Costs accepted.** With the head level, the bottom of the view meets the floor 0.75 m ahead (the Wide's met it at 0.42 m). Pitching the head down to −22° brings that to 0.31 m, so close obstacle checks need a deliberate look down. The robot attends standing adults from about 1.1 m rather than 0.6–0.9 m.
+
+**CAD.** No geometry change. The head and final CAD keep `camera-module-3-wide.step` as the envelope: the board and holes are identical, and the Wide's lens stands 0.9 mm prouder, so the envelope is conservative. The crown aperture was flared for the 102° × 67° view. At the bezel face (about 8 mm in front of the lens pupil), the Standard's view needs about 8.8 × 6.3 mm half-width against the 12.9 × 8.3 mm the Wide needed, even with its pupil 0.9 mm further back, so it clears. This is a hand calculation; the optics check was not re-run.
+
+**Gates.** C2/C3 sharpness and acquisition distances become 0.6, 0.9, **1.2**, 1, 2 and 3 m (the 0.3 m sharpness row stays; the Standard focuses from 10 cm). RP-07 adds a check of the stop rule: approach a standing and a seated person from 2 m and confirm the face stays in frame at the stop. Mass allowance M005 10 g is unchanged. HD-030 is renamed; supplier and price still need confirming (`NOT_ORDERED`).
+
 ## D-120
 
 **2026-11-19 · Head roll output: Probots horn + turned hub collar replace the goBILDA coupler (HD-004; final/v1 droid edit) · ACTIVE; CAD and check complete; HOLD on the received horn and spline fit**
@@ -4525,6 +4549,53 @@ Built headless as PCB-16: `build_schematic.py` → Nightly ERC 0/0 → netlist �
 **Checks.** `check_d121_trunnion_pan_heads.py` **15/15**: plate valid, 0.6 mm under the heads, cut 5.9 mm from the axis (bearing R5.0), plate still on the bearing; heads seated, 0.1 mm below the leg face, 0.6 mm radial room in the recess; 2.4 mm thread, tip 1.0 mm short of the pocket floor; no interference at neutral; roll × pitch grid (25 poses) nearest 2.3 mm (roll-servo saddle at −21°/−25°; the D-051 button heads were 1.7 mm); edits through the droid entry; +0.15 g. The whole-robot STEP was not rebuilt.
 
 **Holds.** On receipt, measure the pan heads: ≤ Ø4.0 × 1.6 and a machine thread (M2 × 0.4, not self-tapping). Measure the HD-032 horn hub (≤ Ø9.6). Check that the taller HD-006 heads (+0.5 mm) clear the parts beside the ear slots, which hasn't been measured in CAD. Print the retainer with 0.2 mm layers so that 0.6 mm is three full layers. Tighten HD-010 lightly with Loctite 222, because the 0.6 mm PETG under each head is the weakest part of the joint.
+
+## D-123
+
+**2026-11-21 · Harness connectors: Micro-Fit part numbers and genders; JST PH balance break · ACTIVE; ordered; HOLD on receipt**
+
+**Why.** HN-002/HN-003/CH-027 named the Micro-Fit families but left housings, genders and keying open. The JST PA balance break (D-095) is only sold at MOQ 100 for housings and contacts, which is expensive for one break.
+
+**Decision.**
+- **Micro-Fit+ (HN-002, CH-027)**, single row, tin, from the Molex series charts: 215759-1002 receptacle housing + 206460-0041 female 16 AWG terminal; 223794-0201 free-hanging plug housing + 215953-0041 male 16 AWG terminal. Single row matches the CAD 1x2 envelopes; the dual-row 206461/215922 2-circuit parts are a different shape. Tin to tin only (Molex: never mate tin with gold).
+- **Genders: receptacle on the live side.** J-PK pack half, J-BAT chassis half, J-CHASSIS body half. The black single-row housings are unkeyed; opposite genders make J-BAT and J-CHASSIS impossible to cross-mate (a cross-mate would bypass M1 and the shunt). The CAD labels J-BAT's body half as the receptacle; geometry is unchanged, the label is now wrong for J-BAT and should be corrected at the next harness CAD edit. Coloured sleeve and labels on all three.
+- **Micro-Fit 3.0 (HN-003)**, tin: 43025-0600 2x3 receptacle for J8-1 and J8-9 (PCB-08 43045-0621 headers); 43645-0200 receptacle and 43640-0201 free-hanging plug for J10-1 (PCB-10 43650-0200) and the motor and S18 2-way pairs; 43645-0600 / 43640-0601 for the D-109 J6 rear break. Terminals 43030-0007 / 43031-0007 (20-24 AWG, insulation <= 1.85 mm) and 43030-0010 / 43031-0010 (26-30 AWG, <= 1.27 mm). Count rises from 24 to 42 harness contacts with J8-9 (W47) and J6 included. Receptacle on the live side, as above.
+- **Balance break (CH-102):** a hobby JST-PH 2.0 mm 3-pin set replaces the PA pair. The female plug with silicone leads goes on the pack (live) side to the PCB-17 cards; the loose male PH header goes on the body side with the three W02B AWG24 wires soldered to its pins, each pin sleeved, the back potted or shrunk, the lead tied 10-15 mm behind. Balance current is well under 1 A behind the 1 A PCB-17 fuses; PH is rated 2 A. It has a friction lock only (PA latched): tape or tie it in the channel. Silicone leads are allowed here (H-05 applies to Micro-Fit+ only). The rear XH port is unchanged.
+
+**Ordered (builder, 2026-11-21; seller and price not reported):** 5 x 215759-1002, 5 x 223794-0201, 20 x 206460-0041, 20 x 215953-0041; 3 x 43025-0600, 7 x 43645-0200, 6 x 43640-0201, 2 x 43645-0600, 2 x 43640-0601, 30 x 43030-0007, 15 x 43031-0007, 20 x 43030-0010, 15 x 43031-0010; one pack (2 sets) of the PH balance set.
+
+**Where.** BOM.csv (CH-027, HN-002, HN-003, CH-102), 05-harness README (H-04, H-07, H-08, section 3, W02P/W02B, section 5 pinouts, section 7.1), TODO.md, 01-chassis/v1/BOM.md.
+
+**Holds.**
+- PH break: check the click and cavity order end to end; measure the mated pair with soldered tails and the lead OD; replace the CAD `M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR` envelope (makad-v1.step.py, check_d095_mass.py) and run `check_balance_channel.py`. W02P stays unbuilt until the PCB-17 cards are fitted and N5 passes.
+- W47 silicone AWG26 at J8-9: measure the OD; above 1.27 mm it cannot go in 43030-0010 (use 43030-0007 if the conductor crimps tight, or PVC AWG26 tails).
+- Crimp tooling still to buy: Micro-Fit+ (HN-008), Micro-Fit 3.0 20-24 AWG (HN-009) and the 26-30 AWG die; confirm each against the terminals' Molex Application Tooling list.
+- Sample mate and pull test three crimps per wire/contact combination (05-harness section 9).
+
+## D-124
+
+**2026-11-21 · Rear and under-tray power splices (HN-006) · ACTIVE; practice-splice check open**
+
+**Why.** D-113 selected WAGO 221-415 for the tub pair and left the rear splices open. 05-harness asked for "rated sealed multiwire AWG16 splices". The CAD reserves are small cylinders: the ± charge splices Ø6.5 mm (`CHARGE_SPLICE_HEATSHRUNK_AWG16`, `D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE`), the shared-5 V pair Ø5.0 × 16 mm under the tray (`D109_SHARED_5V_*_SPLICE_ENVELOPE`), the switched stars beside M6. A WAGO 221 (30 × 18.6 × 8.4 mm) does not fit any of them, and multi-wire crimp splices need tooling for each cross-section.
+
+**Decision.** All six rear splices are soldered inline splices under 3:1 adhesive-lined heat-shrink. No splice part is bought.
+
+| Splice | Conductors (05-harness §4) | Sleeve |
+|---|---|---|
+| + charge | W03r+, W04+, W05 to M1 VIN: 3 × AWG16 | 6.4 mm 3:1 adhesive |
+| − charge | W03r−, W04−, W05 to M1 GND / −star: 3 × AWG16 | 6.4 mm 3:1 adhesive |
+| + switched star | M6 IN−, W05c+, W05b M4+, W05b M5+: 2 × AWG16 + 2 × AWG18 | 9.5 mm 3:1 adhesive |
+| − switched star | feed, W05c−, W05b M4−, W05b M5−: 2 × AWG16 + 2 × AWG18 | 9.5 mm 3:1 adhesive |
+| + shared 5 V | W05s in (AWG18), W11, W12, W14 × 2 (AWG22) | 6.4 mm 3:1 adhesive |
+| − shared 5 V | as + | 6.4 mm 3:1 adhesive |
+
+Method: sleeve on first; strip 10–12 mm; lay the conductors parallel and twist; solder with 63/37 rosin core until it flows through, limiting wicking past the strip; recover the adhesive sleeve so the joint is sealed; tie the bundle within about 20 mm on each side so the joint carries no pull; hand pull-test each conductor and meter it. The tub pair stays WAGO 221-415 (D-113; ordered 2026-11-21).
+
+**Buy.** 0.5 m of 9.5 mm 3:1 adhesive heat-shrink added to HN-007; 6.4 mm is already on the list; 63/37 rosin-core solder if not in hand.
+
+**Holds.**
+- Make one practice star splice (2 × AWG16 + 2 × AWG18) and one shared-5 V splice before the build; measure the recovered OD. Above Ø6.5 (charge/star) or Ø5.0 (shared 5 V), widen the envelopes in `makad-v1.step.py` / `d109_body_parts.py` and re-run `check_bay_rear.py`, `check_bay_tray.py` and `check_d106_harness.py`.
+- Current: the AWG16 splices carry up to the 16 A coincident peak (05-harness §6); check splice temperature in the N2 heat run alongside M1.
 
 ## D-125
 

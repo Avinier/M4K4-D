@@ -11,7 +11,7 @@ The [project BOM](../../BOM.csv) carries the specification, source and release c
 | ID | Part | Qty | State |
 |---|---|---:|---|
 | HD-001 | **Feetech STS3045M** pitch and roll servo: 4.8–7.4 V, 0.59 N·m stall / 0.20 N·m rated and 75 rpm no-load at 6 V, 34.8 g, 36 × 15 × 29.2 mm, 1:281 gears, 25T/Ø5.9 mm output, coreless, 12-bit magnetic encoder, Feetech half-duplex TTL ([D-046](../../decisions.md#d-046), [build screen](feetech-actuator-screen.md)) | 2 | CANDIDATE, first choice |
-| HD-002 | Pitch output horn: 25T aluminium Ø20 disc, 4 × M3 on Ø14 PCD (`E` listing values), screwed to the +Y yoke leg ([D-049](../../decisions.md#d-049)) | 1 | HOLD: measure before printing the leg |
+| HD-002 | Pitch output horn: 25T aluminium Ø20 disc, 4 × M3 on Ø14 PCD (`E` listing values), screwed to the +Y yoke leg ([D-049](../../decisions.md#d-049)) | 1 | ORDERED: Probots 25T disc horn, ₹39 (2026-11-19); HOLD: measure before printing the leg |
 | HD-003 | Output centre screws, ISO 4762 M3 × 5 (roll and pitch horn webs into the servo output) | 2 | CANDIDATE |
 | HD-004 | Roll output: second Probots 25T horn + turned 6061 hub collar (Ø20/Ø12, Ø6 H7 bore), replacing the goBILDA coupler ([D-120](../../decisions.md#d-120)); drawing in final/v1/fab | 1 | DESIGN; horn ordered, collar to quote |
 | HD-032 | Roll horn to hub screws, M2 × 6 Phillips pan head ([D-121](../../decisions.md#d-121); horn hub must be ≤ Ø9.6), from the servo side ([D-120](../../decisions.md#d-120)) | 4 | CANDIDATE |
@@ -103,7 +103,7 @@ PCB-12's servo-bus interface must carry the Feetech protocol for HD-001 (D-046).
 | ID | Part | Qty | State |
 |---|---|---:|---|
 | HD-029 | Waveshare ESP32-S3-LCD-4.3 non-touch, SKU 30493; M002 133 g display and retention allowance | 1 | SELECTED; measure received board and connector |
-| HD-030 | Raspberry Pi Camera Module 3 Wide, SC0874; M005/M006 10 g camera plus 8 g bracket/ribbon allowance | 1 | SELECTED; C0–C4 camera verification open |
+| HD-030 | Raspberry Pi Camera Module 3 (Standard), SC0872 ([D-118](../../decisions.md#d-118); replaces the SC0874 Wide); M005/M006 10 g camera plus 8 g bracket/ribbon allowance | 1 | SELECTED; C0–C4 camera verification open |
 | HD-031 | Waveshare ESP32-S3-Zero on CH-086 PCB-12; M008 20 g installed allowance | 1 | SELECTED; received fit and firmware open |
 
 ## Not yet registered
@@ -135,7 +135,7 @@ These parts are in the head CAD and mass tree but have no BOM row yet. The `M0xx
 
 ## D-107 current head cable installation
 
-The final assembly restores HD-008 MR106 bearing, HD-009 solid D-051 pivot pin and HD-010 retainer hardware. HD-017–020 (PCB16/D104/D105 cable parts) are superseded. HD-021 W47 is twelve loose wires plus camera pairs; HD-022 is the flared Ø18 bore bushing, HD-023 the B0091 pair with slim HDMI and two static CSI ribbons, HD-024 the split clamp (two M2×8, two M2×3 inserts, silicone grip liners), and HD-025 the Ø18 rotor liner. The roof cradle is integral to the upper skin with a 2.5 mm retaining tie; the lower skin has the opening and fixed clamp half. SC0874 remains the camera. See [execution](../../final/v1/d107-execution.md), [W47](../../05-harness/README.md). Subsystem CAD is historical; use final droid geometry. None of these items is received or physically accepted.
+The final assembly restores HD-008 MR106 bearing, HD-009 solid D-051 pivot pin and HD-010 retainer hardware. HD-017–020 (PCB16/D104/D105 cable parts) are superseded. HD-021 W47 is twelve loose wires plus camera pairs; HD-022 is the flared Ø18 bore bushing, HD-023 the B0091 pair with slim HDMI and two static CSI ribbons, HD-024 the split clamp (two M2×8, two M2×3 inserts, silicone grip liners), and HD-025 the Ø18 rotor liner. The roof cradle is integral to the upper skin with a 2.5 mm retaining tie; the lower skin has the opening and fixed clamp half. The camera is now the SC0872 Standard (D-118). See [execution](../../final/v1/d107-execution.md), [W47](../../05-harness/README.md). Subsystem CAD is historical; use final droid geometry. None of these items is received or physically accepted.
 
 
 2026-11-14 correction: HD-026 is a separately counted150mm15-way1mm-pitch head camera FFC; HD-027 is a150mm15-to22 Pi5 FPC (Arducam B0210-class). The kit’s60mm15-way ribbon cannot reach and is a spare. HD-025 now has a rotor-seated OD24.8 flange. Repack/tape W47 to6.8±0.05mm at HD-024’s padded clamp; verify actual grip and do not crush an oversize bundle. See [corrections](../../final/v1/d107-corrections.md).
