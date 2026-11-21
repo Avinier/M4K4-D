@@ -231,8 +231,8 @@ So four finishes carry **two values**:
 **As bought (2026-11-16).** Most palette colours are not sold in the right
 material, so the builder buys five spools and paints the rest; see the
 [filament log](../../../04-print/filament-log.md). Ivory, taupe and amber are paint on
-white ASA (the keel and bezel: paint on PETG); deep slate prints as grey PETG and dark
-grey PLA; slate blue and gunmetal wheel parts print grey, paint optional; carbon is
+white ASA (the keel and bezel: paint on PETG); deep slate prints as Sunlu Oak PETG (changed from grey
+2026-11-21; visible PETG parts painted) and dark grey PLA; slate blue and gunmetal wheel parts print in the Oak PETG, painted; carbon is
 black PLA-CF pending its bar test. The hex values below stay the paint and render
 targets.
 
@@ -245,7 +245,7 @@ neutral-light value.
 | **Taupe** | Viewer `#A9A28E`; neutral light `#9D9886` | Housing grain | Front and rear service panels (with the button well printed in them); the rear TCRT keel and its sensor bezel | Warm taupe or khaki-grey ASA, or primer and taupe paint. Darker panels on the ivory shell (2.0:1) mark them as removable ("visibly assembled"). The keel is PETG, so it needs a taupe PETG or a primer before paint |
 | **Amber** | `#B88636` (unchanged) | Accent | Wheel-arch trim rings, ear inlays, yoke-leg spine inlays | Matte ochre or mustard filament, or paint. The parts are small, so paint is easy |
 | **Signal amber** | `#D39F36` (unchanged) | Accent | Rear power-button bezel only | Same as amber, lifted toward safety yellow so the red button stands out. Keep it: it is a safety cue, not decoration |
-| **Deep slate** | Viewer `#4F575B`; neutral light `#34495C` | Metal casing on visible parts; hidden structure elsewhere | Visible: the yaw turntable disc (the neck), ear dark centres. Hidden: chassis frame modules, motor carriers and plates, bearing housings, battery tub and hatch, ball pod and lid, keel wear shoe and TCRT shims, body frame and foot cassette, compute tray, the whole yaw stage, head cradle, pitch frame, bearing cartridge, display rear frame, ear inner mounts, CSI guide | A very dark blue-grey: one colour ties the frame and neck together. Dark blue-grey PETG (chassis, body) and PLA (head). The visible parts can be painted matte metallic in the same tone |
+| **Deep slate** | Viewer `#4F575B`; neutral light `#34495C` | Metal casing on visible parts; hidden structure elsewhere | Visible: the yaw turntable disc (the neck), ear dark centres. Hidden: chassis frame modules, motor carriers and plates, bearing housings, battery tub and hatch, ball pod and lid, keel wear shoe and TCRT shims, body frame and foot cassette, compute tray, the whole yaw stage, head cradle, pitch frame, bearing cartridge, display rear frame, ear inner mounts, CSI guide | A very dark blue-grey: one colour ties the frame and neck together. Dark blue-grey PETG (chassis, body) and PLA (head). As bought the PETG is Sunlu Oak (2026-11-21), so the visible PETG parts (yaw turntable disc) must be painted matte metallic in this tone |
 | **Slate blue** | Viewer `#6F8189`; neutral light `#587A94` | Metal casing | Wheel rims (spokes) and clamp rings | A lighter version of deep slate, so the wheels read as a separate part but stay in the frame's blue family. Blue-grey PETG, or primer and matte metallic paint |
 | **Gunmetal** | `#3A464D` (unchanged) | Metal casing | Hub caps | Matte gunmetal or iron-grey metallic filament, or paint. Darker than the slate-blue rim around it |
 | **Aluminium** | `#9DA3A6` (new) | Bare metal | The 1.2 mm aluminium axle bearing caps (D-007) | Purchased or cut metal, not printed; hidden behind the wheels |

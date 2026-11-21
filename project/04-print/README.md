@@ -79,7 +79,7 @@ See [lab.md § Cost](lab.md#cost).
 
 **Spools (2026-11-16):** five, chosen by the builder and logged in
 [filament-log.md](filament-log.md): white ASA (ivory and taupe skins, painted),
-Sunlu grey PETG (all PETG structure, wheels, painted keel), eSUN ePLA-Matte dark
+Sunlu PETG Oak (all PETG structure; wheels, yaw disc and keel painted; was grey until 2026-11-21), eSUN ePLA-Matte dark
 grey (head frames), 3Idea PLA-CF black (yoke legs, bar test first) and the lab's
 black TPU 95A. Amber, taupe, slate blue and gunmetal are paint, not spools.
 

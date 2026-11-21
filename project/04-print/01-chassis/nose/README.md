@@ -75,7 +75,7 @@ The builder buys the spools (own-spool route, [lab.md](../../lab.md)); the choic
 
 | Print | Material | Colour target | Spool | Finish |
 |---|---|---|---|---|
-| Pod seat (CH-002) | PETG | deep slate `#34495C` | Sunlu PETG grey, 1 kg, the structure spool ([log #3](../../filament-log.md#3-deep-slate-the-structure-petg-spool-2026-11-16)) | Hidden: no finish work |
+| Pod seat (CH-002) | PETG | deep slate `#34495C` | Sunlu PETG Oak, 1 kg, the structure spool (grey until 2026-11-21) ([log #3](../../filament-log.md#3-deep-slate-the-structure-petg-spool-2026-11-16)) | Hidden: no finish work |
 | Sensor lid (CH-003) | PETG | deep slate `#34495C` | Same spool as the seat | Hidden: no finish work |
 | Touch cap (CH-007) | ASA | ivory `#DAD5C3` | 3Idea white ASA, 1.75 mm, 1 kg ([log #1](../../filament-log.md#1-ivory-2026-11-16)), shared with the body shell; **brand approval and own-spool ASA permission pending** | Painted matte ivory over white. **No fuzzy skin:** the 0.5 mm running gap, the snap fingers and the visor must stay at nominal; the face on the bed takes its grain from the textured PEI plate. Paint must not thicken the running faces or fingers: mask them or test-fit after painting (proposed, not yet tried) |
 

@@ -10,10 +10,10 @@ screenshot.
 |---|---|---|---|
 | 1 | Ivory | `#DAD5C3` | Chosen 2026-11-16; **ordered 2026-11-21** (3Idea white ASA, ₹1,349; BOM BO-071). Lab brand approval still open |
 | 2 | Taupe | `#9D9886` | Decided 2026-11-16, paint only, no taupe spool: panels = white ASA painted; keel and bezel = structure PETG, primed and painted |
-| 3 | Deep slate | `#34495C` | Chosen 2026-11-16: Sunlu PETG grey, 1 kg; **ordered 2026-11-21** (BOM CH-090) |
+| 3 | Deep slate | `#34495C` | Chosen 2026-11-16: Sunlu PETG grey; **changed 2026-11-21 to Sunlu PETG Oak**, 1 kg, ideal3d.in, ₹850 listed; **ordered** (BOM CH-090). Visible parts now painted |
 | 3a | Deep slate, head PLA | `#34495C` | Chosen 2026-11-16: eSUN ePLA-Matte dark grey, 1 kg; **ordered 2026-11-21**, ₹1,200 (BOM HD-036; also the PLA support interface, CH-094) |
-| 4 | Slate blue | `#587A94` | Decided 2026-11-16: no spool; rims and clamp rings print in the structure grey, painting optional |
-| 5 | Gunmetal | `#3A464D` | Decided 2026-11-16: no spool; hub caps print in the structure grey, painting optional |
+| 4 | Slate blue | `#587A94` | Decided 2026-11-16: no spool; rims and clamp rings print in the structure PETG (Oak), **painted slate blue** |
+| 5 | Gunmetal | `#3A464D` | Decided 2026-11-16: no spool; hub caps print in the structure PETG (Oak), **painted gunmetal** |
 | 6 | Amber | `#B88636` | Decided 2026-11-16: paint only, no spool; printed parts in white ASA, painted |
 | 7 | Signal amber | `#D39F36` | Decided 2026-11-16: paint only, no spool; rear button bezel land |
 | 8 | Carbon | `#2A2C2E` | Chosen 2026-11-16: 3Idea PLA-CF black, 1 kg; **ordered 2026-11-21**, ₹1,099 (BOM HD-037); stiffness unverified (bar test), lab brand approval open |
@@ -93,7 +93,15 @@ stands in for deep slate `#34495C`: it only has to tell the parts apart.
 Translucent grades were rejected (eSUN PETG+ Translucent Grey) because the nose
 pod and keel hold IR sensors and must block stray light.
 
-**Spool:** Sunlu PETG, grey, 1.75 mm, 1 kg. Sunlu is on the lab's approved
+**Change 2026-11-21:** the grey spool was not bought. The builder ordered
+**Sunlu PETG 1.75 mm 1 kg/roll from ideal3d.in, colour Oak** (the variant on the
+order link; ₹850 listed on the day) instead. Oak is a tan wood shade, outside the
+palette, so the structure no longer reads as slate: hidden parts stay unpainted,
+but every **visible** PETG part is now painted (wheel rims and clamp rings slate
+blue, hub caps gunmetal, the yaw turntable disc deep slate; the keel and bezel were
+already painted taupe). Colour taken from the link variant: confirm on the spool.
+
+**Spool (as first chosen):** Sunlu PETG, grey, 1.75 mm, 1 kg. Sunlu is on the lab's approved
 own-spool brand list. The listing gives only material, diameter, colour and a
 1.3 kg shipping weight: no density, temperatures or stiffness, so treat it as
 standard PETG (1.27 g/cm³, about 230–250 °C nozzle). The mass registers stay valid.
@@ -107,19 +115,20 @@ the head frames (PLA) or the yoke legs (CF).
 **Quantity:** one 1 kg spool. From [lab.md](lab.md), about 420 g of finished PETG
 less the slate-blue wheel parts is roughly 500 g per set with the 40–50 % overhead,
 so 1 kg covers one set plus reprints. A second spool, if needed, should be the same
-grey. These masses are from the older registers; print guide §8 will replace them.
+Oak. These masses are from the older registers; print guide §8 will replace them.
 
 **Open before use:**
-- **Shade.** Confirm from the product photo or the spool that it is a dark, opaque
-  grey, not light or translucent. A light grey works but will not look like the slate family.
+- **Shade.** Confirm on the spool that it is Oak and **opaque**, not translucent
+  (the nose pod and keel hold IR sensors). If it turns out translucent, hold it back
+  from the nose pod and keel parts.
 - **Dry it** before printing (the lab dryer runs at 60 °C, 4–6 h).
 
 ## 4. Wheels (2026-11-16)
 
 | Part | Material | Palette colour | Decision |
 |---|---|---|---|
-| Rims and clamp rings (CH-004) | PETG | slate blue `#587A94` | **Structure grey spool** (entry 3), left grey or painted slate blue later. No slate blue spool |
-| Hub caps (CH-058) | PETG | gunmetal `#3A464D` | Same: structure grey, left grey or painted gunmetal. No gunmetal spool |
+| Rims and clamp rings (CH-004) | PETG | slate blue `#587A94` | **Structure PETG spool** (entry 3, Oak since 2026-11-21), **painted slate blue**. No slate blue spool |
+| Hub caps (CH-058) | PETG | gunmetal `#3A464D` | Same: structure PETG (Oak), **painted gunmetal**. No gunmetal spool |
 | Tyres (CH-005) | TPU 95A | black `#2B3034` | **Lab TPU 95A, black.** The builder reports the lab stocks it in black |
 
 The wheel parts are small, so extra spools for them would be mostly waste. Paint,

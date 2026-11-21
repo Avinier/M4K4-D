@@ -2,7 +2,7 @@
 
 - Source: `03-build/final/v1/cad/makad-v1.step.py`, exported by `export_body_prints_stl.py`.
 - STL: [`../stl/BO-025_BODY_FRAME_MAIN_PRINT.stl`](../stl/BO-025_BODY_FRAME_MAIN_PRINT.stl); one piece.
-- Material and finish: PETG, Sunlu grey.
+- Material and finish: PETG, Sunlu Oak (structure spool, hidden: no paint).
 - Bed face: Bottom (-Z); mesh origin at bed corner, size [116.0, 142.0, 82.0] mm.
 - Volume: 130876.8 mm³; watertight mesh and CAD-volume match checked.
 - First-part checks: Frame feet, yaw plate, inserts and shell joints.

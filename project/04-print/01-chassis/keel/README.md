@@ -68,7 +68,7 @@ Spool choices are in [filament-log.md](../../filament-log.md).
 
 | Print | Material | Colour | Spool | Finish |
 |---|---|---|---|---|
-| Keel (CH-008) | PETG | taupe `#9D9886`, painted | Sunlu PETG grey, 1 kg, the structure spool ([log #3](../../filament-log.md#3-deep-slate-the-structure-petg-spool-2026-11-16)) | Primer, then matte taupe paint (the panel paint) |
+| Keel (CH-008) | PETG | taupe `#9D9886`, painted | Sunlu PETG Oak, 1 kg, the structure spool (grey until 2026-11-21) ([log #3](../../filament-log.md#3-deep-slate-the-structure-petg-spool-2026-11-16)) | Primer, then matte taupe paint (the panel paint) |
 | TCRT bezel (CH-010) | PETG | taupe `#9D9886`, painted | Same | Same |
 | Wear shoe (CH-009), shims (CH-068) | PETG | deep slate | Same | Hidden: no finish work |
 
