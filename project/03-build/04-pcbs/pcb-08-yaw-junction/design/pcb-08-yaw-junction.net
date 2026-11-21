@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-08-yaw-junction/design/pcb-08-yaw-junction.kicad_sch")
-		(date "2026-11-14T12:11:26")
+		(date "2026-11-21T12:52:11")
 		(tool "Eeschema 10.99.0-5923-gde08734017")
 		(sheet
 			(number "1")
@@ -434,7 +434,7 @@
 		)
 		(comp
 			(ref "R1")
-			(value "0R")
+			(value "100")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
 			(fields
 				(field
@@ -489,10 +489,10 @@
 		(comp
 			(ref "TP1")
 			(value "SERVO_DATA")
-			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -543,10 +543,10 @@
 		(comp
 			(ref "TP2")
 			(value "GND_SIG")
-			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)

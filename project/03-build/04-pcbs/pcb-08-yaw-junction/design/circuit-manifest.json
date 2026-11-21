@@ -28,7 +28,7 @@
     "dnp": false
   },
   "R1": {
-    "value": "0R",
+    "value": "100",
     "symbol": "Device:R",
     "footprint": "Resistor_SMD:R_0805_2012Metric",
     "pins": {
@@ -89,7 +89,7 @@
   "TP1": {
     "value": "SERVO_DATA",
     "symbol": "Connector:TestPoint",
-    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
     "pins": {
       "1": "SERVO_DATA"
     },
@@ -98,7 +98,7 @@
   "TP2": {
     "value": "GND_SIG",
     "symbol": "Connector:TestPoint",
-    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
     "pins": {
       "1": "GND_SIG"
     },

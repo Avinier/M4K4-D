@@ -1,6 +1,6 @@
 # PCB-09 — C0 link adapter
 
-Pi-header board: 2 × RS-422 (THVD1451), audio pass-through and the enclosure-fan switch `J9-4`. **Rev A designed** ([D-092](../../decisions.md#d-092)): 77 × 22.7 × 1.6 mm, four layers, on the Pi header through a Samtec SSW-120-01-T-D socket and two M2.5 × 11 mm standoffs. **Rev B routed and CAD fitted on `pcb-09-revB`, not released** ([D-098](../../decisions.md#d-098)): 89 × 22.7 × 1.6 mm overall, adding the D-096 button/OFF and INA226 service interface. The #2813, Pi-image and populated bench gates below still apply; do not order either revision yet.
+Pi-header board: 2 × RS-422 (SN65HVD31DR fitted, [D-122](../../decisions.md#d-122); designed around the pin-identical THVD1451), audio pass-through and the enclosure-fan switch `J9-4`. **Rev A designed** ([D-092](../../decisions.md#d-092)): 77 × 22.7 × 1.6 mm, four layers, on the Pi header through a Samtec SSW-120-01-T-D socket and two M2.5 × 11 mm standoffs. **Rev B under review correction on `main`, not released** ([D-098](../../decisions.md#d-098)): 89 × 22.7 × 1.6 mm overall, adding the D-096 button/OFF and INA226 service interface. The #2813, Pi-image and populated bench gates below still apply; do not order either revision yet.
 
 | | |
 |---|---|
@@ -30,7 +30,7 @@ Rev B selects J6 as a top-entry GH6 on the +X extension. CAD checks its mated pl
 
 ### Rev B routing study — 2026-11-08
 
-The [rev B schematic](design/pcb-09-c0-link-adapter.kicad_sch) adds J6 (GH6: **1 3V3, 2 SDA, 3 SCL, 4 GND, 5 BTN_SENSE, 6 PWR_OFF**), R7 10 kΩ button pull-up to Pi 3V3, R8 2.2 kΩ button series, C5 100 nF optional/DNP, R9 1 kΩ OFF series, R10 100 kΩ OFF pull-down, and R11/R12 4.7 kΩ pull-ups for the software I²C bus. GPIO12/13 terminate at header pins 32/33; draft SDA/SCL terminate at pins 36/37. The connector nets are on the 3.3 V side; pack voltage and load current are absent. The received #2813 measurements still gate final values and buffer choice.
+The [rev B schematic](design/pcb-09-c0-link-adapter.kicad_sch) adds J6 (GH6: **1 3V3, 2 SDA, 3 SCL, 4 GND, 5 BTN_SENSE, 6 PWR_OFF**), R7 10 kΩ button pull-up to Pi 3V3 (**DNP until an open-collector rear buffer is selected**), R8 2.2 kΩ button series, C5 100 nF optional/DNP, R9 1 kΩ OFF series, R10 100 kΩ OFF pull-down, and R11/R12 4.7 kΩ pull-ups for the software I²C bus. GPIO12/13 terminate at header pins 32/33; draft SDA/SCL terminate at pins 36/37. The connector nets are on the 3.3 V side; pack voltage and load current are absent. The received #2813 measurements still gate final values and buffer choice.
 
 | Header pin | Rev B schematic net | Destination | Layout status |
 |---|---|---|---|
@@ -38,8 +38,8 @@ The [rev B schematic](design/pcb-09-c0-link-adapter.kicad_sch) adds J6 (GH6: **1
 | 5 / GPIO3 | I2C1_SCL | TP2 only, unchanged from rev A | Rev A route retained in rev B |
 | 32 / GPIO12 | BTN_GPIO12 | R8 → BTN_SENSE at J6.5 | Routed in rev B; DRC 0/0/0 |
 | 33 / GPIO13 | OFF_GPIO13 | R9 → PWR_OFF at J6.6 | Routed in rev B; DRC 0/0/0 |
-| 36 / GPIO16 | I2C_GPIO_SDA | R11 pull-up and J6.2 | Routed in rev B; DRC 0/0/0 |
-| 37 / GPIO26 | I2C_GPIO_SCL | R12 pull-up and J6.3 | Routed in rev B; DRC 0/0/0 |
+| 36 / GPIO16 | I2C_GPIO_SDA | R11 pull-up → R14 220 Ω → J6.2 | Routed in rev B; DRC 0/0/0 |
+| 37 / GPIO26 | I2C_GPIO_SCL | R12 pull-up → R15 220 Ω → J6.3 | Routed in rev B; DRC 0/0/0 |
 
 The draft rev B allocation has **15 functional GPIO** (rev A's 11 plus GPIO12/13/16/26) and keeps GPIO2/3 reserved for I²C1 service pads. Layout and CAD fit validate GPIO16/26 and a top-entry GH6 at the +X extension; electrical acceptance is pending.
 
@@ -74,6 +74,7 @@ Read on 2026-10-31. RP-02 is read-only; build changes belong here and in [decisi
 | H | Raspberry Pi [40-pin header documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio) and its [pin diagram](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/images/GPIO-Pinout-Diagram-2.png) | All 40 physical positions, supply contacts, GPIO0/1 reservation; 3.3 V GPIO, no 5 V tolerance. The shared diagram's older peripheral labels are not the Pi 5 mux authority |
 | R | [RP1 peripherals datasheet](https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf), §3.1 Table 4, GPIO CTRL and PADS Table 21 | UART/I²S mux, NULL reset function, output disabled and input buffer disabled at reset |
 | P | Raspberry Pi engineer clarification, [Pi5 GPIO Reset Defaults](https://forums.raspberrypi.com/viewtopic.php?t=366826), 2024-03-04…06 | GPIO0–8 pull up; GPIO9–27 pull down. Table 21 only says “varies”; this clarification supplies the per-pin bias and corrects the initial “inputs” description |
+| T2 | TI [SN65HVD31, SLLS665M](https://www.ti.com/lit/ds/symlink/sn65hvd31.pdf) | Fitted part (D-122): same 8-pin full-duplex pinout, always enabled, 3.0–3.6 V supply, 5 Mbps, idle/open/short fail-safe |
 | T | TI [THVD1451, SLLSEY3E](https://www.ti.com/lit/ds/symlink/thvd1451.pdf), §§7.3, 7.5, 7.7, 9.1 | 3.0–5.5 V operation, logic thresholds, receiver swing, 3 mA maximum no-load current; always-enabled driver and receiver |
 | U | Official [uart0-pi5](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/uart0-pi5-overlay.dts), [uart2-pi5](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/uart2-pi5-overlay.dts), [rp1.dtsi](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm64/boot/dts/broadcom/rp1.dtsi) and [overlay reference](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/README) | UART pin groups and optional flow-control claims; default I²S group stops at GPIO21 |
 | F | Official [gpio-fan overlay](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/gpio-fan-overlay.dts) and [driver](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/drivers/hwmon/gpio-fan.c) | One active-high control pin; temperature and hysteresis parameters; probe preserves the observed GPIO level, shutdown drives off |
@@ -358,7 +359,7 @@ In the bay:
 - **3V3**: the In2 plane covers the bay. In the strip, AMP_SD's lane cuts In2 off, so 3V3 also rides In1's A lane to U1's via.
 - **GND**: In1 is solid except the two power tracks; F and B are GND pours with stitching vias.
 
-Totals: 142 segments, 27 vias, 4 pours, 3 rule areas.
+Current review-corrected totals: 227 segments, 46 vias, 4 pours, 3 rule areas. Historical lane details below must be read with the current generator.
 
 ## Checks and outputs (rev A, 2026-11-06)
 
@@ -441,3 +442,15 @@ Compared with the playbook and PCB-15, PCB-11, PCB-06, PCB-05 and PCB-10. Their 
   - Outputs: fab/revA and the board STEP.
   - Fit and integration: `check_pcb09_fit.py` 5/5; KiCad STEP installed in the final assembly with rebuilt plugs.
 - **2026-11-07:** [D-097](../../decisions.md#d-097) found the D-096 GPIO12/13 access gap. [D-098](../../decisions.md#d-098) selects rev B. TP5 already has 3V3, but TP1/TP2/TP5 are probe pads, not qualified wire terminations; rev B needs a supported six-net service interface. Schematic, layout, fab outputs and final-v1 CAD fit remain pending.
+
+## Review corrections — 2026-11-19
+
+The optional hardware-I²C swap was not selected: the existing GPIO16/26 software bus and GPIO12/13 button/OFF allocation remain. R13 100 Ω now separates Pi 3V3 from J6.1 (`+3V3_SERVICE`); R14/R15 220 Ω separate the SDA/SCL GPIO nets from J6.2/.3 (`SERVICE_SDA`/`SERVICE_SCL`). R11/R12 stay on the Pi side. These series parts limit current; they are not sustained pack-voltage protection. R7 and C5 are DNP in schematic, board, BOM and CPL. Fit R7 only after selecting and testing an open-collector button buffer; do not fit it blindly with a divider.
+
+The project socket footprint keeps its 1.0 mm drills and uses 1.5 mm pads (0.25 mm radial annulus). Service-bay tracks are 0.2 mm except the tight R12/SCL escape at 0.16 mm. The short local OFF connection uses In1 to avoid the new resistors; this is a scoped departure from D-098's earlier no-new-In1 routing restriction. Fresh parity DRC confirms all ground pads remain connected; no header-strip In1 signal route was added.
+
+Connector names, 3V3/5V/GND and board identification are printed. TP1/TP2 have top-side numbers and a bottom-side SDA/SCL legend because full-size text does not fit between the socket pads. TP4's isolated 5V-sense legend is on the underside. Review the assembly drawing and never identify the two GH6 plugs by size alone. The board remains on HOLD pending the existing physical acceptance gates.
+
+**R13 procurement rating:** choose a 100 Ω 0603 rated at least 0.25 W, with ≥0.14 W allowed after temperature derating at the measured enclosure temperature. A sustained ground short dissipates 3.3²/100 = 0.109 W (up to 0.137 W at 3.6 V and −5% resistance); an ordinary 0.1 W 0603 is insufficient for that fault. The grouped R5/R13 BOM line may use this higher-rated part for both. Confirm the actual MPN/rating at procurement.
+
+**P4.5 closeout (2026-11-21):** two unconstrained HEAD_TX bay segments widened from 0.16 to 0.2 mm. A production-rule trial widening the tight BASE_TX/BASE_RX band produced clearance errors; the 0.32 mm-pitch base/audio bands and the tight SCL escape retain 0.16 mm. Current board remains 227 segments / 46 vias. Hardware-I²C remapping is deliberately not selected; firmware/overlay qualification of the existing GPIO16/26 bus remains B07 in the [acceptance record](../fable5p2-hardware-acceptance.md).

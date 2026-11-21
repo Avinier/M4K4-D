@@ -1,29 +1,159 @@
 {
+  "inner_routed_segment_count": 0,
+  "branch_tracks": [
+    {
+      "net": "/+5V_C2",
+      "minimum_width_mm": 1.0,
+      "trunk_width_mm": 1.5,
+      "outer_layers_only": true,
+      "narrow_sections": [
+        {
+          "start": [
+            86.5,
+            134.0
+          ],
+          "end": [
+            90.0,
+            134.0
+          ],
+          "length_mm": 3.5
+        },
+        {
+          "start": [
+            100.7,
+            134.5
+          ],
+          "end": [
+            103.5,
+            134.5
+          ],
+          "length_mm": 2.799999999999997
+        }
+      ],
+      "trace_squares": 16.399831645537223,
+      "resistance_at60C_24_9um_ohm": 0.013139708454093102,
+      "power_vias": 2,
+      "via_barrel_resistance_at60C_ohm": 0.002032103351370258,
+      "trace_plus_via_resistance_at60C_24_9um_ohm": 0.01517181180546336,
+      "trace_plus_via_resistance_at60C_35um_ohm": 0.011380067365853636,
+      "qualification": "Display current K3 and loaded voltage checks remain open; excludes contacts and solder."
+    },
+    {
+      "net": "/GND_C2",
+      "minimum_width_mm": 1.5,
+      "trunk_width_mm": 1.5,
+      "outer_layers_only": true,
+      "narrow_sections": [],
+      "trace_squares": 10.57597402045262,
+      "resistance_at60C_24_9um_ohm": 0.008473575720188932,
+      "power_vias": 2,
+      "via_barrel_resistance_at60C_ohm": 0.002032103351370258,
+      "trace_plus_via_resistance_at60C_24_9um_ohm": 0.01050567907155919,
+      "trace_plus_via_resistance_at60C_35um_ohm": 0.008060447220876097,
+      "qualification": "Display current K3 and loaded voltage checks remain open; excludes contacts and solder."
+    },
+    {
+      "net": "/+5V_DISPLAY",
+      "minimum_width_mm": 1.0,
+      "trunk_width_mm": 1.5,
+      "outer_layers_only": true,
+      "narrow_sections": [
+        {
+          "start": [
+            103.5,
+            131.0
+          ],
+          "end": [
+            103.5,
+            137.5
+          ],
+          "length_mm": 6.5
+        }
+      ],
+      "trace_squares": 23.32930735378595,
+      "resistance_at60C_24_9um_ohm": 0.01869167340800687,
+      "power_vias": 1,
+      "via_barrel_resistance_at60C_ohm": 0.001016051675685129,
+      "trace_plus_via_resistance_at60C_24_9um_ohm": 0.019707725083692,
+      "trace_plus_via_resistance_at60C_35um_ohm": 0.014313842185952875,
+      "qualification": "Display current K3 and loaded voltage checks remain open; excludes contacts and solder."
+    },
+    {
+      "net": "/GND_DISPLAY",
+      "minimum_width_mm": 1.0,
+      "trunk_width_mm": 1.5,
+      "outer_layers_only": true,
+      "narrow_sections": [
+        {
+          "start": [
+            86.5,
+            134.0
+          ],
+          "end": [
+            86.5,
+            140.0
+          ],
+          "length_mm": 6.0
+        }
+      ],
+      "trace_squares": 18.852116395368018,
+      "resistance_at60C_24_9um_ohm": 0.015104503420019701,
+      "power_vias": 1,
+      "via_barrel_resistance_at60C_ohm": 0.001016051675685129,
+      "trace_plus_via_resistance_at60C_24_9um_ohm": 0.01612055509570483,
+      "trace_plus_via_resistance_at60C_35um_ohm": 0.011761826965927716,
+      "qualification": "Display current K3 and loaded voltage checks remain open; excludes contacts and solder."
+    }
+  ],
+  "loop_resistance_at60C_24_9um_ohm": {
+    "C2": 0.02567749087702255,
+    "display": 0.035828280179396835
+  },
+  "via_model": {
+    "length_mm": 1.6,
+    "plating_um": 20,
+    "qualification": "calculation scenario, not certified plating"
+  },
+  "yaw_loop_resistance_at60C_24_9um_ohm": 0.03477572576291329,
   "result": "PASS",
-  "board_sha256": "f486017c66df1a0e6c40fb971f82f515e5e2f684b5c1dba4866d417fe7ad6618",
+  "board_sha256": "ca7b6629b22155ea312db302b9723f86d0517b1b906b0cbcd3128e9aafde35a8",
   "head_power": [
     {
       "name": "HEAD_POSITIVE_FILL",
       "net": "/+6V3_HEAD_PR",
       "layer": "In1.Cu",
-      "filled_area_mm2": 664.7778130296552,
+      "filled_area_mm2": 677.344513957611,
       "solid_pad_connection": true,
-      "sheet_squares": 3.5317735028629955,
+      "sheet_squares": 2.0783907141283042,
       "grid_mm": 0.1,
       "scenarios": [
         {
           "copper_um": 35.0,
-          "resistance_at60C_ohm": 0.0020131238128321466,
-          "drop_at2_4A_V": 0.004831497150797151,
-          "joule_heat_at2_4A_W": 0.011595593161913163,
-          "approved_copper": true
+          "resistance_at60C_ohm": 0.0011846903080248881,
+          "drop_at2_4A_V": 0.0028432567392597313,
+          "joule_heat_at2_4A_W": 0.006823816174223355,
+          "nominal_1oz_scenario": true
+        },
+        {
+          "copper_um": 24.9,
+          "resistance_at60C_ohm": 0.0016652273405972323,
+          "drop_at2_4A_V": 0.003996545617433358,
+          "joule_heat_at2_4A_W": 0.009591709481840058,
+          "nominal_1oz_scenario": true
         },
         {
           "copper_um": 17.5,
-          "resistance_at60C_ohm": 0.004026247625664293,
-          "drop_at2_4A_V": 0.009662994301594303,
-          "joule_heat_at2_4A_W": 0.023191186323826326,
-          "approved_copper": false
+          "resistance_at60C_ohm": 0.0023693806160497762,
+          "drop_at2_4A_V": 0.005686513478519463,
+          "joule_heat_at2_4A_W": 0.01364763234844671,
+          "nominal_1oz_scenario": false
+        },
+        {
+          "copper_um": 11.4,
+          "resistance_at60C_ohm": 0.0036372070860413233,
+          "drop_at2_4A_V": 0.008729297006499175,
+          "joule_heat_at2_4A_W": 0.020950312815598022,
+          "nominal_1oz_scenario": false
         }
       ]
     },
@@ -31,32 +161,51 @@
       "name": "HEAD_RETURN_FILL",
       "net": "/GND_HEAD",
       "layer": "In2.Cu",
-      "filled_area_mm2": 670.8520391156393,
+      "filled_area_mm2": 676.2731703600219,
       "solid_pad_connection": true,
-      "sheet_squares": 4.751072384838071,
+      "sheet_squares": 1.8168713422414544,
       "grid_mm": 0.1,
       "scenarios": [
         {
           "copper_um": 35.0,
-          "resistance_at60C_ohm": 0.002708128634708137,
-          "drop_at2_4A_V": 0.006499508723299528,
-          "joule_heat_at2_4A_W": 0.015598820935918868,
-          "approved_copper": true
+          "resistance_at60C_ohm": 0.0010356233096356809,
+          "drop_at2_4A_V": 0.002485495943125634,
+          "joule_heat_at2_4A_W": 0.005965190263501521,
+          "nominal_1oz_scenario": true
+        },
+        {
+          "copper_um": 24.9,
+          "resistance_at60C_ohm": 0.0014556954151505553,
+          "drop_at2_4A_V": 0.0034936689963613325,
+          "joule_heat_at2_4A_W": 0.008384805591267199,
+          "nominal_1oz_scenario": true
         },
         {
           "copper_um": 17.5,
-          "resistance_at60C_ohm": 0.005416257269416274,
-          "drop_at2_4A_V": 0.012999017446599056,
-          "joule_heat_at2_4A_W": 0.031197641871837736,
-          "approved_copper": false
+          "resistance_at60C_ohm": 0.0020712466192713617,
+          "drop_at2_4A_V": 0.004970991886251268,
+          "joule_heat_at2_4A_W": 0.011930380527003043,
+          "nominal_1oz_scenario": false
+        },
+        {
+          "copper_um": 11.4,
+          "resistance_at60C_ohm": 0.003179545248881476,
+          "drop_at2_4A_V": 0.007630908597315542,
+          "joule_heat_at2_4A_W": 0.0183141806335573,
+          "nominal_1oz_scenario": false
         }
       ]
     }
   ],
   "yaw_supply_min_width_mm": 1.5,
-  "yaw_return_wide_segments": 8,
+  "yaw_return_wide_segments": 9,
   "yaw_return_width_mm": 1.5,
-  "minimum_finished_inner_copper_um": 35,
-  "half_copper_substitution_permitted": false,
-  "limitations": "Resistor sheet estimate only; no temperature prediction. Prototype load/temperature test and fab written stack-up acceptance remain required."
+  "preferred_nominal_inner_copper_um": 35,
+  "finished_thickness_scenarios_um": [
+    35,
+    24.9,
+    17.5,
+    11.4
+  ],
+  "limitations": "Resistor sheet estimate only; no temperature prediction. Prototype terminal-voltage test remains required. Calculation thicknesses do not certify the fab stack-up."
 }

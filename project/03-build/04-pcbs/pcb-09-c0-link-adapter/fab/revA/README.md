@@ -41,7 +41,7 @@ Exported 2026-11-06 from `../../design/pcb-09-c0-link-adapter.kicad_pcb` by `pyt
 | Ref | Part | Source |
 |---|---|---|
 | J1 | **Samtec SSW-120-01-T-D**, 2 × 20, 2.54 mm, 8.51 mm, tin | element14 (UK stock; an India source, D-066) |
-| U1, U2 | **THVD1451DR**, SOIC-8 | Mouser India (D-068); consign. Fallback MAX3490EESA+ (pin-compatible) |
+| U1, U2 | **SN65HVD31DR**, SOIC-8 ([D-122](../../../../decisions.md#d-122); THVD1451DR out of stock, same pinout) | Mouser India, ordered 2026-11-20; consign |
 | Q1 | AO3400A, SOT-23 | LCSC C20917 (basic part) |
 | D1 | 1N5819HW (Diodes 1N5819HW-7-F), SOD-123 | Check the variant and stock at stage 2; size against the measured fan current |
 | J2 | JST SM06B-GHS-TB, side entry | Fab stock |

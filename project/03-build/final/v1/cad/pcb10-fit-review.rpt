@@ -1,0 +1,14 @@
+... droid built: 34 carrier parts, 73 others near the board (69 s)
+... board STEP: core 1.516 mm and 73 parts (72 s)
+... 4. (73 s)
+INFO  reserves near the board: ESP32-S3-DevKitC-1_v1_1 0.00 to C3_DEVKITC_USB_SERVICE_CORRIDOR_KEEP_OUT; JST_GH_BM04B-GHS-TBT_1x04-1MP_P1_25mm_Vertical 0.00 to C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE; JST_GH_BM04B-GHS-TBT_1x04-1MP_P1_25mm_Vertical 0.00 to C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE; JST_GH_BM04B-GHS-TBT_1x04-1MP_P1_25mm_Vertical 0.00 to C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE
+... 5. (116 s)
+... 7. (327 s)
+PASS  board on the CAD board: core X -14.00..56.00, Z 76.00..125.50 (offset 0.000); F face Y -56.800; area 3383.8 + 55.7 of holes against the CAD's 3439.5 mm2 (notched)
+PASS  DevKitC on the CAD DevKitC: X -16.49..52.65, Z 97.65..123.05 (offset 0.000), top Y -49.40, +0.043 above the CAD's (KiCad's part offset); pin tails to Y -59.86
+PASS  connectors on the CAD headers: J10-2 +0.00/-0.00, top +0.04; J10-7 -0.00/-0.00, top +0.04; J10-5 +0.00/-0.00, top +0.04; J10-3 -0.00/-0.00, top +0.04; J10-12 +0.00/-0.00, top +0.04; J10-6 +0.00/-0.00, top +0.04; J10-4 +0.00/-0.00, top +0.04; J10-8 +0.00/-0.00, top +0.04; J10-10 +0.00/-0.00, top +0.04; J10-1 +0.00/+0.00, top +0.04
+PASS  parts under the DevKitC <= 2.0 mm: 49 parts; tallest SOT-23-6 1.45 max (model 1.59), SOT-23-5 1.45 max (model 1.59), C_0805_2012Metric 1.45 max (model 1.29), SOT-23 1.45 max (model 1.24); nearest model to the DevKitC 0.56 mm (its underside 2.5 mm up)
+PASS  parts clear of the droid: pcb-10-c3-carrier_PCB 0.50 to BODY_FRAME_MAIN_PRINT; pcb-10-c3-carrier_PCB 0.53 to DRV8833_RIGHT_J1_TERMINAL_BLOCK; ESP32-S3-DevKitC-1_v1_1 1.54 to BODY_FRAME_MAIN_PRINT; JST_GH_BM05B-GHS-TBT_1x05-1MP_P1_25mm_Vertical 1.74 to DRV8833_RIGHT_J1_TERMINAL_BLOCK
+PASS  behind the board: ESP32-S3-DevKitC-1_v1_1 to Y -59.86: 3.90 to BODY_FRAME_MAIN_PRINT; Molex_Micro-Fit_3_0_43650-0200_full_tails to Y -60.06: 6.10 to BODY_FRAME_MAIN_PRINT; PinHeader_1x02_P2_00mm_Vertical to Y -59.56: 12.71 to BODY_SHELL
+PASS  install: approach and slide: slide clear; approach clear to 2.5 mm out, then ESP32-S3-DevKitC-1_v1_1/BODY_FRAME_MAIN_PRINT
+PASS

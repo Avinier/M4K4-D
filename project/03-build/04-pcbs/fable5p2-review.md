@@ -1,3 +1,5 @@
+> Execution started 2026-11-18. Historical findings below are preserved. See [execution log](fable5p2-execution.md) for implemented changes, verification and items still open. No board is released for ordering.
+
 # PCB-08 rev B — design review (Fable 5.2, 2026-11-17)
 
 Review of [pcb-08-yaw-junction](pcb-08-yaw-junction/README.md) rev B as saved at commit `c9d567dc` (board file SHA-256 `f486017c…ad6618`). Nothing in the board folder was changed; all work was done on a scratch copy.

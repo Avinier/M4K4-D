@@ -1693,7 +1693,7 @@
 				)
 			)
 		)
-		(property "Value" "THVD1451DR"
+		(property "Value" "SN65HVD31DR"
 			(at 0 3.2 0)
 			(layer "F.Fab")
 			(uuid "88ea480a-e5a2-5989-8c78-37e6e3ee14bf")

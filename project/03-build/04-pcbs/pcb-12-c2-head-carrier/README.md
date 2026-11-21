@@ -22,7 +22,9 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 | 2. Procure | Waits for the gates in [fab/revA](fab/revA/README.md#before-ordering) (D-064 batch) | Do not order fab/revA yet | — |
 | 3. Integrate | Rev A STEP installed in final CAD (`pcb_integration.py`, integration PASS) | Physical acceptance open | 2026-11-10 |
 
-## Inputs
+## Historical inputs (2026-11-06–10; FFC route superseded by D-107)
+
+The FFC/PCB-14 descriptions in this section are historical. Build and order against the current W47 interface below.
 
 **[D-093](../../decisions.md#d-093) scope (2026-11-06).** Minimal safety: **no TPS3436 watchdog, no `ARM_REQ` output, no `C2_READY_H/L` pair** (PCB-03 and its permit chain are gone). The bought Waveshare ESP32 Servo Driver was checked and **does not fit** the head's C2 bay: it is 65 × 30 mm against the 18 × 23.5 mm vertical board envelope, and it carries a plain ESP32, not the S3 ([D-094](../../decisions.md#d-094)). So this carrier is designed. A custom carrier keeps the servo bus half-duplex interface, the RS-422 head link (J9-1 order per D-092) and the display link.
 
@@ -32,7 +34,7 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 
 ## Design (rev A, 2026-11-10)
 
-**Scope ([D-102](../../decisions.md#d-102), builder).** PCB-12 carries signals only. The W42/W43 head FFCs end at a separate FFC-to-wire break in the pitch frame, a head-harness item still to be designed or bought. That break feeds servo power to the two servos and display power to D1, and sends the rest to PCB-12 on wires. The head FFC conductor-1 rule (above) applies at that break.
+**Current scope (D-107).** PCB-12 carries signals and C2 power. W47's Micro-Fit power bundle branches locally to the servos, C2 and D1; its GH6 signal bundle feeds the J1 head-link map. J2 receives the head-local servo-reference/data branch and J3 is the display RS-485 link only. No W42/W43 FFC break or PCB-14/16 is built.
 
 **Envelope, measured in the head CAD.** The C2 tray held only the bare Zero, with no carrier room. A voxel survey of the roll frame found the space below and beside the tray free. PCB-12 is one 0.8 mm board in the tray's front-wall plane, head-local **X −25.0…−24.2, Y −44…−14, Z 8…51.5** (30 × 43.5 mm):
 - The Zero solders by its castellations onto the rear face at its old seat. USB-C stays up and BOOT/RESET stay reachable from the rear.
@@ -62,7 +64,7 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
   | 9 | SERVO_DIR |
 
   GPIO3 (strapping) and pads 13–18 (GPIO13/RX/TX, order disputed; GPIO10–12) are unused. The land pattern is [`Waveshare_ESP32-S3-Zero_Castellated`](../lib/generate_esp32s3_zero.py): 2 × 9 at 2.54 mm, rows 15.24 mm apart, pads 3.0 × 1.5 mm across the castellated edges, antenna keep-out on both layers, bottom pads not landed.
-- **U2 THVD1451** head link, as PCB-09's. It receives C0TX (R2, 120 Ω, here) and drives C2TX; R3 4.7 kΩ holds LINK_TX idle high.
+- **U2 SN65HVD31DR** ([D-122](../../decisions.md#d-122); designed around the pin-identical THVD1451) head link, as PCB-09's. It receives C0TX (R2, 120 Ω, here) and drives C2TX; R3 4.7 kΩ holds LINK_TX idle high.
 - **U3 SN74LVC1G126 / U4 SN74LVC1G125**, the one-wire servo bus. SERVO_DIR high transmits through U3 and R4 (47 Ω); low receives through U4. R6 10 kΩ holds receive at boot, and R5 10 kΩ is the bus's only pull-up, to 3.3 V. LVC inputs and disabled outputs tolerate 5.5 V, with Ioff (feetech-link-contract).
 - **U5 THVD1450** display RS-485, half duplex. DE and /RE are tied, with R9 10 kΩ holding receive. There is no termination: the fail-safe receiver covers a short 115 200-baud run. The schematic symbol is LTC2850xS8 (same pinout), because the nested derived THVD1450D symbol fails ERC's library match.
 - **Grounds (D-100):** R1 (`GND_SIG`), R7 (`GND_HEAD_REF`) and R10 (`GND_DISPLAY`) are 0 Ω links to C2 logic ground, so any one can become a ferrite at the bench. TP1 is a GND bench pad.
@@ -108,3 +110,9 @@ Record dated entries: decisions raised, revisions, orders, bench results.
 ## D-107 interface replacement — current
 
 W47 replaces every W42/W43/PCB14/PCB16 reference above. PCB12 rev A electrical files are unchanged: GH7 J1 receives W47 signal pair order plus C2 5V/return; GH2 J2 receives GND_HEAD_REF and SERVO_DATA. [Independent exported-netlist audit](../pcb-08-yaw-junction/design/w47-interface-audit.json) checks the complete mapping and R1/R7/R10 ground bonds. K2 (PCB11 LED driver), K3 (D1 power inlet) and received servo pin order remain open. GH body geometry now follows JST eGH 7.3mm mated stack (+0.1 allowance), with explicit wire bends in D107 instead of the former 9mm bend box. See the current [fit report](../../final/v1/cad/check_pcb12_fit-report.json) and [D107 evidence](../../final/v1/d107-execution.md).
+
+## Review actions — 2026-11-19
+
+K2's design candidate is **D1 J6 Sensor AD → PCB-11**, owned by D1 firmware (GPIO6/RMT), with +3V3 and GND from the same header. No C2 GPIO or PCB-12 landing is added. The official D1 schematic supports this pin map, but received header identity, GPIO availability and loaded 3.3 V remain acceptance gates. K3's documented candidate is D1 **Type_C1**: VBUS contacts receive +5V_DISPLAY and GND contacts receive GND_DISPLAY through a power-only USB-C pigtail. The battery connector J5 is VBAT and must not receive this 5 V feed. See [head wiring and acceptance](../head-review-wiring.md), including the remaining current measurement.
+
+R7 population is **not released**. Its saved 0 Ω assembly data is historical draft data, not authorization to order it. Compare 0 Ω and 10 Ω using the documented return-path sensitivity calculation, then measure J2.1 current and servo-bus levels before selecting population. Include R1/R10 and every return path; a ferrite does not stop DC sharing.

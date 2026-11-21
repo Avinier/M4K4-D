@@ -1,7 +1,7 @@
 {
  "script": "check_d107_functional",
- "passed": 9,
- "total": 9,
+ "passed": 10,
+ "total": 10,
  "rows": [
   {
    "check": "broad_hanger_and_two_real_frame_roots",
@@ -15,7 +15,7 @@
    "rear_crossrail_tie_volume_mm3": 96.0,
    "hanger_nominal_section_mm": [
     9.6,
-    18.0
+    17.5
    ],
    "note": "actual overlap with UNEDITED frame; extra upper tie is not credited in the stress screen"
   },
@@ -45,13 +45,26 @@
    "proof100N_MPa": 13.793
   },
   {
-   "check": "rear_beam_connector_force_screen",
+   "check": "rear_beam_full_connector_force_screen",
    "ok": true,
-   "measured_section_mm2": 23.5,
+   "measured_section_mm2": 32.0,
+   "section_modulus_mm3": 53.3333,
    "force_N": 50.0,
-   "axial_plus_bending_MPa": 9.5319,
-   "factor_to_assumed_material": 2.0982,
-   "proof100N_MPa": 19.0638
+   "axial_plus_bending_MPa": 7.0,
+   "factor_to_assumed_material": 2.8571,
+   "proof100N_MPa": 14.0,
+   "note": "D-119 3.2mm beam; local FFC slot leaves 2mm roof and 6.6mm lower web"
+  },
+  {
+   "check": "rear_beam_FFC_passage_connector_force_screen",
+   "ok": true,
+   "measured_section_mm2": 27.52,
+   "section_modulus_mm3": 44.3541,
+   "force_N": 50.0,
+   "axial_plus_bending_MPa": 8.7772,
+   "factor_to_assumed_material": 2.2786,
+   "proof100N_MPa": 17.5544,
+   "note": "D-119 3.2mm beam; local FFC slot leaves 2mm roof and 6.6mm lower web"
   },
   {
    "check": "board_edge_stop_bearing_screen",
@@ -69,9 +82,9 @@
     "X+": 3.9015,
     "X-": 3.9015,
     "Y+": 9.5243,
-    "Y-": 36.414,
+    "Y-": 30.294,
     "Z+": 6.2063,
-    "Z-": 80.7126
+    "Z-": 111.7015
    },
    "note": "keeper fitted; service path deliberately releases the keeper first; not a pull-out strength test"
   },

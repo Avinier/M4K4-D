@@ -128,13 +128,13 @@ if __name__ == "__main__":
             35:"LRCLK",36:"I2C_GPIO_SDA",37:"I2C_GPIO_SCL",38:"SDI0",40:"SDO0"}
     gpio.update({n:"GND" for n in (6,9,14,20,25,30,34,39)})
     add("J1", "Connector_Generic:Conn_02x20_Odd_Even", "SSW-120-01-T-D",
-        "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical", 55.88, 76.2,
+        "pcb09:PinSocket_2x20_P2.54mm_Vertical_1.5mmPads", 55.88, 76.2,
         {str(n):v for n,v in gpio.items()})
     for index, role, y in [(1,"HEAD",76.2),(2,"BASE",147.32)]:
         other = "C2" if role == "HEAD" else "C3"
         pn = {"1":"+3V3_PI","2":role+"_RX","3":role+"_TX","4":"GND",
               "5":role+"_C0TX_P","6":role+"_C0TX_N","7":role+"_"+other+"TX_N","8":role+"_"+other+"TX_P"}
-        add(f"U{index}","Interface_UART:THVD1451D","THVD1451DR","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",147.32,y,pn)
+        add(f"U{index}","Interface_UART:THVD1451D","SN65HVD31DR","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",147.32,y,pn)
         add(f"J{index+1}","Connector_Generic:Conn_01x06",f"J9-{index}_{role}",
             "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal" if index == 1 else
             "Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical",228.6,y,
@@ -154,19 +154,22 @@ if __name__ == "__main__":
     add("D1","Device:D_Schottky","1N5819HW","Diode_SMD:D_SOD-123",345.44,187.96,{"1":"+5V_PI","2":"FAN_SW"})
     add("C3","Device:C","10u_10V","Capacitor_SMD:C_0805_2012Metric",345.44,218.44,{"1":"+5V_PI","2":"GND"})
     add("C4","Device:C","100n",CFP,375.92,218.44,{"1":"+5V_PI","2":"GND"})
-    # Rear-bay service interface. The button buffer at the rear is open-drain;
-    # only the Pi's 3.3 V rail biases BTN_SENSE. C5 is DNP by default.
+    # Rear-bay buffer is unresolved. Fit R7 only for an open-collector buffer.
+    # R7 and C5 are DNP by default.
     add("J6","Connector_Generic:Conn_01x06","REAR_SERVICE_W40_W44",
         "Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical",431.8,76.2,
-        {"1":"+3V3_PI","2":"I2C_GPIO_SDA","3":"I2C_GPIO_SCL","4":"GND",
+        {"1":"+3V3_SERVICE","2":"SERVICE_SDA","3":"SERVICE_SCL","4":"GND",
          "5":"BTN_SENSE","6":"PWR_OFF"})
-    add("R7","Device:R","10k",RFP,411.48,121.92,{"1":"+3V3_PI","2":"BTN_SENSE"})
+    add("R7","Device:R","10k",RFP,411.48,121.92,{"1":"+3V3_PI","2":"BTN_SENSE"},dnp=True)
     add("R8","Device:R","2.2k",RFP,411.48,147.32,{"1":"BTN_SENSE","2":"BTN_GPIO12"})
     add("C5","Device:C","100n",CFP,452.12,147.32,{"1":"BTN_GPIO12","2":"GND"},dnp=True)
     add("R9","Device:R","1k",RFP,411.48,177.8,{"1":"OFF_GPIO13","2":"PWR_OFF"})
     add("R10","Device:R","100k",RFP,452.12,177.8,{"1":"PWR_OFF","2":"GND"})
     add("R11","Device:R","4.7k",RFP,431.8,218.44,{"1":"+3V3_PI","2":"I2C_GPIO_SDA"})
     add("R12","Device:R","4.7k",RFP,472.44,218.44,{"1":"+3V3_PI","2":"I2C_GPIO_SCL"})
+    add("R13","Device:R","100",RFP,411.48,254,{"1":"+3V3_PI","2":"+3V3_SERVICE"})
+    add("R14","Device:R","220",RFP,452.12,254,{"1":"I2C_GPIO_SDA","2":"SERVICE_SDA"})
+    add("R15","Device:R","220",RFP,492.76,254,{"1":"I2C_GPIO_SCL","2":"SERVICE_SCL"})
     for n,net in enumerate(["I2C1_SDA","I2C1_SCL","GND","5V_SENSE_TP_ONLY","+3V3_PI","+5V_PI"],1):
         add(f"TP{n}","Connector:TestPoint",net,"TestPoint:TestPoint_Pad_D1.0mm",50.8+40.64*(n-1),243.84,{"1":net},False)
     for n,net in enumerate(["+3V3_PI","+5V_PI","GND"],1):

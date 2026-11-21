@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.99.0-5923-gde08734017"
     },
-    "CreationDate": "2026-11-14T12:11:23+05:30"
+    "CreationDate": "2026-11-21T12:52:09+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -34,7 +34,6 @@
       "PadToPad": 0.16,
       "PadToTrack": 0.16,
       "TrackToTrack": 0.16,
-      "MinLineWidth": 0.5,
       "TrackToRegion": 0.16,
       "RegionToRegion": 0.16
     }

@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "old_step_sha256": "fdcddc3d1832d268ccec50ad676a8486a95d398e4232ccf0ff011e24efd584bf",
+  "new_step_sha256": "c09775ddfd509643c4ef458580b0c81148bcc3f73a7ebab48b1f43d30526a12e",
+  "checks": {
+    "component_geometry_index_identical": true,
+    "occurrences_and_transforms_identical": true,
+    "kicad_footprint_placement_pads_nets_unchanged": true,
+    "kicad_board_outline_unchanged": true
+  },
+  "scope": "Fresh imported STEP inspection components and occurrence transforms. Two imported display colours differ; mechanical geometry, outline and component positions are unchanged. Copper traces and vias are checked in KiCad, not represented by this mechanical STEP export.",
+  "prior_exported_assembly_check": "project/03-build/final/v1/cad/pcb-integration-report.json",
+  "geometry_index_sha256": "523f226a61bdfdbe2735e41af3a5a8de928b90c297c7584ecc362aa2a1fe7ac3"
+}

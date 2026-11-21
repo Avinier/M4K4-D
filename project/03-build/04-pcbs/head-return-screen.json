@@ -1,0 +1,104 @@
+{
+  "status": "SENSITIVITY_ONLY_NOT_QUALIFIED",
+  "cases": [
+    {
+      "contact_ohm": 0.005,
+      "reference_length_m": 0.05,
+      "r7_ohm": 0,
+      "reference_current_A": 0.9720921312773086,
+      "r7_drop_V": 0.0,
+      "r7_loss_W": 0.0
+    },
+    {
+      "contact_ohm": 0.005,
+      "reference_length_m": 0.05,
+      "r7_ohm": 10,
+      "reference_current_A": 0.006804040262053831,
+      "r7_drop_V": 0.06804040262053832,
+      "r7_loss_W": 0.0004629496388764956
+    },
+    {
+      "contact_ohm": 0.005,
+      "reference_length_m": 0.1,
+      "r7_ohm": 0,
+      "reference_current_A": 0.8444960583781584,
+      "r7_drop_V": 0.0,
+      "r7_loss_W": 0.0
+    },
+    {
+      "contact_ohm": 0.005,
+      "reference_length_m": 0.1,
+      "r7_ohm": 10,
+      "reference_current_A": 0.006796852280406393,
+      "r7_drop_V": 0.06796852280406393,
+      "r7_loss_W": 0.00046197200921665587
+    },
+    {
+      "contact_ohm": 0.005,
+      "reference_length_m": 0.15,
+      "r7_ohm": 0,
+      "reference_current_A": 0.7465097562439454,
+      "r7_drop_V": 0.0,
+      "r7_loss_W": 0.0
+    },
+    {
+      "contact_ohm": 0.005,
+      "reference_length_m": 0.15,
+      "r7_ohm": 10,
+      "reference_current_A": 0.006789679469908217,
+      "r7_drop_V": 0.06789679469908218,
+      "r7_loss_W": 0.00046099747304093134
+    },
+    {
+      "contact_ohm": 0.01,
+      "reference_length_m": 0.05,
+      "r7_ohm": 0,
+      "reference_current_A": 0.985213552326804,
+      "r7_drop_V": 0.0,
+      "r7_loss_W": 0.0
+    },
+    {
+      "contact_ohm": 0.01,
+      "reference_length_m": 0.05,
+      "r7_ohm": 10,
+      "reference_current_A": 0.009165924113510299,
+      "r7_drop_V": 0.09165924113510299,
+      "r7_loss_W": 0.0008401416485462956
+    },
+    {
+      "contact_ohm": 0.01,
+      "reference_length_m": 0.1,
+      "r7_ohm": 0,
+      "reference_current_A": 0.8848628693657992,
+      "r7_drop_V": 0.0,
+      "r7_loss_W": 0.0
+    },
+    {
+      "contact_ohm": 0.01,
+      "reference_length_m": 0.1,
+      "r7_ohm": 10,
+      "reference_current_A": 0.0091562634152134,
+      "r7_drop_V": 0.091562634152134,
+      "r7_loss_W": 0.0008383715972877535
+    },
+    {
+      "contact_ohm": 0.01,
+      "reference_length_m": 0.15,
+      "r7_ohm": 0,
+      "reference_current_A": 0.8030652286723858,
+      "r7_drop_V": 0.0,
+      "r7_loss_W": 0.0
+    },
+    {
+      "contact_ohm": 0.01,
+      "reference_length_m": 0.15,
+      "r7_ohm": 10,
+      "reference_current_A": 0.009146623059835997,
+      "r7_drop_V": 0.09146623059835997,
+      "r7_loss_W": 0.0008366071339872361
+    }
+  ],
+  "assumptions": "350 mm W47 conductors; copper at 20 C; two assumed contacts per path; R1/R10 zero ohms; local reference branch 50\u2013150 mm.",
+  "omitted": "W24/yaw and other external parallel returns, actual crimp/contact resistance, thermal rise, dynamic bus behaviour.",
+  "release": "Measure actual branch lengths, J2.1 current and bus levels before selecting R7 population."
+}

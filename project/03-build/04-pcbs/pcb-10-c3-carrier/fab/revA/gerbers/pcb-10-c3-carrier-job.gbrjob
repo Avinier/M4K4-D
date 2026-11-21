@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.99.0-5923-gde08734017"
     },
-    "CreationDate": "2026-10-28T19:41:47+05:30"
+    "CreationDate": "2026-11-20T21:27:38+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -66,8 +66,18 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "pcb-10-c3-carrier-B_Paste.gbp",
+      "FileFunction": "SolderPaste,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "pcb-10-c3-carrier-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcb-10-c3-carrier-B_Silkscreen.gbo",
+      "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {

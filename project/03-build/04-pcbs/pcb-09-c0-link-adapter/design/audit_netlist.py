@@ -28,7 +28,11 @@ def main():
     checks = {
         "manifest_matches_export": not errors,
         "j6_pin_order": [at("J6", pin) for pin in range(1, 7)] ==
-            ["+3V3_PI", "I2C_GPIO_SDA", "I2C_GPIO_SCL", "GND", "BTN_SENSE", "PWR_OFF"],
+            ["+3V3_SERVICE", "SERVICE_SDA", "SERVICE_SCL", "GND", "BTN_SENSE", "PWR_OFF"],
+        "service_series_paths": all(at(ref,1)==source and at(ref,2)==at("J6",pin)
+            for ref,source,pin in (("R13","+3V3_PI",1),("R14","I2C_GPIO_SDA",2),("R15","I2C_GPIO_SCL",3))),
+        "i2c_pullups_pi_side": at("R11",2)==at("R14",1) and at("R12",2)==at("R15",1),
+        "button_pullup_dnp": manifest["R7"]["dnp"] is True,
         "local_bus_header": at("J1", 36) == "I2C_GPIO_SDA" and at("J1", 37) == "I2C_GPIO_SCL",
         "button_off_header": at("J1", 32) == "BTN_GPIO12" and at("J1", 33) == "OFF_GPIO13",
         "i2c1_stays_on_test_pads": at("J1", 3) == at("TP1", 1) == "I2C1_SDA"

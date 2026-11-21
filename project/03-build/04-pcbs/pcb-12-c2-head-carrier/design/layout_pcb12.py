@@ -322,7 +322,7 @@ def set_origin(b):
 
 
 MPN = {
-    "U1": ("ESP32-S3-Zero (SKU 25081, without header)", "Waveshare"), "U2": ("THVD1451DR", "TI"),
+    "U1": ("ESP32-S3-Zero (SKU 25081, without header)", "Waveshare"), "U2": ("SN65HVD31DR", "TI"),
     "U5": ("THVD1450DR", "TI"), "U3": ("SN74LVC1G126DBVR", "TI"), "U4": ("SN74LVC1G125DBVR", "TI"),
     "J1": ("BM07B-GHS-TBT(LF)(SN)(N)", "JST"), "J2": ("BM02B-GHS-TBT(LF)(SN)(N)", "JST"),
     "J3": ("BM03B-GHS-TBT(LF)(SN)(N)", "JST"), "C1": ("CL21A106KPFNNNE", "Samsung"),
@@ -333,7 +333,7 @@ MPN = {
 }
 
 
-def export():
+def export(include_step=True):
     """Fab outputs and the board STEP, with PCB-08/14's conventions."""
     import csv
     import shutil
@@ -377,8 +377,9 @@ def export():
             if f.suffix != ".pdf":
                 z.write(f, f.name)
     STEP.parent.mkdir(parents=True, exist_ok=True)
-    run("pcb", "export", "step", "--subst-models", "--force", "--user-origin", "0x0mm", "-o", str(STEP))
-    print("exported", FAB, STEP)
+    if include_step:
+        run("pcb", "export", "step", "--subst-models", "--force", "--user-origin", "0x0mm", "-o", str(STEP))
+    print("exported", FAB, STEP if include_step else "(STEP unchanged; value-only export)")
 
 
 def main():

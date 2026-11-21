@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-12-c2-head-carrier/design/pcb-12-c2-head-carrier.kicad_sch")
-		(date "2026-11-10T01:53:22")
+		(date "2026-11-20T21:27:40")
 		(tool "Eeschema 10.99.0-5923-gde08734017")
 		(sheet
 			(number "1")
@@ -1094,7 +1094,7 @@
 		)
 		(comp
 			(ref "U2")
-			(value "THVD1451DR")
+			(value "SN65HVD31DR")
 			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
 			(fields
 				(field

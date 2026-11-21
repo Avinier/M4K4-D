@@ -251,8 +251,8 @@ None of these blocks PCB-08 rev B or the CAD work.
 | # | Question | Recommendation |
 |---|---|---|
 | K1 | Camera link kit | **Decided 2026-11-13: B0091.** U6248's receiver has no home as shipped |
-| K2 | Who drives the PCB-11 status LED (§11.5) | A spare C2 pad on PCB-12, decided before PCB-12 is ordered |
-| K3 | D1's power input (§11.5) | Read it off the received display or its schematic |
+| K2 | Who drives the PCB-11 status LED (§11.5) | D1 J6 Sensor AD / GPIO6 candidate selected by review correction; received header, firmware ownership and 3.3 V load checks remain open |
+| K3 | D1's power input (§11.5) | Official schematic: Type_C1 VBUS/GND power-only pigtail; received connector and 5 V current still to verify |
 | Q4 | `SERVO_DATA` joined in the head or at the servo | In the head: three wires cross the roll joint instead of five |
 | Q5 | Rotor drum: leave, deburr or sleeve | Sleeve the core with a smooth printed liner |
 | Q6 | Ballast: keep copper or return to steel | Decide from the mass check; keep copper if the margin is under 3 % |
@@ -514,7 +514,7 @@ Body end on PCB-08 rev B (new `J8-9` Micro-Fit 3.0 2 × 3 for power, new `J8-10`
 `J8-9` mirrors `J8-1`, so PCB-08 rev B is a straight pass-through for power. `J8-10`'s order follows `J8-4` plus `SERVO_DATA`. Three wires (1, 4, 12) cross the roll joint to the servos on the pitch frame.
 
 **Gaps found, outside the bundle:**
-- **PCB-11 status LED has no driver.** Its pads take +3V3, GND and DIN, but PCB-12 rev A assigns no GPIO to it (its table uses GPIO 1, 2, 4–9 only). Either a spare C2 pad or D1 must drive it; a head-internal wire.
+- **PCB-11 driver candidate (review, 2026-11-19).** D1 J6 supplies 3V3/GND/GPIO6 to P1/P2/P3, with D1 firmware owning RMT. Verify the received header, pin availability and loaded supply before closing K2; PCB-12 remains unchanged.
 - **D1's power input** (connector or pads on the Waveshare ESP32-S3-LCD-4.3) is not recorded anywhere in the build folder.
 - **Servo plug pin order** is assumed from `J8-8`; verify on the received servos.
 

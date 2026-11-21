@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "result": "PASS",
+  "checks": {
+    "R1_100ohm_ERJP06J101V_in_fab_BOM": true,
+    "TP1_TP2_1_5mm": true,
+    "TP2_inward_0_2mm": true,
+    "D122_four_part_MPNs_retained": true,
+    "mechanical_components_and_placements_unchanged": true,
+    "pcb-08-yaw-junction_DRC_no_errors_unconnected_parity": true,
+    "pcb-08-yaw-junction_ERC_clean": true,
+    "pcb-09-c0-link-adapter_DRC_no_errors_unconnected_parity": true,
+    "pcb-09-c0-link-adapter_ERC_clean": true,
+    "CAD_38_valid_occurrences": true,
+    "R1_position_export_value_100": true
+  },
+  "old_step_sha256": "c09775ddfd509643c4ef458580b0c81148bcc3f73a7ebab48b1f43d30526a12e",
+  "new_step_sha256": "d76579b7ee004ed15ac0010c9790833a5aef977728dfbcf2d758f7b0d025b0e4",
+  "board_sha256": "ca7b6629b22155ea312db302b9723f86d0517b1b906b0cbcd3128e9aafde35a8",
+  "scope": "CAD component index and occurrence transforms match the pre-closeout STEP; excludes display colours. Probe copper and R1 value checked separately. No physical acceptance implied."
+}

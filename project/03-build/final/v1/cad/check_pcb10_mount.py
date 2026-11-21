@@ -11,6 +11,7 @@ and screws are not on the module while it goes in. The vendor Pi and cooler are 
 """
 
 import importlib.util
+import sys
 from pathlib import Path
 
 from build123d import Axis, Box, Compound, Cylinder, Location, Shape
@@ -24,6 +25,7 @@ import body_v1_model as B
 
 spec = importlib.util.spec_from_file_location("makad_v1_entry", Path(__file__).resolve().with_name("makad-v1.step.py"))
 entry = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = entry
 spec.loader.exec_module(entry)
 MNT = entry.PCB10_MOUNT
 

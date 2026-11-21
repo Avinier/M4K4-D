@@ -11,7 +11,7 @@ STEP=HERE.parent/"cad/pcb-08-yaw-junction-revB.step"
 LAYERS="F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 MPN={"J1":("43045-0621","Molex"),"J3":("43045-0621","Molex"),
      "J2":("BM06B-GHS-TBT","JST"),"J4":("BM06B-GHS-TBT","JST"),
-     "J5":("22-03-5035","Molex"),"R1":("RC0805JR-070RL","Yageo")}
+     "J5":("22-03-5035","Molex"),"R1":("ERJP06J101V","Panasonic")}
 def export():
     """Fab outputs and the board STEP, with PCB-09's conventions (layout_pcb09.export)."""
     import csv

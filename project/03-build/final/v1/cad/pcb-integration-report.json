@@ -30,9 +30,10 @@
     {
       "board": 9,
       "instance": "MAIN",
-      "components": 26,
+      "components": 28,
       "dnp_omitted": [
-        "C5"
+        "C5",
+        "R7"
       ],
       "core_bbox": [
         -11.0,
@@ -47,8 +48,9 @@
     {
       "board": 10,
       "instance": "MAIN",
-      "components": 67,
+      "components": 66,
       "dnp_omitted": [
+        "J12",
         "R18",
         "R19",
         "R24",
@@ -110,9 +112,39 @@
         35.0
       ],
       "transform_bbox_error_mm": 1.4210854715202004e-14
+    },
+    {
+      "board": 17,
+      "instance": "BM",
+      "components": 1,
+      "dnp_omitted": [],
+      "core_bbox": [
+        41.0,
+        15.0,
+        54.2,
+        47.0,
+        24.0,
+        54.910000000000004
+      ],
+      "transform_bbox_error_mm": 0.0
+    },
+    {
+      "board": 17,
+      "instance": "BMINUS_BPLUS",
+      "components": 2,
+      "dnp_omitted": [],
+      "core_bbox": [
+        39.3,
+        -24.0,
+        54.2,
+        48.8,
+        -14.0,
+        54.910000000000004
+      ],
+      "transform_bbox_error_mm": 0.0
     }
   ],
-  "board_count": 6,
+  "board_count": 8,
   "cross_board_neighbours": [],
   "cross_board_collisions": [],
   "static_interferences": [],
@@ -198,303 +230,318 @@
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_00__J6",
+      "part": "PCB09_MAIN_00__R14",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_00__J6",
+      "part": "PCB09_MAIN_00__R14",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_01__J5",
+      "part": "PCB09_MAIN_01__J6",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_01__J5",
+      "part": "PCB09_MAIN_01__J6",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_02__U1",
+      "part": "PCB09_MAIN_02__R13",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_02__U1",
+      "part": "PCB09_MAIN_02__R13",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_03__J2",
+      "part": "PCB09_MAIN_03__R15",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_03__J2",
+      "part": "PCB09_MAIN_03__R15",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_04__C1",
+      "part": "PCB09_MAIN_04__J5",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_04__C1",
+      "part": "PCB09_MAIN_04__J5",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_05__J4",
+      "part": "PCB09_MAIN_05__U1",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_05__J4",
+      "part": "PCB09_MAIN_05__U1",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_06__J3",
+      "part": "PCB09_MAIN_06__J2",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_06__J3",
+      "part": "PCB09_MAIN_06__J2",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_07__R4",
+      "part": "PCB09_MAIN_07__C1",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_07__R4",
+      "part": "PCB09_MAIN_07__C1",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_08__R1",
+      "part": "PCB09_MAIN_08__J4",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_08__R1",
+      "part": "PCB09_MAIN_08__J4",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_09__R9",
-      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB09_MAIN_10__R7",
+      "part": "PCB09_MAIN_09__J3",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_10__R7",
+      "part": "PCB09_MAIN_09__J3",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_11__R11",
+      "part": "PCB09_MAIN_10__R4",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_11__R11",
+      "part": "PCB09_MAIN_10__R4",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_12__R10",
-      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB09_MAIN_13__R12",
+      "part": "PCB09_MAIN_11__R1",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_13__R12",
+      "part": "PCB09_MAIN_11__R1",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_15__R8",
-      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB09_MAIN_15__R8",
+      "part": "PCB09_MAIN_12__R9",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_16__D1",
+      "part": "PCB09_MAIN_14__R11",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_16__D1",
+      "part": "PCB09_MAIN_14__R11",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_17__R3",
-      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB09_MAIN_17__R3",
+      "part": "PCB09_MAIN_15__R10",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_18__C2",
+      "part": "PCB09_MAIN_16__R12",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_18__C2",
+      "part": "PCB09_MAIN_16__R12",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_19__R5",
+      "part": "PCB09_MAIN_18__R8",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_19__R5",
+      "part": "PCB09_MAIN_18__R8",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_20__R2",
+      "part": "PCB09_MAIN_19__D1",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_20__R2",
+      "part": "PCB09_MAIN_19__D1",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_21__R6",
+      "part": "PCB09_MAIN_20__R3",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_21__R6",
+      "part": "PCB09_MAIN_20__R3",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_22__J1",
+      "part": "PCB09_MAIN_21__C2",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_22__J1",
+      "part": "PCB09_MAIN_21__C2",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_22__R5",
+      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_22__R5",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_23__R2",
+      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_23__R2",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_24__R6",
+      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_24__R6",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_25__J1",
+      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB09_MAIN_25__J1",
       "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/=>[0:1:1:361]",
       "bbox_gap_lower_bound_mm": 0.2725009252405215
     },
     {
-      "part": "PCB09_MAIN_22__J1",
+      "part": "PCB09_MAIN_25__J1",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_23__C3",
+      "part": "PCB09_MAIN_26__C3",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_23__C3",
+      "part": "PCB09_MAIN_26__C3",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_24__Q1",
+      "part": "PCB09_MAIN_27__Q1",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_24__Q1",
+      "part": "PCB09_MAIN_27__Q1",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_25__U2",
+      "part": "PCB09_MAIN_28__U2",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_25__U2",
+      "part": "PCB09_MAIN_28__U2",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_26__C4",
+      "part": "PCB09_MAIN_29__C4",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_26__C4",
+      "part": "PCB09_MAIN_29__C4",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
       "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/C0_RASPBERRY_PI5_EXACT_STEP/=>[0:1:1:346]",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
       "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/=>[0:1:1:361]",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
       "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/=>[0:1:1:362]",
       "bbox_gap_lower_bound_mm": 0.19999990000022905
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:514]",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
+      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:506]",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:516]",
-      "bbox_gap_lower_bound_mm": 0.2918998999998905
-    },
-    {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:517]",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
+      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:509]",
       "bbox_gap_lower_bound_mm": 0
     },
     {
-      "part": "PCB09_MAIN_27__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:518]",
+      "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
+      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:510]",
       "bbox_gap_lower_bound_mm": 0
     },
     {
@@ -689,21 +736,6 @@
     },
     {
       "part": "PCB10_MAIN_15__U5",
-      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB10_MAIN_17__J12",
-      "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB10_MAIN_17__J12",
-      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/C3_CARRIER_PCB10_WITH_DEVKITC/BODY_FRAME_C3_CARRIER_UPRIGHT_2",
-      "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB10_MAIN_17__J12",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
@@ -1696,20 +1728,80 @@
       "part": "PCB15_NOSE_04__pcb-15-nose-hall_PCB",
       "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/GP2Y0A21YK0F_STEP",
       "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BM_02__F1",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BM_02__F1",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BM_04__pcb-17-balance-fuse-cards_PCB",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BM_04__pcb-17-balance-fuse-cards_PCB",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/BATTERY_2S1P_18650_PACK/BATTERY_BMS_PCB01_PACK_PROTECTION",
+      "bbox_gap_lower_bound_mm": 0.29999999999999716
+    },
+    {
+      "part": "PCB17_BM_04__pcb-17-balance-fuse-cards_PCB",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_00__F3",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_00__F3",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_01__F2",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_01__F2",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_03__pcb-17-balance-fuse-cards_PCB",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_03__pcb-17-balance-fuse-cards_PCB",
+      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/BATTERY_2S1P_18650_PACK/BATTERY_BMS_PCB01_PACK_PROTECTION",
+      "bbox_gap_lower_bound_mm": 0.29999999999999716
+    },
+    {
+      "part": "PCB17_BMINUS_BPLUS_03__pcb-17-balance-fuse-cards_PCB",
+      "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
+      "bbox_gap_lower_bound_mm": 0
     }
   ],
   "sources": {
     "8": {
       "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-08-yaw-junction/cad/pcb-08-yaw-junction-revB.step",
-      "sha256": "a1c1b4b41f4b30a073f2763bbe3c460d833272449f9fabfe4740811bb4828e26"
+      "sha256": "d76579b7ee004ed15ac0010c9790833a5aef977728dfbcf2d758f7b0d025b0e4"
     },
     "9": {
       "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-09-c0-link-adapter/cad/pcb-09-c0-link-adapter-revB.step",
-      "sha256": "9cdc22a624d87cf152938c9223c01da13296c9ee254e06e78587e9d7ade5cdc3"
+      "sha256": "e5239bacd4fc9d49453fb01d22a75762b7252b239d77fca7125ab50525fe1d76"
     },
     "10": {
       "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-10-c3-carrier/cad/pcb-10-c3-carrier-revA.step",
-      "sha256": "fc69d35bfdbda3a954bb12a4d42932fe6323b64aae9245c81350c6df1573181a"
+      "sha256": "5d4f41a85a8e7397c44d6ae41c0ca0ee96ea6c311ce1b1d89188e81a60d2e475"
     },
     "11": {
       "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-11-status-led/cad/pcb-11-status-led-revA.step",
@@ -1722,12 +1814,16 @@
     "15": {
       "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-15-nose-hall/cad/pcb-15-nose-hall-revA.step",
       "sha256": "26a8aefa1c8b48197edd1d0451418a6e0ba96f506b7c78133e7ab31d4a70fd15"
+    },
+    "17": {
+      "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-17-balance-fuse-cards/cad/pcb-17-balance-fuse-cards-revA.step",
+      "sha256": "bb5e78bebf2a8d2317b8a61083896f701728866a367b831e6e3692cc932a19a3"
     }
   },
   "scope": "replacement count, core transforms, duplicate placeholder removal and exact static cross-board/robot intersection volume; static bbox neighbours are conservative candidates, not measured clearances; own fixing/plug contacts and the PCB09 socket on the Pi header excluded; bought modules are obstacles; per-board installation sweeps are separate",
   "checked_step": {
     "path": "makad-v1.step",
-    "sha256": "a23da15a300a1755ebe3482ecb79c09d32cac090c5cacb94492796208fae434b"
+    "sha256": "c758144bde3800078b0b73ca18d4b6b4195eebc027d25202da87f8acf71a7ff2"
   },
   "result": "PASS"
 }

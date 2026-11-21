@@ -74,10 +74,11 @@ def check(robot,body,head_origin):
                                                          'C2_ESP32_S3_Zero'))
                        for path,s in walk(group) if not any('_KICAD_REV' in label for label in path))
         for board,(instance,loc) in zip(real,expected):
-            assert len(board.children)==len(P.raw_parts(n))-len(P.dnp_refs(n))
+            assert len(board.children)==(2 if n==17 and instance=="BM" else 3 if n==17 else len(P.raw_parts(n))-len(P.dnp_refs(n)))
             cores=[s for s in board.children if s.label.endswith('_PCB')]
             assert len(cores)==1
-            source_core=P.placed_copy(next(s for l,s in P.raw_parts(n) if l.endswith('_PCB')),loc)
+            source_core=P.placed_copy(next(s for l,s in P.raw_parts(n) if l.endswith('_PCB') and
+                    (n != 17 or (s.bounding_box().min.X < 108) == (instance == "BM"))),loc)
             err=max(abs(a-b) for a,b in zip(bbox(source_core),bbox(cores[0])))
             assert err<1e-6,(n,instance,err)
             # Independent installed datum checks against the frozen envelopes,
@@ -100,9 +101,13 @@ def check(robot,body,head_origin):
             elif n==12:     # head-local X -25.0 component face, Y -44..-14, Z 8..51.5
                 assert abs(bb[0]-(-25.0+head_origin[0]))<0.01 and abs(bb[1]-(-44+head_origin[1]))<0.01
                 assert abs(bb[2]-(8+head_origin[2]))<0.01 and abs(bb[5]-(51.5+head_origin[2]))<0.01
+            if n==17:
+                target=(41,15,47,24) if instance=="BM" else (39.3,-24,48.8,-14)
+                assert max(abs(a-b) for a,b in zip((bb[0],bb[1],bb[3],bb[4]),target))<0.01
+                assert abs(bb[2]-54.2)<0.01
             boards.append((n,instance,board))
             records.append(dict(board=n,instance=instance,components=len(board.children)-1,dnp_omitted=sorted(P.dnp_refs(n)),core_bbox=bbox(cores[0]),transform_bbox_error_mm=err))
-    assert len(boards)==6  # D107: 08,09,10,11,12,15
+    assert len(boards)==8  # seven designs; PCB-17 has two cards
     # All completed boards against each other, not against their old envelopes.
     pairs=[];collisions=[]
     for i,(n,inst,a) in enumerate(boards):
@@ -125,6 +130,7 @@ def check(robot,body,head_origin):
     for path,shape in walk(robot):
         if any('_KICAD_REV' in label for label in path):continue
         if any(token in '/'.join(path).upper() for token in ('RESERVE','KEEP_OUT','KEEPOUT','OVERLAY','PHYSICS','HARNESS','ENVELOPE')):continue
+        if path[-1].startswith('M12_CH103_') and 'LITTELFUSE' in path[-1]:continue  # visual placeholders replaced by PCB-17
         obstacles.append((path,shape,bbox(shape)))
     static=[];contacts=[];vendor_faces={}
     for n,inst,board in boards:
@@ -171,7 +177,7 @@ def main():
     else:
         print('Building current final assembly...',flush=True)
         robot=m.build_robot()
-    print('Checking the six installed boards...',flush=True)
+    print('Checking eight installed card/board instances...',flush=True)
     result=check(robot,m._body,m.HEAD_ORIGIN_IN_CHASSIS)
     if args.from_step:
         assert hashlib.sha256(args.from_step.read_bytes()).hexdigest()==input_hash,'STEP changed while checking; rerun after export completes'

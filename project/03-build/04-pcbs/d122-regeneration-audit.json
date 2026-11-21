@@ -1,0 +1,120 @@
+{
+  "decision": "D-122",
+  "result": "PASS",
+  "boards": [
+    {
+      "board": "pcb-09-c0-link-adapter",
+      "checks": {
+        "U1_value_and_MPN": true,
+        "U1_symbol_retained": true,
+        "U1_VCC_3V3": true,
+        "U1_GND": true,
+        "U1_all_eight_pins_match": true,
+        "U1_exported_part": true,
+        "U2_value_and_MPN": true,
+        "U2_symbol_retained": true,
+        "U2_VCC_3V3": true,
+        "U2_GND": true,
+        "U2_all_eight_pins_match": true,
+        "U2_exported_part": true,
+        "revision_unchanged": true,
+        "ERC_clean": true,
+        "DRC_electrically_clean": true,
+        "only_existing_library_warnings": true,
+        "board_bytes_unchanged_except_value": true,
+        "all_netlist_connections_unchanged": true,
+        "DRC_findings_unchanged": true
+      },
+      "pin_maps": {
+        "U1": {
+          "1": "+3V3_PI",
+          "2": "HEAD_RX",
+          "3": "HEAD_TX",
+          "4": "GND",
+          "5": "HEAD_C0TX_P",
+          "6": "HEAD_C0TX_N",
+          "7": "HEAD_C2TX_N",
+          "8": "HEAD_C2TX_P"
+        },
+        "U2": {
+          "1": "+3V3_PI",
+          "2": "BASE_RX",
+          "3": "BASE_TX",
+          "4": "GND",
+          "5": "BASE_C0TX_P",
+          "6": "BASE_C0TX_N",
+          "7": "BASE_C3TX_N",
+          "8": "BASE_C3TX_P"
+        }
+      },
+      "board_sha256": "a618a6bf62fa0e02d20716700588b36f2265cd15f9f036360c0e87fd1d791963",
+      "result": "PASS"
+    },
+    {
+      "board": "pcb-10-c3-carrier",
+      "checks": {
+        "U2_value_and_MPN": true,
+        "U2_symbol_retained": true,
+        "U2_VCC_3V3": true,
+        "U2_GND": true,
+        "U2_all_eight_pins_match": true,
+        "U2_exported_part": true,
+        "R18_DNP": true,
+        "R19_DNP": true,
+        "revision_unchanged": true,
+        "ERC_clean": true,
+        "DRC_electrically_clean": true,
+        "only_existing_library_warnings": true,
+        "board_bytes_unchanged_except_value": true,
+        "all_netlist_connections_unchanged": true,
+        "DRC_findings_unchanged": true
+      },
+      "pin_maps": {
+        "U2": {
+          "1": "+3V3",
+          "2": "UART_RX",
+          "3": "UART_TX",
+          "4": "GND",
+          "5": "C3TX_P",
+          "6": "C3TX_N",
+          "7": "C0TX_N",
+          "8": "C0TX_P"
+        }
+      },
+      "board_sha256": "de566e9e1e95151935a8af90263a7826f130229e658838229db2657efdcc1642",
+      "result": "PASS"
+    },
+    {
+      "board": "pcb-12-c2-head-carrier",
+      "checks": {
+        "U2_value_and_MPN": true,
+        "U2_symbol_retained": true,
+        "U2_VCC_3V3": true,
+        "U2_GND": true,
+        "U2_all_eight_pins_match": true,
+        "U2_exported_part": true,
+        "revision_unchanged": true,
+        "ERC_clean": true,
+        "DRC_electrically_clean": true,
+        "only_existing_library_warnings": true,
+        "board_bytes_unchanged_except_value": true,
+        "all_netlist_connections_unchanged": true,
+        "DRC_findings_unchanged": true
+      },
+      "pin_maps": {
+        "U2": {
+          "1": "+3V3",
+          "2": "LINK_RX",
+          "3": "LINK_TX",
+          "4": "GND",
+          "5": "C2TX_P",
+          "6": "C2TX_N",
+          "7": "C0TX_N",
+          "8": "C0TX_P"
+        }
+      },
+      "board_sha256": "280939300c3e76ce79e11e0a1780850d16400639de04342d24ef453a6deba7bc",
+      "result": "PASS"
+    }
+  ]
+}

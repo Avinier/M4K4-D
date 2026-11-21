@@ -191,11 +191,13 @@ def pcb08_cradle():
     A rib hangs from the stationary plate outside both the bore and rotor.
     """
     rail=block(5.6,7.4,-48,-18,110.5,112.)
-    # Main hanger9.6×18, rather than the former2×2 post. Two deep beams
+    # Main hanger9.6×17.5, rather than the former2×2 post. Two deep beams
     # close the cradle load path; the upper tie also reaches the original
     # rear crossrail (X−36..−28,Z126..134). No new PCB holes are assumed.
-    rail+=block(28.8,38.4,-47.,-29.,110.5,135.2)
-    rail+=block(-26.,38.4,-48.5,-46.15,102.,112.)
+    rail+=block(28.8,38.4,-46.5,-29.,110.5,135.2)
+    # D-119: widen the rear beam to 3.2 x 10 mm around the FFC slot; move it
+    # 2.5 mm inward so the populated PCB-10 can approach its uprights.
+    rail+=block(-26.,38.4,-46.,-42.8,102.,112.)
     rail+=block(5.6,38.4,-20.8,-18.,109.,117.)
     rail-=block(24,32,-23,-11,114.,121.)
     tie=block(-32.,38.4,-33.,-30.,126.,134.2)-zc(31.,120.9,146.,16.)
@@ -211,7 +213,26 @@ def pcb08_cradle():
     rail-=block(4.4,9.1,-22.,-17.9,113.8,118.)  # keeper remains removable
     rail-=block(37.2,38.5,-37.4,-34.6,111.3,115.3)  # body-camera tie passage
     rail-=block(36.9,37.9,-31.,-18.,108.7,110.)  # Pi CSI tail below front beam
+    # PCB-08 review §4.5: underside W17 fillets need clearance at Z112.
+    # Preserve the rear beam below Z109.5; open the support ledge locally.
+    rail-=block(-10.5,-1.9,-46.2,-42.5,109.5,112.1)
+    # USB housing at the PCB-10 insertion pose (2 mm down, 2.5 mm out):
+    # X -16.487..-9.137; Y reaches -46.8969. Keep 0.3 mm clearance.
+    # Only the overhanging seat/lip is relieved; the shifted beam stays full depth.
+    rail-=block(-16.8,-8.8,-48.6,-46.5,101.7,114.8)
+    # Camera FFC under the shifted rear beam: 2 mm roof and 6.6 mm
+    # lower web remain around this local 1.4 mm high passage.
+    rail-=block(31.,38.5,-46.1,-42.65,108.6,110.)
     return rail
+
+
+def pcb08_w17_fillets():
+    """Conservative solder/stub envelopes, not received-wire certification.
+
+    World mm; 1.4 mm radius, 1.5 mm below the board at Z112.
+    J6 pads are KiCad (91.5,144) and (96.1,144).
+    """
+    return zc(1.4,110.5,112.,-8.5,-44.)+zc(1.4,110.5,112.,-3.9,-44.)
 
 
 def pcb08_keeper():

@@ -9,6 +9,7 @@
     "j8_10_w47_map": true,
     "j8_4_w24_order": true,
     "rs422_pairs_pass_through": true,
+    "link_reference_resistor_100ohm": true,
     "link_gnd_only_through_r1": true,
     "gnd_sig_members": true,
     "j8_8_yaw_order": true,

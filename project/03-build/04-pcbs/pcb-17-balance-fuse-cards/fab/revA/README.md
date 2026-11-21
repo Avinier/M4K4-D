@@ -25,4 +25,6 @@ Exported 2026-11-18 by `python3 layout_pcb17.py --export` (KiCad 10.99 Nightly) 
 
 1. Received TIFPS0629 pad corners and height checked, and the CAD updated if they differ ([board README](../../README.md#open)).
 2. Panel with PCB-11 and PCB-15 laid out at DFM, with board size, panel rails and V-score or mouse-bites chosen by the fab quote.
-3. Order 2 spare panels' worth of fuses (5 total) for N5 fault tests.
+3. Allow 3 fitted fuses + 2 individual spare fuses (5 total), not two spare panels. Allocate additional sacrificial fuses/cards separately if the reviewed fault-test plan requires them.
+
+4. Close the [review protection and installed-height gates](../../review.md) and production-panel DFM. The 1 A-limited charger test is not a fuse-clearing qualification.

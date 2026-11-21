@@ -34,7 +34,7 @@ Exported 2026-11-10 from `../../design/pcb-12-c2-head-carrier.kicad_pcb` by `pyt
 | Ref | Part | Source |
 |---|---|---|
 | U1 | Waveshare ESP32-S3-Zero, **without header** (SKU 25081) | India distributors (Robu, Hubtronics); consign |
-| U2 | TI THVD1451DR | As PCB-09; Mouser India / element14 India |
+| U2 | TI SN65HVD31DR ([D-122](../../../../decisions.md#d-122); was THVD1451DR, same pinout) | As PCB-09; Mouser India, ordered 2026-11-20 |
 | U5 | TI THVD1450DR | Mouser India / element14 India |
 | U3, U4 | TI SN74LVC1G126DBVR, SN74LVC1G125DBVR | Fab stock |
 | J1–J3 | JST BM07B/BM02B/BM03B-GHS-TBT | Fab stock |
@@ -50,5 +50,8 @@ Exported 2026-11-10 from `../../design/pcb-12-c2-head-carrier.kicad_pcb` by `pyt
 
 - Meter a received Zero: 5V pad to USB VBUS, GND, 3V3. Confirm GPIO1–9 by firmware toggle, and confirm that the castellation pitch and edge positions match the land pattern.
 - B5: ST3215-HS VIH/VIL, output high and unpowered leakage against the 3.3 V LVC bus.
-- Define the head FFC-to-wire break in the pitch frame (W42/W43 head end) that feeds J1–J3.
-- PCB-08 and PCB-14 gates, for the single D-064 order.
+- K2: verify the received D1 J6 header, GPIO6 ownership and loaded 3.3 V for PCB-11; the selected candidate is D1, not a new PCB-12 GPIO.
+- K3: verify D1 Type_C1 power-only pigtail contacts and polarity; measure peak/steady 5 V current and loaded voltage. Do not use the VBAT connector J5.
+- W47: verify Micro-Fit/GH cavity order, head-local branch lengths and strain relief, J1–J3 access and head fit. PCB-14/16 and W42/W43 are superseded and must not be ordered or built.
+- R7: HOLD population until return-current and servo-bus measurements select the value; the draft 0 Ω BOM is not a release decision. Include R1/R10 in the calculation.
+- PCB-08 and all current D-064 batch release gates.

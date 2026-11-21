@@ -15,7 +15,7 @@ Two small passive cards that put a 1 A very-fast fuse in each of the pack's thre
 |---|---|---|---|
 | 1. Design | **Rev A complete**; [fab/revA](fab/revA/README.md) written (do not order before the gates) | [design/](design/): Nightly ERC 0/0, netlist audit 13/13, parity DRC 0/0/0; [STEP](cad/pcb-17-balance-fuse-cards-revA.step) | 2026-11-18 |
 | 2. Procure | Panelise with PCB-11 and PCB-15 (same 0.8 mm stackup) in the D-064 batch | — | — |
-| 3. Integrate | Droid CAD envelopes match the KiCad outlines (card A 6 × 9, card B 9.5 × 10, 2.0 mm with fuse and potting); `check_ch103_protection` 12/12. Board STEP not yet swapped in by `pcb_integration.py` | Physical acceptance open | 2026-11-18 |
+| 3. Integrate | Droid CAD envelopes match the KiCad outlines (card A 6 × 9, card B 9.5 × 10, 2.0 mm with fuse and potting); `check_ch103_protection` 12/12. Both real card STEP cores and fuses installed by `pcb_integration.py`; translucent potted envelopes retained for clearance checks | Physical acceptance open | 2026-11-21 |
 
 ## Circuit
 
@@ -36,3 +36,7 @@ KiCad (x, y down) to droid CAD: card A X = x − 59.0, Y = 124.0 − y; card B X
 - **Received HW-391:** confirm the pad corners (the `BMS_PADS` values are estimates from the listing photos) and the full board height. If board + card exceeds the pack-to-plate gap at either end, deepen that CH-106 relief, keeping at least a 1.5 mm roof, and re-run `check_ch103_protection.py`.
 - **Potting:** thin silicone or epoxy, ≤ 0.6 mm over the fuse. The fuse ratings assume an uncoated part, so N5 is run with the cards potted ([D-116](../../decisions.md#d-116)).
 - **N5:** the PD60 open-tap, adjacent-short and main-lead-off cases, plus 0.5 A fuse heating, per D-116. W02P stays unbuilt until N5 passes.
+
+## Review follow-up — 2026-11-21
+
+[Detailed review and hardware checklist](review.md): fresh ERC/DRC zero; strengthened current-board/netlist/export audit 19/19; existing installed-envelope screen 12/12. **Release HOLD** for fault-current/clearing qualification, complete installed stack height, received HW-391 fit, received-part STEP fit, panel DFM and N5. A 1 A-limited N5 source does not demonstrate opening of the selected 1 A fuse.

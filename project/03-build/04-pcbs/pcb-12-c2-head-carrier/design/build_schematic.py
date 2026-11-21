@@ -123,7 +123,7 @@ if __name__ == "__main__":
     # D-093/D-100/D-102: C2 carrier. The ESP32-S3-Zero solders by its 18 edge
     # castellations; only pads whose position all pinout sources agree on are
     # used (5V, GND, 3V3, GPIO1/2/4/5/6 left row; GPIO7/8/9 right row).
-    # Head link (RS-422, THVD1451 as PCB-09), servo bus (one-wire half duplex,
+    # Head link (RS-422, SN65HVD31 as PCB-09), servo bus (one-wire half duplex,
     # LVC1G126 TX / LVC1G125 RX buffers, one 10k pull-up to 3V3), display
     # (half-duplex RS-485, THVD1450). All head grounds join GND here through
     # 0 R links (D-100), so a ferrite or resistor can replace any one at bench.
@@ -138,7 +138,7 @@ if __name__ == "__main__":
     add("C1", "Device:C", "10u_10V", "Capacitor_SMD:C_0805_2012Metric", 25.4, 200.66, {"1": "+5V_C2", "2": "GND"})
     add("R1", "Device:R", "0R", RFP, 76.2, 200.66, {"1": "GND_SIG", "2": "GND"})
     # Head link: receive C0TX (terminated here, as PCB-09 terminates C2TX), drive C2TX.
-    add("U2", "Interface_UART:THVD1451D", "THVD1451DR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", 152.4, 76.2,
+    add("U2", "Interface_UART:THVD1451D", "SN65HVD31DR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", 152.4, 76.2,
         {"1": "+3V3", "2": "LINK_RX", "3": "LINK_TX", "4": "GND", "5": "C2TX_P", "6": "C2TX_N", "7": "C0TX_N", "8": "C0TX_P"})
     add("R2", "Device:R", "120", RFP, 198.12, 101.6, {"1": "C0TX_N", "2": "C0TX_P"})
     add("R3", "Device:R", "4.7k", RFP, 114.3, 76.2, {"1": "+3V3", "2": "LINK_TX"})

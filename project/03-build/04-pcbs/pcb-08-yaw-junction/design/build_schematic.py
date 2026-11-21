@@ -1,7 +1,7 @@
 """Author PCB-08's schematic from stock Nightly library symbols.
 
-Run only while this schematic is closed in Eeschema. The PCB editor is driven
-through KiPy; use Nightly F8 to transfer the circuit, never a second PCB writer.
+Run only while this schematic is closed in Eeschema. The layout is maintained
+by layout_pcb08.py using kfile; verify schematic parity with Nightly DRC.
 """
 from pathlib import Path
 import copy
@@ -120,9 +120,9 @@ def add(ref, libid, value, footprint, x, y, nets, bom=True, dnp=False):
 
 
 if __name__ == "__main__":
-    # D-093/D-100: passive stator junction. Head power pairs J8-1 -> J8-6,
-    # RS-422 J8-4 -> J8-7, SERVO_DATA J8-7 -> J8-8, yaw rail W17 -> J8-8.
-    # GND_SIG joins the C0 link GND (through R1), the J8-7 references and the
+    # D-093/D-100: passive stator junction. Head power pairs J8-1 -> J8-9,
+    # RS-422 J8-4 -> J8-10, SERVO_DATA J8-10 -> J8-8, yaw rail W17 -> J8-8.
+    # GND_SIG joins the C0 link GND (through R1), the J8-10 references and the
     # yaw servo ground; the three power returns stay separate (D-100 amendment).
     head, c2, disp = "+6V3_HEAD_PR", "+5V_C2", "+5V_DISPLAY"
     add("J1", "Connector_Generic:Conn_02x03_Top_Bottom", "J8-1_HEAD_POWER_MF3",
@@ -131,7 +131,7 @@ if __name__ == "__main__":
     add("J2", "Connector_Generic:Conn_01x06", "J8-4_HEAD_LINK_W24",
         "Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical", 55.88, 137.16,
         {"1": "LINK_GND", "2": "C0TX_P", "3": "C0TX_N", "4": "C2TX_N", "5": "C2TX_P"})
-    add("R1", "Device:R", "0R", "Resistor_SMD:R_0805_2012Metric", 96.52, 167.64,
+    add("R1", "Device:R", "100", "Resistor_SMD:R_0805_2012Metric", 96.52, 167.64,
         {"1": "LINK_GND", "2": "GND_SIG"})
     # D-107: W47 preserves J8-1's six power pins and W24's signal order.
     add("J3", "Connector_Generic:Conn_02x03_Top_Bottom", "J8-9_W47_POWER_MF3",
@@ -148,7 +148,7 @@ if __name__ == "__main__":
         "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm", 368.3, 121.92,
         {"1": "+11V1_YAW", "2": "GND_SIG"}, False)
     for n, net in enumerate(["SERVO_DATA", "GND_SIG"], 1):
-        add(f"TP{n}", "Connector:TestPoint", net, "TestPoint:TestPoint_Pad_D1.0mm",
+        add(f"TP{n}", "Connector:TestPoint", net, "TestPoint:TestPoint_Pad_D1.5mm",
             355.6+25.4*(n-1), 167.64, {"1": net}, False)
     for n, net in enumerate([head, c2, disp, "GND_HEAD", "GND_C2", "GND_DISPLAY", "+11V1_YAW", "GND_SIG"], 1):
         add(f"#FLG0{n}", "power:PWR_FLAG", "PWR_FLAG", "", 40.64+25.4*(n-1), 218.44, {"1": net}, False)
@@ -157,7 +157,7 @@ if __name__ == "__main__":
     text = top+' (lib_symbols '+" ".join(dump(n) for n in defs.values())+') '
     text += " ".join(instances+wires+labels+ncs)
     for title, x, y in [("HEAD POWER IN / W13 + W14", 30.48, 30.48), ("HEAD LINK / W24 (D-092 order)", 30.48, 121.92),
-                        ("LINK GND -> GND_SIG: 0R, ferrite fallback", 76.2, 157.48),
+                        ("LINK GND -> GND_SIG: 100R current-limited reference", 76.2, 157.48),
                         ("W47 POWER: J8-9 MIRRORS J8-1", 165.1, 30.48),
                         ("W47 SIGNALS: J8-10 GH6; PIN 6 SERVO_DATA", 254, 30.48),
                         ("YAW SERVO / W15 + W17 RAIL", 342.9, 45.72), ("BENCH PADS", 342.9, 157.48)]:

@@ -30,6 +30,18 @@ def main():
         face_hits=[b for b in faces if C._hit(bb,b)]
         report.check(item.label+'_clear',not collisions and not face_hits,
                      clashes=collisions,pi_face_bbox_hits=len(face_hits),bounds=bb)
+    fillets=U.pcb08_w17_fillets()
+    overlap=C.common(fillets,U.pcb08_cradle())
+    report.check('W17_solder_fillets_clear_cradle',overlap<1e-4,
+                 overlap_mm3=overlap,stub_depth_mm=1.5,fillet_radius_mm=1.4)
+    # D-119: the PCB-08 cradle must also clear PCB-10 during insertion.
+    c3loc=P.placements(10,entry._body,entry.HEAD_ORIGIN_IN_CHASSIS)[0][1]
+    c3=P.installed_board(10,'MAIN',c3loc)
+    devkit=next(p for p in c3.children if p.label.endswith('__U1'))
+    entering=Compound(devkit.solids()).moved(Location((0,2.5,-2)))
+    gap=C.distance(entering,U.pcb08_cradle())
+    report.check('pcb10_insertion_clear_of_cradle',gap>=.3,minimum_mm=gap,
+                 pose='2 mm down; 2.5 mm toward interior; full carrier sweep checked separately')
     # Body and receiver mounts must join the existing single frame.
     frame=C.find(leaves,'BODY_FRAME_MAIN_PRINT').shape
     report.check('frame_with_mounts_is_one_valid_solid',frame.is_valid and len(frame.solids())==1,

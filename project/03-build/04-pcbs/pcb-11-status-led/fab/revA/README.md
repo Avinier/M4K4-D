@@ -17,7 +17,7 @@ Exported 2026-10-26 from `../../design/pcb-11-status-led.kicad_pcb` with the KiC
 | `pcb-11-status-led-revA-pos.csv` | KiCad placement file, mm, both sides, board-local origin |
 | `pcb-11-status-led-revA-cpl-jlcpcb.csv` | The same placement in JLCPCB's CPL columns, rotations 0–360. Check every part's rotation in the fab's preview, because bottom-side conventions differ between fabs |
 
-**No silkscreen.** The set has no silkscreen layers. Reference labels are on the fab layers, and the stock footprints' silkscreen outlines are 0.12 mm lines, below the fab-neutral 0.16 mm ([04-pcbs README](../../../README.md#fab-neutral-design-rules): "or leave silkscreen off"). Nothing on this board needs marking: it is assembled by machine and glued into the socket.
+**No silkscreen.** The set has no silkscreen layers. Reference labels are on the fab layers, and the stock footprints' silkscreen outlines are 0.12 mm lines, below the fab-neutral 0.16 mm ([04-pcbs README](../../../README.md#fab-neutral-design-rules): "or leave silkscreen off"). The hand-soldered wire pads require the [keyed two-face assembly drawing](../../wire-pad-assembly.png); machine assembly does not establish wire polarity.
 
 ## Order parameters
 
@@ -46,3 +46,5 @@ Exported 2026-10-26 from `../../design/pcb-11-status-led.kicad_pcb` with the KiC
 - **Two-sided assembly.** LED1 is on the front, while C1 and R1 are on the back. Each fab's quote must say whether it assembles both sides, and at what cost. The fallback is a fab-assembled LED1, with the back 0402s fitted by hand.
 - **Online DFM.** Upload the zip to each quoting fab's DFM check before ordering.
 - **Wires.** 3 × AWG30 PTFE to P1–P3 (+3V3, GND, DIN), soldered before the board goes into the socket. They leave straight back from the back's right half.
+
+Anchor the AWG30 cable at the crown socket, solder it before seating, and verify P1 +3V3 / P2 GND / P3 DIN. Use the [D1 wiring and acceptance record](../../../head-review-wiring.md) for K2.

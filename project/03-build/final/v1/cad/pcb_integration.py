@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parents[3]
 # D107: six completed designs; PCB08 rev B and PCB12 rev A replace
 # the superseded cassette, PCB14 and PCB16 installation.
 BOARDS = {8:"pcb-08-yaw-junction", 9:"pcb-09-c0-link-adapter", 10:"pcb-10-c3-carrier", 11:"pcb-11-status-led",
-          12:"pcb-12-c2-head-carrier", 15:"pcb-15-nose-hall"}
+          12:"pcb-12-c2-head-carrier", 15:"pcb-15-nose-hall", 17:"pcb-17-balance-fuse-cards"}
 GROUPS = {8:"PCB-08 yaw junction", 9:"PCB-09 C0 link adapter", 10:"PCB-10 C3 controller carrier",
           11:"PCB-11 status LED carrier", 12:"PCB-12 C2 head controller",
-          15:"PCB-15 nose Hall carrier"}
+          15:"PCB-15 nose Hall carrier", 17:"PCB-17 balance-tap fuse cards"}
 def source_path(number):
     name = BOARDS[number]
     revision = "revB" if number in (8,9) else "revA"
@@ -34,7 +34,7 @@ def raw_parts(number):
     # represents the board core as the sole direct, non-assembly solid.
     parts = [(BOARDS[number]+"_PCB" if not c.children else c.label, c)
              for c in shape.children if c.solids()]
-    assert sum(label.endswith("_PCB") for label, _ in parts) == 1, number
+    assert sum(label.endswith("_PCB") for label, _ in parts) == (2 if number == 17 else 1), number
     return parts
 
 
@@ -44,6 +44,11 @@ def core_bounds(number):
 
 def placements(number, body, head_origin):
     """(instance, STEP-to-world Location), shared with integration verification."""
+    if number == 17:
+        # KiCad STEP has two disconnected board cores. X follows KiCad x,
+        # Y follows -KiCad y; each card is placed at the D-117 world datum.
+        return [("BM", Location((-59.0,124.0,54.2))),
+                ("BMINUS_BPLUS", Location((-70.7,86.0,54.2)))]
     bb = core_bounds(number)
     core = bb.max.Z - bb.min.Z
     if number == 8:
@@ -113,6 +118,9 @@ def installed_board(number, instance, loc):
     omitted=dnp_refs(number)
     for i,(label,shape) in enumerate(raw_parts(number)):
         if label in omitted:continue
+        if number == 17:
+            x = shape.bounding_box().min.X
+            if (instance == "BM") != (x < 108):continue
         # Keep the imported model's subparts and colours. Top-level names are
         # unique even when several placements use the same library model.
         part=placed_copy(shape,loc)
@@ -204,7 +212,7 @@ def replace_completed_boards(robot,body,head_origin):
         old=next((c for c in custom.children if c.label==name),None)
         # PCB-16 had no placeholder in the subsystem trees.
         hardware=[] if old is None else [placed_copy(node,parent) for node,parent in leaves(old) if retain(number,node.label or "")]
-        expected={8:0,9:4,10:14,11:0,12:0,14:0,15:0,16:0}[number]
+        expected={8:0,9:4,10:14,11:0,12:0,15:0,17:0}[number]
         assert len(hardware)==expected,(number,"retained hardware count",len(hardware),[s.label for s in hardware])
         boards=[installed_board(number,instance,loc) for instance,loc in placements(number,body,head_origin)]
         if number == 9:

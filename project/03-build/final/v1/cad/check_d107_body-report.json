@@ -1,7 +1,7 @@
 {
  "script": "check_d107_body",
- "passed": 31,
- "total": 31,
+ "passed": 33,
+ "total": 33,
  "rows": [
   {
    "check": "PCB08_MAIN_00__J3_clear",
@@ -172,13 +172,26 @@
    ]
   },
   {
+   "check": "W17_solder_fillets_clear_cradle",
+   "ok": true,
+   "overlap_mm3": 0.0,
+   "stub_depth_mm": 1.5,
+   "fillet_radius_mm": 1.4
+  },
+  {
+   "check": "pcb10_insertion_clear_of_cradle",
+   "ok": true,
+   "minimum_mm": 0.313,
+   "pose": "2 mm down; 2.5 mm toward interior; full carrier sweep checked separately"
+  },
+  {
    "check": "frame_with_mounts_is_one_valid_solid",
    "ok": true,
    "solids": 1,
    "valid": true,
    "pieces": [
     [
-     130873.3973,
+     131146.6253,
      [
       -42.0,
       -71.0,

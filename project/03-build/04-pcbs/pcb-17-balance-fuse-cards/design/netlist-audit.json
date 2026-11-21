@@ -1,4 +1,5 @@
 {
+  "board_sha256": "d8c0c6ec88ccd3e5d73f536796200698f3f3cec6678d9e688eb16346b481407a",
   "result": "PASS",
   "checks": {
     "BM_cell_pad_to_fuse_pin1": true,
@@ -13,6 +14,12 @@
     "BPLUS_fuse_pin2_to_fused_pad": true,
     "BPLUS_nets_touch_only_their_card": true,
     "BPLUS_pin1_toward_bms_pad_end": true,
-    "no_cell_net_shares_a_fused_net": true
+    "no_cell_net_shares_a_fused_net": true,
+    "exact_schematic_pin_contract": true,
+    "actual_board_pin_contract": true,
+    "six_bare_wire_pads_no_paste": true,
+    "six_0p8mm_front_tracks": true,
+    "fab_bom_three_selected_fuses_only": true,
+    "fab_positions_match_actual_board": true
   }
 }

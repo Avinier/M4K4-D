@@ -106,6 +106,7 @@ The central record of every decision and change made during the build phase. New
 | [D-118](#d-118) | 2026-11-19 | Head camera | Camera Module 3 Standard SC0872 replaces the sold-out SC0874 Wide; "come here" stops once the face is 50° above level (0.6–1.2 m); CAD unchanged | SELECTED; supplier to confirm |
 | [D-120](#d-120) | 2026-11-19 | Head roll output (HD-004) | Probots 25T disc horn + turned 6061 hub collar replace the goBILDA 4001-0025-0006 coupler (not sold in India); 4 × M2 × 6 from the servo side, 2 × M3 × 3 set screws on a new +Y spindle flat; droid edit in final/v1 | ACTIVE; CAD and check 19/19; HOLD on received horn (hub Ø, PCD) and spline fit |
 | [D-121](#d-121) | 2026-11-20 | Head M2 screw heads (HD-006/010/011/032) | M2 hex button heads not available: Phillips pan heads (≤ Ø4.0 × 1.6) replace ISO 7380 at all four rows; HD-010 becomes M2 × 3 in 0.4 mm counterbores in the retainer lugs; droid edit in final/v1 | ACTIVE; check 15/15; HOLD on received screw heads and the HD-032 horn hub (≤ Ø9.6) |
+| [D-122](#d-122) | 2026-11-20 | RS-422 link transceiver (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2; CH-084/CH-044/CH-086) | THVD1451DR out of stock (TI 0, Mouser out): TI SN65HVD31DR fitted on the unchanged SOIC-8 footprint; same full-duplex pinout, always enabled, idle/open/short fail-safe, 3.0–3.6 V, 5 Mbps for the 921.6 kbaud links; ordered from Mouser India | ACTIVE; ordered; HOLD on receipt marking and bench link test |
 | [D-123](#d-123) | 2026-11-21 | Harness connectors (HN-002, HN-003, CH-027, CH-102) | Micro-Fit+ and Micro-Fit 3.0 part numbers fixed and ordered, receptacle on the live side (J-BAT/J-CHASSIS genders opposite so they cannot cross-mate); JST PA balance break (MOQ 100) replaced by a hobby JST-PH 3-pin set | ACTIVE; ordered; CAD still models PA until the PH pair is measured |
 | [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered) | ACTIVE; practice-splice OD check open |
 | [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm |
@@ -4472,10 +4473,12 @@ CH-106 gets a mirrored 0.6 mm underside relief over each card (2.0 mm roof, clea
 2. Measure each potted fuse's cold resistance (expect about 0.075 Ω).
 3. Run 0.5 A for 30 min through each fuse, potted; record the card temperature.
 4. Connect the PD60 through the PA/XHP-3 path. Open one tap: the charger must alarm and stop.
-5. Short adjacent XHP-3 pins on the simulator side: the charger must stop, or the fuse must open.
+5. Short adjacent XHP-3 pins on the simulator side: the charger must stop. The 1 A-limited test does not demonstrate fuse clearing; see the 2026-11-21 clarification below.
 6. Disconnect the main lead while the balance lead is still connected: no charging.
 
 Any continued charge fails N5. W02P stays unbuilt until N5 passes.
+
+**2026-11-21 review clarification to N5:** A 1 A-limited source cannot qualify opening of the selected 1 A fuse (manufacturer minimum hold time at rated current: four hours). N5 charger-response tests require the charger to stop; fuse clearing is a separate qualification with fault-current, interrupt-rating and wire/contact coordination evidence. No live-cell fault injection. A simulator must be rated to absorb charger current. D-123's PH break supersedes PA in the current harness. See [PCB-17 review](04-pcbs/pcb-17-balance-fuse-cards/review.md); all hardware tests remain NOT RUN.
 
 ## D-117
 
@@ -4515,6 +4518,22 @@ Built headless as PCB-16: `build_schematic.py` → Nightly ERC 0/0 → netlist �
 
 **Gates.** C2/C3 sharpness and acquisition distances become 0.6, 0.9, **1.2**, 1, 2 and 3 m (the 0.3 m sharpness row stays; the Standard focuses from 10 cm). RP-07 adds a check of the stop rule: approach a standing and a seated person from 2 m and confirm the face stays in frame at the stop. Mass allowance M005 10 g is unchanged. HD-030 is renamed; supplier and price still need confirming (`NOT_ORDERED`).
 
+## D-119
+
+**2026-11-19 · PCB review corrections · IMPLEMENTED IN PART; physical release gates remain open.** The builder delegated the PCB-08 A/B choice. Retain option B, the fixed Micro-Fit service sockets and existing harness/cradle interfaces. See the [execution record](04-pcbs/fable5p2-execution.md) for evidence and unfinished items.
+
+PCB-08 gains clip keepouts, corrected yaw/servo routes, functional labels, outer RS-422 lanes, a W17 tie slot and cradle solder relief. Nominal 1 oz inner foil is preferred; the impossible ≥35 µm finished-copper gate is removed. C2/display crossings are provisionally widened to 1 mm; the review's full outer-layer reroute remains open and is not released by this decision.
+
+PCB-09 retains GPIO16/26 software I²C. Fit 100 Ω in service 3V3 and 220 Ω in SDA/SCL, keep pull-ups on the Pi side, and leave R7 DNP pending confirmation of the rear button buffer. Use 1.5 mm socket pads around unchanged 1 mm holes. PCB-10 J12 is DNP; retain the internal READY circuitry. Keep the purchased W11 SS34 until N8 proves the D1-only arrangement.
+
+D1 J6/GPIO6 is the documented status-LED source candidate and Type_C1 is the display-power candidate, conditional on received-board identification, current and firmware checks. PCB-12 R7 is not repopulated from a resistance estimate: measured reference current and servo signalling decide. PCB-11/15 now have two-face wire-pad assembly keys. None of these document or CAD checks substitutes for received-wire, powered or physical-fit acceptance.
+
+**D-119 verification finding:** the fresh PCB-10 fit check is 6/7. Its static checks pass, but the populated carrier installation approach meets BODY_FRAME_MAIN_PRINT after 0.5 mm (required 2.5 mm). Mechanical release remains HOLD until the path is corrected or a validated alternate procedure is documented. D-106 motor connector/harness check passes 134/134.
+
+**PCB-08 routing update, 2026-11-21:** option B is implemented with 1.5 mm outer power trunks and four explicitly audited 1.0 mm connector-gap necks (3.5/2.8/6.5/6.0 mm), rather than uniform 1.5 mm copper. Both inner layers contain only their named head-rail fills. Eight RS-422 vias are retained to achieve this crossing. Production-rule DRC, ERC, netlist/W47/pad/power audits pass. C2/display loop estimates including a 20 µm via-plating scenario are 25.7/35.8 mΩ at 24.9 µm outer copper and 60 °C; K3 and physical checks remain open. See [execution record](04-pcbs/fable5p2-execution.md).
+
+**Final review dispositions, 2026-11-21:** PCB-08 R1 now 100 Ω ERJP06J101V (0805, nominal 0.5 W) rather than the D-100 0 Ω default, limiting the W24 reference loop; PCB-12 R1/R7/R10 unchanged. PCB-08 probe pads enlarged to Ø1.5 mm; PCB-09 two unconstrained HEAD_TX sections widened. Hardware-I²C remapping and the optional yaw bulk-cap footprint are not selected, with rationale recorded in the [complete disposition matrix](04-pcbs/fable5p2-closeout.md). The builder has no hardware yet; [acceptance tests](04-pcbs/fable5p2-hardware-acceptance.md) are prepared, not passed.
+
 ## D-120
 
 **2026-11-19 · Head roll output: Probots horn + turned hub collar replace the goBILDA coupler (HD-004; final/v1 droid edit) · ACTIVE; CAD and check complete; HOLD on the received horn and spline fit**
@@ -4549,6 +4568,29 @@ Built headless as PCB-16: `build_schematic.py` → Nightly ERC 0/0 → netlist �
 **Checks.** `check_d121_trunnion_pan_heads.py` **15/15**: plate valid, 0.6 mm under the heads, cut 5.9 mm from the axis (bearing R5.0), plate still on the bearing; heads seated, 0.1 mm below the leg face, 0.6 mm radial room in the recess; 2.4 mm thread, tip 1.0 mm short of the pocket floor; no interference at neutral; roll × pitch grid (25 poses) nearest 2.3 mm (roll-servo saddle at −21°/−25°; the D-051 button heads were 1.7 mm); edits through the droid entry; +0.15 g. The whole-robot STEP was not rebuilt.
 
 **Holds.** On receipt, measure the pan heads: ≤ Ø4.0 × 1.6 and a machine thread (M2 × 0.4, not self-tapping). Measure the HD-032 horn hub (≤ Ø9.6). Check that the taller HD-006 heads (+0.5 mm) clear the parts beside the ear slots, which hasn't been measured in CAD. Print the retainer with 0.2 mm layers so that 0.6 mm is three full layers. Tighten HD-010 lightly with Loctite 222, because the 0.6 mm PETG under each head is the weakest part of the joint.
+
+**D-119 verification update, 2026-11-20:** the PCB-10 insertion failure is corrected by shifting/widening the PCB-08 rear beam and adding local USB and camera-ribbon clearances. PCB-10 fit 7/7; PCB-08 cradle/removal 33/33; support/retention screens 10/10. The slotted beam gives 8.78 MPa at the 50 N screening load against the explicitly assumed 10 MPa allowable; first-print proof still applies. Nominal DevKitC clearance at the 2.5 mm insertion pose is 0.313 mm, and the ribbon has 0.294 mm clearance. See the execution record for exact geometry and exported-assembly evidence.
+
+## D-122
+
+**2026-11-20 · RS-422 link transceiver: SN65HVD31DR replaces THVD1451DR on PCB-09, PCB-10 and PCB-12 · ACTIVE; ordered; HOLD on receipt**
+
+**Why.** THVD1451DR (SOIC-8) is out of stock: TI store inventory 0 and Mouser India out (2026-11-19/20). The only stock found was LCSC (import, excluded by D-066). THVD1451DRBR is the VSON-8 package and does not fit the SOIC-8 pads.
+
+**Decision.** Fit **TI SN65HVD31DR** at all four positions: PCB-09 U1/U2 (head and base links), PCB-10 U2 (base link) and PCB-12 U2 (head link). The builder ordered it from Mouser India on 2026-11-20 ([listing](https://www.mouser.in/en/ProductDetail/Texas-Instruments/SN65HVD31DR?qs=UnBokwpwLz%2FqjEnk0%252BUMRA%3D%3D)); quantity not reported, 4 needed, 5–6 advised.
+
+From [SLLS665M](https://www.ti.com/lit/ds/symlink/sn65hvd31.pdf):
+- **Pinout** 1 VCC, 2 R, 3 D, 4 GND, 5 Y, 6 Z, 7 B, 8 A, identical to THVD1451 D. No enable pins (driver and receiver always on), which is how all four boards use the part. Footprints, layout, pair routing and the J9-1/J10-2 pin orders are unchanged.
+- **Fail-safe** for idle, open and short-circuited buses, so the D-068 "no bias resistors" basis stands; PCB-10 R18/R19 stay DNP.
+- **Supply 3.0–3.6 V** (THVD1451: 3.0–5.5 V). All four VCC pins are on 3.3 V (netlists: PCB-09 `+3V3_PI`, PCB-10 and PCB-12 `+3V3`), so the existing "never +5V" rule in the PCB-09 README is now mandatory, not just a logic-level choice.
+- **5 Mbps**, against 921.6 kbaud links; slower edges than the 50 Mbps THVD1451. SN65HVD32 (1 Mbps) is too close to the link rate and is not an alternate. SN65HVD30DR (26 Mbps) is an acceptable alternate if the HVD31 runs short.
+- Bus pins are rated −9 to 14 V (THVD1451 ±18 V); adequate for the short, same-ground harness runs.
+
+**Where.** Recorded in BOM.csv (CH-044, CH-084, CH-086), the three boards' READMEs and fab READMEs, and the current fab BOM/position CSVs (PCB-09 rev B, PCB-10 rev A, PCB-12 rev A). The pin mapping is identical and the `Interface_UART:THVD1451D` symbol is retained.
+
+Design sources updated and PCB-09/10/12 regenerated on 2026-11-20: SN65HVD31DR values/MPNs, unchanged copper/placement/netlists/revisions, 3.3 V VCC and PCB-10 R18/R19 DNP verified; ERC/DRC and existing audits unchanged ([D-122 audit](04-pcbs/d122-regeneration-audit.json)).
+
+**Holds.** On receipt, confirm the marking (HVD31, not HVD30/32) and the D (SOIC-8) package. Bench each link at 921.6 kbaud through its real harness before release, with the Pi TX pull-ups fitted (D-073), and confirm the receiver idles high with the far end unpowered.
 
 ## D-123
 

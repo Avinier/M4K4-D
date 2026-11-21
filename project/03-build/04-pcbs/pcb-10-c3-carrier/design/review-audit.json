@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "D1_anode_input": true,
+    "D1_cathode_devkit": true,
+    "J12_DNP": true,
+    "ready_R42_retained": true,
+    "ready_R43_retained": true,
+    "J12_absent_assembly": true,
+    "assembly_sets_match": true,
+    "assembly_count": true
+  },
+  "result": "PASS",
+  "bom_rows": 29,
+  "assembled_parts": 65
+}

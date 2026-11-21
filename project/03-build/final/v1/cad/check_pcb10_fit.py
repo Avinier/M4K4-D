@@ -12,6 +12,7 @@ script owns the real parts. The vendor Pi and cooler are tested as their boxes.
 """
 
 import importlib.util
+import sys
 from pathlib import Path
 
 from build123d import Compound, Location, import_step
@@ -24,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 BOARD_STEP = HERE.parents[2] / "04-pcbs/pcb-10-c3-carrier/cad/pcb-10-c3-carrier-revA.step"
 spec = importlib.util.spec_from_file_location("makad_v1_entry", HERE / "makad-v1.step.py")
 entry = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = entry
 spec.loader.exec_module(entry)
 MNT = entry.PCB10_MOUNT
 

@@ -1322,10 +1322,10 @@ def port_parts():
            _tag(_port_box("xh"), "M12_JST_XHP_3_BALANCE_PORT_PLUG", "#F4F1E6"),
            _tag(_blk(*BALANCE["pair"]), "M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR", "#F4F1E6")]
     for card in BALANCE_FUSE["cards"]:
+        # Keep the cured/potted clearance envelope for the pack-removal screen.
+        # The actual PCB and fuses are installed from the KiCad STEP in pcb_integration.
         out.append(_tag(_blk(*card["carrier"]),
-                        f"M12_CH103_{card['name']}_FUSE_CARD_POTTED_ENVELOPE", "#CDA44D"))
-        for tap, box in card["fuses"]:
-            out.append(_tag(_blk(*box), f"M12_CH103_{tap}_LITTELFUSE_0466001_1206", "#A89B79"))
+                        f"M12_CH103_{card['name']}_FUSE_CARD_POTTED_ENVELOPE", "#CDA44D", 0.15))
     length, w, h = PORTS["corridor"]
     mouth = PORTS["face_x"] + PORTS["recess"]
     for k in ("xt30", "xh"):

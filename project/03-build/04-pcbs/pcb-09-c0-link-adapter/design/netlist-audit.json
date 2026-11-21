@@ -1,9 +1,12 @@
 {
   "result": "PASS",
-  "exported_component_pins_checked": 118,
+  "exported_component_pins_checked": 124,
   "checks": {
     "manifest_matches_export": true,
     "j6_pin_order": true,
+    "service_series_paths": true,
+    "i2c_pullups_pi_side": true,
+    "button_pullup_dnp": true,
     "local_bus_header": true,
     "button_off_header": true,
     "i2c1_stays_on_test_pads": true,

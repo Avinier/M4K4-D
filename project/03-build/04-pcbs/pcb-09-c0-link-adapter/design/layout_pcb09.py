@@ -43,11 +43,11 @@ SOCKET_ONLY_B = [(93.7, 116.55), (158.1, 116.55), (158.1, 121.8), (151.8, 121.8)
 COPPER = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 
 # ---------------------------------------------------------------- placement
-# (x, y, rotation). Side is kept from the schematic transfer; U1 stays on B.
+# (x, y, rotation). Side is kept except U1/C1, which move to F.Cu.
 PLACE = {
     # F (top)
     "J2": (143.0, 103.6, 180),     # J9-1 head, side entry at the +Y edge; pins 5-2 over U1's 8-5
-    "U1": (143.045, 112.0, 90),    # head THVD1451 on top: 1-4 face the strip, 8-5 face J2
+    "U1": (143.045, 112.0, 90),    # head SN65HVD31 on top: 1-4 face the strip, 8-5 face J2
     "C1": (139.4, 113.6, 90),      # U1 bypass, left of U1
     "J5": (153.7, 104.0, 0),       # J9-4 fan GH2 (D-092 amendment)
     "J4": (161.5, 111.3, 0),       # J9-3 audio, top entry; pads face the F audio band
@@ -59,7 +59,7 @@ PLACE = {
     # B (underside)
     "R3": (141.775, 106.0, 0),     # head receiver 120 R, over the A/B vias
     "R1": (145.3, 112.0, 180),     # HEAD_TX pull-up, under U1
-    "U2": (164.5, 110.9, 90),      # base THVD1451; 5-8 face J3
+    "U2": (164.5, 110.9, 90),      # base SN65HVD31; 5-8 face J3
     "R4": (165.77, 105.5, 180),    # base receiver 120 R, over the U2/J3 vias
     "R2": (160.8, 112.4, -90),     # BASE_TX pull-up; pad 2 (BASE_TX) faces the B band
     "C2": (168.4, 113.4, 90),      # U2 bypass
@@ -70,6 +70,9 @@ PLACE = {
     "D1": (153.7, 108.4, 0),       # fan flyback
     "C3": (150.4, 105.4, 90),      # fan 10 uF
     "C4": (152.4, 105.0, 90),      # fan 100 nF
+    "R13": (172,114.3,90),
+    "R14": (175,114.3,90),
+    "R15": (178,114.3,90),
     "R7": (172.8, 102.7, 0),      # button pull-up
     "R8": (173.0, 108.5, 90),     # button series
     "C5": (171.8, 105.0, 90),     # optional button capacitor, DNP
@@ -133,25 +136,53 @@ def placement(b):
                            "36": "/I2C_GPIO_SDA", "37": "/I2C_GPIO_SCL"})
     b.clone_footprint("J3", "J6", "REAR_SERVICE_W40_W44", sym("J6"),
                       dict(zip(map(str, range(1, 7)),
-                               ("/+3V3_PI", "/I2C_GPIO_SDA", "/I2C_GPIO_SCL",
+                               ("/+3V3_SERVICE", "/SERVICE_SDA", "/SERVICE_SCL",
                                 "/GND", "/BTN_SENSE", "/PWR_OFF"))))
     for ref, source, value, nets, dnp in (
-        ("R7", "R6", "10k", ("/+3V3_PI", "/BTN_SENSE"), False),
+        ("R7", "R6", "10k", ("/+3V3_PI", "/BTN_SENSE"), True),
         ("R8", "R6", "2.2k", ("/BTN_SENSE", "/BTN_GPIO12"), False),
         ("R9", "R6", "1k", ("/OFF_GPIO13", "/PWR_OFF"), False),
         ("R10", "R6", "100k", ("/PWR_OFF", "/GND"), False),
         ("R11", "R6", "4.7k", ("/+3V3_PI", "/I2C_GPIO_SDA"), False),
         ("R12", "R6", "4.7k", ("/+3V3_PI", "/I2C_GPIO_SCL"), False),
+        ("R13", "R6", "100", ("/+3V3_PI", "/+3V3_SERVICE"), False),
+        ("R14", "R6", "220", ("/I2C_GPIO_SDA", "/SERVICE_SDA"), False),
+        ("R15", "R6", "220", ("/I2C_GPIO_SCL", "/SERVICE_SCL"), False),
         ("C5", "C2", "100n", ("/BTN_GPIO12", "/GND"), True),
     ):
         b.clone_footprint(source, ref, value, sym(ref), {"1": nets[0], "2": nets[1]}, dnp=dnp)
     if "JST_XH_B2B-XH-A" in next(r for r in b.blocks("footprint") if '"Reference" "J5"' in r):
         K.replace_footprint(b, "J5", LIB / "Connector_JST.pretty", "JST_GH_BM02B-GHS-TBT_1x02-1MP_P1.25mm_Vertical")
+    for ref in ("R13","R14","R15"):
+        b.move(ref,100,100,0)
+        K.replace_footprint(b, ref, LIB/"Resistor_SMD.pretty", "R_0603_1608Metric", side="F")
+    # Custom socket retains the 1.0 mm drill and a 0.25 mm annular ring.
+    raw=next(r for r in b.blocks("footprint") if '(property "Reference" "J1"' in r)
+    new=raw.replace('Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical','pcb09:PinSocket_2x20_P2.54mm_Vertical_1.5mmPads').replace('(size 1.7 1.7)','(size 1.5 1.5)')
+    b.text=b.text.replace(raw,new);b._index()
     for ref, (lib, name) in TO_TOP.items():
         if b.fp(ref)["layer"] == "B.Cu":
             K.replace_footprint(b, ref, LIB / lib, name, side="F")
     for ref, (x, y, r) in PLACE.items():
         b.move(ref, x, y, r)
+
+
+def labels(b):
+    entries=[("J9-1",136.3,103.5,90,"F"),("J9-2",170.3,107.2,90,"F"),
+             ("J9-3",161.5,115.6,0,"F"),("J9-4",153.7,107.6,0,"F"),
+             ("J6 SERVICE 3V3",176.5,101.4,0,"F"),
+             ("PCB-09 B",150.8,113,90,"F"),("GND",136.6,112,0,"F"),
+             ("3V3",136.6,109,0,"F"),("5V",148.6,108.3,0,"F"),
+             ("1",105.58,118,0,"F"),("2",108.12,118,0,"F"),
+             ("TP1 SDA / TP2 SCL",143.5,101.2,0,"B"),
+             ("5V SENSE",175.5,100.9,0,"B"),
+             ("1",146.125,107.5,0,"F"),("1",161.375,107.3,0,"F"),
+             ("1",154.5,114.9,0,"F"),("1",173.575,111.5,0,"F")]
+    for name,x,y,angle,side in entries:
+        mirror=' (justify mirror)' if side=='B' else ''
+        b.add(f'(gr_text "{name}" (at {x} {y} {angle}) (layer "{side}.SilkS") '
+              f'(uuid "{K.gen_uuid(f"label/{name}/{x}/{y}")}") '
+              f'(effects (font (size 1 1) (thickness 0.16)){mirror}))')
 
 
 # ---------------------------------------------------------------- routing (by hand, D-060)
@@ -193,19 +224,19 @@ VIAS = {
     "V_5VSENSE": (167.125, 111.75, "/5V_SENSE_TP_ONLY"),
     "V_GND_C1": (139.4, 111.6, "/GND"), "V_GND_J2": (147.2, 106.9, "/GND"), "V_GND_J4": (158.375, 111.75, "/GND"),
     "V_GND_Q1": (158.0, 109.9, "/GND"), "V_GND_R6": (160.9, 104.2, "/GND"), "V_GND_C3C4": (149.2, 103.0, "/GND"),
-"V_GND_C2": (169.4, 112.0, "/GND"),
+"V_GND_C2": (169.2, 112.0, "/GND"),
     # Rev B: no In1 signal tracks and no via at the LRCLK/5V strip exits.
     "V_GPIO_SDA": (147.0, 115.8, "/I2C_GPIO_SDA"),
-    "V_J6_SDA": (174.825, 112.5, "/I2C_GPIO_SDA"),
-    "V_J6_SCL": (176.075, 112.5, "/I2C_GPIO_SCL"),
+    "V_J6_SDA": (173.7, 113, "/I2C_GPIO_SDA"),
+    "V_J6_SCL": (178, 115.8, "/I2C_GPIO_SCL"),
     "V_GPIO_SCL": (149.2, 116.0, "/I2C_GPIO_SCL"),
     "V_BTN_HEADER": (139.87, 115.8, "/BTN_GPIO12"),
     "V_BTN_R8": (170.8, 113.0, "/BTN_GPIO12"),
     "V_OFF_HEADER": (144.45, 116.05, "/OFF_GPIO13"),
-    "V_OFF_R9": (172.0, 113.6, "/OFF_GPIO13"),
+    "V_OFF_R9": (171.6, 111.8, "/OFF_GPIO13"),
     "V_OFF_R9_B": (179.5, 113.6, "/OFF_GPIO13"),
-    "V_J6_3V3": (173.575, 112.5, "/+3V3_PI"),
-    "V_J6_GND": (177.325, 112.5, "/GND"),
+    "V_J6_3V3": (171.7, 110.5, "/+3V3_PI"),
+    "V_J6_GND": (177.325, 111.1, "/GND"),
     "V_BTN_SENSE_R8": (172.0, 109.325, "/BTN_SENSE"),
     "V_J6_BTN": (178.575, 108.5, "/BTN_SENSE"),
     "V_J6_OFF": (179.825, 108.5, "/PWR_OFF"),
@@ -304,32 +335,32 @@ def routes():
     add("U2_3V3", "B.Cu", "/+3V3_PI", 0.3, (166.405, 113.375), (167.2, 113.375), (168.0, 114.175), (168.4, 114.175),
         VIAS["V_3V3_U2"][:2])
     add("R2_3V3", "B.Cu", "/+3V3_PI", 0.3, (160.8, 111.6), VIAS["V_3V3_R2"][:2])
-    add("C2_GND", "B.Cu", "/GND", 0.3, (168.4, 112.625), (168.775, 112.625), (169.4, 112.0))
+    add("C2_GND", "B.Cu", "/GND", 0.3, (168.4, 112.625), (168.575, 112.625), (169.2, 112.0))
     add("TP4", "B.Cu", "/5V_SENSE_TP_ONLY", 0.25, VIAS["V_5VSENSE"][:2], (167.125, 110.2), (169.025, 108.3), (169.6, 108.3))
     # --- rev B service interface and local rev A escape reroutes.
-    add("GPIO_SDA_B", "B.Cu", "/I2C_GPIO_SDA", 0.16, pin(36),
+    add("GPIO_SDA_B", "B.Cu", "/I2C_GPIO_SDA", 0.2, pin(36),
         (146.2, 117.1483), (146.2, 115.4), (146.6, 115.4), VIAS["V_GPIO_SDA"][:2])
-    add("GPIO_SDA_IN2", "In2.Cu", "/I2C_GPIO_SDA", 0.16,
-        VIAS["V_GPIO_SDA"][:2], (147.0, 114.5), (174.825, 114.5),
+    add("GPIO_SDA_IN2", "In2.Cu", "/I2C_GPIO_SDA", 0.2,
+        VIAS["V_GPIO_SDA"][:2], (147.0, 114.5), (173.7, 114.5),
         VIAS["V_J6_SDA"][:2])
-    add("GPIO_SCL_B", "B.Cu", "/I2C_GPIO_SCL", 0.16, pin(37),
+    add("GPIO_SCL_B", "B.Cu", "/I2C_GPIO_SCL", 0.2, pin(37),
         (148.76, 119.6683), (148.76, 116.44), VIAS["V_GPIO_SCL"][:2])
-    add("GPIO_SCL_IN2", "In2.Cu", "/I2C_GPIO_SCL", 0.16,
+    add("GPIO_SCL_IN2", "In2.Cu", "/I2C_GPIO_SCL", 0.2,
         VIAS["V_GPIO_SCL"][:2], (149.2, 115.4), (151.4, 115.4),
         (151.6, 115.2), (166.0, 115.2), (166.9, 116.1),
         (169.9, 116.1), (170.6, 115.4),
-        (176.075, 115.4), VIAS["V_J6_SCL"][:2])
-    add("BTN_HEADER_B", "B.Cu", "/BTN_GPIO12", 0.16,
+        (178, 115.4), VIAS["V_J6_SCL"][:2])
+    add("BTN_HEADER_B", "B.Cu", "/BTN_GPIO12", 0.2,
         pin(32), VIAS["V_BTN_HEADER"][:2])
-    add("BTN_IN2", "In2.Cu", "/BTN_GPIO12", 0.16,
+    add("BTN_IN2", "In2.Cu", "/BTN_GPIO12", 0.2,
         VIAS["V_BTN_HEADER"][:2], (139.87, 113.0), VIAS["V_BTN_R8"][:2])
-    add("OFF_HEADER_B", "B.Cu", "/OFF_GPIO13", 0.16,
+    add("OFF_HEADER_B", "B.Cu", "/OFF_GPIO13", 0.2,
         pin(33), (142.41, YU), (143.55, YU), (143.55, 116.95), VIAS["V_OFF_HEADER"][:2])
-    add("OFF_IN2", "In2.Cu", "/OFF_GPIO13", 0.16,
-        VIAS["V_OFF_HEADER"][:2], (144.45, 113.8), (172.0, 113.8), VIAS["V_OFF_R9"][:2])
-    add("BTN_R8_B", "B.Cu", "/BTN_GPIO12", 0.16,
+    add("OFF_IN2", "In2.Cu", "/OFF_GPIO13", 0.2,
+        VIAS["V_OFF_HEADER"][:2], (144.45, 113.8), (171.6, 113.8), VIAS["V_OFF_R9"][:2])
+    add("BTN_R8_B", "B.Cu", "/BTN_GPIO12", 0.2,
         VIAS["V_BTN_R8"][:2], (170.8, 105.825), (171.8, 105.825))
-    add("BTN_R8_PAD", "B.Cu", "/BTN_GPIO12", 0.16,
+    add("BTN_R8_PAD", "B.Cu", "/BTN_GPIO12", 0.2,
         (170.8, 107.675), (173.0, 107.675))
     add("R7_3V3", "B.Cu", "/+3V3_PI", 0.2,
         (171.975, 102.7), VIAS["V_R7_3V3"][:2])
@@ -337,39 +368,42 @@ def routes():
         (175.175, 102.8), VIAS["V_R11_3V3"][:2])
     add("R12_3V3", "B.Cu", "/+3V3_PI", 0.2,
         (178.375, 102.8), VIAS["V_R12_3V3"][:2])
-    add("R7_R8_SENSE", "B.Cu", "/BTN_SENSE", 0.16,
+    add("R7_R8_SENSE", "B.Cu", "/BTN_SENSE", 0.2,
         (173.625, 102.7), (173.625, 105.1), (173.9, 105.375),
         (173.9, 109.325), VIAS["V_BTN_SENSE_R8"][:2])
-    add("SENSE_IN2", "In2.Cu", "/BTN_SENSE", 0.16,
+    add("SENSE_IN2", "In2.Cu", "/BTN_SENSE", 0.2,
         VIAS["V_BTN_SENSE_R8"][:2], (178.575, 109.325), VIAS["V_J6_BTN"][:2])
-    add("OFF_R9_B", "B.Cu", "/OFF_GPIO13", 0.16,
+    add("OFF_R9_B", "B.Cu", "/OFF_GPIO13", 0.2,
         VIAS["V_OFF_R9_B"][:2], (179.5, 111.825))
-    add("OFF_R9_F", "F.Cu", "/OFF_GPIO13", 0.16,
-        VIAS["V_OFF_R9"][:2], VIAS["V_OFF_R9_B"][:2])
-    add("J6_3V3_LINK", "B.Cu", "/+3V3_PI", 0.16,
-        VIAS["V_J6_3V3"][:2], (173.575, 114.8),
+    add("OFF_R9_F", "In1.Cu", "/OFF_GPIO13", 0.2,
+        VIAS["V_OFF_R9"][:2], (171.6,114.2),(178.9,114.2), VIAS["V_OFF_R9_B"][:2])
+    add("J6_3V3_LINK", "B.Cu", "/+3V3_PI", 0.2,
+        VIAS["V_J6_3V3"][:2], (172.5,111.3),(172.5, 114.8),
         (168.4, 114.8), VIAS["V_3V3_U2"][:2])
-    add("PWR_OFF_R9", "B.Cu", "/PWR_OFF", 0.16,
+    add("PWR_OFF_R9", "B.Cu", "/PWR_OFF", 0.2,
         VIAS["V_J6_OFF"][:2], (179.825, 109.85), (179.5, 110.175))
-    add("PWR_OFF_R10", "B.Cu", "/PWR_OFF", 0.16,
+    add("PWR_OFF_R10", "B.Cu", "/PWR_OFF", 0.2,
         VIAS["V_J6_OFF"][:2], (179.825, 107.5), (180.5, 106.825))
-    add("R11_SDA", "B.Cu", "/I2C_GPIO_SDA", 0.16,
-        (176.825, 102.8), (174.825, 104.8), VIAS["V_J6_SDA"][:2])
+    add("R11_SDA", "B.Cu", "/I2C_GPIO_SDA", 0.2,
+        (176.825, 102.8), (175, 104.625), (175,111.7), VIAS["V_J6_SDA"][:2])
     add("R12_SCL", "B.Cu", "/I2C_GPIO_SCL", 0.16,
-        (180.025, 102.8), (180.025, 104.55), (176.075, 108.5),
-        VIAS["V_J6_SCL"][:2])
+        (180.025, 102.8), (180.025, 104.55), (176.075,108.5), (176.075,113.875), VIAS["V_J6_SCL"][:2])
     add("C5_GND", "B.Cu", "/GND", 0.2,
         (171.8, 104.175), VIAS["V_C5_GND"][:2])
     add("R10_GND", "B.Cu", "/GND", 0.2,
         (180.5, 105.175), (181.425, 105.175), (181.9, 104.7), VIAS["V_R10_GND"][:2])
-    for name, net, x in (("3V3", "/+3V3_PI", 173.575),
-                         ("SDA", "/I2C_GPIO_SDA", 174.825),
-                         ("SCL", "/I2C_GPIO_SCL", 176.075),
-                         ("GND", "/GND", 177.325)):
-        add("J6_" + name, "F.Cu", net, 0.16, (x, 109.95), (x, 112.5))
-    add("J6_SENSE", "F.Cu", "/BTN_SENSE", 0.16,
+    for name,net,x,rx in (("3V3","/+3V3_SERVICE",173.575,172),
+                           ("SDA","/SERVICE_SDA",174.825,175),
+                           ("SCL","/SERVICE_SCL",176.075,178)):
+        add("J6_"+name,"F.Cu",net,.2,(x,109.95),(x,111.2),(rx,111.2+abs(rx-x)),(rx,113.475))
+    for net,x in (("/I2C_GPIO_SCL",178),):
+        add("series_pi_"+net,"F.Cu",net,.2,(x,115.125),(x,115.8))
+    add("series_pi_3V3","F.Cu","/+3V3_PI",.2,(171.7,110.5),(170,112.2),(170,114.125),(171,115.125),(172,115.125))
+    add("series_pi_SDA","F.Cu","/I2C_GPIO_SDA",.2,(173.7,113),(173.7,115.125),(175,115.125))
+    add("J6_GND","F.Cu","/GND",.2,(177.325,109.95),(177.325,111.1))
+    add("J6_SENSE", "F.Cu", "/BTN_SENSE", 0.2,
         VIAS["V_J6_BTN"][:2], (178.575, 109.95))
-    add("J6_OFF", "F.Cu", "/PWR_OFF", 0.16,
+    add("J6_OFF", "F.Cu", "/PWR_OFF", 0.2,
         VIAS["V_J6_OFF"][:2], (179.825, 109.95))
     return r
 
@@ -377,6 +411,10 @@ def routes():
 def routing(b):
     items = []
     for name, layer, net, w, pts in routes():
+        # P4.5: widen the unconstrained head-TX bay tracks. The 0.32 mm-pitch
+        # base/audio bands and tight SCL escape retain 0.16 mm (DRC-required).
+        if net == "/HEAD_TX" and min(p[0] for p in pts) >= 134.7:
+            w = max(w, .2)
         items += K.track(name, pts, w, layer, net)
     for name, (x, y, net) in VIAS.items():
         items.append(K.via(name, (x, y), net))
@@ -397,7 +435,7 @@ MPN = {  # BOM part numbers; values come from the schematic
     "J1": ("SSW-120-01-T-D", "Samtec"), "J2": ("SM06B-GHS-TB(LF)(SN)", "JST"), "J3": ("BM06B-GHS-TBT(LF)(SN)(N)", "JST"),
     "J4": ("BM10B-GHS-TBT(LF)(SN)(N)", "JST"), "J5": ("BM02B-GHS-TBT(LF)(SN)(N)", "JST"),
     "J6": ("BM06B-GHS-TBT(LF)(SN)(N)", "JST"),
-    "U1": ("THVD1451DR", "Texas Instruments"), "U2": ("THVD1451DR", "Texas Instruments"),
+    "U1": ("SN65HVD31DR", "Texas Instruments"), "U2": ("SN65HVD31DR", "Texas Instruments"),
     "Q1": ("AO3400A", "Alpha & Omega"), "D1": ("1N5819HW-7-F", "Diodes Inc."),
 }
 
@@ -447,6 +485,8 @@ def export(include_step=True):
         w.writerow(["Comment", "Designator", "Footprint", "Quantity", "MPN", "Manufacturer", "LCSC Part #"])
         for (val, fp, mpn, mfr), refs in sorted(groups.items(), key=lambda kv: natural(sorted(kv[1], key=natural)[0])):
             refs = sorted(refs, key=natural)
+            if "R13" in refs:
+                val += " >=0.25W; >=0.14W after thermal derating"
             w.writerow([val, ",".join(refs), fp, len(refs), mpn, mfr, ""])
     with zipfile.ZipFile(FAB / "pcb-09-c0-link-adapter-revB-gerbers.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(gerb.iterdir()):
@@ -470,6 +510,7 @@ def main():
     board_setup(b)
     placement(b)
     routing(b)
+    labels(b)
     set_origin(b)
     b.save()
     if args.no_drc:

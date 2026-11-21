@@ -187,3 +187,11 @@ Record dated entries: decisions raised, revisions, orders, bench results.
 - **2026-10-26:** lesson 5. Models audited; board STEP exported with parts; new fit check `final/v1/cad/check_pcb11_fit.py` PASS (LED on axis, 0.76 mm to the lip at worst, back parts 0.41 mm from the bracket). Rev A outputs exported to `fab/revA/`: one origin throughout, no silkscreen. Stage 1 done.
 
 - **2026-11-01:** rev-A KiCad STEP replaces the board/component placeholder in the final inspection and presentation assemblies. Mounting hardware, mated plugs and cable reserves are retained; DNP models are omitted according to the layout. Shared [integration verification](../../final/v1/cad/pcb-integration-report.json) records the nine-board placement/static check and the corrected PCB-10 JP1/upright clash. This completes CAD replacement, not procurement or physical acceptance.
+
+## Wire assembly key — 2026-11-19
+
+![Front and mirrored back wire-pad map](wire-pad-assembly.png)
+
+Drawing generated from the saved KiCad lands by `../tools/wire_pad_drawings.py`. Match the component arrangement before identifying the solder face. Solder and continuity-check before seating, then anchor the leads at the socket/groove.
+
+K2: D1 J6 / GPIO6 is the design candidate, conditional on received-header, deployed-firmware and loaded-supply checks in [head wiring](../head-review-wiring.md). Confirm V6 / C52917434 in the PCBA part record; no substitution with the older LED.

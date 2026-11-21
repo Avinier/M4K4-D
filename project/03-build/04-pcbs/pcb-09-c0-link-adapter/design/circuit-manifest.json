@@ -2,7 +2,7 @@
   "J1": {
     "value": "SSW-120-01-T-D",
     "symbol": "Connector_Generic:Conn_02x20_Odd_Even",
-    "footprint": "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
+    "footprint": "pcb09:PinSocket_2x20_P2.54mm_Vertical_1.5mmPads",
     "pins": {
       "1": "+3V3_PI",
       "2": "+5V_PI",
@@ -48,7 +48,7 @@
     "dnp": false
   },
   "U1": {
-    "value": "THVD1451DR",
+    "value": "SN65HVD31DR",
     "symbol": "Interface_UART:THVD1451D",
     "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "pins": {
@@ -108,7 +108,7 @@
     "dnp": false
   },
   "U2": {
-    "value": "THVD1451DR",
+    "value": "SN65HVD31DR",
     "symbol": "Interface_UART:THVD1451D",
     "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "pins": {
@@ -261,9 +261,9 @@
     "symbol": "Connector_Generic:Conn_01x06",
     "footprint": "Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical",
     "pins": {
-      "1": "+3V3_PI",
-      "2": "I2C_GPIO_SDA",
-      "3": "I2C_GPIO_SCL",
+      "1": "+3V3_SERVICE",
+      "2": "SERVICE_SDA",
+      "3": "SERVICE_SCL",
       "4": "GND",
       "5": "BTN_SENSE",
       "6": "PWR_OFF"
@@ -278,7 +278,7 @@
       "1": "+3V3_PI",
       "2": "BTN_SENSE"
     },
-    "dnp": false
+    "dnp": true
   },
   "R8": {
     "value": "2.2k",
@@ -337,6 +337,36 @@
     "pins": {
       "1": "+3V3_PI",
       "2": "I2C_GPIO_SCL"
+    },
+    "dnp": false
+  },
+  "R13": {
+    "value": "100",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "+3V3_PI",
+      "2": "+3V3_SERVICE"
+    },
+    "dnp": false
+  },
+  "R14": {
+    "value": "220",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "I2C_GPIO_SDA",
+      "2": "SERVICE_SDA"
+    },
+    "dnp": false
+  },
+  "R15": {
+    "value": "220",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "pins": {
+      "1": "I2C_GPIO_SCL",
+      "2": "SERVICE_SCL"
     },
     "dnp": false
   },

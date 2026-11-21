@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-17-balance-fuse-cards/design/pcb-17-balance-fuse-cards.kicad_sch")
-		(date "2026-11-18T10:57:42")
+		(date "2026-11-21T20:13:16")
 		(tool "Eeschema 10.99.0-5923-gde08734017")
 		(sheet
 			(number "1")

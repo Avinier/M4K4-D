@@ -424,4 +424,70 @@
 			(xyz 0 0 0)
 		)
 	)
-)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "0909c0de-bafe-526e-8160-3521639fba68")
+		(name "metal_clip_-4.325")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -4.325 -2.26)
+				(xy -1.875 -2.26)
+				(xy -1.875 -0.66)
+				(xy -4.325 -0.66)
+			)
+		)
+	)	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "0909c0de-a78a-5538-9927-1d1b7591fe49")
+		(name "metal_clip_7.875")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 7.875 -2.26)
+				(xy 10.325 -2.26)
+				(xy 10.325 -0.66)
+				(xy 7.875 -0.66)
+			)
+		)
+	))

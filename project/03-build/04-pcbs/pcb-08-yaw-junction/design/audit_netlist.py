@@ -15,6 +15,7 @@ POWER = (HEAD, C2, DISP, "GND_HEAD", "GND_C2", "GND_DISPLAY", "+11V1_YAW")
 def main():
     manifest = json.loads((HERE / "circuit-manifest.json").read_text())
     exported = K.parse((HERE / "pcb-08-yaw-junction.net").read_text())
+    values = {K.find(c,"ref")[1]: K.find(c,"value")[1] for c in K.find(exported,"components")[1:]}
     actual = {
         (K.find(node, "ref")[1], K.find(node, "pin")[1]): K.find(net, "name")[1].lstrip("/")
         for net in K.find(exported, "nets")[1:]
@@ -42,6 +43,7 @@ def main():
             and (at("J2", 6) is None or at("J2", 6).startswith("unconnected")),
         "rs422_pairs_pass_through": all(sorted(r for r, _ in pins_of(n)) == ["J2", "J4"]
                                         for n in ("C0TX_P", "C0TX_N", "C2TX_N", "C2TX_P")),
+        "link_reference_resistor_100ohm": manifest["R1"]["value"] == values["R1"] == "100",
         "link_gnd_only_through_r1": pins_of("LINK_GND") == [("J2", "1"), ("R1", "1")],
         "gnd_sig_members": {r for r, _ in pins_of("GND_SIG")} == {"J4", "J5", "J6", "R1", "TP2"},
         "j8_8_yaw_order": [at("J5", p) for p in range(1, 4)] == ["GND_SIG", "+11V1_YAW", "SERVO_DATA"],

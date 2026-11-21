@@ -64,7 +64,7 @@ Header pins (user guide, v1.1):
 Two facts the pin map v0.1 did not have:
 
 - **On v1.1 the RGB LED is on GPIO38**, not GPIO48 (v1.0 had it on 48). So GPIO48 is free for `WDI` on v1.1, and GPIO38 drives the LED's data input, so it is not a clean spare. On a v1.0 board `WDI` would also clock the LED: harmless flicker, no fault.
-- **The 5V header pin is `VCC_5V`, downstream of the USB diodes** (1N5819 from each USB `VBUS`). A service USB cable therefore powers the carrier's 5 V net, and through `J10-1` it back-feeds `W11` into PCB-04's `PB-SAFE-BASE` output and the GP2Y. See gap 4.
+- **The 5V header pin is `VCC_5V`, downstream of the USB diodes** (1N5819 from each USB `VBUS`). A service USB cable therefore powers the DevKitC-side 5 V net. The fitted D1 blocks its direct path to `J10-1` and W11; N8 must still test indirect back-feed paths. See gap 4 and the review corrections below.
 
 GPIO35–37 are free on the N8 module (they go to octal PSRAM only on R8 variants, `CA-03`).
 
@@ -102,7 +102,7 @@ v0.2 (D-068) assigned the pins by function; v0.3 reassigns them at placement (le
 | Block | Parts | Rules |
 |---|---|---|
 | DevKitC | U1 ESP32-S3-DevKitC-1-N8 (CH-045), soldered through its 2 × 22 headers | 5V pin from `J10-1` (gap 4); 3V3 pins feed the carrier's 3.3 V logic; EN (J1-3) pulled low by the watchdog |
-| Base link (`CA-05`) | U2 THVD1451 (or gap 3), 120 Ω across the receiver `A`/`B`, 0.1 µF at `VCC` | Full duplex, 921.6 kbaud. Open, short and idle fail-safe in the part, so no bias resistors. PCB-10 terminates its own receiver; PCB-09 terminates its own |
+| Base link (`CA-05`) | U2 SN65HVD31DR ([D-122](../../decisions.md#d-122); designed around the pin-identical THVD1451) (or gap 3), 120 Ω across the receiver `A`/`B`, 0.1 µF at `VCC` | Full duplex, 921.6 kbaud. Open, short and idle fail-safe in the part, so no bias resistors. PCB-10 terminates its own receiver; PCB-09 terminates its own |
 | Watchdog (`BD-10`, D-068) | U3 **TPS3436CCCBGDDFRQ1**, pinout C, SOT-23-8 (DDF) | `SET0`, `SET1` to GND: tWC 5 ms, tWO 15 ms, so feed every 10 ms (window 5.5–18 ms, late fault ≤ 22 ms); 500 ms startup delay (first edge from early boot), 200 ms `WDO` assert. `WDI` from GPIO48 with 10 kΩ pull-up. `WDO` open drain, 10 kΩ pull-up, to DevKitC EN and the READY gate. `WD-EN` pulled high; service jumper `JP_SVC` to GND disables the watchdog and forces READY low. `MR`: see gap 7. 0.1 µF at `VDD` (datasheet) |
 | READY (`BD-10`, `BC-08`) | U5 74LVC1G11 (3-input AND) | `C3_READY = WDO ∧ WD-EN ∧ MCU_RDY`. `MCU_RDY` (GPIO2) has a 10 kΩ pull-down. Output through ≥ 1 kΩ to `J10-12` pin 2 (`BASE_READY` at PCB-03) and to U4 |
 | Sleep gate (power-boards §2.4) | U4 74LVC1G08 | `SLP = nSLEEP ∧ C3_READY`, each input with 100 kΩ to GND, output to `J10-5`/`J10-6` pin 1. Replaces the N-FET stages (`VIH` 2.5 V) |
@@ -114,7 +114,7 @@ v0.2 (D-068) assigned the pins by function; v0.3 reassigns them at placement (le
 | Inputs from other boards | ≥ 1 kΩ series and 100 kΩ pull-down on `MOTOR_PRESENT` | Fail-inactive; harness rule `PA-11.6` |
 | Test points | Every rail, both link pairs, `WDI`, `WDO`, `C3_READY`, `SLP`, `FLT` | Not under the DevKitC: they would be unreachable once it is soldered |
 
-**Supply.** 5 V comes in on `J10-1` (`PB-SAFE-BASE`, Micro-Fit 3.0, from PCB-04 `J4-4`). The 3.3 V logic comes from the DevKitC's own SGM2212-3.3 (800 mA). Since [D-093](../../decisions.md#d-093), `J10-1` is fed by the shared bought 5 V buck through `W11`, which needs a series Schottky so the DevKitC's USB `VCC_5V` (above) cannot back-feed the buck output.
+**Supply.** 5 V comes in on `J10-1` (`PB-SAFE-BASE`, Micro-Fit 3.0, from M5 through W11). The 3.3 V logic comes from the DevKitC's own SGM2212-3.3 (800 mA). Since [D-093](../../decisions.md#d-093), `J10-1` is fed by the shared bought 5 V buck through `W11`, which needs a series Schottky so the DevKitC's USB `VCC_5V` (above) cannot back-feed the buck output.
 
 | 3.3 V load | Current (`D` datasheet, `E` estimate) |
 |---|---|
@@ -131,7 +131,7 @@ The GP2Y takes 30 mA average, 40 mA maximum (`D`) from the 5 V net.
 
 | Ref | Part | Package | Pins (datasheet) | KiCad stock |
 |---|---|---|---|---|
-| U2 | THVD1451DR | SOIC-8 (D) | 1 VCC, 2 R, 3 D, 4 GND, 5 Y, 6 Z, 7 B, 8 A (Pin Functions, full-duplex devices) | Symbol `Interface_UART:THVD1451D`; footprint SOIC-8 |
+| U2 | SN65HVD31DR (D-122; was THVD1451DR) | SOIC-8 (D) | 1 VCC, 2 R, 3 D, 4 GND, 5 Y, 6 Z, 7 B, 8 A (Pin Functions, full-duplex devices) | Symbol `Interface_UART:THVD1451D`; footprint SOIC-8 |
 | U2 alt. | THVD1451DRBR | VSON-8 (DRB) 3 × 3 | Same numbers, plus a thermal pad to GND | Footprint DFN-8-1EP 3×3 |
 | U2 alt. | MAX3490EESA+ (ADI) | SOIC-8 | Same as THVD1451 D (industry-standard full-duplex pinout); 3.0–3.6 V, 12 Mbps, open-input fail-safe only | Symbol in `Interface_UART` |
 | U3 | TPS3436CCCBGDDFRQ1 (D-068; CFDBE unobtainable) | SOT-23-8 thin (DDF) | Pinout C: 1 SET0, 2 MR, 3 WDI, 4 GND, 5 SET1, 6 WD-EN, 7 WDO, 8 VDD (Fig. 6-3, Table 6-1). VDD 1.04–6.0 V | **No symbol** (only TPS3430): a project symbol. Footprint `Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm` |
@@ -147,7 +147,7 @@ Ten GH headers and one Micro-Fit, as in the CAD (`C3_GH_ROWS`): row Z 86 `J10-2`
 
 | Conn. | Pins, 1 → n | Order owned by |
 |---|---|---|
-| `J10-1` (MF3 1×2) | +5V (`PB-SAFE-BASE`), GND | 05-harness §5.1 (D-039), mates PCB-04 `J4-4` |
+| `J10-1` (MF3 1×2) | +5V (`PB-SAFE-BASE`), GND | 05-harness §5.1 (D-039), mates M5 through W11 |
 | **`J10-2`** (GH6) | GND, `C0TX+`, `C0TX−`, `C3TX−`, `C3TX+`, spare (reordered at layout) | **Set here (below)**; PCB-09 `J9-2` follows |
 | `J10-3`/`J10-4` (GH4) | GND, +3V3_ENC, ENC_A, ENC_B | 05-harness §5.2 (D-039); single-ended lead re-crimped on the motor |
 | `J10-5`/`J10-6` (GH6) | SLP, IN1, IN2, FLT, GND, spare | power-boards §2.4 (fixed) |
@@ -428,7 +428,7 @@ Reference labels are on the fab layers (`refs_to_fab()`). `audit()`: every part 
 - **ERC** 0 errors, 0 warnings. **DRC** with schematic parity: 0 errors, 0 unconnected, plus the cosmetic warnings explained under Routing. **`audit()`**: every part that is placed has its 3D model, U1 included; TP1–TP4, TP9–TP12 and the holes are out of the position file.
 - **DevKitC model:** built from `pcb10_devkitc()` in `final/v1/cad/makad-v1.step.py`, so the board STEP and the robot CAD can't disagree about the DevKitC. Only a rotation and a shift into the footprint's frame (pad 1 at the origin, Z up from the F face) separate the two.
 - **Board STEP:** [`cad/pcb-10-c3-carrier-revA.step`](cad/pcb-10-c3-carrier-revA.step) (`--user-origin 0x0mm`): the board and all 73 modelled parts, unfitted ones included (the worst case for fit). The core runs Z 0–1.516, and parts sit 0.04 mm proud of the copper.
-- **Outputs:** [`fab/revA/`](fab/revA/README.md): Gerber X2 for the four copper layers, both masks, front paste and silkscreen; Excellon drill (plated: 96 vias, the DevKitC's 44 holes, JP1, the Micro-Fit; non-plated: the two screw holes and the Micro-Fit's peg); the BOM and placement (66 parts each, U1 and the unfitted parts out) in KiCad and JLCPCB CPL formats; a Gerber zip and the order parameters. Everything is from the board-local origin, and vias are tented both sides.
+- **Outputs:** [`fab/revA/`](fab/revA/README.md): Gerber X2 for the four copper layers, both masks, front paste and both silkscreens; Excellon drill (plated: 96 vias, the DevKitC's 44 holes, JP1, the Micro-Fit; non-plated: the two screw holes and the Micro-Fit's peg); the BOM and placement (65 parts each after the review, U1/J12 and the other unfitted parts out) in KiCad and JLCPCB CPL formats; a Gerber zip and the order parameters. Everything is from the board-local origin, and vias are tented both sides.
 - **Fit in the robot:** [`final/v1/cad/check_pcb10_fit.py`](../../final/v1/cad/check_pcb10_fit.py) places the STEP where the droid CAD has the carrier (droid edits applied) and measures the real parts against the chassis and body (about 6 min). **PASS, 7/7:**
 
   | Check | Result |
@@ -479,3 +479,15 @@ Record dated entries: decisions raised, revisions, orders, bench results.
 
 - **2026-11-01:** rev-A KiCad STEP replaces the board/component placeholder in the final inspection and presentation assemblies. Mounting hardware, mated plugs and cable reserves are retained; DNP models are omitted according to the layout. Shared [integration verification](../../final/v1/cad/pcb-integration-report.json) records the nine-board placement/static check and the corrected PCB-10 JP1/upright clash. D-068 adds a local JP1 tail relief to upright 1: zero overlap and ≥1.05 mm sampled installation clearance; the released PCB is unchanged. This completes CAD replacement, not procurement or physical acceptance.
 - **2026-11-06:** [D-093](../../decisions.md#d-093): no re-spin. `J10-12` is unused (PCB-03 is gone) and `MOTOR_PRESENT` reads low; the watchdog and U4 AND gate become the hardware motor stop; `W11` gets a series Schottky against USB back-feed.
+
+## Review corrections — 2026-11-19
+
+J12 (`J10-12`) is DNP in the schematic and board and excluded from the assembly outputs. R42/R43 and the internal READY/sleep gate remain unchanged. Firmware must continue treating the retired MOTOR_PRESENT input as low; no W39 cable is built.
+
+Functional silkscreen identifies the J10 harnesses and test-pad nets. Crowded J10-6/J10-8 labels are inside their connector outlines with duplicate back-face legends; read those before fitting plugs. The back also carries PCB-10 A and the J10-1 polarity legend. Existing library pin-1 graphics remain. The clipped J1 outline is on Fab.
+
+The active supply is M5 through W11, not PCB-04. D1 blocks the direct DevKitC-to-J10-1 path. The already bought W11 SS34 remains in the current harness pending **N8 with D1 alone**: under the specified running load, measure M5 output, J10-1 and the DevKitC 5 V pin (minimum **4.5 V**). With main power off and service USB connected, record M5 output and the switched bus (required **0 V**). Only after both pass remove the W11 SS34 and revise the harness, purchased-parts record and CAD envelope together. An indirect back-feed path requires diagnosis; schematic polarity alone does not close N8.
+
+Reproduce labels/DNP with `design/review_corrections.py`, then fabrication outputs with `design/export_revA.py`. The exporter refuses electrical errors and non-library DRC warnings. Physical motor-inline-pair/J10-1 bend clearance remains an assembly check.
+
+**Current fit verification (2026-11-20):** PCB-10 fit passes 7/7 after the PCB-08 cradle beam/USB relief correction. The approach clears 2.5 mm and the slide is clear; minimum DevKitC-to-cradle clearance at that insertion pose is 0.313 mm. D-106 motor connector/harness checks pass 134/134. Verify printed and received part tolerances on assembly.

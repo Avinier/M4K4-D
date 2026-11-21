@@ -22,7 +22,7 @@
     },
     {
       "ref": "TP1",
-      "library": "/Applications/KiCad-nightly/KiCad.app/Contents/SharedSupport/footprints/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod",
+      "library": "/Applications/KiCad-nightly/KiCad.app/Contents/SharedSupport/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod",
       "pads_match": true
     },
     {
@@ -42,11 +42,11 @@
     },
     {
       "ref": "TP2",
-      "library": "/Applications/KiCad-nightly/KiCad.app/Contents/SharedSupport/footprints/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod",
+      "library": "/Applications/KiCad-nightly/KiCad.app/Contents/SharedSupport/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod",
       "pads_match": true
     }
   ],
   "scope": "Pad number/type/shape, local position/angle, size, drill, layers and roundrect ratio; rotation normalized; graphics/model differences remain library warnings.",
-  "board_sha256": "f486017c66df1a0e6c40fb971f82f515e5e2f684b5c1dba4866d417fe7ad6618",
+  "board_sha256": "ca7b6629b22155ea312db302b9723f86d0517b1b906b0cbcd3128e9aafde35a8",
   "passed": true
 }

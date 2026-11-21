@@ -156,3 +156,11 @@ Record dated entries: decisions raised, revisions, orders, bench results.
 - **2026-10-25:** [D-064](../../decisions.md#d-064): every board is designed before any is procured, so PCB-15's stage 2 waits for the batch and its order is shared with the other boards.
 
 - **2026-11-01:** rev-A KiCad STEP replaces the board/component placeholder in the final inspection and presentation assemblies. Mounting hardware, mated plugs and cable reserves are retained; DNP models are omitted according to the layout. Shared [integration verification](../../final/v1/cad/pcb-integration-report.json) records the nine-board placement/static check and the corrected PCB-10 JP1/upright clash. This completes CAD replacement, not procurement or physical acceptance.
+
+## Wire assembly key — 2026-11-19
+
+![Front and mirrored back wire-pad map](wire-pad-assembly.png)
+
+Drawing generated from the saved KiCad lands by `../tools/wire_pad_drawings.py`. Match the component arrangement before identifying the solder face. Solder and continuity-check before seating, then anchor the leads at the socket/groove.
+
+W34 remains the existing 220 mm GH5 lead: P1 +3V3 → J10-8.4, P2 GND → J10-8.2, P3 HALL_OUT → J10-8.5. Its conductor gauge is not recorded; measure the received strands/insulation against the 0.8 × 1.2 mm pads and top groove before soldering. Panel and two-sided assembly quote remain open.

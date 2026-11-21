@@ -37,7 +37,7 @@ def main():
     r.check('broad_hanger_and_two_real_frame_roots',area>=100 and C.common(pc,base)>200 and rear_root>50,
             plate_attachment_area_mm2=area,section_moduli_X_Y_mm3=[zx,zy],attachment_volume_mm3=C.common(pc,base),
             rear_crossrail_tie_volume_mm3=rear_root,
-            hanger_nominal_section_mm=[9.6,18.],note='actual overlap with UNEDITED frame; extra upper tie is not credited in the stress screen')
+            hanger_nominal_section_mm=[9.6,17.5],note='actual overlap with UNEDITED frame; extra upper tie is not credited in the stress screen')
     connector=50.*24./zy
     cable=40./area+40.*abs(centroid[1]+16.)/zx
     r.check('hanger_connector_and_cable_load_screen',max(connector,cable)<=ALLOWABLE_MPA and 2*connector<=MATERIAL_CREDIT_MPA,
@@ -54,12 +54,19 @@ def main():
             guaranteed_section_mm=[6.4,9.4],measured_section_mm2=throat_area,
             pull_N=40.,lever_mm=13.,bending_MPa=sigma,proof100N_MPa=100*13/modulus)
     # Input connector force enters the rear edge stop at the board midplane.
-    rear=pc & U.block(-15,-14,-48.5,-46.15,102,112)
-    expected=2.35*10
-    stress=50/expected+50*(112.8-107)/(2.35*10**2/6)
-    r.check('rear_beam_connector_force_screen',C.volume(rear)>=expected-.01 and stress<=ALLOWABLE_MPA,
-            measured_section_mm2=C.volume(rear),force_N=50.,axial_plus_bending_MPa=stress,
-            factor_to_assumed_material=MATERIAL_CREDIT_MPA/stress,proof100N_MPa=2*stress)
+    # Measure both the full beam and the weaker section through the FFC slot.
+    # Each is a 1 mm slice normal to X: subtract that slice thickness from Iy.
+    for label,x in [('full',-15.),('FFC_passage',32.)]:
+        rear=pc & U.block(x,x+1,-46.,-42.8,102,112)
+        props=GProp_GProps();BRepGProp.VolumeProperties_s(rear.wrapped,props)
+        area=props.Mass();cz=props.CentreOfMass().Z();bb=C._box(rear)
+        iy=props.MatrixOfInertia().Value(2,2)-area/12
+        modulus=iy/max(cz-bb[2],bb[5]-cz)
+        stress=50/area+50*abs(112.8-cz)/modulus
+        r.check('rear_beam_'+label+'_connector_force_screen',area>=27.5 and stress<=ALLOWABLE_MPA,
+                measured_section_mm2=area,section_modulus_mm3=modulus,force_N=50.,
+                axial_plus_bending_MPa=stress,factor_to_assumed_material=MATERIAL_CREDIT_MPA/stress,
+                proof100N_MPa=2*stress,note='D-119 3.2mm beam; local FFC slot leaves 2mm roof and 6.6mm lower web')
     bearing=50/(4.2*1.53);stop_bend=50*1.6/(4.2*3.85**2/6)
     r.check('board_edge_stop_bearing_screen',max(bearing,stop_bend)<=ALLOWABLE_MPA,
             stop_thickness_mm=3.85,engaged_length_mm=4.2,bearing_MPa=bearing,bending_MPa=stop_bend,

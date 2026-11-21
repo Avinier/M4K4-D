@@ -61,7 +61,7 @@
     "dnp": false
   },
   "U2": {
-    "value": "THVD1451DR",
+    "value": "SN65HVD31DR",
     "symbol": "Interface_UART:THVD1451D",
     "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "pins": {

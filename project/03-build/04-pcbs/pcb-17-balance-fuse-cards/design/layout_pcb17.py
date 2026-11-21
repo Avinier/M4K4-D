@@ -165,9 +165,6 @@ def set_origin(b):
     b._index()
 
 
-MPN = {"J1": ("FH34SRJ-22S-0.5SH(99)", "Hirose"), "J2": ("FH34SRJ-22S-0.5SH(99)", "Hirose")}
-
-
 MPN = {f: ("0466001.NRHF", "Littelfuse") for f in ("F1", "F2", "F3")}
 
 

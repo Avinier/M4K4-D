@@ -20,8 +20,8 @@ def main():
             "servo_branch_in_head": [p(b,"J2",n) for n in (1,2)]==["GND_HEAD_REF","SERVO_DATA"],
             "head_ground_bonds": all([p(b,r,1),p(b,r,2)]==[net,"GND"] for r,net in (("R1","GND_SIG"),("R7","GND_HEAD_REF"),("R10","GND_DISPLAY")))}
     out=dict(result="PASS" if all(checks.values()) else "FAIL",checks=checks,
-             release_holds=["K2: status LED driver remains unassigned; assign and audit before PCB-12 order",
-                            "K3: D1 power inlet and received servo cavity order remain unverified",
+             release_holds=["K2: D1 J6/GPIO6 candidate selected; received header, firmware ownership and loaded 3V3 remain unverified",
+                            "K3: Type_C1 power candidate documented; received inlet/pigtail, display current and servo cavity order remain unverified",
                             "Three servo conductors cross roll; GND_HEAD/SERVO_DATA branch to J2 is made in the head clamp fan-out"])
     (HERE/"w47-interface-audit.json").write_text(json.dumps(out,indent=2)+"\n")
     print(json.dumps(out,indent=2));raise SystemExit(not all(checks.values()))
