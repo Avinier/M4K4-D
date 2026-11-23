@@ -1,6 +1,8 @@
 # PCB-15 — Nose Hall carrier
 
-DRV5055A3 Hall sensor with decoupling and output filter, for the ball-nose touch.
+DRV5055 Hall sensor (Z3 fitted, designed for A3) with decoupling and output filter, for the ball-nose touch.
+
+**U1 substitution (2026-11-19).** The builder ordered **DRV5055Z3QDBZR** from Mouser India because the A3QDBZR is on a 26-week backorder (expected 2027-01-21). Z3 is the same die, SOT-23 package and pinout (VCC 1, OUT 2, GND 3) with the same 15 mV/mT at 3.3 V and ±88 mT range; the only difference is that it has no magnet temperature compensation. That compensation offsets NdFeB's −0.12 %/°C, so with Z3 the reading at a given gap falls about 1.2 % per 10 °C rise: negligible for an indoor nose, and the boot-time rest baseline absorbs it. Board, land pattern, circuit and the +12 mT bench starting threshold are unchanged. The schematic, PCB value/MPN and fabrication BOM/placement files now specify DRV5055Z3QDBZR (2026-11-23). The compatible library symbol is retained. Consign the ordered Z3 parts; calibrate the populated sensor during bring-up.
 
 | | |
 |---|---|
@@ -19,7 +21,7 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 | Stage | Status | Revision / evidence | Date |
 |---|---|---|---|
 | 1. Design | **Done: rev A.** Schematic, layout, fab outputs and board STEP committed; the envelope change has its decision ([D-063](../../decisions.md#d-063)) | [design/](design/), [fab/revA/](fab/revA/README.md), [cad/](cad/) | 2026-10-25 |
-| 2. Procure | Waits for the design batch ([D-064](../../decisions.md#d-064)) | — | — |
+| 2. Procure | Waits for the design batch ([D-064](../../decisions.md#d-064)). U1 DRV5055Z3QDBZR ordered by the builder from Mouser India (CH-019) | — | 2026-11-19 |
 | 3. Integrate | CAD replacement complete; physical integration/acceptance open | [Final CAD and verification](../../final/v1/README.md#pcb-geometry-in-the-whole-robot-assembly) | 2026-11-01 |
 
 ## Inputs
@@ -32,7 +34,7 @@ Frozen 2026-10-14.
 
 | Ref | Part | Pins and nets |
 |---|---|---|
-| U1 | DRV5055A3QDBZR, SOT-23 | 1 VCC → +3V3, 2 OUT → HALL_RAW, 3 GND → GND |
+| U1 | DRV5055A3QDBZR as designed; **DRV5055Z3QDBZR fitted** (2026-11-19), SOT-23 | 1 VCC → +3V3, 2 OUT → HALL_RAW, 3 GND → GND |
 | C1 | 100 nF X7R 0402, 10 V | +3V3 to GND, at U1 (datasheet: ≥ 10 nF) |
 | R1 | 1 kΩ 0402 | HALL_RAW to HALL_OUT |
 | C2 | 100 nF 0402 | HALL_OUT to GND (R1 + C2: 1.6 kHz low-pass) |

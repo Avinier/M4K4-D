@@ -8,11 +8,14 @@ The touch cap carries a magnet. A linear Hall sensor on a small board in the pod
 
 | Ref | Part | Notes |
 |---|---|---|
-| U1 | TI DRV5055A3QDBZR, SOT-23 | Ratiometric linear Hall sensor. At 3.3 V: 15 mV/mT (14.3–15.8), 1.65 V output at zero field, ±88 mT linear range, 20 kHz bandwidth, 10 µs delay, 2 mA. It senses the field perpendicular to the package top. [Datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf) |
+| U1 | TI **DRV5055Z3QDBZR**, SOT-23 (designed for DRV5055A3QDBZR; substitution below) | Ratiometric linear Hall sensor. At 3.3 V: 15 mV/mT (14.3–15.8), 1.65 V output at zero field, ±88 mT linear range, 20 kHz bandwidth, 10 µs delay, 2 mA. It senses the field perpendicular to the package top. [Datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf) |
 | C1 | 100 nF X7R 0402, 10 V | Supply decoupling between U1 VCC and GND (the datasheet asks for ≥ 10 nF) |
 | R1, C2 | 1 kΩ 0402 and 100 nF 0402 | 1.6 kHz RC low-pass on OUT at the board. It filters cable pickup and adds about 0.1 ms of delay, far below the cap's contact time |
 | Magnet (CH-065) | NdFeB N35, Ø3 × 1.5 mm, magnetised through the thickness | Builder-selected; cap pocket updated to Ø3.06 × 1.5 mm. Pole must be measured before finalizing signal polarity. |
 | Springs (CH-066) | 2 × RS PRO 821245 stainless compression spring (Industrybuying pack of 10): OD 2.75 mm, wire 0.25 mm, free length 15.7 mm, rate 0.18 N/mm | Fits the nominal Ø3.3 × 6 mm seat pockets by OD. Current 9 mm rest / 6 mm stop spacing predicts 2.41 N preload and 3.49 N pair force at the stop; spring guidance, push force, and cap-hook strength must be proven on the received lot. |
+
+
+**U1 substitution (2026-11-19).** The builder ordered **DRV5055Z3QDBZR** from Mouser India because the A3QDBZR is on a 26-week backorder (expected 2027-01-21). Z3 is the same die, SOT-23 package and pinout (VCC 1, OUT 2, GND 3) with the same 15 mV/mT at 3.3 V and ±88 mT range; the only difference is that it has no magnet temperature compensation. That compensation offsets NdFeB's −0.12 %/°C, so with Z3 the reading at a given gap falls about 1.2 % per 10 °C rise: negligible for an indoor nose, and the boot-time rest baseline absorbs it. Board, land pattern, circuit and the +12 mT bench starting threshold are unchanged. The schematic, fab BOM and placement files still carry the A3 value; replace U1's MPN with DRV5055Z3QDBZR on the assembly order (or consign the parts).
 
 ## Board
 

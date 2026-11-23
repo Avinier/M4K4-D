@@ -13,7 +13,7 @@ Exported 2026-10-26 from `../../design/pcb-11-status-led.kicad_pcb` with the KiC
 | `gerbers/*.gm1` | Board outline, 5.0 × 5.0 mm |
 | `gerbers/*-PTH.drl, *-NPTH.drl` | Excellon drill, mm: three 0.35 mm plated vias; the NPTH file is empty |
 | `gerbers/*-drl_map.pdf` | Drill maps |
-| `pcb-11-status-led-revA-bom.csv` | Fab BOM: LED1, C1, R1, with an `LCSC Part #` column. The wire pads P1–P3 are bare copper and are left out. The passives' MPNs are chosen at stage 2 |
+| `pcb-11-status-led-revA-bom.csv` | Fab BOM: LED1, C1, R1, with an `LCSC Part #` column. The wire pads P1–P3 are bare copper and are left out. Exact passive MPNs are in `../../design/assembly-parts.json` |
 | `pcb-11-status-led-revA-pos.csv` | KiCad placement file, mm, both sides, board-local origin |
 | `pcb-11-status-led-revA-cpl-jlcpcb.csv` | The same placement in JLCPCB's CPL columns, rotations 0–360. Check every part's rotation in the fab's preview, because bottom-side conventions differ between fabs |
 
@@ -37,8 +37,8 @@ Exported 2026-10-26 from `../../design/pcb-11-status-led.kicad_pcb` with the KiC
 | Ref | Part | Source |
 |---|---|---|
 | LED1 | **Worldsemi WS2812B-2020-V6** only | Fab-supplied LCSC/JLCPCB **C52917434**. In India only Hubtronics lists it (SKU 07957), with 0 in stock on 2026-10-26, so send an RFQ. The pre-V6 WS2812B-2020 (C965555, and the stock at Robu, Evelta and others) is rated 3.7–5.3 V and **must not be substituted** ([D-065](../../../../decisions.md#d-065)). MSL 5a: if hand-soldered, bake per the datasheet first |
-| C1 | 100 nF X7R 0402, 10 V or higher | Choose a stocked MPN at stage 2 |
-| R1 | 330 Ω 0402, 1 % | Choose a stocked MPN at stage 2 |
+| C1 | 100 nF X7R 0402, 10 V or higher | Selected: CC0402KRX7R7BB104 |
+| R1 | 330 Ω 0402, 1 % | Selected: RC0402FR-07330RL |
 
 ## Open for stage 2
 
@@ -48,3 +48,7 @@ Exported 2026-10-26 from `../../design/pcb-11-status-led.kicad_pcb` with the KiC
 - **Wires.** 3 × AWG30 PTFE to P1–P3 (+3V3, GND, DIN), soldered before the board goes into the socket. They leave straight back from the back's right half.
 
 Anchor the AWG30 cable at the crown socket, solder it before seating, and verify P1 +3V3 / P2 GND / P3 DIN. Use the [D1 wiring and acceptance record](../../../head-review-wiring.md) for K2.
+
+## First-batch handoff — 2026-11-23
+
+Use the [prepared lab handoff](../../../fab-handoff/README.md) for the three-set quote, selected component MPNs, assembly responsibility and shared small-board panel brief. Supplier CAM/DFM and quotation remain outstanding; functional tests remain first-batch acceptance work. The handoff does not waive the functional or battery-protection checks listed above.

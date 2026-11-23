@@ -1,0 +1,13 @@
+instance,board,panel-bottom-left-x-mm,panel-bottom-left-y-mm,width-mm,height-mm,rotation-deg,source-origin-x-mm,source-origin-y-mm
+S1_PCB-11,PCB-11,32.25,8,5,5,0,0,0
+S1_PCB-15,PCB-15,40.25,8,6,4.6,0,100,-104.6
+S1_PCB-17-A,PCB-17-A,49.25,8,6,9,0,0,1
+S1_PCB-17-B,PCB-17-B,58.25,8,9.5,10,0,10,0
+S2_PCB-11,PCB-11,32.25,21,5,5,0,0,0
+S2_PCB-15,PCB-15,40.25,21,6,4.6,0,100,-104.6
+S2_PCB-17-A,PCB-17-A,49.25,21,6,9,0,0,1
+S2_PCB-17-B,PCB-17-B,58.25,21,9.5,10,0,10,0
+S3_PCB-11,PCB-11,32.25,34,5,5,0,0,0
+S3_PCB-15,PCB-15,40.25,34,6,4.6,0,100,-104.6
+S3_PCB-17-A,PCB-17-A,49.25,34,6,9,0,0,1
+S3_PCB-17-B,PCB-17-B,58.25,34,9.5,10,0,10,0

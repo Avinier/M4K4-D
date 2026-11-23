@@ -12,7 +12,7 @@ Exported 2026-10-25 from `../../design/pcb-15-nose-hall.kicad_pcb` with the KiCa
 | `gerbers/*.gm1` | Board outline, 6.0 × 4.6 mm |
 | `gerbers/*-PTH.drl, *-NPTH.drl` | Excellon drill, mm: three 0.35 mm plated vias; the NPTH file is empty |
 | `gerbers/*-drl_map.pdf` | Drill maps |
-| `pcb-15-nose-hall-revA-bom.csv` | Fab BOM: U1, C1, C2, R1. The wire pads P1–P3 are bare copper, so they are left out. MPNs for the passives are chosen at stage 2 |
+| `pcb-15-nose-hall-revA-bom.csv` | Fab BOM: U1, C1, C2, R1. The wire pads P1–P3 are bare copper, so they are left out. Exact passive MPNs are in `../../design/assembly-parts.json` |
 | `pcb-15-nose-hall-revA-pos.csv` | KiCad placement file, mm, both sides |
 | `pcb-15-nose-hall-revA-cpl-jlcpcb.csv` | The same placement in JLCPCB's CPL columns. Check every part's rotation in the fab's preview, because bottom-side rotation conventions differ between fabs |
 
@@ -33,4 +33,9 @@ Exported 2026-10-25 from `../../design/pcb-15-nose-hall.kicad_pcb` with the KiCa
 
 - **Panel.** The board is smaller than JLCPCB's 10 × 10 mm and Lion Circuits' 50 × 100 mm assembly minimums ([04-pcbs README](../../../README.md#fab-neutral-design-rules)), so it needs a panel with rails, made by the fab or drawn by us.
 - **Two-sided assembly.** U1 is on the front, while C1, C2 and R1 are on the back. Each fab's quote must say whether it assembles both sides, and at what cost. The fallback is fab-assembled U1 with the back 0402s fitted by hand.
-- **Parts.** Choose stocked MPNs for the 100 nF X7R 0402 (10 V or higher) and the 1 kΩ 0402.
+- **Parts selected (2026-11-23).** C1/C2: CC0402KRX7R7BB104 (100 nF X7R 16 V); R1: RC0402FR-071KL (1 kΩ ±1%). Quote availability.
+- **U1 is DRV5055Z3QDBZR.** Design sources and BOM/placement files are synchronized (2026-11-23); consign the builder's ordered Z3 parts. Same footprint and pinout; see the [board README](../../README.md).
+
+## First-batch handoff — 2026-11-23
+
+Use the [prepared lab handoff](../../../fab-handoff/README.md) for the three-set quote, selected component MPNs, assembly responsibility and shared small-board panel brief. Supplier CAM/DFM and quotation remain outstanding; functional tests remain first-batch acceptance work. The handoff does not waive the functional or battery-protection checks listed above.

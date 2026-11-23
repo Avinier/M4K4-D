@@ -1,0 +1,4 @@
+QUOTE / CAM REVIEW ONLY — NOT AUTHORIZED FOR PRODUCTION
+
+Existing PCB-08 HOLD and board-specific release gates remain open.
+Quoted quantity: 3. Production authorization: NONE. Do not build from this package without a separate release.

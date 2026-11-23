@@ -121,7 +121,7 @@
 - **Removal:** spread the finger tips and slide the cap forward.
 - **Sensing ([D-013](../../decisions.md#d-013)):** contactless, so nothing bottoms out.
   - A selected Ø3 × 1.5 N35 magnet (CH-065) sits in the cap wall.
-  - A DRV5055A3 linear Hall sensor (CH-019) sits on a 6.0 × 4.6 mm board (CH-064) in a slot in the seat's front face. The final slot/relief retain D-059 and D-063; use the PCB-15 final-fit checks for the moved board and magnet clearances.
+  - A DRV5055 linear Hall sensor (CH-019; Z3 fitted since 2026-11-19, designed for A3) sits on a 6.0 × 4.6 mm board (CH-064) in a slot in the seat's front face. The final slot/relief retain D-059 and D-063; use the PCB-15 final-fit checks for the moved board and magnet clearances.
   - The current source treats +12 mT as a bench starting threshold only; measure the selected magnet/board/spring assembly before choosing the released trip point. See [nose-hall-board.md](research/nose-hall-board.md).
 - **Print:** top down (+Z): 145 mm² bed and 33 mm² support at the visor underside; keep finger slits free. Nose face down leaves the fingers starting over their slits (D-080).
 - **Proof/state:** CAD defined; `check_nose_joints.py` → `touch_cap_sweeps_3mm_rearward` (includes the magnet clearance at the stop), `touch_cap_running_clearance`. **Open:**

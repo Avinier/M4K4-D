@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-23",
+  "boards": {
+    "08": {
+      "board_sha256": "ca7b6629b22155ea312db302b9723f86d0517b1b906b0cbcd3128e9aafde35a8",
+      "geometry_and_placement_unchanged": true
+    },
+    "09": {
+      "board_sha256": "a8ed56f8f51e73250b517409326750ea493dae6d171eb871fa4177a82a4c294e",
+      "geometry_and_placement_unchanged": true
+    },
+    "10": {
+      "board_sha256": "de566e9e1e95151935a8af90263a7826f130229e658838229db2657efdcc1642",
+      "geometry_and_placement_unchanged": true
+    },
+    "11": {
+      "board_sha256": "c833de8d4f4238b250fcbbf4064ab172bdcc098772f9186af574f5196a1b3aa6",
+      "geometry_and_placement_unchanged": true
+    },
+    "12": {
+      "board_sha256": "280939300c3e76ce79e11e0a1780850d16400639de04342d24ef453a6deba7bc",
+      "geometry_and_placement_unchanged": true
+    },
+    "15": {
+      "board_sha256": "d0810d33d1b6cf5a35d78784c08bf316d4d6166e622ef6f59b7af1fbd2b1d286",
+      "geometry_and_placement_unchanged": true,
+      "fresh_drc": {
+        "errors": 0,
+        "unconnected": 0,
+        "parity": 0,
+        "library_difference_warnings": 4
+      },
+      "fresh_erc_violations": 0,
+      "exported_u1_pin_nets": {
+        "1": "+3V3",
+        "2": "/HALL_RAW",
+        "3": "GND"
+      }
+    },
+    "17": {
+      "board_sha256": "d8c0c6ec88ccd3e5d73f536796200698f3f3cec6678d9e688eb16346b481407a",
+      "geometry_and_placement_unchanged": true
+    }
+  },
+  "reference_panel": {
+    "pieces": 12,
+    "sets": 3,
+    "minimum_outline_gap_mm": 3,
+    "rails_mm": 5,
+    "supplier_cam_approved": false
+  },
+  "scope": "BOM-only update; individual-board copper unchanged; reference panel is not production tooling."
+}

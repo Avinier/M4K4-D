@@ -1,0 +1,8 @@
+Board,Quoted sets,Production authorization,Hold / restriction
+PCB-08,3,NONE — QUOTE ONLY,Existing PCB-08 HOLD and board-specific release gates remain open.
+PCB-09,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
+PCB-10,3,NONE — QUOTE ONLY,MPU-6050 change: verify actual breakout power/pull-ups and N10 I2C test before committing three boards; see imu-mpu6050-decision.md.
+PCB-11,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
+PCB-12,3,NONE — QUOTE ONLY,"Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold."
+PCB-15,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
+PCB-17,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.

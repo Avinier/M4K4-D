@@ -8,4 +8,8 @@ J6 must be mated before the tray goes in. The checked 3 mm lead corridor shifts 
 
 Review correction (2026-11-19): fit R13 100 Ω and R14/R15 220 Ω. J6 pin order is unchanged, but supply/SDA/SCL now pass through these resistors. Pull-ups remain on the Pi side. Do not populate R7 until the rear button buffer is confirmed open-collector. Socket copper pads are 1.5 mm around unchanged 1.0 mm drills. The PCB now carries service/connector legends. Regenerated-STEP fit and mount evidence is recorded in the execution log; the regenerated board passes fit 8/8 and mount 7/7.
 
-**R13 procurement rating:** choose a 100 Ω 0603 rated at least 0.25 W, with ≥0.14 W allowed after temperature derating at the measured enclosure temperature. A sustained ground short dissipates 3.3²/100 = 0.109 W (up to 0.137 W at 3.6 V and −5% resistance); an ordinary 0.1 W 0603 is insufficient for that fault. The grouped R5/R13 BOM line may use this higher-rated part for both. Confirm the actual MPN/rating at procurement.
+**R13 procurement rating:** choose a 100 Ω 0603 rated at least 0.25 W, with ≥0.14 W allowed after temperature derating at the measured enclosure temperature. A sustained ground short dissipates 3.3²/100 = 0.109 W (up to 0.137 W at 3.6 V and −5% resistance); an ordinary 0.1 W 0603 is insufficient for that fault. The grouped R5/R13 BOM line may use this higher-rated part for both. Selected 2026-11-23: Vishay CRCW0603100RFKEAHP for both R5/R13; see the [component selection evidence](../../../fab-handoff/component-selection.md). Retain the assembled thermal check.
+
+## First-batch handoff — 2026-11-23
+
+Use the [prepared lab handoff](../../../fab-handoff/README.md) for the three-set quote, selected component MPNs, assembly responsibility and shared small-board panel brief. Supplier CAM/DFM and quotation remain outstanding; functional tests remain first-batch acceptance work. The handoff does not waive the functional or battery-protection checks listed above.

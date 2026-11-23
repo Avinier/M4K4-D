@@ -431,13 +431,8 @@ FAB = HERE.parent / "fab" / "revB"
 STEP = HERE.parent / "cad" / "pcb-09-c0-link-adapter-revB.step"
 ORIGIN = (93.7, 122.7)    # board bottom-left as seen from the top: every output uses it (PCB-11 trap)
 COPPER_AND_FAB_LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
-MPN = {  # BOM part numbers; values come from the schematic
-    "J1": ("SSW-120-01-T-D", "Samtec"), "J2": ("SM06B-GHS-TB(LF)(SN)", "JST"), "J3": ("BM06B-GHS-TBT(LF)(SN)(N)", "JST"),
-    "J4": ("BM10B-GHS-TBT(LF)(SN)(N)", "JST"), "J5": ("BM02B-GHS-TBT(LF)(SN)(N)", "JST"),
-    "J6": ("BM06B-GHS-TBT(LF)(SN)(N)", "JST"),
-    "U1": ("SN65HVD31DR", "Texas Instruments"), "U2": ("SN65HVD31DR", "Texas Instruments"),
-    "Q1": ("AO3400A", "Alpha & Omega"), "D1": ("1N5819HW-7-F", "Diodes Inc."),
-}
+MPN = {ref: tuple(part[:2]) for ref, part in
+       json.loads((HERE / "assembly-parts.json").read_text()).items()}
 
 
 def set_origin(b):

@@ -30,7 +30,7 @@ Inspect and identify every purchased part and every print before assembly. For e
 | Pololu #2691 caster | CH-016 | Three-hole flange pattern, 29 mm assembled height, ball swivel, screw access from below |
 | Adafruit #3297 driver | CH-017 | Board outline and holes, current-limit setting as delivered, default-disabled state |
 | Sharp GP2Y0A21 | CH-018 | Outline against the vendor STEP and [D-027](../../decisions.md#d-027), orientation of the lens and ear holes |
-| DRV5055A3, magnet, springs | CH-019, CH-065, CH-066 | Magnet size and polarity; spring OD, free length and rate (predicted 0.18 N/mm; see [D-020](../../decisions.md#d-020)) |
+| DRV5055Z3, magnet, springs | CH-019, CH-065, CH-066 | Magnet size and polarity; spring OD, free length and rate (predicted 0.18 N/mm; see [D-020](../../decisions.md#d-020)) |
 | TCRT5000 lead | CH-020 | Lead length, sleeving, connector pinout ([rear-tcrt-lead](research/rear-tcrt-lead.md)) |
 | 2S protection module | CH-023 | Real thickness (the CAD placeholder is 2.9 mm), footprint, thresholds, balancing, reset behaviour |
 | 25R cells | CH-022 | Diameter (the CAD assumes 18.4 mm max), mass, open-circuit voltage. **Do not assemble the pack to answer a tub-fit question.** |

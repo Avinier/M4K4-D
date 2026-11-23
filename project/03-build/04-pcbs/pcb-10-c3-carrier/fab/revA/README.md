@@ -1,5 +1,7 @@
 # PCB-10 rev A: fabrication outputs
 
+**QUOTE ONLY — MPU-6050 change on hold (2026-11-23).** The existing GPIO8/9 paths are selected for I2C with no copper change. Do not commit three PCB-10s until the actual breakout’s power, 3.3 V bus pull-ups and N10 communication are verified. See [the decision](../../../fab-handoff/imu-mpu6050-decision.md).
+
 Review export 2026-11-19 from `../../design/pcb-10-c3-carrier.kicad_pcb` with the KiCad 10.99 nightly `kicad-cli`. These are design outputs, not an order: stage 2 (procure) chooses the fab by quote ([D-062](../../../../decisions.md#d-062)), and every board is designed before any is ordered ([D-064](../../../../decisions.md#d-064)).
 
 **Every file uses one origin**: the board's bottom-left corner as seen from the top (component) face, world (56, Z 76). The Gerbers, the drill files and the placement files agree, so the fab's placement preview lines up without manual offsets.
@@ -51,19 +53,19 @@ Review export 2026-11-19 from `../../design/pcb-10-c3-carrier.kicad_pcb` with th
 | J3, J4, J10 | JST BM04B-GHS-TBT | From the fab's stock (LCSC part to look up) |
 | J7 | JST BM08B-GHS-TBT | From the fab's stock (LCSC part to look up) |
 | J8 | JST BM05B-GHS-TBT | From the fab's stock (LCSC part to look up) |
-| JP1 | 1 × 2 header, 2.00 mm pitch, plus a 2.00 mm shunt (service: watchdog off) | Choose at stage 2 |
-| C1, C3, C10 | 10 µF X5R 0805, **10 V** or higher (C1/C10 on the 5 V input) | Choose a stocked MPN at stage 2 |
-| C2, C4–C8, C11 | 100 nF X7R 0402, 16 V | Choose a stocked MPN at stage 2 |
-| C9, C12 | 1 nF X7R 0402, 50 V | Choose a stocked MPN at stage 2 |
-| R1–R5, R15, R33, R38 | 10 kΩ 0402, 1 % | Choose a stocked MPN at stage 2 |
-| R6, R9, R10, R16, R32, R37, R41, R42 | 1 kΩ 0402, 1 % | Choose a stocked MPN at stage 2 |
-| R7, R8, R35, R43 | 100 kΩ 0402, 1 % | Choose a stocked MPN at stage 2 |
-| R11–R14, R20–R23 | 100 Ω 0402, 1 % | Choose a stocked MPN at stage 2 |
-| R17 | 120 Ω 0402, 1 % (RS-422 termination) | Choose a stocked MPN at stage 2 |
-| R28–R31 | 33 Ω 0402, 1 % (SPI series) | Choose a stocked MPN at stage 2 |
-| R34 | 100 Ω 0603 (TCRT LED) | Choose a stocked MPN at stage 2 |
-| R36 | 10 kΩ 0603 | Choose a stocked MPN at stage 2 |
-| R39, R40 | 22 kΩ, 1 MΩ 0402, 1 % | Choose a stocked MPN at stage 2 |
+| JP1 | 1 × 2 header, 2.00 mm pitch, plus a 2.00 mm shunt (service: watchdog off) | Samtec TMM-102-01-G-S; compatible 2 mm shunt supplied loose |
+| C1, C3, C10 | 10 µF X5R 0805, **10 V** or higher (C1/C10 on the 5 V input) | Selected in `../../design/assembly-parts.json`; quote availability |
+| C2, C4–C8, C11 | 100 nF X7R 0402, 16 V | Selected in `../../design/assembly-parts.json`; quote availability |
+| C9, C12 | 1 nF X7R 0402, 50 V | Selected in `../../design/assembly-parts.json`; quote availability |
+| R1–R5, R15, R33, R38 | 10 kΩ 0402, 1 % | Selected in `../../design/assembly-parts.json`; quote availability |
+| R6, R9, R10, R16, R32, R37, R41, R42 | 1 kΩ 0402, 1 % | Selected in `../../design/assembly-parts.json`; quote availability |
+| R7, R8, R35, R43 | 100 kΩ 0402, 1 % | Selected in `../../design/assembly-parts.json`; quote availability |
+| R11–R14, R20–R23 | 100 Ω 0402, 1 % | Selected in `../../design/assembly-parts.json`; quote availability |
+| R17 | 120 Ω 0402, 1 % (RS-422 termination) | Selected in `../../design/assembly-parts.json`; quote availability |
+| R28–R31 | 33 Ω 0402, 1 % (SPI series) | Selected in `../../design/assembly-parts.json`; quote availability |
+| R34 | 100 Ω 0603 (TCRT LED) | Selected in `../../design/assembly-parts.json`; quote availability |
+| R36 | 10 kΩ 0603 | Selected in `../../design/assembly-parts.json`; quote availability |
+| R39, R40 | 22 kΩ, 1 MΩ 0402, 1 % | Selected in `../../design/assembly-parts.json`; quote availability |
 | Not fitted | J12 (retired J10-12), R18, R19 (RS-422 fail-safe bias, 560 Ω), R24–R27 (encoder pull-ups, 10 kΩ) | Footprints only; fit on the bench if needed |
 
 ## Open for stage 2
@@ -76,3 +78,7 @@ Review export 2026-11-19 from `../../design/pcb-10-c3-carrier.kicad_pcb` with th
 Review population: **J12 DNP** (no W39); preserve the internal READY circuit. The W11 SS34 is retained pending N8 with D1 alone, as specified in the [board assembly instructions](../../README.md#review-corrections--2026-11-19). Do not infer release of the diode change from these fabrication files.
 
 **Mechanical verification (2026-11-20):** regenerated-board fit passes 7/7 after the PCB-08 cradle correction, including the 2.5 mm installation approach. Use the current final/v1 frame. Actual printed tolerances, plug/wire dress and electrical bench gates still apply.
+
+## First-batch handoff — 2026-11-23
+
+Use the [prepared lab handoff](../../../fab-handoff/README.md) for the three-set quote, selected component MPNs, assembly responsibility and shared small-board panel brief. Supplier CAM/DFM and quotation remain outstanding; functional tests remain first-batch acceptance work. The handoff does not waive the functional or battery-protection checks listed above.

@@ -132,7 +132,7 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | `W26` | PCB-09 `J9-3` GH10 → audio-hub perfboard | GH10 pre-crimp at PCB-09, solder at hub, E 160. Pin 10 remains isolated test pad, **never 5 V or a GPIO** |
 | `W27` | Hub → four INMP441 breakout pads | **6×AWG28 per mic**: VDD, GND, SCK, WS, SD, L/R. E 250 front / 190 rear, revise from CAD pigtail reserves. Front pair shares SDI0, rear pair SDI1; opposite L/R straps within each pair |
 | `W28` | M8 amp screw terminal → speaker | Twisted 2×AWG22, E 100, mark polarity |
-| `W29` | C3 `J10-7` GH8 → M7 LSM6DSOX solder pads | E 220. Pins 1–8: +3V3→VIN, GND, SCLK→SCK, MOSI→SDA/SI, MISO←DO, CS, INT1, INT2. Verify module pad lettering; no IMU-end GH8 |
+| `W29` | C3 `J10-7` GH8 → MPU-6050 breakout (variant not yet identified) | E 220. Selected I2C map: 1 verified 3V3-compatible supply, 2 GND, 3 GPIO8/SCL via 33 Ω, 4 GPIO9/SDA via 33 Ω, 7 GPIO12/INT via 1 kΩ; 5/6/8 unused and individually insulated. AD0 low locally. **HOLD wiring/production until rails, 3V3 pull-ups and N10 pass**; [interface decision](../04-pcbs/fab-handoff/imu-mpu6050-decision.md). No IMU-end GH8 |
 | `W30/31` | MOT3001 encoder → `J10-3/.4` | Existing GH4 220/230, 3V3 |
 | `W32/33` | #3297 logic → `J10-5/.6` | Existing GH6 180/80 |
 | `W34` | Nose sensor/Hall → `J10-8` | Existing GH5 220 |
@@ -330,7 +330,7 @@ The **11** body-lift plugs are counted *after* J-PK and PA pack removal. A fitte
 | PCB-02/03/04/05/06/07/13 headers, old W03c/d, W04/05, W16 | Charge splice, M1/M6, stars, bought modules, new W04/W05 |
 | W20, W21, W23a/b, W39 | No cables; J10-12 unmated |
 | PCB-05 W26, PDM W27, old amp W28 | GH10 to hub, four six-wire I²S mics, direct breakout speaker |
-| PCB-07 GH8 at IMU | Soldered W29 at LSM6DSOX |
+| PCB-07 GH8 at IMU | Soldered W29 at MPU-6050, pending exact module verification |
 | PCB-03 J3-5 yaw | M3→PCB-08 W17, J8-8→yaw W15 |
 | Former H-08 body-board list | Four power plus seven signal body-lift plugs |
 

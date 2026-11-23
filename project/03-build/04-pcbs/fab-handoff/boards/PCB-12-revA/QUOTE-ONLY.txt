@@ -1,0 +1,4 @@
+QUOTE / CAM REVIEW ONLY — NOT AUTHORIZED FOR PRODUCTION
+
+Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold.
+Quoted quantity: 3. Production authorization: NONE. Do not build from this package without a separate release.

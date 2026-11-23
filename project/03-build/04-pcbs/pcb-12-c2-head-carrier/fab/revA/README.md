@@ -55,3 +55,7 @@ Exported 2026-11-10 from `../../design/pcb-12-c2-head-carrier.kicad_pcb` by `pyt
 - W47: verify Micro-Fit/GH cavity order, head-local branch lengths and strain relief, J1–J3 access and head fit. PCB-14/16 and W42/W43 are superseded and must not be ordered or built.
 - R7: HOLD population until return-current and servo-bus measurements select the value; the draft 0 Ω BOM is not a release decision. Include R1/R10 in the calculation.
 - PCB-08 and all current D-064 batch release gates.
+
+## First-batch handoff — 2026-11-23
+
+Use the [prepared lab handoff](../../../fab-handoff/README.md) for the three-set quote, selected component MPNs, assembly responsibility and shared small-board panel brief. Supplier CAM/DFM and quotation remain outstanding; functional tests remain first-batch acceptance work. The lab-specific BOM/CPL omit U1 and R7 for builder installation/selection; do not send the unfiltered design BOM as the lab population instruction. The handoff does not waive the functional or battery-protection checks listed above.

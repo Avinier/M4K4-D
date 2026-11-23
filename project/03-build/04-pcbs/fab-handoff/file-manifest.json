@@ -1,0 +1,142 @@
+[
+  {
+    "path": "boards/PCB-08-revB/QUOTE-ONLY.txt",
+    "sha256": "8ca134baa8b53d3bcf216fb15ffed0d257f4844795d21a68ea42f05b3422aa4a"
+  },
+  {
+    "path": "boards/PCB-08-revB/lab-bom.csv",
+    "sha256": "8fb50267a5a60df76ef13f4adb415f457f4523cc5bccab8a7250a2219645d92e"
+  },
+  {
+    "path": "boards/PCB-08-revB/lab-cpl-jlcpcb.csv",
+    "sha256": "051e05643c127916d185ae3a12992f433ca04abbe07407d81b88eafe39974081"
+  },
+  {
+    "path": "boards/PCB-08-revB/lab-pos.csv",
+    "sha256": "d6f371adb0b199ebf606e3ae1f798a2cdee065aa2f67f877b60c67bb6f2c498d"
+  },
+  {
+    "path": "boards/PCB-08-revB/pcb-08-yaw-junction-revB-gerbers.zip",
+    "sha256": "5b176fa120d248bbd9f0e8d24533b9c5ec25f6f1a68b8cc72f6a3fca951ba2ad"
+  },
+  {
+    "path": "boards/PCB-09-revB/QUOTE-ONLY.txt",
+    "sha256": "2d055a047d1f556a5001c32c252fdd11f22e79e6c3ea16da004eae03cb16feaa"
+  },
+  {
+    "path": "boards/PCB-09-revB/lab-bom.csv",
+    "sha256": "7e7b596810eb493a8e84ae6b19a11244bd0540e360e54af00f4368b92867ce11"
+  },
+  {
+    "path": "boards/PCB-09-revB/lab-cpl-jlcpcb.csv",
+    "sha256": "e6a12feb16a53b4f5a243bf8ced8780b0a267d1344aa74c4730f597f43c15a98"
+  },
+  {
+    "path": "boards/PCB-09-revB/lab-pos.csv",
+    "sha256": "fe688362ee892b43fa2abcebfc3bc34aaa31918f514da8a51f235eae8c8b91b5"
+  },
+  {
+    "path": "boards/PCB-09-revB/pcb-09-c0-link-adapter-revB-gerbers.zip",
+    "sha256": "0a09ab5ba8e8555df062cc5e6351fd3bb50aa7dbf0df489229bd40b99363d7eb"
+  },
+  {
+    "path": "boards/PCB-10-revA/QUOTE-ONLY.txt",
+    "sha256": "c213246e22bb9eaa2f706953bc06509b932a80e25c7ce2e66571ef04de121684"
+  },
+  {
+    "path": "boards/PCB-10-revA/lab-bom.csv",
+    "sha256": "4b09688ff8bb5feb356b10c2322a30033baa9956ab1577fb95ebe2f88da0e00e"
+  },
+  {
+    "path": "boards/PCB-10-revA/lab-cpl-jlcpcb.csv",
+    "sha256": "394dbf107a958d648438f014a2f34d9e19f3084a7fd47d694e9e255fcd9bf7cc"
+  },
+  {
+    "path": "boards/PCB-10-revA/lab-pos.csv",
+    "sha256": "21d90ddaf9b0483e6703301ff4b894236363c8e554000b8601a4bbad580a6bdf"
+  },
+  {
+    "path": "boards/PCB-10-revA/pcb-10-c3-carrier-revA-gerbers.zip",
+    "sha256": "25241f08799427654d856116bf3b06a572f21d37db2bfa2c95ccae141b040de1"
+  },
+  {
+    "path": "boards/PCB-11-revA/QUOTE-ONLY.txt",
+    "sha256": "2d055a047d1f556a5001c32c252fdd11f22e79e6c3ea16da004eae03cb16feaa"
+  },
+  {
+    "path": "boards/PCB-11-revA/lab-bom.csv",
+    "sha256": "99897412d403c1d96d5ab93350fb2f7447f4933a15efc844a458cc7423feb520"
+  },
+  {
+    "path": "boards/PCB-11-revA/lab-cpl-jlcpcb.csv",
+    "sha256": "d956c3e7e97d414fadb32b45b3def3eba69190ae0aeef7d90cfc350c89967d4b"
+  },
+  {
+    "path": "boards/PCB-11-revA/lab-pos.csv",
+    "sha256": "e2bde0de1e2e8a6f66061955654aa0449ee1e963b5108060faebcf5fc52e6bb8"
+  },
+  {
+    "path": "boards/PCB-11-revA/pcb-11-status-led-revA-gerbers.zip",
+    "sha256": "f101574ef7ea6e5924eb3f3b8a1a0ac084bd8484dd48ac045dc3057d48072c38"
+  },
+  {
+    "path": "boards/PCB-12-revA/QUOTE-ONLY.txt",
+    "sha256": "842d11571f4faa020eb88c112d4adef51642d878c5620e37443fd306e9f376d8"
+  },
+  {
+    "path": "boards/PCB-12-revA/lab-bom.csv",
+    "sha256": "20a73f74b7d8fea90e0d9ea6f9d03f97d3daa3f28cd1ab94bf590a8cfe9fd087"
+  },
+  {
+    "path": "boards/PCB-12-revA/lab-cpl-jlcpcb.csv",
+    "sha256": "f359f9e4ed82e3afa02188dfd10eb33d6d85cd46c52241e6179774d6117a535e"
+  },
+  {
+    "path": "boards/PCB-12-revA/lab-pos.csv",
+    "sha256": "108d9f5b9ce427c929f26af57596fe9bf9ee6cc010812ff4f5df362de65d000f"
+  },
+  {
+    "path": "boards/PCB-12-revA/pcb-12-c2-head-carrier-revA-gerbers.zip",
+    "sha256": "1a40e6dfd1335b7abbd624ca9f73590764a9f47dd33be4d78d7968169af8152a"
+  },
+  {
+    "path": "boards/PCB-15-revA/QUOTE-ONLY.txt",
+    "sha256": "2d055a047d1f556a5001c32c252fdd11f22e79e6c3ea16da004eae03cb16feaa"
+  },
+  {
+    "path": "boards/PCB-15-revA/lab-bom.csv",
+    "sha256": "40e09ac8fcb0e4cee2d97c81c3948b7f6f84797717bb995d0aaeb7bfb02ac673"
+  },
+  {
+    "path": "boards/PCB-15-revA/lab-cpl-jlcpcb.csv",
+    "sha256": "eabc4692c0a2aa471cc9e5814497f8e97c8d19ebccf2d4bf039edad4d4501129"
+  },
+  {
+    "path": "boards/PCB-15-revA/lab-pos.csv",
+    "sha256": "1d487216b36e34bd82fa22bc6c985d96de151e49cb44f8bb1fd4293e85b97c47"
+  },
+  {
+    "path": "boards/PCB-15-revA/pcb-15-nose-hall-revA-gerbers.zip",
+    "sha256": "c5c29cc32df7c28d665fa506346cdf8fd90739913344a3607469e28d530ac74d"
+  },
+  {
+    "path": "boards/PCB-17-revA/QUOTE-ONLY.txt",
+    "sha256": "2d055a047d1f556a5001c32c252fdd11f22e79e6c3ea16da004eae03cb16feaa"
+  },
+  {
+    "path": "boards/PCB-17-revA/lab-bom.csv",
+    "sha256": "e0239f993411a70c7ccae7310155f4da6ce2385400d3c4e7384c2efead1ce4ed"
+  },
+  {
+    "path": "boards/PCB-17-revA/lab-cpl-jlcpcb.csv",
+    "sha256": "e0deda0376519a082ad58f9c3710d3ca4aac8f502ee66caae3f0da03d4869afe"
+  },
+  {
+    "path": "boards/PCB-17-revA/lab-pos.csv",
+    "sha256": "d7d3e4664c3036bdd86e598fcd68200262de1b7641ad6a147676d4eb820e73dc"
+  },
+  {
+    "path": "boards/PCB-17-revA/pcb-17-balance-fuse-cards-revA-gerbers.zip",
+    "sha256": "66d6f7b85b413260b7c1b1ffd771c058cdc984005ea751f2812d7d2a2eb51b07"
+  }
+]

@@ -160,7 +160,7 @@
 				)
 			)
 		)
-		(property "Value" "DRV5055A3QDBZR"
+		(property "Value" "DRV5055Z3QDBZR"
 			(at 0 2 90)
 			(layer "F.Fab")
 			(uuid "d51cce5e-0f1a-49f3-b806-dc26e9fd131f")
@@ -195,7 +195,7 @@
 				)
 			)
 		)
-		(property "MPN" "DRV5055A3QDBZR"
+		(property "MPN" "DRV5055Z3QDBZR"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

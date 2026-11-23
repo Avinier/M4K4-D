@@ -17,7 +17,7 @@ Exported 2026-11-18 by `python3 layout_pcb17.py --export` (KiCad 10.99 Nightly) 
 | Parameter | Value |
 |---|---|
 | Layers / thickness | 2 / **0.8 mm** (matches PCB-11 and PCB-15) |
-| Copper / finish | 1 oz; HASL lead-free |
+| Copper / finish | 1 oz; **ENIG selected for the shared PCB-11/15/17 first-batch panel (2026-11-23)**. HASL lead-free remains an alternative only for a separately agreed process |
 | Smallest features | Track 0.8 mm, copper gap ≥ 0.16 mm, copper ≥ 0.3 mm from the edge (fab-neutral, D-062) |
 | Assembly | Optional. 0466001.NRHF may not be a fab stock part: if not, order bare boards and hand-solder the three 1206 fuses |
 
@@ -28,3 +28,7 @@ Exported 2026-11-18 by `python3 layout_pcb17.py --export` (KiCad 10.99 Nightly) 
 3. Allow 3 fitted fuses + 2 individual spare fuses (5 total), not two spare panels. Allocate additional sacrificial fuses/cards separately if the reviewed fault-test plan requires them.
 
 4. Close the [review protection and installed-height gates](../../review.md) and production-panel DFM. The 1 A-limited charger test is not a fuse-clearing qualification.
+
+## First-batch handoff — 2026-11-23
+
+Use the [prepared lab handoff](../../../fab-handoff/README.md) for the three-set quote, selected component MPNs, assembly responsibility and shared small-board panel brief. Supplier CAM/DFM and quotation remain outstanding; functional tests remain first-batch acceptance work. The handoff does not waive the functional or battery-protection checks listed above.

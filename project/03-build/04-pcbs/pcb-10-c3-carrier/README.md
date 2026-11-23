@@ -1,5 +1,7 @@
 # PCB-10 — C3 controller carrier
 
+**MPU-6050 amendment — 2026-11-23 ([D-126](../../decisions.md#d-126)):** retain rev A copper; J10-7 pin 3 / GPIO8 becomes I2C SCL through R28 (33 Ω), pin 4 / GPIO9 becomes SDA through R29 (33 Ω), initially 100 kHz. Pins 5/6/8 are unused at the IMU end; pin 7 / GPIO12 is INT through R32 (1 kΩ). SPI names below identify existing copper, not the new protocol. **Quote only: hold the three-board batch until the actual module’s rails/pull-ups and N10 I2C operation are verified.** See [the interface decision and wiring conditions](../fab-handoff/imu-mpu6050-decision.md).
+
 Carrier for the C3 DevKitC: watchdog, READY, sleep gate, Hall and TCRT circuits.
 
 | | |

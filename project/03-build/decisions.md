@@ -110,6 +110,7 @@ The central record of every decision and change made during the build phase. New
 | [D-123](#d-123) | 2026-11-21 | Harness connectors (HN-002, HN-003, CH-027, CH-102) | Micro-Fit+ and Micro-Fit 3.0 part numbers fixed and ordered, receptacle on the live side (J-BAT/J-CHASSIS genders opposite so they cannot cross-mate); JST PA balance break (MOQ 100) replaced by a hobby JST-PH 3-pin set | ACTIVE; ordered; CAD still models PA until the PH pair is measured |
 | [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered) | ACTIVE; practice-splice OD check open |
 | [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm |
+| [D-126](#d-126) | 2026-11-23 | Base IMU MPU-6050 on PCB-10 J10-7 (CH-021, CH-044, W29, CH-107) | Builder's MPU-6050 breakout replaces the D-094 M7 LSM6DSOX. PCB-10 rev A copper kept: J10-7 pin 3 → R28 33 Ω → GPIO8 = SCL, pin 4 → R29 33 Ω → GPIO9 = SDA, 100 kHz; pin 7 → R32 → GPIO12 = INT; pins 5/6/8 unused. PCB-10 has no I2C pull-ups | ACTIVE for the interface; **HOLD** on PCB-10 production, W29 and CH-107 until the breakout is identified, its rails/pull-ups verified and N10 passes |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4697,3 +4698,35 @@ The key load settled the choice. The spring sits on the hub collar under the spr
 - Bench B4 lash with the metal fixed half against the PETG hub gear. Wear moves to the PETG hub teeth: check them after the yaw endurance run.
 - Draw the BO-048 leg positions for the spring maker against the slot stop.
 - On receipt: span-check the fixed half; measure the parts per the 04-cnc receiving table; weigh CH-013.
+
+## D-126
+
+**2026-11-23 · Base IMU: MPU-6050 breakout on PCB-10 J10-7 over I2C, rev A copper kept · ACTIVE for the interface; HOLD on PCB-10 production, W29 and CH-107**
+
+**Why.** On 2026-11-22 the builder identified the ordered base IMU (CH-021) as a "Triple Axis Accelerometer & Gyro MPU-6050 Breakout", not the Adafruit #4438 LSM6DSOX chosen in [D-094](#d-094) M7. The maker and variant are not known (SparkFun SEN-11028 style or GY-521). The MPU-6050 has no SPI interface. PCB-10's J10-7, W29 and the CH-107 adapter were all drawn for the LSM6DSOX over SPI, and the D-064 batch handoff (2026-11-23) was about to quote three PCB-10s.
+
+**Decision.** Keep PCB-10 rev A copper and use I2C on the existing SPI routing. The KiCad board read back:
+
+| J10-7 pin | Existing copper | MPU-6050 use |
+|---|---|---|
+| 1 | +3V3 | Breakout supply, only after its regulator and VDD/VLOGIC wiring are known |
+| 2 | GND | GND |
+| 3 | `IMU_SCLK` → R28 33 Ω → U1.12 / GPIO8 | SCL |
+| 4 | `IMU_MOSI` → R29 33 Ω → U1.15 / GPIO9 | SDA |
+| 5 | `IMU_MISO` → R30 → GPIO10 | Not connected at the IMU; insulate |
+| 6 | `IMU_CS` → R31 → GPIO11, with its 10 kΩ pull-up | Not connected at the IMU; insulate; not AD0 |
+| 7 | `IMU_INT1` → R32 1 kΩ → U1.18 / GPIO12 | INT, if used |
+| 8 | Not connected | Not connected; insulate |
+
+- Nothing else touches the SCL/SDA nets, so **PCB-10 has no I2C pull-ups**. They come from the breakout or are added at the module end, to a verified 3.3 V rail only.
+- Firmware: I2C open-drain on SDA GPIO9 and SCL GPIO8, initially 100 kHz; GPIO10/11 stay benign inputs. Address 0x68 with AD0 low at the module. GPIO8/9 are not ESP32-S3 strapping pins.
+- The SPI net names stay as copper identifiers; this table supersedes their function for W29.
+- Full wiring and test conditions: [imu-mpu6050-decision.md](04-pcbs/fab-handoff/imu-mpu6050-decision.md).
+
+**Where.** BOM.csv CH-021 and CH-107; [PCB-10 README](04-pcbs/pcb-10-c3-carrier/README.md) amendment; [04-pcbs README](04-pcbs/README.md) PCB-10 row; 05-harness README W29; the [fab handoff](04-pcbs/fab-handoff/README.md) `release-status.csv` and PCB-10 `QUOTE-ONLY.txt`.
+
+**Holds.**
+- Identify the module. Record VDD and VLOGIC at the chip (VDD 2.375–3.46 V, VLOGIC ≤ VDD) and where its pull-ups go. No pull-ups to 5 V. Fit 4.7 kΩ pull-ups at the module only if it has none.
+- N10 becomes an I2C test at the C3 through the real W29 length and the 33 Ω resistors: idle and low levels, rise time ≤ 1 µs at 100 kHz, WHO_AM_I = 0x68 after repeated cold boots, changing accel/gyro samples, INT if used.
+- PCB-10 stays quote-only in the D-064 batch until N10 passes.
+- CH-107 stays unprinted and J15A/W29 CAD stay as drawn for the LSM6DSOX until the breakout is measured. Firmware (FW-B4) still to update.

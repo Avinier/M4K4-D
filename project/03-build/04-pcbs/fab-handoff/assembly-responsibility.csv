@@ -1,0 +1,132 @@
+Board,Reference,Value,Action,Supply
+PCB-08,J1,J8-1_HEAD_POWER_MF3,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-08,J2,J8-4_HEAD_LINK_W24,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-08,J3,J8-9_W47_POWER_MF3,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-08,J4,J8-10_W47_SIGNALS_GH6,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-08,J5,J8-8_YAW_SERVO_5267,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-08,R1,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,C1,100n,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,C2,100n,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,C3,10u_10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,C4,100n,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,D1,1N5819HW,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,J1,SSW-120-01-T-D,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-09,J2,J9-1_HEAD,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,J3,J9-2_BASE,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,J4,J9-3_AUDIO_W26,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,J5,J9-4_FAN,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,J6,REAR_SERVICE_W40_W44,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,Q1,AO3400A,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R1,4.7k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R10,100k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R11,4.7k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R12,4.7k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R13,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R14,220,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R15,220,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R2,4.7k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R3,120,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R4,120,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R5,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R6,100k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R8,2.2k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,R9,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-09,U1,SN65HVD31DR,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-09,U2,SN65HVD31DR,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-10,C1,10u X5R 10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C10,10u X5R 10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C11,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C12,1n X7R 50V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C2,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C3,10u X5R 10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C4,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C5,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C6,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C7,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C8,100n X7R 16V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,C9,1n X7R 50V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,D1,B5819W,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J1,J10-1 +5 V (W11),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J10,J10-10 rear TCRT (W36),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J2,J10-2 base link (W25),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J3,J10-3 encoder L (W30),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J4,J10-4 encoder R (W31),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J5,J10-5 left DRV8833 (W32),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J6,J10-6 right DRV8833 (W33),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J7,J10-7 IMU PCB-07 (W29),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,J8,J10-8 nose (W34),LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,JP1,"JP_SVC (shunt = watchdog off, READY low)",LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,Q1,AO3400A,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R1,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R10,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R11,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R12,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R13,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R14,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R15,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R16,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R17,120,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R2,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R20,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R21,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R22,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R23,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R28,33,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R29,33,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R3,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R30,33,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R31,33,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R32,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R33,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R34,100,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R35,100k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R36,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R37,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R38,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R39,22k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R4,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R40,1M,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R41,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R42,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R43,100k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R5,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R6,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R7,100k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R8,100k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,R9,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,U1,ESP32-S3-DevKitC-1-N8,BUILDER FIT,Builder module
+PCB-10,U2,SN65HVD31DR,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-10,U3,TPS3436CCCBGDDFRQ1,LAB FIT,Special procurement or consignment; quote TPS3436CCCBGDDFRQ1 explicitly
+PCB-10,U4,74LVC1G08,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-10,U5,74LVC1G11,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-11,C1,100n X7R 10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-11,LED1,WS2812B-2020-V6,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-11,R1,330,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,C1,10u_10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,C3,100n,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,C4,100n,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,C5,100n,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,J1,HEAD_LINK_C2_POWER,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,J2,SERVO_BUS,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,J3,DISPLAY_RS485,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R1,0R,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R10,0R,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R2,120,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R3,4.7k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R4,47,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R5,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R6,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,R7,0R,BUILDER FIT,Select R7 after return-current measurements; leave lab position empty
+PCB-12,R9,10k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,U1,ESP32-S3-Zero,BUILDER FIT,Builder module
+PCB-12,U2,SN65HVD31DR,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-12,U3,SN74LVC1G126DBVR,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,U4,SN74LVC1G125DBVR,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-12,U5,THVD1450DR,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-15,C1,100n X7R 10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-15,C2,100n X7R 10V,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-15,R1,1k,LAB FIT,Lab procure exact BOM part; quote availability
+PCB-15,U1,DRV5055Z3QDBZR,LAB FIT,"1 ordered per builder review, receipt unconfirmed; 3 needed. Builder to procure 2 additional DRV5055Z3QDBZR before consignment; not yet ordered."
+PCB-17,F1,0466001.NRHF 1A,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-17,F2,0466001.NRHF 1A,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
+PCB-17,F3,0466001.NRHF 1A,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
