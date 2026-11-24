@@ -17,6 +17,8 @@ gap review (D-071). The frame has its own page, [frame/](frame/README.md): parts
 assembly, service and the 2026-10-30/31 gap review (D-075 to D-078). The combined
 [nose](nose/README.md) and [keel](keel/README.md) review covers J07–J10 (D-079 to D-081).
 
+> **First lab visit 2026-11-25:** both tyres (lab TPU, A1) and the alignment plug (own PLA, A1 mini). Plan, settings and result table: [visit-2026-11-25.md](visit-2026-11-25.md).
+
 ## Parts
 
 Materials and colours are from the [print guide](../../03-build/final/v1/printguide.md#4-colour-scheme).
@@ -29,7 +31,7 @@ Orientation, critical dimensions and settings are filled in when each part is ex
 | CH-001 | `AXLE_MOTOR_CARRIER_L`, `_R` (plate and cheeks, keyed; mirror images) | 2 | PETG, deep slate | A1 | Outboard plate face down; supports only under the square plate's corners (2.5 mm up) | Plate face flat (the housing seats on it); Ø7.6 pilot; 4 insert holes Ø4.0; face-screw counterbores; J04 keys and cheek faces; set-screw notch (D-071) | | EXPORTED |
 | CH-011 | `BATTERY_TUB_BOTTOM_HATCH` | 1 | PETG, deep slate | A1 | Outer face down, no supports (D-076) | Strap slots; four screw holes | | EXPORTED |
 | CH-051 | `AXLE_BEARING_HOUSING_L`, `_R` (mirror images) | 2 | PETG, deep slate | A1 | Inboard face down, no supports (D-071) | Ø16 seat, tried with the real bearings; shoulder; 4 × Ø3.2 holes (close fit, D-071); key slots | | EXPORTED |
-| CH-089 | `AXLE_ALIGNMENT_PLUG` (a tool, `PRINT_TOOLS`; not in the robot) | 1 | PETG, any colour | A1 | Outboard end down, no supports | Ø4.05 bore slides on the motor shaft; Ø15.96 body slides into the tuned housing seat (D-072) | | EXPORTED |
+| CH-089 | `AXLE_ALIGNMENT_PLUG` (a tool, `PRINT_TOOLS`; not in the robot) | 1 | PLA, eSUN ePLA-Matte dark grey (builder 2026-11-24; was PETG, any colour) | A1 mini ([visit 2026-11-25](visit-2026-11-25.md)) | Outboard end down, no supports | Ø4.05 bore slides on the motor shaft; Ø15.96 body slides into the tuned housing seat (D-072) | | EXPORTED |
 | CH-004 | `WHEEL_L_RIM_PETG` (one STL serves both sides) | 2 | PETG, slate blue | A1 | Lip side down; tree supports inside the dish under the spoke backs and hub web, PLA interface on the web | Ø10 bore; web underside flat (seats on the stub flange); Ø74 seat and 12 ribs; 6 insert holes (1.0 mm wall to the seat); two hub pegs | Structure PETG (Sunlu Oak); paint slate blue; [log #4](../filament-log.md#4-wheels-2026-11-16) | EXPORTED |
 | CH-004 | `WHEEL_L_CLAMP_RING_PETG` (both sides) | 2 | PETG, slate blue | A1 | Flat inboard face down, no supports | Clamp face flat; Ø63.4 bore on the rim spigot; screw holes | Structure PETG (Sunlu Oak); paint slate blue; [log #4](../filament-log.md#4-wheels-2026-11-16) | EXPORTED |
 | CH-058 | `WHEEL_L_HUB_CAP_PETG` (both sides) | 2 | PETG, gunmetal | A1 | Underside down, no supports (D-070) | Drops onto the hub pegs without play; centre counterbore | Structure PETG (Sunlu Oak); paint gunmetal; [log #4](../filament-log.md#4-wheels-2026-11-16) | EXPORTED |
