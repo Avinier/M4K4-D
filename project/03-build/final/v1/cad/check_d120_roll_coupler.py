@@ -62,6 +62,9 @@ def main():
     hub_gap = fe.HORN["pcd_r"] - 1.75 - fe.HORN["hub_r"]
     r.check("m2_heads_beside_horn_hub_mm", hub_gap >= .2, radial_gap=hub_gap,
             note="E: Probots hub diameter not published; measure <= 10.4 mm on receipt")
+    m2_to_hub = fe.HORN["pcd_r"] - 1.0 - D.COLLAR["shaft_r"]          # M2 major radius 1.0
+    r.check("m2_thread_clear_of_collar_hub_mm", m2_to_hub >= .25, radial_gap=m2_to_hub,
+            note="the flange's M2 threads must not break into the Ø11.4 hub or its corner")
     head_to_case = D.HORN_DISC_X[0] - 1.3 - (fe.ROLL_CASE_BOTTOM_X + fe.CASE_H)
     r.check("m2_heads_above_case_top_mm", head_to_case >= .99, gap=head_to_case)
     sp = C._box(shapes["rolling_spindle_6mm"])
@@ -74,7 +77,8 @@ def main():
             flat_to_rear_bearing=rear_bearing_face - fx1)
     tips = [C.distance(s, shapes["rolling_spindle_6mm"]) for s in D.set_screws()]
     outer = [C._box(s)[4] for s in D.set_screws()]
-    r.check("set_screw_tips_on_flat_and_recessed", max(tips) < 1e-3 and max(outer) <= m.ROLL_Y + D.COLLAR["shaft_r"] - .3,
+    # Ø11.4 hub (2026-11-25): the M3 x 3 cup points sit 0.2 below the surface (was 0.5 on Ø12).
+    r.check("set_screw_tips_on_flat_and_recessed", max(tips) < 1e-3 and max(outer) <= m.ROLL_Y + D.COLLAR["shaft_r"] - .15,
             tip_gaps=tips, recess=[m.ROLL_Y + D.COLLAR["shaft_r"] - o for o in outer])
 
     # --- Static interference at neutral ------------------------------------

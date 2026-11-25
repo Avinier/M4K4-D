@@ -1,7 +1,7 @@
 {
  "script": "check_d120_roll_coupler",
- "passed": 19,
- "total": 19,
+ "passed": 20,
+ "total": 20,
  "rows": [
   {
    "check": "removed_coupler_and_clamp",
@@ -93,6 +93,12 @@
    "note": "E: Probots hub diameter not published; measure <= 10.4 mm on receipt"
   },
   {
+   "check": "m2_thread_clear_of_collar_hub_mm",
+   "ok": true,
+   "radial_gap": 0.3,
+   "note": "the flange's M2 threads must not break into the \u00d811.4 hub or its corner"
+  },
+  {
    "check": "m2_heads_above_case_top_mm",
    "ok": true,
    "gap": 1.8
@@ -124,8 +130,8 @@
     0.0
    ],
    "recess": [
-    0.5,
-    0.5
+    0.2,
+    0.2
    ]
   },
   {
@@ -145,7 +151,7 @@
    "poses": 29,
    "clashes": [],
    "nearest": [
-    1.1,
+    1.14,
     "roll_bearing_retainer_64.1",
     -21.0
    ],
@@ -177,11 +183,11 @@
   {
    "check": "mass_delta_small",
    "ok": true,
-   "new_g": 7.7165,
+   "new_g": 7.475,
    "coupler_and_clamp_g": 6.898,
    "flat_removed_g": 0.076,
-   "delta_g": 0.7426,
-   "collar_g": 4.7821
+   "delta_g": 0.501,
+   "collar_g": 4.5406
   }
  ]
 }

@@ -60,7 +60,8 @@ def ballast_drawing():
 
 
 def _shaft_sheet(**kw):
-    return Sheet("A3", author="MAKAD", general_tolerance="ISO 2768-m", revision="A", **kw)
+    kw.setdefault("revision", "A")
+    return Sheet("A3", author="MAKAD", general_tolerance="ISO 2768-m", **kw)
 
 
 @eng_drawing(out="../fab/BO-047_pinion_shaft_drawing.pdf")
@@ -70,7 +71,9 @@ def pinion_shaft_drawing():
     sheet = _shaft_sheet(
         scale=4.0, title="YAW PINION SHAFT", part_number="BO-047",
         material="5 mm D-SHAFT STOCK (SUPPLIED) OR EN8/C45 / SS303 h6",
-        revisions=[("A", DATE, "FIRST ISSUE (D-044, D-125): NO TAPPED HOLE")],
+        revision="B",
+        revisions=[("A", DATE, "FIRST ISSUE (D-044, D-125): NO TAPPED HOLE"),
+                   ("B", "2026-11-25", "LENGTH TOLERANCE ON VIEW; Z 0 END MARKED")],
         notes=[
             "QTY 2 (1 + SPARE). CUT FROM THE SUPPLIED 5 mm GROUND D-SHAFT (FLAT 4.45-4.55 ACROSS, FULL LENGTH).",
             "DIA 5 h6 = 4.992/5.000 AS SUPPLIED. LENGTH 17.4 +/-0.1, ENDS SQUARE TO THE AXIS 0.05. NO HOLES.",
@@ -80,9 +83,10 @@ def pinion_shaft_drawing():
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=44)
-    front.overall()
+    front.dim((-r, 0, 0.0), (-r, 0, l), orientation="v", tol=0.1, offset=-14)
     front.dim((-r, 0, l / 2), (r, 0, l / 2), orientation="h", fit="h6", text="⌀<>", offset=-(l / 2 * 4 + 14))
     right.dim((0, -(r - f), l / 2), (0, r, l / 2), orientation="h", tol=0.05)
+    front.note("Z 0 END (0.3 CHAMFER)", (-r, 0, 0.0), offset=(-30, -6))
     return sheet
 
 
@@ -99,8 +103,9 @@ def fixed_half_drawing():
     da, df = m * (z + 2), m * (z - 2.5)
     sheet = Sheet(
         "A3", scale=2.0, title="FIXED PINION HALF", part_number="BO-046 (FIXED)",
-        material="7075-T6 ALUMINIUM PLATE 2.0 (6061-T6 ACCEPTABLE)", revision="A", author="MAKAD",
-        general_tolerance="ISO 2768-m", revisions=[("A", DATE, "FIRST ISSUE (D-125): METAL HALF")],
+        material="7075-T6 ALUMINIUM PLATE 2.0 (6061-T6 ACCEPTABLE)", revision="B", author="MAKAD",
+        general_tolerance="ISO 2768-m", revisions=[("A", DATE, "FIRST ISSUE (D-125): METAL HALF"),
+                                                   ("B", "2026-11-25", "PEG HOLE R10 AND TIP DIA ON VIEW")],
         notes=[
             f"QTY 2 (1 + SPARE). PLATE {t:g} +/-0.05, FLAT 0.03. CUT THE PROFILE FROM BO-046_fixed_pinion_half.dxf",
             "  (MM, LAYER CUT) BY WIRE EDM (PREFERRED) OR FIBRE LASER; OR GENERATE THE GEAR FROM THE DATA BELOW.",
@@ -113,7 +118,9 @@ def fixed_half_drawing():
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=36)
-    top.dim((0, -bf, t), (0, br, t), orientation="v", tol=(0.03, 0.0), offset=-50)
+    top.dim((0, -bf, t), (0, br, t), orientation="v", tol=(0.03, 0.0), offset=-12)
+    top.dim((0, 0, t), (0, peg["r"], t), orientation="v", tol=0.05, offset=14)
+    top.dim((-da / 2, 0, t), (da / 2, 0, t), orientation="h", text="⌀<> TIP", offset=-(da / 2 * 2 + 14))
     top.hole((0.0, peg["r"], t), peg["d"], thru=True, fit="H7", angle=30)
     top.hole((0.0, 0.0, t), 2 * br, thru=True, fit="H7", label="WITH FLAT", angle=-35)
     front.dim((da / 2 - 0.2, 0, 0.0), (da / 2 - 0.2, 0, t), orientation="v", tol=0.05)
@@ -127,7 +134,9 @@ def pivot_pin_drawing():
     b0, b1 = PIN6["bearing"]
     sheet = _shaft_sheet(
         scale=5.0, title="PITCH PIVOT PIN", part_number="HD-009", material=SHAFT_STEEL,
-        revisions=[("A", DATE, "FIRST ISSUE (D-051); NO M2 HOLE (HARDENED STOCK)")],
+        revision="B",
+        revisions=[("A", DATE, "FIRST ISSUE (D-051); NO M2 HOLE (HARDENED STOCK)"),
+                   ("B", "2026-11-25", "LENGTH TOLERANCE ON VIEW; INNER END MARKED")],
         notes=[
             "QTY 2 (1 + SPARE). CUT FROM THE SUPPLIED DIA 6 HARDENED ROD WITH AN ABRASIVE DISC; KEEP IT COOL.",
             "DIA 6 h6 = 5.992/6.000 AS SUPPLIED (DO NOT TURN OR POLISH). LENGTH 11.5 +/-0.05, ENDS SQUARE 0.05.",
@@ -138,9 +147,10 @@ def pivot_pin_drawing():
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=44)
-    front.overall()
+    front.dim((-r, 0, 0.0), (-r, 0, l), orientation="v", tol=0.05, offset=-14)
     front.dim((-r, 0, l / 2), (r, 0, l / 2), orientation="h", fit="h6", text="⌀<>", offset=-(l / 2 * 5 + 14))
     right.dim((0, -(r - f), l / 2), (0, r, l / 2), orientation="h", tol=(0.0, 0.05))
+    front.note("INNER END, Z 0 (0.3 CHAMFER)", (-r, 0, 0.0), offset=(-30, -6))
     return sheet
 
 
@@ -160,26 +170,30 @@ def roll_spindle_drawing():
     (j0, j1), (j2, j3) = SPN["bearings"]
     sheet = _shaft_sheet(
         scale=3.0, title="ROLL SPINDLE", part_number="HD-034", material=SHAFT_STEEL,
-        revisions=[("A", DATE, "FIRST ISSUE (M016; D-053, D-120)")],
+        revision="C",
+        revisions=[("A", DATE, "FIRST ISSUE (M016; D-053, D-120)"),
+                   ("B", "2026-11-25", "JOURNAL DIMS 11.5 / 29.1 REMOVED (NO FEATURE); NOTE 7"),
+                   ("C", "2026-11-25", "ENDS LABELLED; REAR 5.5 MOVED; LENGTH TOL")],
         notes=[
             "QTY 2 (1 + SPARE). CUT FROM THE SUPPLIED DIA 6 HARDENED ROD; LENGTH 44.4 +/-0.1, ENDS SQUARE 0.05.",
             "DIA 6 h6 = 5.992/6.000 AS SUPPLIED. TWO GROUND FLATS, EACH 5.5 +0/-0.05 ACROSS, PARALLEL TO THE AXIS 0.03:",
             f"  FRONT FLAT {f1 - f0:g} LONG FROM THE FRONT END (NOT SHORTER: THE CRADLE D-BORE STARTS THERE; MAX {f1 - f0 + 0.3:g}).",
             f"  REAR FLAT {r1:g} +/-0.3 LONG FROM THE REAR END, 90 +/-2 DEG FROM THE FRONT FLAT AS DRAWN:",
             "  SEEN FROM THE REAR END WITH THE FRONT FLAT AT 12 O'CLOCK, THE REAR FLAT IS AT 9 O'CLOCK.",
-            f"BEARING JOURNALS Z {j0:g}-{j1:g} AND {j2:g}-{j3:g} (696-2Z): ROUND, NO MARKS. CHAMFER BOTH ENDS {SPN['cham']:g} x 45.",
+            f"CHAMFER BOTH ENDS {SPN['cham']:g} x 45. NOTHING ELSE IS MACHINED: THE DIA 6 BETWEEN THE FLATS STAYS AS SUPPLIED.",
+            f"  DO NOT CLAMP OR MARK {j0:g}-{j1:g} AND {j2:g}-{j3:g} FROM THE REAR END: BEARING SEATS (696-2Z), NO STEP, NO GROOVE.",
             f"REAR END Z 0-{SPN['collar'][1]:g} SLIDES IN THE HD-004 DIA 6 H7 BORE. MASS ABOUT {mass('HD-034_roll_spindle'):.1f} g.",
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=40)
-    front.overall()
+    front.dim(P(-r, 0, 0.0), P(-r, 0, l), orientation="h", tol=0.1)
     front.dim(P(-(r - fr), 0, 0.0), P(-(r - fr), 0, r1), orientation="h", tol=0.3)
-    front.dim(P(-(r - fr), 0, 4.0), P(r, 0, 4.0), orientation="v", tol=(0.0, 0.05))
+    front.dim(P(-(r - fr), 0, 4.0), P(r, 0, 4.0), orientation="v", tol=(0.0, 0.05), offset=-(4.0 * 3 + 14))
+    front.note("REAR END, Z 0 (INTO HD-004)", P(r, 0, 0.0), offset=(-6, -16))
+    front.note("FRONT END", P(r, 0, l), offset=(4, -26))
     right.dim(P(-r, 0, l), P(r, 0, l), orientation="v", fit="h6", text="⌀<>")
     top.dim(P(0, -(r - f), f0), P(0, -(r - f), l), orientation="h", tol=(0.3, 0.0))
     top.dim(P(0, -(r - f), 40.0), P(0, r, 40.0), orientation="v", tol=(0.0, 0.05))
-    top.dim(P(0, -r, 0.0), P(0, -r, j0), orientation="h", text="<>")
-    top.dim(P(0, -r, 0.0), P(0, -r, j2), orientation="h", text="<>")
     return sheet
 
 
@@ -190,20 +204,22 @@ def cap_drawing():
     t, od = bb.max.Z - bb.min.Z, bb.max.X - bb.min.X
     sheet = Sheet(
         "A3", scale=4.0, title="BEARING RETAINING CAP", part_number="CH-052",
-        material="1.2 mm ALUMINIUM 5052-H32 OR 6061-T6", revision="A", author="MAKAD",
-        general_tolerance="ISO 2768-m", revisions=[("A", DATE, "DRAWING ADDED TO THE D-071 DXF")],
+        material="1.2 mm ALUMINIUM 5052-H32 OR 6061-T6", revision="B", author="MAKAD",
+        general_tolerance="ISO 2768-m", revisions=[("A", DATE, "DRAWING ADDED TO THE D-071 DXF"),
+                                                   ("B", "2026-11-25", "DIA 32 AND HOLE PCDS ON VIEW")],
         notes=[
             "QTY 3 (2 + 1 SPARE). CUT FROM CH-052_cap.dxf (MM, LAYER CUT): FIBRE LASER OR WATERJET, NOT CO2.",
             "SHEET 1.2 mm (1.0-1.5 ACCEPTABLE: STATE WHAT IS STOCKED BEFORE CUTTING). FLAT WITHIN 0.1.",
             "DEBURR BOTH FACES; NO DROSS ON THE DIA 12.5 BORE. NO FINISH REQUIRED.",
             "4x DIA 3.4 SCREW HOLES ON R12 (PCD 24) AT 45 DEG; 2x DIA 2.6 KEY HOLES AT R8.5 ON THE X AXIS.",
+            "THE 1.2 THICKNESS IS NOMINAL: 1.0 mm STOCK IS ORDERED AND ACCEPTED (NOTE 3).",
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=40)
-    top.overall()
+    front.dim((-od / 2, 0, t), (od / 2, 0, t), orientation="h", text="⌀<>", offset=10)
     a = math.radians(45)
-    top.hole((12 * math.cos(a), 12 * math.sin(a), t), 3.4, thru=True, count=4, angle=45)
-    top.hole((8.5, 0.0, t), 2.6, thru=True, count=2, angle=-30)
+    top.hole((12 * math.cos(a), 12 * math.sin(a), t), 3.4, thru=True, count=4, label="ON ⌀24 PCD AT 45°", angle=45)
+    top.hole((8.5, 0.0, t), 2.6, thru=True, count=2, label="ON ⌀17 PCD", angle=-30)
     top.hole((0.0, 0.0, t), 12.5, thru=True, angle=200)
     front.dim((od / 2, 0, 0.0), (od / 2, 0, t), orientation="v")
     return sheet

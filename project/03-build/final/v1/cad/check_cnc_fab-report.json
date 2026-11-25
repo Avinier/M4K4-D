@@ -78,8 +78,8 @@
   {
    "check": "HD-004_step_matches_d120_collar",
    "ok": true,
-   "symdiff_mm3": -0.0002,
-   "volume": 1771.1629
+   "symdiff_mm3": 0.0,
+   "volume": 1681.7087
   },
   {
    "check": "fab_interface_facts",

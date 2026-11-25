@@ -10,7 +10,8 @@ and the droid entry moves them by HEAD_ORIGIN_IN_CHASSIS.
   exactly where the coupler's spline face was, so the spline engagement (3.3)
   and the ISO 4762 M3 x 5 centre screw (head on the web at the old coupler
   floor, X -78.1, 3.8 mm into the output) are unchanged.
-- Collar (turned 6061): Ø20 x 4 flange on the horn disc, Ø12 x 8.5 shaft,
+- Collar (turned 6061): Ø20 x 4 flange on the horn disc, Ø11.4 x 8.5 shaft
+  (was Ø12, 2026-11-25: the M2 threads on the Ø14 PCD ran tangent to it; now 0.3 clear),
   Ø6 H7 bore through (the M3 centre-screw head, Ø5.5, passes through it).
   Four M2 tapped holes on the horn's Ø14 PCD; two radial M3 tapped holes
   from +Y for set screws.
@@ -35,7 +36,7 @@ Y, Z = m.ROLL_Y, m.ROLL_Z
 H = fe.HORN
 HORN_HUB_X = fe.COUPLER_SPLINE_FACE_X                 # -82.6: hub face, 0.3 off the boss
 HORN_DISC_X = (HORN_HUB_X + H['hub_t'], HORN_HUB_X + H['hub_t'] + H['disc_t'])   # (-80.1, -78.1)
-COLLAR = dict(flange_r=10., flange_t=4., shaft_r=6., bore_r=3.0, front_x=fe.COUPLER_FRONT_X,
+COLLAR = dict(flange_r=10., flange_t=4., shaft_r=5.7, bore_r=3.0, front_x=fe.COUPLER_FRONT_X,
               m2_tap_r=1.0, m3_tap_r=1.5, set_x=(-72.3, -68.4), density=2.70e-3)
 COLLAR_X = (HORN_DISC_X[1], COLLAR['front_x'])          # (-78.1, -65.6)
 FLANGE_FRONT_X = COLLAR_X[0] + COLLAR['flange_t']       # -74.1

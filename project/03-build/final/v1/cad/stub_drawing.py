@@ -37,8 +37,9 @@ def stub_drawing():
     part = cadgen.read_step(HERE.parent / "fab" / "CH-012_stub.step")
     sheet = Sheet(
         "A3", scale=2.0, title="AXLE STUB", part_number="CH-012", material="EN8 (080M40) OR C45 STEEL",
-        revision="A", author="MAKAD", general_tolerance="ISO 2768-m",
-        revisions=[("A", "2026-10-30", "FIRST ISSUE; FLANGE DIA 21 (D-071)")],
+        revision="B", author="MAKAD", general_tolerance="ISO 2768-m",
+        revisions=[("A", "2026-10-30", "FIRST ISSUE; FLANGE DIA 21 (D-071)"),
+                   ("B", "2026-11-25", "DIA 9.5 SHOULDER CALLED OUT BELOW THE FLANGE")],
         notes=[
             "QTY 3 (2 + 1 SPARE). AS TURNED, NO PLATING, LIGHT OIL.",
             "DIA 8 k5 = 8.001/8.007, DIA 10 g6 = 9.986/9.995, DIA 4.05 H8 = 4.050/4.068.",
@@ -59,7 +60,7 @@ def stub_drawing():
     scale = 2.0
     front.dim((-SEAT_R, 0, 7.0), (SEAT_R, 0, 7.0), orientation="h", fit="k5", text="⌀<>", offset=-(7.0 * scale + 12))
     right.dim((0, -FLANGE_R, 19.0), (0, FLANGE_R, 19.0), orientation="h", text="⌀<>")
-    right.dim((0, -SHOULDER_R, 16.0), (0, SHOULDER_R, 16.0), orientation="h", text="⌀<>")
+    right.note("⌀9.5 SHOULDER, BELOW THE FLANGE", (0, SHOULDER_R, 16.0), offset=(24, -14))
     right.dim((0, -SPIGOT_R, 21.5), (0, SPIGOT_R, 21.5), orientation="h", fit="g6", text="⌀<>")
     front.dim((SEAT_R, 0, 0.0), (SEAT_R, 0, SEAT_END), orientation="v", tol=0.05)
     front.dim((SHOULDER_R, 0, SEAT_END), (SHOULDER_R, 0, SHOULDER_END), orientation="v")

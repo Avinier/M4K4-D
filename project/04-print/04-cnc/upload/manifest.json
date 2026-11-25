@@ -5,7 +5,7 @@
    "process": "CNC turning (EN8)",
    "files": {
     "CH-012_stub.step": "7bb2d10eb8e81cad6c4e4fd81fe142c4980dbf200fcfb300b9bb9511ad981e81",
-    "CH-012_stub_drawing.pdf": "ed748d7305fdcf56c6b6e32efe12a35b1e2f33df7414f45457e154b6a061d15b"
+    "CH-012_stub_drawing.pdf": "3a8fd7fbf87d28402aa35e9448031cb848bdcb480c414a422a7d248bab23cfa9"
    }
   },
   "CH-013_ballast_bar": {
@@ -20,14 +20,14 @@
    "files": {
     "CH-052_cap.dxf": "78d2352f3a73f5e8b6a9d2d6104d93ee8e444fba8ff1fc518af7ead55ad682c1",
     "CH-052_cap.step": "c817cfb6393b810931b4f84c29abe2e94b8a37c05072597ef4452f181f47b485",
-    "CH-052_cap_drawing.pdf": "03192dc164bfe6897ecc6d3749c0bac92b00aa95b982c7b861d961f7b920772e"
+    "CH-052_cap_drawing.pdf": "8606ff9da1af7c951e5cf5cda37f8aa328e3b11d280821465bc33ab0285ff6c7"
    }
   },
   "BO-047_pinion_shaft": {
    "process": "Cut to length (from 5 mm D-shaft stock)",
    "files": {
     "BO-047_pinion_shaft.step": "9cf34ee7bfcadbf4fbeb1b9f660d0480473e2bfde913d0711d58ca1c4a166c6e",
-    "BO-047_pinion_shaft_drawing.pdf": "5e9ea06fd5f3dd8fc16d237f6bbd03caa64c1403a30edffda07d1ebb66dadcee"
+    "BO-047_pinion_shaft_drawing.pdf": "716b434b256214dea28ffd7d4cd35561de969dc9b6d421bb251fe1640e34b444"
    }
   },
   "BO-046_fixed_pinion_half": {
@@ -35,28 +35,28 @@
    "files": {
     "BO-046_fixed_pinion_half.dxf": "73420f2cbbd0e5e1a3b6b905f4df2f4769dad09dc4e487af986800eb7ef720ef",
     "BO-046_fixed_pinion_half.step": "07f01594447d9254d0f99f332097497707fb53bd66f8a5b8435ac1990d92eeff",
-    "BO-046_fixed_pinion_half_drawing.pdf": "3289d0e0926865a59c1dccdcb61a0139bcd718877c8317d930ae183425194366"
+    "BO-046_fixed_pinion_half_drawing.pdf": "1940510196fdbc100ca4b28d5fd5258ee7aeb7d39939d3b43d3446dddf43fe33"
    }
   },
   "HD-004_roll_hub_collar": {
    "process": "CNC turning (6061 aluminium)",
    "files": {
-    "HD-004_roll_hub_collar.step": "4a963e0f051b2d784f0fa750ec708d39b730a369ebfc32a6964d0882fe1813c7",
-    "HD-004_roll_hub_collar_drawing.pdf": "01944bce8855667fc8dd255581114bb3ca31bbd619446b0b29822be3f743b60b"
+    "HD-004_roll_hub_collar.step": "9793be906925828ef04edd62fe591e54dc340233e8dcc02f3feb2a02123e52fd",
+    "HD-004_roll_hub_collar_drawing.pdf": "db4c86f4ae6c4cd4fd1e59f925b79ade78242fd0b27ff79285ee78461d07506f"
    }
   },
   "HD-009_pivot_pin": {
    "process": "Cut + surface grind (from \u00d86 h6 rod)",
    "files": {
     "HD-009_pivot_pin.step": "4ab29341be645096f4e422453265629babaa40e452fe832605941b3f22f56edc",
-    "HD-009_pivot_pin_drawing.pdf": "4e6d2c914746231ba7258a83912666d2c8ce7fc296b6e79f92a5bc689d6f04d1"
+    "HD-009_pivot_pin_drawing.pdf": "2e5aecc26109c6994b395893c58d8da58c74585f3eae632dd36c91a139919fe1"
    }
   },
   "HD-034_roll_spindle": {
    "process": "Cut + surface grind (from \u00d86 h6 rod)",
    "files": {
     "HD-034_roll_spindle.step": "9f32879d75cd89ae06d4ca9f60947602180d8e9af6b65940cf52005db956695e",
-    "HD-034_roll_spindle_drawing.pdf": "04320428824c905ae602e1493b19aa3ec41c279efb2ca8d6e0e91493fc6b8e9c"
+    "HD-034_roll_spindle_drawing.pdf": "fb472fb7ef8af95281145dd0a84aa23d7b0d27edec0e425d578c14c2cc3dee4b"
    }
   }
  }
