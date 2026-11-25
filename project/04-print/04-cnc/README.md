@@ -100,7 +100,8 @@ blocked; it wanted 0.5 mm radii at the 74 tooth roots (don't accept: the design 
 fillet is about 0.38). Review could not be submitted. Not used. Support WhatsApp
 +91 97042 16514.
 
-**Wire-EDM job shops** (for BO-046; send
+**Wire-EDM job shops** (for BO-046; **S.S. Wirecut Job Work & EDM Drill Work agreed
+2026-11-25 to cut BO-046 and CH-052, see §8**; fallbacks below; send
 the DXF + drawing on WhatsApp): WeMachine (Goa, Mumbai office in Goregaon,
 +91 88305 09328); Accurate Industries (MIDC Bhosari, Pune, GSTIN 27BEUPS8531P1Z9,
 +91 77091 51510; ask whether it cuts aluminium); Unimakeworks (Hyderabad, online RFQ lists
@@ -186,6 +187,7 @@ After any change to one of these parts: re-run its exporter and drawing,
 | Date | Platform / shop | Parts | Quote (₹ incl. GST) | Lead time | Status |
 |---|---|---|---|---|---|
 | 2026-11-25 | Super Cut Engineering Works (Goregaon / Vasai) | Roll spindle × 2 (HD-034), pitch pivot pin × 2 (HD-009): cut + grind flats; pinion shaft × 2 (BO-047): cut only. **Builder supplies the material** (the Robocraze Ø6 × 200 rod and one dc3d D-shaft); drawings + `cut-plan/cut-plan.pdf` | | | **Shop chosen; quote awaited.** Asked whether builder or shop supplies stock: builder supplies (already bought; Ø6 h6 ground size needed for the bearings; D-shaft not locally stocked). Fallback: ask Super Cut's price for Ø6 h6 ground hardened rod if the rod is late or fails checks. Stock not yet received. |
+| 2026-11-25 | S.S. Wirecut Job Work & EDM Drill Work | Fixed pinion half × 2 (BO-046): wire EDM, 2 mm 7075-T6 (6061-T6 ok); bearing cap × 3 (CH-052): wire EDM, 1.0 mm aluminium (1.0–1.5 ok), caps stacked in one cut. DXF + drawing PDF of each | | | **Shop agreed to do both.** Quote, lead time and who supplies the aluminium still to confirm; send both DXFs + PDFs and the RFQ.md blocks on WhatsApp. Confirm H7 on the Ø5 and Ø2 holes, −0.03 on span over 5 teeth, gear cut straight from the DXF (no rounded roots, no redraw). Replaces laser for CH-052 and the WeMachine fallback for BO-046 |
 
 **Stock checks before handing it to Super Cut (2026-11-25).** The rod and the D-shaft are only
 for the roll spindle, pitch pivot pin and pinion shaft (BOM: no other use). On receipt: rod
