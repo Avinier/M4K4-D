@@ -21,8 +21,8 @@ geometry.
 |---|---|---|---|---|---|---|---|
 | **CH-012** axle stub | Drive axle: carries two 688 bearings, takes the motor D-shaft, centres the wheel | CNC turning | EN8 / C45 | 3 (2 + spare) | Shop | Ø8 **k5** seats, Ø10 **g6** spigot, Ø4.05 **H8** bore, one-setup concentricity 0.02, 5 × M3 | ~13 g |
 | **HD-004** roll hub collar | Couples the Probots 25T roll horn to the roll spindle (D-120) | CNC turning | 6061-T6 / 6082-T6 | 2 (1 + spare) | Shop | Ø6 **H7** bore, face square 0.02, 4 × M2 on Ø14 PCD, 2 × radial M3 | 4.8 g |
-| **CH-052** bearing cap | Holds the 688 outer rings in the housing | Fibre laser or waterjet | 1.2 mm 5052-H32 / 6061-T6 (**1.0 mm ordered**, MechHub stocks 1.0/1.6) | 3 (2 + spare) | Shop | DXF profile; flat 0.1; deburred bore | ~2 g |
-| **CH-013** ballast bar | Tipping ballast under the deck (D-026; copper per D-109) | CNC milling | C110 / ETP copper | 1 | **Builder has a ~10 × 20 offcut** (or shop C110) | 9 × 60 × 19, 2 × M3 × 8 at 40 ± 0.1, top face flat 0.1, **mass ~90.8 g** | 90.8 g |
+| **CH-052** bearing cap | Holds the 688 outer rings in the housing | Fibre laser or waterjet | 1.2 mm 5052-H32 / 6061-T6 (1.0–1.5 mm acceptable) | 3 (2 + spare) | Shop | DXF profile; flat 0.1; deburred bore | ~2 g |
+| **CH-013** ballast bar | **DEFERRED (builder, 2026-11-25): not made until the whole robot is built and tip-tested; add it only if the front lifts too early.** Tipping ballast under the deck (D-026; copper per D-109) | CNC milling | C110 / ETP copper | 1 | **Builder has a ~10 × 20 offcut** (or shop C110) | 9 × 60 × 19, 2 × M3 × 8 at 40 ± 0.1, top face flat 0.1, **mass ~90.8 g** | 90.8 g |
 | **BO-047** yaw pinion shaft | Carries the scissor pinion on the yaw servo hub (D-044) | Cut to length (**Super Cut, with HD-009/HD-034**, 2026-11-25) | 5 mm ground D-shaft | 2 (1 + spare) | **Builder ordered** (dc3d 4 × 60 mm) | Ø5 h6 and flat as stock, 17.4 ± 0.1, no holes (D-125) | 2.5 g |
 | **BO-046 fixed half** | Upper scissor-pinion half, keyed on BO-047's flat, carries the preload (D-125) | Wire EDM (or fibre laser) | 2 mm 7075-T6 (6061-T6 ok) | 2 (1 + spare) | Shop | DXF profile, m1 z37, span over 5 teeth 13.732 −0.03; Ø5 H7 bore with 4.55 +0.03 flat; Ø2 H7 peg hole at R10 | 5.8 g |
 | **HD-009** pitch pivot pin | Passive pitch pivot through the MR106 bearing (D-051) | Cut + surface grind | Ø6 h6 hardened EN-31 rod | 2 (1 + spare) | **Builder ordered** (Robocraze 200 mm) | 11.5 ± 0.05, flat 5.5 +0/−0.05 full length | 2.4 g |
@@ -84,26 +84,14 @@ Send the same pack to two or three platforms and compare quotes.
 
 ## 4. Platforms
 
-From the 2026-11-21 survey (MechHub quoted 2026-11-23, §8; Mumbai local shops below):
+From the 2026-11-21 survey (Mumbai local shops below):
 
 | Platform | CNC turning | Laser Al | Copper | Notes |
 |---|---|---|---|---|
 | Xometry India | ✓ | ✓ | ✓ | Global; ISO 286 grade 6/7 fits offered; 7–10 days |
 | Partwork | ✓ | ✓ | ✓ | Pune/Bengaluru/Chennai/Delhi hubs; ±0.01 possible; QC report; 3–15 days |
 | BRHTC | ✓ | — | ✓ C110 | Hosur; student/Robocon-friendly; quote in ~6 h |
-| Fyord / MechHub | ✓ | ✓ | ✓ C110 | **Used (2026-11-21), see below.** EN8, 6061-T6, C110 copper in its CNC list; no wire EDM, no grinding |
 | MakeItNow / TruSkew | ✓ | ✓ | — | Newer sites; 4–7 days |
-
-**MechHub (mechhub.in), checked 2026-11-21.** Run by Synchubb Innovations Pvt Ltd (CIN
-U85220BR2025PTC077387, incorporated 8 Jul 2025, active, 2 directors). Managed marketplace:
-partner shops ("MechMasters") make the parts. Minimum ₹2,900 per CNC line item, ₹1,000
-per laser line; standard 3 working days, economy 7 days at −18 %. Instant price holds
-±0.025 critical / ±0.1 general, so anything with an ISO 286 fit needs an engineer quote
-and the drawing (the portal takes STEP only; drawings go by email to outreach@mechhub.in).
-Refund: full before material is bought, none once cutting starts, remake/refund for
-off-spec parts reported within 7 business days with measurements. Razorpay checkout.
-Caution: two staff, students, ~20 orders by April 2026, no independent reviews found,
-inconsistent names/addresses/phone numbers on the site. Treat it as a trial supplier.
 
 **Design2Order (design2order.in), tried 2026-11-21 for BO-046.** Primeform Labs LLP
 (LLPIN ACU-2690, Jan 2026), own factory at IDA Bollaram, Hyderabad; lists wire EDM, turning
@@ -112,7 +100,7 @@ blocked; it wanted 0.5 mm radii at the 74 tooth roots (don't accept: the design 
 fillet is about 0.38). Review could not be submitted. Not used. Support WhatsApp
 +91 97042 16514.
 
-**Wire-EDM job shops** (fallback for BO-046 if MechHub's network has no wire EDM; send
+**Wire-EDM job shops** (for BO-046; send
 the DXF + drawing on WhatsApp): WeMachine (Goa, Mumbai office in Goregaon,
 +91 88305 09328); Accurate Industries (MIDC Bhosari, Pune, GSTIN 27BEUPS8531P1Z9,
 +91 77091 51510; ask whether it cuts aluminium); Unimakeworks (Hyderabad, online RFQ lists
@@ -140,12 +128,11 @@ More leads: IndiaMART [Navi Mumbai turning](https://dir.indiamart.com/navi-mumba
 Many Saki Naka tool rooms moved to Vasai, so Vasai is the best area for a one-trip tool-room
 visit. Robocon CNC advertises "Mumbai" but works from Pune.
 
-Plan if the local route is taken: one tool-room trip with the HD-009, HD-034 and CH-013
-PDFs, the Ø6 rod and the copper offcut (this removes MechHub's ₹2,900 copper line);
-CH-012 and HD-004 to OM Engineering on WhatsApp with the fit question, and keep them on
-MechHub if the answer is unsure (they are the only parts where a weak shop costs you
-bearings); CH-052 fibre-laser cut locally. Rough local total ₹3,000–5,000 (estimate, not
-a quote) against MechHub's ₹10,045. No refund guarantee locally: measure everything per §5.
+Plan if the local route is taken: one tool-room trip with the HD-009, HD-034 and BO-047
+PDFs, the Ø6 rod and one D-shaft; CH-012 and HD-004 to OM Engineering on WhatsApp with
+the fit question (they are the only parts where a weak shop costs you bearings); CH-052
+fibre-laser cut locally. The copper ballast bar is deferred (§1). No refund guarantee
+locally: measure everything per §5.
 
 ## 5. Receiving checks
 
@@ -198,24 +185,7 @@ After any change to one of these parts: re-run its exporter and drawing,
 
 | Date | Platform / shop | Parts | Quote (₹ incl. GST) | Lead time | Status |
 |---|---|---|---|---|---|
-| 2026-11-21 | MechHub | CH-052 × 3: fibre laser, 5052, **1.0 mm** (1.2 not stocked; 1.0–1.5 allowed), no finish | | 3 days std | Configured on the portal |
-| 2026-11-21 | MechHub | CH-013 × 1: milling, C110 copper, tapping only (2 × M3 × 8; auto-detect failed, holes described by hand), weigh on dispatch | | | Configured |
-| 2026-11-21 | MechHub | CH-012 × 3: turning, EN8, tapping only, engineer review for k5/g6/H8 | | | Configured; manual quote needed |
-| 2026-11-21 | MechHub | HD-004 × 2: turning, 6061-T6, tapping only, engineer review for H7 | | | Configured; manual quote needed |
-| 2026-11-21 | MechHub (email to outreach@) | BO-046 × 2 (wire EDM, 7075/6061 2 mm), BO-047 × 2, HD-009 × 2, HD-034 × 2 (turned from their EN8 to h6, flats milled or ground) | | | **Engineer quote requested**; asked whether a partner has wire EDM, to confirm fits, name the shop, ship with the order. BO-047 now goes to Super Cut (§2, 2026-11-25); HD-009/HD-034 too if Super Cut takes them |
-| 2026-11-23 | MechHub | Quote for the four portal lines above: CH-012 × 3, HD-004 × 2, CH-013 × 1, CH-052 × 3 | **₹10,045** (GST basis not confirmed) | | Quote received; not paid. See note below |
-| 2026-11-25 | Super Cut Engineering Works (Goregaon / Vasai) | Roll spindle × 2 (HD-034), pitch pivot pin × 2 (HD-009): cut + grind flats; pinion shaft × 2 (BO-047): cut only. **Builder supplies the material** (the Robocraze Ø6 × 200 rod and one dc3d D-shaft); drawings + `cut-plan/cut-plan.pdf` | | | **Shop chosen; quote awaited.** Asked whether builder or shop supplies stock: builder supplies (already bought; Ø6 h6 ground size needed for the bearings; D-shaft not locally stocked). Fallback: ask Super Cut's price for Ø6 h6 ground hardened rod if the rod is late or fails checks. Stock not yet received. Tell MechHub to drop these three from the 2026-11-21 email (BO-046 stays) |
-
-**MechHub quote, 2026-11-23: fair, at MechHub's floor.** The per-line minimums alone are
-3 × ₹2,900 (CNC) + ₹1,000 (laser) = ₹9,700 before GST (₹11,446 with it). So ₹10,045 has
-no padding: before GST it is ₹345 over the floor, and if it includes GST it is below the floor
-(ask whether it is the economy rate or a discount). About ₹1,100 per part for ~70 g of metal; the
-price is set-up and minimums, so the spares cost almost nothing. Before paying, confirm:
-(1) the engineer priced CH-012 and HD-004 from the drawings, with k5/g6/H8/H7 accepted in
-writing (the instant price only holds ±0.025); (2) GST and shipping included or not;
-(3) standard 3-day or economy 7-day (−18 %); (4) C110 copper for CH-013. Cheapest saving:
-move CH-013 to the tool room with the builder's offcut (−₹2,900), or use the Mumbai local
-route in §4.
+| 2026-11-25 | Super Cut Engineering Works (Goregaon / Vasai) | Roll spindle × 2 (HD-034), pitch pivot pin × 2 (HD-009): cut + grind flats; pinion shaft × 2 (BO-047): cut only. **Builder supplies the material** (the Robocraze Ø6 × 200 rod and one dc3d D-shaft); drawings + `cut-plan/cut-plan.pdf` | | | **Shop chosen; quote awaited.** Asked whether builder or shop supplies stock: builder supplies (already bought; Ø6 h6 ground size needed for the bearings; D-shaft not locally stocked). Fallback: ask Super Cut's price for Ø6 h6 ground hardened rod if the rod is late or fails checks. Stock not yet received. |
 
 **Stock checks before handing it to Super Cut (2026-11-25).** The rod and the D-shaft are only
 for the roll spindle, pitch pivot pin and pinion shaft (BOM: no other use). On receipt: rod

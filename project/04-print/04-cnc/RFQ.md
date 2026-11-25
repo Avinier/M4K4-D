@@ -35,12 +35,14 @@ Threads: 4x M2x0.4-6H through the flange on Ø14 PCD (must match a supplied 25T 
 ## CH-052 — Bearing retaining cap (route A, sheet)
 
 ```
-CH-052 BEARING CAP, rev A. Qty 3. Aluminium 5052-H32 or 6061-T6 sheet, 1.0 mm (drawing nominal 1.2; 1.0-1.5 acceptable; ordered 1.0 on MechHub 2026-11-21).
+CH-052 BEARING CAP, rev A. Qty 3. Aluminium 5052-H32 or 6061-T6 sheet, 1.0 mm (drawing nominal 1.2; 1.0-1.5 acceptable).
 Fibre laser or waterjet from the attached DXF (mm, layer CUT; circles only). Not CO2.
 OD 32, ID 12.5, 4x Ø3.4 on R12 at 45°, 2x Ø2.6 at R8.5. Flat within 0.1; deburr both faces; no dross in the Ø12.5 bore. No finish.
 ```
 
 ## CH-013 — Ballast bar (route A with shop copper, or route B with the builder's offcut)
+
+**DEFERRED (builder, 2026-11-25): not made until the whole robot is built and tip-tested; add it only if the front lifts too early.** Keep the block below for then.
 
 ```
 CH-013 BALLAST BAR, rev A. Qty 1. C110 / ETP copper (Cu >= 99.9 %). Do not substitute brass or steel: the part is ballast and its mass matters.
@@ -89,18 +91,6 @@ Bearing journals 11.5-16.5 and 29.1-34.1 from the rear end must stay round and u
 ```
 
 Route B is one visit: take the HD-009, HD-034 and BO-047 PDFs, the 200 mm Ø6 rod, one 60 mm D-shaft and the copper offcut (with the CH-013 PDF) together.
-
----
-
-## MechHub engineer request — BO-046, BO-047, HD-009, HD-034 (sent 2026-11-21)
-
-One email to outreach@mechhub.in with the STEP + PDF of each (and BO-046's DXF). It
-carried the BO-046 block above as written, and the three shafts rewritten for the shop's
-own material: **make from EN8/C45 bar, ignore "supplied rod / D-shaft"**, Ø5 h6
-(5.000/4.992) or Ø6 h6 (6.000/5.992), flats milled or ground, all other sizes as above.
-It asked: (a) can a partner wire-EDM BO-046 (say so rather than substitute laser),
-(b) confirm h6/H7 in writing, (c) price, lead time and which shop, (d) ship with the
-CH-012/HD-004/CH-013/CH-052 order. Check the reply against these blocks before paying.
 
 ---
 
