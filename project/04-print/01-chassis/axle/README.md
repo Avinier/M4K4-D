@@ -45,6 +45,7 @@ For one side. The robot has two, so double every quantity.
 - **Fits:** the housings are the test parts ([04-print rule 5](../../README.md#rules)): no separate bore coupons. Try the real bearings in the first housing. If the seat is tight or loose, correct it with the slicer's XY hole compensation for that printer, and reprint.
 - **The plug's fit sets how well the motor is aligned** ([D-072](../../../03-build/decisions.md#d-072)). Print it **after** the housing seat is right, with the same printer settings.
   - **Body in the seat:** it slides in by hand, and you can't feel it rock when you push its end sideways. If it rocks, reprint it 0.04 mm larger in diameter; if it won't go in, 0.04 mm smaller. It is a tool, so reprinting it is fine.
+  - **Resize it with X-Y contour compensation, never hole compensation** (hole compensation also grows the Ø4.05 shaft bore). Contour compensation offsets each side, so +0.02 grows the body 0.04 mm.
   - **Bore on the shaft:** run a Ø4.0 drill through it by hand after printing, so the bore is round and clean. It slides onto the motor shaft with no rock you can feel.
   - Why it matters: the plug's play in the seat plus its play on the shaft is how far off the bearing axis the motor ends up. The budget is 0.05 mm (§3); the D-071 plug, Ø15.8, allowed 0.125 mm.
 

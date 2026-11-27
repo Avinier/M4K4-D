@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Build a Bambu Studio project for a lab visit (``--visit``, default m4k4-d).
+
+m4k4-d, 2026-11-26 visit (01-chassis/visit-2026-11-26.md); all A1 0.4, textured PEI:
+  1  T1   tyre 1, lab TPU 95A (filament 1), placed as sliced on 2026-11-24
+  2  T2   tyre 2, same
+  3  P-A  motor carriers L/R, bearing housings L/R, ball pod seat, alignment plug x2,
+          Sunlu PETG Oak (filament 2, Generic PETG profile)
+
+jiyasingh_30nov, 2026-11-30 visit (01-chassis/visit-2026-11-30.md):
+  (tyres not here: already in the lab's print queue, builder 2026-11-28)
+  1  P-B  bearing housings L/R at X-Y hole compensation +0.04 and a third (L) at +0.07,
+          because the 688 seat printed line-to-line (tight) on P-A (fit test 2026-11-28);
+          alignment plugs at X-Y contour compensation +0.02 / +0.04 / +0.06
+
+Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
+m4k4-d is the droid's name, kept only for the 2026-11-26 file.
+
+To add parts to a visit, append rows to its parts list (same tuple as PARTS) and,
+for a new plate, a name in its plate names. STLs are already in print
+orientation (workflow.md), so parts are only translated, never rotated.
+
+The project settings start from bambu_a1_tpu_base_settings.json (the 2026-11-24
+Bambu Studio 2.9.2 session: A1 0.4, 0.20mm Standard, Bambu TPU 95A, textured PEI)
+and gain a second filament from the system "Generic PETG @BBL A1" preset.
+Run with ``--check DIR`` to slice every plate with the Bambu Studio CLI.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import struct
+import subprocess
+import sys
+import uuid
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PRINT = HERE.parent
+STL = PRINT / "01-chassis" / "stl"
+SLICER = PRINT / "01-chassis" / "slicer"
+BASE = HERE / "bambu_a1_tpu_base_settings.json"
+BAMBU = Path("/Applications/BambuStudio.app/Contents/MacOS/BambuStudio")
+SYSTEM = Path.home() / "Library/Application Support/BambuStudio/system/BBL"
+
+MACHINE = "Bambu Lab A1 0.4 nozzle"
+PROCESS = "0.20mm Standard @BBL A1"
+FILAMENTS = [  # (system preset, colour shown in Studio)
+    ("Bambu TPU 95A @BBL A1", "#262626"),   # lab TPU 95A, black
+    ("Generic PETG @BBL A1", "#B07D4B"),    # Sunlu PETG Oak
+]
+
+# Plate stride in Bambu Studio: bed size * (1 + 1/5 gap); 3 plates -> 2 columns.
+BED = 256.0
+STRIDE = BED * 1.2
+COLS = 2
+
+TYRE_XY = (134.060517, 130.043243)  # where the tyre sat on 2026-11-24
+TYRE_SETTINGS = {  # per-object settings from the 2026-11-24 session (plan: 3 walls, 25 % gyroid)
+    "enable_support": "0",
+    "wall_loops": "3",
+    "sparse_infill_density": "25%",
+    "sparse_infill_pattern": "gyroid",
+    "skeleton_infill_density": "25%",
+    "skin_infill_density": "25%",
+}
+PETG = {  # visit plan: 0.16 mm, 4 walls, 30-40 % gyroid, no XY compensation
+    "layer_height": "0.16",
+    "wall_loops": "4",
+    "sparse_infill_density": "35%",
+    "sparse_infill_pattern": "gyroid",
+    "enable_support": "0",
+}
+CARRIER = {**PETG, "enable_support": "1", "support_type": "tree(auto)"}
+PLUG = {**PETG, "sparse_infill_density": "100%"}
+
+# (plate, label, stl, centre x, centre y, extruder, settings) - centres in plate coordinates.
+# Plate 3 is spread out so the viewer scene (m4k4-d-plates.step.py) has room for labels.
+PARTS = [
+    (1, "T1 Tyre 1 - CH-005 (lab TPU)", "CH-005_WHEEL_L_TYRE_TPU95A_L.stl", *TYRE_XY, 1, TYRE_SETTINGS),
+    (2, "T2 Tyre 2 - CH-005 (lab TPU)", "CH-005_WHEEL_L_TYRE_TPU95A_L.stl", *TYRE_XY, 1, TYRE_SETTINGS),
+    (3, "Motor carrier L - CH-001", "CH-001_AXLE_MOTOR_CARRIER_L.stl", 60.0, 160.0, 2, CARRIER),
+    (3, "Motor carrier R - CH-001", "CH-001_AXLE_MOTOR_CARRIER_R.stl", 120.0, 160.0, 2, CARRIER),
+    (3, "Bearing housing L - CH-051", "CH-051_AXLE_BEARING_HOUSING_L.stl", 60.0, 95.0, 2, PETG),
+    (3, "Bearing housing R - CH-051", "CH-051_AXLE_BEARING_HOUSING_R.stl", 120.0, 95.0, 2, PETG),
+    (3, "Ball pod seat - CH-002", "CH-002_BALL_POD_PRINTED_SEAT.stl", 190.0, 158.0, 2, PETG),
+    (3, "Alignment plug 1 - CH-089", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 172.0, 95.0, 2, PLUG),
+    (3, "Alignment plug 2 - CH-089 (spare)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 210.0, 95.0, 2, PLUG),
+]
+PLATE_NAMES = {1: "T1 Tyre 1 (TPU)", 2: "T2 Tyre 2 (TPU)", 3: "P-A Axle + pod (PETG)"}
+
+# 2026-11-30: housing reprint. The builder's callipers read seat = bearing = plug (15.6 each,
+# 2026-11-28), so the seat is line-to-line and needs only ~0.05-0.10 more on diameter.
+# Hole compensation goes on the housings only (it would also grow the plug's 4.05 shaft bore).
+# Bambu offsets each side, so +0.04 grows the seat ~0.08. Plugs get contour compensation
+# (outside only), bracketed to match the slightly larger seat.
+HOUSING_004 = {**PETG, "xy_hole_compensation": "0.04"}
+HOUSING_007 = {**PETG, "xy_hole_compensation": "0.07"}
+PARTS_E = [
+    (1, "Bearing housing L - CH-051 (hole +0.04)", "CH-051_AXLE_BEARING_HOUSING_L.stl", 85.0, 150.0, 2, HOUSING_004),
+    (1, "Bearing housing R - CH-051 (hole +0.04)", "CH-051_AXLE_BEARING_HOUSING_R.stl", 128.0, 150.0, 2, HOUSING_004),
+    (1, "Bearing housing L - CH-051 (hole +0.07, bracket)", "CH-051_AXLE_BEARING_HOUSING_L.stl", 171.0, 150.0, 2, HOUSING_007),
+    (1, "Alignment plug - CH-089 (contour +0.02)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 100.0, 100.0, 2, {**PLUG, "xy_contour_compensation": "0.02"}),
+    (1, "Alignment plug - CH-089 (contour +0.04)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 128.0, 100.0, 2, {**PLUG, "xy_contour_compensation": "0.04"}),
+    (1, "Alignment plug - CH-089 (contour +0.06)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 156.0, 100.0, 2, {**PLUG, "xy_contour_compensation": "0.06"}),
+]
+PLATE_NAMES_E = {1: "P-B Housing reprint (PETG)"}  # tyres already in the lab's print queue
+
+VISITS = {  # name -> (parts, plate names)
+    "m4k4-d": (PARTS, PLATE_NAMES),
+    "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),
+}
+
+
+def read_stl(path: Path):
+    data = path.read_bytes()
+    n = struct.unpack("<I", data[80:84])[0]
+    verts, index, tris = [], {}, []
+    for i in range(n):
+        o = 84 + i * 50 + 12
+        tri = []
+        for k in range(3):
+            v = struct.unpack("<3f", data[o + 12 * k: o + 12 * k + 12])
+            key = tuple(round(c, 5) for c in v)
+            if key not in index:
+                index[key] = len(verts)
+                verts.append(key)
+            tri.append(index[key])
+        if len(set(tri)) == 3:
+            tris.append(tri)
+    lo = [min(v[i] for v in verts) for i in range(3)]
+    hi = [max(v[i] for v in verts) for i in range(3)]
+    return verts, tris, lo, hi
+
+
+def plate_origin(plate: int):
+    i = plate - 1
+    return (i % COLS) * STRIDE, -(i // COLS) * STRIDE
+
+
+def resolve(kind: str, name: str) -> dict:
+    d = json.loads((SYSTEM / kind / f"{name}.json").read_text())
+    parent = d.get("inherits")
+    if parent:
+        merged = resolve(kind, parent)
+        merged.update(d)
+        d = merged
+    return d
+
+
+def project_settings() -> dict:
+    """Base A1/TPU project settings plus the PETG preset as filament 2."""
+    cfg = json.loads(BASE.read_text())
+    assert cfg["filament_settings_id"] == [FILAMENTS[0][0]], cfg["filament_settings_id"]
+    petg = resolve("filament", FILAMENTS[1][0])
+    skip = {"name", "from", "inherits", "instantiation", "type", "setting_id", "filament_id",
+            "compatible_printers", "filament_settings_id"}
+    for k, v in petg.items():
+        if k in skip or k not in cfg or not isinstance(cfg[k], list):
+            continue
+        cfg[k] = cfg[k] + (v if isinstance(v, list) else [v])
+    # per-filament keys the preset doesn't carry: copy filament 1's value, then set the real ones
+    for k in ("filament_colour_type", "filament_is_mixed", "filament_mixed_components",
+              "filament_mixed_gradient", "filament_mixed_gradient_curve",
+              "filament_mixed_gradient_per_part", "filament_mixed_gradient_range",
+              "filament_mixed_sublayer_ratios", "filament_nozzle_map",
+              "filament_retract_length_toolchange", "filament_retract_restart_extra_toolchange",
+              "filament_volume_map", "filament_diameter_map", "default_filament_colour"):
+        cfg[k] = cfg[k] * 2
+    colours = [c for _, c in FILAMENTS]
+    cfg["filament_settings_id"] = [n for n, _ in FILAMENTS]
+    cfg["filament_colour"] = colours
+    cfg["filament_multi_colour"] = colours
+    cfg["filament_ids"] = [cfg["filament_ids"][0], petg["filament_id"]]
+    cfg["filament_self_index"] = ["1", "2"]
+    cfg["filament_map"] = ["1", "1"]
+    cfg["flush_volumes_matrix"] = ["0", "280", "280", "0"]
+    n = len(FILAMENTS)
+    bad = [k for k, v in cfg.items() if k.startswith("filament_") and isinstance(v, list) and len(v) == 1]
+    assert not bad, f"filament keys left with one value: {bad}"
+    return cfg
+
+
+def build_input(path: Path, parts, plate_names, title: str):
+    model_items, resources, settings_objs, plates = [], [], [], {}
+    obj_files = {}
+    for n, (plate, label, stl, cx, cy, ext, opts) in enumerate(parts, start=1):
+        verts, tris, lo, hi = read_stl(STL / stl)
+        c = [(lo[i] + hi[i]) / 2 for i in range(3)]
+        h = hi[2] - lo[2]
+        # check the part stays on the bed
+        for i, centre in enumerate((cx, cy)):
+            half = (hi[i] - lo[i]) / 2
+            assert 5 <= centre - half and centre + half <= BED - 5, (label, "off the bed")
+        mesh_id = n * 65536 + 1
+        v_xml = "".join(f'<vertex x="{x - c[0]:.5f}" y="{y - c[1]:.5f}" z="{z - c[2]:.5f}"/>' for x, y, z in verts)
+        t_xml = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}"/>' for a, b, d in tris)
+        obj_files[f"3D/Objects/object_{n}.model"] = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+            'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
+            'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p">\n'
+            ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n'
+            f'  <object id="{mesh_id}" p:UUID="{uuid.uuid4()}" type="model"><mesh><vertices>{v_xml}</vertices>'
+            f'<triangles>{t_xml}</triangles></mesh></object>\n </resources>\n <build/>\n</model>\n'
+        )
+        resources.append(
+            f'  <object id="{n}" p:UUID="{uuid.uuid4()}" type="model"><components>'
+            f'<component p:path="/3D/Objects/object_{n}.model" objectid="{mesh_id}" p:UUID="{uuid.uuid4()}" '
+            f'transform="1 0 0 0 1 0 0 0 1 0 0 0"/></components></object>'
+        )
+        ox, oy = plate_origin(plate)
+        model_items.append(
+            f'  <item objectid="{n}" p:UUID="{uuid.uuid4()}" '
+            f'transform="1 0 0 0 1 0 0 0 1 {ox + cx:.6f} {oy + cy:.6f} {h / 2:.6f}" printable="1"/>'
+        )
+        meta = "".join(f'    <metadata key="{k}" value="{v}"/>\n' for k, v in opts.items())
+        settings_objs.append(
+            f'  <object id="{n}">\n    <metadata key="name" value="{label}"/>\n'
+            f'    <metadata key="extruder" value="{ext}"/>\n{meta}'
+            f'    <part id="{mesh_id}" subtype="normal_part">\n'
+            f'      <metadata key="name" value="{label}"/>\n'
+            f'      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+            f'      <metadata key="source_file" value="{stl}"/>\n'
+            f'    </part>\n  </object>\n'
+        )
+        plates.setdefault(plate, []).append(n)
+
+    plate_xml = ""
+    for p, objs in sorted(plates.items()):
+        inst = "".join(
+            f'    <model_instance>\n      <metadata key="object_id" value="{o}"/>\n'
+            f'      <metadata key="instance_id" value="0"/>\n    </model_instance>\n' for o in objs
+        )
+        plate_xml += (
+            f'  <plate>\n    <metadata key="plater_id" value="{p}"/>\n'
+            f'    <metadata key="plater_name" value="{plate_names[p]}"/>\n'
+            f'    <metadata key="locked" value="false"/>\n'
+            f'    <metadata key="filament_map_mode" value="Auto For Flush"/>\n'
+            f'    <metadata key="filament_maps" value="1 1"/>\n{inst}  </plate>\n'
+        )
+
+    model = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+        'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
+        'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p">\n'
+        ' <metadata name="Application">BambuStudio-02.09.02.62</metadata>\n'
+        ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n'
+        ' <metadata name="Title">' + title + '</metadata>\n'
+        ' <resources>\n' + "\n".join(resources) + '\n </resources>\n'
+        f' <build p:UUID="{uuid.uuid4()}">\n' + "\n".join(model_items) + '\n </build>\n</model>\n'
+    )
+    rels = '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n' + "".join(
+        f' <Relationship Target="/{f}" Id="rel-{i}" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n'
+        for i, f in enumerate(obj_files, start=1)
+    ) + "</Relationships>\n"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml",
+                   '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n'
+                   ' <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n'
+                   ' <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n'
+                   ' <Default Extension="png" ContentType="image/png"/>\n'
+                   ' <Default Extension="gcode" ContentType="text/x.gcode"/>\n</Types>\n')
+        z.writestr("_rels/.rels",
+                   '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n'
+                   ' <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n'
+                   '</Relationships>\n')
+        z.writestr("3D/3dmodel.model", model)
+        z.writestr("3D/_rels/3dmodel.model.rels", rels)
+        for name, text in obj_files.items():
+            z.writestr(name, text)
+        z.writestr("Metadata/model_settings.config",
+                   '<?xml version="1.0" encoding="UTF-8"?>\n<config>\n' + "".join(settings_objs) + plate_xml + "</config>\n")
+        z.writestr("Metadata/project_settings.config", json.dumps(project_settings(), indent=4))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--visit", default="m4k4-d", choices=sorted(VISITS))
+    ap.add_argument("--check", metavar="DIR", help="also slice all plates into DIR with the Bambu Studio CLI")
+    a = ap.parse_args()
+    out_3mf = SLICER / f"{a.visit}.3mf"
+    out_3mf.parent.mkdir(parents=True, exist_ok=True)
+    build_input(out_3mf, *VISITS[a.visit], a.visit)
+    print("wrote", out_3mf)
+    if a.check:
+        out = Path(a.check).resolve()
+        out.mkdir(parents=True, exist_ok=True)
+        # no --export-3mf: in 2.9.2 the CLI hangs after slicing while exporting a 3MF
+        r = subprocess.run([str(BAMBU), "--slice", "0", "--outputdir", str(out), str(out_3mf)],
+                           capture_output=True, text=True, timeout=600)
+        print("\n".join((r.stdout + r.stderr).strip().splitlines()[-10:]))
+        print("CLI exit", r.returncode)
+
+
+if __name__ == "__main__":
+    main()
