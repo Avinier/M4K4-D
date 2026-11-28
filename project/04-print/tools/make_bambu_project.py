@@ -9,9 +9,16 @@ m4k4-d, 2026-11-26 visit (01-chassis/visit-2026-11-26.md); all A1 0.4, textured 
 
 jiyasingh_30nov, 2026-11-30 visit (01-chassis/visit-2026-11-30.md):
   (tyres not here: already in the lab's print queue, builder 2026-11-28)
-  1  P-B  bearing housings L/R at X-Y hole compensation +0.04 and a third (L) at +0.07,
-          because the 688 seat printed line-to-line (tight) on P-A (fit test 2026-11-28);
-          alignment plugs at X-Y contour compensation +0.02 / +0.04 / +0.06
+  Two layouts of the same parts; pick on the day by how many printers are free:
+  1  P-ALL  one printer: everything below on one bed, each part at its P-B / P-C settings
+  2  P-B    bearing housings L/R at X-Y hole compensation +0.04, because the 688 seat printed
+            line-to-line (tight) on P-A (fit test 2026-11-28); alignment plugs x2 at X-Y contour
+            compensation +0.04 (same growth as the seat); pod sensor lid. No spares (builder 2026-11-28)
+  3  P-C    wheels: rims x2 (tree supports), clamp rings x2, hub caps x2, 0.20 mm, 20 % infill
+
+jiyasingh_30nov_1, the same visit's overnight bed (own project, started on leaving the lab):
+  1  P-N    frame front + rear modules, tub hatch, keel body, wear shoe, TCRT bezel, shims x2;
+            day settings with slow walls (time doesn't matter); shims at 0.10 mm
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -95,22 +102,79 @@ PLATE_NAMES = {1: "T1 Tyre 1 (TPU)", 2: "T2 Tyre 2 (TPU)", 3: "P-A Axle + pod (P
 # 2026-11-28), so the seat is line-to-line and needs only ~0.05-0.10 more on diameter.
 # Hole compensation goes on the housings only (it would also grow the plug's 4.05 shaft bore).
 # Bambu offsets each side, so +0.04 grows the seat ~0.08. Plugs get contour compensation
-# (outside only), bracketed to match the slightly larger seat.
+# (outside only) by the same amount, keeping P-A's plug-to-seat relation (it slid evenly).
 HOUSING_004 = {**PETG, "xy_hole_compensation": "0.04"}
-HOUSING_007 = {**PETG, "xy_hole_compensation": "0.07"}
+LID = {**PETG, "enable_support": "1", "support_type": "tree(auto)", "brim_type": "outer_only"}  # D-080
+RIM = {**PETG, "enable_support": "1", "support_type": "tree(auto)"}  # supports inside the dish only
+# Wheel parts: fit faces are vertical walls, so 0.20 mm costs nothing there (~47 min saved); loads are
+# tiny (~17 N per hub screw), so 20 % infill with the 4 walls kept (~30 min more, builder 2026-11-28).
+# The housings and plugs keep P-A's settings: their compensation is tuned to them.
+WHEEL_020 = {**PETG, "layer_height": "0.20", "sparse_infill_density": "20%"}
+RIM_020 = {**RIM, "layer_height": "0.20", "sparse_infill_density": "20%"}
+PLUG_004 = {**PLUG, "xy_contour_compensation": "0.04"}
+HL, HR = "CH-051_AXLE_BEARING_HOUSING_L.stl", "CH-051_AXLE_BEARING_HOUSING_R.stl"
+PLUG_STL, LID_STL = "CH-089_AXLE_ALIGNMENT_PLUG.stl", "CH-003_BALL_POD_SENSOR_LID.stl"
+RIM_STL, RING_STL, CAP_STL = ("CH-004_WHEEL_L_RIM_PETG.stl", "CH-004_WHEEL_L_CLAMP_RING_PETG.stl",
+                              "CH-058_WHEEL_L_HUB_CAP_PETG.stl")
 PARTS_E = [
-    (1, "Bearing housing L - CH-051 (hole +0.04)", "CH-051_AXLE_BEARING_HOUSING_L.stl", 85.0, 150.0, 2, HOUSING_004),
-    (1, "Bearing housing R - CH-051 (hole +0.04)", "CH-051_AXLE_BEARING_HOUSING_R.stl", 128.0, 150.0, 2, HOUSING_004),
-    (1, "Bearing housing L - CH-051 (hole +0.07, bracket)", "CH-051_AXLE_BEARING_HOUSING_L.stl", 171.0, 150.0, 2, HOUSING_007),
-    (1, "Alignment plug - CH-089 (contour +0.02)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 100.0, 100.0, 2, {**PLUG, "xy_contour_compensation": "0.02"}),
-    (1, "Alignment plug - CH-089 (contour +0.04)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 128.0, 100.0, 2, {**PLUG, "xy_contour_compensation": "0.04"}),
-    (1, "Alignment plug - CH-089 (contour +0.06)", "CH-089_AXLE_ALIGNMENT_PLUG.stl", 156.0, 100.0, 2, {**PLUG, "xy_contour_compensation": "0.06"}),
+    # plate 1, P-ALL: one printer, everything on one bed; wheel parts as on P-C (0.20 mm, 20 %)
+    (1, "Rim 1 - CH-004", RIM_STL, 48.0, 205.0, 2, RIM_020),
+    (1, "Rim 2 - CH-004", RIM_STL, 132.0, 205.0, 2, RIM_020),
+    (1, "Clamp ring 1 - CH-004", RING_STL, 48.0, 118.0, 2, WHEEL_020),
+    (1, "Clamp ring 2 - CH-004", RING_STL, 132.0, 118.0, 2, WHEEL_020),
+    (1, "Bearing housing L - CH-051 (hole +0.04)", HL, 210.0, 200.0, 2, HOUSING_004),
+    (1, "Bearing housing R - CH-051 (hole +0.04)", HR, 210.0, 140.0, 2, HOUSING_004),
+    (1, "Alignment plug 1 - CH-089 (contour +0.04)", PLUG_STL, 40.0, 45.0, 2, PLUG_004),
+    (1, "Alignment plug 2 - CH-089 (contour +0.04)", PLUG_STL, 80.0, 45.0, 2, PLUG_004),
+    (1, "Hub cap 1 - CH-058", CAP_STL, 130.0, 45.0, 2, WHEEL_020),
+    (1, "Hub cap 2 - CH-058", CAP_STL, 170.0, 45.0, 2, WHEEL_020),
+    (1, "Pod sensor lid - CH-003", LID_STL, 215.0, 50.0, 2, LID),
+    # plate 2, P-B: housings, plugs and lid (test these at the lab while P-C runs)
+    (2, "Bearing housing L - CH-051 (hole +0.04)", HL, 105.0, 150.0, 2, HOUSING_004),
+    (2, "Bearing housing R - CH-051 (hole +0.04)", HR, 151.0, 150.0, 2, HOUSING_004),
+    (2, "Alignment plug 1 - CH-089 (contour +0.04)", PLUG_STL, 105.0, 100.0, 2, PLUG_004),
+    (2, "Alignment plug 2 - CH-089 (contour +0.04)", PLUG_STL, 133.0, 100.0, 2, PLUG_004),
+    (2, "Pod sensor lid - CH-003", LID_STL, 165.0, 100.0, 2, LID),
+    # plate 3, P-C: both wheel sets at 0.20 mm
+    (3, "Rim 1 - CH-004", RIM_STL, 55.0, 195.0, 2, RIM_020),
+    (3, "Rim 2 - CH-004", RIM_STL, 145.0, 195.0, 2, RIM_020),
+    (3, "Clamp ring 1 - CH-004", RING_STL, 55.0, 100.0, 2, WHEEL_020),
+    (3, "Clamp ring 2 - CH-004", RING_STL, 145.0, 100.0, 2, WHEEL_020),
+    (3, "Hub cap 1 - CH-058", CAP_STL, 220.0, 180.0, 2, WHEEL_020),
+    (3, "Hub cap 2 - CH-058", CAP_STL, 220.0, 120.0, 2, WHEEL_020),
 ]
-PLATE_NAMES_E = {1: "P-B Housing reprint (PETG)"}  # tyres already in the lab's print queue
+# jiyasingh_30nov_1, P-N: the overnight bed (started on leaving the lab, collected next morning), its
+# own project (builder 2026-11-28). Time doesn't matter, so slower walls for accuracy; walls, shells and
+# infill stay as on the other plates so the parts get no heavier (builder). Layer height stays 0.16, as
+# on the parts that passed.
+NIGHT = {**PETG, "outer_wall_speed": "60", "inner_wall_speed": "120"}
+NIGHT_SUP = {**NIGHT, "enable_support": "1", "support_type": "tree(auto)",
+             "support_interface_top_layers": "3"}
+NIGHT_BRIM = {"brim_type": "outer_only", "brim_width": "5"}  # long, tall parts: hold the corners down
+# 1.2 mm shims: 0.20 first layer + 10 x 0.10 lands exactly on 1.2 (0.16 layers give 1.16 or 1.32)
+SHIM = {**NIGHT, "layer_height": "0.10", "sparse_infill_density": "100%"}
+PARTS_N = [
+    (1, "Frame front module - CH-001", "CH-001_CHASSIS_FRAME_FRONT_MODULE.stl", 48.0, 128.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
+    (1, "Frame rear module - CH-001", "CH-001_CHASSIS_FRAME_REAR_MODULE.stl", 112.0, 128.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
+    (1, "Battery tub hatch - CH-011", "CH-011_BATTERY_TUB_BOTTOM_HATCH.stl", 165.0, 175.0, 2, NIGHT),
+    (1, "Rear keel body - CH-008", "CH-008_REAR_KEEL_FACETED_BODY.stl", 170.0, 60.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
+    (1, "TCRT bezel - CH-010", "CH-010_REAR_TCRT_BEZEL_WITH_GUARDS.stl", 228.0, 205.0, 2, NIGHT_SUP),
+    (1, "Keel wear shoe - CH-009", "CH-009_REAR_KEEL_REPLACEABLE_WEAR_SHOE.stl", 228.0, 175.0, 2, NIGHT),
+    (1, "TCRT shim 1 - CH-068", "CH-068_REAR_TCRT_HEIGHT_SHIM_1.stl", 228.0, 145.0, 2, SHIM),
+    (1, "TCRT shim 2 - CH-068", "CH-068_REAR_TCRT_HEIGHT_SHIM_1.stl", 228.0, 115.0, 2, SHIM),
+]
+PLATE_NAMES_N = {1: "P-N Overnight: frame + keel (PETG)"}
+
+PLATE_NAMES_E = {  # tyres already in the lab's print queue
+    1: "P-ALL One printer: everything (PETG)",
+    2: "P-B Housings + plugs + lid (PETG)",
+    3: "P-C Wheels 0.20 mm (PETG)",
+}
 
 VISITS = {  # name -> (parts, plate names)
     "m4k4-d": (PARTS, PLATE_NAMES),
     "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),
+    "jiyasingh_30nov_1": (PARTS_N, PLATE_NAMES_N),
 }
 
 
