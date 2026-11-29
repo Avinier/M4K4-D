@@ -25,8 +25,8 @@ PANEL_TRAVEL = 40.0
 UNPLUG_BEFORE_TRAY = {"W10", "W24", "W25", "W26", "W41", "W28"}   # Pi USB-C; the four PCB-09 plugs (PCB-09 leaves with the tray); W28 goes with the speaker
 TRAVELS_WITH_TRAY = {"J6 lead"}              # J6 pre-mated; the rear break is opened first
 TRAY_RIDERS = ("COMPUTE_TRAY", "C0_", "PI5_", "PCB09_", "PI_")   # move with the tray (Pi, cooler, PCB-09)
-MODULE_FIXINGS = ("M4_M2X4_BOARD_SCREW", "M5_M2X4_BOARD_SCREW", "M4_M2X5_FF_ROUND_STANDOFF",
-                  "M5_M2X5_FF_ROUND_STANDOFF", "M4_M2X5_TRAY_SCREW", "M5_M2X5_TRAY_SCREW")   # removed from below
+MODULE_FIXINGS = ("M4_M2X4_BOARD_SCREW", "M5_M2X4_BOARD_SCREW", "M4_M2X6_FF_HEX_STANDOFF",
+                  "M5_M2X6_FF_HEX_STANDOFF", "M4_M2X5_TRAY_SCREW", "M5_M2X5_TRAY_SCREW")   # removed from below
 LIFTS_ASIDE = ("J_S18_Y_MICROFIT3_1X2_RECEPTACLE_HALF", "J_S18_H_MICROFIT3_1X2_RECEPTACLE_HALF")   # body halves hang on their leads
 PANEL_PARTS = {"XT30": "W04", "MUSHROOM": "W40 switch"}
 PANEL_BREAKS = {"W40 switch": "2-way header at the button buffer (unplug before withdrawing the panel)"}

@@ -21,7 +21,7 @@ def main():
     tray = C.find(leaves, "COMPUTE_TRAY").shape
     z = m["tray_z"]
 
-    # 1. Standoff lands and holes: the Ø3.7 land fully under tray material; a 1.3 mm wall round each hole.
+    # 1. Standoff lands and holes: the standoff's Ø4.62 hex corner circle fully under tray material; a 1.3 mm wall round each hole.
     for x, y in entry.tray_holes():
         land = entry._z_cyl(m["standoff"][0], z + 0.05, z + 1.0, x, y) - entry._z_cyl(m["hole_r"], z, z + 1.1, x, y)
         wall = entry._z_cyl(m["hole_r"] + 1.3, z + 0.05, z + 2.95, x, y) - entry._z_cyl(m["hole_r"], z, z + 3.0, x, y)
@@ -30,7 +30,7 @@ def main():
         r.check(f"standoff_land_and_hole_{x:+.1f}_{y:+.1f}", fl > 0.99 and fw > 0.97 and hole_open < 0.01,
                 land_fraction=fl, wall_fraction=fw, material_in_hole_mm3=hole_open)
 
-    # 2. Engagement in the 5 mm standoffs; the two screws do not meet inside it.
+    # 2. Engagement in the 6 mm standoffs; the two screws do not meet inside it.
     tray_top = z + 3.0
     top_tip = tray_top - m["top_screw"]
     under = entry.TRAY_BOARD_TOP - entry.PCB_T

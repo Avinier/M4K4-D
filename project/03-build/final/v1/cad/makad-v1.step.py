@@ -797,10 +797,12 @@ TUB_BAY = dict(
 TUB_BOARD_Z = TUB_BAY["plate"][5] + TUB_BAY["boss"][1]   # S18V20 underside, Z 61.0
 
 # Tray bay (was PCB-04, under the compute tray): the two S13V30F5s (M4 Pi, M5 shared 5 V) hang
-# from the tray, components down, on M2 x 5 F-F round standoffs; M2 x 5 from the tray top, M2 x 4
-# from below. Both stay above Z 69.9, 7 mm over the motor cable reserves (D-072 keep-out).
+# from the tray, components down, on M2 x 6 F-F hex brass standoffs (OnlyScrews; no 5 mm made,
+# 2026-11-29); M2 x 5 from the tray top, M2 x 4 from below. The hex is modelled as its corner
+# circle at 4.0 A/F (Ø4.62, the widest common M2 hex). Both stay above Z 68.9, 6.4 mm over the
+# motor cable reserves (D-072 keep-out).
 TRAY_BAY = dict(
-    tray_z=84.5, standoff=(1.85, 5.0),                     # tray underside; standoff radius, length
+    tray_z=84.5, standoff=(2.31, 6.0),                     # tray underside; standoff corner radius, length
     modules=(("M4", (-19.0, 21.66), (1, 0, 0)),            # origin X, Y; local x direction (holes on Y 19.5)
              ("M5", (3.86, -35.16), (-1, 0, 0))),          # holes on Y -33.0
     hole_r=1.2, top_screw=5.0, bottom_screw=4.0,
@@ -1195,7 +1197,7 @@ def tray_modules():
             top = _z_cyl(M2_HEAD[0], tray_top, tray_top + M2_HEAD[1], x, y) + _z_cyl(0.8, tray_top - m["top_screw"], tray_top, x, y)
             under = TRAY_BOARD_TOP - PCB_T
             bottom = _z_cyl(M2_HEAD[0], under - M2_HEAD[1], under, x, y) + _z_cyl(0.8, under, under + m["bottom_screw"], x, y)
-            parts += [_tag(stand, f"{name}_M2X5_FF_ROUND_STANDOFF_{k}", _body.BRONZE),
+            parts += [_tag(stand, f"{name}_M2X6_FF_HEX_STANDOFF_{k}", _body.BRONZE),
                       _tag(top, f"{name}_M2X5_TRAY_SCREW_{k}", _body.STEEL),
                       _tag(bottom, f"{name}_M2X4_BOARD_SCREW_{k}", _body.STEEL)]
         groups.append(parts)

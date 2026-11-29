@@ -87,7 +87,7 @@ At pickup: OD 7.9–8.1 mm with calipers, the coil slides over a 5 mm rod (bring
 |---|---|
 | AWG16 teflon, OD 1.8–2.0 mm | 2 m red + 2 m black = **4 m** |
 | Right-angle USB-C to USB-A cable, 3 A | **2** |
-| M2.5 × 4 inserts OD 3.9 / M2 × 5 F-F standoffs | **12 / 6** |
+| ~~M2.5 × 4 inserts OD 3.9 / M2 × 5 F-F standoffs~~ | none: both ordered from OnlyScrews 2026-11-29 (standoffs as M2 × 6 F-F hex) |
 | BO-048 torsion spring, custom wound (CP Tank) | **10** (5 LH + 5 RH) |
 | Backup wire (section 2) | only for lines the online order misses |
 

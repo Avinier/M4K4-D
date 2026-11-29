@@ -36,7 +36,7 @@
    "ok": true,
    "top_engaged": 2.0,
    "bottom_engaged": 2.43,
-   "gap_between_tips": 0.57
+   "gap_between_tips": 1.57
   },
   {
    "check": "clear_M4_POLOLU_4082_S13V30F5_PI5_STEP",
@@ -46,10 +46,10 @@
    "nearest": "BODY_FRAME_MAIN_PRINT"
   },
   {
-   "check": "clear_M4_M2X5_FF_ROUND_STANDOFF_1",
+   "check": "clear_M4_M2X6_FF_HEX_STANDOFF_1",
    "ok": true,
    "clashes": [],
-   "min_gap": 1.31,
+   "min_gap": 0.85,
    "nearest": "BODY_FRAME_MAIN_PRINT"
   },
   {
@@ -63,11 +63,11 @@
    "check": "clear_M4_M2X4_BOARD_SCREW_1",
    "ok": true,
    "clashes": [],
-   "min_gap": 1.2619,
+   "min_gap": 1.653,
    "nearest": "BODY_FRAME_MAIN_PRINT"
   },
   {
-   "check": "clear_M4_M2X5_FF_ROUND_STANDOFF_2",
+   "check": "clear_M4_M2X6_FF_HEX_STANDOFF_2",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
@@ -84,18 +84,18 @@
    "check": "clear_M4_M2X4_BOARD_SCREW_2",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.6009,
-   "nearest": "COMPUTE_TRAY"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
    "check": "clear_M5_POLOLU_4082_S13V30F5_SHARED_5V_STEP",
    "ok": true,
    "clashes": [],
-   "min_gap": 3.0,
-   "nearest": null
+   "min_gap": 2.7342,
+   "nearest": "J_BAT_MICROFIT_PLUS_1X2_PLUG_HALF"
   },
   {
-   "check": "clear_M5_M2X5_FF_ROUND_STANDOFF_1",
+   "check": "clear_M5_M2X6_FF_HEX_STANDOFF_1",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
@@ -112,11 +112,11 @@
    "check": "clear_M5_M2X4_BOARD_SCREW_1",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.6009,
-   "nearest": "COMPUTE_TRAY"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
-   "check": "clear_M5_M2X5_FF_ROUND_STANDOFF_2",
+   "check": "clear_M5_M2X6_FF_HEX_STANDOFF_2",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
@@ -133,8 +133,8 @@
    "check": "clear_M5_M2X4_BOARD_SCREW_2",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.6009,
-   "nearest": "COMPUTE_TRAY"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
    "check": "tray_screw_heads_under_pi",
@@ -144,9 +144,9 @@
   {
    "check": "d072_motor_cable_keep_out",
    "ok": true,
-   "lowest_module_z": 69.9243,
+   "lowest_module_z": 68.9243,
    "pigtail_reserve_top": 62.5,
-   "vertical_margin": 7.4243,
+   "vertical_margin": 6.4243,
    "new_parts_over_reserves": []
   },
   {
