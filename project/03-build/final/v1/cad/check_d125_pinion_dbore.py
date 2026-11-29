@@ -76,10 +76,12 @@ def main():
             note="play cannot open as lash while demand < preload: the preload loads the key one way")
 
     # --- Peg and slot ------------------------------------------------------
-    at = {deg: C.common(turned(sprung, deg), peg) for deg in (0.0, 0.8, 1.6, -12.4, -13.4)}
+    s = D.SPRING_SENSE   # D-127: -1, the right-hand catalogue spring turns the half clockwise
+    at = {deg: C.common(turned(sprung, s * deg), peg) for deg in (0.0, 0.8, 1.6, -12.4, -13.4)}
     r.check("peg_stop_and_travel", at[0.0] < 1e-4 and at[0.8] < 1e-4 and at[1.6] > 1e-4 and at[-12.4] < 1e-4 and at[-13.4] > 1e-4,
-            peg_vs_sprung_mm3_by_turn_deg=at,
-            note="+deg = the spring's direction: stops on the slot end after ~1.2 deg (0.39 mm at the pitch circle); winds ~12.9 deg the other way")
+            peg_vs_sprung_mm3_by_turn_deg=at, spring_sense=s,
+            note="deg in the spring's direction (x SPRING_SENSE for CCW-positive turns): stops on the slot end after ~1.2 deg "
+                 "(0.39 mm at the pitch circle); winds ~12.9 deg the other way")
     others = [lf for lf in leaves if lf.label not in ("YAW_DRIVE_SCISSOR_PINION_FIXED_HALF",)]
     cl = C.clashes(peg, others)
     pb = peg.bounding_box()

@@ -48,7 +48,7 @@ The central record of every decision and change made during the build phase. New
 | [D-041](#d-041) | 2026-10-04 | Body / power button; E-stop removed (BO-018 registered; CH-041, CH-042, CH-046, HN-001, HN-004; W40, J2-9; W22, J3-7, W38 removed) | No E-stop: the rear red mushroom becomes the momentary power button (LTC2954 `PB`, GH2 `J2-9` on PCB-02's +Y edge, 10 k wetting pull-up); a press also resets `SYSTEM_ARM`, so it stops the motors in hardware; the latching NC IDEC XA1E is replaced by a 16 mm momentary 1NO mushroom in the same well | ACTIVE; DESIGN; HOLD on the received part's fit in the well and bench PB-01 to PB-06 |
 | [D-042](#d-042) | 2026-10-04 | Body / compute retention and cooling (BO-033–BO-042; CH-084; W41, J9-4) | Pi 5 screwed to a vented three-point compute tray (rear −Y lug, front −Y column, rear +Y block); Active Cooler on its push pins with tip keep-outs; BO-040 2-wire 4010 side intake fan on a +Y frame web, switched on/off by Pi GPIO24 through a MOSFET on PCB-09 (`J9-4`, `gpio-fan`); +Y shell grille and collar, rear-panel vent slots, open floor as the outlet | ACTIVE; fan size and position superseded by D-043; HOLD on the bench thermal test, the AR-61 noise check, CR-02 and coupons |
 | [D-043](#d-043) | 2026-10-04 | Body / enclosure fan vs mic ports (BO-040, BO-041; W41) | The +Y enclosure fan shrinks from a 4010 to the purchased 3010 hydraulic model and moves to X 17.5, Z 107, midway between the +Y mic ports: grille edge 24.1 mm from FRONT_L (was 14) and 25.9 mm from REAR_L; mic array unchanged | ACTIVE; DESIGN; HOLD on measured mounting holes, the bench thermal test and the AR-61 noise check |
-| [D-044](#d-044) | 2026-10-04 | Body / head yaw stage (BO-043–BO-050, BO-056–BO-062; PCB-08/14; W37/W42/W43) | 61810-2Z bearing cartridge, 1:1 printed scissor spur pair, ±62° hard stops and FFC clock-spring cassette | ACTIVE; DESIGN; HOLD on received parts, coupons and B1/B4/cassette tests; D-047 changes its servo |
+| [D-044](#d-044) | 2026-10-04 | Body / head yaw stage (BO-043–BO-050, BO-056–BO-062; PCB-08/14; W37/W42/W43) | 61810-2Z bearing cartridge, 1:1 printed scissor spur pair, ±62° hard stops and FFC clock-spring cassette | ACTIVE; DESIGN; HOLD on received parts, coupons and B1/B4/cassette tests; D-047 changes its servo; preload spring superseded by [D-127](#d-127) |
 | [D-045](#d-045) | 2026-10-05 | Body / service-panel internal frames (BO-022, BO-023, BO-053; BO-031; BO-063 registered) | Internal panel frames printed as part of the shell, not bonded; bosses lengthened to 7.1–7.7 mm with M3 × 6 heat-set inserts for the M3 × 8 machine screws | ACTIVE; DESIGN; HOLD on the panel-boss coupon and the shell print |
 | [D-046](#d-046) | 2026-10-07 | Head / pitch and roll actuators (HD-001 registered; RP-01 `ACT-01` overridden for pitch/roll) | Feetech STS3045M (metal gear, coreless, 34.8 g) for pitch and roll, replacing the XC330-M288; fastest pitch moves capped at 70% speed; head rail setpoint must rise above the servo's 4.8 V minimum; yaw servo and bus protocol open | SELECTED; HOLD on head CAD re-fit, rail setpoint, bench B1/B4 |
 | [D-047](#d-047) | 2026-10-07 | Body / yaw servo (BO-043) | Waveshare ST3215-HS on a 12 V yaw-only rail on PCB-03 replaces the D-044 XC330-M181-T: speed margin first, one Feetech protocol with D-046; STS3250 fallback on lash, XC330-M181 if no Feetech case fits | SELECTED; provisional case fit found; HOLD on mount/hub integration, rail and bench B1/B4 |
@@ -109,8 +109,9 @@ The central record of every decision and change made during the build phase. New
 | [D-122](#d-122) | 2026-11-20 | RS-422 link transceiver (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2; CH-084/CH-044/CH-086) | THVD1451DR out of stock (TI 0, Mouser out): TI SN65HVD31DR fitted on the unchanged SOIC-8 footprint; same full-duplex pinout, always enabled, idle/open/short fail-safe, 3.0–3.6 V, 5 Mbps for the 921.6 kbaud links; ordered from Mouser India | ACTIVE; ordered; HOLD on receipt marking and bench link test |
 | [D-123](#d-123) | 2026-11-21 | Harness connectors (HN-002, HN-003, CH-027, CH-102) | Micro-Fit+ and Micro-Fit 3.0 part numbers fixed and ordered, receptacle on the live side (J-BAT/J-CHASSIS genders opposite so they cannot cross-mate); JST PA balance break (MOQ 100) replaced by a hobby JST-PH 3-pin set | ACTIVE; ordered; CAD still models PA until the PH pair is measured |
 | [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered) | ACTIVE; practice-splice OD check open |
-| [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm |
+| [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm | ACTIVE; CAD and checks complete; bench B4 lash open; sprung-half slot mirrored by [D-127](#d-127) |
 | [D-126](#d-126) | 2026-11-23 | Base IMU MPU-6050 on PCB-10 J10-7 (CH-021, CH-044, W29, CH-107) | Builder's MPU-6050 breakout replaces the D-094 M7 LSM6DSOX. PCB-10 rev A copper kept: J10-7 pin 3 → R28 33 Ω → GPIO8 = SCL, pin 4 → R29 33 Ω → GPIO9 = SDA, 100 kHz; pin 7 → R32 → GPIO12 = INT; pins 5/6/8 unused. PCB-10 has no I2C pull-ups | ACTIVE for the interface; **HOLD** on PCB-10 production, W29 and CH-107 until the breakout is identified, its rails/pull-ups verified and N10 passes |
+| [D-127](#d-127) | 2026-11-29 | Body / yaw preload spring (BO-048, BO-046, BO-056, BO-057; BO-073 new) | No maker for the D-044 custom 0.22 N·m spring, so (builder) a MISUMI C-UA90R6-4-1 catalogue torsion spring (SUS304, ID 6, wire 1.0, right-hand) at about 0.053 N·m; its sideways arms are caught by a new printed spring seat keyed on BO-047's flat and by the sprung half; D-125 slot mirrored; BO-057 flange notch; yaw acceleration capped near 1,000°/s² for tracking (final/v1 droid edit, check_d127 13/13) | ACTIVE; CAD and checks complete; spring ordered (1); HOLD on the received spring's measurements and bench B4 |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4730,3 +4731,77 @@ The key load settled the choice. The spring sits on the hub collar under the spr
 - N10 becomes an I2C test at the C3 through the real W29 length and the 33 Ω resistors: idle and low levels, rise time ≤ 1 µs at 100 kHz, WHO_AM_I = 0x68 after repeated cold boots, changing accel/gyro samples, INT if used.
 - PCB-10 stays quote-only in the D-064 batch until N10 passes.
 - CH-107 stays unprinted and J15A/W29 CAD stay as drawn for the LSM6DSOX until the breakout is measured. Firmware (FW-B4) still to update.
+
+## D-127
+
+**2026-11-29 · Yaw preload spring: MISUMI C-UA90R6-4-1 catalogue torsion spring at about 0.053 N·m, caught by a new printed spring seat (BO-048, BO-046, BO-056, BO-057; BO-073 new; final/v1 droid edit) · ACTIVE; CAD and checks complete; spring ordered; HOLD on the received spring's measurements and bench B4**
+
+**Why.** The D-044 preload spring (music wire Ø1.2, OD 8, 4 coils, axial legs, 0.22 N·m) is a custom part. The builder found no maker, online or around CP Tank, and asked for a part they can buy (2026-11-29). No catalogue spring gives 0.22 N·m in the Ø8 pocket beside the bearing. D-044's spring already runs at 1.49 GPa; the largest catalogue spring that fits, MISUMI ID 6 with 1.0 mm wire, is rated to about 0.06 N·m.
+
+The 0.22 N·m was sized to keep the mesh lash-free at the RP-01 screen's peak yaw torque × 1.5 (0.148 N·m with today's 0.00145 kg·m² head). The scissor only has to stay closed at rest and while tracking:
+- The ST3215-HS limits its own acceleration whenever its register 41 is set: at most 254 × 8.79 °/s² = 2,233 °/s², which takes 0.057 N·m through the mesh for this head.
+- Tracking moves need far less. In a faster glance the scissor opens briefly (D-044's 0.46° nominal lash shows mid-move) and closes when the torque falls.
+
+**Decision (builder, 2026-11-29).**
+- **Spring (BO-048):** MISUMI economy **C-UA90R6-4-1**: SUS304-WPB, ID 6, wire 1.0, OD 8, 4 coils, 90° arms, right-hand wound, no alteration. MISUMI India, INR 517; 1 ordered, no spare. The left-hand version is made to order (MOQ 100 at INR 36, 14 days), so the layout is built for the right hand.
+- **Preload:** 32° installed wind gives about **0.053 N·m** (`E`: 1.67 N·mm/deg with 4.8 mm arms; MISUMI's 1.4045 N·mm/deg is for 30 mm arms and calibrates E to 186 GPa). That is 608 MPa against MISUMI's 672 MPa rating. With an assumed ±10° free-angle tolerance it spans 0.037–0.070 N·m, so the received spring is measured and the catch angle set from it.
+- **Firmware:** cap yaw acceleration for tracking near 1,000 °/s² (register 41 ≈ 115). That is 0.026 N·m of inertia, plus an assumed ≤ 0.02 N·m of bearing and harness drag, under the preload. Fast glances may run uncapped.
+- **Side effects, all lighter:** PETG tooth stress at rest 15.5 → about 3.7 MPa (now under the 15 MPa creep screen), servo side load 8.7 → about 2.1 N, scissor drag about a quarter, and the D-125 key carries a quarter of its old load.
+
+**Geometry** (`final/v1/cad/d127_yaw_catalogue_spring.py`). The arms leave the coil sideways, so they need catches. Below the clamp ring the only free side of the pinion is the outward one (+Y); the bearing is 4.5 mm away on the yaw side.
+- **Spring seat, BO-073 (new print):** D-bore on BO-047's flat (Ø5.1, flat at 2.05, BO-046's rule), Ø8.2 from Z 138.2 to 141.7, with a lug and a 2 × 2 mm post facing +Y that catch the lower arm on its outer side. Key bearing stress 6.8–10.2 MPa nominal and 13.9 MPa at the assembly wind (`E`, against PETG's 15 MPa).
+- **Hub, BO-056:** the collar is cut from Z 140.2 down to 138.2, so the seat gets 3.5 mm of key. The hub bore stays round and bonded (D-125).
+- **Spring:** coil on the seat, Z 141.7 to 147.04 (5.34 mm close-wound estimate). Both arms trimmed to 4.8 mm from the coil axis. Installed ID 5.86 on the Ø5 shaft. The upper arm runs 0.44 mm over the clamp ring.
+- **Sprung half, BO-046:**
+  - it rests on the coil top in a Ø9.1 × 0.69 mm counterbore, leaving 1.31 mm of bore;
+  - the upper arm lies in a groove whose outer wall is the catch, with a 0.3 mm lip below the face;
+  - D-125's arc slot is mirrored (`d125_pinion_dbore.SPRING_SENSE = −1`): the stop is 1.2° clockwise of mesh seen from +Z, and the 12.9° wind travel is counter-clockwise.
+
+  The aluminium half and its peg do not change, so the S.S. Wirecut job is unaffected.
+- **Housing, BO-057:** a half-round notch, R7.76 on the pinion's +Y side, from the flange top down to Z 139.7, for the lug and post to swing ±62.5°. It removes 80 mm³ and leaves 1.7 mm of flange. It stays out of the bearing wall, and the nearest screw is 19.7 mm beyond it.
+- **Clamp ring, BO-049:** unchanged.
+
+**Assembly.** On a D-shaft offcut, build the pre-wound unit:
+1. seat;
+2. spring, lower arm against the post;
+3. sprung half, groove over the upper arm;
+4. wind the sprung half counter-clockwise past the stop, drop the fixed half on with its peg in the slot, and release.
+
+Slide the unit onto BO-047 with Loctite 641 on the fixed half's fit. The seat's key puts the lug outward, and it drops through the notch. The rest of D-044's order (cartridge, pinion, then head disc) is unchanged.
+
+**Where.**
+- `d127_yaw_catalogue_spring.py`, in `makad-v1.step.py`:
+  - REMOVES the D-044 spring envelope;
+  - INSERTS the spring and the seat into BODY_YAW_STAGE;
+  - CUTS the hub collar, the sprung-half counterbore and groove, and the housing notch;
+  - ADDS the lip.
+- `d125_pinion_dbore.py` mirrors the slot.
+- `finish_colours.py` paints the spring steel and the seat deep slate.
+- `check_d107_mass.py` takes the D-127 mass rows.
+- The body source is unchanged. `check_yaw_stage.py` still describes the D-044 source; the droid's yaw spring is checked by `check_d127_yaw_spring.py`.
+
+**Checks.**
+- `check_d127_yaw_spring.py` **13/13**:
+  - the edits landed; the coil rides on the shaft with 0.43 mm float;
+  - the seat keys on the flat (engages at ±3°) and stands on the cut collar;
+  - each arm sits 0.05 mm off its catch, and the catch faces cover the arm centres; the sprung half rests on the coil;
+  - no interference at neutral;
+  - over the ±62.5° sweep the nearest clearances are 0.40 mm (seat to bearing and housing), 0.44 mm (upper arm to clamp ring) and 0.50 mm (lip to clamp ring);
+  - with the coil pushed onto the shaft by the catch forces, it stays 0.24 mm clear of the bearing at worst;
+  - the pre-wound unit slides down 30 mm with no contact;
+  - post bending 6.3 MPa and groove-wall bearing 4.0 MPa (`E`);
+  - mass rows net −0.56 g.
+- `check_d125_pinion_dbore.py` **10/10** with the mirrored slot: the half stops 1.2° from mesh in the spring's (clockwise) direction and winds 12.9° the other way.
+- `check_cnc_fab.py` **14/14**: the fixed half, the shaft and the rest of the CNC pack are unchanged.
+- `MAKAD_D109_MASS=1 check_d107_mass.py`, worst-pose margin over the full sweep: **steel 2.72 %** (was 2.71) and **copper 4.28 %** (was 4.27). The camera-sensitivity row stays on its D-107 HOLD, failing as before.
+
+**Holds.**
+- **On receipt of the spring:**
+  - confirm right-hand winding, ID 6, wire 1.0 and 4 coils;
+  - measure the free arm angle and the coil height, enter them in `SPRING`, and re-run `check_d127_yaw_spring.py` **before printing BO-046's sprung half and BO-073**;
+  - trim both arms to 4.8 mm from the coil axis with a cut-off disc.
+- **Bench:** measure the installed torque (target 0.053 N·m), the bearing and harness drag (≤ 0.02 N·m assumed) and B4 lash, and run a tracking test with the acceleration cap.
+- **Firmware:** set the yaw acceleration (register 41) for tracking moves.
+- **Spare:** none was bought. A damaged spring means a reorder at INR 517.
+
+**BOM.** BO-048 is now the MISUMI spring (ordered). BO-046, BO-056 and BO-057 are amended, and BO-073 (spring seat) is added. TODO, the body BOM and the Lamington Road list are updated; the spring-shop visit is dropped.

@@ -1,0 +1,276 @@
+{
+ "script": "check_d127_yaw_spring",
+ "passed": 13,
+ "total": 13,
+ "rows": [
+  {
+   "check": "edits_applied",
+   "ok": true,
+   "old_spring_leaves": 0,
+   "spring_symdiff_mm3": -0.0,
+   "seat_symdiff_mm3": 0.0,
+   "material_left_in_cuts_mm3": {
+    "hub_collar": 0.0,
+    "housing_notch": 0.0,
+    "sprung_counterbore": 0.0
+   },
+   "lip_in_sprung_mm3": 0.744,
+   "lip_volume_mm3": 0.744
+  },
+  {
+   "check": "coil_rides_on_shaft",
+   "ok": true,
+   "installed_id": 5.8566,
+   "radial_float": 0.4283,
+   "spring_vs_shaft_mm3": 0.0
+  },
+  {
+   "check": "seat_keyed_on_flat",
+   "ok": true,
+   "seat_vs_shaft_mm3": 0.0,
+   "turned_3deg_mm3": {
+    "-3.0": 0.0239,
+    "3.0": 0.0239
+   },
+   "key_length": 3.5,
+   "flat_width": 3.0,
+   "bearing_MPa_uniform_triangular": {
+    "nominal": [
+     6.8,
+     10.2
+    ],
+    "window_top": [
+     8.9,
+     13.3
+    ],
+    "assembly_wind": [
+     9.3,
+     13.9
+    ]
+   },
+   "petg_sustained_MPa": 15.0,
+   "note": "E; the preload loads the key one way, like BO-046's (D-125)"
+  },
+  {
+   "check": "seat_on_hub_collar",
+   "ok": true,
+   "seat_vs_hub_mm3": 0.0,
+   "gap": 0.0,
+   "collar_top_z": 138.2
+  },
+  {
+   "check": "catches_engage",
+   "ok": true,
+   "lower_arm_to_post": 0.05,
+   "upper_arm_to_groove_wall": 0.05,
+   "post_top_over_arm_top": 0.4,
+   "upper_catch_z": [
+    146.1,
+    147.0889
+   ],
+   "upper_arm_centre_z": 146.5389,
+   "spring_vs_seat_mm3": 0.0,
+   "spring_vs_sprung_mm3": 0.0,
+   "arm_trim_from_coil_axis": [
+    4.8,
+    4.8
+   ]
+  },
+  {
+   "check": "sprung_half_rests_on_coil",
+   "ok": true,
+   "coil_top": 147.0389,
+   "counterbore_floor": 147.0889,
+   "bore_length_left": 1.3111,
+   "upper_arm_over_clamp_ring": 0.4389,
+   "note": "coil height is the close-wound estimate; set SPRING['coil_height'] from the received spring before printing"
+  },
+  {
+   "check": "no_interference_at_neutral",
+   "ok": true,
+   "clashes": {
+    "spring": [],
+    "seat": [],
+    "sprung": [],
+    "housing": []
+   }
+  },
+  {
+   "check": "yaw_sweep_clearance",
+   "ok": true,
+   "min_clearance_by_pair": {
+    "seat|YAW_BEARING_61810_2Z": [
+     0.4,
+     62.5,
+     0.0
+    ],
+    "seat|YAW_CARTRIDGE_HOUSING": [
+     0.4,
+     62.5,
+     0.0
+    ],
+    "spring|YAW_BEARING_CLAMP_RING": [
+     0.439,
+     62.5,
+     0.0
+    ],
+    "lip|YAW_BEARING_CLAMP_RING": [
+     0.5,
+     -62.5,
+     0.0
+    ],
+    "spring|YAW_BEARING_61810_2Z": [
+     0.572,
+     62.5,
+     0.0
+    ],
+    "spring|YAW_CARTRIDGE_HOUSING": [
+     0.662,
+     -62.5,
+     0.0
+    ],
+    "seat|BODY_SHELL": [
+     0.702,
+     5.0,
+     0.0
+    ],
+    "seat|YAW_BEARING_CLAMP_RING": [
+     1.986,
+     -62.5,
+     0.0
+    ],
+    "seat|BODY_FRAME_MAIN_PRINT": [
+     2.965,
+     -62.5,
+     0.0
+    ]
+   },
+   "parts_tested": [
+    "BODY_FRAME_MAIN_PRINT",
+    "BODY_SHELL",
+    "YAW_BEARING_61810_2Z",
+    "YAW_BEARING_CLAMP_RING",
+    "YAW_CARTRIDGE_HOUSING"
+   ],
+   "below_0p3": {},
+   "note": "(min distance, yaw at min, interference mm3); the pinion turns -yaw, head-borne parts +yaw"
+  },
+  {
+   "check": "coil_float_clear_of_bearing",
+   "ok": true,
+   "worst_clearance": 0.2422,
+   "at_yaw": 62.5,
+   "centred_clearance": 0.5717,
+   "push_dir_world_yaw0": [
+    0.9782,
+    0.2078
+   ],
+   "float": 0.4283,
+   "note": "the preload pushes the coil onto the round side of the shaft (away from the flat); unloaded it could reach the bearing"
+  },
+  {
+   "check": "housing_notch",
+   "ok": true,
+   "removed_mm3": 79.727,
+   "flange_left_under_notch": 1.7,
+   "notch_radius": 7.7562,
+   "notch_z": [
+    139.7,
+    141.5
+   ],
+   "into_bearing_wall_mm3": 0.0,
+   "nearest_screw_axis_beyond_notch": 19.703
+  },
+  {
+   "check": "prewound_unit_drops_in",
+   "ok": true,
+   "clashes": [],
+   "tested_mm": 30.0,
+   "note": "lug outward (it is keyed to the flat, which faces -Y at neutral); the mesh lead-in is D-044's"
+  },
+  {
+   "check": "spring_load",
+   "ok": true,
+   "rate_Nmm_per_deg": 1.6669,
+   "torque_Nmm": 53.3423,
+   "torque_window_pm10deg": [
+    36.6728,
+    70.0118
+   ],
+   "stress_MPa": 608.0236,
+   "misumi_rated_stress_MPa": 672.3876,
+   "stress_at_assembly_wind_MPa": 830.3322,
+   "stress_at_window_top_MPa": 798.031,
+   "post_force_N": 16.6695,
+   "tab_force_N": 16.6695,
+   "installed_id": 5.8566,
+   "coil_height": 5.3389,
+   "arm_trim_lower": 4.8,
+   "arm_trim_upper": 4.8,
+   "post_bending_MPa": 6.2511,
+   "groove_wall_bearing_MPa": 4.0135,
+   "note": "E; rate from MISUMI 1.4045 N.mm/deg (30 mm arms) re-based to the short arms; free-angle tolerance assumed +-10 deg"
+  },
+  {
+   "check": "mass rows",
+   "ok": true,
+   "rows": [
+    [
+     "D-044 spring envelope removed",
+     -1.207,
+     [
+      16.0,
+      37.0,
+      143.2
+     ]
+    ],
+    [
+     "MISUMI C-UA90R6-4-1 (wire as trimmed)",
+     0.642,
+     [
+      16.0,
+      37.0,
+      144.37
+     ]
+    ],
+    [
+     "spring seat PETG",
+     0.16,
+     [
+      15.9,
+      37.61,
+      140.13
+     ]
+    ],
+    [
+     "hub collar cut",
+     -0.021,
+     [
+      16.0,
+      37.0,
+      139.25
+     ]
+    ],
+    [
+     "housing notch",
+     -0.096,
+     [
+      16.0,
+      39.97,
+      140.6
+     ]
+    ],
+    [
+     "sprung half counterbore, groove and lip",
+     -0.038,
+     [
+      16.0,
+      37.0,
+      146.8
+     ]
+    ]
+   ],
+   "net_g": -0.56
+  }
+ ]
+}

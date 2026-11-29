@@ -18,7 +18,8 @@ preload passes through the fixed half's key all the time (49-73 MPa on the flat,
 - Pre-wind peg (D-044: "a peg on the fixed half, in an arc slot of the sprung
   half"): an ISO 8734 Ø2 x 4 dowel pressed through the half at r 10 on +Y, top
   flush, 1.8 mm into an arc slot in the sprung half. The spring turns the sprung
-  half +θ (counter-clockwise seen from +Z) against the slot's clockwise end. The
+  half +θ (counter-clockwise seen from +Z) against the slot's clockwise end
+  (D-127 mirrors this for the right-hand catalogue spring: SPRING_SENSE). The
   slot is 2.3 wide on the Ø2 peg, so the stop comes 0.86 deg after the end's centre
   passes the peg: at the meshed (neutral) position the half is 1.2 deg off the stop,
   0.39 mm at the pitch circle, inside D-044's 0.5 mm lead-in chamfers; on meshing
@@ -45,7 +46,12 @@ FIXED_Z = (B.YAW_PINION_Z[1] - B.YAW_SCISSOR_HALF_FACE, B.YAW_PINION_Z[1])      
 SPRUNG_Z = (B.YAW_PINION_Z[0], B.YAW_PINION_Z[0] + B.YAW_SCISSOR_HALF_FACE)         # 146.4-148.4
 PHASE = 270.0 + 180.0 / B.YAW_GEAR_TEETH            # body_v1_model's pinion phase at yaw 0
 PEG = dict(r=10.0, deg=90.0, d=2.0, length=4.0)     # ISO 8734 2 x 4 m6, top flush with the half
-SLOT = dict(width=2.3, cw=0.35, ccw=12.0)           # end-centre angles from the peg at neutral (deg)
+# Direction the preload spring turns the sprung half, seen from +Z: +1 counter-clockwise
+# (D-044/D-125 custom spring), -1 clockwise (D-127: right-hand MISUMI catalogue spring).
+# The slot is mirrored with it: the stop stays 1.2 deg past mesh in the spring's
+# direction, and the ~12.9 deg wind travel is on the other side. Peg and fixed half unchanged.
+SPRING_SENSE = -1
+SLOT = dict(width=2.3, cw=0.35, ccw=12.0) if SPRING_SENSE > 0 else dict(width=2.3, cw=12.0, ccw=0.35)
 DENSITY = dict(al7075=2.81e-3, petg=1.20e-3, steel=7.85e-3)   # g/mm3 (PETG as check_d107_mass)
 
 

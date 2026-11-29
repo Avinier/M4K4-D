@@ -87,6 +87,10 @@ def main():
     d125=json.loads((HERE/'check_d125_pinion_dbore-report.json').read_text())
     for n,g,c in next(x for x in d125['rows'] if x['check']=='mass rows')['rows']:
         add(f'D-125 {n}',g,tuple(c),'E CAD volume × density (check_d125_pinion_dbore)')
+    # D-127: catalogue yaw preload spring, its printed seat and the cuts (check_d127_yaw_spring).
+    d127=json.loads((HERE/'check_d127_yaw_spring-report.json').read_text())
+    for n,g,c in next(x for x in d127['rows'] if x['check']=='mass rows')['rows']:
+        add(f'D-127 {n}',g,tuple(c),'E CAD volume × density (check_d127_yaw_spring)')
     rows=base+[(n,g,c) for n,g,c,w in delta]
     bal=e.D105_BALLAST
     copper_g=M.BALLAST_BAR_G*(bal['density']/bal['was_density']-1)

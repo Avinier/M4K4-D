@@ -64,6 +64,7 @@ RULES = [
     (r"^WHEEL_[LR]_HUB_CAP_PETG$", "gunmetal"),
     (r"^AXLE_BEARING_CAP_[LR]$", "aluminium"),  # the 1.2 mm aluminium cap (D-007)
     (r"^YAW_DRIVE_SCISSOR_PINION_FIXED_HALF$", "aluminium"),  # D-125: 7075-T6 fixed pinion half
+    (r"^D127_YAW_PRELOAD_SPRING_", "steel"),  # D-127: stainless MISUMI torsion spring
     # Raw CF.
     (r"^yaw_yoke_leg", "carbon"),
     (r"^pitch_trunnion_retainer$", "carbon"),
@@ -81,6 +82,7 @@ RULES = [
     (r"^YAW_(CARTRIDGE_HOUSING|BEARING_CLAMP_RING|FFC_CASSETTE_STATOR|DRIVE_HUB_ON_ST3215_HS_HORN"
      r"|DRIVE_SCISSOR_PINION_SPRUNG_HALF|HUB_DRIVEN_GEAR_M1_Z37|ROTOR_CLAMP_DRUM_AND_STOP_DOG)$",
      "deep_slate"),
+    (r"^D127_YAW_SPRING_SEAT$", "deep_slate"),  # D-127 PETG print
     (r"^connected_pitch_frame_roll_servo_saddle$", "deep_slate"),
     (r"^connected_rolling_cradle_flange_ear_stalks$", "deep_slate"),
     (r"^bearing_cartridge_trial$", "deep_slate"),

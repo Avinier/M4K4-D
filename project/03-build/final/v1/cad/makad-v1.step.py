@@ -1653,6 +1653,7 @@ import d109_body_parts as _d109_parts
 import d120_roll_horn_hub as _d120
 import d121_trunnion_pan_heads as _d121
 import d125_pinion_dbore as _d125
+import d127_yaw_catalogue_spring as _d127
 
 DROID_REMOVES = [
     # D-068: the generic DevKitC STEP and its header blocks; the two upper screws.
@@ -1693,6 +1694,7 @@ DROID_REMOVES = [
     # D-120: the goBILDA roll coupler and its M4 clamp (not sold in India); horn + turned hub below.
     *_d120.REMOVES,
     *_d121.REMOVES,   # D-121: HD-010 button heads -> M2 x 3 pan heads
+    *_d127.REMOVES,   # D-127: the D-044 custom spring envelope -> MISUMI C-UA90R6-4-1 below
 
 ]
 DROID_INSERTS = [
@@ -1718,6 +1720,8 @@ DROID_INSERTS = [
     # D-120: Probots 25T horn, 6061 hub collar, 4 x M2 x 6 and 2 x M3 x 3 set screws on the roll output.
     *_d120.inserts(sys.modules[__name__]),
     *_d121.inserts(sys.modules[__name__]),
+    # D-127: right-hand catalogue spring (sideways arms) and its printed seat on BO-047's flat.
+    *_d127.inserts(sys.modules[__name__]),
 
 ]
 
@@ -1776,6 +1780,8 @@ DROID_CUTS = [
     *_d120.cuts(sys.modules[__name__]),
     *_d121.cuts(sys.modules[__name__]),   # D-121: retainer lug counterbores
     *_d125.CUTS,   # D-125: BO-047 D-flat (the ordered D-shaft stock), full length
+    # D-127: hub collar down to Z 138.2; sprung-half counterbore and upper-arm groove; housing flange notch.
+    *_d127.CUTS,
 ]
 DROID_ADDS = [
     # D-074: PCB-09's strip must carry both rows of socket copper plus edge margin.
@@ -1828,6 +1834,7 @@ DROID_ADDS = [
     *[(r"CHASSIS_FRAME_FRONT_MODULE", lug) for lug in d106_front_lugs()],
     # D-125: the fixed pinion half's bore gets the D-flat that keys it to BO-047 (D-044).
     *_d125.ADDS,
+    *_d127.ADDS,   # D-127: the lip under the sprung half that catches the upper arm
 ]
 DROID_MOVES = [
     # PCB-08 J1 housing overhangs the -X edge: place its mated-plug and header

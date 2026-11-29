@@ -59,27 +59,9 @@ Need totals from the CAD cut list: AWG18 0.69 m per colour, AWG20 0.57 m, AWG22 
 
 (BO-065 standoffs were ordered from Mouser on 2026-11-20. No punch set: the builder cuts the BO-014 / HD-015 foam discs by hand. No CA gel: BO-052 trims use the CH-112 Araldite.)
 
-## 3a. Yaw preload torsion spring (BO-048): get it wound in Mumbai
+## 3a. ~~Yaw preload torsion spring (BO-048)~~: not on this trip
 
-Custom part; off-the-shelf kits have sideways (tangential) legs and will not fit. Spring winders cluster around **CP Tank / Girgaon**, a short walk from Lamington Road. [Dchel Springs](https://dchelsprings.com/torsion-spring-manufacturer-india.php), Office 1401, Anapurna Sadan, VP Road, CP Tank, Mumbai 400004, +91 86579 11405, sales@dchelsprings.com. Phone first and ask whether they wind 10 pieces. If not, ask them (or any shop on Lamington Road) for the nearest small-quantity spring winder.
-
-| Parameter | Value |
-|---|---|
-| Type | Torsion spring, close-wound, **both legs straight axial** (parallel to the coil axis) |
-| Wire | **1.2 mm music wire** (IS 4454 Gr 3 / ASTM A228) |
-| Outer diameter | **8.0 mm** (ID 5.6 mm; rides on the Ø5 pinion shaft) |
-| Active coils | **4**; body length about 6 mm |
-| Legs | 4 mm long each, at the coil OD; **0° free angle** (legs in line) |
-| Rate | about **4.2 N·mm per degree** (0.23–0.25 N·m/rad); 3.8–4.6 is acceptable |
-| Working deflection | about 55° (0.22 N·m preload) |
-| Quantity | **10: 5 left-hand + 5 right-hand wound** (the right hand is whichever closes the coil under preload) |
-| Finish | Plain or black oxide |
-
-Show them this, or say it:
-
-> Custom torsion spring, 10 pcs (5 left-hand + 5 right-hand). Music wire 1.2 mm, OD 8.0 mm, 4 coils, close-wound. Both legs straight axial, 4 mm long, legs in line. Rate about 4.2 N·mm per degree, working angle 55°. Plain finish.
-
-At pickup: OD 7.9–8.1 mm with calipers, the coil slides over a 5 mm rod (bring an offcut of the 5 mm D-shaft or a 5 mm drill bit), both legs straight and parallel to the axis, no cracks at the leg bends. After it arrives, the printed collar and sprung pinion half get Ø1.4 mm leg holes (small CAD edit).
+Dropped 2026-11-29: no small-batch spring winder was found, here or online. The custom music-wire spring is replaced by a catalogue MISUMI C-UA90R6-4-1 (stainless, ID 6, wire 1.0, 4 coils, right-hand), ordered online from MISUMI India; see the BO-048 row in `BOM.csv`.
 
 ## 4. Totals
 
@@ -88,14 +70,12 @@ At pickup: OD 7.9–8.1 mm with calipers, the coil slides over a 5 mm rod (bring
 | AWG16 teflon, OD 1.8–2.0 mm | 2 m red + 2 m black = **4 m** |
 | Right-angle USB-C to USB-A cable, 3 A | **2** |
 | ~~M2.5 × 4 inserts OD 3.9 / M2 × 5 F-F standoffs~~ | none: both ordered from OnlyScrews 2026-11-29 (standoffs as M2 × 6 F-F hex) |
-| BO-048 torsion spring, custom wound (CP Tank) | **10** (5 LH + 5 RH) |
+| ~~BO-048 torsion spring~~ | none: catalogue spring ordered from MISUMI India 2026-11-29 |
 | Backup wire (section 2) | only for lines the online order misses |
 
 ## 5. After the trip
 
-Report back so `BOM.csv` and TODO can be updated (HN-007, HN-010, CH-080, BO-037, CH-110, BO-048):
-
-- [ ] Spring: shop name, quoted rate, price, delivery date, measured OD and leg length
+Report back so `BOM.csv` and TODO can be updated (HN-007, HN-010, CH-080, BO-037, CH-110):
 
 - [ ] AWG16: measured OD, strand count, plating, price
 - [ ] USB-C cable: measured plug body length beyond the socket face and the angle direction

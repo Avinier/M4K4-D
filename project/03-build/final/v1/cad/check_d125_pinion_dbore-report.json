@@ -44,7 +44,8 @@
     "-12.4": 0.0,
     "-13.4": 0.2173
    },
-   "note": "+deg = the spring's direction: stops on the slot end after ~1.2 deg (0.39 mm at the pitch circle); winds ~12.9 deg the other way"
+   "spring_sense": -1,
+   "note": "deg in the spring's direction (x SPRING_SENSE for CCW-positive turns): stops on the slot end after ~1.2 deg (0.39 mm at the pitch circle); winds ~12.9 deg the other way"
   },
   {
    "check": "peg_clear_of_other_parts",
