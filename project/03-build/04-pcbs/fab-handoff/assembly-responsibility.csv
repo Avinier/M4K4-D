@@ -126,7 +126,7 @@ PCB-12,U5,THVD1450DR,LAB FIT,Lab procure exact BOM part; quote availability
 PCB-15,C1,100n X7R 10V,LAB FIT,Lab procure exact BOM part; quote availability
 PCB-15,C2,100n X7R 10V,LAB FIT,Lab procure exact BOM part; quote availability
 PCB-15,R1,1k,LAB FIT,Lab procure exact BOM part; quote availability
-PCB-15,U1,DRV5055Z3QDBZR,LAB FIT,"1 ordered per builder review, receipt unconfirmed; 3 needed. Builder to procure 2 additional DRV5055Z3QDBZR before consignment; not yet ordered."
+PCB-15,U1,DRV5055Z3QDBZR,LAB FIT,"Builder consignment: 3 DRV5055Z3QDBZR ordered (2026-11-24), receipt unconfirmed; exactly 3 for 3 sets, no attrition spare. Confirm any attrition allowance in the quote."
 PCB-17,F1,0466001.NRHF 1A,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
 PCB-17,F2,0466001.NRHF 1A,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately
 PCB-17,F3,0466001.NRHF 1A,LAB FIT,Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately

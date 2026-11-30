@@ -128,7 +128,7 @@ def prepare():
             elif number == "10" and ref == "U3":
                 supply = "Special procurement or consignment; quote TPS3436CCCBGDDFRQ1 explicitly"
             if number == "15" and ref == "U1":
-                supply = "1 ordered per builder review, receipt unconfirmed; 3 needed. Builder to procure 2 additional DRV5055Z3QDBZR before consignment; not yet ordered."
+                supply = "Builder consignment: 3 DRV5055Z3QDBZR ordered (2026-11-24), receipt unconfirmed; exactly 3 for 3 sets, no attrition spare. Confirm any attrition allowance in the quote."
             population.append({"Board": f"PCB-{number}", "Reference": ref, "Value": footprints[ref][0]["Value"], "Action": action, "Supply": supply})
         for file in sorted(dest.iterdir()):
             inventory.append({"path": str(file.relative_to(OUT)), "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
