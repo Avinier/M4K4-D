@@ -16,19 +16,19 @@ PCB-02/03/04/05/06/07/13 are superseded. The remaining custom boards keep their 
 | H-01 | The 15 A fuse remains on the chassis front. Its output crosses the body joint once, then forms an **unswitched** charge splice in the rear bay. The rear-panel XT30 and M1 VIN leave that splice. Pack negative reaches the matching rear negative splice and XT30 negative. Charge current bypasses M1 and M6. |
 | H-02 | `J-PK` is the isolator. Unplug the charger and open `J-PK` before changing any other power connection. M1 OFF does **not** de-energize the charge splice. |
 | H-03 | An insulated, supported AWG16 positive star lies beside M6 in the rear bay, **after** M6 `IN−`; a matching negative star lies beside it. One positive/negative feeder crosses to a tub-plate distribution feeding both #3297 drivers and M2/M3. M4/M5 branch in the body. Rated multiwire crimp splices are used, with no exposed bus bar. |
-| H-04 | Micro-Fit+ carries AWG16/18, Micro-Fit 3.0 AWG20–24, GH purchased pre-crimped signal leads. Balance PA/XH contacts are bought as **pre-crimped AWG24 leads** and joined with staggered solder and adhesive sleeve; no PA crimp tool for one break. Qualify each joint by pull test. |
+| H-04 | Micro-Fit+ carries AWG16/18, Micro-Fit 3.0 AWG20–24, GH purchased pre-crimped signal leads. The balance break is a hobby JST-PH 3-pin set (D-123): pre-wired female on the pack side, loose male header soldered to W02B; the XH port uses **pre-crimped AWG24 leads**. Joints are staggered solder with adhesive sleeve; no JST crimp tool. Micro-Fit crimping is done by a harness shop (Lamington Road) or the lab's tool at harness build; no Molex tools are bought (2026-11-21). Qualify each joint by pull test. |
 | H-05 | Micro-Fit+ uses thin-wall UL1061-class wire, insulation OD ≤2.0 mm. Do not substitute silicone wire. Exact housing/contact/tool combinations must be checked at order. |
 | H-06 | Head power remains `J8-1` Micro-Fit 3.0 2×3. Yaw is PCB-08 `J8-8` 5264-3P; check actual cable orientation before energizing. |
-| H-07 | JST PA 3-way replaces the NTC/SM break in the pack channel. The body lead follows D-095 `M12_BALANCE_*_RESERVE`: channel loop, Ø5 front-deck hole, under left driver and cross rail, rear XHP-3 port. |
-| H-08 | After pack removal, **11 body-lift plugs**: fused feed, switched chassis feeder, two S18 outputs, and seven signals (`W29/30/31/32/33/34/36`). The PA and `J-PK` were opened for pack removal. No bulkhead. Accessibility and slack are first-build checks. |
-| H-09 | Encoders remain on C3 3V3. PCB-10 `J10-12` stays unmated. No old permit, arm, NTC or PCB-02 signal is carried. |
+| H-07 | JST PH 3-way (D-123; was JST PA, D-095) replaces the NTC/SM break in the pack channel. Female PH with silicone leads on the pack side, male PH header soldered to W02B. CAD still models the PA envelope until the received PH pair is measured. The body lead follows D-095 `M12_BALANCE_*_RESERVE`: channel loop, Ø5 front-deck hole, under left driver and cross rail, rear XHP-3 port. |
+| H-08 | After pack removal, **11 body-lift plugs**: fused feed, switched chassis feeder, two S18 outputs, and seven signals (`W29/30/31/32/33/34/36`). The balance break and `J-PK` were opened for pack removal. No bulkhead. Accessibility and slack are first-build checks. |
+| H-09 | Encoders remain on C3 3V3. PCB-10 `J10-12` is DNP. No old permit, arm, NTC or PCB-02 signal is carried. |
 
 ## 2. Power tree as wired
 
 ```text
 CHASSIS                                     BODY / REAR PANEL
 cells → PCB-01 → W01 → J-PK → W03a → FUSE 15 A → W03b → J-BAT → (+) charge splice ┬→ XT30 charge + (unswitched)
-       balance taps → W02P → PA 3p → W02B → XHP-3                         └→ M1 VIN → VOUT → M6 IN+ → SHUNT (OPEN) → IN− → +STAR
+       balance taps → W02P → PH 3p → W02B → XHP-3                         └→ M1 VIN → VOUT → M6 IN+ → SHUNT (OPEN) → IN− → +STAR
 pack − ─────────────────────────── J-PK − ───────────── J-BAT − → (−) charge splice ─→ XT30 −                  → −STAR
 
 +/− STAR ┬→ J-CHASSIS → tub distribution ┬→ #3297 L/R VM/GND (SMBJ8.5A + 100 µF + 0.1 µF at each VM)
@@ -46,14 +46,14 @@ M6 measures the **entire switched positive bus**. [D-112](../decisions.md#d-112)
 
 | Family | Fitted use and count | Parts and tooling |
 |---|---|---|
-| Micro-Fit+ | `J-PK`, `J-BAT`, `J-CHASSIS`: three 2-way pairs, 12 total contacts across both halves | AWG16 UL1061 red/black; 206460/215953 contact series and mating housings, exact gender and PN to confirm. Molex 213309-4400 16/18 AWG tool or professionally terminated pairs. Distinct keys/labels for three unlike supplies |
-| Micro-Fit 3.0 | `J8-1` 6 harness contacts, `J10-1` 2, two motor 2-way inline pairs 8 across both halves, two S18 output body-lift pairs 8 across both halves: **24 harness contacts**; fixed board-header pins are separate | AWG20–24; 43030-0007 female / matching 43031 male and 43025/43645/43640 housings; verify AWG20 terminal/tool compatibility and exact keys. Check 63819-0900 tool PN |
+| Micro-Fit+ | `J-PK`, `J-BAT`, `J-CHASSIS`: three 2-way pairs, 12 total contacts across both halves | AWG16 UL1061 red/black. **Ordered 2026-11-21 (D-123):** 215759-1002 receptacle + 206460-0041 female on the live side (J-PK pack, J-BAT chassis, J-CHASSIS body); 223794-0201 free-hanging plug + 215953-0041 male on the other (**215953-0041 out of stock 2026-11-24**; plugs blocked until a replacement is found). Opposite genders at J-BAT/J-CHASSIS stop a cross-mate; the housings are unkeyed. No Molex tool (≈ ₹60k, rejected 2026-11-21): contacts crimped at a harness shop (Lamington Road) or with the lab's tool at harness build. Distinct keys/labels for three unlike supplies |
+| Micro-Fit 3.0 | `J8-1` 6 harness contacts, `J8-9` 6 (W47), `J10-1` 2, two motor 2-way inline pairs 8 across both halves, two S18 output body-lift pairs 8 across both halves, J6 rear break 1×6 12 across both halves: **42 harness contacts**; fixed board-header pins are separate. **Ordered 2026-11-21 (D-123):** 43025-0600 (J8-1, J8-9), 43645-0200 receptacle / 43640-0201 free-hanging plug (J10-1, motor and S18 pairs, receptacle on the live side), 43645-0600 / 43640-0601 (J6); 43030-0007 / 43031-0007 for 20–24 AWG, 43030-0010 / 43031-0010 for 26–30 AWG (insulation ≤1.27 mm) | AWG20–24; 43030-0007 female / matching 43031 male and 43025/43645/43640 housings; verify AWG20 terminal/tool compatibility and exact keys. No Molex tool bought (2026-11-21): shop-crimped at harness build; generic ratchet crimper is the in-house fallback |
 | JST GH | Existing board-facing signals; W26 GH10 **still required** | GHR housings and bought pre-crimped AWG28 leads, solder/sleeve at module ends. No GH tool |
-| JST PA | One 3-way pack balance break | PAP-03V-S/PALR-03VF and SPHD/SPAL **pre-crimped AWG24** tails. Check received mating size and latch against D-095 channel |
+| JST PH | One 3-way pack balance break (D-123, replaces JST PA: MOQ 100) | Hobby JST-PH 2.0 3-pin set, **ordered 2026-11-21**: female plug with silicone leads on the pack side, loose male header with W02B soldered to its pins (sleeve each pin, pot or shrink the back, tie behind). Friction lock only: tape or tie it in the channel. Measure the received pair and refit the CAD envelope (still PA) before `check_balance_channel.py` |
 | JST XH | Rear-panel balance port | XHP-3 and SXH pre-crimped AWG24 leads; check charger mate and cell order |
 | XT30 | Rear-panel **female** charge port, one; XT60→XT30 charger adapter | Two insulated AWG16 solder-cup leads; print polarity on panel; strain relieve |
 | Feetech 5264-3P | PCB-08 `J8-8` to ST3215-HS | Vendor servo lead; verify cavity orientation |
-| Splices and passives | Rear charge pair, rear star pair, tub branch pair; M13 | **Rated sealed multiwire AWG16 splices** selected for actual wire count/cross-section; never force multiple wires into a single-wire butt barrel. Two SMBJ8.5A, two 100 µF ≥16 V, two 0.1 µF at VM; SS34-class W11 diode; audio hub resistors |
+| Splices and passives | Rear charge pair, rear star pair, tub branch pair; M13 | Tub pair: WAGO 221-415 (D-113, ordered). Six rear splices (charge ±, switched star ±, shared 5 V ±): **soldered inline splices under 3:1 adhesive-lined heat-shrink** ([D-124](../decisions.md#d-124)); never force multiple wires into a single-wire butt barrel. Two SMBJ8.5A, two 100 µF ≥16 V, two 0.1 µF at VM; SS34-class W11 diode; audio hub resistors |
 
 The fuse, holder, PCB-01 and cell breaker retain prior selections. The table defines families and counts for Level 6; choose exact orderable PNs after sample mating and pull tests.
 
@@ -73,7 +73,7 @@ replacement for the physical harness check.
 
 | CAD labels | What they carry |
 |---|---|
-| `W01` / `W02P` / `W02B` | Protected pack main +/− to J-PK; three unfused cell taps to the PA break, then to the rear XHP-3 balance port. Cell-end protection is still unplaced |
+| `W01` / `W02P` / `W02B` | Protected pack main +/− to J-PK; three cell taps to the PH break, then to the rear XHP-3 balance port. Cell-end protection is still unplaced |
 | `W03a` / `W03b` | J-PK positive to the front 15 A fuse; pack negative to J-BAT; fuse output back to J-BAT positive |
 | `W05c` / `W05t` / `HN006` | Switched +/− through J-CHASSIS to the tub plate, then the M2/M3 input distribution. Two Ø6.5 × 24 mm insulated splice envelopes are placed above the CH-106 rear arms; their actual rated parts and fan-out are still open |
 | `W06` / `W07` | Tub distribution +/− to left/right motor-driver VM and GND |
@@ -100,8 +100,8 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | ID | From → to / termination | Conductors; E cut | Route and check |
 |---|---|---|---|
 | `W01` | Pack protected +/− → `J-PK` pack half, solder/MF+ | 2×AWG16; 120 | Tub window; 1:+, 2:− |
-| `W02P` | Cell taps B−/mid/B+ → PA PAP half, solder/pre-crimp tails | 3×AWG24; 110 each | D-095 pack reserves beside W01. These taps bypass PCB-01's main power path and the 15 A fuse; **do not build** until a cell-end short-protection method, compatible with charger balancing/sensing, is selected and checked |
-| `W02B` | PA PALR half → rear XHP-3, pre-crimp/joined | 3×AWG24; 390 each | D-095 loop, deck hole X52/Y47.4, under left driver/cross rail; meter each cell at port |
+| `W02P` | Cell taps B−/mid/B+ → PH female half, its silicone leads joined via the PCB-17 fuse cards | 3×AWG24; 110 each | D-095 pack reserves beside W01. These taps bypass PCB-01's main power path and the 15 A fuse; **do not build** until a cell-end short-protection method, compatible with charger balancing/sensing, is selected and checked |
+| `W02B` | PH male header (wires soldered to its pins) → rear XHP-3, pre-crimp/joined | 3×AWG24; 390 each | D-095 loop, deck hole X52/Y47.4, under left driver/cross rail; meter each cell at port |
 | `W03a` | `J-PK` body half → fuse input | AWG16 +; 110 | Front channel. Negative `W03a−` AWG16 to J-BAT −, E 270 |
 | `W03b` | Fuse output → `J-BAT` chassis half | AWG16 +; 250 | Front X52–82 to rear X−50, supported +Y; old W03d corridor reused |
 | `W03r` | `J-BAT` body half → rear +/− charge splices | 2×AWG16; 60 | Rear bay strain relief |
@@ -178,7 +178,7 @@ W47 replaces W37/W42/W43/W45/W46, PCB-14/16 and the hollow trunnion. Twelve loos
 |---|---|---|---|
 | +6V3_HEAD_PR | AWG22 | J8-9.1 | Servo pin2 |
 | +5V_C2 | AWG26 | J8-9.2 | PCB-12 J1.6 |
-| +5V_DISPLAY | AWG26 | J8-9.3 | D1 power+ (K3 inlet to verify) |
+| +5V_DISPLAY | AWG26 | J8-9.3 | D1 Type_C1 VBUS via power-only USB-C pigtail (K3 received check open) |
 | GND_HEAD | AWG22 | J8-9.4 | Servo pin1; AWG28 branch PCB-12 J2.1 |
 | GND_C2 | AWG26 | J8-9.5 | PCB-12 J1.7 |
 | GND_DISPLAY | AWG26 | J8-9.6 | D1 power− |
@@ -188,7 +188,7 @@ W47 replaces W37/W42/W43/W45/W46, PCB-14/16 and the hollow trunnion. Twelve loos
 | SERVO_DATA | AWG28 | J8-10.6 | Servo pin3; branch PCB-12 J2.2 in the head |
 | Camera | HDMI inner pairs | B0091 body board | B0091 head board → HD-026150mm static15-way ribbon → SC0874 |
 
-J8-9 mirrors J8-1. PCB-08 keeps all three power returns separate; LINK_GND reaches GND_SIG through R1. PCB-12 bonds signal, servo reference and display return to its local GND through R1/R7/R10. The exported-netlist audit is `04-pcbs/pcb-08-yaw-junction/design/audit_w47.py`. C2 status LED driver K2 remains a PCB-12 order hold.
+J8-9 mirrors J8-1. PCB-08 keeps all three power returns separate; LINK_GND reaches GND_SIG through PCB-08 R1 = 100 Ω (ERJP06J101V, 0805, nominal 0.5 W; review closeout 2026-11-21), rather than the former 0 Ω link. PCB-12 bonds signal, servo reference and display return to its local GND through R1/R7/R10. The exported-netlist audit is `04-pcbs/pcb-08-yaw-junction/design/audit_w47.py`. K2 uses D1 J6 Sensor AD / GPIO6 as the design candidate; its received-header and loaded-supply checks remain a PCB-12 order hold. See [head wiring](../04-pcbs/head-review-wiring.md).
 
 The corrected collar is at head-local X−50.4,Y0,Z6, with a 34×30.2 mm underside opening. Z13 failed the exact full-length bundle check at full roll. The flared bushing and liner leave Ø18 clear. Do not restore the source's cassette, PCB-14 posts, PCB-16 pockets, leg channel or camera mast.
 
@@ -238,7 +238,7 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 
 | Interface | Pin / pad map |
 |---|---|
-| `J-PK`, `J-BAT`, `J-CHASSIS` 2-way | 1 positive, 2 negative. Respectively protected pack, fused unswitched, switched shunt-monitored. Give unlike feeds distinct keys/labels |
+| `J-PK`, `J-BAT`, `J-CHASSIS` 2-way | 1 positive, 2 negative. Respectively protected pack, fused unswitched, switched shunt-monitored. Give unlike feeds distinct keys/labels. D-123: receptacle (female) on the live side, so J-PK pack half, J-BAT chassis half, J-CHASSIS body half; J-BAT and J-CHASSIS then cannot cross-mate. Add coloured sleeve and labels |
 | M1 #2813 | VIN from charge +splice; GND from −splice; VOUT to M6 IN+; ON from mushroom NO-to-GND; OFF from verified Pi GPIO interface; CTRL unused. Check received board hole labels |
 | M6 INA226 (4 mΩ shunt selected on paper, CH-099) | IN+ M1 VOUT, IN− +STAR, bus voltage sense at IN− if separate pad exists; VCC Pi 3V3, GND −STAR, SDA/SCL PCB-09 `i2c-gpio` bus. Check board trace/jumper arrangement, fit and calibrate the selected shunt after peak and thermal measurements |
 | M2/M3 S18V20ALV | VIN+/GND from tub branch; VOUT+/GND to W13 6.3 V (D-100 amendment; was 6.0 V) or W17 11.1 V. Label setpoints at modules |
@@ -248,7 +248,7 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 | `J8-10` GH6 | 1 GND_SIG, 2 C0TX+, 3 C0TX−, 4 C2TX−, 5 C2TX+, 6 SERVO_DATA |
 | `J10-1` MF3 2-way | 1 +5V_C3 **after Schottky**, 2 GND |
 | PCB-08 `J8-8` 5264-3P | 1 GND, 2 +11V1_YAW, 3 SERVO_DATA, after received cable orientation check |
-| PA break and XHP-3 | Cavity 1 B−, 2 BM, 3 B+ on both halves **by cavity number**. Exposed XHP-3: 1→2 and 2→3 each one cell; 1→3 full pack. Confirm charger plug key and its cavity order |
+| PH break and XHP-3 | Cavity 1 B−, 2 BM, 3 B+ on both halves **by cavity number**. Exposed XHP-3: 1→2 and 2→3 each one cell; 1→3 full pack. Confirm charger plug key and its cavity order |
 | XT30 female | Moulded + fused unswitched positive, moulded − pack negative; recessed source contacts, epoxied/retained and strain-relieved |
 | `J9-3` GH10 | 1 3V3, 2 LRCLK, 3 GND, 4 BCLK, 5 GND, 6 SDO0, 7 SDI1, 8 SDI0, 9 AMP_SD, 10 isolated sense pad |
 | `J10-7` GH8 | 1 3V3, 2 GND, 3 SCLK, 4 MOSI, 5 MISO, 6 CS, 7 INT1, 8 INT2 |
@@ -256,7 +256,7 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 | PCB-12 `J2` GH2 | 1 GND_HEAD reference, 2 SERVO_DATA. Servo power does not pass PCB-12 |
 | PCB-12 `J3` GH3 | 1 GND_DISPLAY, 2 RS-485 B, 3 RS-485 A, to D1's RS-485 port; check D1's terminal labels before crimping |
 
-`J9-1/2`, `J10-2/3/4/5/6/8/10`, `J8-4/9/10` keep their designed-board maps. No J2/J3/J4/J5 or PCB-13 header is fitted. PCB-10 `J10-12` exists but is unmated.
+`J9-1/2`, `J10-2/3/4/5/6/8/10`, `J8-4/9/10` keep their designed-board maps. No J2/J3/J4/J5 or PCB-13 header is fitted. PCB-10 `J10-12` is DNP (pads retained).
 
 ## 6. Electrical and mass estimates
 
@@ -294,8 +294,8 @@ The **13 A Micro-Fit+ value is a continuous temperature-rise rating**, not an im
 
 1. Orderly shutdown, verify M1 OFF and remove **both** charger leads. Open `J-PK` before touching any other power connector.
 2. Remove J11A hatch screws and lower the strapped pack. Bring `J-PK` into the tub window and separate it.
-3. Draw the PA break to the tub window and unlatch it. Pull the **pack half** back through the window; leave body half and rear port in place.
-4. Refit PA first with cavity order checked, then `J-PK` last, charger absent.
+3. Draw the PH balance break to the tub window and pull it apart by the housings (friction lock, no latch). Pull the **pack half** back through the window; leave body half and rear port in place.
+4. Refit the PH break first with cavity order checked, then `J-PK` last, charger absent.
 
 For in-place charging: M1 **OFF**; confirm port polarity; connect charger XT30 and balance plug; select **2S Li-ion 4.20 V/cell, 1–2 A**; charge. Remove both leads before ON or service. Rear panel is not a USB-C charge inlet.
 
@@ -307,7 +307,7 @@ For in-place charging: M1 **OFF**; confirm port polarity; connect charger XT30 a
 4. Unmate **seven signals** at body boards: W29 `J10-7`; W30/31 `J10-3/.4`; W32/33 `J10-5/.6`; W34 `J10-8`; W36 `J10-10`.
 5. Confirm no cable crosses the J13 lift plane, undo J13, lift body. Refit by labels; `J-PK` last. Measure far-end rails before drive/servo enable.
 
-The **11** body-lift plugs are counted *after* J-PK and PA pack removal. A fitted rear-panel W04 service pair is additional. Verify hand access, strain relief and ≥40 mm withdrawal slack at first build.
+The **11** body-lift plugs are counted *after* J-PK and balance-break pack removal. A fitted rear-panel W04 service pair is additional. Verify hand access, strain relief and ≥40 mm withdrawal slack at first build.
 
 ### 7.2a Shell off and tray out (D-109)
 
@@ -328,7 +328,7 @@ The **11** body-lift plugs are counted *after* J-PK and PA pack removal. A fitte
 |---|---|
 | NTC W02a/b, SM2, J2-7 | PA W02P/B balance break and XHP-3 |
 | PCB-02/03/04/05/06/07/13 headers, old W03c/d, W04/05, W16 | Charge splice, M1/M6, stars, bought modules, new W04/W05 |
-| W20, W21, W23a/b, W39 | No cables; J10-12 unmated |
+| W20, W21, W23a/b, W39 | No cables; J10-12 DNP |
 | PCB-05 W26, PDM W27, old amp W28 | GH10 to hub, four six-wire I²S mics, direct breakout speaker |
 | PCB-07 GH8 at IMU | Soldered W29 at MPU-6050, pending exact module verification |
 | PCB-03 J3-5 yaw | M3→PCB-08 W17, J8-8→yaw W15 |
@@ -342,7 +342,7 @@ or measured hardware. The priority list below is the current release checklist.
 
 | Item | Closure |
 |---|---|
-| Connector order — **open, P1** | Verify MF+ housing gender/key and AWG16 contacts, MF3 AWG20 tool/contacts, PA/XH pre-crimp gauge/mate, multiwire splice capacity. Pull-test three samples per wire/contact combination. Choose W04 panel service pair after extraction mock-up |
+| Connector order — **open, P1** | Verify MF+ housing gender/key and AWG16 contacts, MF3 AWG20 tool/contacts, PH break click/cavity order and XH pre-crimp gauge/mate, multiwire splice capacity. Pull-test three samples per wire/contact combination. Choose W04 panel service pair after extraction mock-up |
 | CH-103 balance-tap protection — **design selected, N5 P0** | [D-116](../decisions.md#d-116)/[D-117](../decisions.md#d-117): the HW-391 pads are at both ends, so PCB-17 card A (BM) sits at the +Y end and card B (B−/B+) at the −Y end of the PCB-01 BMS, each under a CH-106 relief (`check_ch103_protection` 12/12, stubs ≤ 11.5 mm). D-116 has the card build spec, the received-board check, the strap-pressure check and the N5 procedure. W02P stays unbuilt until N5 passes. |
 | HN-006 tub distribution — **WAGO 221-415 selected; physical P1** | [D-113](../decisions.md#d-113): two 30 × 18.6 × 8.4 mm rated five-conductor housings over the tub modules, one AWG16 input and four AWG18 output tails per polarity. Explicit CAD tails and neutral-pose clearances pass; verify housing support, 11 mm strips, strain relief, tray service and hot current at first build. Rear HN-006 splices remain separate open choices. |
 | W04 panel service — **distance screen done; physical P1** | A 40 mm rearward withdrawal puts the CAD splice-to-XT30 inner-body-end separation at 47.6 mm against the 100 mm cut allowance; the actual cup exit, bends and stable panel rest are unproved. Mock up the withdrawal; add a keyed AWG16 break if the supported loop loads the cups or splice |
@@ -358,7 +358,7 @@ These rows feed the Level 6 BOM. An estimated length, unverified pad or connecto
 
 The earlier FFC resistance/fold acceptance is superseded. AWG22 copper alone over 0.30 m each way is about0.0318Ω, 0.076V at2.4A (`E`, excludes plugs/PCB). At350mm each way it is about0.0371Ω /0.089V at20°C, or0.0430Ω /0.103V with the §6 hot factor1.16. Review M2's 6.3V setpoint against measured servo voltage; retain N2(b), ground-loop current and servo-bus edge checks. Camera gates C0–C4 are in `head-umbilical-plan.md` §3.5. Inspect bushing and clamp wear after the first hour. K2 LED driver, K3 D1 inlet, crimp/contact selection, received connector sizes and physical cable life remain open.
 
-W47 contact stock: AWG26 power leads need genuine Micro-Fit contacts rated for that gauge; the older AWG20–24 H04 stock alone is insufficient. GH leads must satisfy JST eGH AWG30–26 and insulation OD0.76–1.0mm. Verify actual housings, contact part numbers and crimp tool before cutting wire.
+W47 contact stock: AWG26 power leads need genuine Micro-Fit contacts rated for that gauge; the older AWG20–24 H04 stock alone is insufficient. **Ordered 2026-11-21 (D-123):** 43030-0010 (26–30 AWG, insulation ≤1.27 mm); measure the silicone AWG26 OD before crimping. GH leads must satisfy JST eGH AWG30–26 and insulation OD0.76–1.0mm. Verify actual housings, contact part numbers and crimp tool before cutting wire.
 
 
 ### D107 received-cable corrections —2026-11-14
@@ -383,3 +383,14 @@ One selected Arducam B0091 kit (HD-023) supplies the **pair** of passive boards 
 In the head, the clamp takes the common loose bundle before separate leads fan out: head power continues to the first head servo; link and C2 power go to PCB-12 J1; servo data/ground branch to PCB-12 J2 and the servo lead crossing the roll joint; display power reaches D1; the camera inner pairs continue as `W47_LEAD_HEAD_CAMERA_HDMI` to the B0091 head adapter's **mated HDMI plug**. This is a physical cable branch, not an electrical splice of CSI into the twelve W47 wires. The route now terminates inside the plug envelope, instead of stopping beyond it.
 
 The body Pi ribbon is shown as one continuous thin, tapered FPC envelope through the static body route, with mitered bends. **This geometry failed follow-up verification:** its stock-length slack is absent and the Viewer shape is not a credible installed fold. The head HDMI lead also approaches the plug from below despite overlapping its envelope. See the [camera verification](../final/v1/d107-camera-verification.md); the camera harness remains HOLD.
+
+### Small carrier wire-pad build sheets (2026-11-19)
+
+- [PCB-11 front/back pad key](../04-pcbs/pcb-11-status-led/wire-pad-assembly.png): P1 +3V3, P2 GND, P3 DIN; three AWG30 leads to the conditional D1 J6 map in [head wiring](../04-pcbs/head-review-wiring.md).
+- [PCB-15 / W34 front/back pad key](../04-pcbs/pcb-15-nose-hall/wire-pad-assembly.png): P1 → J10-8.4 (+3V3), P2 → J10-8.2 (GND), P3 → J10-8.5 (HALL_OUT). Measure the received W34 conductor/groove fit; its gauge is not documented.
+
+For both: match the component pattern, meter continuity and shorts, solder before seating, then glue/anchor the insulation so pulls cannot peel the pads. Physical fit and workmanship are still acceptance checks.
+
+### W11 single-diode acceptance
+
+The purchased SS34 remains installed until N8 is measured with PCB-10 D1 alone. Record M5, J10-1 and DevKitC 5 V at running load (DevKitC ≥4.5 V), then M5 and switched-bus voltage with main power off and service USB on (bus 0 V). Passing both permits removal of the harness diode; update the BOM disposition, W11 build and CAD together. This test has not been performed. J10-12 is DNP; retain PCB-10 R42/R43 and the internal READY gate.
