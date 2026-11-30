@@ -118,17 +118,17 @@ PCB08’s head rail uses a dedicated solid +6V3_HEAD_PR fill on In1 and a separa
 
 **Installed static ribbons, corrected2026-11-14:** HD-026 is a150mm15-way1.0mm-pitch head ribbon; routed111.20mm plus10mm socket insertion and15mm service allowance leaves13.80mm reserve. HD-027 is a150mm15-way1.0mm to22-way0.5mm Pi5 ribbon (Arducam B0210-class); route59.97mm plus the same25mm allowances leaves65.03mm. The B0091 kit’s60mm15-way ribbon fails even the63.36mm straight head span and is not installed. Verify contact faces/pin mapping and dress unused length clear of nearby parts. These are separate BOM rows, not assumed kit contents.
 
-**What stays fixed.** The camera is the Raspberry Pi Camera Module 3 Wide, SC0874: autofocus, 102° horizontal view, the Pi's native camera pipeline. It is a locked selection in the [camera candidate study](../01-system/camera-candidate-study.md). That study reopens the selection only after a recorded hard failure, and says a failed ribbon "first triggers moving-link redesign". So this plan redesigns the link and keeps the camera.
+**What stays fixed.** The camera is the Raspberry Pi Camera Module 3 Wide, SC0874: autofocus, 102° horizontal view, the Pi's native camera pipeline. **D-118 (2026-11-19): now the Standard, SC0872, 66° horizontal; same board, connector and link, so nothing in this plan's link changes.** It is a locked selection in the [camera candidate study](../01-system/camera-candidate-study.md). That study reopens the selection only after a recorded hard failure, and says a failed ribbon "first triggers moving-link redesign". So this plan redesigns the link and keeps the camera.
 
 **What the camera must do.**
 
 | Requirement | Source |
 |---|---|
 | Ordinary interaction at about 0.3–2.0 m | [CON-19](../00-foundation/constraints.md) |
-| "Come here" starts at 1–2 m and stops **0.6–0.9 m** from the person, where the robot settles and attends | CON-19; [core interaction scenarios](../00-foundation/core-interaction-scenarios.md) |
+| "Come here" starts at 1–2 m and stops **0.6–0.9 m** from the person, where the robot settles and attends (D-118: 0.6–1.2 m, stopping once the face is 50° above level) | CON-19; [core interaction scenarios](../00-foundation/core-interaction-scenarios.md) |
 | Following over a route up to about 3 m | CON-19 |
 | Face and person detection evidence at 0.6, 0.9, 1, 2 and 3 m | Camera study, shopping criterion 10 |
-| About 102° horizontal view, for acquisition with one camera | Camera study |
+| About 102° horizontal view, for acquisition with one camera (D-118: 66° Standard; yaw and body turning cover the rest) | Camera study; D-118 |
 | Focus held still during head gestures (lens position locked in software) | Camera study |
 
 **The link.** A pair of boards carries the camera signal over a round cable: one board by the camera, one by the Pi. In the neck the cable's outer jacket is removed, so only its thin inner pairs flex. The cable unplugs at both ends and is a wear part.
@@ -155,8 +155,8 @@ Board sizes for U6248 are estimates from Arducam's photographs; its receiver may
 |---|---|---|---|
 | C0 | Table check, before assembly | When the parts arrive: camera, kit and stripped cable on the Pi on a table. Watch the picture while bending the stripped section to about 10 mm and twisting it | Picture stays clean. Needs only the parts |
 | C1 | Function | Pi 5 with the stock camera setup, camera through the link | Camera detected with no added configuration; autofocus, lens-position lock and HDR respond |
-| C2 | **Sharpness at 0.6 and 0.9 m** (also 0.3, 1, 2 and 3 m) | A printed target and a face-size print, by eye or by a sharpness score | No visible loss against the short ribbon |
-| C3 | **Acquisition at 0.6 and 0.9 m** (also 1, 2 and 3 m) | The detector chosen for RP-07 (a stock face detector until then) | Detection at RP-07's registered pass rate at every distance |
+| C2 | **Sharpness at 0.6, 0.9 and 1.2 m** (also 0.3, 1, 2 and 3 m; 1.2 m added by D-118) | A printed target and a face-size print, by eye or by a sharpness score | No visible loss against the short ribbon |
+| C3 | **Acquisition at 0.6, 0.9 and 1.2 m** (also 1, 2 and 3 m; 1.2 m added by D-118) | The detector chosen for RP-07 (a stock face detector until then) | Detection at RP-07's registered pass rate at every distance |
 | C4 | Stream integrity in motion | Streaming while the head runs its full yaw, pitch and roll range and the servos load up | No frame errors or dropped frames beyond the short ribbon's |
 
 If a gate fails, the camera link alone falls back (§10); the twelve wires stay.
@@ -271,7 +271,7 @@ D-107, its two amendments and the kit choice (B0091) are written.
 - Board register: PCB-14 and PCB-16 marked superseded by D-107, folders kept as the record. PCB-08 rescoped to rev B.
 - [workflow.md](04-pcbs/workflow.md) and each board README updated together.
 - PCB-08 rev B: schematic, netlist audit, layout, DRC, STEP and a new fit check, following the board workflow and recording each stage.
-- PCB-12 rev A: K2 may add one net before it is ordered.
+- PCB-12 rev A: K2 uses the D1 candidate; no added net unless received-board verification rejects that path.
 
 ### 6.3 Harness ([05-harness](05-harness/README.md))
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **SELECTED AND LOCKED — Raspberry Pi Camera Module 3 Wide, visible-light/IR-cut, order code SC0874** |
+| Status | **SELECTED — Raspberry Pi Camera Module 3 (Standard), visible-light/IR-cut, order code SC0872 ([D-118](../03-build/decisions.md#d-118), 2026-11-19). The SC0874 Wide lock below is superseded.** |
 | Version | 0.5 |
 | Owner | Project builder |
 | Created | 2026-08-29 |
@@ -96,3 +96,7 @@ Reopen the camera-module selection only after a recorded hard failure: procureme
 ## D-107 moving link update — 2026-11-13
 
 SC0874 and the native Pi pipeline remain selected. The CAD implementation uses a passive B0091 adapter pair, short static CSI ribbons and a slim HDMI lead with its neck section stripped to loose pairs. No Ethernet receiver or HAT is installed. Geometry is documented/envelope based; camera function, noise, fatigue and received plug dimensions remain the C0–C4 gates in [head-umbilical-plan.md](../03-build/head-umbilical-plan.md).
+
+## D-118 camera change — 2026-11-19
+
+The Wide lock is reopened on procurement grounds: the builder reports every Indian SC0874 listing sold out or on back order, and the one available unit about ₹2,000 dearer than the Standard. The selected module is now the **Camera Module 3 Standard, SC0872** (66° × 41°, 75° diagonal; same sensor, board, holes, connector and B0091 link). Side-to-side coverage comes from head yaw and body turning. Up-and-down coverage is the binding limit: with pitch capped at +40°, a standing adult's face doesn't fit at 0.6 m. "Come here" therefore stops when the face is 50° above level, at 0.6–1.2 m (about 1.1 m for a standing adult). Geometry, costs and gate changes are in [D-118](../03-build/decisions.md#d-118). The table and "Standard versus wide lens" section above are kept as the original record.
