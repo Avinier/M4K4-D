@@ -173,7 +173,10 @@ After any change to one of these parts: re-run its exporter and drawing,
    aluminium, on BO-047's full-length flat with Loctite 641. The D-044 M2 screw never
    held the half (its head sat on the shaft end), so it and BO-047's tap are dropped.
    The pre-wind peg (BO-072, a Ø2 × 4 dowel) and the sprung half's arc slot are now in
-   the droid. Copper tipping margin 4.35 → 4.27 %.
+   the droid. Copper tipping margin 4.35 → 4.27 %. [D-127](../../03-build/decisions.md#d-127)
+   (catalogue right-hand spring, 2026-11-29) mirrors only the printed sprung half's slot:
+   BO-046's fixed half, its peg hole and BO-047 are unchanged (`check_cnc_fab.py` 14/14),
+   and the DXF sent to S.S. Wirecut is still current.
 2. **Spindle flat lengths — closed.** BOM.csv HD-034 and the head BOM now state
    9.8 (+0.3/−0) and 8.6 (±0.3), as modelled and drawn.
 3. **HD-009 has no extraction thread — closed.** BOM.csv HD-009 says so. To remove the
@@ -187,7 +190,7 @@ After any change to one of these parts: re-run its exporter and drawing,
 | Date | Platform / shop | Parts | Quote (₹ incl. GST) | Lead time | Status |
 |---|---|---|---|---|---|
 | 2026-11-25 | Super Cut Engineering Works (Goregaon / Vasai) | Roll spindle × 2 (HD-034), pitch pivot pin × 2 (HD-009): cut + grind flats; pinion shaft × 2 (BO-047): cut only. **Builder supplies the material** (the Robocraze Ø6 × 200 rod and one dc3d D-shaft); drawings + `cut-plan/cut-plan.pdf` | | | **Shop chosen; quote awaited.** Asked whether builder or shop supplies stock: builder supplies (already bought; Ø6 h6 ground size needed for the bearings; D-shaft not locally stocked). Fallback: ask Super Cut's price for Ø6 h6 ground hardened rod if the rod is late or fails checks. Stock not yet received. |
-| 2026-11-25 | S.S. Wirecut Job Work & EDM Drill Work | Fixed pinion half × 2 (BO-046): wire EDM, 2 mm 7075-T6 (6061-T6 ok); bearing cap × 3 (CH-052): wire EDM, 1.0 mm aluminium (1.0–1.5 ok), caps stacked in one cut. DXF + drawing PDF of each | | | **Shop agreed to do both.** Quote, lead time and who supplies the aluminium still to confirm; send both DXFs + PDFs and the RFQ.md blocks on WhatsApp. Confirm H7 on the Ø5 and Ø2 holes, −0.03 on span over 5 teeth, gear cut straight from the DXF (no rounded roots, no redraw). Replaces laser for CH-052 and the WeMachine fallback for BO-046 |
+| 2026-11-25 | S.S. Wirecut Job Work & EDM Drill Work | Fixed pinion half × 2 (BO-046): wire EDM, 2 mm 7075-T6 (6061-T6 ok); bearing cap × 3 (CH-052): wire EDM, 1.0 mm aluminium (1.0–1.5 ok), caps stacked in one cut. DXF + drawing PDF of each | | | **Shop agreed to do both.** 2026-11-27: builder sent both STEP files on WhatsApp; DXFs + drawing PDFs not yet sent. Quote, lead time and who supplies the aluminium still to confirm; send both DXFs + PDFs and the RFQ.md blocks on WhatsApp. Confirm H7 on the Ø5 and Ø2 holes, −0.03 on span over 5 teeth, gear cut straight from the DXF (no rounded roots, no redraw). Replaces laser for CH-052 and the WeMachine fallback for BO-046 |
 
 **Stock checks before handing it to Super Cut (2026-11-25).** The rod and the D-shaft are only
 for the roll spindle, pitch pivot pin and pinion shaft (BOM: no other use). On receipt: rod
