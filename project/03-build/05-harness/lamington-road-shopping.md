@@ -59,9 +59,26 @@ Need totals from the CAD cut list: AWG18 0.69 m per colour, AWG20 0.57 m, AWG22 
 
 (BO-065 standoffs were ordered from Mouser on 2026-11-20. No punch set: the builder cuts the BO-014 / HD-015 foam discs by hand. No CA gel: BO-052 trims use the CH-112 Araldite.)
 
-## 3a. ~~Yaw preload torsion spring (BO-048)~~: not on this trip
+## 3a. Yaw preload torsion spring (BO-048): buy a stock one
 
-Dropped 2026-11-29: no small-batch spring winder was found, here or online. The custom music-wire spring is replaced by a catalogue MISUMI C-UA90R6-4-1 (stainless, ID 6, wire 1.0, 4 coils, right-hand), ordered online from MISUMI India; see the BO-048 row in `BOM.csv`.
+No spring maker is needed any more: [D-127](../decisions.md#d-127) is built around an ordinary stock torsion spring with straight sideways legs. MISUMI won't ship a single one (2026-11-30), so try the shops. Look in the **Lohar Chawl** hardware market (behind Crawford Market, about 2 km from Lamington Road). One lead there: **AK Motiwala, 145 Lohar Chawl** (carbon brushes, brush springs, industrial springs; 022 2209 8394 / 98197 75761 per an online directory, so phone first). Ask any hardware shop for small "torsion springs" or "clip springs".
+
+| Check | Accept |
+|---|---|
+| Type | Torsion spring: a coil with **two straight legs sticking out sideways** (like a clothes-peg spring) |
+| Outside diameter | **7.4–8.0 mm**. Never over 8.0: the coil must stay clear of the bearing |
+| Inside diameter | **5.6 mm or more**: slides onto a 5 mm rod with a visible gap |
+| Wire | **0.9–1.2 mm** (1.0 is best). With 1.2 mm wire, take 3 coils only |
+| Coils | 3–5 (coil length about 4–6 mm) |
+| Legs | Each **at least 6 mm** long; any angle between them |
+| Winding | Right-hand best (coils slope like a normal screw thread); left-hand also works |
+| Material | Stainless or black spring steel |
+
+**Buy 3–5 pieces**, two nearby sizes if you can; they cost a few rupees each. Bring calipers and a 5 mm rod (the D-shaft offcut or a 5 mm drill bit).
+
+At the shop: OD with calipers, ID by sliding it over the rod, wire with calipers, count the coils.
+
+After: send the wire, ID, OD, coil count, coil length, winding hand and the angle between the legs. The CAD adjusts the seat height and the catch angle to the spring you bought before anything is printed.
 
 ## 4. Totals
 
@@ -70,12 +87,14 @@ Dropped 2026-11-29: no small-batch spring winder was found, here or online. The 
 | AWG16 teflon, OD 1.8–2.0 mm | 2 m red + 2 m black = **4 m** |
 | Right-angle USB-C to USB-A cable, 3 A | **2** |
 | ~~M2.5 × 4 inserts OD 3.9 / M2 × 5 F-F standoffs~~ | none: both ordered from OnlyScrews 2026-11-29 (standoffs as M2 × 6 F-F hex) |
-| ~~BO-048 torsion spring~~ | none: catalogue spring ordered from MISUMI India 2026-11-29 |
+| BO-048 stock torsion spring (section 3a), OD 7.4–8.0, ID ≥ 5.6, wire 0.9–1.2 | **3–5** |
 | Backup wire (section 2) | only for lines the online order misses |
 
 ## 5. After the trip
 
-Report back so `BOM.csv` and TODO can be updated (HN-007, HN-010, CH-080, BO-037, CH-110):
+Report back so `BOM.csv` and TODO can be updated (HN-007, HN-010, CH-080, BO-037, CH-110, BO-048):
+
+- [ ] Spring: shop, price, quantity; wire, ID, OD, coil count, coil length, winding hand, angle between the legs
 
 - [ ] AWG16: measured OD, strand count, plating, price
 - [ ] USB-C cable: measured plug body length beyond the socket face and the angle direction
