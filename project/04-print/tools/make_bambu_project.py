@@ -14,17 +14,25 @@ Tyres are not here: already in the lab's print queue.
 
 jiyasingh_30nov, Mon 12:00-16:00:
   1  P-B  bearing housings L/R at X-Y hole compensation +0.04 (the 688 seat printed line-to-line on
-          P-A, fit test 2026-11-28); wheel 1: rim + clamp ring at 0.20 mm, 20 % infill
+          P-A, fit test 2026-11-28), plugs x2 at contour +0.04 (same growth as the seat; back on the
+          day bed, builder 2026-11-30, ~3 h 50 m); wheel 1: rim + clamp ring at 0.20 mm, 20 % infill
 
 jiyasingh_30nov_1, Mon 16:30 overnight, collected Tue morning:
   1  P-N  wheel 2 (rim, ring) and hub caps x2 + 1 spare at wheel 1's settings; housings L/R at +0.02
-          and at +0.07, plugs x2 at contour +0.04 (same growth as the seat) and at +0.02 / +0.06 (P-A
-          settings + compensation);
+          and at +0.07, plugs at contour +0.02 / +0.06 (P-A settings + compensation);
           pod lid, tub hatch, keel body, TCRT bezel, wear shoes x2, shims x4 with slow walls;
           shims at 0.10 mm
 
 jiyasingh_1dec, Tue 09:30-17:00:
   1  P-F  frame front + rear modules, 0.20 mm (0.16 would run 7 h 31 m, past the session)
+
+What happened on 2026-11-30: P-B was not printed; P-N ran overnight on the lab's Creality (our 3MF in
+Creality Print, ~7.3 h) without the keel body, bezel, shoes and shims. Replan (builder 2026-11-30):
+
+jiyasingh_1dec, Tue day (unchanged, fits a 220 bed too):  P-F  frame front + rear modules
+jiyasingh_1dec_1, Tue evening, overnight, collected Thu:
+  1  P-W  wheel 1 (rim, ring); housings L/R + plugs x2 at +0.04 (deleted if a P-N pair passed);
+          keel body, bezel, shoes x2, shims x4 (one shoe and two shims spare), laid out within 220 x 220
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -131,10 +139,12 @@ PLUG_006 = {**PLUG, "xy_contour_compensation": "0.06"}
 PARTS_E = [
     (1, "Bearing housing L - CH-051 (hole +0.04)", HL, 180.0, 205.0, 2, HOUSING_004),
     (1, "Bearing housing R - CH-051 (hole +0.04)", HR, 220.0, 205.0, 2, HOUSING_004),
+    (1, "Alignment plug 1 - CH-089 (contour +0.04)", PLUG_STL, 180.0, 165.0, 2, PLUG_004),
+    (1, "Alignment plug 2 - CH-089 (contour +0.04)", PLUG_STL, 220.0, 165.0, 2, PLUG_004),
     (1, "Wheel 1 rim - CH-004", RIM_STL, 60.0, 180.0, 2, RIM_020),
     (1, "Wheel 1 clamp ring - CH-004", RING_STL, 60.0, 90.0, 2, WHEEL_020),
 ]
-PLATE_NAMES_E = {1: "P-B Housings + wheel 1 (PETG)"}
+PLATE_NAMES_E = {1: "P-B Housings + plugs + wheel 1 (PETG)"}
 
 # jiyasingh_30nov_1, P-N: the overnight bed (started 16:30, collected Tuesday morning). No time or
 # material limit (builder 2026-11-28), so spares and alternative values come back here. Slower walls
@@ -160,10 +170,8 @@ PARTS_N = [
     (1, "Bearing housing R - CH-051 (hole +0.02, alt)", HR, 150.0, 225.0, 2, HOUSING_002),
     (1, "Bearing housing L - CH-051 (hole +0.07, alt)", HL, 185.0, 225.0, 2, HOUSING_007),
     (1, "Bearing housing R - CH-051 (hole +0.07, alt)", HR, 220.0, 225.0, 2, HOUSING_007),
-    (1, "Alignment plug 1 - CH-089 (contour +0.04)", PLUG_STL, 105.0, 185.0, 2, PLUG_004),
-    (1, "Alignment plug 2 - CH-089 (contour +0.04)", PLUG_STL, 127.0, 185.0, 2, PLUG_004),
-    (1, "Alignment plug - CH-089 (contour +0.02, alt)", PLUG_STL, 149.0, 185.0, 2, PLUG_002),
-    (1, "Alignment plug - CH-089 (contour +0.06, alt)", PLUG_STL, 171.0, 185.0, 2, PLUG_006),
+    (1, "Alignment plug - CH-089 (contour +0.02, alt)", PLUG_STL, 127.0, 185.0, 2, PLUG_002),
+    (1, "Alignment plug - CH-089 (contour +0.06, alt)", PLUG_STL, 149.0, 185.0, 2, PLUG_006),
     (1, "Pod sensor lid - CH-003", LID_STL, 192.0, 185.0, 2, LID_NIGHT),
     (1, "Battery tub hatch - CH-011", "CH-011_BATTERY_TUB_BOTTOM_HATCH.stl", 125.0, 120.0, 2, NIGHT),
     (1, "Rear keel body - CH-008", "CH-008_REAR_KEEL_FACETED_BODY.stl", 190.0, 140.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
@@ -187,11 +195,35 @@ PARTS_T = [
 ]
 PLATE_NAMES_T = {1: "P-F Frame modules 0.20 mm (PETG)"}
 
+# jiyasingh_1dec_1, P-W: Tuesday evening, overnight, collected Thursday (replan 2026-11-30). Everything
+# still unprinted after Monday: P-B never printed and P-N ran on a Creality without the keel set.
+# Laid out inside 220 x 220 so the same file also works on the lab's Creality (via Creality Print).
+# Housings and plugs at +0.04 (A1-tuned, P-B's values): deleted before slicing if a P-N pair passed.
+PARTS_W = [
+    (1, "Wheel 1 rim - CH-004", RIM_STL, 50.0, 165.0, 2, RIM_020),
+    (1, "Wheel 1 clamp ring - CH-004", RING_STL, 50.0, 75.0, 2, WHEEL_020),
+    (1, "Bearing housing L - CH-051 (hole +0.04)", HL, 120.0, 190.0, 2, HOUSING_004),
+    (1, "Bearing housing R - CH-051 (hole +0.04)", HR, 160.0, 190.0, 2, HOUSING_004),
+    (1, "Alignment plug 1 - CH-089 (contour +0.04)", PLUG_STL, 120.0, 155.0, 2, PLUG_004),
+    (1, "Alignment plug 2 - CH-089 (contour +0.04)", PLUG_STL, 160.0, 155.0, 2, PLUG_004),
+    (1, "Rear keel body - CH-008", "CH-008_REAR_KEEL_FACETED_BODY.stl", 140.0, 118.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
+    (1, "TCRT bezel - CH-010", BEZEL, 195.0, 118.0, 2, NIGHT_SUP),
+    (1, "Keel wear shoe 1 - CH-009", SHOE, 198.0, 190.0, 2, NIGHT),
+    (1, "Keel wear shoe 2 - CH-009 (spare)", SHOE, 198.0, 160.0, 2, NIGHT),
+    (1, "TCRT shim 1 - CH-068", SHIM_STL, 115.0, 60.0, 2, SHIM),
+    (1, "TCRT shim 2 - CH-068", SHIM_STL, 140.0, 60.0, 2, SHIM),
+    (1, "TCRT shim 3 - CH-068 (spare)", SHIM_STL, 165.0, 60.0, 2, SHIM),
+    (1, "TCRT shim 4 - CH-068 (spare)", SHIM_STL, 190.0, 60.0, 2, SHIM),
+]
+PLATE_NAMES_W = {1: "P-W Overnight: wheel 1, keel set, housings +0.04 (PETG)"}
+SMALL_BED = 220.0  # lab Creality
+
 VISITS = {  # name -> (parts, plate names)
     "m4k4-d": (PARTS, PLATE_NAMES),
-    "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),
+    "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),  # not printed (2026-11-30); parts moved to P-W
     "jiyasingh_30nov_1": (PARTS_N, PLATE_NAMES_N),
     "jiyasingh_1dec": (PARTS_T, PLATE_NAMES_T),
+    "jiyasingh_1dec_1": (PARTS_W, PLATE_NAMES_W),
 }
 
 
