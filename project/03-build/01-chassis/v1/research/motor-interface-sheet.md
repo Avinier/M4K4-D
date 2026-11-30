@@ -20,7 +20,7 @@ Take the **output faceplate** as Y = 0, with + toward the shaft tip. The **flat*
 | ★F6 | Pilot (bushing boss) diameter | 7.0 | | | |
 | ★F7 | Pilot height above faceplate | 2.5 | | | |
 | F8 | Faceplate diameter / square size | Ø25 | | | |
-| F9 | Face flatness: any raised rim, rivet heads or screw heads proud of the face? | none | | | Anything proud stops the face bearing flat on the plate |
+| F9 | Face flatness: any raised rim, rivet heads or screw heads proud of the face? | none | flush (2026-11-28) | | Anything proud stops the face bearing flat on the plate. **2026-11-25:** the builder's vendor drawing shows two cross-head gearbox screws on the face, above and below the shaft (90° from the M3 holes). The motor carrier's plate is solid and flat there, with no relief. If they stand proud, add two ~Ø6 × 1 mm pockets in the plate's motor face (droid edit in final/v1) and re-export both carriers. **2026-11-28: builder checked, the heads are flush (face flat). No pockets needed** |
 
 ## Output shaft
 
@@ -42,7 +42,7 @@ Take the **output faceplate** as Y = 0, with + toward the shaft tip. The **flat*
 | B3 | Can diameter | 24.4 | | | |
 | B4 | Faceplate to encoder board rear face | 61.0 | | | |
 | B5 | Faceplate to rear of mated plug / cable exit | ~65 | | | Include the plug in the mated state |
-| B6 | Connector position: angle from the flat datum, and radial reach | rearward, 6-pin | | | Photo. Also its angle from the face holes: it sets how the motor is clocked ([axle-stack.md §7](axle-stack.md#7-motor-assumptions-and-where-they-live), D-072) |
+| B6 | Connector position, pin count: angle from the flat datum, and radial reach | rearward, 6-pin (the 2026-11-25 vendor drawing numbers the pins 1–5: count them) | | | Photo. Also its angle from the face holes: it sets how the motor is clocked ([axle-stack.md §7](axle-stack.md#7-motor-assumptions-and-where-they-live), D-072) |
 | B7 | Lead length and wire gauge | — | | | |
 | B8 | Mass with the supplied lead | 110 g | | | Scale reading |
 
