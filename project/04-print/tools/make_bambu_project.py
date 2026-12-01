@@ -31,8 +31,9 @@ Creality Print, ~7.3 h) without the keel body, bezel, shoes and shims. Replan (b
 
 jiyasingh_1dec, Tue day (unchanged, fits a 220 bed too):  P-F  frame front + rear modules
 jiyasingh_1dec_1, Tue evening, overnight, collected Thu:
-  1  P-W  wheel 1 (rim, ring); housings L/R + plugs x2 at +0.04 (deleted if a P-N pair passed);
-          keel body, bezel, shoes x2, shims x4 (one shoe and two shims spare), laid out within 220 x 220
+  1  P-W  wheel 1 (rim, ring), hub caps x2; housings L/R with the seat drawn at Ø16.3 + plugs x2 at Ø16.26
+          (no P-N pair fitted, 2026-12-01; no compensation);
+          keel body, bezel, shoe, shims x2 (no spares, builder 2026-12-01), laid out within 220 x 220
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -198,24 +199,28 @@ PLATE_NAMES_T = {1: "P-F Frame modules 0.20 mm (PETG)"}
 # jiyasingh_1dec_1, P-W: Tuesday evening, overnight, collected Thursday (replan 2026-11-30). Everything
 # still unprinted after Monday: P-B never printed and P-N ran on a Creality without the keel set.
 # Laid out inside 220 x 220 so the same file also works on the lab's Creality (via Creality Print).
-# Housings and plugs at +0.04 (A1-tuned, P-B's values): deleted before slicing if a P-N pair passed.
+# Housings and plugs (2026-12-01, builder): no P-N pair fitted (bearing reads 15.9, seats 15.6-15.9), so
+# the seat itself is drawn 0.3 mm bigger (Ø16.3) and the plug body with it (Ø16.26), no compensation;
+# STLs from final/v1/cad/export_axle_fit_stl.py. Sanded if still tight.
+HL_FIT, HR_FIT = "CH-051_AXLE_BEARING_HOUSING_L_SEAT16.3.stl", "CH-051_AXLE_BEARING_HOUSING_R_SEAT16.3.stl"
+PLUG_FIT = "CH-089_AXLE_ALIGNMENT_PLUG_BODY16.26.stl"
 PARTS_W = [
     (1, "Wheel 1 rim - CH-004", RIM_STL, 50.0, 165.0, 2, RIM_020),
     (1, "Wheel 1 clamp ring - CH-004", RING_STL, 50.0, 75.0, 2, WHEEL_020),
-    (1, "Bearing housing L - CH-051 (hole +0.04)", HL, 120.0, 190.0, 2, HOUSING_004),
-    (1, "Bearing housing R - CH-051 (hole +0.04)", HR, 160.0, 190.0, 2, HOUSING_004),
-    (1, "Alignment plug 1 - CH-089 (contour +0.04)", PLUG_STL, 120.0, 155.0, 2, PLUG_004),
-    (1, "Alignment plug 2 - CH-089 (contour +0.04)", PLUG_STL, 160.0, 155.0, 2, PLUG_004),
+    (1, "Bearing housing L - CH-051 (seat 16.3)", HL_FIT, 120.0, 190.0, 2, PETG),
+    (1, "Bearing housing R - CH-051 (seat 16.3)", HR_FIT, 160.0, 190.0, 2, PETG),
+    (1, "Alignment plug 1 - CH-089 (body 16.26)", PLUG_FIT, 120.0, 155.0, 2, PLUG),
+    (1, "Alignment plug 2 - CH-089 (body 16.26)", PLUG_FIT, 160.0, 155.0, 2, PLUG),
+    # hub caps: not printed on P-N after all (builder, 2026-12-01)
+    (1, "Hub cap 1 - CH-058", CAP_STL, 112.0, 25.0, 2, WHEEL_020),
+    (1, "Hub cap 2 - CH-058", CAP_STL, 150.0, 25.0, 2, WHEEL_020),
     (1, "Rear keel body - CH-008", "CH-008_REAR_KEEL_FACETED_BODY.stl", 140.0, 118.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
     (1, "TCRT bezel - CH-010", BEZEL, 195.0, 118.0, 2, NIGHT_SUP),
     (1, "Keel wear shoe 1 - CH-009", SHOE, 198.0, 190.0, 2, NIGHT),
-    (1, "Keel wear shoe 2 - CH-009 (spare)", SHOE, 198.0, 160.0, 2, NIGHT),
     (1, "TCRT shim 1 - CH-068", SHIM_STL, 115.0, 60.0, 2, SHIM),
     (1, "TCRT shim 2 - CH-068", SHIM_STL, 140.0, 60.0, 2, SHIM),
-    (1, "TCRT shim 3 - CH-068 (spare)", SHIM_STL, 165.0, 60.0, 2, SHIM),
-    (1, "TCRT shim 4 - CH-068 (spare)", SHIM_STL, 190.0, 60.0, 2, SHIM),
 ]
-PLATE_NAMES_W = {1: "P-W Overnight: wheel 1, keel set, housings +0.04 (PETG)"}
+PLATE_NAMES_W = {1: "P-W Overnight: wheel 1, keel set, housings seat 16.3 (PETG)"}
 SMALL_BED = 220.0  # lab Creality
 
 VISITS = {  # name -> (parts, plate names)
