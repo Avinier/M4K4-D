@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Creality copy of a visit project, keeping every per-part setting.
 
-    python3 make_creality_project.py jiyasingh_1dec_1
+    python3 make_creality_project.py jiyasingh_2dec
 
 Reads 01-chassis/slicer/<name>.3mf (built by make_bambu_project.py) and writes
 <name>_creality.3mf: the same parts, layout and per-part settings, with the printer, process and
@@ -89,7 +89,7 @@ def check(path: Path) -> None:
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["jiyasingh_1dec", "jiyasingh_1dec_1"]:
+    for name in sys.argv[1:] or ["jiyasingh_1dec", "jiyasingh_2dec"]:
         out = convert(name)
         print("wrote", out)
         check(out)

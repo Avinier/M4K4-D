@@ -17,7 +17,7 @@ gap review (D-071). The frame has its own page, [frame/](frame/README.md): parts
 assembly, service and the 2026-10-30/31 gap review (D-075 to D-078). The combined
 [nose](nose/README.md) and [keel](keel/README.md) review covers J07–J10 (D-079 to D-081).
 
-> **Second lab visit 2026-11-30 to 2026-12-03**, replanned on the evening of 2026-11-30: Monday's day bed (P-B) was not printed, and the overnight bed P-N ran on the lab's Creality without the keel parts (wheel 2, hub caps, housings and plugs at alternative values, pod lid, hatch). Tuesday: P-F (frame modules) by day, then P-W overnight (wheel 1, keel set, housings with the seat drawn at Ø16.3 and plugs at Ø16.26), collected Thursday. Every chassis print except the IMU adapter, tub-bay plate and nose cap: [visit-2026-11-30.md](visit-2026-11-30.md).
+> **Second lab visit 2026-11-30 to 2026-12-03**, replanned on the evening of 2026-11-30: Monday's day bed (P-B) was not printed, and the overnight bed P-N ran on the lab's Creality (wheel 2, housings and plugs at alternative values, keel body, hatch; bezel, shoes, shims, hub caps and pod lid not printed). Tuesday: P-F (frame modules) by day, then P-W overnight (wheel 1, hub caps, pod lid, bezel, shoe, shims, housings with the seat drawn at Ø16.3 and plugs at Ø16.26), collected Thursday. Every chassis print except the IMU adapter, tub-bay plate and nose cap: [visit-2026-11-30.md](visit-2026-11-30.md).
 
 > **First lab visit 2026-11-26** (moved from the 25th: printers not free). Both tyres (lab TPU, A1), plus one PETG plate: motor carriers, bearing housings, pod seat and two alignment plugs, with bearing, motor and caster fit tests. Frame modules wait for a later visit. Plan, settings and result table: [visit-2026-11-26.md](visit-2026-11-26.md).
 

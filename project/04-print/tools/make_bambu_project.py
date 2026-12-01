@@ -30,10 +30,10 @@ What happened on 2026-11-30: P-B was not printed; P-N ran overnight on the lab's
 Creality Print, ~7.3 h) without the keel body, bezel, shoes and shims. Replan (builder 2026-11-30):
 
 jiyasingh_1dec, Tue day (unchanged, fits a 220 bed too):  P-F  frame front + rear modules
-jiyasingh_1dec_1, Tue evening, overnight, collected Thu:
-  1  P-W  wheel 1 (rim, ring), hub caps x2; housings L/R with the seat drawn at Ø16.3 + plugs x2 at Ø16.26
+jiyasingh_2dec, Wed 2 Dec (the frames took Tuesday night):
+  1  P-W  wheel 1 (rim, ring), hub caps x2, pod lid; housings L/R with the seat drawn at Ø16.3 + plugs x2 at Ø16.26
           (no P-N pair fitted, 2026-12-01; no compensation);
-          keel body, bezel, shoe, shims x2 (no spares, builder 2026-12-01), laid out within 220 x 220
+          bezel, shoe, shims x2 (keel body printed on P-N; no spares, builder 2026-12-01), laid out within 220 x 220
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -196,7 +196,7 @@ PARTS_T = [
 ]
 PLATE_NAMES_T = {1: "P-F Frame modules 0.20 mm (PETG)"}
 
-# jiyasingh_1dec_1, P-W: Tuesday evening, overnight, collected Thursday (replan 2026-11-30). Everything
+# jiyasingh_2dec, P-W: Wednesday 2 Dec (replan 2026-11-30; the frames printed Tuesday night). Everything
 # still unprinted after Monday: P-B never printed and P-N ran on a Creality without the keel set.
 # Laid out inside 220 x 220 so the same file also works on the lab's Creality (via Creality Print).
 # Housings and plugs (2026-12-01, builder): no P-N pair fitted (bearing reads 15.9, seats 15.6-15.9), so
@@ -206,21 +206,22 @@ HL_FIT, HR_FIT = "CH-051_AXLE_BEARING_HOUSING_L_SEAT16.3.stl", "CH-051_AXLE_BEAR
 PLUG_FIT = "CH-089_AXLE_ALIGNMENT_PLUG_BODY16.26.stl"
 PARTS_W = [
     (1, "Wheel 1 rim - CH-004", RIM_STL, 50.0, 165.0, 2, RIM_020),
-    (1, "Wheel 1 clamp ring - CH-004", RING_STL, 50.0, 75.0, 2, WHEEL_020),
-    (1, "Bearing housing L - CH-051 (seat 16.3)", HL_FIT, 120.0, 190.0, 2, PETG),
-    (1, "Bearing housing R - CH-051 (seat 16.3)", HR_FIT, 160.0, 190.0, 2, PETG),
-    (1, "Alignment plug 1 - CH-089 (body 16.26)", PLUG_FIT, 120.0, 155.0, 2, PLUG),
-    (1, "Alignment plug 2 - CH-089 (body 16.26)", PLUG_FIT, 160.0, 155.0, 2, PLUG),
+    (1, "Wheel 1 clamp ring - CH-004", RING_STL, 50.0, 67.0, 2, WHEEL_020),
+    (1, "Bearing housing L - CH-051 (seat 16.3)", HL_FIT, 122.0, 172.0, 2, PETG),
+    (1, "Bearing housing R - CH-051 (seat 16.3)", HR_FIT, 160.0, 172.0, 2, PETG),
+    (1, "Alignment plug 1 - CH-089 (body 16.26)", PLUG_FIT, 122.0, 132.0, 2, PLUG),
+    (1, "Alignment plug 2 - CH-089 (body 16.26)", PLUG_FIT, 160.0, 132.0, 2, PLUG),
     # hub caps: not printed on P-N after all (builder, 2026-12-01)
-    (1, "Hub cap 1 - CH-058", CAP_STL, 112.0, 25.0, 2, WHEEL_020),
-    (1, "Hub cap 2 - CH-058", CAP_STL, 150.0, 25.0, 2, WHEEL_020),
-    (1, "Rear keel body - CH-008", "CH-008_REAR_KEEL_FACETED_BODY.stl", 140.0, 118.0, 2, {**NIGHT_SUP, **NIGHT_BRIM}),
-    (1, "TCRT bezel - CH-010", BEZEL, 195.0, 118.0, 2, NIGHT_SUP),
-    (1, "Keel wear shoe 1 - CH-009", SHOE, 198.0, 190.0, 2, NIGHT),
-    (1, "TCRT shim 1 - CH-068", SHIM_STL, 115.0, 60.0, 2, SHIM),
-    (1, "TCRT shim 2 - CH-068", SHIM_STL, 140.0, 60.0, 2, SHIM),
+    (1, "Hub cap 1 - CH-058", CAP_STL, 122.0, 97.0, 2, WHEEL_020),
+    (1, "Hub cap 2 - CH-058", CAP_STL, 160.0, 97.0, 2, WHEEL_020),
+    # pod lid: not printed on P-N; keel body was (builder, 2026-12-01)
+    (1, "Pod sensor lid - CH-003", LID_STL, 198.0, 172.0, 2, LID_NIGHT),
+    (1, "TCRT bezel - CH-010", BEZEL, 198.0, 132.0, 2, NIGHT_SUP),
+    (1, "Keel wear shoe 1 - CH-009", SHOE, 198.0, 97.0, 2, NIGHT),
+    (1, "TCRT shim 1 - CH-068", SHIM_STL, 122.0, 60.0, 2, SHIM),
+    (1, "TCRT shim 2 - CH-068", SHIM_STL, 160.0, 60.0, 2, SHIM),
 ]
-PLATE_NAMES_W = {1: "P-W Overnight: wheel 1, keel set, housings seat 16.3 (PETG)"}
+PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits (PETG)"}
 SMALL_BED = 220.0  # lab Creality
 
 VISITS = {  # name -> (parts, plate names)
@@ -228,7 +229,7 @@ VISITS = {  # name -> (parts, plate names)
     "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),  # not printed (2026-11-30); parts moved to P-W
     "jiyasingh_30nov_1": (PARTS_N, PLATE_NAMES_N),
     "jiyasingh_1dec": (PARTS_T, PLATE_NAMES_T),
-    "jiyasingh_1dec_1": (PARTS_W, PLATE_NAMES_W),
+    "jiyasingh_2dec": (PARTS_W, PLATE_NAMES_W),
 }
 
 
