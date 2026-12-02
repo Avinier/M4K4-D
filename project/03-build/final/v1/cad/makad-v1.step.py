@@ -912,18 +912,27 @@ AMP = dict(
 HUB = dict(board=(18.5, 22.0, 1.6), at=(40.0, 100.5), boss=(2.5, 1.5), parts=5.0, screw=4.0,
            holes=((2.5, 11.0), (16.0, 11.0)))              # local (y, z) of the two drilled holes
 
-# IMU (M7): Adafruit #4438 LSM6DSOX (Adafruit EAGLE board: 25.4 x 17.78, two Ø2.5 holes 20.32
-# apart on one long edge, SH4 STEMMA connectors on the short edges) on a printed adapter screwed to
-# the deck at the existing J15A M2 pilots (22, +-7.5). Long axis along Y; the chip lands 0.1 mm
-# from PCB-07's, and the board stays behind the tub-bay plate (X 30) so either can go on first.
+# IMU (M7, D-126): MPU-6050 breakout, variant not identified (GY-521 or SparkFun style), on a printed
+# pedestal screwed to the deck at the existing J15A M2 pilots (22, +-7.5) (2026-12-02, builder: hold it
+# by its edges, not its holes). The base keeps to the old adapter's footprint: the D-106 harness runs
+# (W03 crossing at X <= 12, motor leads at |Y| >= 13.5, up to Z 62.5) and the tub-bay plate (X 30) box it
+# in. No walls: the board sits on VHB foam on a raised island with its underside at Z 63, so any board
+# up to 18 x 26 mm can overhang those runs. A moat round the island takes solder tails and the two J15A
+# screw heads. One 2.5 mm cable tie runs along Y over the board, down slots past its ends and under the
+# base in a groove on its bed face (thread it before screwing the pedestal down). The board drawn is a
+# nominal GY-521 (16 x 21, UNMEASURED) centred where PCB-07's chip was, 8-pin row on its +X long edge,
+# wires soldered from the top.
 IMU = dict(
-    adapter=(12.0, 29.5, -13.0, 13.0, 56.0, 58.0),
-    board=(25.4, 17.78, 1.6), board_x1=29.78, boss=(2.5, 2.0),
-    holes_v=15.24, holes_u=(2.54, 22.86), chip=(12.7, 8.89, 2.5, 3.0, 0.86),
-    sh4=(6.0, 4.25, 2.95),                                 # JST SH 4P side entry: width, depth, height (E)
+    base=(12.3, 29.5, -13.0, 13.0, 56.0, 58.4),           # block on the deck; top = moat floor
+    island=(13.8, 19.8, -9.0, 9.0, 62.0),                  # foam pad seat, clear of the J15A heads
+    foam=1.0, max_board=(18.0, 26.0), board_c=(21.0, 0.0), # VHB pad; largest board allowed (X, Y); centre
+    board=(16.0, 21.0, 1.6), chip=(4.0, 4.0, 0.9),         # nominal GY-521 envelope (X, Y, t), QFN
+    header=(2.54, 20.32, 2.5),                             # 8-pin row, wires soldered from the top (E)
+    tie=dict(x=16.8, width=3.2, depth=1.3, band=(2.5, 1.1), head=(4.5, 4.0, 3.5),
+             slot_y=(11.2, 12.4)),                         # groove/slot X width, groove depth, |Y| of the slots
     j15a=((22.0, 7.5), (22.0, -7.5)), j15a_screw=6.0,
 )
-IMU_BOARD_Z = IMU["adapter"][5] + IMU["boss"][1]           # Z 60.0
+IMU_BOARD_Z = IMU["island"][4] + IMU["foam"]                # board underside, Z 63.0
 
 # PCB-08 (D-093): the W23a/W23b sideband headers J8-3 and J8-5 go; the yaw servo plug moves here
 # from PCB-03 J3-5: a Feetech 5264-3P (2.5 mm) top-entry header where J8-3 was, mated plug above.
@@ -1455,46 +1464,54 @@ def amp_parts():
 
 
 def imu_adapter():
-    """The printed LSM6DSOX adapter on the J15A pilots, with its two board bosses."""
-    m = IMU
-    shape = _blk(*m["adapter"])
-    top = m["adapter"][5]
-    x1 = m["board_x1"]
-    bw = m["board"][0]
-    hx = x1 - m["holes_v"]
-    for u in m["holes_u"]:
-        y = u - bw / 2.0
-        shape = shape + _z_cyl(m["boss"][0], top - 0.01, top + m["boss"][1], hx, y)
-        shape = shape - _z_cyl(0.8, m["adapter"][4] + 0.2, top + m["boss"][1] + 0.1, hx, y)
+    """The printed MPU-6050 pedestal on the J15A pilots."""
+    m, t = IMU, IMU["tie"]
+    z0, floor = m["base"][4], m["base"][5]
+    shape = _blk(*m["base"])
+    ix0, ix1, iy0, iy1, itop = m["island"]
+    shape = shape + _blk(ix0, ix1, iy0, iy1, floor - 0.01, itop)
+    hx0, hx1 = t["x"] - t["width"] / 2, t["x"] + t["width"] / 2
+    sy0, sy1 = t["slot_y"]
+    shape = shape - _blk(hx0, hx1, -sy1, sy1, z0 - 0.1, z0 + t["depth"])       # tie groove, bed face
+    for sg in (-1, 1):
+        ya, yb = sorted((sg * sy0, sg * sy1))
+        shape = shape - _blk(hx0, hx1, ya, yb, z0 - 0.1, floor + 0.1)          # tie slots past the board ends
     for x, y in m["j15a"]:
-        shape = shape - _z_cyl(1.1, m["adapter"][4] - 0.1, top + 0.1, x, y)
-    return _tag(shape, "IMU_ADAPTER_LSM6DSOX", "#4F575B")
+        shape = shape - _z_cyl(1.1, z0 - 0.1, floor + 0.1, x, y)
+    return _tag(shape, "IMU_ADAPTER_MPU6050_CRADLE", "#4F575B")
 
 
 def imu_parts():
-    """M7: the LSM6DSOX board, chip, two SH4 connectors, two board screws, two J15A screws."""
-    m = IMU
-    bw, bv, bt = m["board"]
-    x1, z = m["board_x1"], IMU_BOARD_Z
-    hx = x1 - m["holes_v"]
-    board = _blk(x1 - bv, x1, -bw / 2, bw / 2, z, z + bt)
-    for u in m["holes_u"]:
-        board = board - _z_cyl(1.25, z - 0.1, z + bt + 0.1, hx, u - bw / 2)
-    cu, cv, cw, cl, ch = m["chip"]
-    chip = _blk(x1 - cv - cl / 2, x1 - cv + cl / 2, cu - bw / 2 - cw / 2, cu - bw / 2 + cw / 2, z + bt, z + bt + ch)
-    parts = [_tag(board, "M7_ADAFRUIT_4438_LSM6DSOX_BOARD", "#1D3F8A"), _tag(chip, "M7_LSM6DSOX_LGA14", "#202020")]
-    sw, sd, sh = m["sh4"]
-    for k, sy in enumerate((-1, 1), start=1):
-        ya, yb = sorted((sy * bw / 2, sy * (bw / 2 - sd)))
-        parts.append(_tag(_blk(x1 - 8.89 - sw / 2, x1 - 8.89 + sw / 2, ya, yb, z + bt, z + bt + sh), f"M7_STEMMA_QT_SH4_{k}", "#F4F1E6"))
+    """M7: nominal MPU-6050 board, chip, pin row, VHB pad, cable tie, two J15A screws."""
+    m, t = IMU, IMU["tie"]
+    cx, cy = m["board_c"]
+    bx, by, bt = m["board"]
+    z = IMU_BOARD_Z
     top = z + bt
-    for k, u in enumerate(m["holes_u"], start=1):
-        y = u - bw / 2
-        screw = _z_cyl(M2_HEAD[0], top, top + M2_HEAD[1], hx, y) + _z_cyl(0.75, top - 5.0, top, hx, y)
-        parts.append(_tag(screw, f"M7_M2X5_THREAD_FORMING_SCREW_{k}", _body.STEEL))
-    at = m["adapter"][5]
+    parts = [_tag(_blk(cx - bx / 2, cx + bx / 2, cy - by / 2, cy + by / 2, z, top), "M7_MPU6050_BREAKOUT_BOARD_UNMEASURED", "#1D3F8A")]
+    qx, qy, qh = m["chip"]
+    parts.append(_tag(_blk(cx - qx / 2, cx + qx / 2, cy - qy / 2, cy + qy / 2, top, top + qh), "M7_MPU6050_QFN24", "#202020"))
+    hw, hl, hh = m["header"]
+    hx = cx + bx / 2 - 1.27
+    parts.append(_tag(_blk(hx - hw / 2, hx + hw / 2, cy - hl / 2, cy + hl / 2, top, top + hh), "M7_MPU6050_8P_ROW_WIRED_ENVELOPE", "#F4F1E6"))
+    ix0, ix1, iy0, iy1, itop = m["island"]
+    parts.append(_tag(_blk(ix0, ix1, iy0, iy1, itop, z), "M7_VHB_FOAM_PAD", "#E8E8E8"))
+    bw, bth = t["band"]
+    tx0, tx1 = t["x"] - bw / 2, t["x"] + bw / 2
+    sy0 = t["slot_y"][0]
+    ya = sy0 + 0.1                                                           # leg, inside the slot
+    z0 = m["base"][4]
+    tie = _blk(tx0, tx1, -(ya + bth), ya + bth, top, top + bth)               # over the board
+    for sg in (-1, 1):
+        y0, y1 = sorted((sg * ya, sg * (ya + bth)))
+        tie = tie + _blk(tx0, tx1, y0, y1, z0 + 0.1, top + bth)              # down past the board end
+    tie = tie + _blk(tx0, tx1, -(ya + bth), ya + bth, z0 + 0.1, z0 + 0.1 + bth)  # under the base
+    ex, ey, eh = t["head"]
+    tie = tie + _blk(t["x"] - ex / 2, t["x"] + ex / 2, -ya - bth, -ya - bth + ey, top + bth, top + bth + eh)
+    parts.append(_tag(tie, "M7_CABLE_TIE_2P5", "#F4F1E6"))
+    floor = m["base"][5]
     for k, (x, y) in enumerate(m["j15a"], start=1):
-        screw = _z_cyl(M2_HEAD[0], at, at + M2_HEAD[1], x, y) + _z_cyl(0.75, at - m["j15a_screw"], at, x, y)
+        screw = _z_cyl(M2_HEAD[0], floor, floor + M2_HEAD[1], x, y) + _z_cyl(0.75, floor - m["j15a_screw"], floor, x, y)
         parts.append(_tag(screw, f"M7_J15A_M2X6_THREAD_FORMING_SCREW_{k}", _body.STEEL))
     return parts
 
@@ -1629,7 +1646,7 @@ def bought_modules():
         ("M4 Pi 5 V, Pololu S13V30F5", m4),
         ("M5 shared 5 V, Pololu S13V30F5", m5),
         ("M6 INA226 monitor (unmeasured)", ina),
-        ("M7 IMU, Adafruit #4438 LSM6DSOX", imu_parts()),
+        ("M7 IMU, MPU-6050 breakout (unmeasured)", imu_parts()),
         ("M8 amplifier, MAX98357A breakout (unmeasured)", amp),
         ("M9 microphones, INMP441 x4 (unmeasured)", mics),
         ("M12 charge and balance ports, charge splice", [*port_parts(), *splice]),

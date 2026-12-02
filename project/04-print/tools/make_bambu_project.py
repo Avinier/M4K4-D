@@ -35,6 +35,7 @@ jiyasingh_2dec, Wed 2 Dec (the frames took Tuesday night):
           (no P-N pair fitted, 2026-12-01; no compensation);
           bezel, shoe, shims x2 (keel body printed on P-N; no spares, builder 2026-12-01), laid out within 220 x 220
           + tub-bay plate CH-106 (added 2026-12-02, card pockets for an assumed 4.0 mm BMS)
+          + IMU pedestal CH-107 for the MPU-6050 (added 2026-12-02)
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -224,8 +225,10 @@ PARTS_W = [
     (1, "TCRT shim 2 - CH-068", SHIM_STL, 198.0, 48.0, 2, SHIM),
     # tub-bay plate added 2026-12-02 (builder): card pockets drawn for an assumed 4.0 mm BMS
     (1, "Tub-bay plate - CH-106", "CH-106_TUB_BAY_MODULE_PLATE.stl", 141.0, 37.0, 2, PETG),
+    # IMU pedestal added 2026-12-02 (builder): MPU-6050, any board up to 18 x 26, foam tape + one tie
+    (1, "IMU pedestal - CH-107 (MPU-6050)", "CH-107_IMU_ADAPTER_MPU6050_CRADLE.stl", 199.0, 20.0, 2, PETG),
 ]
-PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits, tub plate (PETG)"}
+PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits, tub plate, IMU pedestal (PETG)"}
 SMALL_BED = 220.0  # lab Creality
 
 VISITS = {  # name -> (parts, plate names)

@@ -27,17 +27,17 @@ def parts(entry):
     top = tb["plate"][5]
     tub_holes = [("fix", x, y, tb["plate"][4], top) for x, y in (*tb["fix_rear"], *tb["fix_front"])]
     tub_pilots = [("pilot", x, y, top + tb["boss"][1] - tb["pilot"][1] + 0.2, top + tb["boss"][1] - 0.2) for x, y in entry.tub_bosses()]
-    itop = imu["adapter"][5]
-    hx = imu["board_x1"] - imu["holes_v"]
-    imu_holes = [("j15a", x, y, imu["adapter"][4], itop) for x, y in imu["j15a"]]
-    imu_pilots = [("pilot", hx, u - imu["board"][0] / 2.0, imu["adapter"][4] + 0.4, itop + imu["boss"][1] - 0.2) for u in imu["holes_u"]]
+    z0, floor = imu["base"][4], imu["base"][5]
+    imu_holes = [("j15a", x, y, z0, floor) for x, y in imu["j15a"]]
+    sy = sum(imu["tie"]["slot_y"]) / 2.0
+    imu_pilots = [("tie_slot", imu["tie"]["x"], s * sy, z0, floor) for s in (-1, 1)]
     # Rear plate: the M3 screw holes run along X; after the -90 deg turn about Y they are vertical.
     rear_holes = [("m3", y, z, rb["plate"][0], rb["arm_x"][1]) for y, z in rb["screw_yz"]]
     return [
         dict(bom="CH-106", label="TUB_BAY_MODULE_PLATE", folder="01-chassis", turn=None, bed="-Z",
              holes=tub_holes + tub_pilots, material="PETG deep slate", lugs=entry.D106["plate_lugs"], z_lug=top,
              note="D-095 print, D-106 tie lugs; exported 2026-11-13"),
-        dict(bom="CH-107", label="IMU_ADAPTER_LSM6DSOX", folder="01-chassis", turn=None, bed="-Z",
+        dict(bom="CH-107", label="IMU_ADAPTER_MPU6050_CRADLE", folder="01-chassis", turn=None, bed="-Z",
              holes=imu_holes + imu_pilots, material="PETG deep slate"),
         dict(bom="CH-108", label="REAR_BAY_MODULE_PLATE", folder="02-body", turn=-90.0, bed="-X",
              holes=rear_holes, material="PETG deep slate"),

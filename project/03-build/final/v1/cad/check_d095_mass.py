@@ -36,7 +36,7 @@ MODULE_MASS = {
     "M4_POLOLU_4082": (3.5, "D Pololu #4082 specs"),
     "M5_POLOLU_4082": (3.5, "D Pololu #4082 specs"),
     "M6_INA226_R010_BOARD": (3.0, "E INA226 board with 2512 shunt, unweighed"),
-    "M7_ADAFRUIT_4438_LSM6DSOX_BOARD": (2.0, "E Adafruit #4438 class breakout"),
+    "M7_MPU6050_BREAKOUT_BOARD_UNMEASURED": (2.0, "E GY-521 class MPU-6050 breakout"),
     "M8_MAX98357A_BOARD": (3.0, "E #3006-class breakout with screw terminal"),
     "M9_INMP441_FRONT_L_BOARD": (1.0, "E INMP441 module"),
     "M9_INMP441_FRONT_R_BOARD": (1.0, "E INMP441 module"),
@@ -50,7 +50,7 @@ MODULE_MASS = {
 }
 # Leads with no solid: (mass g, centroid, evidence)
 EXTRA = {"BALANCE_LEAD_3XAWG24": (4.3, None, "E 3 x AWG24 x 0.55 m at 2.6 g/m, at the lead reserves' centroid")}
-PRINTS = ("TUB_BAY_MODULE_PLATE", "REAR_BAY_MODULE_PLATE", "IMU_ADAPTER_LSM6DSOX")
+PRINTS = ("TUB_BAY_MODULE_PLATE", "REAR_BAY_MODULE_PLATE", "IMU_ADAPTER_MPU6050_CRADLE")
 # The last commit before D-095. Pinned: HEAD stopped being "before" once D-095 was committed.
 BASELINE = "a6affd42"
 EDITED = {"BODY_FRAME_MAIN_PRINT": PETG_BODY, "BODY_SHELL": PETG_BODY, "REAR_SERVICE_PANEL_OCTAGONAL": PETG_BODY,

@@ -4740,7 +4740,17 @@ The key load settled the choice. The spring sits on the hub collar under the spr
 - Identify the module. Record VDD and VLOGIC at the chip (VDD 2.375–3.46 V, VLOGIC ≤ VDD) and where its pull-ups go. No pull-ups to 5 V. Fit 4.7 kΩ pull-ups at the module only if it has none.
 - N10 becomes an I2C test at the C3 through the real W29 length and the 33 Ω resistors: idle and low levels, rise time ≤ 1 µs at 100 kHz, WHO_AM_I = 0x68 after repeated cold boots, changing accel/gyro samples, INT if used.
 - PCB-10 stays quote-only in the D-064 batch until N10 passes.
-- CH-107 stays unprinted and J15A/W29 CAD stay as drawn for the LSM6DSOX until the breakout is measured. Firmware (FW-B4) still to update.
+- CH-107 stays unprinted and J15A/W29 CAD stay as drawn for the LSM6DSOX until the breakout is measured. Firmware (FW-B4) still to update. (CH-107 superseded by the amendment below.)
+
+**Amended 2026-12-02: CH-107 redrawn for the MPU-6050 (builder: hold the board by its edges, print it today on `jiyasingh_2dec`).** The breakout's variant is still unknown, so nothing depends on its holes. Even GY-521 listings disagree on the hole spacing.
+- **First try:** a walled pocket for any board up to 26 × 18 mm. It hit the D-106 runs: `check_d106_harness` 129/134 and `check_chassis_harness` 93/96. The W03 crossing (X ≤ 12), the motor leads (|Y| ≥ 13.5, up to Z 62.5) and the tub-bay plate (X 30) box in the old adapter's footprint.
+- **As built:** a wall-free **pedestal** within X 12.3–29.5, |Y| ≤ 13 (`IMU` in `makad-v1.step.py`, label `IMU_ADAPTER_MPU6050_CRADLE`). It has a 2.4 mm base, a moat at Z 58.4 and an island X 13.8–19.8, |Y| ≤ 9, up to Z 62.0. On it, 1 mm VHB foam puts the board's underside at Z 63.0, so any board up to **18 × 26 mm** can overhang the harness runs.
+- **J15A screws:** the two M2 × 6 screws seat in the moat, with 3.6 mm engagement and their heads 1.2 mm below the island.
+- **Solder tails:** 4.6 mm of room under the board.
+- **Cable tie:** one 2.5 mm tie runs along Y at X 16.8, through slots at |Y| 11.2–12.4 and a 1.3 mm groove on the bed face (1.1 mm roof). Thread it before screwing the pedestal down.
+- **Board as drawn:** a nominal GY-521 (16 × 21, UNMEASURED) centred where PCB-07's chip was, with its 8-pin row on the +X edge and wires soldered from the top. W29's IMU end is unchanged.
+- **Checks:** `check_imu_adapter` **28/28**, `check_chassis_harness` **96/96**, `check_d106_harness` **134/134**, `export_d095_prints_stl` **29/29** (CH-107 1.33 cm³; the LSM6DSOX STL is removed), `check_d095_mass` **5/5** (a_tip 1.673, worst pose 1.649). Whole-robot STEPs not rebuilt.
+- **Still open:** identify the module and its rails (holds above). Mount it square to the pedestal edges so its axes follow the robot's; firmware takes the axis map from the fitted board.
 
 ## D-127
 

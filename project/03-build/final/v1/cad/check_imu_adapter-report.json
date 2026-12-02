@@ -1,7 +1,7 @@
 {
  "script": "check_imu_adapter",
- "passed": 18,
- "total": 18,
+ "passed": 28,
+ "total": 28,
  "rows": [
   {
    "check": "adapter_on_deck",
@@ -15,80 +15,147 @@
    "wall_fraction": 1.0
   },
   {
+   "check": "j15a_clearance_hole_open_+7.5",
+   "ok": true,
+   "material_in_hole": 0.0
+  },
+  {
    "check": "j15a_pilot_-7.5",
    "ok": true,
    "material_in_pilot": 0.0,
    "wall_fraction": 1.0
   },
   {
+   "check": "j15a_clearance_hole_open_-7.5",
+   "ok": true,
+   "material_in_hole": 0.0
+  },
+  {
    "check": "j15a_screw_engagement",
    "ok": true,
-   "engaged": 4.0,
-   "tip_z": 52.0
+   "engaged": 3.6,
+   "tip_z": 52.4
   },
   {
-   "check": "board_screw_engagement",
+   "check": "j15a_heads_below_island",
    "ok": true,
-   "engaged": 3.4,
-   "tip_z": 56.6
+   "head_top": 59.7,
+   "island_top": 62.0
   },
   {
-   "check": "chip_near_pcb07_chip",
+   "check": "j15a_heads_clear_island_side",
+   "ok": true,
+   "gap_mm": 0.3
+  },
+  {
+   "check": "solder_tail_room_under_board",
+   "ok": true,
+   "room_mm": 4.6
+  },
+  {
+   "check": "nominal_board_covers_island_y",
+   "ok": true,
+   "board": [
+    16.0,
+    21.0
+   ],
+   "island": [
+    6.0,
+    18.0
+   ]
+  },
+  {
+   "check": "largest_board_clear_of_robot",
+   "ok": true,
+   "clashes": [],
+   "min_gap": 1.5639,
+   "nearest": "M2_POLOLU_2572_S18V20ALV_5V5_HEAD_STEP",
+   "board": [
+    18.0,
+    26.0
+   ]
+  },
+  {
+   "check": "tie_passes_nominal_board_ends",
+   "ok": true,
+   "gap_mm": 0.7
+  },
+  {
+   "check": "tie_groove_open",
+   "ok": true,
+   "material": 0.0
+  },
+  {
+   "check": "tie_slot_open_-Y",
+   "ok": true,
+   "material": 0.0
+  },
+  {
+   "check": "tie_slot_open_+Y",
+   "ok": true,
+   "material": 0.0
+  },
+  {
+   "check": "groove_roof_at_least_1mm",
+   "ok": true,
+   "roof_mm": 1.1
+  },
+  {
+   "check": "groove_clear_of_j15a_holes",
+   "ok": true,
+   "wall_mm": 2.5
+  },
+  {
+   "check": "chip_offset_from_pcb07_noted",
    "ok": true,
    "chip_xy": [
-    20.89,
+    21.0,
     0.0
    ],
-   "offset_mm": 0.11
+   "offset_mm": 0.0,
+   "note": "board position varies with the variant; informational"
   },
   {
-   "check": "clear_IMU_ADAPTER_LSM6DSOX",
+   "check": "clear_IMU_ADAPTER_MPU6050_CRADLE",
    "ok": true,
    "clashes": [],
    "min_gap": 0.5,
    "nearest": "TUB_BAY_MODULE_PLATE"
   },
   {
-   "check": "clear_M7_ADAFRUIT_4438_LSM6DSOX_BOARD",
+   "check": "clear_M7_MPU6050_BREAKOUT_BOARD_UNMEASURED",
    "ok": true,
    "clashes": [],
-   "min_gap": 1.516,
-   "nearest": "TUB_BAY_MODULE_PLATE"
+   "min_gap": 2.5408,
+   "nearest": "M2_POLOLU_2572_S18V20ALV_5V5_HEAD_STEP"
   },
   {
-   "check": "clear_M7_LSM6DSOX_LGA14",
+   "check": "clear_M7_MPU6050_QFN24",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "clear_M7_STEMMA_QT_SH4_1",
+   "check": "clear_M7_MPU6050_8P_ROW_WIRED_ENVELOPE",
+   "ok": true,
+   "clashes": [],
+   "min_gap": 2.9098,
+   "nearest": "M2_POLOLU_2572_S18V20ALV_5V5_HEAD_STEP"
+  },
+  {
+   "check": "clear_M7_VHB_FOAM_PAD",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "clear_M7_STEMMA_QT_SH4_2",
+   "check": "clear_M7_CABLE_TIE_2P5",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
-  },
-  {
-   "check": "clear_M7_M2X5_THREAD_FORMING_SCREW_1",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 1.8122,
-   "nearest": "CHASSIS_FRAME_FRONT_MODULE"
-  },
-  {
-   "check": "clear_M7_M2X5_THREAD_FORMING_SCREW_2",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 1.8122,
-   "nearest": "CHASSIS_FRAME_FRONT_MODULE"
   },
   {
    "check": "clear_M7_J15A_M2X6_THREAD_FORMING_SCREW_1",
@@ -105,12 +172,7 @@
    "nearest": null
   },
   {
-   "check": "wire_room_over_JP1_front",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "wire_room_over_JP2_rear",
+   "check": "wire_room_over_pin_row",
    "ok": true,
    "clashes": []
   },

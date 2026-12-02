@@ -148,21 +148,21 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 1532
+   "triangles": 580
   },
   {
    "check": "CH-107_volume_matches_brep",
    "ok": true,
-   "mesh_mm3": 957.9741,
-   "brep_mm3": 958.0538
+   "mesh_mm3": 1332.2478,
+   "brep_mm3": 1332.2176
   },
   {
    "check": "CH-107_on_bed_at_origin",
    "ok": true,
    "size": [
-    17.5,
+    17.2,
     26.0,
-    4.0
+    6.0
    ]
   },
   {
@@ -171,7 +171,7 @@
    "crossings_in_band": [],
    "band": [
     0.0,
-    2.0
+    2.4
    ]
   },
   {
@@ -180,25 +180,25 @@
    "crossings_in_band": [],
    "band": [
     0.0,
-    2.0
+    2.4
    ]
   },
   {
-   "check": "CH-107_pilot_open_+14.5_-10.2",
+   "check": "CH-107_tie_slot_open_+16.8_-11.8",
    "ok": true,
    "crossings_in_band": [],
    "band": [
-    0.4,
-    3.8
+    0.0,
+    2.4
    ]
   },
   {
-   "check": "CH-107_pilot_open_+14.5_+10.2",
+   "check": "CH-107_tie_slot_open_+16.8_+11.8",
    "ok": true,
    "crossings_in_band": [],
    "band": [
-    0.4,
-    3.8
+    0.0,
+    2.4
    ]
   },
   {
