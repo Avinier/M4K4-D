@@ -16,17 +16,17 @@
     47.0,
     15.0,
     24.0,
-    54.2,
-    56.2
+    55.3,
+    57.3
    ]
   },
   {
    "check": "PY_BM_plate_pocket_clears_card",
    "ok": true,
-   "clearance_mm": 0.5
+   "clearance_mm": 0.2
   },
   {
-   "check": "PY_BM_pocket_roof_at_least_1p75mm",
+   "check": "PY_BM_pocket_roof_at_least_0p95mm",
    "ok": true,
    "solid_fraction": 1.0
   },
@@ -49,17 +49,17 @@
     48.8,
     -24.0,
     -14.0,
-    54.2,
-    56.2
+    55.3,
+    57.3
    ]
   },
   {
    "check": "NY_BMINUS_BPLUS_plate_pocket_clears_card",
    "ok": true,
-   "clearance_mm": 0.5
+   "clearance_mm": 0.2
   },
   {
-   "check": "NY_BMINUS_BPLUS_pocket_roof_at_least_1p75mm",
+   "check": "NY_BMINUS_BPLUS_pocket_roof_at_least_0p95mm",
    "ok": true,
    "solid_fraction": 1.0
   },

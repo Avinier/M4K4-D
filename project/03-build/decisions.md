@@ -4499,6 +4499,16 @@ Built headless as PCB-16: `build_schematic.py` → Nightly ERC 0/0 → netlist �
 
 **Open.** Received HW-391 pad corners and height (if they differ, re-place the cards and reliefs, roof ≥ 1.5 mm). Panel layout at DFM. Swap the board STEP in through `pcb_integration.py`. Potting ≤ 0.6 mm. N5 per D-116. W02P stays unbuilt until N5 passes.
 
+**Amended 2026-12-02: card pockets for an assumed 4.0 mm BMS (builder: print CH-106 now, on `jiyasingh_2dec`).** The HW-391 hasn't been measured. A listing for the 48 × 20 balanced version gives 3.4 mm; the HW-392 is listed at 4 mm. The plate assumes **4.0 mm**, 1.1 mm over the CAD's 2.9 mm placeholder. Too tall is the safe mistake: a lower board only leaves more room over the cards. The CAD BMS stays at 2.9 mm. The cards are drawn 1.1 mm higher (Z 55.3–57.3), so they sit on a 4.0 mm board plus its 0.3 mm heat-shrink.
+- Both CH-106 pockets go to **1.5 mm deep** (floor Z 57.5) and leave a **1.0 mm roof**. This replaces the 1.5 mm minimum roof set in D-116. The roof is a load-free cover about 10 × 11 mm, and the foam pad, not the plate, holds the cards.
+- Card B's pocket stops at X 49.0 (was 49.3). That leaves 0.5 mm to the Ø1.6 pilot at X 50.3 and 0.3 mm to the formed thread. The M2 × 5 screw's tip is at Z 57.57, above the pocket floor.
+- At 4.0 mm, the cards clear the pocket floors by 0.2 mm. At the listed 3.4 mm, the gap is 0.8 mm.
+- The board body at 4.0 mm, with heat-shrink, clears the plate underside by 0.7 mm (probe). The plate needs an underside recess only above about 4.7 mm.
+- The W02P stubs are unchanged at Z 55.1. On the real board they dress at pack build.
+- `check_ch103_protection` **12/12**: clearance check now ≥ 0.2 mm, roof check ≥ 0.95 mm. `export_d095_prints_stl` **29/29**: CH-106 re-exported, CH-107 and CH-108 unchanged. Whole-robot STEPs not rebuilt.
+
+When the board arrives, still measure its height at each card end and its pad corners. If the board is taller than 4.0 mm at a card, or its pads differ from the photos, re-place the cards and re-run the check.
+
 ## D-118
 
 **2026-11-19 · Head camera becomes the Camera Module 3 Standard, SC0872 · SELECTED (builder).** Replaces the SC0874 Wide lock in the [camera candidate study](../01-system/camera-candidate-study.md). The builder reports that every Indian Wide listing is sold out or on back order, and that the one Wide they can buy costs about ₹2,000 more than the Standard (about ₹3,200). The study's reopen rule allows this: procurement unavailability is a recorded hard failure.

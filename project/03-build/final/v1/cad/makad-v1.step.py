@@ -871,17 +871,19 @@ BALANCE = dict(
 # (panelled with PCB-11/15) + 0.55 mm fuse + thin potting, 2.0 mm overall. The fused tails run along the board's -X edge to +Y, under the
 # pack strap on the cell tops (pack-wrap dressing, as W01) and down the 1.5 mm
 # +Y end-face gap to the tub window. CH-106 (2.5 mm, underside Z 56.0) carries
-# a 0.8 mm relief over each card, leaving a 1.8 mm roof, clear of the M2 boss
-# pilots at X 50.3.
+# a 1.5 mm relief over each card, leaving a 1.0 mm roof (2026-12-02: assumed
+# worst-case BMS height 4.0 mm, listing 3.4 mm, CAD board still the 2.9 mm
+# placeholder, so the cards are drawn 1.1 mm above it and 0.2 mm under the
+# pocket floor). Card B's pocket stops at X 49.0, clear of the M2 boss pilot at X 50.3.
 BMS_PADS = {"B_MINUS": (37.5, -22.8), "B_PLUS": (55.0, -22.8), "MID": (55.0, 22.8)}  # E: corners per HW-391 photos
 BALANCE_FUSE = dict(cards=(
-    dict(name="PY_BM", carrier=(41.0, 47.0, 15.0, 24.0, 54.2, 56.2),          # PCB-17 card A, 6 x 9
-         fuses=(("MID", (43.2, 44.8, 17.9, 21.1, 55.0, 55.55)),),
-         pocket=(40.5, 47.5, 14.5, 24.5, 55.9, 56.7)),
-    dict(name="NY_BMINUS_BPLUS", carrier=(39.3, 48.8, -24.0, -14.0, 54.2, 56.2),  # PCB-17 card B, 9.5 x 10
-         fuses=(("B_MINUS", (41.2, 42.8, -20.6, -17.4, 55.0, 55.55)),
-                ("B_PLUS", (45.2, 46.8, -20.6, -17.4, 55.0, 55.55))),
-         pocket=(38.8, 49.3, -24.5, -13.5, 55.9, 56.7)),
+    dict(name="PY_BM", carrier=(41.0, 47.0, 15.0, 24.0, 55.3, 57.3),          # PCB-17 card A, 6 x 9
+         fuses=(("MID", (43.2, 44.8, 17.9, 21.1, 56.1, 56.65)),),
+         pocket=(40.5, 47.5, 14.5, 24.5, 55.9, 57.5)),
+    dict(name="NY_BMINUS_BPLUS", carrier=(39.3, 48.8, -24.0, -14.0, 55.3, 57.3),  # PCB-17 card B, 9.5 x 10
+         fuses=(("B_MINUS", (41.2, 42.8, -20.6, -17.4, 56.1, 56.65)),
+                ("B_PLUS", (45.2, 46.8, -20.6, -17.4, 56.1, 56.65))),
+         pocket=(38.8, 49.0, -24.5, -13.5, 55.9, 57.5)),
 ))
 
 # Microphones (D-093 Q6): four INMP441 modules at the four D-037 port axes. UNMEASURED module:

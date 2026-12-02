@@ -34,6 +34,7 @@ jiyasingh_2dec, Wed 2 Dec (the frames took Tuesday night):
   1  P-W  wheel 1 (rim, ring), hub caps x2, pod lid; housings L/R with the seat drawn at Ø16.3 + plugs x2 at Ø16.26
           (no P-N pair fitted, 2026-12-01; no compensation);
           bezel, shoe, shims x2 (keel body printed on P-N; no spares, builder 2026-12-01), laid out within 220 x 220
+          + tub-bay plate CH-106 (added 2026-12-02, card pockets for an assumed 4.0 mm BMS)
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -218,10 +219,13 @@ PARTS_W = [
     (1, "Pod sensor lid - CH-003", LID_STL, 198.0, 172.0, 2, LID_NIGHT),
     (1, "TCRT bezel - CH-010", BEZEL, 198.0, 132.0, 2, NIGHT_SUP),
     (1, "Keel wear shoe 1 - CH-009", SHOE, 198.0, 97.0, 2, NIGHT),
-    (1, "TCRT shim 1 - CH-068", SHIM_STL, 122.0, 60.0, 2, SHIM),
-    (1, "TCRT shim 2 - CH-068", SHIM_STL, 160.0, 60.0, 2, SHIM),
+    # shims moved beside the shoe to make room for the tub-bay plate (2026-12-02)
+    (1, "TCRT shim 1 - CH-068", SHIM_STL, 198.0, 70.0, 2, SHIM),
+    (1, "TCRT shim 2 - CH-068", SHIM_STL, 198.0, 48.0, 2, SHIM),
+    # tub-bay plate added 2026-12-02 (builder): card pockets drawn for an assumed 4.0 mm BMS
+    (1, "Tub-bay plate - CH-106", "CH-106_TUB_BAY_MODULE_PLATE.stl", 141.0, 37.0, 2, PETG),
 ]
-PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits (PETG)"}
+PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits, tub plate (PETG)"}
 SMALL_BED = 220.0  # lab Creality
 
 VISITS = {  # name -> (parts, plate names)

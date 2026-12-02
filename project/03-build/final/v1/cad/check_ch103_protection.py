@@ -1,4 +1,7 @@
-"""CH-103 pack-carried fuse-card fit and removal screen (millimetres)."""
+"""CH-103 pack-carried fuse-card fit and removal screen (millimetres).
+
+Cards drawn for an assumed 4.0 mm BMS (2026-12-02): 0.2 mm to the pocket floor, 1.0 mm roof.
+"""
 
 import module_checks as C
 
@@ -23,11 +26,11 @@ def main():
         r.check(f"{n}_lies_on_bms", x0 >= bms.min.X and x1 <= bms.max.X and y0 >= bms.min.Y
                 and y1 <= bms.max.Y and z0 >= bms.max.Z, carrier=spec["carrier"])
         gap = C.distance(card, plate)
-        r.check(f"{n}_plate_pocket_clears_card", gap >= 0.3, clearance_mm=round(gap, 3))
+        r.check(f"{n}_plate_pocket_clears_card", gap >= 0.2, clearance_mm=round(gap, 3))
         px0, px1, py0, py1, pz0, pz1 = spec["pocket"]
-        roof = Box(px1 - px0, py1 - py0, 1.75).moved(Location(((px0 + px1) / 2, (py0 + py1) / 2, pz1 + 0.875)))
+        roof = Box(px1 - px0, py1 - py0, 0.95).moved(Location(((px0 + px1) / 2, (py0 + py1) / 2, pz1 + 0.475)))
         solid = C.piece_common(roof, plate) / roof.volume
-        r.check(f"{n}_pocket_roof_at_least_1p75mm", solid > 0.999, solid_fraction=round(solid, 4))
+        r.check(f"{n}_pocket_roof_at_least_0p95mm", solid > 0.999, solid_fraction=round(solid, 4))
         # The pack leaves downward through the bottom hatch, so a pack-carried
         # card translates -Z with it; skip only parts that move with the pack.
         hit = C.sweep([(label, card)], leaves, (0, 0, -1), [0.5 * i for i in range(1, 41)], skip=moving)
