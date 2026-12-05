@@ -4916,7 +4916,7 @@ Slide the unit onto BO-047 with Loctite 641 on the fixed half's fit. The seat's 
   - planted: the source module carries the shelf (552 mm³).
 - `export_chassis_front_stl.py` **28/28**, now with mesh checks for D-130. It also exports `CH-114_MAIN_FUSE_SHELF.stl` (closed, volume, flat on the bed, socket open). The front module goes from 83,169.0 to 82,617.0 mm³.
 - `check_d128_driver_posts` 11/11 and `check_d106_harness` 134/134, re-run.
-- **Reprint bed** `jiyasingh_3dec` (P-R): both frame modules, the keel wear shoe and the shelf. Bambu A1 6 h 35 m, 126.4 g; Creality copy 6 h 32 m, 123.9 g (OrcaSlicer, K1C profile, 4 walls, 35 %). The front module now has no support above the deck in the old shelf footprint. The support under the deck, about 10 g built up from the bed, is unchanged.
+- **Reprint bed** `jiyasingh_3dec` (P-R): both frame modules, the keel wear shoe and the shelf. Bambu A1 6 h 35 m, 126.4 g; Creality copy 6 h 32 m, 123.9 g (OrcaSlicer, K1C profile, 4 walls, 35 %). 2026-12-06: the lost battery hatch joins the bed (three columns, still inside 220 × 220): A1 6 h 54 m, 135.2 g; Creality 6 h 47 m, 131.9 g. The front module now has no support above the deck in the old shelf footprint. The support under the deck, about 10 g built up from the bed, is unchanged.
 
 **Not changed:** the column, the holder envelope and position, the D-106 tunnel and tie, the body's foot cassette and its M4 joint, the mass register (the shelf only moves from the frame row to its own part; net 8 mm³ less for the socket's 0.2 mm gap, about 0.01 g).
 

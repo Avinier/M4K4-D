@@ -41,6 +41,7 @@ jiyasingh_3dec, Thu 3 Dec:
           under the inner driver posts (the P-F +Y post snapped off)
           + keel wear shoe CH-009 (the P-W one was lost, builder 2026-12-05)
           + main-fuse shelf CH-114 (D-130: off the front module's bracket, printed flat)
+          + battery tub hatch CH-011 (the P-N one was lost, builder 2026-12-06)
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -249,13 +250,19 @@ SMALL_BED = 220.0  # lab Creality
 # (the P-F rear also printed on Creality defaults); the P-W wear shoe was lost, so one goes on this bed
 # with its P-W settings, right of the rear module. D-130: the front module's fuse shelf is now its own
 # flat print (CH-114) beside the shoe, and the module needs no support above the deck there.
-PARTS_R = [(1, name, stl, x, y, ext, cfg) for _, name, stl, x, y, ext, cfg in PARTS_T] + [
-    (1, "Keel wear shoe - CH-009 (P-W one lost)", SHOE, 195.0, 128.0, 2, NIGHT),
+# 2026-12-06 (builder): the P-N battery hatch was lost too and goes on this bed with its P-N settings. To
+# fit its 54 x 93 inside 220 x 220 the bed is three columns (front module, rear module, hatch; brims 5-6 mm
+# apart), with the shoe and the shelf below the hatch.
+PARTS_R = [
+    (1, "Frame front module - CH-001", "CH-001_CHASSIS_FRAME_FRONT_MODULE.stl", 55.0, 128.0, 2, FRAME),
+    (1, "Frame rear module - CH-001", "CH-001_CHASSIS_FRAME_REAR_MODULE.stl", 125.0, 128.0, 2, FRAME),
+    (1, "Battery tub hatch - CH-011 (P-N one lost)", "CH-011_BATTERY_TUB_BOTTOM_HATCH.stl", 180.0, 128.0, 2, NIGHT),
+    (1, "Keel wear shoe - CH-009 (P-W one lost)", SHOE, 162.0, 55.0, 2, NIGHT),
     # D-130 (builder, 2026-12-05): the fuse shelf off the bracket column, flat; 0.20 mm gives exactly 2.0
-    (1, "Main-fuse shelf - CH-114 (D-130)", "CH-114_MAIN_FUSE_SHELF.stl", 195.0, 100.0, 2,
+    (1, "Main-fuse shelf - CH-114 (D-130)", "CH-114_MAIN_FUSE_SHELF.stl", 190.0, 55.0, 2,
      {**NIGHT, "layer_height": "0.20"}),
 ]
-PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, D-130 shelf off, 0.20 mm; wear shoe, fuse shelf (PETG)"}
+PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, D-130 shelf off, 0.20 mm; hatch, wear shoe, fuse shelf (PETG)"}
 
 # Body prints for an A1 (2026-12-04, 02-body/README.md#a1-project-files). Not a lab visit: two
 # projects, one per material, so each plate runs one spool. STLs from final/v1/cad/export_body_prints_stl.py,
