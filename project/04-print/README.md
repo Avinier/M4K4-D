@@ -11,7 +11,7 @@ inspected and weighed.
 | [lab.md](lab.md) | The lab: rules, machines, rates, cost estimate and open permissions |
 | [workflow.md](workflow.md) | The steps every part goes through, the part card, file names and what "print-ready" means |
 | [01-chassis/](01-chassis/README.md) | Chassis v1 prints |
-| `02-body/` | Body v1 prints (not started) |
+| [02-body/](02-body/README.md) | Body v1 prints: 22 STLs and two A1 projects (PETG structure + yaw stage, ASA skins), sliced 2026-12-04 |
 | [04-cnc/](04-cnc/README.md) | Machined and cut parts (CH-012, CH-013, CH-052, BO-046 fixed half, BO-047, HD-004, HD-009, HD-034): order pack, quote text, upload files copied from `final/v1/fab/` |
 | `03-head/` | Head v1 prints (not started) |
 | `05-finish/` | Primer, paint and weathering (not started) |
@@ -65,8 +65,8 @@ the parts that depend on it are printed.
 |---|---|---|---|---|
 | 0. Access | Lab sign-off, faculty sponsor, spools bought and dried (choices in [filament-log.md](filament-log.md)); open questions in [lab.md](lab.md#still-open) answered | — | Permission for ASA on the X1E and approval of the 3Idea brand (white ASA, PLA-CF) | Open |
 | 1. Chassis | [Frame, axle stack, wheels, nose and keel](01-chassis/README.md), about 20 parts, mostly PETG. Small parts and one tyre first | A1, Guider II; A1 for TPU | The rolling-chassis tests in [chassis testsystem.md](../03-build/01-chassis/v1/testsystem.md) | Not started |
-| 2. Body structure | Body frame and foot cassette, compute tray, yaw stage and gears (PETG) | A1, Guider II | Frame on the chassis; the yaw stage bench test (D-044) | Not started |
-| 3. Body skins | Shell, service panels, wheel-arch pods, trims (ASA, ivory and taupe) | X1E | The shell lowered over the frame; panels and mics fitted | Not started |
+| 2. Body structure | Body frame and foot cassette, compute tray, yaw stage and gears (PETG) | A1, Guider II | Frame on the chassis; the yaw stage bench test (D-044) | Sliced for an A1, [body_a1_petg](02-body/README.md#a1-project-files) (2026-12-04); not printed |
+| 3. Body skins | Shell, service panels, wheel-arch pods, trims (ASA, ivory and taupe) | X1E (an outside A1 assumed 2026-12-04) | The shell lowered over the frame; panels and mics fitted | Sliced for an A1, [body_a1_asa](02-body/README.md#a1-project-files) (2026-12-04); shell on HOLD; not printed |
 | 4. Head | PLA frames, CF yoke legs (3Idea PLA-CF proposed, after the stiffness test bar; D-049 still asks 4.5 GPa), ASA skins, two-tone ears | X1E, X-CF Pro, A1 | Head assembled on the yaw disc; the D-053 assembly paths tried | Not started |
 | 5. Finish | Primer, paint, clear coat, weathering | — | The finished look in the print guide §3 | Not started |
 

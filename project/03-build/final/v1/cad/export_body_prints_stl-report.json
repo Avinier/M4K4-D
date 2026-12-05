@@ -1,20 +1,26 @@
 {
  "script": "export_body_prints_stl",
- "passed": 30,
- "total": 30,
+ "passed": 90,
+ "total": 90,
  "rows": [
+  {
+   "check": "bezel_separate_from_rear_panel",
+   "ok": true,
+   "shared_mm3": 0.0,
+   "gap_mm": 0.0
+  },
   {
    "check": "BODY_FRAME_MAIN_PRINT_closed",
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 30208
+   "triangles": 30280
   },
   {
    "check": "BODY_FRAME_MAIN_PRINT_volume",
    "ok": true,
-   "mesh_mm3": 130876.75,
-   "cad_mm3": 130873.4
+   "mesh_mm3": 131149.99,
+   "cad_mm3": 131146.63
   },
   {
    "check": "BODY_FRAME_MAIN_PRINT_bed",
@@ -23,6 +29,80 @@
     0.0,
     0.0,
     0.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_MAIN_PRINT_fits_A1",
+   "ok": true,
+   "size_mm": [
+    116.0,
+    142.0,
+    82.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_MAIN_PRINT_solid_zone_hanger_web",
+   "ok": true,
+   "part_inside_zone_mm3": 4634.3,
+   "box_stl_mm": [
+    69.8,
+    81.4,
+    99.0,
+    118.5,
+    0.5,
+    28.5
+   ]
+  },
+  {
+   "check": "BODY_FRAME_MAIN_PRINT_solid_zone_rear_beam",
+   "ok": true,
+   "part_inside_zone_mm3": 2137.6,
+   "box_stl_mm": [
+    15.0,
+    81.4,
+    112.8,
+    118.0,
+    25.0,
+    37.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_MAIN_PRINT_solid_zone_front_beam",
+   "ok": true,
+   "part_inside_zone_mm3": 802.7,
+   "box_stl_mm": [
+    46.6,
+    81.4,
+    88.0,
+    92.8,
+    20.0,
+    30.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_MAIN_PRINT_solid_zone_upper_tie",
+   "ok": true,
+   "part_inside_zone_mm3": 2410.5,
+   "box_stl_mm": [
+    5.0,
+    81.4,
+    100.0,
+    105.0,
+    2.5,
+    13.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_MAIN_PRINT_solid_zone_saddle_and",
+   "ok": true,
+   "part_inside_zone_mm3": 3219.7,
+   "box_stl_mm": [
+    63.0,
+    81.4,
+    82.0,
+    104.0,
+    1.8,
+    27.5
    ]
   },
   {
@@ -48,6 +128,15 @@
    ]
   },
   {
+   "check": "BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE_fits_A1",
+   "ok": true,
+   "size_mm": [
+    20.0,
+    21.0,
+    14.0
+   ]
+  },
+  {
    "check": "COMPUTE_TRAY_closed",
    "ok": true,
    "open_edges": 0,
@@ -70,16 +159,335 @@
    ]
   },
   {
+   "check": "COMPUTE_TRAY_fits_A1",
+   "ok": true,
+   "size_mm": [
+    116.0,
+    77.0,
+    9.55
+   ]
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_1_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 84
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_1_volume",
+   "ok": true,
+   "mesh_mm3": 3275.12,
+   "cad_mm3": 3275.12
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_1_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_1_fits_A1",
+   "ok": true,
+   "size_mm": [
+    59.0,
+    11.0,
+    8.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_2_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 68
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_2_volume",
+   "ok": true,
+   "mesh_mm3": 3322.08,
+   "cad_mm3": 3322.08
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_2_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "BODY_FRAME_C3_CARRIER_UPRIGHT_2_fits_A1",
+   "ok": true,
+   "size_mm": [
+    59.0,
+    11.0,
+    8.0
+   ]
+  },
+  {
+   "check": "YAW_CARTRIDGE_HOUSING_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 9764
+  },
+  {
+   "check": "YAW_CARTRIDGE_HOUSING_volume",
+   "ok": true,
+   "mesh_mm3": 12843.76,
+   "cad_mm3": 12847.29
+  },
+  {
+   "check": "YAW_CARTRIDGE_HOUSING_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "YAW_CARTRIDGE_HOUSING_fits_A1",
+   "ok": true,
+   "size_mm": [
+    88.0,
+    87.99,
+    8.5
+   ]
+  },
+  {
+   "check": "YAW_BEARING_CLAMP_RING_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 3424
+  },
+  {
+   "check": "YAW_BEARING_CLAMP_RING_volume",
+   "ok": true,
+   "mesh_mm3": 1865.1,
+   "cad_mm3": 1865.54
+  },
+  {
+   "check": "YAW_BEARING_CLAMP_RING_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "YAW_BEARING_CLAMP_RING_fits_A1",
+   "ok": true,
+   "size_mm": [
+    73.0,
+    72.71,
+    1.6
+   ]
+  },
+  {
+   "check": "YAW_HUB_DRIVEN_GEAR_M1_Z37_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 10420
+  },
+  {
+   "check": "YAW_HUB_DRIVEN_GEAR_M1_Z37_volume",
+   "ok": true,
+   "mesh_mm3": 12593.07,
+   "cad_mm3": 12594.94
+  },
+  {
+   "check": "YAW_HUB_DRIVEN_GEAR_M1_Z37_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "YAW_HUB_DRIVEN_GEAR_M1_Z37_fits_A1",
+   "ok": true,
+   "size_mm": [
+    53.2,
+    53.19,
+    14.0
+   ]
+  },
+  {
+   "check": "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 5728
+  },
+  {
+   "check": "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG_volume",
+   "ok": true,
+   "mesh_mm3": 8669.52,
+   "cad_mm3": 8671.88
+  },
+  {
+   "check": "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG_fits_A1",
+   "ok": true,
+   "size_mm": [
+    54.0,
+    57.29,
+    15.6
+   ]
+  },
+  {
+   "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 7180
+  },
+  {
+   "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_volume",
+   "ok": true,
+   "mesh_mm3": 2827.68,
+   "cad_mm3": 2828.27
+  },
+  {
+   "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_fits_A1",
+   "ok": true,
+   "size_mm": [
+    17.6,
+    17.6,
+    16.35
+   ]
+  },
+  {
+   "check": "YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 4304
+  },
+  {
+   "check": "YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF_volume",
+   "ok": true,
+   "mesh_mm3": 2023.61,
+   "cad_mm3": 2023.59
+  },
+  {
+   "check": "YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF_fits_A1",
+   "ok": true,
+   "size_mm": [
+    38.99,
+    38.95,
+    2.3
+   ]
+  },
+  {
+   "check": "D127_YAW_SPRING_SEAT_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 1184
+  },
+  {
+   "check": "D127_YAW_SPRING_SEAT_volume",
+   "ok": true,
+   "mesh_mm3": 133.0,
+   "cad_mm3": 133.02
+  },
+  {
+   "check": "D127_YAW_SPRING_SEAT_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "D127_YAW_SPRING_SEAT_fits_A1",
+   "ok": true,
+   "size_mm": [
+    8.2,
+    11.37,
+    4.9
+   ]
+  },
+  {
+   "check": "D107_PCB08_REMOVABLE_KEEPER_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 560
+  },
+  {
+   "check": "D107_PCB08_REMOVABLE_KEEPER_volume",
+   "ok": true,
+   "mesh_mm3": 22.1,
+   "cad_mm3": 22.1
+  },
+  {
+   "check": "D107_PCB08_REMOVABLE_KEEPER_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "D107_PCB08_REMOVABLE_KEEPER_fits_A1",
+   "ok": true,
+   "size_mm": [
+    4.5,
+    3.9,
+    1.6
+   ]
+  },
+  {
    "check": "BODY_SHELL_closed",
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 51988
+   "triangles": 51986
   },
   {
    "check": "BODY_SHELL_volume",
    "ok": true,
-   "mesh_mm3": 142509.67,
+   "mesh_mm3": 142562.99,
    "cad_mm3": 142505.09
   },
   {
@@ -89,6 +497,15 @@
     0.0,
     0.0,
     0.0
+   ]
+  },
+  {
+   "check": "BODY_SHELL_fits_A1",
+   "ok": true,
+   "size_mm": [
+    162.2,
+    182.2,
+    110.0
    ]
   },
   {
@@ -114,11 +531,20 @@
    ]
   },
   {
+   "check": "FRONT_SERVICE_PANEL_EXPOSED_SPEAKER_fits_A1",
+   "ok": true,
+   "size_mm": [
+    17.5,
+    128.0,
+    76.0
+   ]
+  },
+  {
    "check": "REAR_SERVICE_PANEL_OCTAGONAL_closed",
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 4052
+   "triangles": 4028
   },
   {
    "check": "REAR_SERVICE_PANEL_OCTAGONAL_volume",
@@ -133,6 +559,46 @@
     0.0,
     0.0,
     0.0
+   ]
+  },
+  {
+   "check": "REAR_SERVICE_PANEL_OCTAGONAL_fits_A1",
+   "ok": true,
+   "size_mm": [
+    17.5,
+    126.0,
+    92.0
+   ]
+  },
+  {
+   "check": "REAR_PANEL_BUTTON_AMBER_BEZEL_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 64
+  },
+  {
+   "check": "REAR_PANEL_BUTTON_AMBER_BEZEL_volume",
+   "ok": true,
+   "mesh_mm3": 257.04,
+   "cad_mm3": 257.04
+  },
+  {
+   "check": "REAR_PANEL_BUTTON_AMBER_BEZEL_bed",
+   "ok": true,
+   "low_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "REAR_PANEL_BUTTON_AMBER_BEZEL_fits_A1",
+   "ok": true,
+   "size_mm": [
+    42.0,
+    42.0,
+    1.2
    ]
   },
   {
@@ -158,6 +624,15 @@
    ]
   },
   {
+   "check": "WHEEL_ARCH_POD_L_fits_A1",
+   "ok": true,
+   "size_mm": [
+    108.0,
+    53.99,
+    18.23
+   ]
+  },
+  {
    "check": "WHEEL_ARCH_POD_R_closed",
    "ok": true,
    "open_edges": 0,
@@ -177,6 +652,15 @@
     0.0,
     0.0,
     0.0
+   ]
+  },
+  {
+   "check": "WHEEL_ARCH_POD_R_fits_A1",
+   "ok": true,
+   "size_mm": [
+    108.0,
+    53.99,
+    18.23
    ]
   },
   {
@@ -202,6 +686,15 @@
    ]
   },
   {
+   "check": "WHEEL_ARCH_UPPER_TRIM_L_fits_A1",
+   "ok": true,
+   "size_mm": [
+    96.0,
+    47.99,
+    3.0
+   ]
+  },
+  {
    "check": "WHEEL_ARCH_UPPER_TRIM_R_closed",
    "ok": true,
    "open_edges": 0,
@@ -221,6 +714,15 @@
     0.0,
     0.0,
     0.0
+   ]
+  },
+  {
+   "check": "WHEEL_ARCH_UPPER_TRIM_R_fits_A1",
+   "ok": true,
+   "size_mm": [
+    96.0,
+    47.99,
+    3.0
    ]
   }
  ]

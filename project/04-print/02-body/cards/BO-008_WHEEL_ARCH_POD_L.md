@@ -6,5 +6,5 @@
 - Bed face: Outer face (+Y); mesh origin at bed corner, size [108.0, 53.99, 18.23] mm.
 - Volume: 14163.3 mm³; watertight mesh and CAD-volume match checked.
 - First-part checks: Top Ø4.10 pilot, inserts, tyre running gap.
-- Slicer gate: review supports, wall widths, shrink compensation and machine fit before sending to the lab.
+- Slicer settings and plate: [02-body README](../README.md#a1-project-files).
 - Assembly gate: verify the received hardware and the actual printed fits; this STL is not a measured part.

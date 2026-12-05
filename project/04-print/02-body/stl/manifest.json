@@ -19,22 +19,94 @@
     "bom": "BO-025",
     "cad_label": "BODY_FRAME_MAIN_PRINT",
     "quantity": 1,
-    "material": "PETG, Sunlu grey",
-    "bed_down": "Bottom (-Z)",
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Yaw plate (top, +Z) on the bed: printed upside down",
     "size_mm": [
       116.0,
       142.0,
       82.0
     ],
-    "volume_mm3": 130876.75,
-    "source": "final/v1/cad/export_body_prints_stl.py"
+    "volume_mm3": 131149.99,
+    "source": "final/v1/cad/export_body_prints_stl.py",
+    "modifiers": [
+      {
+        "name": "D-107 hanger web and plate root",
+        "box_mm": [
+          69.8,
+          81.4,
+          99.0,
+          118.5,
+          0.5,
+          28.5
+        ],
+        "settings": {
+          "sparse_infill_density": "100%"
+        }
+      },
+      {
+        "name": "D-107 rear beam",
+        "box_mm": [
+          15.0,
+          81.4,
+          112.8,
+          118.0,
+          25.0,
+          37.0
+        ],
+        "settings": {
+          "sparse_infill_density": "100%"
+        }
+      },
+      {
+        "name": "D-107 front beam",
+        "box_mm": [
+          46.6,
+          81.4,
+          88.0,
+          92.8,
+          20.0,
+          30.0
+        ],
+        "settings": {
+          "sparse_infill_density": "100%"
+        }
+      },
+      {
+        "name": "D-107 upper tie and rear-crossrail root",
+        "box_mm": [
+          5.0,
+          81.4,
+          100.0,
+          105.0,
+          2.5,
+          13.0
+        ],
+        "settings": {
+          "sparse_infill_density": "100%"
+        }
+      },
+      {
+        "name": "D-107 saddle and gusset",
+        "box_mm": [
+          63.0,
+          81.4,
+          82.0,
+          104.0,
+          1.8,
+          27.5
+        ],
+        "settings": {
+          "sparse_infill_density": "100%"
+        }
+      }
+    ]
   },
   {
     "file": "BO-026_BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE.stl",
     "bom": "BO-026",
     "cad_label": "BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE",
     "quantity": 1,
-    "material": "PETG, Sunlu grey",
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
     "bed_down": "Bottom (-Z)",
     "size_mm": [
       20.0,
@@ -49,7 +121,7 @@
     "bom": "BO-033",
     "cad_label": "COMPUTE_TRAY",
     "quantity": 1,
-    "material": "PETG, Sunlu grey",
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
     "bed_down": "Bottom (-Z)",
     "size_mm": [
       116.0,
@@ -60,18 +132,168 @@
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {
+    "file": "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_1.stl",
+    "bom": "CH-047",
+    "cad_label": "BODY_FRAME_C3_CARRIER_UPRIGHT_1",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Side (+X) face down, lying flat",
+    "size_mm": [
+      59.0,
+      11.0,
+      8.0
+    ],
+    "volume_mm3": 3275.12,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_2.stl",
+    "bom": "CH-047",
+    "cad_label": "BODY_FRAME_C3_CARRIER_UPRIGHT_2",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Side (+X) face down, lying flat",
+    "size_mm": [
+      59.0,
+      11.0,
+      8.0
+    ],
+    "volume_mm3": 3322.08,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-057_YAW_CARTRIDGE_HOUSING.stl",
+    "bom": "BO-057",
+    "cad_label": "YAW_CARTRIDGE_HOUSING",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Bottom (-Z), as installed",
+    "size_mm": [
+      88.0,
+      87.99,
+      8.5
+    ],
+    "volume_mm3": 12843.76,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-049_YAW_BEARING_CLAMP_RING.stl",
+    "bom": "BO-049",
+    "cad_label": "YAW_BEARING_CLAMP_RING",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Bottom (-Z)",
+    "size_mm": [
+      73.0,
+      72.71,
+      1.6
+    ],
+    "volume_mm3": 1865.1,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-045_YAW_HUB_DRIVEN_GEAR_M1_Z37.stl",
+    "bom": "BO-045",
+    "cad_label": "YAW_HUB_DRIVEN_GEAR_M1_Z37",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Gear teeth and disc bosses (top, +Z) on the bed: upside down",
+    "size_mm": [
+      53.2,
+      53.19,
+      14.0
+    ],
+    "volume_mm3": 12593.07,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-058_YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG.stl",
+    "bom": "BO-058",
+    "cad_label": "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Top (+Z) on the bed: upside down",
+    "size_mm": [
+      54.0,
+      57.29,
+      15.6
+    ],
+    "volume_mm3": 8669.52,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-056_YAW_DRIVE_HUB_ON_ST3215_HS_HORN.stl",
+    "bom": "BO-056",
+    "cad_label": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Horn face (-Z), as installed",
+    "size_mm": [
+      17.6,
+      17.6,
+      16.35
+    ],
+    "volume_mm3": 2827.68,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-046_YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF.stl",
+    "bom": "BO-046",
+    "cad_label": "YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Top (+Z) on the bed: upside down",
+    "size_mm": [
+      38.99,
+      38.95,
+      2.3
+    ],
+    "volume_mm3": 2023.61,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-073_D127_YAW_SPRING_SEAT.stl",
+    "bom": "BO-073",
+    "cad_label": "D127_YAW_SPRING_SEAT",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Bottom (-Z), as installed",
+    "size_mm": [
+      8.2,
+      11.37,
+      4.9
+    ],
+    "volume_mm3": 133.0,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-054_D107_PCB08_REMOVABLE_KEEPER.stl",
+    "bom": "BO-054",
+    "cad_label": "D107_PCB08_REMOVABLE_KEEPER",
+    "quantity": 1,
+    "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
+    "bed_down": "Bottom (-Z)",
+    "size_mm": [
+      4.5,
+      3.9,
+      1.6
+    ],
+    "volume_mm3": 22.1,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
     "file": "BO-019_BODY_SHELL.stl",
     "bom": "BO-019",
     "cad_label": "BODY_SHELL",
     "quantity": 1,
     "material": "ASA, white; ivory finish",
-    "bed_down": "Open rim (-Z)",
+    "bed_down": "Roof (top, +Z) on the bed: printed upside down",
     "size_mm": [
       162.2,
       182.2,
       110.0
     ],
-    "volume_mm3": 142509.67,
+    "volume_mm3": 142562.99,
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {
@@ -80,11 +302,11 @@
     "cad_label": "FRONT_SERVICE_PANEL_EXPOSED_SPEAKER",
     "quantity": 1,
     "material": "ASA, white; taupe finish",
-    "bed_down": "Outer face (+X)",
+    "bed_down": "Bottom edge (-Z), standing as installed",
     "size_mm": [
-      76.0,
+      17.5,
       128.0,
-      17.5
+      76.0
     ],
     "volume_mm3": 21983.56,
     "source": "final/v1/cad/export_body_prints_stl.py"
@@ -95,13 +317,28 @@
     "cad_label": "REAR_SERVICE_PANEL_OCTAGONAL",
     "quantity": 1,
     "material": "ASA, white; taupe finish",
-    "bed_down": "Outer face (-X)",
+    "bed_down": "Bottom edge (-Z), standing as installed",
     "size_mm": [
-      92.0,
+      17.5,
       126.0,
-      17.5
+      92.0
     ],
     "volume_mm3": 26959.11,
+    "source": "final/v1/cad/export_body_prints_stl.py"
+  },
+  {
+    "file": "BO-024_REAR_PANEL_BUTTON_AMBER_BEZEL.stl",
+    "bom": "BO-024",
+    "cad_label": "REAR_PANEL_BUTTON_AMBER_BEZEL",
+    "quantity": 1,
+    "material": "ASA, white; signal-amber finish",
+    "bed_down": "Back (+X, glue) face down; the visible face prints on top",
+    "size_mm": [
+      42.0,
+      42.0,
+      1.2
+    ],
+    "volume_mm3": 257.04,
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {

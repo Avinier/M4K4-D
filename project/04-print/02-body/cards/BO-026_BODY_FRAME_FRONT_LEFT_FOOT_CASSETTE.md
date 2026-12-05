@@ -6,5 +6,5 @@
 - Bed face: Bottom (-Z); mesh origin at bed corner, size [20.0, 21.0, 14.0] mm.
 - Volume: 4147.3 mm³; watertight mesh and CAD-volume match checked.
 - First-part checks: Captive M4 nut, slide and side screws.
-- Slicer gate: review supports, wall widths, shrink compensation and machine fit before sending to the lab.
+- Slicer settings and plate: [02-body README](../README.md#a1-project-files).
 - Assembly gate: verify the received hardware and the actual printed fits; this STL is not a measured part.

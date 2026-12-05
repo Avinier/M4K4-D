@@ -6,5 +6,5 @@
 - Bed face: Bottom (-Z); mesh origin at bed corner, size [116.0, 77.0, 9.55] mm.
 - Volume: 17095.8 mm³; watertight mesh and CAD-volume match checked.
 - First-part checks: Pi and cooler clearance, three tray supports.
-- Slicer gate: review supports, wall widths, shrink compensation and machine fit before sending to the lab.
+- Slicer settings and plate: [02-body README](../README.md#a1-project-files).
 - Assembly gate: verify the received hardware and the actual printed fits; this STL is not a measured part.

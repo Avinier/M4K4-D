@@ -51,6 +51,11 @@ The project settings start from bambu_a1_tpu_base_settings.json (the 2026-11-24
 Bambu Studio 2.9.2 session: A1 0.4, 0.20mm Standard, Bambu TPU 95A, textured PEI)
 and gain a second filament from the system "Generic PETG @BBL A1" preset.
 Run with ``--check DIR`` to slice every plate with the Bambu Studio CLI.
+
+Body projects (2026-12-04, not lab visits; 02-body/README.md#a1-project-files):
+  body_a1_petg  B1 body frame + small structure, B2 compute tray + yaw stage, B3 HOLD pinion half + spring seat
+  body_a1_asa   S1 HOLD body shell (roof down), S2 panels, arch pods, trims, button bezel
+written to 02-body/slicer/; ``--visit body_a1_petg --check DIR`` also prints time, grams and support per plate.
 """
 from __future__ import annotations
 
@@ -242,6 +247,78 @@ SMALL_BED = 220.0  # lab Creality
 PARTS_R = [(1, name, stl, x, y, ext, cfg) for _, name, stl, x, y, ext, cfg in PARTS_T]
 PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, 0.20 mm (PETG)"}
 
+# Body prints for an A1 (2026-12-04, 02-body/README.md#a1-project-files). Not a lab visit: two
+# projects, one per material, so each plate runs one spool. STLs from final/v1/cad/export_body_prints_stl.py,
+# already in print orientation (chosen by slicing the candidates; see that script). Settings follow the
+# chassis prints: 0.20 mm, 4 walls, 35 % gyroid; the yaw stage at 0.16 mm with slower walls for its
+# gear teeth and bearing seats; supports only on the parts that need them (tree, auto).
+BODY_STL = PRINT / "02-body" / "stl"
+BODY_SLICER = PRINT / "02-body" / "slicer"
+PETG_OAK = ("Generic PETG @BBL A1", "#B07D4B")    # Sunlu PETG Oak (filament log #3)
+ASA_WHITE = ("Generic ASA @BBL A1", "#F2F2F2")    # 3Idea white ASA, painted (filament log #1)
+# The A1 is open: less part-cooling draught than the preset's 80 % keeps ASA layers bonded and corners down.
+ASA_OPEN_A1 = {"fan_max_speed": "40", "fan_min_speed": "10", "overhang_fan_speed": "60"}
+BODY = {"layer_height": "0.20", "wall_loops": "4", "sparse_infill_density": "35%",
+        "sparse_infill_pattern": "gyroid", "enable_support": "0"}
+TREE = {"enable_support": "1", "support_type": "tree(auto)"}
+B_FRAME = {**BODY, **TREE, "brim_type": "outer_only", "brim_width": "5"}
+B_TREE = {**BODY, **TREE}
+YAW = {**BODY, "layer_height": "0.16", "outer_wall_speed": "60", "inner_wall_speed": "120"}
+YAW_TREE = {**YAW, **TREE}
+SKIN = {**BODY, "brim_type": "outer_only", "brim_width": "5"}
+SHELL = {**SKIN, **TREE, "brim_width": "8"}
+PANEL = {**SKIN, **TREE, "brim_width": "8"}   # standing 76-92 mm tall on a thin edge
+PARTS_BODY_PETG = [
+    (1, "Body frame - BO-025 (upside down, D-107 solid zones)", "BO-025_BODY_FRAME_MAIN_PRINT.stl", 72.0, 128.0, 1, B_FRAME),
+    (1, "Rear-bay module plate - CH-108", "CH-108_REAR_BAY_MODULE_PLATE.stl", 160.0, 205.0, 1, BODY),
+    (1, "C3 carrier upright 1", "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_1.stl", 218.0, 228.0, 1, BODY),
+    (1, "C3 carrier upright 2", "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_2.stl", 218.0, 208.0, 1, BODY),
+    (1, "Front-left foot cassette - BO-026", "BO-026_BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE.stl", 200.0, 178.0, 1, B_TREE),
+    (1, "PCB-08 keeper - BO-054", "BO-054_D107_PCB08_REMOVABLE_KEEPER.stl", 230.0, 178.0, 1, BODY),
+    (2, "Compute tray - BO-033", "BO-033_COMPUTE_TRAY.stl", 70.0, 205.0, 1, BODY),
+    (2, "Yaw cartridge housing - BO-057", "BO-057_YAW_CARTRIDGE_HOUSING.stl", 62.0, 95.0, 1, YAW_TREE),
+    (2, "Yaw bearing clamp ring - BO-049", "BO-049_YAW_BEARING_CLAMP_RING.stl", 192.0, 205.0, 1, YAW),
+    (2, "Yaw hub gear m1 z37 - BO-045 (upside down)", "BO-045_YAW_HUB_DRIVEN_GEAR_M1_Z37.stl", 162.0, 122.0, 1, YAW_TREE),
+    (2, "Yaw rotor - BO-058 (upside down)", "BO-058_YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG.stl", 222.0, 122.0, 1, YAW_TREE),
+    (2, "Yaw servo drive hub - BO-056", "BO-056_YAW_DRIVE_HUB_ON_ST3215_HS_HORN.stl", 162.0, 62.0, 1, YAW_TREE),
+    (3, "Pinion sprung half - BO-046 (upside down)", "BO-046_YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF.stl", 108.0, 128.0, 1, YAW),
+    (3, "Yaw spring seat - BO-073", "BO-073_D127_YAW_SPRING_SEAT.stl", 150.0, 128.0, 1, YAW),
+]
+PLATE_NAMES_BODY_PETG = {
+    1: "B1 Body frame, rear-bay plate, C3 uprights, foot, keeper (PETG)",
+    2: "B2 Compute tray and yaw stage (PETG)",
+    3: "B3 HOLD: pinion sprung half and spring seat, after the spring is measured (PETG)",
+}
+PARTS_BODY_ASA = [
+    (1, "Body shell - BO-019 (roof down)", "BO-019_BODY_SHELL.stl", 128.0, 128.0, 1, SHELL),
+    (2, "Wheel-arch pod L - BO-008", "BO-008_WHEEL_ARCH_POD_L.stl", 66.0, 37.0, 1, SKIN),
+    (2, "Wheel-arch pod R - BO-008", "BO-008_WHEEL_ARCH_POD_R.stl", 66.0, 104.0, 1, SKIN),
+    (2, "Wheel-arch trim L - BO-009", "BO-009_WHEEL_ARCH_UPPER_TRIM_L.stl", 66.0, 166.0, 1, SKIN),
+    (2, "Wheel-arch trim R - BO-009", "BO-009_WHEEL_ARCH_UPPER_TRIM_R.stl", 66.0, 222.0, 1, SKIN),
+    (2, "Rear button bezel - BO-024", "BO-024_REAR_PANEL_BUTTON_AMBER_BEZEL.stl", 150.0, 40.0, 1, SKIN),
+    (2, "Front service panel - BO-020 (standing)", "BO-020_FRONT_SERVICE_PANEL_EXPOSED_SPEAKER.stl", 198.0, 128.0, 1, PANEL),
+    (2, "Rear service panel - BO-021 (standing)", "BO-021_REAR_SERVICE_PANEL_OCTAGONAL.stl", 232.0, 128.0, 1, PANEL),
+]
+PLATE_NAMES_BODY_ASA = {
+    1: "S1 HOLD: body shell, roof down, after the clip mock-up and mic test (ASA)",
+    2: "S2 Service panels, wheel-arch pods and trims, button bezel (ASA)",
+}
+
+
+def manifest_modifiers(stl_dir: Path) -> dict:
+    """Solid-infill zones written by the export into the manifest: {stl: [(name, box, settings)]}."""
+    rows = json.loads((stl_dir / "manifest.json").read_text())
+    return {r["file"]: [(m["name"], tuple(m["box_mm"]), m["settings"]) for m in r["modifiers"]]
+            for r in rows if r.get("modifiers")}
+
+
+PROJECTS = {  # name -> options; not lab visits
+    "body_a1_petg": dict(parts=PARTS_BODY_PETG, plates=PLATE_NAMES_BODY_PETG, stl=BODY_STL, out=BODY_SLICER,
+                         filaments=[PETG_OAK], density=1.27),
+    "body_a1_asa": dict(parts=PARTS_BODY_ASA, plates=PLATE_NAMES_BODY_ASA, stl=BODY_STL, out=BODY_SLICER,
+                        filaments=[ASA_WHITE], overrides={0: ASA_OPEN_A1}, density=1.07),
+}
+
 VISITS = {  # name -> (parts, plate names)
     "m4k4-d": (PARTS, PLATE_NAMES),
     "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),  # not printed (2026-11-30); parts moved to P-W
@@ -288,44 +365,74 @@ def resolve(kind: str, name: str) -> dict:
     return d
 
 
-def project_settings() -> dict:
-    """Base A1/TPU project settings plus the PETG preset as filament 2."""
+def project_settings(filaments=FILAMENTS, overrides=None) -> dict:
+    """Base A1 project settings with one filament slot per entry of ``filaments``.
+
+    The base file is the 2026-11-24 TPU session; a slot that names the base filament keeps the
+    session's values, any other slot takes its system preset. ``overrides`` maps slot index (0-based)
+    to per-filament values (e.g. a lower fan for ASA on the open A1).
+    """
     cfg = json.loads(BASE.read_text())
-    assert cfg["filament_settings_id"] == [FILAMENTS[0][0]], cfg["filament_settings_id"]
-    petg = resolve("filament", FILAMENTS[1][0])
+    base_name = cfg["filament_settings_id"][0]
+    assert base_name == FILAMENTS[0][0], base_name
+    presets = [None if name == base_name else resolve("filament", name) for name, _ in filaments]
     skip = {"name", "from", "inherits", "instantiation", "type", "setting_id", "filament_id",
             "compatible_printers", "filament_settings_id"}
-    for k, v in petg.items():
+    keys = sorted(set().union(*(p.keys() for p in presets if p)))
+    for k in keys:
         if k in skip or k not in cfg or not isinstance(cfg[k], list):
             continue
-        cfg[k] = cfg[k] + (v if isinstance(v, list) else [v])
-    # per-filament keys the preset doesn't carry: copy filament 1's value, then set the real ones
+        base_v, new = cfg[k], []
+        for p in presets:
+            if p is None or k not in p:
+                new += base_v
+            else:
+                new += p[k] if isinstance(p[k], list) else [p[k]]
+        cfg[k] = new
+    n = len(filaments)
+    # per-filament keys the presets don't carry: repeat the base value per slot
     for k in ("filament_colour_type", "filament_is_mixed", "filament_mixed_components",
               "filament_mixed_gradient", "filament_mixed_gradient_curve",
               "filament_mixed_gradient_per_part", "filament_mixed_gradient_range",
               "filament_mixed_sublayer_ratios", "filament_nozzle_map",
               "filament_retract_length_toolchange", "filament_retract_restart_extra_toolchange",
               "filament_volume_map", "filament_diameter_map", "default_filament_colour"):
-        cfg[k] = cfg[k] * 2
-    colours = [c for _, c in FILAMENTS]
-    cfg["filament_settings_id"] = [n for n, _ in FILAMENTS]
+        cfg[k] = cfg[k][:1] * n
+    for slot, values in (overrides or {}).items():
+        for k, v in values.items():
+            assert isinstance(cfg[k], list) and len(cfg[k]) == n, (k, cfg[k])
+            cfg[k][slot] = v
+    colours = [c for _, c in filaments]
+    cfg["filament_settings_id"] = [name for name, _ in filaments]
     cfg["filament_colour"] = colours
     cfg["filament_multi_colour"] = colours
-    cfg["filament_ids"] = [cfg["filament_ids"][0], petg["filament_id"]]
-    cfg["filament_self_index"] = ["1", "2"]
-    cfg["filament_map"] = ["1", "1"]
-    cfg["flush_volumes_matrix"] = ["0", "280", "280", "0"]
-    n = len(FILAMENTS)
+    cfg["filament_ids"] = [cfg["filament_ids"][0] if p is None else p["filament_id"] for p in presets]
+    cfg["filament_self_index"] = [str(i + 1) for i in range(n)]
+    cfg["filament_map"] = ["1"] * n
+    cfg["flush_volumes_matrix"] = ["0" if i == j else "280" for i in range(n) for j in range(n)]
     bad = [k for k, v in cfg.items() if k.startswith("filament_") and isinstance(v, list) and len(v) == 1]
-    assert not bad, f"filament keys left with one value: {bad}"
+    assert n == 1 or not bad, f"filament keys left with one value: {bad}"
     return cfg
 
 
-def build_input(path: Path, parts, plate_names, title: str):
+def box_mesh(box, c):
+    """Vertices and triangles of an axis-aligned box (x0, x1, y0, y1, z0, z1), shifted by -c."""
+    x0, x1, y0, y1, z0, z1 = box
+    v = [(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+    v = [(x - c[0], y - c[1], z - c[2]) for x, y, z in v]
+    t = [(0, 2, 3), (0, 3, 1), (4, 5, 7), (4, 7, 6), (0, 1, 5), (0, 5, 4),
+         (2, 6, 7), (2, 7, 3), (0, 4, 6), (0, 6, 2), (1, 3, 7), (1, 7, 5)]
+    return v, t
+
+
+def build_input(path: Path, parts, plate_names, title: str, stl_dir: Path = STL, filaments=FILAMENTS,
+                modifiers=None, overrides=None):
+    """Write the project. ``modifiers`` maps an STL name to [(name, box, settings)] in STL coordinates."""
     model_items, resources, settings_objs, plates = [], [], [], {}
+    modifiers = modifiers or {}
     obj_files = {}
     for n, (plate, label, stl, cx, cy, ext, opts) in enumerate(parts, start=1):
-        verts, tris, lo, hi = read_stl(STL / stl)
+        verts, tris, lo, hi = read_stl(stl_dir / stl)
         c = [(lo[i] + hi[i]) / 2 for i in range(3)]
         h = hi[2] - lo[2]
         # check the part stays on the bed
@@ -333,28 +440,41 @@ def build_input(path: Path, parts, plate_names, title: str):
             half = (hi[i] - lo[i]) / 2
             assert 5 <= centre - half and centre + half <= BED - 5, (label, "off the bed")
         mesh_id = n * 65536 + 1
-        v_xml = "".join(f'<vertex x="{x - c[0]:.5f}" y="{y - c[1]:.5f}" z="{z - c[2]:.5f}"/>' for x, y, z in verts)
-        t_xml = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}"/>' for a, b, d in tris)
+        meshes = [(mesh_id, [(x - c[0], y - c[1], z - c[2]) for x, y, z in verts], tris)]
+        mods = []
+        for k, (mname, box, msettings) in enumerate(modifiers.get(stl, []), start=2):
+            mv, mt = box_mesh(box, c)
+            meshes.append((n * 65536 + k, mv, mt))
+            mods.append((n * 65536 + k, mname, msettings))
+        objs_xml = ""
+        for mid, mv, mt in meshes:
+            v_xml = "".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in mv)
+            t_xml = "".join(f'<triangle v1="{a}" v2="{b}" v3="{d}"/>' for a, b, d in mt)
+            objs_xml += (f'  <object id="{mid}" p:UUID="{uuid.uuid4()}" type="model"><mesh><vertices>{v_xml}</vertices>'
+                         f'<triangles>{t_xml}</triangles></mesh></object>\n')
         obj_files[f"3D/Objects/object_{n}.model"] = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
             'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
             'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p">\n'
             ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n'
-            f'  <object id="{mesh_id}" p:UUID="{uuid.uuid4()}" type="model"><mesh><vertices>{v_xml}</vertices>'
-            f'<triangles>{t_xml}</triangles></mesh></object>\n </resources>\n <build/>\n</model>\n'
+            f'{objs_xml} </resources>\n <build/>\n</model>\n'
         )
-        resources.append(
-            f'  <object id="{n}" p:UUID="{uuid.uuid4()}" type="model"><components>'
-            f'<component p:path="/3D/Objects/object_{n}.model" objectid="{mesh_id}" p:UUID="{uuid.uuid4()}" '
-            f'transform="1 0 0 0 1 0 0 0 1 0 0 0"/></components></object>'
-        )
+        comps = "".join(f'<component p:path="/3D/Objects/object_{n}.model" objectid="{mid}" p:UUID="{uuid.uuid4()}" '
+                        f'transform="1 0 0 0 1 0 0 0 1 0 0 0"/>' for mid, _, _ in meshes)
+        resources.append(f'  <object id="{n}" p:UUID="{uuid.uuid4()}" type="model"><components>{comps}</components></object>')
         ox, oy = plate_origin(plate)
         model_items.append(
             f'  <item objectid="{n}" p:UUID="{uuid.uuid4()}" '
             f'transform="1 0 0 0 1 0 0 0 1 {ox + cx:.6f} {oy + cy:.6f} {h / 2:.6f}" printable="1"/>'
         )
         meta = "".join(f'    <metadata key="{k}" value="{v}"/>\n' for k, v in opts.items())
+        mod_xml = "".join(
+            f'    <part id="{mid}" subtype="modifier_part">\n'
+            f'      <metadata key="name" value="{mname}"/>\n'
+            f'      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+            + "".join(f'      <metadata key="{k}" value="{v}"/>\n' for k, v in msettings.items())
+            + '    </part>\n' for mid, mname, msettings in mods)
         settings_objs.append(
             f'  <object id="{n}">\n    <metadata key="name" value="{label}"/>\n'
             f'    <metadata key="extruder" value="{ext}"/>\n{meta}'
@@ -362,7 +482,7 @@ def build_input(path: Path, parts, plate_names, title: str):
             f'      <metadata key="name" value="{label}"/>\n'
             f'      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
             f'      <metadata key="source_file" value="{stl}"/>\n'
-            f'    </part>\n  </object>\n'
+            f'    </part>\n{mod_xml}  </object>\n'
         )
         plates.setdefault(plate, []).append(n)
 
@@ -377,7 +497,7 @@ def build_input(path: Path, parts, plate_names, title: str):
             f'    <metadata key="plater_name" value="{plate_names[p]}"/>\n'
             f'    <metadata key="locked" value="false"/>\n'
             f'    <metadata key="filament_map_mode" value="Auto For Flush"/>\n'
-            f'    <metadata key="filament_maps" value="1 1"/>\n{inst}  </plate>\n'
+            f'    <metadata key="filament_maps" value="{" ".join(["1"] * len(filaments))}"/>\n{inst}  </plate>\n'
         )
 
     model = (
@@ -412,26 +532,74 @@ def build_input(path: Path, parts, plate_names, title: str):
             z.writestr(name, text)
         z.writestr("Metadata/model_settings.config",
                    '<?xml version="1.0" encoding="UTF-8"?>\n<config>\n' + "".join(settings_objs) + plate_xml + "</config>\n")
-        z.writestr("Metadata/project_settings.config", json.dumps(project_settings(), indent=4))
+        z.writestr("Metadata/project_settings.config", json.dumps(project_settings(filaments, overrides), indent=4))
+
+
+def summarise(out: Path, density: float, plate_names: dict) -> list:
+    """Per plate: time, grams and the support share, from result.json and each plate's G-code."""
+    import math
+    import re
+    res = json.loads((out / "result.json").read_text())
+    rows = []
+    for plate in res["sliced_plates"]:
+        n = plate["id"]
+        gcode = out / f"plate_{n}.gcode"
+        feat, grams = "none", {}
+        for line in gcode.open(errors="ignore"):
+            if line.startswith("; FEATURE:"):
+                feat = line.split(":", 1)[1].strip()
+            elif line.startswith(("G1 ", "G2 ", "G3 ")) and " E" in line and (" X" in line or " Y" in line):
+                e = float(re.search(r" E(-?[\d.]+)", line).group(1))
+                if e > 0:
+                    grams[feat] = grams.get(feat, 0.0) + e * math.pi * 0.875 ** 2 * density / 1000
+        head = gcode.read_text(errors="ignore")[:4000]
+        time = re.search(r"total estimated time: ([^\n;]+)", head).group(1).strip()
+        weight = float(re.search(r"total filament weight \[g\] : ([\d.]+)", head).group(1))
+        support = sum(v for k, v in grams.items() if k.startswith("Support"))
+        rows.append(dict(plate=n, name=plate_names.get(n, ""), time=time, seconds=round(plate["main_predication"]),
+                         grams=weight, support_g=round(support * weight / max(sum(grams.values()), 1e-9), 1),
+                         objects=[o["name"] for o in plate["objects"]]))
+        print(f"  plate {n}: {time:>12s}  {weight:6.1f} g  support {rows[-1]['support_g']:5.1f} g  {plate_names.get(n, '')}")
+    (out / "summary.json").write_text(json.dumps(rows, indent=2) + "\n")
+    return rows
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--visit", default="m4k4-d", choices=sorted(VISITS))
+    ap.add_argument("--visit", default="m4k4-d", choices=sorted(VISITS) + sorted(PROJECTS),
+                    help="a lab visit or a project name")
     ap.add_argument("--check", metavar="DIR", help="also slice all plates into DIR with the Bambu Studio CLI")
     a = ap.parse_args()
-    out_3mf = SLICER / f"{a.visit}.3mf"
-    out_3mf.parent.mkdir(parents=True, exist_ok=True)
-    build_input(out_3mf, *VISITS[a.visit], a.visit)
+    if a.visit in PROJECTS:
+        pj = PROJECTS[a.visit]
+        out_3mf = pj["out"] / f"{a.visit}.3mf"
+        out_3mf.parent.mkdir(parents=True, exist_ok=True)
+        build_input(out_3mf, pj["parts"], pj["plates"], a.visit, stl_dir=pj["stl"], filaments=pj["filaments"],
+                    modifiers=manifest_modifiers(pj["stl"]), overrides=pj.get("overrides"))
+        plate_names, density = pj["plates"], pj["density"]
+    else:
+        out_3mf = SLICER / f"{a.visit}.3mf"
+        out_3mf.parent.mkdir(parents=True, exist_ok=True)
+        build_input(out_3mf, *VISITS[a.visit], a.visit)
+        plate_names, density = VISITS[a.visit][1], None
     print("wrote", out_3mf)
     if a.check:
         out = Path(a.check).resolve()
         out.mkdir(parents=True, exist_ok=True)
-        # no --export-3mf: in 2.9.2 the CLI hangs after slicing while exporting a 3MF
-        r = subprocess.run([str(BAMBU), "--slice", "0", "--outputdir", str(out), str(out_3mf)],
-                           capture_output=True, text=True, timeout=600)
+        # Lab visits: no --export-3mf (in 2.9.2 the CLI hung after slicing while exporting the TPU visit's 3MF).
+        # Projects: the sliced <name>.gcode.3mf (all plates, with previews) is exported and moved next to
+        # the project; it took ~15 s for each body project on 2026-12-04.
+        sliced = [] if a.visit not in PROJECTS else ["--export-3mf", f"{a.visit}.gcode.3mf"]
+        r = subprocess.run([str(BAMBU), "--slice", "0", *sliced, "--outputdir", str(out), str(out_3mf)],
+                           capture_output=True, text=True, timeout=1800)
         print("\n".join((r.stdout + r.stderr).strip().splitlines()[-10:]))
         print("CLI exit", r.returncode)
+        if r.returncode == 0 and sliced:
+            target = out_3mf.with_name(f"{a.visit}.gcode.3mf")
+            (out / f"{a.visit}.gcode.3mf").replace(target)
+            print("wrote", target)
+        if r.returncode == 0 and density:
+            summarise(out, density, plate_names)
 
 
 if __name__ == "__main__":

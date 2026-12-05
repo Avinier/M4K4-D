@@ -1,0 +1,3 @@
+# Sliced files (G-code for every plate, ~10-15 MB each): rebuild with
+#   python3 ../../tools/make_bambu_project.py --visit body_a1_petg --check DIR   (and body_a1_asa)
+*.gcode.3mf
