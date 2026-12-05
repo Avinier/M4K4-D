@@ -513,6 +513,33 @@ def d129_j13_key_bore():
     return _z_cyl(r, z0, z1, x, y) + _blk(x - r, x + r, y, D129["key_slot_y1"], z0, z1)
 
 
+# D-130 (2026-12-05, builder): the main-fuse shelf (D-032) becomes its own flat print. On the front
+# module it was a 2 mm plate cantilevered 23 mm off the bracket column, 15 mm above the deck, so it
+# printed on support from the deck; on the 2026-12-01 print the bracket tore off with the support.
+# Nothing can brace it from below: the body's front-left foot cassette sits 1 mm under it. So the
+# module keeps the column with a 4 x 6 mm key on its top (flush with the shelf top), and the shelf
+# prints flat with a matching socket, 0.2 mm clear each side. The D-106 tie through the column
+# tunnel still goes round column, shelf and holder, and now clamps the shelf down too. Same shelf
+# envelope, so the holder, the cassette and the harness reserves see what they saw before.
+D130 = dict(
+    shelf=(52.0, 82.0, 39.0, 49.0, 71.0, 73.0),   # = body_chassis_model.FUSE_BRACKET_SHELF
+    key=(76.0, 80.0, 41.0, 47.0, 71.0, 73.0),     # on the column top (X 75-81, Y 40-48, top Z 71)
+    socket_gap=0.2,                               # per side, the shelf's socket round the key
+)
+
+
+def d130_shelf_cut():
+    """Taken off the front module: the shelf, less the key left standing on the column."""
+    return _blk(*D130["shelf"]) - _blk(*D130["key"])
+
+
+def d130_fuse_shelf():
+    """The separate shelf print (CH-114), in its installed place."""
+    g, (x0, x1, y0, y1, z0, z1) = D130["socket_gap"], D130["key"]
+    shelf = _blk(*D130["shelf"]) - _blk(x0 - g, x1 + g, y0 - g, y1 + g, z0 - 0.1, z1 + 0.1)
+    return _tag(shelf, "MAIN_FUSE_SHELF", "#4F575B")
+
+
 # D-077: J13 bolts into M4 heat-set inserts in the deck. The Ø10.4 nut sockets under the three
 # top-driven bolts let a socket hold the plain nut from below, but at the rear (X -22) the socket
 # overlaps the J04 key pocket at the rail end: the key had 6 % of its inner wall, and with the
@@ -1784,6 +1811,7 @@ DROID_INSERTS = [
     (r"CHASSIS_PRIMARY_FRAME", tub_bay_plate()),
     *[(r"CHASSIS_PRIMARY_FRAME", part) for part in tub_bay_hardware()],
     (r"CHASSIS_PRIMARY_FRAME", imu_adapter()),
+    (r"CHASSIS_PRIMARY_FRAME", d130_fuse_shelf()),   # D-130: the main-fuse shelf, now its own print
     (r"BODY_PRIMARY_FRAME", rear_bay_plate()),
     *[(r"BODY_PRIMARY_FRAME", part) for part in rear_bay_hardware()],
     *[(r"YAW_JUNCTION_PCB08", part) for part in pcb08_servo_plug()],
@@ -1851,6 +1879,8 @@ DROID_CUTS = [
     # D-106: the W03a deck slot, the fuse-holder tie tunnel and the J10-8 tunnel and notch (the D-076
     # fill above is built without them).
     *[(r"CHASSIS_FRAME_FRONT_MODULE", b) for b in d106_front_cuts()],
+    # D-130: the main-fuse shelf comes off the module (a key stays on the column); CH-114 replaces it.
+    (r"CHASSIS_FRAME_FRONT_MODULE", d130_shelf_cut()),
     # D-120: 0.5 mm +Y flat on the roll spindle's rear end for the hub set screws.
     *_d120.cuts(sys.modules[__name__]),
     *_d121.cuts(sys.modules[__name__]),   # D-121: retainer lug counterbores

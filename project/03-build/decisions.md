@@ -114,6 +114,7 @@ The central record of every decision and change made during the build phase. New
 | [D-127](#d-127) | 2026-11-29 | Body / yaw preload spring (BO-048, BO-046, BO-056, BO-057; BO-073 new) | No maker for the D-044 custom 0.22 N·m spring, so (builder) a MISUMI C-UA90R6-4-1 catalogue torsion spring (SUS304, ID 6, wire 1.0, right-hand) at about 0.053 N·m; its sideways arms are caught by a new printed spring seat keyed on BO-047's flat and by the sprung half; D-125 slot mirrored; BO-057 flange notch; yaw acceleration capped near 1,000°/s² for tracking (final/v1 droid edit, check_d127 13/13) | ACTIVE; CAD and checks complete; spring **not yet bought** (MISUMI won't supply one piece, 2026-11-30; ACCURATE T047A is the same size); HOLD on the received spring's measurements and bench B4 |
 | [D-128](#d-128) | 2026-12-03 | Chassis / inner driver posts (CH-001 front module, J15B) | The +Y inner driver post snapped off the P-F print at the deck: both inner posts stood half over the battery opening (about 19 mm² of half disc on the deck, the rest on support). A rib to the outer post is blocked by D-106 harness reserves, so a 45° corbel 10 mm long runs under each post from the deck's edge face to the deck top at |Y| 31.4: the post stands on plastic except a 0.86 mm ledge, prints without support, stays 1.12 mm from the pack straps and never rises above the deck top; the insert-backing dowel is retired (final/v1 droid edit, check_d128 11/11) | ACTIVE; CAD and checks complete; reprint as jiyasingh_3dec |
 | [D-129](#d-129) | 2026-12-05 | Body print-release review: J13 key slot and PCB-08 keeper pilot (BO-025, BO-054; BO-074 new) | The release steps were run on the body after its 2026-12-04 export. The D-107 cradle blocked the rear-right J13 key: a Ø3.5 key slot goes through its corner. The keeper's M2 pilot had a 0.2 mm wall: the boss and keeper grow 1.4 mm in +Y. The uprights get BOM row BO-074 | ACTIVE |
+| [D-130](#d-130) | 2026-12-05 | Main-fuse shelf becomes its own flat print (CH-001 front module; CH-114 new) | The D-032 shelf was a 2 mm plate cantilevered 23 mm off the bracket column, 15 mm above the deck, so it printed on support, and on the 2026-12-01 print the bracket tore off with it. The body's foot cassette sits 1 mm under it, so it can't be braced. The module keeps the column with a 4 × 6 mm key; the shelf prints flat with a socket 0.2 mm clear and the D-106 column tie clamps it | ACTIVE |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4889,3 +4890,34 @@ Slide the unit onto BO-047 with Loctite 641 on the fixed half's fit. The seat's 
 - **`check_d109_routes` is 98/100.** Route boxes T2_M5_TO_S5 and T2_W10_FROM_M4 under the tray graze the M2 × 6 hex standoffs, since the 2026-11-29 change from round standoffs. They are harness reserves, not prints: nudge them before the harness is built.
 - **`check_d107_neck` was 12/13 on a stale label list.** It still expected the M2 × 4 retainer screws that D-121 replaced. The check now accepts the D-121 pan heads and passes 13/13. The 26 body checks re-run for the review are listed in it.
 - **Bought parts not yet measured.** Under the print workflow, only the foot cassette, arch pods and trims are print-ready. **The builder gave the body the chassis batch's nominal-CAD exception on 2026-12-05, for all five A1 plates, the shell (S1) and the spring parts (B3) included** ([04-print/workflow.md](../04-print/workflow.md#body-batch-exception--2026-12-05)). The likeliest reprints are listed in the review's Decision section.
+
+## D-130
+
+**2026-12-05 · Main-fuse shelf: off the front module's bracket column, as its own flat print (CH-001; CH-114 new; final/v1 droid edit) · ACTIVE; `check_d130_fuse_shelf.py` 9/9; on the reprint bed `jiyasingh_3dec`**
+
+**Why.** The builder scrapped the P-F front module (2026-12-01 print, lab Creality, settings-free file): the supports were hard to remove, and the main-fuse bracket and a driver post tore off with them (2026-12-05). The post is D-128. The bracket ([D-032](#d-032)) is a 6 × 8 mm column at X 75–81, Y 40–48 with a 2 mm shelf on top (X 52–82, Y 39–49, Z 71–73) for the CH-028 holder. The shelf sticks out 23 mm from the column, 15 mm above the deck top, so it printed on support standing on the deck. It can't be braced from below: the body's front-left foot cassette (BO-026, X 54–74, Z 56–70) sits 1.0 mm under it, which is why the cassette slides in sideways (droid-tree probe, 2026-12-05). Its free end is also over the +Y driver board.
+
+**Decision (builder, 2026-12-05: "make shelf separate n add in the reprint project").**
+- **The shelf comes off the module.** The module keeps the column, with a **4 × 6 × 2 mm key** on its top (X 76–80, Y 41–47, Z 71–73), flush with the shelf top.
+- **The shelf is a new print, CH-114** (`MAIN_FUSE_SHELF`): the same 30 × 10 × 2 mm envelope, with a 4.4 × 6.4 mm through socket, 0.2 mm clear of the key on each side. It prints flat on its underside: no support, 10 layers at 0.20 mm.
+- **Retention is unchanged.** The D-106 tie through the column tunnel (Z 66.5–68.1) still goes round column, shelf and holder, so it now clamps the shelf down onto the column as well. The key keeps the shelf from turning or sliding.
+- **Assembly:** drop the shelf onto the key, set the holder on it, then fit the tie. The cassette still slides in under the shelf; with the shelf off, there is more room to do it.
+
+**Where.**
+- `D130`, `d130_shelf_cut()` (in `DROID_CUTS` on `CHASSIS_FRAME_FRONT_MODULE`) and `d130_fuse_shelf()` (in `DROID_INSERTS`, under `CHASSIS_PRIMARY_FRAME`), in `makad-v1.step.py`. The chassis source still draws the shelf; the droid overrides it.
+- `check_d130_fuse_shelf.py` **9/9**:
+  - the shelf is off the module (552 mm³), the key stays, and the module is one solid;
+  - no material is left above the deck top in the old footprint (230 rays);
+  - the part is a flat 543.68 mm³ prism;
+  - the socket is 0.200 mm from the key, and the shelf sits on the column top with no overlap;
+  - it overlaps nothing in the droid tree (parts, envelopes, harness reserves);
+  - it is 1.0 mm above the cassette, and the holder envelope sits on its top;
+  - the column tie tunnel is open through the column;
+  - planted: the source module carries the shelf (552 mm³).
+- `export_chassis_front_stl.py` **28/28**, now with mesh checks for D-130. It also exports `CH-114_MAIN_FUSE_SHELF.stl` (closed, volume, flat on the bed, socket open). The front module goes from 83,169.0 to 82,617.0 mm³.
+- `check_d128_driver_posts` 11/11 and `check_d106_harness` 134/134, re-run.
+- **Reprint bed** `jiyasingh_3dec` (P-R): both frame modules, the keel wear shoe and the shelf. Bambu A1 6 h 35 m, 126.4 g; Creality copy 6 h 32 m, 123.9 g (OrcaSlicer, K1C profile, 4 walls, 35 %). The front module now has no support above the deck in the old shelf footprint. The support under the deck, about 10 g built up from the bed, is unchanged.
+
+**Not changed:** the column, the holder envelope and position, the D-106 tunnel and tie, the body's foot cassette and its M4 joint, the mass register (the shelf only moves from the frame row to its own part; net 8 mm³ less for the socket's 0.2 mm gap, about 0.01 g).
+
+**BOM:** new CH-114 (main-fuse shelf, print). CH-001 notes that its fuse bracket keeps only the column.

@@ -1,25 +1,16 @@
 {
  "script": "export_chassis_front_stl",
- "passed": 22,
- "total": 22,
+ "passed": 28,
+ "total": 28,
  "rows": [
   {
    "check": "brep_balance_hole_open",
    "ok": true,
-   "material_on_axis": [
-    [
-     71.0,
-     73.0
-    ]
-   ],
+   "material_on_axis": [],
    "material_beside": [
     [
      52.0,
      56.0
-    ],
-    [
-     71.0,
-     73.0
     ]
    ]
   },
@@ -103,8 +94,8 @@
   {
    "check": "mesh_volume_matches_brep",
    "ok": true,
-   "mesh_mm3": 83169.0479,
-   "brep_mm3": 83169.286
+   "mesh_mm3": 82617.0479,
+   "brep_mm3": 82617.286
   },
   {
    "check": "mesh_on_bed_at_origin",
@@ -225,6 +216,48 @@
     22.9,
     29.9
    ]
+  },
+  {
+   "check": "mesh_d130_no_shelf_above_deck",
+   "ok": true,
+   "highest_z": 56.0
+  },
+  {
+   "check": "mesh_d130_key_on_column",
+   "ok": true,
+   "key_top_z": 73.0
+  },
+  {
+   "check": "shelf_mesh_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 32
+  },
+  {
+   "check": "shelf_mesh_volume_matches_brep",
+   "ok": true,
+   "mesh_mm3": 543.68,
+   "brep_mm3": 543.68
+  },
+  {
+   "check": "shelf_mesh_flat_on_bed",
+   "ok": true,
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    30.0,
+    10.0,
+    2.0
+   ]
+  },
+  {
+   "check": "shelf_mesh_socket_open",
+   "ok": true,
+   "crossings": []
   }
  ]
 }

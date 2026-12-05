@@ -1,11 +1,14 @@
-"""Export CH-001 CHASSIS_FRAME_FRONT_MODULE to 04-print with every droid edit (D-095, D-106 and D-128 included).
+"""Export CH-001 CHASSIS_FRAME_FRONT_MODULE to 04-print with every droid edit (D-095, D-106, D-128 and D-130
+included), and the D-130 main-fuse shelf CH-114.
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 1 min.
 D-095 added the balance-lead Ø5 deck hole and the tub-bay plate's insert pilots (two M3 x 4 in the
 deck strip, two M3 x 6 in the front crossmember). D-106 added the harness features: the W03a deck
 slot, the J10-8 tunnel and notch under the crossmember, the fuse-holder tie tunnel through the
 bracket column and two deck tie lugs. D-128 added 45-degree corbels under the two inner driver posts
-(check_d128_driver_posts.py checks them in the B-rep). The script checks the D-095 features in the B-rep
+(check_d128_driver_posts.py checks them in the B-rep). D-130 took the main-fuse shelf off the bracket
+column, leaving a key on its top; the shelf is its own flat print, CH-114, exported here too, flat
+as installed (check_d130_fuse_shelf.py checks both in the B-rep). The script checks the D-095 features in the B-rep
 (check_d106_harness.py checks the D-106 ones), writes the STL in print orientation (tub bottom down,
 as it sits, D-076; min corner at the origin, as the 2026-11-01 package), then re-checks the mesh:
 closed (every edge in exactly two triangles), volume against the B-rep, the hole, pilots, slot and
@@ -24,6 +27,7 @@ import module_checks as C
 LABEL = "CHASSIS_FRAME_FRONT_MODULE"
 OUT = C.HERE.parents[2].parent / "04-print" / "01-chassis" / "stl"
 FILE = "CH-001_CHASSIS_FRAME_FRONT_MODULE.stl"
+SHELF_LABEL, SHELF_FILE = "MAIN_FUSE_SHELF", "CH-114_MAIN_FUSE_SHELF.stl"
 
 
 def read_stl(path):
@@ -158,6 +162,13 @@ def main():
         inside = any(lo_z < 55.5 + sz < hi_z for lo_z, hi_z in zip(zs[0::2], zs[1::2]))
         r.check(f"mesh_d128_corbel_{'pY' if side > 0 else 'nY'}", inside, crossings=zs[:6])
 
+    # D-130 on the mesh: nothing above the deck top where the shelf was; the key on the column top.
+    k = entry.D130["key"]
+    over = [max(ray_z_hits(tri, x + sx, y + sy), default=0.0) - sz for x in (55.0, 62.0, 70.0) for y in (40.0, 44.0, 48.0)]
+    r.check("mesh_d130_no_shelf_above_deck", max(over) <= 56.0 + 0.01, highest_z=round(max(over), 3))
+    top = max(ray_z_hits(tri, (k[0] + k[1]) / 2 + sx, (k[2] + k[3]) / 2 + sy), default=0.0) - sz
+    r.check("mesh_d130_key_on_column", abs(top - k[5]) < 0.01, key_top_z=round(top, 3))
+
     # 4. Manifest row.
     mf = OUT / "manifest.json"
     rows = json.loads(mf.read_text())
@@ -165,9 +176,35 @@ def main():
     old = dict(row)
     row["size_mm"] = [round(float(v), 1) for v in (hi - lo)]
     row["volume_mm3"] = round(vol_mesh, 3)
-    row["source"] = "final/v1/cad/export_chassis_front_stl.py (D-095, D-106 and D-128 features; regenerated 2026-12-03)"
-    mf.write_text(json.dumps(rows, indent=2) + "\n")
+    row["source"] = "final/v1/cad/export_chassis_front_stl.py (D-095, D-106, D-128 and D-130 features; regenerated 2026-12-05)"
     print(json.dumps(dict(old=dict(size=old["size_mm"], volume=old["volume_mm3"]), new=dict(size=row["size_mm"], volume=row["volume_mm3"], triangles=len(tri))), indent=1))
+
+    # 5. D-130: the main-fuse shelf, flat as installed (its underside on the bed).
+    shelf = C.find(leaves, SHELF_LABEL).shape
+    sb = C._box(shelf)
+    s_shift = (-sb[0], -sb[1], -sb[2])
+    s_path = OUT / SHELF_FILE
+    export_stl(C.moved(shelf, s_shift), str(s_path), tolerance=0.01, angular_tolerance=0.2)
+    st = read_stl(s_path)
+    s_lo, s_hi = st.reshape(-1, 3).min(0), st.reshape(-1, 3).max(0)
+    s_mesh, s_brep = mesh_volume(st), C.volume(shelf)
+    s_open, s_deg = mesh_closed(st)
+    r.check("shelf_mesh_closed", s_open == 0, open_edges=s_open, degenerate_dropped=s_deg, triangles=len(st))
+    r.check("shelf_mesh_volume_matches_brep", abs(s_mesh - s_brep) / s_brep < 0.002, mesh_mm3=s_mesh, brep_mm3=s_brep)
+    r.check("shelf_mesh_flat_on_bed", np.allclose(s_lo, 0.0, atol=0.01) and abs(s_hi[2] - 2.0) < 0.01,
+            min=list(s_lo), size=list(s_hi - s_lo))
+    k = entry.D130["key"]
+    sock = ray_z_hits(st, (k[0] + k[1]) / 2 + s_shift[0], (k[2] + k[3]) / 2 + s_shift[1])
+    r.check("shelf_mesh_socket_open", not sock, crossings=sock)
+    srow = next((x for x in rows if x["cad_label"] == SHELF_LABEL), None)
+    if srow is None:
+        srow = dict(file=SHELF_FILE, bom="CH-114", cad_label=SHELF_LABEL, quantity=1, material="PETG deep slate",
+                    bed_down="-Z")
+        rows.insert(rows.index(row) + 1, srow)
+    srow["size_mm"] = [round(float(v), 1) for v in (s_hi - s_lo)]
+    srow["volume_mm3"] = round(s_mesh, 3)
+    srow["source"] = "final/v1/cad/export_chassis_front_stl.py (D-130: off the front module's fuse bracket; exported 2026-12-05)"
+    mf.write_text(json.dumps(rows, indent=2) + "\n")
     r.finish()
 
 

@@ -11,8 +11,23 @@
       128.0,
       41.0
     ],
-    "volume_mm3": 83169.048,
-    "source": "final/v1/cad/export_chassis_front_stl.py (D-095, D-106 and D-128 features; regenerated 2026-12-03)"
+    "volume_mm3": 82617.048,
+    "source": "final/v1/cad/export_chassis_front_stl.py (D-095, D-106, D-128 and D-130 features; regenerated 2026-12-05)"
+  },
+  {
+    "file": "CH-114_MAIN_FUSE_SHELF.stl",
+    "bom": "CH-114",
+    "cad_label": "MAIN_FUSE_SHELF",
+    "quantity": 1,
+    "material": "PETG deep slate",
+    "bed_down": "-Z",
+    "size_mm": [
+      30.0,
+      10.0,
+      2.0
+    ],
+    "volume_mm3": 543.68,
+    "source": "final/v1/cad/export_chassis_front_stl.py (D-130: off the front module's fuse bracket; exported 2026-12-05)"
   },
   {
     "file": "CH-001_CHASSIS_FRAME_REAR_MODULE.stl",

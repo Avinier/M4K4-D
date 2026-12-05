@@ -59,7 +59,7 @@ motor bay: the motors sit in it, and the deck has no plate there.
 | Ballast screw holes | Ø3.4 with a 90° countersink Ø6.5 at (74, ±20) | J12 |
 | Driver posts, 4 × Ø7 | Z 56–66 at (41.05, ±34.04) and (41.05, ±54.36); Ø3.5 × 4.1 insert pilot (D-075; was Ø3.9) | J15B |
 | Motor-lead tie bridges, 2 | X 19–24, \|Y\| 37–43, Z 56–59 | One zip tie each (CH-082) |
-| Fuse bracket (D-032) | Column X 75–81, Y 40–48, up to Z 71; shelf X 52–82, Y 39–49, Z 71–73; D-106 tie tunnel 3 × 1.6 along Y through the column at Z 66.5–68.1 | Main-fuse holder (ATOF) on the +Y side, one tie round column, shelf and holder |
+| Fuse bracket (D-032) | Column X 75–81, Y 40–48, up to Z 71, with a 4 × 6 × 2 mm key on top since D-130; the shelf (X 52–82, Y 39–49, Z 71–73) is the separate CH-114 print, socketed over the key; D-106 tie tunnel 3 × 1.6 along Y through the column at Z 66.5–68.1 | Main-fuse holder (ATOF) on the +Y side, one tie round column, shelf and holder |
 | IMU seat | Flat deck at X 13–29, Y ±10; Ø1.6 pilots through the deck at (22, ±7.5) (D-075) | J15A |
 
 ### 1.2 Rear module, feature by feature
@@ -128,7 +128,7 @@ layout above turned up. Fixes are droid edits in `final/v1`, checked by
 | 5 | M2.5 × 4 inserts (CH-080) not bought; pilot Ø3.9 equals their listed OD | **Fixed in CAD** (Ø3.5, OD − 0.4). Still to buy; measure the OD on arrival and correct the pilot before export if it isn't 3.9 |
 | 6 | No IMU pilots; the BOM spoke of a Ø1.6 pilot the CAD didn't have. The board's rear 4 mm (X 13–17) overhangs the motor bay | **Fixed:** Ø1.6 through the deck. The overhang is the connector end; the plug is pushed in along X, so the two screws take it. Kept |
 | 7 | The 1.5 mm hatch carries the about 110 g pack | **Closed by calculation:** about 3 N per screw at 10 g; head pull-through about 400 N. The J11B inversion and shock test stays |
-| 8 | Fuse shelf, a 30 mm cantilever on one 6 × 8 mm column | **Printed on support** (§5). A gusset under it would fill the body's front-left foot cassette. It carries only the fuse holder |
+| 8 | Fuse shelf, a 30 mm cantilever on one 6 × 8 mm column | Was printed on support (§5): a gusset under it would fill the body's front-left foot cassette. On the 2026-12-01 print it tore off with its support, so since [D-130](../../../03-build/decisions.md#d-130) it is its own flat print (CH-114) on a key on the column |
 
 Not ours but found here: the body's service-panel inserts (BO-063) are the same OD 4.4 insert in
 Ø4.3 pilots. They go to the body print review.
@@ -143,7 +143,7 @@ filaments, the J04 inserts pull along the layers and the J13 bolts clamp across 
 
 | Print | Face on the bed | Bed | Support (tree, PETG) | Faces that must come out clean |
 |---|---|---|---|---|
-| Front module | **Tub bottom** (Z 32), as it sits in the robot | 2894 mm² (D-106) | 1109 mm² (D-106; the nose tunnel roof is a 9 mm² bridge): deck underside at X 17–24 (7 mm ledge on the motor bay), the two corner pockets beside the tub's front corners and round the front-left J13 socket, the fuse shelf, the tub window head. The D-077 J13 bosses print without support | J04 rail-end faces, keys and pilots; deck top (J13 feet, posts); the four hatch bosses (on the bed); J13 sockets; pod pilots and the crossmember front face |
+| Front module | **Tub bottom** (Z 32), as it sits in the robot | 2894 mm² (D-106) | 1109 mm² (D-106; the nose tunnel roof is a 9 mm² bridge): deck underside at X 17–24 (7 mm ledge on the motor bay), the two corner pockets beside the tub's front corners and round the front-left J13 socket, the tub window head (the fuse shelf was here until D-130, now CH-114). The D-077 J13 bosses print without support | J04 rail-end faces, keys and pilots; deck top (J13 feet, posts); the four hatch bosses (on the bed); J13 sockets; pod pilots and the crossmember front face |
 | Rear module | **Deck top** (Z 56) | 3551 mm² | 194 mm²: the four crossmember ends beyond the deck (\|Y\| 56–66) and the tie lug | Deck top (on the bed: J13 seat); J04 rail-end faces, keys and pilots; keel pilots and the crossmember underside |
 | Hatch | **Outer face** (Z 30.5) | 4915 mm² | None | Flat both sides; four screw holes; strap slots |
 
@@ -165,7 +165,7 @@ filaments, the J04 inserts pull along the layers and the J13 bolts clamp across 
 - **Why the supports stay.** A 45° wedge under the front X 17–24 ledge would meet the encoder
   plug if the motor arrives with its header turned +X (D-072). Filling the rear crossmember
   ends would touch the carriers and the body frame. A gusset under the fuse shelf would fill
-  the body's front-left foot cassette.
+  the body's front-left foot cassette, so D-130 made the shelf its own flat print instead.
 - **Bed-face holes.** The rear J13 holes (Ø4.5) and rear pin hole (Ø4.1) open on the bed, so
   elephant's foot narrows them. Use the slicer's elephant-foot compensation, and run a Ø4.1
   drill through the pin hole by hand.
@@ -291,7 +291,7 @@ the chassis source is unchanged. Checks: [`check_frame_print.py`](../../../03-bu
 | F | Module orientation on hold since D-033 | Front tub bottom down, rear deck down, hatch outer face down | [D-076](../../../03-build/decisions.md#d-076) | print §7 |
 | G | The front module stood on its tub walls (469 mm² of bed) | Rails, ribs and crossmember down to Z 32: 2901 mm² | [D-076](../../../03-build/decisions.md#d-076) | print §7–8 |
 | H | Rear crossmember strip an 8 mm ledge off the bed | Up to the deck top | [D-076](../../../03-build/decisions.md#d-076) | print §7–8 |
-| I | Fuse shelf, a 30 mm cantilever | Printed on support; a gusset would fill the body's foot cassette | [D-076](../../../03-build/decisions.md#d-076) | print §7 |
+| I | Fuse shelf, a 30 mm cantilever | Printed on support; a gusset would fill the body's foot cassette. Superseded by D-130: separate flat print CH-114 | [D-076](../../../03-build/decisions.md#d-076), [D-130](../../../03-build/decisions.md#d-130) | print §7 |
 | J | Inner driver posts half over the battery opening | Kept; back with a Ø3 dowel while pressing the insert | [D-076](../../../03-build/decisions.md#d-076) | assembly §8 |
 | J2 | The +Y inner post snapped off the first print (2026-12-02) | 45° corbel under each inner post; dowel retired | [D-128](../../../03-build/decisions.md#d-128) | check_d128 11/11; assembly §8 |
 | K | Rear J13 nuts can't be held with the carriers on; their sockets had cut away the rear J04 key seats (6 % inner wall) | M4 × 8 inserts in the deck at the three top-driven bolts; sockets filled; key pockets re-cut | [D-077](../../../03-build/decisions.md#d-077) | assembly §1–2, §6 |

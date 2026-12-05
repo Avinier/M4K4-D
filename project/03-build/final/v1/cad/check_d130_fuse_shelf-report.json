@@ -1,0 +1,75 @@
+{
+ "script": "check_d130_fuse_shelf",
+ "passed": 9,
+ "total": 9,
+ "rows": [
+  {
+   "check": "shelf_off_module_key_on_column",
+   "ok": true,
+   "shelf_material_left_mm3": 0.0,
+   "key_inside_module": 1.0,
+   "solids": 1,
+   "key_mm3": 48.0
+  },
+  {
+   "check": "no_material_above_deck_in_old_footprint",
+   "ok": true,
+   "highest_material_z": 56.0,
+   "deck_top_z": 56.0,
+   "points": 230
+  },
+  {
+   "check": "shelf_flat_plate_prints_without_support",
+   "ok": true,
+   "volume_mm3": 543.68,
+   "prism_volume_mm3": 543.68,
+   "thickness": 2.0,
+   "size": [
+    30.0,
+    10.0
+   ]
+  },
+  {
+   "check": "socket_clear_of_key_and_seated_on_column",
+   "ok": true,
+   "socket_gap_mm": 0.2,
+   "shelf_to_module_mm": 0.0,
+   "overlap_mm3": 0.0,
+   "shelf_bottom_z": 71.0,
+   "key_top_z": 73.0
+  },
+  {
+   "check": "shelf_overlaps_nothing_else",
+   "ok": true,
+   "overlaps": []
+  },
+  {
+   "check": "shelf_clear_of_body_foot_cassette",
+   "ok": true,
+   "gap_mm": 1.0
+  },
+  {
+   "check": "fuse_holder_sits_on_shelf",
+   "ok": true,
+   "gap_mm": 0.0,
+   "overlap_mm3": 0.0,
+   "holder_bottom_z": 73.0
+  },
+  {
+   "check": "column_tie_tunnel_open_through_column",
+   "ok": true,
+   "material_on_axis": [],
+   "column_under_tunnel": [
+    [
+     40.0,
+     48.0
+    ]
+   ]
+  },
+  {
+   "check": "planted_source_module_has_shelf",
+   "ok": true,
+   "shelf_material_mm3": 552.0
+  }
+ ]
+}

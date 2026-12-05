@@ -39,6 +39,8 @@ jiyasingh_2dec, Wed 2 Dec (the frames took Tuesday night):
 jiyasingh_3dec, Thu 3 Dec:
   1  P-R  frame front + rear modules reprinted with our settings; front module with the D-128 corbels
           under the inner driver posts (the P-F +Y post snapped off)
+          + keel wear shoe CH-009 (the P-W one was lost, builder 2026-12-05)
+          + main-fuse shelf CH-114 (D-130: off the front module's bracket, printed flat)
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -243,9 +245,17 @@ SMALL_BED = 220.0  # lab Creality
 # defaults (2 walls, 15 %) and its +Y inner driver post snapped off at the deck. The front module now has
 # the D-128 corbels under both inner posts (final/v1/cad/export_chassis_front_stl.py); the rear module is
 # unchanged. Same parts, places and settings as P-F; within 220 x 220, so use the _creality copy on the
-# lab's Creality. Drop the rear module from the bed if the P-F rear passes its checks.
-PARTS_R = [(1, name, stl, x, y, ext, cfg) for _, name, stl, x, y, ext, cfg in PARTS_T]
-PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, 0.20 mm (PETG)"}
+# lab's Creality. 2026-12-05 (builder): the P-F front module is scrapped and both modules are reprinted
+# (the P-F rear also printed on Creality defaults); the P-W wear shoe was lost, so one goes on this bed
+# with its P-W settings, right of the rear module. D-130: the front module's fuse shelf is now its own
+# flat print (CH-114) beside the shoe, and the module needs no support above the deck there.
+PARTS_R = [(1, name, stl, x, y, ext, cfg) for _, name, stl, x, y, ext, cfg in PARTS_T] + [
+    (1, "Keel wear shoe - CH-009 (P-W one lost)", SHOE, 195.0, 128.0, 2, NIGHT),
+    # D-130 (builder, 2026-12-05): the fuse shelf off the bracket column, flat; 0.20 mm gives exactly 2.0
+    (1, "Main-fuse shelf - CH-114 (D-130)", "CH-114_MAIN_FUSE_SHELF.stl", 195.0, 100.0, 2,
+     {**NIGHT, "layer_height": "0.20"}),
+]
+PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, D-130 shelf off, 0.20 mm; wear shoe, fuse shelf (PETG)"}
 
 # Body prints for an A1 (2026-12-04, 02-body/README.md#a1-project-files). Not a lab visit: two
 # projects, one per material, so each plate runs one spool. STLs from final/v1/cad/export_body_prints_stl.py,
