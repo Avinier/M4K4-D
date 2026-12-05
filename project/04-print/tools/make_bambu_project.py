@@ -36,6 +36,9 @@ jiyasingh_2dec, Wed 2 Dec (the frames took Tuesday night):
           bezel, shoe, shims x2 (keel body printed on P-N; no spares, builder 2026-12-01), laid out within 220 x 220
           + tub-bay plate CH-106 (added 2026-12-02, card pockets for an assumed 4.0 mm BMS)
           + IMU pedestal CH-107 for the MPU-6050 (added 2026-12-02)
+jiyasingh_3dec, Thu 3 Dec:
+  1  P-R  frame front + rear modules reprinted with our settings; front module with the D-128 corbels
+          under the inner driver posts (the P-F +Y post snapped off)
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
 m4k4-d is the droid's name, kept only for the 2026-11-26 file.
@@ -231,12 +234,21 @@ PARTS_W = [
 PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits, tub plate, IMU pedestal (PETG)"}
 SMALL_BED = 220.0  # lab Creality
 
+# jiyasingh_3dec, P-R: the frame reprint (2026-12-03). P-F went through a settings-free file on Creality
+# defaults (2 walls, 15 %) and its +Y inner driver post snapped off at the deck. The front module now has
+# the D-128 corbels under both inner posts (final/v1/cad/export_chassis_front_stl.py); the rear module is
+# unchanged. Same parts, places and settings as P-F; within 220 x 220, so use the _creality copy on the
+# lab's Creality. Drop the rear module from the bed if the P-F rear passes its checks.
+PARTS_R = [(1, name, stl, x, y, ext, cfg) for _, name, stl, x, y, ext, cfg in PARTS_T]
+PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, 0.20 mm (PETG)"}
+
 VISITS = {  # name -> (parts, plate names)
     "m4k4-d": (PARTS, PLATE_NAMES),
     "jiyasingh_30nov": (PARTS_E, PLATE_NAMES_E),  # not printed (2026-11-30); parts moved to P-W
     "jiyasingh_30nov_1": (PARTS_N, PLATE_NAMES_N),
     "jiyasingh_1dec": (PARTS_T, PLATE_NAMES_T),
     "jiyasingh_2dec": (PARTS_W, PLATE_NAMES_W),
+    "jiyasingh_3dec": (PARTS_R, PLATE_NAMES_R),
 }
 
 

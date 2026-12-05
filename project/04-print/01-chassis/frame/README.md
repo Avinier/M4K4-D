@@ -1,5 +1,7 @@
 # Primary frame — parts, joints and the review layout
 
+> **D-128 (2026-12-03).** The +Y inner driver post snapped off the P-F print at the deck. Both inner posts now stand on a 45° corbel under the deck edge (X 36–46, from the deck's edge face at Z 53.4 to the deck top at |Y| 31.4), so they no longer hang half over the battery opening and print without support. The backing dowel in §5 and §6 is no longer needed. The front-module STL is re-exported; reprint from `jiyasingh_3dec`. See [D-128](../../../03-build/decisions.md#d-128).
+>
 > **D-106 (2026-11-13).** The harness features below marked D-106 (nose tunnel, W03a slot, column tie tunnel, two tie lugs) are in the re-exported front-module STL; orientation unchanged, supports 1109 mm². See [D-106](../../../03-build/decisions.md#d-106).
 >
 > **D-093/D-095 print note (2026-11-07).** This review predates the front-deck balance hole and the S18 tub plate. The front-module STL was re-exported with both sets of features ([D-099](../../../03-build/decisions.md#d-099), 13/13 checks): the Ø5 balance hole at (52, 47.4) through the deck, two M3 × 4 insert pilots through the deck strip at (21, ±24.5) and two M3 × 6 pilots in the front crossmember at (83, ±20). All four are vertical, so orientation and supports below are unchanged.
@@ -168,8 +170,9 @@ filaments, the J04 inserts pull along the layers and the J13 bolts clamp across 
   elephant's foot narrows them. Use the slicer's elephant-foot compensation, and run a Ø4.1
   drill through the pin hole by hand.
 - **Inner driver posts.** The two posts at Y ±34.04 stand half over the battery aperture
-  (edge \|Y\| 34.0). They print on a little support and carry a 3 g board. Back each one with
-  a dowel through the aperture, with the pack out, while pressing its insert in.
+  (edge \|Y\| 34.0). Since [D-128](../../../03-build/decisions.md#d-128) each stands on a 45° corbel under the deck edge, so
+  it prints without support and needs no backing when its insert goes in. (Before D-128 they printed
+  on a little support, and the +Y one snapped off the first print.)
 - **Printer.** Both modules fit the A1 (256 mm); the front is 75 × 128 × 41 mm as it lies.
   Settings (walls, infill, hole compensation) go in with the settings column for the whole
   chassis list.
@@ -187,7 +190,7 @@ bolts now go into M4 inserts in the deck ([D-077](../../../03-build/decisions.md
 - 2.5 mm hex key: J13 (ISO 7380 M4).
 - Phillips driver to suit the ordered CH-081 M2.5 × 6 round heads: J15B. The CAD check used the modelled low-head screw/key; confirm the received head and actual driver envelope before assembly.
 - PH1 screwdriver: J12 (M3 countersunk). PH0 or T6, to suit the screws received: J15A.
-- Soldering iron with M2.5, M3 and M4 insert tips. A Ø3 dowel or drill blank to back the inner driver posts.
+- Soldering iron with M2.5, M3 and M4 insert tips.
 - Ø4.1 drill (by hand) for the rear pin hole.
 - Torque screwdriver covering 0.15–0.6 N·m with 1.5, 2 and 2.5 mm hex and PH1 bits.
 
@@ -212,8 +215,8 @@ bolts now go into M4 inserts in the deck ([D-077](../../../03-build/decisions.md
    - J04, 8 × M3 × 6: from the rail-end faces (X ±17), along X, before the carriers.
    - J11A, 4 × M3 × 6: into the tub bosses from below.
    - J13, 3 × M4 × 8: from the deck top at (−22, ±48) and (64, −48).
-   - J15B, 4 × M2.5 × 4: from above into the post tops. Back the two inner posts, which stand
-     half over the battery opening, with the dowel from below through the open tub.
+   - J15B, 4 × M2.5 × 4: from above into the post tops. The two inner posts stand on their
+     D-128 corbels, so nothing is needed behind them.
    - The pod (2) and keel (4) inserts: see the nose and keel pages.
 
 ### B. Before the modules are joined
@@ -290,6 +293,7 @@ the chassis source is unchanged. Checks: [`check_frame_print.py`](../../../03-bu
 | H | Rear crossmember strip an 8 mm ledge off the bed | Up to the deck top | [D-076](../../../03-build/decisions.md#d-076) | print §7–8 |
 | I | Fuse shelf, a 30 mm cantilever | Printed on support; a gusset would fill the body's foot cassette | [D-076](../../../03-build/decisions.md#d-076) | print §7 |
 | J | Inner driver posts half over the battery opening | Kept; back with a Ø3 dowel while pressing the insert | [D-076](../../../03-build/decisions.md#d-076) | assembly §8 |
+| J2 | The +Y inner post snapped off the first print (2026-12-02) | 45° corbel under each inner post; dowel retired | [D-128](../../../03-build/decisions.md#d-128) | check_d128 11/11; assembly §8 |
 | K | Rear J13 nuts can't be held with the carriers on; their sockets had cut away the rear J04 key seats (6 % inner wall) | M4 × 8 inserts in the deck at the three top-driven bolts; sockets filled; key pockets re-cut | [D-077](../../../03-build/decisions.md#d-077) | assembly §1–2, §6 |
 | L | Half of each new insert pilot stood in air below the deck | 45° cone bosses; pin holes kept through | [D-077](../../../03-build/decisions.md#d-077) | assembly §1 |
 | M | Front-right J13 nut reachable only with the hatch off | Same inserts as K | [D-077](../../../03-build/decisions.md#d-077) | assembly §6 |

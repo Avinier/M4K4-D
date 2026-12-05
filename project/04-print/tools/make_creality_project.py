@@ -89,7 +89,7 @@ def check(path: Path) -> None:
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["jiyasingh_1dec", "jiyasingh_2dec"]:
+    for name in sys.argv[1:] or ["jiyasingh_1dec", "jiyasingh_2dec", "jiyasingh_3dec"]:
         out = convert(name)
         print("wrote", out)
         check(out)

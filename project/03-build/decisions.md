@@ -112,6 +112,7 @@ The central record of every decision and change made during the build phase. New
 | [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm | ACTIVE; CAD and checks complete; bench B4 lash open; sprung-half slot mirrored by [D-127](#d-127) |
 | [D-126](#d-126) | 2026-11-23 | Base IMU MPU-6050 on PCB-10 J10-7 (CH-021, CH-044, W29, CH-107) | Builder's MPU-6050 breakout replaces the D-094 M7 LSM6DSOX. PCB-10 rev A copper kept: J10-7 pin 3 → R28 33 Ω → GPIO8 = SCL, pin 4 → R29 33 Ω → GPIO9 = SDA, 100 kHz; pin 7 → R32 → GPIO12 = INT; pins 5/6/8 unused. PCB-10 has no I2C pull-ups | ACTIVE for the interface; **HOLD** on PCB-10 production, W29 and CH-107 until the breakout is identified, its rails/pull-ups verified and N10 passes |
 | [D-127](#d-127) | 2026-11-29 | Body / yaw preload spring (BO-048, BO-046, BO-056, BO-057; BO-073 new) | No maker for the D-044 custom 0.22 N·m spring, so (builder) a MISUMI C-UA90R6-4-1 catalogue torsion spring (SUS304, ID 6, wire 1.0, right-hand) at about 0.053 N·m; its sideways arms are caught by a new printed spring seat keyed on BO-047's flat and by the sprung half; D-125 slot mirrored; BO-057 flange notch; yaw acceleration capped near 1,000°/s² for tracking (final/v1 droid edit, check_d127 13/13) | ACTIVE; CAD and checks complete; spring **not yet bought** (MISUMI won't supply one piece, 2026-11-30; ACCURATE T047A is the same size); HOLD on the received spring's measurements and bench B4 |
+| [D-128](#d-128) | 2026-12-03 | Chassis / inner driver posts (CH-001 front module, J15B) | The +Y inner driver post snapped off the P-F print at the deck: both inner posts stood half over the battery opening (about 19 mm² of half disc on the deck, the rest on support). A rib to the outer post is blocked by D-106 harness reserves, so a 45° corbel 10 mm long runs under each post from the deck's edge face to the deck top at |Y| 31.4: the post stands on plastic except a 0.86 mm ledge, prints without support, stays 1.12 mm from the pack straps and never rises above the deck top; the insert-backing dowel is retired (final/v1 droid edit, check_d128 11/11) | ACTIVE; CAD and checks complete; reprint as jiyasingh_3dec |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4826,3 +4827,34 @@ Slide the unit onto BO-047 with Loctite 641 on the fixed half's fit. The seat's 
 - **2026-11-30:** the order did not go through; MISUMI India will not supply a single C-UA90R6-4-1, and the builder has sent an inquiry. Same-size alternative on MISUMI India: ACCURATE **T047A** (right-hand, 90° arms; TL047A left-hand): SUS304, ID 6, wire 1.0, 4 coils, 24 mm arms, 1.62 N·mm/deg, 62° allowable static deflection. The CAD takes either brand. A left-hand spring needs `SPRING['hand']` and `SPRING_SENSE` flipped and the checks re-run.
 
 **BOM.** BO-048 is now the MISUMI spring (ordered). BO-046, BO-056 and BO-057 are amended, and BO-073 (spring seat) is added. TODO, the body BOM and the Lamington Road list are updated; the spring-shop visit is dropped.
+
+## D-128
+
+**2026-12-03 · Inner driver posts: 45° corbels under the two posts that stood half over the battery opening (CH-001 front module, J15B; final/v1 droid edit) · ACTIVE; CAD and checks complete; front module to reprint (jiyasingh_3dec)**
+
+**Why.** On the P-F print (2026-12-01, collected 2026-12-02; lab Creality, settings-free file) the +Y inner driver post came off at the deck. The two inner posts (41.05, ±34.04, Ø7) stand half over the battery opening, whose edge is at |Y| 34.0. Each was held by about 19 mm² of half disc on the deck, and its other half printed on support. D-076 found this and kept it (a 3 g board), with a dowel to back each post while its insert was pressed. Thin default walls and support removal were enough to break one.
+
+**Options looked at.**
+- **Rib to the outer post, or gussets along X.** Blocked: the D-106 reserves box each post in on the deck. On +Y, W03 runs under the left board from Y 38, the +Y trunk join ends at X 37.5 (post edge 37.55) and W03b starts at X 45.5. On −Y, MOTOR_R_TO_PAIR and W07 sit beside it.
+- **Move the board outward.** The outer post would then hang off the deck edge (|Y| 56) instead.
+- **A flat pad under the post at deck level.** D-076 measured it at 0.1 mm from the pack strap (J11B).
+- **Chosen: a 45° corbel under the post.** It uses the space between the deck edge and the pack, and its slope keeps it off the strap's corner.
+
+**Decision (builder asked for the fix, 2026-12-03).**
+- One corbel per inner post, X 36.05–46.05 (post ±5 mm). Its sloped face is the 45° line |Y| + Z = 87.4: it leaves the deck's edge face (|Y| 34.0) at Z 53.4 and meets the deck top (Z 56) at |Y| 31.4. It runs 0.5 mm into the deck for a sound union and adds 68 mm³ net for the two (about 0.1 g).
+- **The post now stands on plastic over 91 % of its footprint** (41 % before). What's left is a 0.86 mm ledge under its inboard edge, about 1 mm in the check's 0.1 mm sampling, which prints without support (LEDGE 2 mm).
+- **Clearances.** 1.12 mm to the pack's hook-and-loop straps, where they cross the cell tops at Z 51.9 just inboard of the deck edge, and more to the end straps, foam pads and cells. The corbel never rises above the deck top, so the harness reserves that lie on the deck (0.5 mm above it) are exactly as clear as before (check_d106_harness 134/134).
+- **The insert is pressed from above with nothing behind it.** The insert's ring is backed by the corbel. The Ø3 backing dowel of D-076 and the frame page §6 is retired.
+
+**Where.**
+- `D128` and `d128_post_corbels()` in `makad-v1.step.py` (DROID_ADDS on CHASSIS_FRAME_FRONT_MODULE).
+- `check_d128_driver_posts.py` **11/11**: landed as one solid; footprint and ledge; 45° slope joined to the deck; clearance below the deck top and no rise above it; pilot open and walled; planted half-over-air posts without the corbels.
+- `check_frame_print.py` counts the corbel volume, and `check_frame_assembly.py` step 8 now checks the insert ring is backed by the corbel instead of the dowel path. Both checks also register the entry module by name: D-107's inserts look the entry up in `sys.modules`, and both had crashed on load since D-107.
+- `export_chassis_front_stl.py` re-exports `04-print/01-chassis/stl/CH-001_CHASSIS_FRAME_FRONT_MODULE.stl` with a mesh check for each corbel.
+- Print project `jiyasingh_3dec` (P-R, both modules at the P-F settings) and its `_creality` copy. The rear module is unchanged and leaves the bed if the P-F rear passes its checks.
+
+**Not changed:** the outer posts, the driver boards, the D-106 reserves, the battery tub and the pack.
+
+**Found, not changed.** `check_frame_assembly.py` ran for the first time since D-107 (45/48). Its three failures are elsewhere on the frame:
+- **J12, both screws:** the PH1 path from above now meets the D-095 tub-bay plate (CH-106). The ballast screws have to go in before the plate. The ballast bar itself is deferred.
+- **J13 rear-right (−22, −48):** the 2.5 mm key from above meets the body frame (7.6 mm³) in body assembly step 1. This needs a look before the body goes on.

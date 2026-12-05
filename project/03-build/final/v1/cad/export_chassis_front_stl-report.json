@@ -1,7 +1,7 @@
 {
  "script": "export_chassis_front_stl",
- "passed": 20,
- "total": 20,
+ "passed": 22,
+ "total": 22,
  "rows": [
   {
    "check": "brep_balance_hole_open",
@@ -98,13 +98,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 1,
-   "triangles": 10511
+   "triangles": 10547
   },
   {
    "check": "mesh_volume_matches_brep",
    "ok": true,
-   "mesh_mm3": 83101.8848,
-   "brep_mm3": 83102.0107
+   "mesh_mm3": 83169.0479,
+   "brep_mm3": 83169.286
   },
   {
    "check": "mesh_on_bed_at_origin",
@@ -209,6 +209,22 @@
    "check": "mesh_d106_lug_tunnel_+26_open",
    "ok": true,
    "crossings": []
+  },
+  {
+   "check": "mesh_d128_corbel_pY",
+   "ok": true,
+   "crossings": [
+    22.9,
+    29.9
+   ]
+  },
+  {
+   "check": "mesh_d128_corbel_nY",
+   "ok": true,
+   "crossings": [
+    22.9,
+    29.9
+   ]
   }
  ]
 }

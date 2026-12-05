@@ -457,6 +457,37 @@ def frame_print_edits():
 _FRAME_PRINT_ADDS = frame_print_edits()
 
 
+# D-128: the two inner driver posts (J15B, Y +-34.04, Ø7) stood half over the battery opening
+# (deck edge |Y| 34.0): about 19 mm2 of half disc on the deck, the other half printed on support.
+# On the 2026-12-01 print the +Y one snapped off at the deck. Harness reserves box each post in
+# above the deck (W03 under the left board, the +Y trunk join, W03b; W07/MOTOR_R on the right), so
+# the fix goes under it: a 45-degree corbel off the deck's edge face (|Y| 34.0, from Z 53.4) to the
+# deck top at |Y| 31.4, 10 mm long in X, so the post stands on plastic across all but a 0.86 mm
+# ledge. It prints without support (the slope is 45 degrees). The pack's hook-and-loop straps
+# cross the cell tops right under the deck edge (|Y| <= 34, Z <= 51.9), which sets the slope's
+# line (|Y| + Z = 87.4, 1.06 mm from the strap's corner). check_d128_driver_posts.py measures it.
+D128 = dict(
+    post_x=41.05, post_y=34.04, post_r=3.5,
+    half_len=5.0,                 # corbel X = post_x +- half_len
+    slope=87.4,                   # |Y| + Z on the 45-degree face
+    top_z=56.0,                   # deck top: the face meets it at |Y| 31.4
+    root_y=34.5,                  # the corbel runs 0.5 mm into the deck for a sound union
+)
+
+
+def d128_post_corbels():
+    """World-frame corbels under the two inner driver posts, one per side."""
+    m = D128
+    s, zt, yr = m["slope"], m["top_z"], m["root_y"]
+    x0 = m["post_x"] - m["half_len"]
+    out = []
+    for sy in (1.0, -1.0):
+        pts = [(sy * yr, s - yr), (sy * (s - zt), zt), (sy * yr, zt)]
+        face = Plane.YZ.offset(x0) * Polygon(*pts, align=None)
+        out.append(extrude(face, amount=2.0 * m["half_len"], dir=(1, 0, 0)))
+    return out
+
+
 # D-077: J13 bolts into M4 heat-set inserts in the deck. The Ø10.4 nut sockets under the three
 # top-driven bolts let a socket hold the plain nut from below, but at the rear (X -22) the socket
 # overlaps the J04 key pocket at the rail end: the key had 6 % of its inner wall, and with the
@@ -1851,6 +1882,8 @@ DROID_ADDS = [
     (r"main_octagonal_skin", _d107.head_camera_mount().moved(Location(HEAD_ORIGIN_IN_CHASSIS))),
     # D-106: tie lugs on the front deck for the W03b run and the +Y trunk.
     *[(r"CHASSIS_FRAME_FRONT_MODULE", lug) for lug in d106_front_lugs()],
+    # D-128: 45-degree corbels under the two inner driver posts (half over the battery opening).
+    *[(r"CHASSIS_FRAME_FRONT_MODULE", corbel) for corbel in d128_post_corbels()],
     # D-125: the fixed pinion half's bore gets the D-flat that keys it to BO-047 (D-044).
     *_d125.ADDS,
     *_d127.ADDS,   # D-127: the lip under the sprung half that catches the upper arm

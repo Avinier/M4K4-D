@@ -24,11 +24,14 @@ r 0.87, PH1 shaft r 2.25, PH0 / T6 shaft r 1.5, a Ø3 backing dowel. Checks:
    clear of the hatch, and the bolt itself comes out downward through the D-078 hatch notch
    (planted: the unnotched hatch).
 7. J15A, J15B: the IMU driver and the 1.5 mm key reach their screws from above, body off.
-8. J15B inner posts: a Ø3 dowel backs each post from below through the open tub (hatch and pack
-   out) while its insert is pressed.
+8. J15B inner posts: since D-128 each stands on a 45-degree corbel off the deck edge, so the
+   insert is pressed from above with nothing behind it. Checked: material under the insert's
+   ring (R 2.2, eight directions) just below the deck top. (Before D-128 a Ø3 dowel backed the
+   half of the post over the battery opening.)
 """
 
 import importlib.util
+import math
 from pathlib import Path
 import sys
 
@@ -43,6 +46,7 @@ import body_v1_model as B
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("makad_v1_entry", HERE / "makad-v1.step.py")
 entry = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = entry   # D-107 code in the entry looks itself up by module name
 spec.loader.exec_module(entry)
 
 J = entry.J13_FIX
@@ -243,15 +247,12 @@ def main():
         h = hits(zc(0.87, 68.6, 200.0, x, y), chassis, skip=("DRIVER_SCREW_",))
         check(f"J15B ({x}, {y}) 1.5 mm key from above, body off", not h, f"{h or 'clear'}")
 
-    # 8. Backing dowel under the inner posts, hatch and pack out.
+    # 8. D-128: the inner posts stand on corbels; the insert ring is backed by the frame itself.
     for x, y in entry.FRAME_FIX["post_xy"][::2]:
-        sy = 1.0 if y > 0 else -1.0
-        yd = y - sy * 2.0                     # under the half of the post over the aperture
-        dowel = zc(1.5, -10.0, 55.9, x, yd)
-        h = hits(dowel, open_state)
-        under = not solid_at(front, (x, yd, 53.0))
-        check(f"J15B inner post ({x}, {y}) backed by a Ø3 dowel from below", not h and under,
-              f"{h or 'clear'}; post underside open over the aperture: {under}")
+        ring8 = [(x + 2.2 * math.cos(a), y + 2.2 * math.sin(a), 55.8) for a in [k * math.pi / 4.0 for k in range(8)]]
+        backed = [solid_at(front, p) for p in ring8]
+        check(f"J15B inner post ({x}, {y}) backed under its insert by the D-128 corbel", all(backed),
+              f"{sum(backed)}/8 points under the insert ring on material at Z 55.8")
 
     failed = [n for n, ok, _ in results if not ok]
     print(f"\n{len(results) - len(failed)}/{len(results)} pass")

@@ -1,10 +1,11 @@
-"""Export CH-001 CHASSIS_FRAME_FRONT_MODULE to 04-print with every droid edit (D-095 and D-106 included).
+"""Export CH-001 CHASSIS_FRAME_FRONT_MODULE to 04-print with every droid edit (D-095, D-106 and D-128 included).
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 1 min.
 D-095 added the balance-lead Ø5 deck hole and the tub-bay plate's insert pilots (two M3 x 4 in the
 deck strip, two M3 x 6 in the front crossmember). D-106 added the harness features: the W03a deck
 slot, the J10-8 tunnel and notch under the crossmember, the fuse-holder tie tunnel through the
-bracket column and two deck tie lugs. The script checks the D-095 features in the B-rep
+bracket column and two deck tie lugs. D-128 added 45-degree corbels under the two inner driver posts
+(check_d128_driver_posts.py checks them in the B-rep). The script checks the D-095 features in the B-rep
 (check_d106_harness.py checks the D-106 ones), writes the STL in print orientation (tub bottom down,
 as it sits, D-076; min corner at the origin, as the 2026-11-01 package), then re-checks the mesh:
 closed (every edge in exactly two triangles), volume against the B-rep, the hole, pilots, slot and
@@ -150,6 +151,13 @@ def main():
     for x0, x1, y0, y1 in entry.D106["deck_lugs"]:
         open_on(f"lug_tunnel_{(x0 + x1) / 2:+.0f}", ((x0 + x1) / 2, 0.0, 56.0 + t / 2), 1, y0, y1)
 
+    # D-128 corbels on the mesh: material at Z 55.5 under each inner post, 1.5 mm in from the deck edge.
+    m = entry.D128
+    for side in (1.0, -1.0):
+        zs = ray_z_hits(tri, m["post_x"] + sx, side * 32.5 + sy)
+        inside = any(lo_z < 55.5 + sz < hi_z for lo_z, hi_z in zip(zs[0::2], zs[1::2]))
+        r.check(f"mesh_d128_corbel_{'pY' if side > 0 else 'nY'}", inside, crossings=zs[:6])
+
     # 4. Manifest row.
     mf = OUT / "manifest.json"
     rows = json.loads(mf.read_text())
@@ -157,7 +165,7 @@ def main():
     old = dict(row)
     row["size_mm"] = [round(float(v), 1) for v in (hi - lo)]
     row["volume_mm3"] = round(vol_mesh, 3)
-    row["source"] = "final/v1/cad/export_chassis_front_stl.py (D-095 and D-106 features; regenerated 2026-11-13)"
+    row["source"] = "final/v1/cad/export_chassis_front_stl.py (D-095, D-106 and D-128 features; regenerated 2026-12-03)"
     mf.write_text(json.dumps(rows, indent=2) + "\n")
     print(json.dumps(dict(old=dict(size=old["size_mm"], volume=old["volume_mm3"]), new=dict(size=row["size_mm"], volume=row["volume_mm3"], triangles=len(tri))), indent=1))
     r.finish()

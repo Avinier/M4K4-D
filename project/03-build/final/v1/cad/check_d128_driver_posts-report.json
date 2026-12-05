@@ -1,0 +1,160 @@
+{
+ "script": "check_d128_driver_posts",
+ "passed": 11,
+ "total": 11,
+ "rows": [
+  {
+   "check": "corbels_landed_one_solid",
+   "ok": true,
+   "solids": 1,
+   "corbel_inside_module": 1.0,
+   "corbel_mm3": 96.1,
+   "net_added_mm3": 67.6,
+   "run_into_deck_mm3": 28.5
+  },
+  {
+   "check": "post_pY_footprint_on_material",
+   "ok": true,
+   "fraction": 0.914,
+   "widest_ledge_mm": 1.0,
+   "before": {
+    "fraction": 0.408,
+    "ledge": 3.9
+   }
+  },
+  {
+   "check": "post_pY_corbel_slope_45_and_joined",
+   "ok": true,
+   "profile": [
+    [
+     31.6,
+     55.8
+    ],
+    [
+     32.2,
+     55.2
+    ],
+    [
+     32.8,
+     54.6
+    ],
+    [
+     33.4,
+     54.0
+    ]
+   ],
+   "max_drop_per_0p2": 0.2,
+   "deck_column": [
+    [
+     52.0,
+     59.5
+    ]
+   ]
+  },
+  {
+   "check": "post_pY_corbel_clear_1.0mm_below_deck_top",
+   "ok": true,
+   "nearest_mm": 1.12,
+   "nearest": "PACK_STRAP_HOOK_LOOP_L",
+   "corbel_top_z": 56.0,
+   "on_deck_nearest": [
+    [
+     0.5,
+     "HARNESS_D106_PY_TRUNK_JOIN"
+    ],
+    [
+     0.5,
+     "HARNESS_D106_W03B_RUN_REAR"
+    ],
+    [
+     3.4,
+     "TUB_BAY_MODULE_PLATE"
+    ]
+   ]
+  },
+  {
+   "check": "post_pY_pilot_open_and_walled",
+   "ok": true,
+   "open": true,
+   "walled": true
+  },
+  {
+   "check": "planted_post_pY_half_over_air_without_corbel",
+   "ok": true,
+   "fraction": 0.408,
+   "ledge": 3.9
+  },
+  {
+   "check": "post_nY_footprint_on_material",
+   "ok": true,
+   "fraction": 0.914,
+   "widest_ledge_mm": 1.0,
+   "before": {
+    "fraction": 0.408,
+    "ledge": 3.9
+   }
+  },
+  {
+   "check": "post_nY_corbel_slope_45_and_joined",
+   "ok": true,
+   "profile": [
+    [
+     31.6,
+     55.8
+    ],
+    [
+     32.2,
+     55.2
+    ],
+    [
+     32.8,
+     54.6
+    ],
+    [
+     33.4,
+     54.0
+    ]
+   ],
+   "max_drop_per_0p2": 0.2,
+   "deck_column": [
+    [
+     52.0,
+     59.5
+    ]
+   ]
+  },
+  {
+   "check": "post_nY_corbel_clear_1.0mm_below_deck_top",
+   "ok": true,
+   "nearest_mm": 1.12,
+   "nearest": "PACK_STRAP_HOOK_LOOP_R",
+   "corbel_top_z": 56.0,
+   "on_deck_nearest": [
+    [
+     3.4,
+     "TUB_BAY_MODULE_PLATE"
+    ],
+    [
+     4.0,
+     "HARNESS_D106_W07_RISE_R"
+    ],
+    [
+     4.28,
+     "HARNESS_D106_PLATE_STRIP_NY"
+    ]
+   ]
+  },
+  {
+   "check": "post_nY_pilot_open_and_walled",
+   "ok": true,
+   "open": true,
+   "walled": true
+  },
+  {
+   "check": "planted_post_nY_half_over_air_without_corbel",
+   "ok": true,
+   "fraction": 0.408,
+   "ledge": 3.9
+  }
+ ]
+}
