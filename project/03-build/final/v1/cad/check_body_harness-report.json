@@ -122,7 +122,7 @@
   {
    "check": "W05s no reversal",
    "ok": true,
-   "worst_turn_deg": 46.1
+   "worst_turn_deg": 44.4
   },
   {
    "check": "W11 vs assembly",

@@ -14,6 +14,9 @@ Writes 04-print/02-body/stl/<BOM>_<LABEL>.stl, a card per part and the manifest 
   button bezel (BO-024) and the two C3 carrier uprights. The rotating yaw parts (BO-045 hub gear,
   BO-058 rotor) live in the head tree (yaw_drive_moving_local), so they are built here at the head
   origin with the droid edits applied;
+- 2026-12-05 (D-129, body print-release review): the frame has the J13 rear-right key bore and the
+  wider keeper pilot boss, the PCB-08 keeper is 1.4 mm wider; the uprights get their own BOM row
+  (BO-074, was filed under the CH-047 hardware row);
 - the body-frame manifest row carries the D-107 solid-infill zones (beams, web, roots; d107-corrections.md)
   as boxes in STL coordinates, for the slicer project to apply as modifiers.
 """
@@ -39,9 +42,9 @@ PARTS = (
      "Frame feet, yaw plate, inserts and shell joints; D-107 cradle and saddle proof loads"),
     ("BO-026", "BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE", PETG, (), "Bottom (-Z)", "Captive M4 nut, slide and side screws"),
     ("BO-033", "COMPUTE_TRAY", PETG, (), "Bottom (-Z)", "Pi and cooler clearance, three tray supports"),
-    ("CH-047", "BODY_FRAME_C3_CARRIER_UPRIGHT_1", PETG, (("Y", 90),), "Side (+X) face down, lying flat",
+    ("BO-074", "BODY_FRAME_C3_CARRIER_UPRIGHT_1", PETG, (("Y", 90),), "Side (+X) face down, lying flat",
      "Hook over the DevKitC top edge, M2.5 insert hole, pin-tail reliefs"),
-    ("CH-047", "BODY_FRAME_C3_CARRIER_UPRIGHT_2", PETG, (("Y", 90),), "Side (+X) face down, lying flat",
+    ("BO-074", "BODY_FRAME_C3_CARRIER_UPRIGHT_2", PETG, (("Y", 90),), "Side (+X) face down, lying flat",
      "Hook over the DevKitC top edge, M2.5 insert hole, pin-tail reliefs"),
     ("BO-057", "YAW_CARTRIDGE_HOUSING", PETG, (), "Bottom (-Z), as installed",
      "Bearing seat, hard-stop bumps, M3 insert holes, spring-seat notch"),

@@ -113,6 +113,7 @@ The central record of every decision and change made during the build phase. New
 | [D-126](#d-126) | 2026-11-23 | Base IMU MPU-6050 on PCB-10 J10-7 (CH-021, CH-044, W29, CH-107) | Builder's MPU-6050 breakout replaces the D-094 M7 LSM6DSOX. PCB-10 rev A copper kept: J10-7 pin 3 → R28 33 Ω → GPIO8 = SCL, pin 4 → R29 33 Ω → GPIO9 = SDA, 100 kHz; pin 7 → R32 → GPIO12 = INT; pins 5/6/8 unused. PCB-10 has no I2C pull-ups | ACTIVE for the interface; **HOLD** on PCB-10 production, W29 and CH-107 until the breakout is identified, its rails/pull-ups verified and N10 passes |
 | [D-127](#d-127) | 2026-11-29 | Body / yaw preload spring (BO-048, BO-046, BO-056, BO-057; BO-073 new) | No maker for the D-044 custom 0.22 N·m spring, so (builder) a MISUMI C-UA90R6-4-1 catalogue torsion spring (SUS304, ID 6, wire 1.0, right-hand) at about 0.053 N·m; its sideways arms are caught by a new printed spring seat keyed on BO-047's flat and by the sprung half; D-125 slot mirrored; BO-057 flange notch; yaw acceleration capped near 1,000°/s² for tracking (final/v1 droid edit, check_d127 13/13) | ACTIVE; CAD and checks complete; spring **not yet bought** (MISUMI won't supply one piece, 2026-11-30; ACCURATE T047A is the same size); HOLD on the received spring's measurements and bench B4 |
 | [D-128](#d-128) | 2026-12-03 | Chassis / inner driver posts (CH-001 front module, J15B) | The +Y inner driver post snapped off the P-F print at the deck: both inner posts stood half over the battery opening (about 19 mm² of half disc on the deck, the rest on support). A rib to the outer post is blocked by D-106 harness reserves, so a 45° corbel 10 mm long runs under each post from the deck's edge face to the deck top at |Y| 31.4: the post stands on plastic except a 0.86 mm ledge, prints without support, stays 1.12 mm from the pack straps and never rises above the deck top; the insert-backing dowel is retired (final/v1 droid edit, check_d128 11/11) | ACTIVE; CAD and checks complete; reprint as jiyasingh_3dec |
+| [D-129](#d-129) | 2026-12-05 | Body print-release review: J13 key slot and PCB-08 keeper pilot (BO-025, BO-054; BO-074 new) | The release steps were run on the body after its 2026-12-04 export. The D-107 cradle blocked the rear-right J13 key: a Ø3.5 key slot goes through its corner. The keeper's M2 pilot had a 0.2 mm wall: the boss and keeper grow 1.4 mm in +Y. The uprights get BOM row BO-074 | ACTIVE |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4858,3 +4859,33 @@ Slide the unit onto BO-047 with Loctite 641 on the fixed half's fit. The seat's 
 **Found, not changed.** `check_frame_assembly.py` ran for the first time since D-107 (45/48). Its three failures are elsewhere on the frame:
 - **J12, both screws:** the PH1 path from above now meets the D-095 tub-bay plate (CH-106). The ballast screws have to go in before the plate. The ballast bar itself is deferred.
 - **J13 rear-right (−22, −48):** the 2.5 mm key from above meets the body frame (7.6 mm³) in body assembly step 1. This needs a look before the body goes on.
+
+## D-129
+
+**2026-12-05 · Body print-release review: a J13 rear-right key slot and a wider PCB-08 keeper pilot (BO-025, BO-054; BO-074 new) · ACTIVE; `check_d129_body_print.py` 11/11**
+
+**Why.** The body STLs were exported and sliced for an A1 on 2026-12-04, before the body had been through the builder's release steps. On 2026-12-05 the builder asked for those steps to be done properly: parts and dimensions, each part, assembly and disassembly, BOM, open items, print plan and cost, export. The record is [02-body/v1/print-release-review.md](02-body/v1/print-release-review.md). It found two defects in the body frame:
+- **J13 rear-right (−22, −48), seen in D-128.** The D-107 PCB-08 cradle's rear channel and its −X end stop (X −26 to −22.15, Y −48 to −43, Z 110.5–114.5) stand over the bolt. With only the body frame on, a 2.5 mm key couldn't reach the bolt from above: 7.6 mm³ of overlap, `check_frame_assembly` step 6.
+- **PCB-08 keeper screw.** Its Ø1.6 M2 pilot at (6.5, −19) sat in the 2.85 mm wide front beam, **0.2 mm** from the beam's +Y face, and the keeper's Ø2.2 hole broke out of the keeper's +Y face. The wall-thickness sweep of every body STL found it (the cad plugin's DfAM tool, against the FDM limit of 1.2 mm).
+
+**Decision.**
+- **A Ø3.5 key slot** through that corner of the cradle, coaxial with the bolt, with 0.31 mm round the key's corners. It is a bore whose straight sides run out through the 0.9 mm channel lip, so every cut edge is square. A bore on its own either touched the lip face, which left an open mesh edge, or left knife-edge cusps on it. It removes 17.3 mm³ and stays 0.25 mm short of the board. The board's −X edge still meets the end stop over Y −46.25 to −43.
+- **The keeper's pilot boss grows 1.4 mm in +Y** (to Y −16.6, Z 111–113.8), over clear space: the Pi underneath reaches only Z 95.45, 14.6 mm below. The pilot keeps 1.6 mm of wall on the +Y side, and 1.05 mm at its thinnest, on the −Y side where the board stops.
+- **The keeper grows 1.4 mm to match.** Its hole keeps at least 0.9 mm of wall all round, the M2 head now sits wholly on it, and it still lifts straight off with the screw out.
+- **BOM:** BO-074 is added for the two C3 carrier uprights. They are prints, but only the CH-047 hardware row named them. Their STLs are now BO-074_*.
+
+**Where.**
+- `D129`, `d129_j13_key_bore()` and the keeper boss in DROID_ADDS (`makad-v1.step.py`); the slot is cut from the D-107 cradle before the cradle is added. The keeper is changed in `d107_umbilical.pcb08_keeper()`.
+- `check_d129_body_print.py` **11/11**: the three J13 keys, what the slot takes, the pilot and keeper walls, clearances measured on the real Pi geometry (module_checks treats vendor STEPs as their box), keeper lift-off, and planted checks that reproduce both old defects.
+- `check_frame_assembly` is 46/48; the two failures are the chassis-side J12 screws recorded in D-128.
+- `export_body_prints_stl.py` 90/90; BO-025 and BO-054 re-exported. The A1 projects are re-sliced: B1 is 10 h 03 m and 174.9 g, was 10 h 02 m and 174.8 g.
+
+**Not changed:** the PCB-08 board and its position, the cradle's beams and D-107 solid-infill zones, the J13 bolts and inserts.
+
+**Found, not changed** (listed in the review):
+- **BO-056 drive hub.** The Ø3.6 horn-screw counterbores fit neither an ISO 4762 M2 head (Ø3.8) nor an M2.5 head (Ø4.5), and they break 0.11 mm out of the hub's outer face. Redraw it with the received ST3215-HS horn and the screw chosen for it.
+- **The frame's yaw-servo cradle** has 0.2–0.6 mm walls round the servo mount screws. The cradle is provisional until the servo arrives.
+- **Slivers the slicer drops,** on the housing and the tray: no function lost.
+- **`check_d109_routes` is 98/100.** Route boxes T2_M5_TO_S5 and T2_W10_FROM_M4 under the tray graze the M2 × 6 hex standoffs, since the 2026-11-29 change from round standoffs. They are harness reserves, not prints: nudge them before the harness is built.
+- **`check_d107_neck` was 12/13 on a stale label list.** It still expected the M2 × 4 retainer screws that D-121 replaced. The check now accepts the D-121 pan heads and passes 13/13. The 26 body checks re-run for the review are listed in it.
+- **Bought parts not yet measured.** Under the print workflow, only the foot cassette, arch pods and trims are print-ready. **The builder gave the body the chassis batch's nominal-CAD exception on 2026-12-05, for all five A1 plates, the shell (S1) and the spring parts (B3) included** ([04-print/workflow.md](../04-print/workflow.md#body-batch-exception--2026-12-05)). The likeliest reprints are listed in the review's Decision section.

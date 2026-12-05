@@ -93,10 +93,12 @@
    "labels": [
     "pitch_trunnion_D6x12_pin",
     "pitch_trunnion_bearing_MR106ZZ",
-    "pitch_trunnion_retainer",
-    "pitch_trunnion_retainer_M2x4_240",
-    "pitch_trunnion_retainer_M2x4_300"
+    "pitch_trunnion_retainer"
    ],
+   "retainer_screws": {
+    "240": true,
+    "300": true
+   },
    "leg_channel_edits": false
   },
   {

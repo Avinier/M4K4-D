@@ -1,0 +1,106 @@
+{
+ "script": "check_d129_body_print",
+ "passed": 11,
+ "total": 11,
+ "rows": [
+  {
+   "check": "J13_(-22,-48)_key_from_above_body_frame_only",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "J13_(-22,48)_key_from_above_body_frame_only",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "J13_(64,-48)_key_from_above_body_frame_only",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "key_slot_takes_only_the_cradle_corner",
+   "ok": true,
+   "removed_mm3": 17.26,
+   "gap_to_board_mm": 0.25,
+   "end_stop_gap_mm_y_minus46_to_minus43": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "check": "keeper_pilot_wall_at_least_1mm",
+   "ok": true,
+   "min_wall_mm": 1.05,
+   "plus_y_wall_mm": 1.6,
+   "at": [
+    112.4,
+    270
+   ]
+  },
+  {
+   "check": "keeper_hole_inside_and_head_on_keeper",
+   "ok": true,
+   "keeper_hole_min_wall_mm": 0.9,
+   "keeper_box": [
+    4.5,
+    -21.9,
+    113.8,
+    9.0,
+    -16.6,
+    115.4
+   ],
+   "head_box": [
+    4.6,
+    -20.9,
+    111.4,
+    8.4,
+    -17.1,
+    116.7
+   ]
+  },
+  {
+   "check": "boss_growth_clear_0.3mm",
+   "ok": true,
+   "nearest": [
+    [
+     14.555,
+     "C0_RASPBERRY_PI5_EXACT_STEP (real geometry, below)"
+    ],
+    [
+     33.545,
+     "BODY_SHELL"
+    ]
+   ]
+  },
+  {
+   "check": "keeper_growth_clear_0.3mm",
+   "ok": true,
+   "nearest": [
+    [
+     32.43,
+     "BODY_SHELL"
+    ]
+   ]
+  },
+  {
+   "check": "keeper_lifts_off_10mm_with_screw_out",
+   "ok": true,
+   "blocked": []
+  },
+  {
+   "check": "planted_cradle_without_bore_blocks_the_key",
+   "ok": true,
+   "overlap_mm3": 7.622
+  },
+  {
+   "check": "planted_frame_without_boss_has_0p2mm_wall",
+   "ok": true,
+   "plus_y_wall_mm": 0.2
+  }
+ ]
+}

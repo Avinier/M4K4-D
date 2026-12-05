@@ -271,8 +271,8 @@ PANEL = {**SKIN, **TREE, "brim_width": "8"}   # standing 76-92 mm tall on a thin
 PARTS_BODY_PETG = [
     (1, "Body frame - BO-025 (upside down, D-107 solid zones)", "BO-025_BODY_FRAME_MAIN_PRINT.stl", 72.0, 128.0, 1, B_FRAME),
     (1, "Rear-bay module plate - CH-108", "CH-108_REAR_BAY_MODULE_PLATE.stl", 160.0, 205.0, 1, BODY),
-    (1, "C3 carrier upright 1", "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_1.stl", 218.0, 228.0, 1, BODY),
-    (1, "C3 carrier upright 2", "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_2.stl", 218.0, 208.0, 1, BODY),
+    (1, "C3 carrier upright 1 - BO-074", "BO-074_BODY_FRAME_C3_CARRIER_UPRIGHT_1.stl", 218.0, 228.0, 1, BODY),
+    (1, "C3 carrier upright 2 - BO-074", "BO-074_BODY_FRAME_C3_CARRIER_UPRIGHT_2.stl", 218.0, 208.0, 1, BODY),
     (1, "Front-left foot cassette - BO-026", "BO-026_BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE.stl", 200.0, 178.0, 1, B_TREE),
     (1, "PCB-08 keeper - BO-054", "BO-054_D107_PCB08_REMOVABLE_KEEPER.stl", 230.0, 178.0, 1, BODY),
     (2, "Compute tray - BO-033", "BO-033_COMPUTE_TRAY.stl", 70.0, 205.0, 1, BODY),

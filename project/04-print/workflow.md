@@ -80,6 +80,19 @@ do not mark untested parts ACCEPTED. This overrides the receiving-measurement
 release condition below for this batch. The lab uses its actual machine and
 filament profiles; software defaults are not recorded lab profiles.
 
+## Body batch exception — 2026-12-05
+
+The builder extended the same exception to the whole body set: all five A1
+plates in `02-body/slicer` (B1–B3, S1–S2), printed from the nominal CAD as
+reviewed in `03-build/02-body/v1/print-release-review.md` (D-129). No receiving
+measurements are needed first. That includes B3, which is drawn round the
+MISUMI spring's catalogue free angle and coil height before the spring has
+arrived. It also includes S1, the shell, which prints before the
+adhesive-clip/W27 mock-up and the four-mic bench test; do both tests on the
+first shell. Fit and functional acceptance happen during assembly, and any part
+that doesn't fit a received part is reprinted. Do not mark untested parts
+ACCEPTED. The D-107 100 N first-print proofs on the body frame still apply.
+
 ## Print-ready means
 
 A part is print-ready when:

@@ -236,7 +236,8 @@ def pcb08_w17_fillets():
 
 
 def pcb08_keeper():
-    return block(4.5,9.,-21.9,-18,113.8,115.4)-zc(1.1,113.,116.,6.5,-19.)
+    # D-129: +Y face -18 -> -16.6, so the Ø2.2 hole keeps 1.3 mm of wall and the M2 head sits wholly on it.
+    return block(4.5,9.,-21.9,-16.6,113.8,115.4)-zc(1.1,113.,116.,6.5,-19.)
 
 
 def pcb08_keeper_screw():

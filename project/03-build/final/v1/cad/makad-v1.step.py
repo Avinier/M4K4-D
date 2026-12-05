@@ -488,6 +488,31 @@ def d128_post_corbels():
     return out
 
 
+# D-129 (body print-release review, 2026-12-05). Two body-frame defects found before printing:
+# 1. The D-107 PCB-08 cradle's rear channel and -X end stop (X -26..-22.15, Y -48..-43, Z 110.5-114.5)
+#    stand over the rear-right J13 bolt (-22, -48): with only the body frame on, a 2.5 mm key could
+#    not reach it from above (7.6 mm3, check_frame_assembly step 6). A Ø3.5 key slot through that
+#    corner of the cradle, coaxial with the bolt, clears the key by 0.31 mm: a bore whose straight
+#    sides run out through the 0.9 mm channel lip (to Y -46.25), so every cut edge is square (a bore
+#    alone either touched the lip face, an open mesh edge, or left knife-edge cusps on it). It stays
+#    0.25 mm short of the board; the board's -X end stop keeps its face over Y -46.25..-43.
+# 2. The PCB-08 keeper's M2 pilot (Ø1.6 at Y -19) sat in the 2.85 mm wide front beam with only 0.2 mm
+#    to its +Y face, and the keeper's Ø2.2 hole broke out of its +Y face. Both grow 1.4 mm in +Y over
+#    clear space (the Pi under it reaches only Z 95.45): pilot wall 1.6 mm, keeper hole wall 1.3 mm,
+#    screw head wholly on the keeper. check_d129_body_print.py measures both.
+D129 = dict(
+    key_bore=(-22.0, -48.0, 1.75, 100.0, 120.0),     # x, y, radius, z0, z1 (the cradle spans Z 110.5-114.5)
+    key_slot_y1=-46.25,                               # the slot's straight sides run from the bore axis to here
+    keeper_boss=(4.5, 9.0, -18.0, -16.6, 111.0, 113.8),  # +Y growth of the front-beam boss round the pilot
+    keeper_y1=-16.6,                                  # keeper +Y face (was -18.0); see d107_umbilical.pcb08_keeper
+)
+
+
+def d129_j13_key_bore():
+    x, y, r, z0, z1 = D129["key_bore"]
+    return _z_cyl(r, z0, z1, x, y) + _blk(x - r, x + r, y, D129["key_slot_y1"], z0, z1)
+
+
 # D-077: J13 bolts into M4 heat-set inserts in the deck. The Ø10.4 nut sockets under the three
 # top-driven bolts let a socket hold the plain nut from below, but at the rear (X -22) the socket
 # overlaps the J04 key pocket at the rail end: the key had 6 % of its inner wall, and with the
@@ -1876,7 +1901,8 @@ DROID_ADDS = [
     *[(r"connected_rolling_cradle_flange_ear_stalks", sh) for sh in pcb12_world("boss")],
     (r"BODY_FRAME_MAIN_PRINT", _d107.body_camera_mount()),
     (r"BODY_FRAME_MAIN_PRINT", _d107.body_clamp()),
-    (r"BODY_FRAME_MAIN_PRINT", _d107.pcb08_cradle()),
+    (r"BODY_FRAME_MAIN_PRINT", _d107.pcb08_cradle() - d129_j13_key_bore()),   # D-129: J13 rear-right key bore
+    (r"BODY_FRAME_MAIN_PRINT", _blk(*D129["keeper_boss"])),                    # D-129: keeper pilot boss, +Y
     # D-107 collar and camera cradle are fused to head-owned skins here.
     (r"main_octagonal_skin_lower", _d107.collar().moved(Location(HEAD_ORIGIN_IN_CHASSIS))),
     (r"main_octagonal_skin", _d107.head_camera_mount().moved(Location(HEAD_ORIGIN_IN_CHASSIS))),

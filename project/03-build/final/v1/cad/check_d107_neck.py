@@ -92,10 +92,15 @@ def main():
                  bend_radius_min_mm=min(bend_radius(np.asarray(r['points'])) for r in data['routes']),
                  twist_deg_per_mm=61/U.FREE_LENGTH,
                  solver_residual=data['summary']['resid_max'],note='solver force/torque are estimates, not an equilibrium certificate')
-    restored=('pitch_trunnion_D6x12_pin','pitch_trunnion_bearing_MR106ZZ','pitch_trunnion_retainer',
-              'pitch_trunnion_retainer_M2x4_240','pitch_trunnion_retainer_M2x4_300')
-    report.check('d051_pivot_restored',all(n in physical and not any(re.fullmatch(p,n) for p in entry.DROID_REMOVES) for n in restored),
-                 labels=list(restored),leg_channel_edits=any(p=='yaw_yoke_leg_-55' for p,_ in entry.DROID_CUTS+entry.DROID_ADDS))
+    restored=('pitch_trunnion_D6x12_pin','pitch_trunnion_bearing_MR106ZZ','pitch_trunnion_retainer')
+    # D-121 (2026-11-20) replaced the retainer's two M2 x 4 button heads with inserted M2 x 3 pan heads;
+    # either the source screws or their D-121 replacements must be in the droid.
+    screws={deg:(f'pitch_trunnion_retainer_M2x4_{deg}' in physical
+                 or any(getattr(sh,'label','')==f'D121_TRUNNION_RETAINER_M2X3_PAN_{deg}' for _,sh in entry.DROID_INSERTS))
+            for deg in ('240','300')}
+    report.check('d051_pivot_restored',all(n in physical for n in restored) and all(screws.values()),
+                 labels=list(restored),retainer_screws=screws,
+                 leg_channel_edits=any(p=='yaw_yoke_leg_-55' for p,_ in entry.DROID_CUTS+entry.DROID_ADDS))
     # Camera and collar motion against the other frames (own seating is excluded).
     additions={**{f'B0091_{n}':s for n,s in U.camera_parts(U.HEAD_BOARD).items()},
                'B0091_RETAINING_TIE':U.camera_tie(U.HEAD_BOARD,True),

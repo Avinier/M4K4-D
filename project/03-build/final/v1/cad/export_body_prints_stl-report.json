@@ -14,13 +14,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 30280
+   "triangles": 30316
   },
   {
    "check": "BODY_FRAME_MAIN_PRINT_volume",
    "ok": true,
-   "mesh_mm3": 131149.99,
-   "cad_mm3": 131146.63
+   "mesh_mm3": 131150.36,
+   "cad_mm3": 131147.0
   },
   {
    "check": "BODY_FRAME_MAIN_PRINT_bed",
@@ -56,7 +56,7 @@
   {
    "check": "BODY_FRAME_MAIN_PRINT_solid_zone_rear_beam",
    "ok": true,
-   "part_inside_zone_mm3": 2137.6,
+   "part_inside_zone_mm3": 2131.1,
    "box_stl_mm": [
     15.0,
     81.4,
@@ -69,7 +69,7 @@
   {
    "check": "BODY_FRAME_MAIN_PRINT_solid_zone_front_beam",
    "ok": true,
-   "part_inside_zone_mm3": 802.7,
+   "part_inside_zone_mm3": 815.0,
    "box_stl_mm": [
     46.6,
     81.4,
@@ -451,13 +451,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 560
+   "triangles": 648
   },
   {
    "check": "D107_PCB08_REMOVABLE_KEEPER_volume",
    "ok": true,
-   "mesh_mm3": 22.1,
-   "cad_mm3": 22.1
+   "mesh_mm3": 32.08,
+   "cad_mm3": 32.08
   },
   {
    "check": "D107_PCB08_REMOVABLE_KEEPER_bed",
@@ -473,7 +473,7 @@
    "ok": true,
    "size_mm": [
     4.5,
-    3.9,
+    5.3,
     1.6
    ]
   },

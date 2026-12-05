@@ -1,6 +1,6 @@
 {
  "script": "check_d109_routes",
- "passed": 100,
+ "passed": 98,
  "total": 100,
  "rows": [
   {
@@ -65,15 +65,64 @@
   },
   {
    "check": "box T2_M5_TO_S5 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
+   "ok": false,
+   "hits": [
+    [
+     "M5_M2X6_FF_HEX_STANDOFF_1",
+     0.1557
+    ],
+    [
+     "M5_M2X6_FF_HEX_STANDOFF_2",
+     0.1557
+    ]
+   ],
+   "where": [
+    [
+     "M5_M2X6_FF_HEX_STANDOFF_1",
+     [
+      1.0,
+      -35.3,
+      78.5,
+      2.4,
+      -35.2,
+      80.0
+     ]
+    ],
+    [
+     "M5_M2X6_FF_HEX_STANDOFF_2",
+     [
+      -17.5,
+      -35.3,
+      78.5,
+      -16.1,
+      -35.2,
+      80.0
+     ]
+    ]
+   ]
   },
   {
    "check": "box T2_W10_FROM_M4 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
+   "ok": false,
+   "hits": [
+    [
+     "M4_M2X6_FF_HEX_STANDOFF_2",
+     0.9727
+    ]
+   ],
+   "where": [
+    [
+     "M4_M2X6_FF_HEX_STANDOFF_2",
+     [
+      3.9,
+      18.7,
+      78.5,
+      4.0,
+      20.3,
+      84.4
+     ]
+    ]
+   ]
   },
   {
    "check": "box T2_W10_TO_DROP clear",

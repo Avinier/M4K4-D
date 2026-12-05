@@ -26,7 +26,7 @@
       142.0,
       82.0
     ],
-    "volume_mm3": 131149.99,
+    "volume_mm3": 131150.36,
     "source": "final/v1/cad/export_body_prints_stl.py",
     "modifiers": [
       {
@@ -132,8 +132,8 @@
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {
-    "file": "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_1.stl",
-    "bom": "CH-047",
+    "file": "BO-074_BODY_FRAME_C3_CARRIER_UPRIGHT_1.stl",
+    "bom": "BO-074",
     "cad_label": "BODY_FRAME_C3_CARRIER_UPRIGHT_1",
     "quantity": 1,
     "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
@@ -147,8 +147,8 @@
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {
-    "file": "CH-047_BODY_FRAME_C3_CARRIER_UPRIGHT_2.stl",
-    "bom": "CH-047",
+    "file": "BO-074_BODY_FRAME_C3_CARRIER_UPRIGHT_2.stl",
+    "bom": "BO-074",
     "cad_label": "BODY_FRAME_C3_CARRIER_UPRIGHT_2",
     "quantity": 1,
     "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
@@ -275,10 +275,10 @@
     "bed_down": "Bottom (-Z)",
     "size_mm": [
       4.5,
-      3.9,
+      5.3,
       1.6
     ],
-    "volume_mm3": 22.1,
+    "volume_mm3": 32.08,
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {
