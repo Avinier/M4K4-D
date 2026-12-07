@@ -21,6 +21,10 @@ screenshot.
 
 ## 1. Ivory (2026-11-16)
 
+**2026-12-07 (builder): the nose touch cap moves to PETG** (Sunlu Oak, painted ivory), because print
+services don't print ASA. It is on the chassis reprint bed. Moving the body and head skins to PETG as well
+is proposed but not yet recorded; the rest of this entry still describes the ASA plan.
+
 No ivory or cream ASA exists in the builder's market; ASA is sold in black and
 white only, while PETG and PLA come in ivory. Decision: **white ASA, painted
 matte ivory**, the fallback in print guide §4. PETG and PLA were rejected for

@@ -1,6 +1,6 @@
 # Primary frame — parts, joints and the review layout
 
-> **D-128 (2026-12-03).** The +Y inner driver post snapped off the P-F print at the deck. Both inner posts now stand on a 45° corbel under the deck edge (X 36–46, from the deck's edge face at Z 53.4 to the deck top at |Y| 31.4), so they no longer hang half over the battery opening and print without support. The backing dowel in §5 and §6 is no longer needed. The front-module STL is re-exported; reprint from `jiyasingh_3dec`. See [D-128](../../../03-build/decisions.md#d-128).
+> **D-128 (2026-12-03).** The +Y inner driver post snapped off the P-F print at the deck. Both inner posts now stand on a 45° corbel under the deck edge (X 36–46, from the deck's edge face at Z 53.4 to the deck top at |Y| 31.4), so they no longer hang half over the battery opening and print without support. The backing dowel in §5 and §6 is no longer needed. The front-module STL is re-exported; reprint from `chassis-frame-reprint`. See [D-128](../../../03-build/decisions.md#d-128).
 >
 > **D-106 (2026-11-13).** The harness features below marked D-106 (nose tunnel, W03a slot, column tie tunnel, two tie lugs) are in the re-exported front-module STL; orientation unchanged, supports 1109 mm². See [D-106](../../../03-build/decisions.md#d-106).
 >

@@ -28,7 +28,7 @@ robot-left, +Z up. The ball touches the floor at (110, 0, 0).
 |---|---|---|---|---|---|
 | **Pod seat** `BALL_POD_PRINTED_SEAT` | CH-002 | 36.5 × 49 × 20 mm (X 92–128.5, Z 29–49) | 12.43 cm³ | PETG, deep slate | Front crossmember (J07B), caster (J07A), sensor (J08A), cap and Hall board (J08B), lid (J08C) |
 | **Sensor lid** `BALL_POD_SENSOR_LID` | CH-003 | 36.5 × 35.6 × 10.6 mm (X 92–128.5, Z 47–57.6) | 2.54 cm³ | PETG, deep slate | Pod (J08C) |
-| **Touch cap** `BALL_NOSE_TOUCH_CAP` | CH-007 | 7.8 × 40.6 × 24.5 mm (X 125.7–133.5, Z 29–53.5) | 2.12 cm³ | ASA, ivory (X1E) | Pod nose (J08B) |
+| **Touch cap** `BALL_NOSE_TOUCH_CAP` | CH-007 | 7.8 × 40.6 × 24.5 mm (X 125.7–133.5, Z 29–53.5) | 2.12 cm³ | PETG, painted ivory (was ASA until 2026-12-07) | Pod nose (J08B) |
 
 The pod is the nose's structure: the caster hangs under its 6 mm seat, the sensor stands on the
 seat's top face, and the whole pod hangs on the crossmember's front face (X 92) by two screws.
@@ -77,7 +77,7 @@ The builder buys the spools (own-spool route, [lab.md](../../lab.md)); the choic
 |---|---|---|---|---|
 | Pod seat (CH-002) | PETG | deep slate `#34495C` | Sunlu PETG Oak, 1 kg, the structure spool (grey until 2026-11-21) ([log #3](../../filament-log.md#3-deep-slate-the-structure-petg-spool-2026-11-16)) | Hidden: no finish work |
 | Sensor lid (CH-003) | PETG | deep slate `#34495C` | Same spool as the seat | Hidden: no finish work |
-| Touch cap (CH-007) | ASA | ivory `#DAD5C3` | 3Idea white ASA, 1.75 mm, 1 kg ([log #1](../../filament-log.md#1-ivory-2026-11-16)), shared with the body shell; **brand approval and own-spool ASA permission pending** | Painted matte ivory over white. **No fuzzy skin:** the 0.5 mm running gap, the snap fingers and the visor must stay at nominal; the face on the bed takes its grain from the textured PEI plate. Paint must not thicken the running faces or fingers: mask them or test-fit after painting (proposed, not yet tried) |
+| Touch cap (CH-007) | PETG | ivory `#DAD5C3` | Sunlu PETG Oak, the structure spool (builder 2026-12-07: PETG, not ASA, because print services don't print ASA; was 3Idea white ASA, [log #1](../../filament-log.md#1-ivory-2026-11-16)) | Primed and painted matte ivory. **No fuzzy skin:** the 0.5 mm running gap, the snap fingers and the visor must stay at nominal; the face on the bed takes its grain from the textured PEI plate. Paint must not thicken the running faces or fingers: mask them or test-fit after painting (proposed, not yet tried) |
 
 The cap is the only nose part that is painted ivory, so its paint thickness on the running faces
 is a fit risk. Check the 0.5 mm gap on the real cap after painting.
@@ -115,7 +115,7 @@ The final-tree checks are `check_nose_keel_print.py` and `check_nose_keel_assemb
 | Seat insert 2 is close to the Hall-lead groove | Least wall past the knurl is 1.15 mm; keep, press slowly, inspect the groove after installation |
 | Lid thread-former sourcing | Existing Ø1.6 pilot is real, with 1.15 mm minimum wall beyond the thread. CH-062 remains a JCPlas B4B67 candidate; qualify the received head and PETG pilot before export, as CH-039 in D-075 |
 | Nose-face-down cap orientation starts the snap fingers above their slits | Print top down; keep support out of the finger slits (D-080) |
-| ASA on the X1E awaits permission | Still open. Keep ASA and the existing geometry; an alternative material needs fit and snap-fatigue qualification before adoption |
+| ASA on the X1E awaits permission | Closed 2026-12-07: the builder chose PETG, because print services don't print ASA. Geometry unchanged; the PETG cap's fit and snap fatigue are checked on the real part when fitted |
 | The documented 11 mm lid slide does not provide a clear upward path past the speaker panel | 12 mm forward then up is clear; 11 mm then up hits the panel, and sliding 13 mm hits the GP2Y. Both wrong paths are planted (D-081) |
 | Trimmed GP2Y inspection solid had invalid topology | Heal its trimmed solid in the droid tables at the same pose and bounds; printed geometry and sensor position unchanged |
 | PCB-15 slot and relief could be lost in new edits | D-059 and D-063 retained and checked on the final seat |
@@ -137,12 +137,12 @@ check the actual slice, especially the cap's fingers and small horizontal holes.
 Use a brim for the lid's small end face, kept off the fitting tongue. Remove support through
 the lid's open underside. On the cap, support only the surveyed interior overhangs; never bridge
 support across a finger slit. The top is visible and on the bed: confirm the lab's bed finish
-is acceptable for ivory ASA. Remove elephant's foot from running edges without widening the
+is acceptable under the ivory paint. Remove elephant's foot from running edges without widening the
 nominal 0.5 mm gap. The pod's horizontal crossmember clearance holes and spring pockets need a
 clean slice; do not enlarge the insert pilots by drilling.
 
-The seat prints flat on the A1; the lid stands on its front end. The cap uses the enclosed X1E,
-with the lab's permission for ASA. A material fallback is not qualified by CAD: shrinkage,
+The seat prints flat on the A1; the lid stands on its front end. The cap is PETG on the P-R reprint bed
+(builder 2026-12-07; it was planned as ASA on the X1E). The material change is not qualified by CAD: shrinkage,
 sliding friction and finger fatigue must be checked on the real part before changing material.
 No separate coupons (rule 5): the pod seat on P02 tries the M3 × 6 / Ø4.0 fit before the modules.
 
@@ -237,7 +237,7 @@ final printed geometry. Physical release items remain in §8.
 | First P02 pod seat / in-hand inserts | Measure OD; install square and flush; check no spin at torque, no bulged sensor floor or Hall-lead groove; then print modules |
 | Caster | Measure the received flange, web and holes; prove snap service and clear screw heads; static/drop/threshold loads at the test-system limits |
 | CH-062 thread-former | Buy the candidate sample; confirm PH0/head angle, Ø1.6 PETG pilot, strip resistance and repeated service |
-| Cap | Obtain ASA permission; print in ASA; verify slide, spring return, hook release and fatigue; no unqualified material swap |
+| Cap | Print in PETG (builder 2026-12-07); verify slide, spring return, hook release and fatigue on the real part |
 | Sensing | PCB-15 board fit, magnet orientation, trip point, return force, sensor retention and lens alignment; check J10-8 cable slack through the full service path |
 | Supports and bed finish | Inspect the lid hump, finger slits and visible cap top on the actual slice and print |
 | Mass | Measure key dimensions and weigh all three prints; update the hand-kept register (rule 6) |

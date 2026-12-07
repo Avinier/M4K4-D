@@ -36,15 +36,17 @@ jiyasingh_2dec, Wed 2 Dec (the frames took Tuesday night):
           bezel, shoe, shims x2 (keel body printed on P-N; no spares, builder 2026-12-01), laid out within 220 x 220
           + tub-bay plate CH-106 (added 2026-12-02, card pockets for an assumed 4.0 mm BMS)
           + IMU pedestal CH-107 for the MPU-6050 (added 2026-12-02)
-jiyasingh_3dec, Thu 3 Dec:
+chassis-frame-reprint (was jiyasingh_3dec, renamed by the builder 2026-12-07), Thu 3 Dec:
   1  P-R  frame front + rear modules reprinted with our settings; front module with the D-128 corbels
           under the inner driver posts (the P-F +Y post snapped off)
           + keel wear shoe CH-009 (the P-W one was lost, builder 2026-12-05)
           + main-fuse shelf CH-114 (D-130: off the front module's bracket, printed flat)
           + battery tub hatch CH-011 (the P-N one was lost, builder 2026-12-06)
+          + nose touch cap CH-007 in PETG (was ASA; builder 2026-12-07)
 
 Project files are named jiyasingh_<day><month>, e.g. jiyasingh_30nov (builder 2026-11-28);
-m4k4-d is the droid's name, kept only for the 2026-11-26 file.
+m4k4-d is the droid's name, kept only for the 2026-11-26 file. The P-R reprint bed was renamed
+chassis-frame-reprint by the builder (2026-12-07); its Creality copy followed as chassis-frame-reprint_creality.
 
 To add parts to a visit, append rows to its parts list (same tuple as PARTS) and,
 for a new plate, a name in its plate names. STLs are already in print
@@ -242,7 +244,7 @@ PARTS_W = [
 PLATE_NAMES_W = {1: "P-W Wheel 1, housings seat 16.3, hub caps, pod lid, keel bits, tub plate, IMU pedestal (PETG)"}
 SMALL_BED = 220.0  # lab Creality
 
-# jiyasingh_3dec, P-R: the frame reprint (2026-12-03). P-F went through a settings-free file on Creality
+# chassis-frame-reprint (was jiyasingh_3dec), P-R: the frame reprint (2026-12-03). P-F went through a settings-free file on Creality
 # defaults (2 walls, 15 %) and its +Y inner driver post snapped off at the deck. The front module now has
 # the D-128 corbels under both inner posts (final/v1/cad/export_chassis_front_stl.py); the rear module is
 # unchanged. Same parts, places and settings as P-F; within 220 x 220, so use the _creality copy on the
@@ -253,6 +255,10 @@ SMALL_BED = 220.0  # lab Creality
 # 2026-12-06 (builder): the P-N battery hatch was lost too and goes on this bed with its P-N settings. To
 # fit its 54 x 93 inside 220 x 220 the bed is three columns (front module, rear module, hatch; brims 5-6 mm
 # apart), with the shoe and the shelf below the hatch.
+# 2026-12-07 (builder): the nose touch cap joins in PETG (Sunlu Oak, painted ivory), not ASA: services
+# don't print ASA. Top face down as exported (145 mm² on the bed, D-080); part-card settings (0.16 mm,
+# 4 walls, 30 % gyroid, 5 top/bottom layers), tree support for the visor underside only, 5 mm brim
+# (24.5 mm tall on a 7.8 mm footprint). Placed in the free strip under the rear module.
 PARTS_R = [
     (1, "Frame front module - CH-001", "CH-001_CHASSIS_FRAME_FRONT_MODULE.stl", 55.0, 128.0, 2, FRAME),
     (1, "Frame rear module - CH-001", "CH-001_CHASSIS_FRAME_REAR_MODULE.stl", 125.0, 128.0, 2, FRAME),
@@ -261,8 +267,10 @@ PARTS_R = [
     # D-130 (builder, 2026-12-05): the fuse shelf off the bracket column, flat; 0.20 mm gives exactly 2.0
     (1, "Main-fuse shelf - CH-114 (D-130)", "CH-114_MAIN_FUSE_SHELF.stl", 190.0, 55.0, 2,
      {**NIGHT, "layer_height": "0.20"}),
+    (1, "Nose touch cap - CH-007 (PETG, was ASA)", "CH-007_BALL_NOSE_TOUCH_CAP.stl", 120.0, 30.0, 2,
+     {**NIGHT_SUP, **NIGHT_BRIM, "sparse_infill_density": "30%", "top_shell_layers": "5", "bottom_shell_layers": "5"}),
 ]
-PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, D-130 shelf off, 0.20 mm; hatch, wear shoe, fuse shelf (PETG)"}
+PLATE_NAMES_R = {1: "P-R Frame modules reprint, D-128 posts, D-130 shelf off, 0.20 mm; hatch, wear shoe, fuse shelf, nose touch cap (PETG)"}
 
 # Body prints for an A1 (2026-12-04, 02-body/README.md#a1-project-files). Not a lab visit: two
 # projects, one per material, so each plate runs one spool. STLs from final/v1/cad/export_body_prints_stl.py,
@@ -342,7 +350,7 @@ VISITS = {  # name -> (parts, plate names)
     "jiyasingh_30nov_1": (PARTS_N, PLATE_NAMES_N),
     "jiyasingh_1dec": (PARTS_T, PLATE_NAMES_T),
     "jiyasingh_2dec": (PARTS_W, PLATE_NAMES_W),
-    "jiyasingh_3dec": (PARTS_R, PLATE_NAMES_R),
+    "chassis-frame-reprint": (PARTS_R, PLATE_NAMES_R),  # was jiyasingh_3dec (renamed 2026-12-07)
 }
 
 
