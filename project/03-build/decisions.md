@@ -115,6 +115,7 @@ The central record of every decision and change made during the build phase. New
 | [D-128](#d-128) | 2026-12-03 | Chassis / inner driver posts (CH-001 front module, J15B) | The +Y inner driver post snapped off the P-F print at the deck: both inner posts stood half over the battery opening (about 19 mm² of half disc on the deck, the rest on support). A rib to the outer post is blocked by D-106 harness reserves, so a 45° corbel 10 mm long runs under each post from the deck's edge face to the deck top at |Y| 31.4: the post stands on plastic except a 0.86 mm ledge, prints without support, stays 1.12 mm from the pack straps and never rises above the deck top; the insert-backing dowel is retired (final/v1 droid edit, check_d128 11/11) | ACTIVE; CAD and checks complete; reprint as jiyasingh_3dec |
 | [D-129](#d-129) | 2026-12-05 | Body print-release review: J13 key slot and PCB-08 keeper pilot (BO-025, BO-054; BO-074 new) | The release steps were run on the body after its 2026-12-04 export. The D-107 cradle blocked the rear-right J13 key: a Ø3.5 key slot goes through its corner. The keeper's M2 pilot had a 0.2 mm wall: the boss and keeper grow 1.4 mm in +Y. The uprights get BOM row BO-074 | ACTIVE |
 | [D-130](#d-130) | 2026-12-05 | Main-fuse shelf becomes its own flat print (CH-001 front module; CH-114 new) | The D-032 shelf was a 2 mm plate cantilevered 23 mm off the bracket column, 15 mm above the deck, so it printed on support, and on the 2026-12-01 print the bracket tore off with it. The body's foot cassette sits 1 mm under it, so it can't be braced. The module keeps the column with a 4 × 6 mm key; the shelf prints flat with a socket 0.2 mm clear and the D-106 column tie clamps it | ACTIVE |
+| [D-131](#d-131) | 2026-12-06 | Head servo bus: Feetech SCS-Y4 hub on the pitch-frame saddle floor (HD-001, HD-021, HN-011; HD-038 new) | The received STS3045M has one fixed lead and no second port, so D-107's "daisy-chained through their two ports" could not be built. The SCS-Y4 board shipped with each servo (three 5264 sockets in parallel) sits in a printed pocket on the saddle floor: W47's three servo wires via a short Feetech-cable tail in socket A, roll servo in B, pitch servo in C; lead excess folded beside it. check_d131 14/14; steel tipping margin 2.42 % | ACTIVE |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4921,3 +4922,54 @@ Slide the unit onto BO-047 with Loctite 641 on the fixed half's fit. The seat's 
 **Not changed:** the column, the holder envelope and position, the D-106 tunnel and tie, the body's foot cassette and its M4 joint, the mass register (the shelf only moves from the frame row to its own part; net 8 mm³ less for the socket's 0.2 mm gap, about 0.01 g).
 
 **BOM:** new CH-114 (main-fuse shelf, print). CH-001 notes that its fuse bracket keeps only the column.
+
+## D-131
+
+**2026-12-06 · Head servo bus: Feetech SCS-Y4 hub on the pitch-frame saddle floor (HD-001, HD-021, HN-011; HD-038 new; final/v1 droid edit) · ACTIVE; `check_d131_servo_hub.py` 14/14**
+
+**Why.** Both STS3045M head servos arrived from Evelta on 2026-12-06. Each has **one fixed 150 mm lead** ending in a 5264-3P plug, and no socket on its case. The D-107 head plan (§3.7) said the two head servos were "daisy-chained through their two ports". That is how the bigger ST3215-HS yaw servo works (two sockets on its case), but it was never checked against the STS3045M, and our own reference model (`sts3045m_reference.step.py`, October) already showed a single lead. The join had been left as "dressing" since D-103, and `03-head/v1/cad/harness.py` says the daisy chain is "not yet drawn". At assembly the three W47 servo wires would have had nothing to plug into.
+
+Each servo ships with a Feetech **SCS-Y4-2012** board (sellers list it as the "bus connector board for daisy-chaining"): three identical 5264 sockets wired pin for pin in parallel, plus an empty C+/C− footprint for an optional capacitor. It has no chips. Every servo on the bus hears every packet and answers only to its own ID, so a passive three-way junction is all the bus needs.
+
+**Decision (builder, 2026-12-06: "yes, go ahead, fix the head wiring plan properly, and the bom … update the cad too properly"; board measured by the builder).**
+- **One SCS-Y4 in the head**, flat in a printed pocket on the saddle's torsion-box top (head-local Z 35.657 = ROLL_Z − 12.5, X −81.5…−65, Y 14…34.5): solder side down on double-sided foam tape (about 1 mm, `E`), sockets up. The plugs push in from above. The second board and second cable are spares.
+- **Board size (builder's callipers):** 20.5 × 16.5 mm overall including the sockets, 8.3–8.5 mm tall laid flat (8.5 modelled); plugs enter perpendicular to the board. The socket layout inside the outline, the plug height above the sockets (7 mm) and the plug-exit rises are `E` from the photo.
+- **Socket A: the three W47 servo wires** (`+6V3_HEAD_PR`, `GND_HEAD`, `SERVO_DATA`). They are soldered to a short tail cut from one supplied Feetech cable, under heat-shrink, on the static pitch-frame run, never in the roll loop. The plug stays factory-crimped. The 21 mm tail kept on the plug (26 AWG, `E`) adds about 20 mV of loop drop at a 2.8 A double stall. If a crimper suited to 5264 contacts is at hand, crimping a 5264-3P housing straight onto the wires does the same job without the splice.
+- **Socket B: roll servo. Socket C: pitch servo.** The sockets are identical, so the order is only this CAD's.
+- **Lead excess.** Each 150 mm lead is longer than its route (pitch about 80 mm, roll about 55 mm). The excess is folded flat, and the two folds stack on the floor at the pocket's +Y end (roll below at X −80…−68, Y 37.6…47; pitch above at X −81…−67, Y 39.1…47, set back so the roll lead climbs between it and the board), held by one 2.5 mm tie through the two slots in the pocket's +Y wall.
+- **Roll crossing unchanged.** The same three wires cross the roll joint in the same 30 mm loop (D-107). From its pitch-frame anchor (−33, −18, 64) they now run over the bearing cartridge to socket A (65.8 mm on the pitch frame; the D-107 run to the pitch servo was 46.4 mm).
+- **IDs first.** Both servos leave the factory with the same ID. Set different IDs one at a time on the bench before both go into the hub.
+
+**Rejected (builder's questions, same day).**
+- **Sockets on PCB-08:** wrong end. PCB-08 is in the body, and the 15 cm servo leads cannot reach it; six wires would go up the neck instead of three.
+- **Sockets on PCB-12:** a signals-only board would have to carry up to about 3 A of servo power in a measured, tight slot. It sits on the roll frame, so both servo leads (six wires) would swing across the roll joint. It would also mean a redesign and re-checks, to save three solder joints.
+- **Cutting both servo plugs and soldering everything together:** a servo swap would then need soldering.
+
+**Where.**
+- `final/v1/cad/d131_servo_bus_hub.py`: geometry, lead routes, pocket (`adds()` → `DROID_ADDS` on `connected_pitch_frame_roll_servo_saddle`), board/tape/plugs (`inserts()` → `DROID_INSERTS`, `Pitch assembly`) and the visible leads, folds and splice (`harness()`).
+- `head_harness.py`: `SERVO_P_PATH` now ends at socket A (`SERVO_P_PATH_D107` keeps the old run); a `D-131 head servo bus` subgroup in `Harness → Head wires`.
+- The rolling camera cable sweeps a thin fan at X −68 above Z ≈ 56, so every run crosses it at or below the plug-rise height.
+- `check_d131_servo_hub.py` **14/14**:
+  - the pocket fuses to the saddle as one valid solid (+818 mm³) and stays 1.13 mm from the bearing cartridge;
+  - the tape sits on the torsion-box top with floor under the whole outline; the board is 0.30 mm inside the pocket walls, which rise 3.0 mm above its underside;
+  - nothing new comes within 1.0 mm of another pitch-frame part;
+  - roll sweep, 29 poses to ±21°: nearest 2.65 mm (splice to the camera-link HDMI plug); pitch sweep, 36 poses: 5.0 mm (roll fold to the +Y yoke leg); rolling fan-out leads and the roll loop: 3.34 mm;
+  - lead centrelines (r 1.5): ≥ 0.74 mm static (roll lead to the board), ≥ 1.21 mm to rolling parts (W47 run to the upper shell at −21° roll), ≥ 0.87 mm to rolling leads (W47 run to the camera HDMI lead);
+  - bend radii 1.75–2.47 mm (static plug-exit bends, `E` gate 1.5 mm);
+  - routed lead: pitch 66.1 mm, roll 91.5 mm; the excess (80.4 and 55.0 mm) fits its fold (1106 and 1072 mm³ against 947 and 648 mm³ at 60 % packing);
+  - splice centre 21 mm from the plug and 44.8 mm from the roll-loop anchor;
+  - the droid entry applies the pocket and the three inserts;
+  - mass rows 4.06 g in the pitch frame: board 1.6, plugs 0.75, tape 0.1, splice and tail 0.6 (`E`), pocket 1.02 g PLA.
+- Re-run: `check_d107_neck.py` **13/13** (the W47 pitch-frame run is now 1.21 mm from the upper shell at −21° roll; the old run to the pitch servo had 2.12); `check_d107_controller_mount.py` 2/2, unchanged; `harness_cut_list.py`: the three W47 servo wires grow 19.4 mm (power cut 346 → 365 mm, data 380 → 400 mm). The regeneration also picked up chassis, body and HDMI route changes made since its last run. `MAKAD_D109_MASS=1 check_d107_mass.py` now reads the D-131 rows as pitch-frame mass: steel margin **2.42 %** (2.89 % without D-131), copper 3.96 %, worst pose yaw 31°, pitch −12°, roll −21°; the ballast choice stays copper and the original-register 10 g sensitivity row stays the existing HOLD. `check_d107_mass.py` 3/3.
+
+**Not changed:** PCB-08 rev B, PCB-12 rev A, the W47 net map and pins, the roll loop and its anchors, the servos' mounts. The head prints have not started; the saddle must be exported from final/v1 with the pocket (04-print README).
+
+**BOM:** new HD-038 (servo-bus hub, received with HD-001). HN-011 drops to one lead (W15 yaw only). HD-021 now ends at the hub. HD-001 records both servos received.
+
+**Open:** the real socket layout; whether the folds and tie fit at first assembly; hand access to the hub with the head open.
+
+**Bench update (2026-12-07, `bench/README.md`).**
+- **Pin order closed.** The supplied Feetech cable is G black, V red, S white on the FE-URT-1's labelled socket, so the W47 tail is spliced by colour. Through it, the hub's capacitor holes read C+ 5.98 V and C− 0.00 V. The servo lead is G black, V black, S white: leave it uncut.
+- **IDs set:** pitch 2, roll 3, both labelled on the cases.
+- **Both servos run together on one hub.** At 6.0 V they idle at 18 mA each. Each moved ±18° at 30 % torque with 0-count error, driving at 12.5 % or less.
+- **Bus-behaviour findings for firmware** (`04-pcbs/feetech-link-contract.md`): no current feedback, torque-on resets the goal, and a stale state after the shaft crosses 0/4095 while powered.

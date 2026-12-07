@@ -176,19 +176,21 @@ W47 replaces W37/W42/W43/W45/W46, PCB-14/16 and the hollow trunnion. Twelve loos
 
 | Net | Wire | PCB-08 rev B body end | Head end |
 |---|---|---|---|
-| +6V3_HEAD_PR | AWG22 | J8-9.1 | Servo pin2 |
+| +6V3_HEAD_PR | AWG22 | J8-9.1 | Servo hub socket A pin 2 (D-131) |
 | +5V_C2 | AWG26 | J8-9.2 | PCB-12 J1.6 |
 | +5V_DISPLAY | AWG26 | J8-9.3 | D1 Type_C1 VBUS via power-only USB-C pigtail (K3 received check open) |
-| GND_HEAD | AWG22 | J8-9.4 | Servo pin1; AWG28 branch PCB-12 J2.1 |
+| GND_HEAD | AWG22 | J8-9.4 | Servo hub socket A pin 1; AWG28 branch PCB-12 J2.1 |
 | GND_C2 | AWG26 | J8-9.5 | PCB-12 J1.7 |
 | GND_DISPLAY | AWG26 | J8-9.6 | D1 power− |
 | GND_SIG | AWG28 | J8-10.1 | PCB-12 J1.1 |
 | C0TX+ / C0TX− | AWG28 pair | J8-10.2 / .3 | PCB-12 J1.2 / .3 |
 | C2TX− / C2TX+ | AWG28 pair | J8-10.4 / .5 | PCB-12 J1.4 / .5 |
-| SERVO_DATA | AWG28 | J8-10.6 | Servo pin3; branch PCB-12 J2.2 in the head |
+| SERVO_DATA | AWG28 | J8-10.6 | Servo hub socket A pin 3; branch PCB-12 J2.2 in the head |
 | Camera | HDMI inner pairs | B0091 body board | B0091 head board → HD-026150mm static15-way ribbon → SC0874 |
 
 J8-9 mirrors J8-1. PCB-08 keeps all three power returns separate; LINK_GND reaches GND_SIG through PCB-08 R1 = 100 Ω (ERJP06J101V, 0805, nominal 0.5 W; review closeout 2026-11-21), rather than the former 0 Ω link. PCB-12 bonds signal, servo reference and display return to its local GND through R1/R7/R10. The exported-netlist audit is `04-pcbs/pcb-08-yaw-junction/design/audit_w47.py`. K2 uses D1 J6 Sensor AD / GPIO6 as the design candidate; its received-header and loaded-supply checks remain a PCB-12 order hold. See [head wiring](../04-pcbs/head-review-wiring.md).
+
+**Servo hub ([D-131](../decisions.md#d-131), 2026-12-06).** Each STS3045M has one fixed 150 mm lead and no second port, so the three servo wires end at the Feetech SCS-Y4 board (HD-038, supplied with the servos): three 5264 sockets in parallel, in a printed pocket on the pitch-frame saddle floor. Socket A takes the three W47 wires through a short (about 20 mm) tail cut from a supplied Feetech cable (solder splice under heat-shrink on the static pitch-frame run, or a 5264 housing crimped straight on); B the roll servo; C the pitch servo. The servo leads' 55–80 mm of excess folds on the floor beside the pocket under one tie. CAD: `d131_servo_bus_hub.py`, check `check_d131_servo_hub.py`.
 
 The corrected collar is at head-local X−50.4,Y0,Z6, with a 34×30.2 mm underside opening. Z13 failed the exact full-length bundle check at full roll. The flared bushing and liner leave Ø18 clear. Do not restore the source's cassette, PCB-14 posts, PCB-16 pockets, leg channel or camera mast.
 
@@ -380,7 +382,7 @@ The camera does **not** use a ribbon through the neck. The installed chain is:
 
 One selected Arducam B0091 kit (HD-023) supplies the **pair** of passive boards represented by `D107_B0091_HEAD_*` and `D107_B0091_BODY_*` CAD envelopes. The slim HDMI cable (HD-028) and two installed150mm ribbons (HD-026/027) are separate purchase rows; the kit's60mm camera ribbon is too short. Buy/measure the HDMI cable before printing the closed bore inserts. B0091 does not replace the Camera Module 3 Wide.
 
-In the head, the clamp takes the common loose bundle before separate leads fan out: head power continues to the first head servo; link and C2 power go to PCB-12 J1; servo data/ground branch to PCB-12 J2 and the servo lead crossing the roll joint; display power reaches D1; the camera inner pairs continue as `W47_LEAD_HEAD_CAMERA_HDMI` to the B0091 head adapter's **mated HDMI plug**. This is a physical cable branch, not an electrical splice of CSI into the twelve W47 wires. The route now terminates inside the plug envelope, instead of stopping beyond it.
+In the head, the clamp takes the common loose bundle before separate leads fan out: head power continues to the servo hub on the pitch frame (D-131); link and C2 power go to PCB-12 J1; servo data/ground branch to PCB-12 J2 and the servo lead crossing the roll joint to the hub; display power reaches D1; the camera inner pairs continue as `W47_LEAD_HEAD_CAMERA_HDMI` to the B0091 head adapter's **mated HDMI plug**. This is a physical cable branch, not an electrical splice of CSI into the twelve W47 wires. The route now terminates inside the plug envelope, instead of stopping beyond it.
 
 The body Pi ribbon is shown as one continuous thin, tapered FPC envelope through the static body route, with mitered bends. **This geometry failed follow-up verification:** its stock-length slack is absent and the Viewer shape is not a credible installed fold. The head HDMI lead also approaches the plug from below despite overlapping its envelope. See the [camera verification](../final/v1/d107-camera-verification.md); the camera harness remains HOLD.
 

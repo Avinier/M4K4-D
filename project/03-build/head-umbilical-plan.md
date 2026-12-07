@@ -5,12 +5,13 @@
 | Status | **SELECTED 2026-11-13 as [D-107](decisions.md#d-107), amended the same day to the centre route and to the B0091 camera link.** Study and packaging survey done (§11). PCB-08 rev B and D107 CAD functional corrections are implemented; fabrication remains HOLD, including received geometry, printed strength/proof, thermal/camera tests and the older-register adverse mass sensitivity. Implementation and evidence in [d107-execution.md](final/v1/d107-execution.md). Received-part, camera and wear gates remain open |
 | Decision | **[D-107](decisions.md#d-107)**, superseding [D-103](decisions.md#d-103), [D-104](decisions.md#d-104), [D-105](decisions.md#d-105) (including the former copper-ballast amendment; current mass screen retains steel) and the head-cable parts of [D-052](decisions.md#d-052), [D-100](decisions.md#d-100), [D-101](decisions.md#d-101) and [D-102](decisions.md#d-102) |
 | Origin | Builder, 2026-11-13: the ribbon, joiner, bracket and trunnion chain is too complicated; proposed a C-shaped tube from the body's rear, above the mushroom button, to the head |
-| Evidence marks | `D` documented, `E` estimate, `U` verify on receipt, `W` measured. Every number in this plan is `D` or `E`; nothing is measured |
+| Evidence marks | `D` documented, `E` estimate, `U` verify on receipt, `W` measured. Every number in this plan is `D` or `E` except the SCS-Y4 hub's outline (20.5 × 16.5 × 8.3–8.5 mm, builder's callipers 2026-12-06, `W`) |
 | Sunk cost | None in parts: every affected BOM row is `NOT_ORDERED`, `HOLD`, `DESIGN` or `CANDIDATE`. The cost is design time already spent on PCB-14, PCB-16 and the D-104/D-105 CAD |
 | Camera | The camera stays the locked Raspberry Pi Camera Module 3 Wide, SC0874. This plan changes its **link** only: the Arducam B0091 passive HDMI pair, chosen by the builder after U6248's receiver was found to have no home in the body |
 | Revised | 2026-11-13, builder review: camera requirements and an acceptance gate added (§3.5); U6248 replaces the USB camera as the first candidate; the USB camera is a contingency |
 | Functional correction | 2026-11-14: broad cradle roots/gusset, captured liner flange, two separately counted150mm ribbons, isolated head-power fills and1.5mm yaw tracks; roll anchor moved; HDMI receipt gate and tape-to-size clamp. [Correction record](final/v1/d107-corrections.md) |
 | Revised again | 2026-11-13, after the Level 2 study: the rear hose is withdrawn and §2–§10 are rewritten for the centre route. §11 keeps the study record, including the rear-hose results |
+| Servo chain corrected | 2026-12-06, [D-131](decisions.md#d-131): the received STS3045M servos have one fixed lead each and no second port, so "daisy-chained through their two ports" could never be built. The three servo wires now end at a Feetech SCS-Y4 hub board on the pitch-frame saddle floor, and both servo leads plug into it (§3.7, §11.5). Nothing else in this plan changes |
 
 **Umbilical**, as used here: the one bundle that carries every wire between the body and the head and unplugs at one end.
 
@@ -59,7 +60,7 @@ So the design rule is: **in the neck, everything is loose wire.** That includes 
  HEAD (roll frame: shell, C2 board, display, camera)
    ┌───────────────────────────────────────────┐
    │ camera ── ribbon ── camera-link board     │
-   │ PCB-12 (C2)   display   servo lead        │
+   │ PCB-12 (C2)   display   servo wires → hub │
    │            clamp on the lower skin        │
    └──────────────── opening ──────────────────┘
                        │   loose bundle, about 95 mm free,
@@ -86,7 +87,7 @@ So the design rule is: **in the neck, everything is loose wire.** That includes 
 - The bundle crosses the head's underside within head-local X −56.8…−39.8 and Y −7.2…+5.9 over the envelope. With the bundle's 7 mm and 2 mm of margin the final opening is **34 × 30.2 mm**, centred at head-local(−48.3,−0.7); limits X−65.3…−31.3, Y−15.8…14.4. These supersede the study’s smaller opening.
 - The opening cuts **one part: the lower skin** (`main_octagonal_skin_lower`, 1.3 mm thick there). Nothing else lies in it. The pitch frame's underside is 8.7 mm from the clamp point and belongs to another frame.
 - The clamp is a printed collar fused to the lower skin round the opening, with a bridge that holds the bundle axis at Z6. It is a droid edit to a head-owned part, like the other D-10x edits.
-- From the clamp the leads lie on the skin's floor: PCB-12's plugs are 20 mm forward, the servos are above on the pitch frame.
+- From the clamp the leads lie on the skin's floor: PCB-12's plugs are 20 mm forward; the servos and their hub ([D-131](decisions.md#d-131)) are above on the pitch frame.
 
 ### 3.3 Below the disc
 
@@ -103,11 +104,11 @@ Twelve wires (schedule in §11.5) and the camera link's inner conductors:
 
 | Group | Wires | From | To |
 |---|---|---|---|
-| Servo power | `+6V3_HEAD_PR`, `GND_HEAD`, AWG22 | PCB-08 rev B `J8-9` | First head servo's plug |
+| Servo power | `+6V3_HEAD_PR`, `GND_HEAD`, AWG22 | PCB-08 rev B `J8-9` | Servo-bus hub, socket A ([D-131](decisions.md#d-131)) |
 | C2 power | `+5V_C2`, `GND_C2`, AWG26 | `J8-9` | PCB-12 `J1-6`, `J1-7` |
 | Display power | `+5V_DISPLAY`, `GND_DISPLAY`, AWG26 | `J8-9` | D1 |
 | Head link | `GND_SIG`, `C0TX±`, `C2TX±`, AWG28 | PCB-08 rev B `J8-10` | PCB-12 `J1-1…5` |
-| Servo data | `SERVO_DATA`, AWG28 | `J8-10` | Servo plug and PCB-12 `J2-2` |
+| Servo data | `SERVO_DATA`, AWG28 | `J8-10` | Hub socket A and PCB-12 `J2-2` |
 | Camera link | A slim HDMI cable's inner pairs and wires, outer jacket and braid removed over about 120 mm | B0091 board near the Pi | B0091 board near the camera |
 
 **Voltage drop improves.** The ribbon path lost about 0.71 V at 2.4 A before PCB-08 ([D-100](decisions.md#d-100) amendment). AWG22 over about 0.3 m each way loses about 0.08 V (`E`). M2's 6.3 V setpoint was raised to cover the ribbon loss and should be reviewed.
@@ -175,7 +176,15 @@ The board becomes a simpler passive board, a good second lesson board after PCB-
 ### 3.7 Head end
 
 - At the clamp the bundle fans out into pre-made leads: a GH7 lead to PCB-12 `J1`, a two-wire lead to the display, the camera pairs to the head-side board, and a three-wire servo lead.
-- **Servo chain:** both head servos are on the pitch frame, daisy-chained through their two ports. Three wires (`+6V3`, `GND`, `SERVO_DATA`) cross the roll joint (±21°) in a short free loop near the roll axis.
+- **Servo chain ([D-131](decisions.md#d-131), 2026-12-06).** Both head servos ride on the pitch frame. Each STS3045M has **one fixed 150 mm lead** ending in a 5264-3P plug, and no socket on its case, so the servos cannot be chained servo to servo. (This section first said "daisy-chained through their two ports"; that assumed the yaw servo's two-socket case and was never checked against the STS3045M model, which already showed one lead.)
+  - **The hub.** Each servo ships with a Feetech **SCS-Y4** board: three identical 5264 sockets wired pin for pin in parallel, and an empty C+/C− spot for an optional capacitor (not fitted). It has no chips; all three servos share ground, power and data, and each answers only to its own ID. One board lies flat in a printed pocket on the pitch-frame saddle floor (head-local X −81.5…−65, Y 14…34.5), solder side down on double-sided foam tape, sockets up. The plugs push in from above.
+  - **Socket A: the three W47 servo wires.** They are soldered to a short tail (about 20 mm) cut from one of the two Feetech cables supplied with the servos, so the plug is factory-crimped. The splice sits under heat-shrink on the static pitch-frame run, never in the roll loop. The 26 AWG tail adds about 20 mV of loop drop at a 2.8 A double stall. If a crimper suited to 5264 contacts is at hand, crimping a 5264-3P housing straight onto the three wires does the same job with no splice.
+  - **Socket B: the roll servo. Socket C: the pitch servo.** The sockets are identical, so any order works; these letters follow the CAD.
+  - **Spare lead.** Each servo lead is 55–80 mm longer than its route. The excess is folded flat, and the two folds stack on the floor at the pocket's +Y end, held by one 2.5 mm tie through the two slots in the pocket wall.
+  - **Roll crossing unchanged.** The same three wires (`+6V3`, `GND`, `SERVO_DATA`) cross the roll joint (±21°) in the same 30 mm free loop near the roll axis. From its pitch-frame anchor they run over the bearing cartridge to the hub.
+  - **IDs first.** Both servos leave the factory with the same ID. Give them different IDs on the bench, one at a time, before both are plugged into the hub. Done 2026-12-07: pitch 2 and roll 3, labelled on the cases. Both servos ran together through the hub (`bench/README.md`).
+  - **Splice by colour.** On the supplied Feetech cable, black is ground, red is power and white is data (checked against the FE-URT-1's G V S labels, 2026-12-07). The servos' own leads have two black wires, so never cut them.
+  - The second SCS-Y4 board and the second Feetech cable are spares.
 - **Camera:** the head-side board sits in the roll frame with the camera. A short static ribbon joins them; it never flexes.
 - The yaw servo keeps its own 11.1 V supply. Only `SERVO_DATA` and ground link it to the head chain, through PCB-08, as today.
 
@@ -183,6 +192,7 @@ The board becomes a simpler passive board, a good second lesson board after PCB-
 
 - **Head off:** unplug the bundle's two plugs at PCB-08 and the camera cable at the body-side board, free the body clamp, then lift the head: received plugs must fit the finishedØ18 passage one at a time. This is unqualified until the whole housing/latch/boot is measured. Buy the HDMI cable before printing closed inserts; if it fails, unplug it at the head or redesign/check split inserts to recover the bareØ21 bore. A Micro-Fit 3.0 2×3 housing is about 10 × 7 mm in section (`E`).
 - **Bundle or camera cable replacement:** open the head's rear cover, unplug the leads, free the clamp, and draw the bundle down through the opening.
+- **Head servo replacement:** cut the coil tie and unplug that servo's lead from the hub; the hub and W47 stay. Hand access to the hub with the head open has not been checked.
 
 ---
 
@@ -226,6 +236,7 @@ The board becomes a simpler passive board, a good second lesson board after PCB-
 | Body clamp beside PCB-08 | BO-069 | Printed, on the frame or the yaw plate |
 | Camera link: B0091 pair, two mounts, slim HDMI,150mm15-way head ribbon and150mm15-to22 Pi ribbon | HD-023, HD-026, HD-027, HD-028, BO-070 | Boards 25.2 × 27.8 × 12.6 mm |
 | PCB-08 rev B | CH-083 | Same BOM row, new revision |
+| Servo-bus hub: Feetech SCS-Y4 (one supplied with each servo), foam tape, a short Feetech cable tail; printed pocket on the saddle | HD-038; the pocket is a droid edit to the pitch-frame saddle print | [D-131](decisions.md#d-131), 2026-12-06; outline measured 20.5 × 16.5 × 8.5 mm |
 
 IDs are proposals; the BOM is checked for the next free numbers when the rows are written.
 
@@ -382,6 +393,7 @@ No change: the camera stays on the Pi's native pipeline, and Arducam documents B
 | Plugs through the bore | Received full housing/latch/boot fits finishedØ18; unqualified until measured. BareØ21 requires removal/redesign of inserts |
 | Camera-link boards | Seated on their mounts with plugs and ribbons; head-side board clear over the envelope |
 | Internal leads | Clamp to PCB-12, display and the head-side board; roll-crossing lead clear over the envelope |
+| Servo hub ([D-131](decisions.md#d-131)) | Pocket fused to the saddle; board seated on tape; board, plugs, lead folds, splice and both servo leads clear over roll and pitch (`check_d131_servo_hub.py`) |
 | D-051 pivot restored | Pin, bearing and retainer present; leg solid; nothing left in the old channel |
 | Mass and tipping | Margin ≥ 1.5 % at the worst yaw |
 
@@ -392,7 +404,7 @@ No change: the camera stays on the Pi's native pipeline, and Arducam documents B
 | Camera gates C1–C4 | §3.5 | §3.5 |
 | Head link | C0 and C2 exchange frames while the head runs its full range | No link errors |
 | Servo bus | All three servos answer while the head moves | No timeouts |
-| Rail at the servos | If a meter is available: head rail at the servo plug under load | ≥ 5.23 V (N2 target) |
+| Rail at the servos | If a meter is available: head rail at the hub under load | ≥ 5.23 V (N2 target) |
 | Wear look | After the first hour of motion: look at the bundle at the bushing and the clamp | No abrasion, no broken strand |
 
 ---
@@ -499,24 +511,24 @@ Body end on PCB-08 rev B (new `J8-9` Micro-Fit 3.0 2 × 3 for power, new `J8-10`
 
 | # | Net | Wire (`E`) | Body pin | Head end |
 |---|---|---|---|---|
-| 1 | `+6V3_HEAD_PR` | AWG22 silicone | `J8-9.1` | Servo lead pin 2 (5264: 1 GND, 2 V+, 3 data, as `J8-8`; verify on the received STS3045M) |
+| 1 | `+6V3_HEAD_PR` | AWG22 silicone | `J8-9.1` | Hub socket A pin 2 (V+), through the Feetech tail ([D-131](decisions.md#d-131)) |
 | 2 | `+5V_C2` | AWG26 | `J8-9.2` | PCB-12 `J1-6` |
 | 3 | `+5V_DISPLAY` | AWG26 | `J8-9.3` | D1 power + |
-| 4 | `GND_HEAD` | AWG22 silicone | `J8-9.4` | Servo lead pin 1; branch AWG28 to PCB-12 `J2-1` |
+| 4 | `GND_HEAD` | AWG22 silicone | `J8-9.4` | Hub socket A pin 1 (GND); branch AWG28 to PCB-12 `J2-1` |
 | 5 | `GND_C2` | AWG26 | `J8-9.5` | PCB-12 `J1-7` |
 | 6 | `GND_DISPLAY` | AWG26 | `J8-9.6` | D1 power − |
 | 7 | `GND_SIG` | AWG28 | `J8-10.1` | PCB-12 `J1-1` |
 | 8, 9 | `C0TX+`, `C0TX−` | AWG28 pair | `J8-10.2`, `.3` | PCB-12 `J1-2`, `J1-3` |
 | 10, 11 | `C2TX−`, `C2TX+` | AWG28 pair | `J8-10.4`, `.5` | PCB-12 `J1-4`, `J1-5` |
-| 12 | `SERVO_DATA` | AWG28 | `J8-10.6` | Servo lead pin 3; branch to PCB-12 `J2-2` (joined in the head, Q4) |
+| 12 | `SERVO_DATA` | AWG28 | `J8-10.6` | Hub socket A pin 3 (data); branch to PCB-12 `J2-2` (joined in the head, Q4) |
 | — | Camera link | per §3.5 | Receiver | Transmitter |
 
-`J8-9` mirrors `J8-1`, so PCB-08 rev B is a straight pass-through for power. `J8-10`'s order follows `J8-4` plus `SERVO_DATA`. Three wires (1, 4, 12) cross the roll joint to the servos on the pitch frame.
+`J8-9` mirrors `J8-1`, so PCB-08 rev B is a straight pass-through for power. `J8-10`'s order follows `J8-4` plus `SERVO_DATA`. Three wires (1, 4, 12) cross the roll joint to the servo-bus hub on the pitch frame; the roll and pitch servos plug into the hub's other two sockets.
 
 **Gaps found, outside the bundle:**
 - **PCB-11 driver candidate (review, 2026-11-19).** D1 J6 supplies 3V3/GND/GPIO6 to P1/P2/P3, with D1 firmware owning RMT. Verify the received header, pin availability and loaded supply before closing K2; PCB-12 remains unchanged.
 - **D1's power input** (connector or pads on the Waveshare ESP32-S3-LCD-4.3) is not recorded anywhere in the build folder.
-- **Servo plug pin order** is assumed from `J8-8`; verify on the received servos.
+- **Servo plug pin order (checked on the bench 2026-12-07).** The STS3045M datasheet (§6-7) numbers the 5264 plug 1 GND, 2 V+, 3 data, which matches `J8-8` and this table; Feetech's wiki numbers the same pins from the other end. On the FE-URT-1's labelled G V S socket, the supplied Feetech cable reads **G black, V red, S white**. Splice the W47 tail by colour: `GND_HEAD` to black, `+6V3_HEAD_PR` to red, `SERVO_DATA` to white. The servo's own lead is G black, V **black**, S white, so on that lead only the keyed plug tells ground from power. Never cut it. Through that cable, the hub's empty capacitor holes read C+ 5.98 V and C− 0.00 V to the adapter's ground at a 6.0 V supply, so the hub passes power the right way round. The bench record is in `bench/README.md`.
 
 ### 11.6 Route decision
 

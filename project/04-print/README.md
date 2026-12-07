@@ -85,4 +85,4 @@ black TPU 95A. Amber, taupe, slate blue and gunmetal are paint, not spools.
 
 ## D-107 source update
 
-Head/body source CAD does not include the current cable edits. Export the updated lower/upper skins, solid yoke leg, body frame, split clamp, PCB08 keeper, bushing and liner from final/v1 only; omit the cassette, PCB14/16 mounts and D105 bracket. See the [print guide](../03-build/final/v1/printguide.md). This change does not authorize fabrication or replace physical fit acceptance.
+Head/body source CAD does not include the current cable edits. Export the updated lower/upper skins, solid yoke leg, body frame, split clamp, PCB08 keeper, bushing and liner from final/v1 only; omit the cassette, PCB14/16 mounts and D105 bracket. The pitch-frame saddle carries the D-131 servo-hub pocket (2026-12-06), so export it from final/v1 too. See the [print guide](../03-build/final/v1/printguide.md). This change does not authorize fabrication or replace physical fit acceptance.

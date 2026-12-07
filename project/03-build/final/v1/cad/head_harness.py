@@ -23,8 +23,14 @@ from pathlib import Path
 from study_umbilical_span import bezier_guess, rot
 SERVO_R_ANCHOR=(-28.,-12.,46.)
 SERVO_P_ANCHOR=(-33.,-18.,64.)
-SERVO_P_PATH=[SERVO_P_ANCHOR,(-45.8,-8.2,67.8),
-              (-39.5,14.2,65.2),(-35.8,18.,61.5)]
+# D-107 ran the three servo wires to the pitch servo, assuming a second port to
+# chain on to the roll servo. The STS3045M has one fixed lead (received
+# 2026-12-06), so D-131 ends them at the SCS-Y4 hub on the saddle floor.
+SERVO_P_PATH_D107=[SERVO_P_ANCHOR,(-45.8,-8.2,67.8),
+                   (-39.5,14.2,65.2),(-35.8,18.,61.5)]
+import d131_servo_bus_hub as D131
+assert tuple(D131.SERVO_P_ANCHOR)==SERVO_P_ANCHOR
+SERVO_P_PATH=[list(p) for p in D131.w47_servo_run()]
 SERVO_LOOP_LENGTH=30.
 HEAD_FFC_LENGTH=150.       # separate15-way1mm-pitch camera ribbon
 BODY_FFC_LENGTH=150.       # Arducam B0210-class15-way to22-way camera FPC
@@ -157,9 +163,10 @@ def build_head_harness(entry):
                       f"W47_LEAD_{name}","#bb925f") for name,p in lead_paths().items()]
     axis=(0.,entry.layout_model.ROLL_AXIS.position.Y,entry.layout_model.ROLL_AXIS.position.Z)
     leads.extend([entry._tag(U.tube(servo_loop(0.,axis),1.5),"W47_THREE_SERVO_WIRES_ROLL_LOOP","#b48d6a"),
-                  entry._tag(U.tube(SERVO_P_PATH,1.5),"W47_THREE_SERVO_WIRES_PITCH_FRAME","#b48d6a")])
+                  entry._tag(U.tube(SERVO_P_PATH,1.5),"W47_THREE_SERVO_WIRES_PITCH_FRAME_TO_HUB","#b48d6a")])
     leads.extend(entry._tag(sh,f'W47_CAMERA_HEAD_STATIC_FFC_{i}','#d6b480') for i,sh in enumerate(head_ffc(),1))
     leads.extend(entry._tag(sh.moved(Location(tuple(-v for v in origin))),f'W47_CAMERA_BODY_STATIC_FFC_{i}','#d6b480') for i,sh in enumerate(body_ffc(),1))
     return Compound(label="Harness",children=[Compound(label="Head wires",children=[
         Compound(label="W47 twelve loose wires and camera pairs",children=wires),
-        Compound(label="W47 head fan-out",children=leads)])])
+        Compound(label="W47 head fan-out",children=leads),
+        Compound(label="D-131 head servo bus",children=D131.harness(entry))])])

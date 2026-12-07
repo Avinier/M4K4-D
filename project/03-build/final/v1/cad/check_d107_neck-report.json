@@ -205,11 +205,11 @@
    "check": "servo_roll_crossing_and_pitch_lead_clear",
    "ok": true,
    "pitch_lead": [
-    2.1201,
-    "connected_rolling_cradle_flange_ear_stalks",
+    1.2121,
+    "main_octagonal_skin",
     [
      0.0,
-     0.0
+     -21.0
     ]
    ],
    "roll_loop": [

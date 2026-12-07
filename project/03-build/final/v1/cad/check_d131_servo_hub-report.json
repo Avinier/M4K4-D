@@ -1,0 +1,342 @@
+{
+ "script": "check_d131_servo_hub",
+ "passed": 14,
+ "total": 14,
+ "rows": [
+  {
+   "check": "pocket_fuses_to_saddle",
+   "ok": true,
+   "valid": true,
+   "solids": 1,
+   "added_mm3": 818.1942,
+   "pocket_mm3": 1501.14
+  },
+  {
+   "check": "pocket_clear_of_other_pitch_parts",
+   "ok": true,
+   "nearest": [
+    1.1266,
+    "bearing_cartridge_trial"
+   ]
+  },
+  {
+   "check": "board_on_tape_on_saddle_floor",
+   "ok": true,
+   "tape_to_floor_gap": 0.0,
+   "interpenetration_mm3": 0.0,
+   "floor_under_board": 1.0,
+   "floor_z": 35.6565,
+   "note": "floor (with the pocket base) under 90 % of the outline; foam tape E 1.0 mm"
+  },
+  {
+   "check": "board_located_by_pocket_walls",
+   "ok": true,
+   "lateral_clearance": 0.3,
+   "wall_height_over_board": 3.0
+  },
+  {
+   "check": "static_clear_on_pitch_frame",
+   "ok": true,
+   "minima": {
+    "board": [
+     1.0,
+     "connected_pitch_frame_roll_servo_saddle"
+    ],
+    "tape": [
+     99.0,
+     null
+    ],
+    "plug_A": [
+     4.905,
+     "bearing_cartridge_trial"
+    ],
+    "plug_B": [
+     8.357,
+     "connected_pitch_frame_roll_servo_saddle"
+    ],
+    "plug_C": [
+     9.5,
+     "connected_pitch_frame_roll_servo_saddle"
+    ],
+    "coil_ROLL": [
+     99.0,
+     null
+    ],
+    "coil_PITCH": [
+     9.249,
+     "connected_pitch_frame_roll_servo_saddle"
+    ],
+    "splice": [
+     2.206,
+     "cartridge_M2x25_57.5_10"
+    ]
+   },
+   "clashes": [],
+   "between_new_parts": [],
+   "allowed_contacts": [
+    [
+     "coil_ROLL",
+     "connected_pitch_frame_roll_servo_saddle"
+    ],
+    [
+     "tape",
+     "connected_pitch_frame_roll_servo_saddle"
+    ]
+   ]
+  },
+  {
+   "check": "roll_sweep_vs_rolling_parts",
+   "ok": true,
+   "poses": 29,
+   "nearest": [
+    2.653,
+    "splice/B0091_HDMI_MATED_PLUG_E",
+    -21.0
+   ],
+   "under_min": []
+  },
+  {
+   "check": "pitch_sweep_vs_yaw_frame",
+   "ok": true,
+   "poses": 36,
+   "nearest": [
+    5.0,
+    "coil_ROLL/yaw_yoke_leg_55",
+    -25.0
+   ],
+   "under_min": []
+  },
+  {
+   "check": "hub_clear_of_rolling_leads_and_loop",
+   "ok": true,
+   "nearest": [
+    3.336,
+    "splice/HEAD_CAMERA_HDMI",
+    -21.0
+   ],
+   "poses": 29
+  },
+  {
+   "check": "lead_centrelines_clear",
+   "ok": true,
+   "static_pitch_frame": {
+    "pitch_in": [
+     1.161,
+     "connected_pitch_frame_roll_servo_saddle"
+    ],
+    "pitch_out": [
+     2.234,
+     "plug_B"
+    ],
+    "roll_in": [
+     1.655,
+     "coil_PITCH"
+    ],
+    "roll_out": [
+     0.739,
+     "board"
+    ],
+    "w47": [
+     2.569,
+     "bearing_cartridge_trial"
+    ]
+   },
+   "rolling_parts": {
+    "pitch_in": [
+     7.509,
+     "W47_CAMERA_HEAD_STATIC_FFC_1",
+     -21.0
+    ],
+    "pitch_out": [
+     16.219,
+     "main_octagonal_skin",
+     -21.0
+    ],
+    "roll_in": [
+     3.218,
+     "removable_octagonal_rear_cover",
+     -21.0
+    ],
+    "roll_out": [
+     15.63,
+     "main_octagonal_skin",
+     -21.0
+    ],
+    "w47": [
+     1.212,
+     "main_octagonal_skin",
+     -21.0
+    ]
+   },
+   "rolling_leads_and_loop": {
+    "pitch_in": [
+     5.006,
+     "HEAD_CAMERA_HDMI",
+     -21.0
+    ],
+    "pitch_out": [
+     3.0,
+     "HEAD_CAMERA_HDMI",
+     -21.0
+    ],
+    "roll_in": [
+     70.418,
+     "SERVO_ROLL_LOOP",
+     21.0
+    ],
+    "roll_out": [
+     58.994,
+     "SERVO_ROLL_LOOP",
+     21.0
+    ],
+    "w47": [
+     0.869,
+     "HEAD_CAMERA_HDMI",
+     -21.0
+    ]
+   },
+   "yaw_frame": {
+    "pitch_in": [
+     99.0,
+     null,
+     null
+    ],
+    "pitch_out": [
+     99.0,
+     null,
+     null
+    ],
+    "roll_in": [
+     99.0,
+     null,
+     null
+    ],
+    "roll_out": [
+     99.0,
+     null,
+     null
+    ],
+    "w47": [
+     99.0,
+     null,
+     null
+    ]
+   },
+   "radius_mm": 1.5,
+   "note": "own servo nozzle (first 4.5 mm), own coil and own plug excluded; static dressed leads, not flexing"
+  },
+  {
+   "check": "lead_bend_radius",
+   "ok": true,
+   "minimum_mm": 1.5,
+   "radii": {
+    "pitch_in": 2.471,
+    "pitch_out": 1.754,
+    "roll_in": 1.775,
+    "roll_out": 2.018,
+    "w47": 2.204
+   },
+   "note": "E: static bends of 26 AWG servo leads at the plug exits; not a flexing run"
+  },
+  {
+   "check": "leads_reach_with_coiled_excess",
+   "ok": true,
+   "lead_mm": 150.0,
+   "routed_mm": {
+    "PITCH": 66.0908,
+    "ROLL": 91.4707
+   },
+   "excess_mm": {
+    "PITCH": 80.4092,
+    "ROLL": 55.0293
+   },
+   "coil_envelope_mm3": {
+    "ROLL": 1071.6,
+    "PITCH": 1106.0
+   },
+   "coil_needs_mm3": {
+    "PITCH": 947.2984,
+    "ROLL": 648.2986
+   },
+   "packing": 0.6
+  },
+  {
+   "check": "splice_on_static_pitch_frame_run",
+   "ok": true,
+   "splice_centre": [
+    -57.8372,
+    15.2349,
+    60.9279
+   ],
+   "from_roll_loop_anchor_mm": 44.8056,
+   "from_plug_mm": 21.0,
+   "w47_pitch_frame_run_mm": 65.8056,
+   "old_run_to_pitch_servo_mm": 46.4433,
+   "note": "tail 26 AWG E: about 20 mV loop drop at 2.8 A double stall"
+  },
+  {
+   "check": "droid_entry_applies_d131",
+   "ok": true,
+   "missing": [],
+   "saddle_volume_added_mm3": 818.1942
+  },
+  {
+   "check": "mass rows",
+   "ok": true,
+   "rows": [
+    [
+     "SCS-Y4 board with sockets",
+     1.6,
+     [
+      -73.25,
+      24.25,
+      40.91
+     ],
+     "P"
+    ],
+    [
+     "three mated 5264 plugs",
+     0.75,
+     [
+      -73.25,
+      24.25,
+      40.91
+     ],
+     "P"
+    ],
+    [
+     "foam tape",
+     0.1,
+     [
+      -73.25,
+      24.25,
+      36.16
+     ],
+     "P"
+    ],
+    [
+     "splice and Feetech tail",
+     0.6,
+     [
+      -57.84,
+      15.23,
+      60.93
+     ],
+     "P"
+    ],
+    [
+     "printed pocket on the saddle",
+     1.015,
+     [
+      -73.25,
+      24.25,
+      36.66
+     ],
+     "P"
+    ]
+   ],
+   "total_g": 4.0646,
+   "note": "E: board/plug/tape/splice estimates; pocket = fused minus source saddle \u00d7 PLA 1.24. Servo leads already in the 34.8 g servo mass; W47 inside its 15 g allowance"
+  }
+ ]
+}

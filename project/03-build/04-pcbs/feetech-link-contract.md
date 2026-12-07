@@ -10,6 +10,14 @@
 - C2 sends bounded position goals at ≥100 Hz only while armed. It reads position, speed, voltage, temperature and error flags at ≥100 Hz per axis if the bus turnaround budget permits, and current only after B1 validates that field. Timestamp the actual response capture for `HEAD_STATE`; a command write is not an encoder sample. Log timeout, checksum failure, duplicate ID, implausible position jump and stale feedback distinctly.
 - Position unit is `360°/4096 = 0.087890625°/count`; an axis-specific sign and zero transform maps physical yaw/pitch/roll to servo counts. At yaw centre 2048, the requested ±58° firmware limit is counts **1388–2708** before sign reversal. The usable authored yaw limit remains ±55°, motion-envelope sweep ±61° and hard stop ±62° until the refitted CAD check changes them. A cold boot reads actual counts with torque off and never treats a stored centre as proof of physical alignment.
 
+## STS3045M bench findings (2026-12-07)
+
+Both head servos were tested one at a time on the FE-URT-1 at 6.0 V, then together through the D-131 hub (`bench/README.md`). Each reports model 1801, firmware 3.10 and phase byte (address 18) `0x6C`, which is Feetech's factory default.
+- **No current feedback.** Phase bit 5 is set ("integrated H-bridge, no current feedback"), and address 69 reads 0 even while the servo moves. C2 must not use servo current for stall or jam detection on pitch or roll. Use present load (address 60, duty in 0.1 %, BIT10 = direction) and the head rail's own current monitor. B1's "validate the current field" is answered **no** for this model; the yaw ST3215-HS still needs its own check.
+- **Torque-on resets the goal.** With torque off, writing a goal and then setting address 40 = 1 discards the goal: the servo holds where it is. Send goals after torque-on. Feetech's wiki says writing a goal alone also turns torque on; that was not tested here.
+- **Crossing 0/4095 while powered leaves stale state.** After a shaft was hand-turned across the wrap point with torque off, later goals were planned the long way round, and the servo's own goal (address 67) moved away from the commanded one, until a power cycle. Fit the pitch and roll horns so their whole travel sits near mid-scale (about 2048) and never crosses 0/4095. Power-cycle any servo found across the wrap. Ramp from the measured pose (step 4) as before.
+- Phase bit 2 is set, so goal speed (address 46) is in 0.0146 rpm steps, which is 1 count/s; 400 meant 400 counts/s on the bench. Phase bit 3 is set, so speed 0 means maximum speed: never send 0.
+
 ## Fault and commissioning sequence
 
 1. Bring up PCB-12 with the servo torque disabled and the hardware `MOTOR_PERMIT` open. Verify the bus line is at a valid low/high level at all three far endpoints with yaw at 12 V and head at its 5.23 V minimum.

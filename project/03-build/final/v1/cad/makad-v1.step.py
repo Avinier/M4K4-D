@@ -1756,6 +1756,7 @@ import d120_roll_horn_hub as _d120
 import d121_trunnion_pan_heads as _d121
 import d125_pinion_dbore as _d125
 import d127_yaw_catalogue_spring as _d127
+import d131_servo_bus_hub as _d131
 
 DROID_REMOVES = [
     # D-068: the generic DevKitC STEP and its header blocks; the two upper screws.
@@ -1825,6 +1826,8 @@ DROID_INSERTS = [
     *_d121.inserts(sys.modules[__name__]),
     # D-127: right-hand catalogue spring (sideways arms) and its printed seat on BO-047's flat.
     *_d127.inserts(sys.modules[__name__]),
+    # D-131: SCS-Y4 servo-bus hub (board with sockets, foam tape, three mated plugs) on the saddle floor.
+    *_d131.inserts(sys.modules[__name__]),
 
 ]
 
@@ -1943,6 +1946,7 @@ DROID_ADDS = [
     # D-125: the fixed pinion half's bore gets the D-flat that keys it to BO-047 (D-044).
     *_d125.ADDS,
     *_d127.ADDS,   # D-127: the lip under the sprung half that catches the upper arm
+    *_d131.adds(sys.modules[__name__]),   # D-131: locating pocket for the servo-bus hub on the saddle floor
 ]
 DROID_MOVES = [
     # PCB-08 J1 housing overhangs the -X edge: place its mated-plug and header

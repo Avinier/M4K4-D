@@ -59,7 +59,7 @@
     ],
     [
      "PCB08 rev B replaces existing allowance",
-     3.2023,
+     3.6423,
      [
       -5,
       -33.5,
@@ -99,10 +99,10 @@
     ],
     [
      "PCB08 removable keeper",
-     0.0265,
+     0.0385,
      [
-      6.8177,
-      -20.2026,
+      6.7974,
+      -19.2974,
       114.6
      ],
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
@@ -736,9 +736,59 @@
       146.8
      ],
      "E CAD volume \u00d7 density (check_d127_yaw_spring)"
+    ],
+    [
+     "D-131 SCS-Y4 board with sockets",
+     1.6,
+     [
+      -14.8313,
+      24.25,
+      230.41
+     ],
+     "E (check_d131_servo_hub)"
+    ],
+    [
+     "D-131 three mated 5264 plugs",
+     0.75,
+     [
+      -14.8313,
+      24.25,
+      230.41
+     ],
+     "E (check_d131_servo_hub)"
+    ],
+    [
+     "D-131 foam tape",
+     0.1,
+     [
+      -14.8313,
+      24.25,
+      225.66
+     ],
+     "E (check_d131_servo_hub)"
+    ],
+    [
+     "D-131 splice and Feetech tail",
+     0.6,
+     [
+      0.5787,
+      15.23,
+      250.43
+     ],
+     "E (check_d131_servo_hub)"
+    ],
+    [
+     "D-131 printed pocket on the saddle",
+     1.015,
+     [
+      -14.8313,
+      24.25,
+      226.16
+     ],
+     "E (check_d131_servo_hub)"
     ]
    ],
-   "net_delta_g": 29.6975,
+   "net_delta_g": 34.2144,
    "retained_allowances": "M008 C2 20 g; M020 wires and fanout 15 g; neither double counted",
    "note": "D/E estimates only; D-095 baseline before D-104/105; full 360\u00b0 yaw and actual 1\u00b0 pitch/roll centroid sweep"
   },
@@ -746,36 +796,36 @@
    "check": "mass_and_tipping",
    "ok": true,
    "steel": {
-    "mass_g": 2658.2281,
+    "mass_g": 2677.0351,
     "com_mm": [
-     18.3392,
-     0.7204,
-     110.2787
+     18.3282,
+     0.6243,
+     110.4959
     ],
-    "worst_yaw_a_tip": 1.6253,
+    "worst_yaw_a_tip": 1.6205,
     "pose_yaw_pitch_roll": [
-     29,
-     -19,
+     31,
+     -12,
      -21
     ],
-    "margin_pct": 2.7187,
+    "margin_pct": 2.4169,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "copper": {
-    "mass_g": 2669.2728,
+    "mass_g": 2688.0798,
     "com_mm": [
-     18.5695,
-     0.7174,
-     109.9983
+     18.557,
+     0.6218,
+     110.2165
     ],
-    "worst_yaw_a_tip": 1.65,
+    "worst_yaw_a_tip": 1.645,
     "pose_yaw_pitch_roll": [
-     29,
-     -19,
+     31,
+     -12,
      -21
     ],
-    "margin_pct": 4.2804,
+    "margin_pct": 3.9649,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
@@ -788,45 +838,45 @@
    "check": "original_register_bound_and_camera_mass_sensitivity",
    "ok": false,
    "original_register_bound": {
-    "mass_g": 2658.2281,
+    "mass_g": 2677.0351,
     "com_mm": [
-     18.3392,
-     0.7204,
-     110.2787
+     18.3282,
+     0.6243,
+     110.4959
     ],
-    "a_tip": 1.6314,
-    "worst_pose_a_tip": 1.6076,
-    "margin_pct": 1.601,
+    "a_tip": 1.6272,
+    "worst_pose_a_tip": 1.6036,
+    "margin_pct": 1.3505,
     "extra_camera_g": 0.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "original_register_extra10g": {
-    "mass_g": 2668.2281,
+    "mass_g": 2687.0351,
     "com_mm": [
-     18.2383,
-     0.6427,
-     110.8342
+     18.2281,
+     0.5476,
+     111.0467
     ],
-    "a_tip": 1.6143,
-    "worst_pose_a_tip": 1.5907,
-    "margin_pct": 0.5336,
+    "a_tip": 1.6103,
+    "worst_pose_a_tip": 1.5869,
+    "margin_pct": 0.2947,
     "extra_camera_g": 10.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "actual_moving_frame_extra10g": {
-    "mass_g": 2668.2281,
+    "mass_g": 2687.0351,
     "com_mm": [
-     18.2383,
-     0.6427,
-     110.8342
+     18.2281,
+     0.5476,
+     111.0467
     ],
-    "worst_yaw_a_tip": 1.6078,
+    "worst_yaw_a_tip": 1.6038,
     "pose_yaw_pitch_roll": [
-     17,
-     -25,
+     20,
+     -24,
      -21
     ],
-    "margin_pct": 1.613,
+    "margin_pct": 1.3622,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },

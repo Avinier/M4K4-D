@@ -91,6 +91,12 @@ def main():
     d127=json.loads((HERE/'check_d127_yaw_spring-report.json').read_text())
     for n,g,c in next(x for x in d127['rows'] if x['check']=='mass rows')['rows']:
         add(f'D-127 {n}',g,tuple(c),'E CAD volume × density (check_d127_yaw_spring)')
+    # D-131: servo-bus hub on the pitch-frame saddle (check_d131_servo_hub); head-local rows, frame P.
+    pitch_rows=set()
+    d131=json.loads((HERE/'check_d131_servo_hub-report.json').read_text())
+    for n,g,c,f in next(x for x in d131['rows'] if x['check']=='mass rows')['rows']:
+        add(f'D-131 {n}',g,tuple(c[k]+origin[k] for k in range(3)),'E (check_d131_servo_hub)',True)
+        pitch_rows.add(f'D-131 {n}')
     rows=base+[(n,g,c) for n,g,c,w in delta]
     bal=e.D105_BALLAST
     copper_g=M.BALLAST_BAR_G*(bal['density']/bal['was_density']-1)
@@ -104,7 +110,7 @@ def main():
         # That bound counts the same relocated mass twice and can falsely fail.
         head_rows=[(x['name'],x['mass_g'],tuple(x['center_mm']),x['frame']) for x in ht['rows']]
         for n,g,c in moving:
-            f='Y' if n in ('disc bore bushing','rotor liner') else 'R'
+            f='Y' if n in ('disc bore bushing','rotor liner') else ('P' if n in pitch_rows else 'R')
             head_rows.append((n,g,tuple(c[k]-origin[k] for k in range(3)),f))
         if extra_camera_g:head_rows.append(('camera extra mass',extra_camera_g,tuple(U.HEAD_BOARD),'R'))
         assert abs(sum(x['mass_g'] for x in ht['rows'])-M.HEAD_MASS_G)<.01
