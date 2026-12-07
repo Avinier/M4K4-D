@@ -81,7 +81,7 @@ Split across two storefronts by deliberate choice: generic commodities (solder, 
 | Item | Spec | Store | Notes |
 |---|---|---|---|
 | Solder wire | **63/37 eutectic, 2.0% rosin core, 0.8 mm** (~183 °C, no plastic phase) | Amazon | Primary solder; eutectic = clean liquid→solid snap, forgiving for learning. 0.8 mm suits servo leads / connector pins / general PCB; 1.0 mm only for heavy joints. |
-| Flush cutter | Narrow micro-jaw side cutter | Amazon | For snipping component legs flush to the board. |
+| Flush cutter | Narrow micro-jaw side cutter. **Bought: SWISSO Pluto 170 flush cutting shear** (builder 2026-12-07) | Amazon | For snipping component legs flush to the board. Not a wire stripper: no stripper owned as of 2026-12-07 (self-adjusting 10–24 AWG for 16–24 AWG, gauge-hole 20–30 AWG for the 26/28 AWG head wires). |
 | Desolder kit | **Tabiger 3-in-1** — vacuum pump + 2× copper braid wick (2.5 mm) | Amazon | Dual-action mistake correction: bulk extraction (pump) + fine bridge cleanup (wick). |
 | Flux paste | **Noel White flux paste, 10 g** | Robu | Low-smoke, low-residue rosin activator. |
 | Iron holder + cleaner | **Yihua X-4** — holder w/ dry brass wool + tip-storage slots | Robu | Brass wool (not wet sponge — no thermal shock to tip); side slots store spare cartridges. |

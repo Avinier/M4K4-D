@@ -33,7 +33,7 @@ pack − ───────────────────────�
 
 +/− STAR ┬→ J-CHASSIS → tub distribution ┬→ #3297 L/R VM/GND (SMBJ8.5A + 100 µF + 0.1 µF at each VM)
          │                               ├→ M2 S18V20ALV 6.3 V → W13 → J8-1 → pitch/roll
-         │                               └→ M3 S18V20ALV 11.1 V → W17 → PCB-08 J8-8 → W15 yaw
+         │                               └→ M3 U3V70A 11.1 V (D-132) → W17 → PCB-08 J8-8 → W15 yaw
          ├→ M4 S13V30F5 5 V → W10 USB-C → Pi 5
          └→ M5 S13V30F5 5 V ┬→ W11 + SS34 → C3 J10-1
                             ├→ W12 → MAX98357A amp
@@ -243,7 +243,8 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 | `J-PK`, `J-BAT`, `J-CHASSIS` 2-way | 1 positive, 2 negative. Respectively protected pack, fused unswitched, switched shunt-monitored. Give unlike feeds distinct keys/labels. D-123: receptacle (female) on the live side, so J-PK pack half, J-BAT chassis half, J-CHASSIS body half; J-BAT and J-CHASSIS then cannot cross-mate. Add coloured sleeve and labels |
 | M1 #2813 | VIN from charge +splice; GND from −splice; VOUT to M6 IN+; ON from mushroom NO-to-GND; OFF from verified Pi GPIO interface; CTRL unused. Check received board hole labels |
 | M6 INA226 (4 mΩ shunt selected on paper, CH-099) | IN+ M1 VOUT, IN− +STAR, bus voltage sense at IN− if separate pad exists; VCC Pi 3V3, GND −STAR, SDA/SCL PCB-09 `i2c-gpio` bus. Check board trace/jumper arrangement, fit and calibrate the selected shunt after peak and thermal measurements |
-| M2/M3 S18V20ALV | VIN+/GND from tub branch; VOUT+/GND to W13 6.3 V (D-100 amendment; was 6.0 V) or W17 11.1 V. Label setpoints at modules |
+| M2 S18V20ALV | VIN+/GND from tub branch; VOUT+/GND to W13 6.3 V (D-100 amendment; was 6.0 V). Label the setpoint at the module |
+| M3 U3V70A ([D-132](../decisions.md#d-132)) | VIN+/GND from tub branch; VOUT+/GND to W17 11.1 V; ENABLE left unconnected (enabled by default on Pololu boards; confirm on the received board). Set 11.1 V with the input below 4 V, never below about 9 V (a higher input passes through). Label the setpoint at the module |
 | M4/M5 S13V30F5 | VIN+/GND from body stars; M4 VOUT Pi-only 5 V; M5 VOUT shared 5 V. Keep outputs separate |
 | `J8-1` MF3 2×3 | 1 +6V3_HEAD_PR (D-100; was +5V5_HEAD_PR), 2 +5V_C2, 3 +5V_DISPLAY, 4 GND_HEAD, 5 GND_C2, 6 GND_DISPLAY |
 | `J8-9` MF3 2×3 | Same numbered net map as J8-1; head output W47 |

@@ -4,6 +4,20 @@ This file lists parts that have physically arrived and maps each one to its row 
 
 "Delivered" means the builder confirmed the parcel arrived. It does not mean the part has been measured, fitted or tested. Those checks stay open in each BOM row's `release_check`.
 
+## 2026-12-07: Fab.to.Lab, five lines
+
+Source: the builder's paste of the Fab.to.Lab invoice table and their statement that the parcel arrived. No order number or date was given. Prices are before 18 % IGST. Sub-total ₹6,236.63, Blue Dart insured shipping ₹200.00 (215 g), IGST ₹1,158.59, total **₹7,595.22**.
+
+| Article (invoice wording) | Qty | Price each | BOM row | Note |
+|---|---:|---:|---|---|
+| Pololu 2812 / 2813 Big Pushbutton Power Switch with Reverse Voltage Protection, MP/HP, option "Current: 8A" | 1 | ₹848.00 | CH-096 | **Most likely the wrong version.** See problem 6 |
+| Adafruit 4438 LSM6DSOX 6 DoF Accelerometer and Gyroscope, STEMMA QT / Qwiic | 1 | ₹1,432.62 | CH-021 | **Not the MPU-6050 that D-126 assumes.** See problem 7 |
+| Pololu 4082 5V Step-Up/Step-Down Voltage Regulator S13V30F5 | 2 | ₹1,142.74 | CH-098 | Both needed (Pi, shared 5 V); no spare |
+| Arducam B0210 Pi Zero camera cable set, 1.5" / 2.87" / 5.9", pack of 3 | 1 | ₹405.26 | HD-027 | The 5.9" (150 mm) cable is the one used |
+| Adafruit 3297 DRV8833 DC/Stepper Motor Driver Breakout | 2 | ₹632.63 | CH-017 | The re-order after the failed 2026-11-08 payment |
+
+Not on this invoice: the two Pololu #2572 S18V20ALV adjustable regulators (CH-097). They were reported ordered on 2026-11-08, but no shop was ever recorded. Lesson 3's step 3 (setting 6.3 V and 11.1 V) waits for them.
+
 ## 2026-11-17: speaker receipt
 
 The builder reports **BO-001 Visaton K 50 WP 2915 speaker, quantity 1, received**. Supplier, order number, dimensions, impedance and acoustic checks were not supplied; the BO-001 release checks remain open. This supersedes the earlier cancelled element14 order as a statement of current stock, without assuming that order was reinstated.
@@ -70,7 +84,7 @@ This is the order pasted on 2026-11-01 and reconciled in [04-print hardware-orde
 | Supplier | Article | Qty | Status | BOM consequence |
 |---|---|---:|---|---|
 | Tanotis | 16 mm red metal mushroom-head pushbutton | 1 | Pending | BO-018 |
-| Fab.to.Lab | Adafruit #3297 DRV8833 breakout | 2 | **Payment failed**; re-ordered 2026-11-20 (builder) | CH-017 re-ordered, not yet received |
+| Fab.to.Lab | Adafruit #3297 DRV8833 breakout | 2 | **Payment failed**; re-ordered 2026-11-20 (builder) | CH-017 received 2026-12-07 (Fab.to.Lab, above) |
 | element14 | Infineon IM73D122V01XTMA1 PDM mic | 4 | Cancelled | Fine: BO-012 is `SUPERSEDED` (D-093) |
 | element14 | ADAU7002ACBZ-R7 | 4 | Cancelled | Fine: BO-004 is `SUPERSEDED` (D-093) |
 | element14 | Visaton K 50 WP 2915 speaker | 1 | Cancelled | **BO-001 is still needed** and now has no source |
@@ -84,3 +98,5 @@ These items were reported ordered on 2026-11-08 but are not in this delivery: Ad
 3. **Some OnlyScrews stock falls short.** The order is short of M3 × 6 slant inserts (23), M3 × 6 button head (8), M3 × 8 button head (up to 4) and M3 × 16 button head (1). See the table above.
 4. **The M2 × 4 screws are machine screws.** They fit the joints that go into metal threads: the S13V30F5 standoffs and the PCB-12/PCB-16 inserts. PCB-12/16 were modelled with ISO 7380 button heads (Ø3.5 × 1.1). Check the pan head (about Ø3.8 × 1.3) against the PCB-16 clearance, which is 0.3 mm at the leg foot. The direct-to-PETG M2 × 4 joints still need thread-forming screws: BO-013 mics (8) and the CH-110 audio hub (2). BO-048 still needs one M2 × 4 countersunk screw.
 5. **The supplier summary has gaps.** The insert line's size is garbled, and order 389404 has no supplier name. Confirm both from the order emails.
+6. **The power switch is probably the MP, not the HP (2026-12-07).** The design needs the HP, Pololu #2813: about 16 A continuous at Pololu's 150 °C MOSFET limit, and bench N1 still asks for 10 A for 10 s and 16 A for 2 s in the closed body. The invoice line carries the option "Current: 8A" at ₹848, and that is Fab.to.Lab's MP base price (the HP option added ₹427). Pololu rates the MP #2812 at about 8 A continuous at 150 °C and 4.0 A at 55 °C. Size and mass are the same, and only the MOSFETs differ, so read the item number on the Pololu bag. If it says #2812, it must not go in the robot: exchange it with Fab.to.Lab or buy a #2813. It is fine as a bench switch for loads under 4 A.
+7. **The base motion sensor is the Adafruit LSM6DSOX (2026-12-07).** D-126 replaced the D-094 LSM6DSOX with an MPU-6050 because on 2026-11-22 the builder identified the ordered article as an MPU-6050 breakout. This invoice shows the Adafruit 4438 instead. Unless an MPU-6050 was also bought, D-126's premise is wrong. The LSM6DSOX can talk I2C on the same J10-7 copper (SCL GPIO8, SDA GPIO9, INT GPIO12). Only the address and WHO_AM_I change in firmware. The CH-107 pedestal takes any board up to 18 × 26 mm, so measure this board against that. The builder has been asked; the decision update waits on the answer.

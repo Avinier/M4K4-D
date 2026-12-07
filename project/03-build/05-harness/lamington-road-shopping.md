@@ -36,9 +36,9 @@ If only thicker 16 AWG exists, buy **0.5 m red + 0.5 m black** of it for the sol
 |---|---:|---:|---|
 | **Right-angle (up/down-angle) USB-C to USB-A cable, 3 A rated** | 1 | **2** | Angle plug turns the cable **down** when the Pi's USB-C faces sideways; plug body ≤ 13 mm beyond the socket face. It gets cut 40–60 mm behind the C plug; its C-to-A wiring already carries the 56 kΩ CC resistor |
 
-## 2. Wire backup (only if the 2026-11-21 HN-007 order fails)
+## 2. Wire: must buy (the 2026-11-21 HN-007 order was never placed)
 
-`BOM.csv` records the rest of HN-007 as ordered on 2026-11-21. If any line doesn't arrive or is out of stock, buy it here:
+The builder confirmed on 2026-12-07 that the 2026-11-21 wire, heat-shrink and sleeve order is not in any of their orders. Buy all of it locally. AWG18 and 2:1 heat-shrink may already come from an electrical shop (2026-12-07); the rest needs an electronics shop:
 
 | Gauge | Buy | OD limit | Ask for |
 |---|---|---|---|
@@ -47,6 +47,9 @@ If only thicker 16 AWG exists, buy **0.5 m red + 0.5 m black** of it for the sol
 | AWG22 | 2 m red + 2 m black | ≤ 1.85 mm | UL1007 22 AWG (~1.6 mm) |
 | AWG24 | 1 m × 3 colours | none | any |
 | AWG28 | 2 m of 10-way | ≤ 1.22 mm (C-Grid) / 1.27 mm | **rainbow ribbon cable, 28 AWG stranded, 1.27 mm pitch** (peel 6-way strips for the four mic leads) |
+| Heat-shrink 3:1 with adhesive | 1 m each of 3.2, 4.8, 6.4 mm | n/a | "dual wall" / "adhesive-lined" heat-shrink; black |
+| Heat-shrink 2:1 | 1 m each of 2, 3, 5 mm (or an assorted kit) | n/a | thin-wall polyolefin heat-shrink |
+| Braided sleeve | 2 m of 4 mm | n/a | PET expandable braided sleeving |
 
 Need totals from the CAD cut list: AWG18 0.69 m per colour, AWG20 0.57 m, AWG22 0.89 m, AWG24 0.3 m (W40), AWG28 7.3 m of conductor (W27 6.9 m + W44/W40 0.4 m).
 

@@ -116,6 +116,7 @@ The central record of every decision and change made during the build phase. New
 | [D-129](#d-129) | 2026-12-05 | Body print-release review: J13 key slot and PCB-08 keeper pilot (BO-025, BO-054; BO-074 new) | The release steps were run on the body after its 2026-12-04 export. The D-107 cradle blocked the rear-right J13 key: a Ø3.5 key slot goes through its corner. The keeper's M2 pilot had a 0.2 mm wall: the boss and keeper grow 1.4 mm in +Y. The uprights get BOM row BO-074 | ACTIVE |
 | [D-130](#d-130) | 2026-12-05 | Main-fuse shelf becomes its own flat print (CH-001 front module; CH-114 new) | The D-032 shelf was a 2 mm plate cantilevered 23 mm off the bracket column, 15 mm above the deck, so it printed on support, and on the 2026-12-01 print the bracket tore off with it. The body's foot cassette sits 1 mm under it, so it can't be braced. The module keeps the column with a 4 × 6 mm key; the shelf prints flat with a socket 0.2 mm clear and the D-106 column tie clamps it | ACTIVE |
 | [D-131](#d-131) | 2026-12-06 | Head servo bus: Feetech SCS-Y4 hub on the pitch-frame saddle floor (HD-001, HD-021, HN-011; HD-038 new) | The received STS3045M has one fixed lead and no second port, so D-107's "daisy-chained through their two ports" could not be built. The SCS-Y4 board shipped with each servo (three 5264 sockets in parallel) sits in a printed pocket on the saddle floor: W47's three servo wires via a short Feetech-cable tail in socket A, roll servo in B, pitch servo in C; lead excess folded beside it. check_d131 14/14; steel tipping margin 2.42 % | ACTIVE |
+| [D-132](#d-132) | 2026-12-07 | Yaw servo rail: Pololu U3V70A step-up replaces the second S18V20ALV (CH-097; CH-116 new) | The S18V20ALV boards were never ordered. The yaw takes the U3V70A already in the builder's Robu order: the 6.0–8.4 V pack is always below 11.1 V, so a step-up works, and its 6–7 A input rating gives about 2.9 A at 11.1 V from a 6 V pack (`E`), above the 2.4 A ST3215-HS stall that the S18V20ALV's "about 2 A" did not cover. The head keeps one S18V20ALV (to order, ALV option). CH-106 mount and mass row open | ACTIVE; mount open |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4973,3 +4974,27 @@ Each servo ships with a Feetech **SCS-Y4-2012** board (sellers list it as the "b
 - **IDs set:** pitch 2, roll 3, both labelled on the cases.
 - **Both servos run together on one hub.** At 6.0 V they idle at 18 mA each. Each moved ±18° at 30 % torque with 0-count error, driving at 12.5 % or less.
 - **Bus-behaviour findings for firmware** (`04-pcbs/feetech-link-contract.md`): no current feedback, torque-on resets the goal, and a stale state after the shaft crosses 0/4095 while powered.
+
+## D-132
+
+**2026-12-07 · Yaw servo rail: Pololu U3V70A step-up replaces the second S18V20ALV (CH-097; CH-116 new; CH-106 mount pending) · ACTIVE for the part; the CH-106 mount, the mass row and bench N3 are open**
+
+**Why.** On 2026-12-07 the builder said the Pololu #2572 S18V20ALV boards were **never ordered**: the BOM had carried "ordered 2026-11-08" since that date, but no shop ever held the order. The builder's Robu order (pasted the same day) holds one **Pololu #2890 U3V70A**, a 4.5–20 V fine-adjust step-up regulator (Robu SKU R203311, ₹3,489). The yaw rail was already the weak spot of [D-094](#d-094) M3: the ST3215-HS stalls at 2.4 A (12 V), but Pololu gives the S18V20ALV "about 2 A" only "when the input voltage is close to the output voltage". Boosting 6–8.4 V to 11.1 V gives less, and Pololu says its thermal-limit graphs are not continuous ratings ("several hundred milliamps lower"). module-selection.md had already called M3's capacity at a 6 V pack unproven.
+
+**Decision (builder, 2026-12-07: approved the yaw on the U3V70A, "log this decision").**
+- **M3 (yaw 11.1 V) is the U3V70A**, set to **11.1 V** on its 11-turn potentiometer. **M2 (head 6.3 V) stays an S18V20ALV**, and one is to be ordered (Fab.to.Lab, the **ALV 4–12 V** option, not AHV 9–30 V).
+- **Why a step-up suits the yaw.** The pack runs 6.0–8.4 V (PD60 LiPo mode, 4.20 V/cell; [D-094](#d-094) M10), always below 11.1 V. Pololu: "If VIN is higher than VOUT, the higher input voltage will show up on the output", so the U3V70A **cannot** serve the head (6.3 V sits inside the pack range) and must never be set below about 9 V.
+- **Current (Pololu text; graph values not read, so the outputs are `E`).** Input current is limited to 10 A cycle by cycle, "as high as 8 A for several seconds", and "6 A to 7 A for prolonged durations"; output = input × efficiency × VIN/VOUT (efficiency 80–95 %). At a 6.0 V pack and 90 %: 6 A in gives about **2.9 A** at 11.1 V, and 8 A gives about 3.9 A for seconds; at 7.4 V, 6 A gives about 3.6 A. That covers the 2.4 A stall with margin, where the S18V20ALV did not.
+- **Pack side unchanged.** A 2.4 A yaw stall at 11.1 V still draws about 4.9 A from a 6.0 V pack, as in the D-093 screen (4.93 A); the W05t AWG18 input pair stands.
+- **Protection.** True shutdown (ENABLE low turns the load off, no pass-through), reverse-voltage protection, short-circuit protection with hiccup recovery, over-temperature shutoff, under-voltage lockout (2.4 V falling, 2.8 V rising). Nothing in the design used the S18V20ALV's EN or PG pins.
+- **Size.** 40.6 × 15.2 × 5.5 mm, 3.9 g, **two** M2 holes (Pololu), against the S18V20ALV's 43 × 21 × 10 mm and four M2 holes. It is smaller in every direction, so it fits inside the old M3 envelope, but the holes do not match the printed plate's bosses.
+- **Setting it.** Pololu: set the output with the input below 4 V, so a low pot setting cannot pass the input through. On the bench (Lesson 3), set 11.1 V with the Korad at about 3.5 V and a low current limit, then raise the input to 7.4 V and recheck. Label the board 11.1 V.
+
+**Rejected.** A second S18V20ALV for the yaw (₹2,700, its capacity at 2.4 A unproven, and the U3V70A is already in hand). The U3V70A for the head (impossible: step-up only).
+
+**Where.** BOM.csv CH-097 (now one board, head only) and new CH-116 (U3V70A, yaw); module-selection.md M2/M3; 05-harness README power tree and module table; TODO.md.
+
+**Not changed yet.**
+- **CH-106 tub-bay plate**, printed 2026-12-05 with four bosses per S18V20ALV. The U3V70A mount (VHB on the plate, an adapter or a reprint) is chosen after its two hole positions are measured in Lesson 3. `check_bay_tub.py` and the `makad-v1.step.py` M3 envelope still model the S18V20ALV.
+- **Mass register.** `check_d095_mass.py` `M3_POLOLU_2572` is still 7.5 g; the U3V70A is 3.9 g (−3.6 g low in the tub, which nudges the CoM up very slightly). Update it with the mount.
+- **Bench N3** (yaw sustained load and hard stop < 12.6 V) now runs on the U3V70A.
