@@ -86,7 +86,7 @@ Camera chain review: [verification](final/v1/d107-camera-verification.md) fails3
 The review is in [02-body/v1/print-release-review.md](02-body/v1/print-release-review.md); the A1 projects are in 04-print/02-body.
 
 - [x] **Builder: choose whether the body prints wait for parts, or print from the nominal CAD as the chassis batch did.** 2026-12-05: nominal-CAD exception for all five plates, S1 and B3 included ([04-print/workflow.md](../04-print/workflow.md#body-batch-exception--2026-12-05))
-- [ ] On receipt, measure the 6810 bearing (BO-044) and the ST3215-HS (BO-043) and its horn. Then redraw BO-056's horn-screw counterbores (Ø3.6 fits neither an M2 nor an M2.5 socket head, and breaks the hub wall) and re-check the frame's yaw-servo cradle (0.2–0.6 mm walls round the mount screws)
+- [ ] On receipt, measure ~~the 6810 bearing (BO-044)~~ (done 2026-12-08: 50 × 65 × 7, NSK 6810ZZ, matches the CAD) and the ST3215-HS (BO-043) and its horn. Then redraw BO-056's horn-screw counterbores (Ø3.6 fits neither an M2 nor an M2.5 socket head, and breaks the hub wall) and re-check the frame's yaw-servo cradle (0.2–0.6 mm walls round the mount screws)
 - [ ] Measure the speaker in hand (BO-001) against the BO-020 cup, and the enclosure fan (BO-040) against the frame web and shell grille
 - [ ] Order the BO-018 mushroom button (the rear panel and BO-024 bezel fit it), and the M3 screws and inserts listed in the review §4
 - [ ] Harness: nudge the D-109 route boxes T2_M5_TO_S5 and T2_W10_FROM_M4 off the M2 × 6 hex standoffs under the tray (`check_d109_routes` 98/100 since the 2026-11-29 standoff change)
