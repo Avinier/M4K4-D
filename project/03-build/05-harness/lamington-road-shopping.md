@@ -61,7 +61,9 @@ Need totals from the CAD cut list: AWG18 0.69 m per colour, AWG20 0.57 m, AWG22 
 
 (BO-065 standoffs were ordered from Mouser on 2026-11-20. No punch set: the builder cuts the BO-014 / HD-015 foam discs by hand. No CA gel: BO-052 trims use the CH-112 Araldite.)
 
-## 3a. Yaw preload torsion spring (BO-048): buy a stock one
+## 3a. ~~Yaw preload torsion spring (BO-048): buy a stock one~~
+
+**Skip this section:** the spring was ordered from MISUMI India on 2026-12-09. Keep it only as a fallback if that order falls through.
 
 No spring maker is needed any more: [D-127](../decisions.md#d-127) is built around an ordinary stock torsion spring with straight sideways legs. MISUMI won't ship a single one (2026-11-30), so try the shops. Look in the **Lohar Chawl** hardware market (behind Crawford Market, about 2 km from Lamington Road). One lead there: **AK Motiwala, 145 Lohar Chawl** (carbon brushes, brush springs, industrial springs; 022 2209 8394 / 98197 75761 per an online directory, so phone first). Ask any hardware shop for small "torsion springs" or "clip springs".
 
@@ -89,14 +91,14 @@ After: send the wire, ID, OD, coil count, coil length, winding hand and the angl
 | AWG16 teflon, OD 1.8–2.0 mm | 2 m red + 2 m black = **4 m** |
 | Right-angle USB-C to USB-A cable, 3 A | **2** |
 | ~~M2.5 × 4 inserts OD 3.9 / M2 × 5 F-F standoffs~~ | none: both ordered from OnlyScrews 2026-11-29 (standoffs as M2 × 6 F-F hex) |
-| BO-048 stock torsion spring (section 3a), OD 7.4–8.0, ID ≥ 5.6, wire 0.9–1.2 | **3–5** |
+| ~~BO-048 stock torsion spring (section 3a)~~ | none: ordered from MISUMI India 2026-12-09 |
 | Backup wire (section 2) | only for lines the online order misses |
 
 ## 5. After the trip
 
-Report back so `BOM.csv` and TODO can be updated (HN-007, HN-010, CH-080, BO-037, CH-110, BO-048):
+Report back so `BOM.csv` and TODO can be updated (HN-007, HN-010, CH-080, BO-037, CH-110):
 
-- [ ] Spring: shop, price, quantity; wire, ID, OD, coil count, coil length, winding hand, angle between the legs
+- ~~Spring: shop, price, quantity; wire, ID, OD, coil count, coil length, winding hand, angle between the legs~~ (ordered from MISUMI 2026-12-09)
 
 - [ ] AWG16: measured OD, strand count, plating, price
 - [ ] USB-C cable: measured plug body length beyond the socket face and the angle direction
