@@ -76,12 +76,14 @@ Soldering-station acceptance test — run before first use:
 
 ### Finalized consumables & sub-items (2026-08-21)
 
+**Status 2026-12-08:** this table is the sourcing plan (which shop to use). No purchase or delivery of these items was ever recorded. Confirmed in hand only when the builder says so: the flush cutter (SWISSO Pluto 170, 2026-12-07), Noel flux paste and helping hands (brand not stated) (2026-12-09). Solder wire: none found from the August plan; builder bought **Westex 60/40 tin-lead "Deluxe", 50 g, SWG 18–20 (0.9–1.2 mm)** locally (photos 2026-12-10). The pack does not say flux or rosin core, so use Noel flux paste on every joint. Ask before assuming the solder, desolder kit or holder exist.
+
 Split across two storefronts by deliberate choice: generic commodities (solder, cutters, desolder kit) from Amazon India where third-party pricing wins; station-specific and fluxing items from Robu.in (1–2 day Mumbai delivery). This relaxes the earlier "Robu only" preference on purpose — only for parts where vendor doesn't matter.
 
 | Item | Spec | Store | Notes |
 |---|---|---|---|
 | Solder wire | **63/37 eutectic, 2.0% rosin core, 0.8 mm** (~183 °C, no plastic phase) | Amazon | Primary solder; eutectic = clean liquid→solid snap, forgiving for learning. 0.8 mm suits servo leads / connector pins / general PCB; 1.0 mm only for heavy joints. |
-| Flush cutter | Narrow micro-jaw side cutter. **Bought: SWISSO Pluto 170 flush cutting shear** (builder 2026-12-07) | Amazon | For snipping component legs flush to the board. Not a wire stripper: no stripper owned as of 2026-12-07 (self-adjusting 10–24 AWG for 16–24 AWG, gauge-hole 20–30 AWG for the 26/28 AWG head wires). |
+| Flush cutter | Narrow micro-jaw side cutter. **Bought: SWISSO Pluto 170 flush cutting shear** (builder 2026-12-07) | Amazon | For snipping component legs flush to the board. Not a wire stripper. **Stripper bought 2026-12-07:** generic 200 mm multi-function plier ("High Quality Pliers", Boutique Tools pack): strip holes 0.8 / 1.0 / 1.6 / 2.0 / 2.6 mm, screw cutter M2.5–M5, crimp notches (not for Micro-Fit). Holes: 0.8 for AWG22, 1.0 for 0.5 mm² and AWG20, 1.6 for AWG16 (AWG18 has no exact hole: 1.6 and twist). Smallest hole 0.8 mm, so AWG24 is marginal and the AWG26/28 head wires need another stripper or careful cutter work. |
 | Desolder kit | **Tabiger 3-in-1** — vacuum pump + 2× copper braid wick (2.5 mm) | Amazon | Dual-action mistake correction: bulk extraction (pump) + fine bridge cleanup (wick). |
 | Flux paste | **Noel White flux paste, 10 g** | Robu | Low-smoke, low-residue rosin activator. |
 | Iron holder + cleaner | **Yihua X-4** — holder w/ dry brass wool + tip-storage slots | Robu | Brass wool (not wet sponge — no thermal shock to tip); side slots store spare cartridges. |
