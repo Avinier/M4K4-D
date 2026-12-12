@@ -4,6 +4,45 @@ This file lists parts that have physically arrived and maps each one to its row 
 
 "Delivered" means the builder confirmed the parcel arrived. It does not mean the part has been measured, fitted or tested. Those checks stay open in each BOM row's `release_check`.
 
+## 2026-12-08: builder's receipt list, eight lines
+
+Source: the builder's chat message of 2026-12-08, answering the chassis parts list. No invoices, sellers, quantities or prices were given. Each row below takes its article from the order already on the BOM row.
+
+| Article | BOM row | Note |
+|---|---|---|
+| Loctite 222 + 641 (Amazon.in, ordered 2026-11-19) | CH-057 | The builder said "Loctite" without saying which packs. Check both are there: 641 for the axle stub bearing seats, 222 for screws |
+| Hook-and-loop one-wrap straps (ordered 2026-11-21) | CH-078 | Count, length (≥ 150 mm) and thickness (≤ 1.5 mm) not checked |
+| Araldite Standard (ordered 2026-11-21) | CH-112 | Pack count not reported |
+| Espressif ESP32-S3-DevKitC-1-N8 (Sharvi Electronics, ordered 2026-11-19) | CH-045 | Check the module label says N8 with no R, and the board is v1.1 (RGB LED on GPIO38) |
+| Motor-driver protection set (ordered 2026-11-08) | CH-104 | Article never reported. Check for 2 × SMBJ8.5A, 2 × 100 µF ≥ 16 V and 2 × 0.1 µF |
+| 2S battery protection board | CH-023 | Two orders are on record: Robocraze TIFPS0629 (2026-11-19) and FlyRobo (2026-11-27). The builder did not say which came, or how many boards. Run the D-038 bench acceptance before any cells go on |
+| WAGO 221-415 lever splices (ordered 2026-11-21) | HN-006 | Quantity not reported; 3 advised (2 fitted + 1 spare) |
+| Micro-Fit 3.0 housings and terminals (ordered 2026-11-21) | HN-003 | Not yet counted against the order lines on the BOM row |
+
+**Received earlier the same day, recorded on their BOM rows:** the JST GH pre-crimped lead pack (HN-004) and the NSK 6810ZZ yaw bearing (BO-044).
+
+**Second message the same day:** "all screws have come, zip ties have come, fioparts will come, PCB order not yet done".
+
+| Article | BOM rows | Note |
+|---|---|---|
+| Every screw and grub screw on order: OnlyScrews second order (2026-11-20) plus the screws bought elsewhere the same day | Chassis CH-034, CH-039, CH-055, CH-059, CH-062, CH-069, CH-109; head HD-003, HD-006, HD-010, HD-011, HD-012, HD-014, HD-032, HD-033; body BO-013 | Not counted or measured. Check the M2 pan heads are ≤ Ø4.0 × 1.6 (D-121) and the M3 × 3 grubs are cup point |
+| M2.5 × 4 brass inserts (OnlyScrews, 2026-11-29) | CH-080, BO-037 | Named in the list the builder answered. Quantity and OD (about 3.9) not checked |
+| 2.5 × 100 mm zip ties (2026-11-21) | CH-072, CH-082 | |
+
+The first OnlyScrews order (ONLSCR63381ze, delivered 2026-11-12, above) is now also marked received on its own BOM rows: CH-030/031/032/035/037/038/048/053/056/060/065/076/081. Those rows still said "receipt not established". CH-070 (wear shoe screw, never ordered) takes a spare M2 × 6 pan head from the HD-006 lot.
+
+**Not covered by "all screws", still open:**
+- From the second OnlyScrews order: the M4 nut (CH-036), the M4 × 8 inserts (CH-095), the 30 M3 × 6 inserts and the M2.5 washers (HD-007/BO-068)
+- The M2 × 6 hex standoffs (CH-110)
+- The M2 × 3 inserts (HD-016)
+- The PCB-09 nylon standoffs from Mouser (BO-065)
+
+**Not arrived:** the fioparts parcel: XT30 port and adapters (CH-101), XH balance leads and clips (CH-102) and the silicone wire (HD-021, which includes the AWG22). The PCB batch (D-064) is still not ordered.
+
+**Ordered the same day, not received:** JST GH housings from Mouser India (HN-004). Part numbers and quantities were not reported.
+
+**Reported but not clear:** the builder thinks the AWG18 wire is "done", and says the AWG22 came from fioparts. The only fioparts AWG22 on record is the 2026-11-20 silicone order for the head umbilical (HD-021: 1 m red + 1 m black). Whether either wire is in hand is not stated (HN-007).
+
 ## 2026-12-07: Fab.to.Lab, five lines
 
 Source: the builder's paste of the Fab.to.Lab invoice table and their statement that the parcel arrived. No order number or date was given. Prices are before 18 % IGST. Sub-total ₹6,236.63, Blue Dart insured shipping ₹200.00 (215 g), IGST ₹1,158.59, total **₹7,595.22**.
