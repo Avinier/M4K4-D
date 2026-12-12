@@ -47,8 +47,7 @@ The builder confirmed on 2026-12-07 that the 2026-11-21 wire, heat-shrink and sl
 | AWG22 | 2 m red + 2 m black | ≤ 1.85 mm | UL1007 22 AWG (~1.6 mm) |
 | AWG24 | 1 m × 3 colours | none | any |
 | AWG28 | 2 m of 10-way | ≤ 1.22 mm (C-Grid) / 1.27 mm | **rainbow ribbon cable, 28 AWG stranded, 1.27 mm pitch** (peel 6-way strips for the four mic leads) |
-| Heat-shrink 3:1 with adhesive | 1 m each of 3.2, 4.8, 6.4 mm | n/a | "dual wall" / "adhesive-lined" heat-shrink; black |
-| Heat-shrink 2:1 | 1 m each of 2, 3, 5 mm (or an assorted kit) | n/a | thin-wall polyolefin heat-shrink |
+| Heat-shrink 2:1 | covered by the builder's 164-piece kit (2026-12-08); no 3:1 adhesive (D-124 amended) | n/a | — |
 | Braided sleeve | 2 m of 4 mm | n/a | PET expandable braided sleeving |
 
 Need totals from the CAD cut list: AWG18 0.69 m per colour, AWG20 0.57 m, AWG22 0.89 m, AWG24 0.3 m (W40), AWG28 7.3 m of conductor (W27 6.9 m + W44/W40 0.4 m).

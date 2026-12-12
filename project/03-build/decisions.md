@@ -108,7 +108,7 @@ The central record of every decision and change made during the build phase. New
 | [D-121](#d-121) | 2026-11-20 | Head M2 screw heads (HD-006/010/011/032) | M2 hex button heads not available: Phillips pan heads (≤ Ø4.0 × 1.6) replace ISO 7380 at all four rows; HD-010 becomes M2 × 3 in 0.4 mm counterbores in the retainer lugs; droid edit in final/v1 | ACTIVE; check 15/15; HOLD on received screw heads and the HD-032 horn hub (≤ Ø9.6) |
 | [D-122](#d-122) | 2026-11-20 | RS-422 link transceiver (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2; CH-084/CH-044/CH-086) | THVD1451DR out of stock (TI 0, Mouser out): TI SN65HVD31DR fitted on the unchanged SOIC-8 footprint; same full-duplex pinout, always enabled, idle/open/short fail-safe, 3.0–3.6 V, 5 Mbps for the 921.6 kbaud links; ordered from Mouser India | ACTIVE; ordered; HOLD on receipt marking and bench link test |
 | [D-123](#d-123) | 2026-11-21 | Harness connectors (HN-002, HN-003, CH-027, CH-102) | Micro-Fit+ and Micro-Fit 3.0 part numbers fixed and ordered, receptacle on the live side (J-BAT/J-CHASSIS genders opposite so they cannot cross-mate); JST PA balance break (MOQ 100) replaced by a hobby JST-PH 3-pin set | ACTIVE; ordered; CAD still models PA until the PH pair is measured |
-| [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered) | ACTIVE; practice-splice OD check open |
+| [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered). Amended 2026-12-08: plain 2:1 in two layers with collars and ties, no adhesive | ACTIVE; practice-splice OD check open |
 | [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm | ACTIVE; CAD and checks complete; bench B4 lash open; sprung-half slot mirrored by [D-127](#d-127) |
 | [D-126](#d-126) | 2026-11-23 | Base IMU MPU-6050 on PCB-10 J10-7 (CH-021, CH-044, W29, CH-107) | Builder's MPU-6050 breakout replaces the D-094 M7 LSM6DSOX. PCB-10 rev A copper kept: J10-7 pin 3 → R28 33 Ω → GPIO8 = SCL, pin 4 → R29 33 Ω → GPIO9 = SDA, 100 kHz; pin 7 → R32 → GPIO12 = INT; pins 5/6/8 unused. PCB-10 has no I2C pull-ups | ACTIVE for the interface; **HOLD** on PCB-10 production, W29 and CH-107 until the breakout is identified, its rails/pull-ups verified and N10 passes |
 | [D-127](#d-127) | 2026-11-29 | Body / yaw preload spring (BO-048, BO-046, BO-056, BO-057; BO-073 new) | No maker for the D-044 custom 0.22 N·m spring, so (builder) a MISUMI C-UA90R6-4-1 catalogue torsion spring (SUS304, ID 6, wire 1.0, right-hand) at about 0.053 N·m; its sideways arms are caught by a new printed spring seat keyed on BO-047's flat and by the sprung half; D-125 slot mirrored; BO-057 flange notch; yaw acceleration capped near 1,000°/s² for tracking (final/v1 droid edit, check_d127 13/13) | ACTIVE; CAD and checks complete; spring **not yet bought** (MISUMI won't supply one piece, 2026-11-30; ACCURATE T047A is the same size); HOLD on the received spring's measurements and bench B4 |
@@ -117,6 +117,7 @@ The central record of every decision and change made during the build phase. New
 | [D-130](#d-130) | 2026-12-05 | Main-fuse shelf becomes its own flat print (CH-001 front module; CH-114 new) | The D-032 shelf was a 2 mm plate cantilevered 23 mm off the bracket column, 15 mm above the deck, so it printed on support, and on the 2026-12-01 print the bracket tore off with it. The body's foot cassette sits 1 mm under it, so it can't be braced. The module keeps the column with a 4 × 6 mm key; the shelf prints flat with a socket 0.2 mm clear and the D-106 column tie clamps it | ACTIVE |
 | [D-131](#d-131) | 2026-12-06 | Head servo bus: Feetech SCS-Y4 hub on the pitch-frame saddle floor (HD-001, HD-021, HN-011; HD-038 new) | The received STS3045M has one fixed lead and no second port, so D-107's "daisy-chained through their two ports" could not be built. The SCS-Y4 board shipped with each servo (three 5264 sockets in parallel) sits in a printed pocket on the saddle floor: W47's three servo wires via a short Feetech-cable tail in socket A, roll servo in B, pitch servo in C; lead excess folded beside it. check_d131 14/14; steel tipping margin 2.42 % | ACTIVE |
 | [D-132](#d-132) | 2026-12-07 | Yaw servo rail: Pololu U3V70A step-up replaces the second S18V20ALV (CH-097; CH-116 new) | The S18V20ALV boards were never ordered. The yaw takes the U3V70A already in the builder's Robu order: the 6.0–8.4 V pack is always below 11.1 V, so a step-up works, and its 6–7 A input rating gives about 2.9 A at 11.1 V from a 6 V pack (`E`), above the 2.4 A ST3215-HS stall that the S18V20ALV's "about 2 A" did not cover. The head keeps one S18V20ALV (to order, ALV option). CH-106 mount and mass row open | ACTIVE; mount open |
+| [D-133](#d-133) | 2026-12-07 | 5 V module leads in 0.5 mm² flexible copper instead of AWG18 (W05b, W05s, W10; HN-007) | The builder bought 1 m of 0.5 mm² (about AWG20) PVC flexible red and black locally and will not buy again for these leads. On the two S13V30F5 boards the thinner wire adds about 8 mV at the Pi at 3 A and 14 mV on each input lead (inside the N12 4.80 V and 2.8 V input margins); 3 A equals the IEC 60227 cord rating, and these runs are 60–180 mm in open air. W05t, W06/07, W13 and W17 are unchanged | ACTIVE |
 | [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; milling shop to find; mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
@@ -4657,6 +4658,30 @@ Method: sleeve on first; strip 10–12 mm; lay the conductors parallel and twist
 - Make one practice star splice (2 × AWG16 + 2 × AWG18) and one shared-5 V splice before the build; measure the recovered OD. Above Ø6.5 (charge/star) or Ø5.0 (shared 5 V), widen the envelopes in `makad-v1.step.py` / `d109_body_parts.py` and re-run `check_bay_rear.py`, `check_bay_tray.py` and `check_d106_harness.py`.
 - Current: the AWG16 splices carry up to the 16 A coincident peak (05-harness §6); check splice temperature in the N2 heat run alongside M1.
 
+**Amended 2026-12-08: no adhesive heat-shrink (builder: "no need for this, plan how to do without").** Every sleeve is plain **2:1** from the builder's 164-piece kit (1.0–14 mm, 40 and 80 mm lengths, five colours) or the in-hand WOER HST 10/14 mm. A 2:1 sleeve big enough to pass the joint's bulge stays loose on a lone wire leaving it (6 mm recovers to 3.0 mm against a 2.5–2.9 mm AWG16), and nothing seals the ends, so the glue's three jobs move elsewhere:
+
+| Job of the 3:1 glue | Now done by |
+|---|---|
+| Grip the thin side of an uneven joint | A **collar**: a 10–15 mm piece of small 2:1 shrunk onto each lone wire right beside the joint first, so that side matches the bulge |
+| Insulate and close the ends | **Two layers**: an inner sleeve over the bare solder, then an outer sleeve reaching **10 mm past the inner on both sides**. Copper is under two layers, and the outer is tight on every wire at both ends |
+| Stop the joint flexing at the solder edge | **Ties within 20 mm on each side**, as the method above already required; the sleeve carries no load. Indoors, no moisture seal is needed |
+
+Method, for each splice:
+1. Before soldering, slide on (from the wire's free end, in this order) the outer sleeve, the inner sleeve and a collar for every lone wire. A wire whose far end is already terminated cannot take one later.
+2. Shrink the collars beside the strip point. Strip 10–12 mm, twist, solder as above; limit wicking.
+3. Slide the inner over the bare joint and shrink it. Then slide the outer over everything and shrink it, red on +, black on −.
+4. Accept only if the outer cannot slide, no gap shows at either end, and no copper is visible. Then tie, pull-test and meter each conductor as above.
+
+Starting sizes (take the nearest kit size; the practice splice decides):
+
+| Splice | Inner | Outer |
+|---|---|---|
+| ± charge (3 × AWG16) | 5 mm | 8 mm |
+| ± switched star (2 × AWG16 + 2 × 0.5 mm², [D-133](#d-133)) | 6 mm | WOER 10 mm (in hand; replaces the 6.4 mm 3:1 under it) |
+| ± shared 5 V (0.5 mm² + 4 × AWG22) | 4 mm | 6 mm |
+
+The same applies outside D-124: the **HN-010** Pi cable joint (2–3 mm on each conductor, then 6–8 mm over the cable jacket and both joints, tied to the tray), the **D-131** head servo splice (1.5–2 mm on each of the three staggered joints; an outer over all three only if it fits the Ø4.4 envelope), and **W11** (Araldite pot as before, 2:1 outer). Two thin layers plus a collar recover to about the wall of one 3:1 adhesive layer, so the envelopes and the practice-splice hold above stand unchanged: measure the recovered OD against Ø6.5 / Ø5.0 before building. Struck from HN-007: 3:1 adhesive 3.2/4.8/6.4 mm and the 9.5 mm.
+
 ## D-125
 
 **2026-11-21 · CNC fab pack; aluminium fixed pinion half on BO-047's D-flat with a pre-wind peg (final/v1 droid edit) · ACTIVE; CAD and checks complete; bench B4 lash open**
@@ -4999,6 +5024,32 @@ Each servo ships with a Feetech **SCS-Y4-2012** board (sellers list it as the "b
 - **CH-106 tub-bay plate**, printed 2026-12-05 with four bosses per S18V20ALV. The U3V70A mount (VHB on the plate, an adapter or a reprint) is chosen after its two hole positions are measured in Lesson 3. `check_bay_tub.py` and the `makad-v1.step.py` M3 envelope still model the S18V20ALV.
 - **Mass register.** `check_d095_mass.py` `M3_POLOLU_2572` is still 7.5 g; the U3V70A is 3.9 g (−3.6 g low in the tub, which nudges the CoM up very slightly). Update it with the mount.
 - **Bench N3** (yaw sustained load and hard stop < 12.6 V) now runs on the U3V70A.
+
+## D-133
+
+**2026-12-07 · 5 V module leads in 0.5 mm² flexible copper instead of AWG18 (W05b, W05s, W10; HN-007) · ACTIVE once the wire passes the receipt checks below**
+
+**Why.** The 2026-11-21 HN-007 wire order was never placed (see HN-007). For Lesson 3 the builder bought **1 m of 0.5 mm² PVC flexible wire, red and black**, at a local electrical shop, about AWG20 (0.52 mm²), one size under the AWG18 (0.82 mm²) the harness gives the S13V30F5 leads. The builder will not make another trip for these leads (2026-12-07).
+
+**Decision.** The M4 (Pi) and M5 (shared 5 V) S13V30F5 leads are 0.5 mm² flexible copper: W05b (both inputs), W10 (M4 → Pi USB-C plug) and W05s (M5 → shared 5 V splices). All other runs keep their gauges: W05t (M2/M3 inputs, AWG18; the U3V70A yaw input draws about 4.9 A from a 6.0 V pack at stall, D-132), W06/07 (AWG18), W13/W17 (AWG20, insulation OD ≤ 1.85 mm for Micro-Fit 3.0).
+
+**Check (copper 0.0172 Ω·mm²/m at 20 °C: 0.5 mm² 34.4 mΩ/m, AWG18 20.9 mΩ/m; out and back).**
+
+| Run | Length | Current | Drop AWG18 | Drop 0.5 mm² | Added | Limit |
+|---|---:|---:|---:|---:|---:|---|
+| W10 M4 → Pi | 100 mm | 3.0 A (Pi 5 maximum) | 12.6 mV | 20.6 mV | **+8 mV** | N12: ≥ 4.80 V at the Pi from a 5.0 V module |
+| W05b each input | 180 mm `E` | 2.8 A (M4 at 6.0 V pack, 90 %) | 21.1 mV | 34.7 mV | **+14 mV** | S13V30F5 runs down to 2.8 V input |
+| W05s M5 → splices | 60 mm `E` | 1.5 A | 3.8 mV | 6.2 mV | +2 mV | DevKitC ≥ 4.5 V after W11 and the SS34 (N8) |
+
+Heating: 3 A is the IEC 60227 rating for a 0.5 mm² flexible cord (a long mains cord in an appliance). These are short single leads in the open bay, so it is conservative; the Pi draws well under 3 A at its usual load. CAD keeps the AWG18 tube envelopes (thinner wire only adds clearance) and the mass register is not changed (the difference is under 1 g).
+
+**Receipt checks before soldering (Lesson 3).** Cut one strand: copper-coloured through the middle (tinned copper is silver outside), not aluminium or CCA. About 16 strands; if 10 or fewer, it is undersized and becomes practice wire, and these leads go back to AWG18. Record the insulation OD.
+
+**Cut lengths from the 1 m of each colour.** M4: input 210, output 130 mm; M5: input 210, output 90 mm (design length + 30 mm, trimmed at assembly). That is 640 mm of each colour, leaving 360 mm for soldering practice.
+
+**Where.** 05-harness README W05b/W05s/W10; BOM.csv HN-007; bench/README.md Lesson 3.
+
+**Still to buy for other runs** (HN-007, [lamington-road-shopping.md](05-harness/lamington-road-shopping.md) §2): AWG18 for W05t and W06/07 and the WAGO outputs, thin-insulation AWG20 for W13/W17, AWG22/24/28, heat-shrink with adhesive and the braided sleeve. The U3V70A's leads (W05t input, W17 output) wait for that wire.
 
 ## D-135
 

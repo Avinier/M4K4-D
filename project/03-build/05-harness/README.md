@@ -53,7 +53,7 @@ M6 measures the **entire switched positive bus**. [D-112](../decisions.md#d-112)
 | JST XH | Rear-panel balance port | XHP-3 and SXH pre-crimped AWG24 leads; check charger mate and cell order |
 | XT30 | Rear-panel **female** charge port, one; XT60→XT30 charger adapter | Two insulated AWG16 solder-cup leads; print polarity on panel; strain relieve |
 | Feetech 5264-3P | PCB-08 `J8-8` to ST3215-HS | Vendor servo lead; verify cavity orientation |
-| Splices and passives | Rear charge pair, rear star pair, tub branch pair; M13 | Tub pair: WAGO 221-415 (D-113, ordered). Six rear splices (charge ±, switched star ±, shared 5 V ±): **soldered inline splices under 3:1 adhesive-lined heat-shrink** ([D-124](../decisions.md#d-124)); never force multiple wires into a single-wire butt barrel. Two SMBJ8.5A, two 100 µF ≥16 V, two 0.1 µF at VM; SS34-class W11 diode; audio hub resistors |
+| Splices and passives | Rear charge pair, rear star pair, tub branch pair; M13 | Tub pair: WAGO 221-415 (D-113, ordered). Six rear splices (charge ±, switched star ±, shared 5 V ±): **soldered inline splices under two layers of plain 2:1 heat-shrink, collars on lone wires, tied both sides** ([D-124](../decisions.md#d-124), amended 2026-12-08: no adhesive); never force multiple wires into a single-wire butt barrel. Two SMBJ8.5A, two 100 µF ≥16 V, two 0.1 µF at VM; SS34-class W11 diode; audio hub resistors |
 
 The fuse, holder, PCB-01 and cell breaker retain prior selections. The table defines families and counts for Level 6; choose exact orderable PNs after sample mating and pull tests.
 
@@ -108,12 +108,12 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | `W04` | Unswitched charge splices → female XT30 | 2×AWG16; 100 | Rear panel. A keyed AWG16 2-pole service pair is required **if** the panel cannot rest safely within this loop; mock up before build. Old W04 meaning retired |
 | `W05` | +splice→M1 VIN; M1 VOUT→M6 IN+; M6 IN−→+STAR; −splice→M1 GND/−STAR | AWG16; 40/80/60/100 | Rear bay; solder/screw at received module terminals, insulated and tie-supported |
 | `W05c` | +/−STAR → `J-CHASSIS` → tub distribution | 2×AWG16; 310 | Rear to front, one body-lift pair; sealed multiwire branch |
-| `W05b` | Body +/−STAR → M4 and M5 VIN/GND pads | 2×AWG18 per module; E 180 each | Down to under-tray modules. Each branch is independent and strain-relieved; check peak input current against AWG18 and splice capacity |
+| `W05b` | Body +/−STAR → M4 and M5 VIN/GND pads | 2×0.5 mm² (≈AWG20, [D-133](../decisions.md#d-133); was AWG18) per module; E 180 each | Down to under-tray modules. Each branch is independent and strain-relieved; check peak input current against AWG18 and splice capacity |
 | `W05t` | Tub +/−distribution → M2 and M3 VIN/GND pads | 2×AWG18 per module; E 110 each | Front tub plate; keep input and output leads on separate labelled sides, verify pad bend clearance |
-| `W05s` | M5 VOUT/GND pads → insulated shared-5 V +/− distribution | 2×AWG18; E 60 | One supported pigtail pair leaves M5; W11/W12/W14 branch at rated multiwire splices so the module pads do not carry three cables |
+| `W05s` | M5 VOUT/GND pads → insulated shared-5 V +/− distribution | 2×0.5 mm² ([D-133](../decisions.md#d-133); was AWG18); E 60 | One supported pigtail pair leaves M5; W11/W12/W14 branch at rated multiwire splices so the module pads do not carry three cables |
 | `W06/07` | Tub branch → #3297 L/R VM/GND pads | 2×AWG18 each; 90 | VM TVS/bulk/ceramic **at each driver** |
 | `W08/09` | #3297 paralleled outputs → MOT3001 via existing MF3 inline | 2×AWG22 each; 230 | Existing motor route/tie; the right inline pair sits on top of the right board (D-106: its D-031 place is PCB-10), verify forward polarity |
-| `W10` | M4 VOUT/GND → Pi right-angle USB-C solder plug | 2×AWG18; 100 | Under tray; ≤13 mm shell overhang, 56 kΩ Rp CC-to-VBUS per CN-03; N12 |
+| `W10` | M4 VOUT/GND → Pi right-angle USB-C solder plug | 2×0.5 mm² ([D-133](../decisions.md#d-133); was AWG18); 100 | Under tray; ≤13 mm shell overhang, 56 kΩ Rp CC-to-VBUS per CN-03; N12 |
 | `W11` | M5 VOUT→SS34 anode→cathode→C3 `J10-1.1`; GND→.2 | 2×AWG22; 110 | Diode beside M5, **stripe toward C3**, separately sleeved/tied; N8. **Ordered 2026-11-08: Slkor SS34, SMA (DO-214AC) SMD**, so no leads: tin both pads, solder the AWG22 wires flat along the body, then pot the joint in epoxy or hot glue under heat-shrink so the wires cannot lever on the pads |
 | `W12` | M5 VOUT/GND → M8 amp VIN/GND pins | 2×AWG22; 160 | Amp bracket; solder and strain relief |
 | `W13` | M2 VOUT/GND → `J-S18-H` body-lift MF3 → `J8-1.1/.4` | 2×AWG20; 250 | Tub plate to −Y head riser; N2 head stall |
