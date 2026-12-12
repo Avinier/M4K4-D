@@ -13,7 +13,7 @@ The [project BOM](../../BOM.csv) carries the specification, source and release c
 | HD-001 | **Feetech STS3045M** pitch and roll servo: 4.8–7.4 V, 0.59 N·m stall / 0.20 N·m rated and 75 rpm no-load at 6 V, 34.8 g, 36 × 15 × 29.2 mm, 1:281 gears, 25T/Ø5.9 mm output, coreless, 12-bit magnetic encoder, Feetech half-duplex TTL ([D-046](../../decisions.md#d-046), [build screen](feetech-actuator-screen.md)) | 2 | CANDIDATE, first choice |
 | HD-002 | Pitch output horn: 25T aluminium Ø20 disc, 4 × M3 on Ø14 PCD (`E` listing values), screwed to the +Y yoke leg ([D-049](../../decisions.md#d-049)) | 1 | ORDERED: Probots 25T disc horn, ₹39 (2026-11-19); HOLD: measure before printing the leg |
 | HD-003 | Output centre screws, ISO 4762 M3 × 5 (roll and pitch horn webs into the servo output) | 2 | CANDIDATE |
-| HD-004 | Roll output: second Probots 25T horn + turned 6061 hub collar (Ø20/Ø12, Ø6 H7 bore), replacing the goBILDA coupler ([D-120](../../decisions.md#d-120)); drawing in final/v1/fab | 1 | DESIGN; horn ordered, collar to quote |
+| HD-004 | Roll output: second Probots 25T horn + turned 6061 hub collar (Ø20/Ø12, Ø6 H7 bore), replacing the goBILDA coupler ([D-120](../../decisions.md#d-120)); drawing in final/v1/fab | 1 | DESIGN; horn ordered, collar turned 2026-12-12 (M2/M3 holes 2026-12-14) |
 | HD-032 | Roll horn to hub screws, M2 × 6 Phillips pan head ([D-121](../../decisions.md#d-121); horn hub must be ≤ Ø9.6), from the servo side ([D-120](../../decisions.md#d-120)) | 4 | CANDIDATE |
 | HD-033 | Roll hub set screws, ISO 4029 M3 × 3 cup point, on the spindle's new rear flat ([D-120](../../decisions.md#d-120)) | 2 | CANDIDATE |
 | HD-005 | Horn-to-leg screws, ISO 7380 M3 × 6 | 4 | CANDIDATE |

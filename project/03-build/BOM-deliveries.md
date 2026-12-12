@@ -4,6 +4,18 @@ This file lists parts that have physically arrived and maps each one to its row 
 
 "Delivered" means the builder confirmed the parcel arrived. It does not mean the part has been measured, fitted or tested. Those checks stay open in each BOM row's `release_check`.
 
+## 2026-12-12: Super Cut machined parts
+
+Source: the builder's chat message of 2026-12-12 ("yes i have all three of them"). Made by Super Cut Engineering Works from the builder's Robocraze Ø6 rod and one dc3d D-shaft; ₹905 for the job ([04-cnc §8](../04-print/04-cnc/README.md#8-quotes-and-orders)).
+
+| Article | BOM row | Note |
+|---|---|---|
+| Roll spindle × 1 (cut + two ground flats), ₹275 | HD-034 | Not measured. Check per 04-cnc §5: length 44.3–44.5, flats 5.45–5.50 at 90°, slides through two 696 and the collar bore |
+| Pinion shaft × 2 (1 + spare), ₹210 each | BO-047 | Not measured. Length 17.3–17.5; deburr the flat edges and scuff the ends at home |
+| Pitch pivot pin × 1 (cut + ground flat), ₹210 | HD-009 | Not measured. Length 11.45–11.55, flat 5.45–5.50, slides through an MR106 |
+
+The Robocraze rod reached the builder before the cut (date not reported); about 140 mm is left. Not yet here: the two bearing caps and the fixed pinion half (S.S. Wirecut, due Monday 2026-12-14) and the turned axle stubs and collar (holes drilled 2026-12-14).
+
 ## 2026-12-08: builder's receipt list, eight lines
 
 Source: the builder's chat message of 2026-12-08, answering the chassis parts list. No invoices, sellers, quantities or prices were given. Each row below takes its article from the order already on the BOM row.
