@@ -39,6 +39,7 @@ import body_v1_model as B
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("makad_v1_entry", HERE / "makad-v1.step.py")
 entry = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = entry   # D-107 code in the entry looks itself up by module name
 spec.loader.exec_module(entry)
 
 M = entry.AXLE_FIX
