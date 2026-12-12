@@ -36,19 +36,20 @@ FLANGE_HOLES = [(PCD_R * math.cos(math.radians(a)), -PCD_R * math.sin(math.radia
 def stub_drawing():
     part = cadgen.read_step(HERE.parent / "fab" / "CH-012_stub.step")
     sheet = Sheet(
-        "A3", scale=2.0, title="AXLE STUB", part_number="CH-012", material="EN8 (080M40) OR C45 STEEL",
-        revision="B", author="MAKAD", general_tolerance="ISO 2768-m",
+        "A3", scale=2.0, title="AXLE STUB", part_number="CH-012", material="6061-T6 OR 6082-T6 ALUMINIUM (HE20 / HE30)",
+        revision="C", author="MAKAD", general_tolerance="ISO 2768-m",
         revisions=[("A", "2026-10-30", "FIRST ISSUE; FLANGE DIA 21 (D-071)"),
-                   ("B", "2026-11-25", "DIA 9.5 SHOULDER CALLED OUT BELOW THE FLANGE")],
+                   ("B", "2026-11-25", "DIA 9.5 SHOULDER CALLED OUT BELOW THE FLANGE"),
+                   ("C", "2026-12-11", "ALUMINIUM 6061-T6 / 6082-T6 (D-135)")],
         notes=[
-            "QTY 3 (2 + 1 SPARE). AS TURNED, NO PLATING, LIGHT OIL.",
+            "QTY 3 (2 + 1 SPARE). AS TURNED, NO FINISH. MASS ABOUT 4.5 g.",
             "DIA 8 k5 = 8.001/8.007, DIA 10 g6 = 9.986/9.995, DIA 4.05 H8 = 4.050/4.068.",
             "TURN DIA 8, DIA 10 AND THE DIA 4.05 BORE IN ONE SETUP: CONCENTRIC WITHIN 0.02.",
             "SHOULDER FACE (13.51) AND BOTH FLANGE FACES SQUARE TO THE AXIS WITHIN 0.02.",
             "SHOULDER CORNER SHARP OR UNDERCUT, NO FILLET OVER R0.15: BEARINGS SEAT ON IT.",
             "CHAMFER INBOARD END 0.3 x 45 DEG (BEARING LEAD-IN). BREAK OTHER EDGES 0.2.",
-            "RADIAL M3: ONE WALL ONLY, INTO THE BORE; DRILL DIA 2.5. ANGLE TO FLANGE HOLES FREE.",
-            "SPIGOT END M3: THREAD 8 DEEP, DRILL DIA 2.5 x 9.5 DEEP. MASS ABOUT 13 g.",
+            "RADIAL M3: ONE WALL INTO THE BORE, DRILL 2.5, ANGLE FREE. OFF-AXIS HOLES MAY BE MILLED.",
+            "SPIGOT END M3: THREAD 8 DEEP, DRILL DIA 2.5 x 9.5 DEEP; DOES NOT MEET THE BORE.",
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=48)

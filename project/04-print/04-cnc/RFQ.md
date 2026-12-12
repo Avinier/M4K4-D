@@ -14,12 +14,13 @@ and quote lead time to [city].*
 ## CH-012 — Axle stub (route A)
 
 ```
-CH-012 AXLE STUB, rev B (2026-11-25: Ø9.5 shoulder callout clarified, part unchanged). Qty 3. EN8 (080M40) or C45 steel, as turned, no plating, light oil.
+CH-012 AXLE STUB, rev B (2026-11-25: Ø9.5 shoulder callout clarified, part unchanged). Qty 3. 6061-T6 or 6082-T6 aluminium (HE20/HE30; not commercial or 6063), as turned, no finish (D-135, 2026-12-11; was EN8/C45).
 Fits: Ø8 k5 (8.001/8.007) bearing seats; Ø10 g6 (9.986/9.995) spigot; Ø4.05 H8 (4.050/4.068) bore 9 deep from the inboard end.
 Turn Ø8, Ø10 and the Ø4.05 bore in one setup: concentric within 0.02. Shoulder face and both flange faces square to the axis within 0.02.
 Shoulder corner sharp or undercut (no fillet over R0.15): bearings seat on it. Inboard end chamfer 0.3x45; break other edges 0.2.
 Threads: 3x M3x0.5-6H through the Ø21 flange on Ø16 PCD; M3x0.5-6H axial in the spigot end, 8 deep (drill Ø2.5 x 9.5);
-1x radial M3x0.5-6H through one wall into the bore (drill Ø2.5). Mass ~13 g each.
+1x radial M3x0.5-6H through one wall into the bore (drill Ø2.5). Mass ~4.5 g each.
+The flange and radial holes may be drilled on a CNC mill after turning (D-135); the axial M3 and the bore stay on the lathe.
 ```
 
 ## HD-004 — Roll hub collar (route A)
@@ -105,7 +106,7 @@ with each message; the drawing governs.
 
 ```
 Hi, small prototype job, drawings attached. Can you quote and give lead time?
-1) CH-012 axle stub, qty 3, EN8/C45. Ø8 k5 (8.001-8.007) bearing seats, Ø10 g6 (9.986-9.995),
+1) CH-012 axle stub, qty 3, 6061-T6 aluminium. Ø8 k5 (8.001-8.007) bearing seats, Ø10 g6 (9.986-9.995),
    bore Ø4.05 H8 (4.050-4.068). Seats, spigot and bore turned in ONE setup, concentric within 0.02.
    5x M3 tapped (3 on flange, 1 axial, 1 radial).
 2) HD-004 collar, qty 2, 6061-T6 aluminium. Bore Ø6 H7 (6.000-6.012), face square to bore 0.02.

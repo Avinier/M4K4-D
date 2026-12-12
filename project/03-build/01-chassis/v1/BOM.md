@@ -22,7 +22,7 @@ The subsystem geometry is [chassis-v1.step.py](cad/chassis-v1.step.py) and [body
 | CH-010 | TCRT bezel with both guard lips, PETG recommended (D-014, D-017) | 1 | DESIGN |
 | CH-068 | 1.2 mm TCRT height shim (D-079); two fitted retain nominal datum Z 10 with the recessed keel flat. Print four; three/four fitted need requalification | 2 | DESIGN |
 | CH-011 | Battery tub bottom hatch: four M3 screws, two strap slots ([D-030](../../decisions.md#d-030)) | 1 | DESIGN |
-| CH-012 | Turned steel stub: bearing seats, D-shaft bore, Ø21 flange and spigot with an M3 tapped end for the hub cap ([D-007](../../decisions.md#d-007), [D-033](../../decisions.md#d-033), [D-071](../../decisions.md#d-071)) | 2 | DESIGN |
+| CH-012 | Turned aluminium stub (6061-T6/6082-T6, [D-135](../../decisions.md#d-135); was steel): bearing seats, D-shaft bore, Ø21 flange and spigot with an M3 tapped end for the hub cap ([D-007](../../decisions.md#d-007), [D-033](../../decisions.md#d-033), [D-071](../../decisions.md#d-071)) | 2 | DESIGN |
 | CH-013 | 9 × 60 × 19 mm steel ballast bar | 1 | DESIGN |
 | CH-051 | Printed bearing housing, Ø3.2 screw holes, printed inboard face down ([D-007](../../decisions.md#d-007), [D-071](../../decisions.md#d-071)) | 2 | DESIGN |
 | CH-052 | 1.2 mm aluminium bearing retaining cap | 2 | DESIGN |

@@ -117,6 +117,7 @@ The central record of every decision and change made during the build phase. New
 | [D-130](#d-130) | 2026-12-05 | Main-fuse shelf becomes its own flat print (CH-001 front module; CH-114 new) | The D-032 shelf was a 2 mm plate cantilevered 23 mm off the bracket column, 15 mm above the deck, so it printed on support, and on the 2026-12-01 print the bracket tore off with it. The body's foot cassette sits 1 mm under it, so it can't be braced. The module keeps the column with a 4 × 6 mm key; the shelf prints flat with a socket 0.2 mm clear and the D-106 column tie clamps it | ACTIVE |
 | [D-131](#d-131) | 2026-12-06 | Head servo bus: Feetech SCS-Y4 hub on the pitch-frame saddle floor (HD-001, HD-021, HN-011; HD-038 new) | The received STS3045M has one fixed lead and no second port, so D-107's "daisy-chained through their two ports" could not be built. The SCS-Y4 board shipped with each servo (three 5264 sockets in parallel) sits in a printed pocket on the saddle floor: W47's three servo wires via a short Feetech-cable tail in socket A, roll servo in B, pitch servo in C; lead excess folded beside it. check_d131 14/14; steel tipping margin 2.42 % | ACTIVE |
 | [D-132](#d-132) | 2026-12-07 | Yaw servo rail: Pololu U3V70A step-up replaces the second S18V20ALV (CH-097; CH-116 new) | The S18V20ALV boards were never ordered. The yaw takes the U3V70A already in the builder's Robu order: the 6.0–8.4 V pack is always below 11.1 V, so a step-up works, and its 6–7 A input rating gives about 2.9 A at 11.1 V from a 6 V pack (`E`), above the 2.4 A ST3215-HS stall that the S18V20ALV's "about 2 A" did not cover. The head keeps one S18V20ALV (to order, ALV option). CH-106 mount and mass row open | ACTIVE; mount open |
+| [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; milling shop to find; mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4998,3 +4999,33 @@ Each servo ships with a Feetech **SCS-Y4-2012** board (sellers list it as the "b
 - **CH-106 tub-bay plate**, printed 2026-12-05 with four bosses per S18V20ALV. The U3V70A mount (VHB on the plate, an adapter or a reprint) is chosen after its two hole positions are measured in Lesson 3. `check_bay_tub.py` and the `makad-v1.step.py` M3 envelope still model the S18V20ALV.
 - **Mass register.** `check_d095_mass.py` `M3_POLOLU_2572` is still 7.5 g; the U3V70A is 3.9 g (−3.6 g low in the tub, which nudges the CoM up very slightly). Update it with the mount.
 - **Bench N3** (yaw sustained load and hard stop < 12.6 V) now runs on the U3V70A.
+
+## D-135
+
+**2026-12-11 · Axle stub CH-012 in 6061-T6/6082-T6 aluminium (supersedes D-007's EN8/C45); off-axis holes on both turned parts drilled on a CNC mill · ACTIVE; milling shop not yet chosen; mass register not yet updated**
+
+**Why.** The builder chose aluminium for the stub (2026-12-11). The turning shop then said its drill cannot place the M2/M3 holes accurately (they are off-axis, on pitch circles or radial), so the lathe does only the turning.
+
+**Decision.**
+- CH-012 material: **6061-T6 or 6082-T6 (HE20 / HE30)**; 7075-T6 also acceptable. Not commercial grade, 6063 or 1xxx/3xxx. Geometry and fits unchanged (Ø8 k5, Ø10 g6, Ø4.05 H8, concentricity 0.02). Drawing rev C.
+- Process split for CH-012 and HD-004 (HD-004 was already 6061/6082):
+
+| Work | Where |
+|---|---|
+| All turned diameters and faces; CH-012 Ø4.05 H8 bore (9 deep) and, if the lathe shop agrees, the axial Ø2.5 × 9.5 drill in the spigot end; HD-004 Ø6 H7 bore | Turning shop |
+| CH-012: 3 × M3 through the flange on Ø16 PCD, 1 × M3 radial at 1.8 ± 0.1 (one wall into the bore); the axial M3 if the lathe does not drill it | CNC milling shop (one clamping, PCD by coordinates) |
+| HD-004: 4 × M2 through on Ø14 PCD (drill Ø1.6; check against the Probots horn first), 2 × M3 radial at 5.8 / 9.7 ± 0.1 | CNC milling shop |
+| Tapping (M3 drill Ø2.5, M2 drill Ø1.6) | Milling shop, or the builder by hand (aluminium taps easily) |
+
+Fallback if no milling shop: the builder drills on a good drill press using the mates as jigs (stub clamped to the printed wheel; horn clamped to the collar) and the radial holes in a V-block.
+
+**Checks (hand calculation, `E`).**
+- Strength: Ø8 / Ø4.05 tube, Z = 47 mm³; the axle-stack design moment 459 N·mm gives about 10 MPa against about 240 MPa yield for 6061-T6.
+- Bearing seats: k5 holds in aluminium; the bearings go on with Loctite 641 (axle page §9), which also stops seat creep.
+- Threads: the radial set screw has about 2 mm of wall (about 4 threads) and 1.2 mm to the stub end; the flange M3s about 2 mm. Use Loctite 243 on the set screw and snug, not heavy, torque. A stripped set-screw thread stops that wheel driving: keep the third stub as the spare.
+- Mass: the STEP volume is 1691 mm³, so 13.28 g in steel and **4.57 g in 6061** per stub. The register row `AXLE_BEARINGS_AND_STUB_SHAFTS` carries 29.9 g for two steel stubs; aluminium makes that about 9.1 g (−20.8 g at axle height, z 42).
+- Tipping (stationary bound, as `check_d109_mass.py`, from the `check_d107_mass` steel baseline M 2677 g, CoM z 110.4, worst-yaw a_tip 1.6487): the change alone moves the CoM +0.15 mm in x and +0.54 mm up, bound a_tip ≥ 1.628 (2.9 % over 1.5823); with the D-109 routed harness ≥ 1.622 (**≈ 2.5 %**, was 2.69 %). Above the 1.5 % floor. Not a re-run of the full sweep.
+
+**Still open.** Update the mass register row (29.9 → 9.1 g) and re-run `MAKAD_D109_MASS=1 check_d107_mass.py`. Choose the milling shop (search 2026-12-11, 04-print/04-cnc README §4). Confirm with the turning shop whether it drills the axial spigot hole.
+
+**Where.** `final/v1/cad/stub_drawing.py` (rev C) → `fab/CH-012_stub_drawing.pdf`, `04-print/04-cnc/upload/`; BOM.csv CH-012; 01-chassis/v1/BOM.md; 04-print/04-cnc/README.md and RFQ.md.

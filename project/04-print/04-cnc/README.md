@@ -19,7 +19,7 @@ geometry.
 
 | Part | What it does | Process | Material | Qty | Stock | Critical features | Mass |
 |---|---|---|---|---|---|---|---|
-| **CH-012** axle stub | Drive axle: carries two 688 bearings, takes the motor D-shaft, centres the wheel | CNC turning | EN8 / C45 | 3 (2 + spare) | Shop | Ø8 **k5** seats, Ø10 **g6** spigot, Ø4.05 **H8** bore, one-setup concentricity 0.02, 5 × M3 | ~13 g |
+| **CH-012** axle stub | Drive axle: carries two 688 bearings, takes the motor D-shaft, centres the wheel | CNC turning + CNC mill for the off-axis holes (D-135) | **6061-T6 / 6082-T6** (D-135, 2026-12-11; was EN8 / C45) | 3 (2 + spare) | Shop | Ø8 **k5** seats, Ø10 **g6** spigot, Ø4.05 **H8** bore, one-setup concentricity 0.02, 5 × M3 | ~13 g |
 | **HD-004** roll hub collar | Couples the Probots 25T roll horn to the roll spindle (D-120) | CNC turning | 6061-T6 / 6082-T6 | 2 (1 + spare) | Shop | Ø6 **H7** bore, face square 0.02, 4 × M2 on Ø14 PCD, 2 × radial M3; **rev B** hub Ø11.4 (2026-11-25) | 4.5 g |
 | **CH-052** bearing cap | Holds the 688 outer rings in the housing | Fibre laser or waterjet | 1.2 mm 5052-H32 / 6061-T6 (1.0–1.5 mm acceptable) | 3 (2 + spare) | Shop | DXF profile; flat 0.1; deburred bore | ~2 g |
 | **CH-013** ballast bar | **DEFERRED (builder, 2026-11-25): not made until the whole robot is built and tip-tested; add it only if the front lifts too early.** Tipping ballast under the deck (D-026; copper per D-109) | CNC milling | C110 / ETP copper | 1 | **Builder has a ~10 × 20 offcut** (or shop C110) | 9 × 60 × 19, 2 × M3 × 8 at 40 ± 0.1, top face flat 0.1, **mass ~90.8 g** | 90.8 g |
@@ -129,6 +129,31 @@ More leads: IndiaMART [Navi Mumbai turning](https://dir.indiamart.com/navi-mumba
 Many Saki Naka tool rooms moved to Vasai, so Vasai is the best area for a one-trip tool-room
 visit. Robocon CNC advertises "Mumbai" but works from Pune.
 
+**CNC milling / VMC shops for the off-axis holes (D-135), Exa search 2026-12-11.** For the
+stub's 3 flange M3 + 1 radial M3 and the collar's 4 × M2 + 2 radial M3 (and the stub's axial M3
+if the lathe will not). A shop that both turns and mills can take the whole of CH-012 and HD-004,
+which avoids a second clamping and a second trip. None verified; from shop sites, IndiaMART and maps listings.
+
+| # | Shop / where | Listing says | Contact |
+|---|---|---|---|
+| M1 | [PlastFab Works](https://www.plastfabworks.com/cnc-machining-services), H-234 Ansa Industrial Estate, Saki Vihar Rd, Saki Naka | In-house milling + turning, 6061/7075; **"drilling, tapping & reaming … standalone on customer-supplied blanks"**; no minimum; written DFM with every quote; 3–10 days. **Call first** | +91 98332 30161, 022 4971 7131, marketing@plastfabworks.com |
+| M2 | [CAD CAM Galaxy](https://cadcamgalaxy.com/services/vmc-job-work/), A-53 St. 1, Marol MIDC (next to AIPMA House); also Goregaon W and Saki Naka | VMC milling, drilling, tapping ±0.01; single-piece prototypes | Andheri E +91 98921 51657; Goregaon +91 96194 92407; Saki Naka +91 91607 77485; service@cadcamgalaxy.com; Mon–Sat 10–7 |
+| M3 | [Precision Metal Works](https://www.precimetal.co.in/cnc-precision-components-job-work.html), 7 Darshan Ind. Estate, Kurla Rd, Saki Naka | CNC turning + VMC + tapping, MOQ 1 piece, 6061 aluminium; 30 years; maps 4.1 (102). Could do both parts complete | 080 4387 6727 (IndiaMART line); Ulhas Shah |
+| M4 | [Vishal Engineering Works](https://www.vishalengworks.com/), Maniya D'Souza Compound, Shri Nagar, Saki Vihar Rd | Turned + milled parts to drawing (shafts, sprockets, aluminium pulleys); small business, posts one-offs | Call/WhatsApp 93238 73568, 99871 83887 |
+| M5 | [Hiral Engineering Works](https://www.hiralengineeringworks.com/service/manufacturing-capabilities), Unit 15 Bhola Bhagwan Ind. Estate, Goregaon E | 3- and 4-axis CNC milling + turning, ±0.01, 1 to 10,000 parts, aluminium | +91 96198 18821, +91 98203 72954, hiralenggworks@gmail.com |
+| M6 | [Athania Industries](https://athaniaindustries.com/products/cnc-machining-product/), Gala 1, Athania Ind. Bldg, 74 P.B. Kherani Rd, Saki Naka | VMC, HMC, turning, milling, wire EDM; 6061 | +91 98199 10980, info@athaniaindustries.com |
+| M7 | R.K. Engineering Works, Salim Compound, A.K. Road, Chimatpada, Marol | CNC + VMC job work; maps 5.0 (11), "genuine and affordable" | no number in the listing; walk-in |
+
+Backups: Mitro Industries, Kondivita MIDC, Marol (+91 74004 22366, new 2025); Supreme Metal Works,
+Udyog Bhavan, Goregaon E (+91 98200 33944, aerospace-style, likely dearer); Trident Technologies,
+Malad W (VMC, 1–50 batch). Online fallback for a whole-part quote: Robocon CNC (Pune, courier 1–2 days).
+
+**What to send / ask (WhatsApp):** the two PDF drawings (CH-012 rev C, HD-004 rev B) and the STEPs, and:
+"Two small aluminium turned parts. Please drill and tap only: stub 3 × M3 thru on Ø16 PCD, 1 × M3 radial
+1.8 from the end into the Ø4.05 bore; collar 4 × M2 thru on Ø14 PCD (drill 1.6), 2 × M3 radial at 5.8 and 9.7.
+Can you hold the PCD positions and tap M2 in aluminium? Price and time? (Or quote the parts complete,
+turning included.)" Do not clamp the stub on the Ø8 seats or the Ø10 spigot.
+
 Plan if the local route is taken: one tool-room trip with the HD-009, HD-034 and BO-047
 PDFs, the Ø6 rod and one D-shaft; CH-012 and HD-004 to OM Engineering on WhatsApp with
 the fit question (they are the only parts where a weak shop costs you bearings); CH-052
@@ -191,6 +216,8 @@ After any change to one of these parts: re-run its exporter and drawing,
 |---|---|---|---|---|---|
 | 2026-11-25 | Super Cut Engineering Works (Goregaon / Vasai) | Roll spindle × 2 (HD-034), pitch pivot pin × 2 (HD-009): cut + grind flats; pinion shaft × 2 (BO-047): cut only. **Builder supplies the material** (the Robocraze Ø6 × 200 rod and one dc3d D-shaft); drawings + `cut-plan/cut-plan.pdf` | Roll spindle ₹275, pitch pin ₹210, pinion shaft ₹210, 1 of each, no spares (builder, 2026-12-04): ₹695 total; the cut plan's second pieces are not cut | not reported | **Ordered (builder, 2026-12-04) at the per-piece prices.** Earlier: shop chosen. Asked whether builder or shop supplies stock: builder supplies (already bought; Ø6 h6 ground size needed for the bearings; D-shaft not locally stocked). Fallback: ask Super Cut's price for Ø6 h6 ground hardened rod if the rod is late or fails checks. D-shaft received 2026-12-05, 4.50 across the flat (in range); rod not yet received. |
 | 2026-11-25 | S.S. Wirecut Job Work & EDM Drill Work | Fixed pinion half × 2 (BO-046): wire EDM, 2 mm 7075-T6 (6061-T6 ok); bearing cap × 3 (CH-052): wire EDM, 1.0 mm aluminium (1.0–1.5 ok), caps stacked in one cut. DXF + drawing PDF of each | ₹6,000: ₹2,000 each × 3 (2 caps, 1 fixed half; no spares), negotiated down from ₹2,500 per cap and ₹2,000 for the gear (builder, 2026-12-09). GST not stated | not reported | **Ordered (builder, 2026-12-04): 2 caps + 1 fixed half at ₹2,000 each.** **Fixed half released 2026-12-05:** the dc3d D-shaft measures 4.50 across the flat (builder callipers; accept 4.45–4.55), so the DXF is cut as drawn. It was held from 2026-12-04 until that measurement. **Builder supplies the aluminium** (2026-12-04, not yet bought): 2 mm 7075-T6 or 6061-T6 plate for the fixed half (part Ø39) and 1.0–1.5 mm 5052-H32 or 6061-T6 sheet for the caps (Ø32 each); size of the pieces per the shop's clamping margin. Sources (web survey 2026-12-04, unconfirmed by phone): Mumbai 400004 dealers selling by the kilo: Jagdish Metal (Opera House; 6061-T6 1.5 mm Hindalco, ~₹300/kg, MOQ 1 kg), Sachin Steel Centre (Girgaon; 6061-T6 from 1 mm, ~₹369/kg, MOQ 2 kg), Maruti Metals (Khetwadi; single-sheet trial orders, WhatsApp +91 93216 76443). 1 kg is ~500 × 500 mm at 1.5 mm or ~430 × 430 mm at 2 mm. Invento (inventosales.com / Amazon.in) sells single 100 × 100 × 2 plates for ₹160 but states no alloy. Skip: exametals.com (placeholder prices, demo site), imported Amazon 6061 sheets (₹1,500–2,400). Earlier: shop agreed to do both. 2026-11-27: builder sent both STEP files on WhatsApp; DXFs + drawing PDFs not yet sent. Quote, lead time and who supplies the aluminium still to confirm; send both DXFs + PDFs and the RFQ.md blocks on WhatsApp. Confirm H7 on the Ø5 and Ø2 holes, −0.03 on span over 5 teeth, gear cut straight from the DXF (no rounded roots, no redraw). Replaces laser for CH-052 and the WeMachine fallback for BO-046 |
+| 2026-12-09 | S.S. Wirecut (check of the shop's cut sheet) | Fixed pinion half × 1, bearing caps × 2 | — | — | **Shop drawing checked against CAD (2026-12-09):** caps Ø32 / Ø12.5 / 4 × Ø3.4 / 2 × Ø2.6, pinion Ø38.99 tips, Ø5 D-bore (flat opposite the peg), Ø2 peg at R10, 37 teeth: all match; the DXFs the shop holds are byte-identical to `fab/`. Wire leaving R0.25 inside corners: mating teeth clear the root fillets by 0.10 mm and the D-bore still takes the 4.50 shaft (R0.5 would leave 0.013 mm: tell the shop the roots stay as drawn). Tell the shop H7 on Ø5 and Ø2, 4.55 +0.03 across the flat, span over 5 teeth 13.70–13.73. DWG copies for the shop in `dwg/` |
+| 2026-12-11 | Turning shop (name not recorded) | Axle stub (CH-012), roll hub collar (HD-004) | not reported | not reported | **Turning only.** The shop says its drill cannot place the M2/M3 holes accurately, so every off-axis hole (stub: 3 flange M3 on Ø16 PCD, 1 radial M3; collar: 4 × M2 on Ø14 PCD, 2 radial M3) goes to a CNC milling shop ([D-135](../../03-build/decisions.md#d-135)). Ask whether the lathe still drills the stub's axial Ø2.5 × 9.5 in the spigot end (on axis). Stub is now 6061-T6/6082-T6 (D-135). Tapping by the mill or by the builder (taps M3, M2) |
 
 **Stock checks before handing it to Super Cut (2026-11-25).** The rod and the D-shaft are only
 for the roll spindle, pitch pivot pin and pinion shaft (BOM: no other use). On receipt: rod
