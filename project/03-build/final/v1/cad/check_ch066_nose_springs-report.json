@@ -1,0 +1,157 @@
+{
+ "script": "check_ch066_nose_springs",
+ "passed": 11,
+ "total": 11,
+ "rows": [
+  {
+   "check": "springs_are_c_uy3_15_at_rest",
+   "ok": true,
+   "springs": [
+    "BALL_NOSE_RETURN_SPRING_L",
+    "BALL_NOSE_RETURN_SPRING_R"
+   ],
+   "od": [
+    3.0,
+    3.0
+   ],
+   "installed_length": [
+    9.0,
+    9.0
+   ]
+  },
+  {
+   "check": "od_in_pocket_radial_clearance",
+   "ok": true,
+   "pocket_d": 3.3,
+   "spring_od": 3.0,
+   "radial": 0.15
+  },
+  {
+   "check": "springs_clear_at_rest",
+   "ok": true,
+   "clashes": {}
+  },
+  {
+   "check": "springs_clear_at_3mm_stop",
+   "ok": true,
+   "clashes": {},
+   "stop_length": 6.0
+  },
+  {
+   "check": "unguided_span_at_rest",
+   "ok": true,
+   "span": 3.0,
+   "pocket_depth": 6.0,
+   "od": 3.0,
+   "free_to_od": 5.0
+  },
+  {
+   "check": "always_pushes_at_rest",
+   "ok": true,
+   "min_rest_compression": 4.5
+  },
+  {
+   "check": "holds_cap_against_its_weight",
+   "ok": true,
+   "min_pair_rest_N": 0.7938,
+   "cap_g": 2.6928,
+   "ratio": 30.0495
+  },
+  {
+   "check": "stop_inside_fmax",
+   "ok": true,
+   "worst_stop_deflection_of_fmax": 0.8485
+  },
+  {
+   "check": "stop_above_solid_length",
+   "ok": true,
+   "stop_length": 6.0,
+   "solid": 3.45
+  },
+  {
+   "check": "nominal_pair_force_rest_trip_stop",
+   "ok": true,
+   "misumi_c_uy3_15": [
+    1.176,
+    1.315,
+    1.764
+   ],
+   "rs_pro_821245": [
+    2.41,
+    2.67,
+    3.49
+   ],
+   "band": [
+    {
+     "free": 13.5,
+     "rate": 0.0882,
+     "pair_rest": 0.794,
+     "pair_stop": 1.323,
+     "stop_defl_of_fmax": 0.741
+    },
+    {
+     "free": 13.5,
+     "rate": 0.098,
+     "pair_rest": 0.882,
+     "pair_stop": 1.47,
+     "stop_defl_of_fmax": 0.741
+    },
+    {
+     "free": 13.5,
+     "rate": 0.1078,
+     "pair_rest": 0.97,
+     "pair_stop": 1.617,
+     "stop_defl_of_fmax": 0.741
+    },
+    {
+     "free": 15.0,
+     "rate": 0.0882,
+     "pair_rest": 1.058,
+     "pair_stop": 1.588,
+     "stop_defl_of_fmax": 0.8
+    },
+    {
+     "free": 15.0,
+     "rate": 0.098,
+     "pair_rest": 1.176,
+     "pair_stop": 1.764,
+     "stop_defl_of_fmax": 0.8
+    },
+    {
+     "free": 15.0,
+     "rate": 0.1078,
+     "pair_rest": 1.294,
+     "pair_stop": 1.94,
+     "stop_defl_of_fmax": 0.8
+    },
+    {
+     "free": 16.5,
+     "rate": 0.0882,
+     "pair_rest": 1.323,
+     "pair_stop": 1.852,
+     "stop_defl_of_fmax": 0.848
+    },
+    {
+     "free": 16.5,
+     "rate": 0.098,
+     "pair_rest": 1.47,
+     "pair_stop": 2.058,
+     "stop_defl_of_fmax": 0.848
+    },
+    {
+     "free": 16.5,
+     "rate": 0.1078,
+     "pair_rest": 1.617,
+     "pair_stop": 2.264,
+     "stop_defl_of_fmax": 0.848
+    }
+   ]
+  },
+  {
+   "check": "spring_to_hall_sensor_distance",
+   "ok": true,
+   "min_distance": 4.04,
+   "note": "SUS304-WPB is slightly magnetic; boot calibration and the item 19 bench sweep cover it"
+  }
+ ]
+}

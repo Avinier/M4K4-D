@@ -746,6 +746,30 @@ def nose_keel_edits():
 _NOSE_KEEL_CUTS, _NOSE_KEEL_ADDS, _NOSE_KEEL_REMOVES, _NOSE_KEEL_INSERTS = nose_keel_edits()
 
 
+# CH-066 (builder, 2026-12-08): the nose cap return springs are MISUMI India C-UY3-15 in place of
+# the RS PRO 821245, which was never bought (Industrybuying rejected on cost). Same Ø3.3 x 6 pockets
+# and 9 mm rest / 6 mm stop gaps, no print change. MISUMI: OD 3.0 (O.D. referenced), wire 0.23,
+# free 15 +-1.5, 0.098 N/mm +-10 %, Fmax 11.25 (L x 75 %), solid 3.45, unground ends, slightly
+# magnetic. Nominal pair force 1.18 N at rest and 1.76 N at the 3 mm stop (RS PRO: 2.41 / 3.49).
+# check_ch066_nose_springs.py measures the fit and the tolerance band.
+NOSE_SPRING_FIX = dict(part="MISUMI C-UY3-15", od=3.0, wire=0.23, free=15.0, free_tol=1.5,
+                       rate=0.098, rate_tol=0.10, fmax=11.25, solid=3.45)
+
+
+def nose_spring_edits():
+    """CH-066 (removes, inserts): C-UY3-15 models at the two return-spring positions, same labels."""
+    s = NOSE_SPRING_FIX
+    r_out, x0, x1 = s["od"] / 2.0, _body.NOSE_SPRING_POCKET[1], _body.TACTILE_CAP_INNER_X
+    inserts = [(r"BALL_NOSE_CONCEALED_CONTACT_MODULE",
+                _body._paint(_x_cyl(r_out, x0, x1, y, z) - _x_cyl(r_out - s["wire"], x0 - 0.1, x1 + 0.1, y, z),
+                             f"BALL_NOSE_RETURN_SPRING_{side}", _body.STEEL, 1.0))
+               for (y, z), side in zip(_body.NOSE_SPRING_YZ, ("L", "R"))]
+    return [r"BALL_NOSE_RETURN_SPRING_[LR]"], inserts
+
+
+_NOSE_SPRING_REMOVES, _NOSE_SPRING_INSERTS = nose_spring_edits()
+
+
 # D-072: the M3 x 18 housing screws ended 0.2 mm short of the bottom of their blind holes,
 # 0.51 mm above the gearbox face. ISO 7380's length tolerance on 18 mm is +-0.35 (js15), so a
 # long screw could bottom out before its head clamped the cap, and push the skin onto the
@@ -1769,6 +1793,7 @@ DROID_REMOVES = [
     r"BODY_CHASSIS_M4_NUT_[123]",
     # D-079: the CNC Kitchen M3 x 5.7 insert models (OnlyScrews M3 x 6 below) and the 1.0 mm TCRT shims (1.2 mm below).
     *_NOSE_KEEL_REMOVES,
+    *_NOSE_SPRING_REMOVES,  # CH-066: RS PRO 821245 nose springs -> MISUMI C-UY3-15 below
     # D-092: the Pi's header-side M2.5 x 6 screws, replaced by PCB-09's standoffs below.
     r"PI5_M25X6_SCREW_[34]",
     # D-095 (D-093): the dropped boards' placeholders with their plugs and reserves (PCB-02, 03, 04,
@@ -1806,6 +1831,7 @@ DROID_INSERTS = [
     *_AXLE_SCREW_INSERTS,  # D-072: M3 x 16 housing screws
     *_J13_INSERTS,  # D-077: M4 x 8 deck inserts at the three top-driven J13 bolts
     *_NOSE_KEEL_INSERTS,  # D-079: M3 x 6 inserts in the pod seat and both crossmembers; 1.2 mm TCRT shims
+    *_NOSE_SPRING_INSERTS,  # CH-066: MISUMI C-UY3-15 nose return springs
     *[(r"C0_LINK_ADAPTER_PCB09", part) for part in pcb09_mount_parts()],  # D-092: standoffs and screws
     # D-095: the tub-bay plate and the IMU adapter (chassis prints), the rear-bay plate (body print),
     # their fixings, and PCB-08's yaw servo plug. The modules themselves are in "Bought modules".

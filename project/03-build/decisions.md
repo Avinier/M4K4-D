@@ -118,6 +118,7 @@ The central record of every decision and change made during the build phase. New
 | [D-131](#d-131) | 2026-12-06 | Head servo bus: Feetech SCS-Y4 hub on the pitch-frame saddle floor (HD-001, HD-021, HN-011; HD-038 new) | The received STS3045M has one fixed lead and no second port, so D-107's "daisy-chained through their two ports" could not be built. The SCS-Y4 board shipped with each servo (three 5264 sockets in parallel) sits in a printed pocket on the saddle floor: W47's three servo wires via a short Feetech-cable tail in socket A, roll servo in B, pitch servo in C; lead excess folded beside it. check_d131 14/14; steel tipping margin 2.42 % | ACTIVE |
 | [D-132](#d-132) | 2026-12-07 | Yaw servo rail: Pololu U3V70A step-up replaces the second S18V20ALV (CH-097; CH-116 new) | The S18V20ALV boards were never ordered. The yaw takes the U3V70A already in the builder's Robu order: the 6.0–8.4 V pack is always below 11.1 V, so a step-up works, and its 6–7 A input rating gives about 2.9 A at 11.1 V from a 6 V pack (`E`), above the 2.4 A ST3215-HS stall that the S18V20ALV's "about 2 A" did not cover. The head keeps one S18V20ALV (to order, ALV option). CH-106 mount and mass row open | ACTIVE; mount open |
 | [D-133](#d-133) | 2026-12-07 | 5 V module leads in 0.5 mm² flexible copper instead of AWG18 (W05b, W05s, W10; HN-007) | The builder bought 1 m of 0.5 mm² (about AWG20) PVC flexible red and black locally and will not buy again for these leads. On the two S13V30F5 boards the thinner wire adds about 8 mV at the Pi at 3 A and 14 mV on each input lead (inside the N12 4.80 V and 2.8 V input margins); 3 A equals the IEC 60227 cord rating, and these runs are 60–180 mm in open air. W05t, W06/07, W13 and W17 are unchanged | ACTIVE |
+| [D-134](#d-134) | 2026-12-08 | Nose return springs: MISUMI C-UY3-15 replaces RS PRO 821245 (CH-066) | The RS PRO pack was never bought (Industrybuying about ₹500 + ₹700 shipping, rejected). MISUMI C-UY3-15 fits the same Ø3.3 × 6 pockets and 9/6 mm gaps with no print change, at half the force: 1.18 N pair at rest, 1.76 N at the stop | ACTIVE; 2 ordered from MISUMI India 2026-12-09; force and trip still to bench-test |
 | [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; milling shop to find; mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
@@ -5050,6 +5051,33 @@ Heating: 3 A is the IEC 60227 rating for a 0.5 mm² flexible cord (a long mains 
 **Where.** 05-harness README W05b/W05s/W10; BOM.csv HN-007; bench/README.md Lesson 3.
 
 **Still to buy for other runs** (HN-007, [lamington-road-shopping.md](05-harness/lamington-road-shopping.md) §2): AWG18 for W05t and W06/07 and the WAGO outputs, thin-insulation AWG20 for W13/W17, AWG22/24/28, heat-shrink with adhesive and the braided sleeve. The U3V70A's leads (W05t input, W17 output) wait for that wire.
+
+## D-134
+
+**2026-12-08 · Nose return springs: MISUMI C-UY3-15 replaces RS PRO 821245 (CH-066; supersedes D-020's part choice) · ACTIVE; force and trip still to bench-test (nose-hall-board.md item 19)**
+
+**Why.** The RS PRO 821245 pack (D-020) was never bought; the 2026-11-20 "ordered" note in BOM.csv was wrong. Industrybuying asks about ₹500 for the pack plus ₹700 shipping, and the builder will not buy there. The builder selected a MISUMI India part instead (2026-12-08).
+
+**Decision.** Two **MISUMI economy C-UY3-15** round-wire compression springs (O.D. referenced, ultra light load): SUS304-WPB, OD 3.0, wire 0.23, free length 15 ± 1.5, rate 0.098 N/mm ± 10 %, Fmax 11.25 mm (L × 75 %), solid length 3.45 (reference), ends not ground, slightly magnetic. If C-UY3-15 is discontinued, E-GUY3-15 is the RoHS replacement with the same rate table.
+
+**Fit, no print change.** Same Ø3.3 × 6 mm pockets in the pod seat and the same 9 mm rest / 6 mm stop gaps. Radial clearance 0.15 mm; printed pockets often come out small, so run a Ø3.3 drill through by hand if a spring does not drop in. At rest 3 mm of the 9 mm is unguided (1 × OD).
+
+| Free length × rate | Pair at rest | Pair at 0.71 mm trip | Pair at 3 mm stop | Stop as share of Fmax |
+|---|---:|---:|---:|---:|
+| 15 × 0.098 (nominal) | 1.18 N | 1.32 N | 1.76 N | 80 % |
+| 13.5 × 0.088 (weakest) | 0.79 N | | 1.32 N | 74 % |
+| 16.5 × 0.108 (strongest) | 1.62 N | | 2.27 N | 85 % |
+| RS PRO 821245 (D-020) | 2.41 N | 2.67 N | 3.49 N | |
+
+Every spring in the tolerance band still pushes at rest (at least 4.5 mm compressed) and stays inside Fmax and above solid length at the stop. The weakest pair holds the 2.7 g cap with 30 × its weight. The lighter force answers D-020's worry that the nose might be too stiff. Snap hooks see less load.
+
+**CAD.** Droid edit in `final/v1/cad/makad-v1.step.py` (`NOSE_SPRING_FIX`, `nose_spring_edits()`): the two `BALL_NOSE_RETURN_SPRING_[LR]` models are replaced by OD 3.0 × wire 0.23 tubes, same labels. `check_ch066_nose_springs.py` **11/11** (2026-12-08): model and installed length, pocket clearance, no overlap at rest or at the 3 mm stop, guidance, tolerance band, 4.04 mm from the springs to the Hall sensor. Subsystem sources still say RS PRO (droid edits stay in final/v1).
+
+**Ordered.** 2 × C-UY3-15 from MISUMI India, 2026-12-09 (builder; price not reported).
+
+**Still open.** On receipt measure OD, free length and rate. The item 19 bench sweep (trip 0.4–1.2 mm, release below trip) uses the new force; the springs' slight magnetism is covered by the boot calibration and that sweep.
+
+**Where.** BOM.csv CH-066; 01-chassis/v1/BOM.md; 01-chassis/v1/research/nose-hall-board.md; 04-print/01-chassis/nose/README.md.
 
 ## D-135
 

@@ -99,7 +99,7 @@ is a fit risk. Check the 0.5 mm gap on the real cap after painting.
 | M3 × 6 slant-knurled insert, OD 4.4 (OnlyScrews), in the CNC Kitchen M3 × 5.7 positions | CH-063 (seat), CH-033 (crossmember) | 3 + 2 | Ø4.0 | In hand (the CH-061 stock) |
 | ISO 7380 M3 × 8 | CH-031, CH-032 | 3 + 2 | Ø3.2 in the caster web; Ø3.3 in the pod back wall | |
 | M2 × 8 countersunk thread-forming | CH-062 | 1 | Ø1.6 pilot in the boss; Ø2.2 + 90° countersink in the lid | Candidate (JCPlas B4B67) |
-| Return spring, RS PRO 821245 | CH-066 | 2 | Ø3.3 pockets | |
+| Return spring, MISUMI C-UY3-15 (OD 3.0) | CH-066 | 2 | Ø3.3 pockets; drill to Ø3.3 if a spring does not drop in | D-134 |
 | Magnet, N35 Ø3 × 1.5 axial | CH-065 | 1 | Ø3.06 × 1.5 pocket in the cap | |
 
 
