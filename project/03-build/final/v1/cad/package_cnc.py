@@ -23,7 +23,7 @@ PACK = {   # part folder -> process; files are every fab/<part>* file
     "CH-013_ballast_bar": "CNC milling (C110 copper)",
     "CH-052_cap": "Fibre laser / waterjet (1.2 mm aluminium)",
     "BO-047_pinion_shaft": "Cut to length (from 5 mm D-shaft stock)",
-    "BO-046_fixed_pinion_half": "Wire EDM / fibre laser (2 mm 7075-T6 plate)",
+    "BO-046_fixed_pinion_half": "Wire EDM / fibre laser (1.5 mm aluminium sheet, D-136)",
     "HD-004_roll_hub_collar": "CNC turning (6061 aluminium)",
     "HD-009_pivot_pin": "Cut + surface grind (from Ø6 h6 rod)",
     "HD-034_roll_spindle": "Cut + surface grind (from Ø6 h6 rod)",

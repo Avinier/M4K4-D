@@ -25,7 +25,7 @@
    "check": "BO-046_fixed_pinion_half_step_is_current",
    "ok": true,
    "symdiff_mm3": 0.0,
-   "volume": 2071.9168
+   "volume": 1553.9376
   },
   {
    "check": "HD-009_pivot_pin_step_is_current",

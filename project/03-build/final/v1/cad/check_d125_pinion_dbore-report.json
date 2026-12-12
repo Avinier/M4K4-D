@@ -1,7 +1,7 @@
 {
  "script": "check_d125_pinion_dbore",
- "passed": 10,
- "total": 10,
+ "passed": 12,
+ "total": 12,
  "rows": [
   {
    "check": "shaft_flat_full_length",
@@ -14,7 +14,7 @@
    "check": "droid_half_is_fab_half_plus_peg",
    "ok": true,
    "symdiff_mm3": 0.0,
-   "half_volume": 2071.9168,
+   "half_volume": 1553.9376,
    "peg_volume": 12.5664
   },
   {
@@ -28,8 +28,8 @@
    "check": "key_engages",
    "ok": true,
    "turned_3deg_mm3": {
-    "-3.0": 0.0136,
-    "3.0": 0.0136
+    "-3.0": 0.0102,
+    "3.0": 0.0102
    },
    "play_each_way_deg": 1.9547,
    "note": "play cannot open as lash while demand < preload: the preload loads the key one way"
@@ -70,23 +70,55 @@
    "check": "fixed_half_key_bearing_stress",
    "ok": true,
    "flat_width": 3.0,
-   "key_length": 2.0,
+   "key_length": 1.5,
    "preload_only_MPa": [
-    48.9,
-    73.3
+    65.2,
+    97.8
    ],
    "preload_plus_paper_peak_MPa": [
-    97.8,
-    146.7
+    130.4,
+    195.6
    ],
    "preload_plus_ceiling_MPa": [
-    115.6,
-    173.3
+    154.1,
+    231.1
    ],
    "aluminium_6061_yield_MPa": 240.0,
    "petg_sustained_screen_MPa": 15.0,
    "petg_fails": true,
    "note": "E; the steel shaft side is far below its yield"
+  },
+  {
+   "check": "d136_half_1p5_on_land",
+   "ok": true,
+   "half_z": [
+    148.6,
+    150.1
+   ],
+   "thickness": 1.5,
+   "shaft_proud": 0.5,
+   "peg_proud": 0.5,
+   "peg_into_slot": 1.8,
+   "peg_grip_in_half": 1.5,
+   "droid_half_above_top_mm3": 1.5708,
+   "note": "only the peg stands above the half; its top is where the 2 mm half's face was (Z 150.6)"
+  },
+  {
+   "check": "d136_tooth_load_on_printed_gear",
+   "ok": true,
+   "face_on_driven_gear": 1.5,
+   "lewis_MPa_1p5_half_d127_spring": {
+    "preload_only": 6.6,
+    "preload_plus_peak": 20.5,
+    "preload_plus_current_limit": 34.8
+   },
+   "lewis_MPa_d044_accepted_2mm_0p22_spring": {
+    "preload_only": 15.5,
+    "preload_plus_peak": 26.0,
+    "preload_plus_current_limit": 36.7
+   },
+   "d127_preload_window_top_Nm": 0.07,
+   "note": "E; Lewis on the narrower contact band; the wider PETG gear spreads it, so this is conservative"
   },
   {
    "check": "mass rows",
@@ -102,12 +134,12 @@
      ]
     ],
     [
-     "fixed pinion half 7075-T6",
-     5.822,
+     "fixed pinion half aluminium 1.5 mm",
+     4.367,
      [
       16.0,
       37.0,
-      149.6
+      149.35
      ]
     ],
     [
@@ -120,7 +152,7 @@
      ]
     ]
    ],
-   "net_g": 3.429
+   "net_g": 1.974
   }
  ]
 }

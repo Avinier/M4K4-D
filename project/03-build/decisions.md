@@ -120,6 +120,7 @@ The central record of every decision and change made during the build phase. New
 | [D-133](#d-133) | 2026-12-07 | 5 V module leads in 0.5 mm² flexible copper instead of AWG18 (W05b, W05s, W10; HN-007) | The builder bought 1 m of 0.5 mm² (about AWG20) PVC flexible red and black locally and will not buy again for these leads. On the two S13V30F5 boards the thinner wire adds about 8 mV at the Pi at 3 A and 14 mV on each input lead (inside the N12 4.80 V and 2.8 V input margins); 3 A equals the IEC 60227 cord rating, and these runs are 60–180 mm in open air. W05t, W06/07, W13 and W17 are unchanged | ACTIVE |
 | [D-134](#d-134) | 2026-12-08 | Nose return springs: MISUMI C-UY3-15 replaces RS PRO 821245 (CH-066) | The RS PRO pack was never bought (Industrybuying about ₹500 + ₹700 shipping, rejected). MISUMI C-UY3-15 fits the same Ø3.3 × 6 pockets and 9/6 mm gaps with no print change, at half the force: 1.18 N pair at rest, 1.76 N at the stop | ACTIVE; 2 ordered from MISUMI India 2026-12-09; force and trip still to bench-test |
 | [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; stub and collar turned 2026-12-12, holes drilled and tapped 2026-12-14; mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
+| [D-136](#d-136) | 2026-12-12 | Fixed pinion half BO-046 is 1.5 mm aluminium (was 2.0); the BO-072 peg is pressed 0.5 mm proud | Builder: no 2 mm sheet to be had; S.S. Wirecut cut the half from the 1.5 mm bought for the caps. The half stays on the sprung half's land (Z 148.6–150.1); the peg's top stays at Z 150.6, so it still runs 1.8 mm into the slot. Printed-gear tooth stress with the D-127 spring stays under D-044's accepted values; key stress 231 MPa worst case (old 0.22 N·m preload) against 240 for 6061-T6 | ACTIVE; CAD and checks done (check_d125 12/12); measure the half on receipt |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -4685,7 +4686,7 @@ The same applies outside D-124: the **HN-010** Pi cable joint (2–3 mm on each 
 
 ## D-125
 
-**2026-11-21 · CNC fab pack; aluminium fixed pinion half on BO-047's D-flat with a pre-wind peg (final/v1 droid edit) · ACTIVE; CAD and checks complete; bench B4 lash open**
+**2026-11-21 · CNC fab pack; aluminium fixed pinion half on BO-047's D-flat with a pre-wind peg (final/v1 droid edit) · ACTIVE; CAD and checks complete; bench B4 lash open; half 1.5 mm and peg 0.5 mm proud since [D-136](#d-136)**
 
 **Why.** Seven parts are machined or cut, and only CH-012, CH-052 (D-071) and HD-004 (D-120) had fabrication files. The builder has ordered stock for four of them (BOM 2026-11-21): a copper offcut for CH-013, 5 mm ground D-shaft for BO-047, and Ø6 hardened EN-31 rod for HD-009 and HD-034. The parts have to be drawn for that stock. Making the pack exposed three gaps in the D-044 yaw pinion:
 - the fixed half is "keyed by a D-flat", but the body source models the shaft and its bore round;
@@ -5109,3 +5110,26 @@ Fallback if no milling shop: the builder drills on a good drill press using the 
 **Still open.** Update the mass register row (29.9 → 9.1 g) and re-run `MAKAD_D109_MASS=1 check_d107_mass.py`. Milling: 2026-12-12 (builder), two stubs and one collar are turned (₹1,500), with no spares, so the third stub kept as the spare above was not made. Their off-axis holes are drilled and tapped on Monday 2026-12-14; shop not named (04-print/04-cnc README §8). Confirm with the turning shop whether it drills the axial spigot hole.
 
 **Where.** `final/v1/cad/stub_drawing.py` (rev C) → `fab/CH-012_stub_drawing.pdf`, `04-print/04-cnc/upload/`; BOM.csv CH-012; 01-chassis/v1/BOM.md; 04-print/04-cnc/README.md and RFQ.md.
+
+## D-136
+
+**2026-12-12 · Fixed pinion half BO-046 is 1.5 mm aluminium (was 2.0); the BO-072 pre-wind peg is pressed 0.5 mm proud (final/v1 droid edit) · ACTIVE; CAD and checks done; measure the half on receipt**
+
+**Why.** The builder could not get 2 mm aluminium. They bought 1.5 mm sheet (Rajasthan Metals, 500 g for ₹250, grade not stated), and S.S. Wirecut cut the two bearing caps (CH-052, drawn 1.0–1.5) and the fixed half from it; the parts arrive 2026-12-14. Builder (2026-12-12): "see no option for 2mm, so we have to work with what we have". This amends D-125's 2.0 mm plate, its flush peg and its 5.8 g.
+
+**Decision.**
+- **BO-046 fixed half: 1.5 mm aluminium sheet.** Same DXF profile (the file the shop cut from is unchanged), same Ø5 H7 bore with the 4.55 flat, same Ø2 H7 peg hole. It still sits on the sprung half's 0.2 mm thrust land, so it occupies Z 148.6–150.1: its top face is 0.5 mm lower than before and BO-047 stands 0.5 mm proud of it. The D-127 assembly order is unchanged. Mass 4.4 g (was 5.8).
+- **BO-072 peg: pressed 0.5 mm proud of the half's top face** (2.0 mm below its bottom), not flush. Its top stays at Z 150.6, where the 2 mm half's face was, so it still runs 1.8 mm into the slot, and nothing above or below it moves. Press it with a 0.5 mm shim (a feeler blade) on the face under the press block. Grip in the half is 1.5 mm; the peg only holds the spring's wind-up (about 5 N at R10) while the unit is put together, and sits 1.2° off its stop in service.
+- **Droid:** `d125_pinion_dbore.py` has `FIXED_T` 1.5, `FIXED_Z` 148.6–150.1 and `PEG_TOP` 150.6; a DROID_CUTS box takes the body half's top 0.5 mm off before the key and peg are added (cuts run before adds for each part).
+
+**Checks (`check_d125_pinion_dbore.py` 12/12, two new; `E` = estimate).**
+- The droid half is the fab half plus the peg; half Z 148.6–150.1, peg 0.5 proud and 1.8 mm into the slot; only the peg stands above the half. Stop at +1.2° and 12.9° wind travel, peg clear of every part, key engagement and shaft clearance: unchanged.
+- **Tooth load on the printed yaw gear** (Lewis, `E`, on the 1.5 mm contact band; the 5.2 mm PETG gear spreads it, so this is conservative). With the D-127 spring at the top of its window (0.070 N·m): 6.6 MPa at preload alone, 20.5 with the peak demand, 34.8 at the 0.30 N·m ceiling. D-044 accepted 15.5 / 26.0 / 36.7 MPa for 2 mm PETG halves with its 0.22 N·m spring, so the lighter D-127 spring more than pays for the thinner half. The sustained stress, which drives creep, is under half of D-044's.
+- **Key bearing stress** on the 3.0 × 1.5 mm flat (`E`, uniform to triangular), still computed with D-044's 0.22 N·m preload: 65–98 MPa preload alone, 154–231 MPa at the ceiling, under 6061-T6's 240 MPa yield. With the D-127 spring it is about 21–31 MPa sustained and 110–164 MPa at the ceiling. The sheet's grade is not known: 6061/6082 (HE20/HE30) has margin; a soft commercial sheet (yield about 100–150 MPa) leans on the Loctite 641 bond at peak torque. Ask Rajasthan Metals for the grade.
+- Mass: the half goes from 5.82 to 4.37 g (−1.45 g at Z 149.4). `MAKAD_D109_MASS=1 check_d107_mass.py` (2026-12-12): worst-yaw a_tip with copper 1.6450 → 1.6454 (margin 3.96 → 3.99 %), with steel 2.42 → 2.44 %. It reports 2/3, as before this change: the original-register-bound / camera-mass sensitivity row was already failing and is unchanged. The D-135 aluminium stubs are still not in the register.
+
+**Fab pack.** `export_cnc_fab.py` writes the 1.5 mm STEP and `cnc-facts.json` (`t` 1.5, `peg_proud` 0.5); the regenerated DXF differs from the shop's only in its timestamp and handles, so the committed DXF is kept byte-identical. Drawings: BO-046 rev C (1.5 sheet, peg 0.5 proud, 4.4 g), BO-047 rev C (the half's band is Z 15.4–16.9; the part is unchanged). `check_cnc_fab.py` 14/14 (the 1.5 mm STEP is current); `package_cnc.py` refreshed `04-print/04-cnc/upload/` (`--check`: matches `fab/`).
+
+**On receipt.** Thickness 1.45–1.55 and flat; then 04-cnc §5 (span over 5 teeth 13.70–13.73, bore on a BO-047, peg hole on a Ø2 dowel). BO-072 is still not ordered.
+
+**Where.** `final/v1/cad/d125_pinion_dbore.py`, `check_d125_pinion_dbore.py`, `export_cnc_fab.py`, `cnc_drawings.py`, `package_cnc.py`; `fab/BO-046_*`, `fab/BO-047_pinion_shaft_drawing.pdf`, `fab/cnc-facts.json`; 04-print/04-cnc (README, RFQ.md, upload/); BOM.csv BO-046, BO-072; 02-body/v1/BOM.md.

@@ -28,6 +28,13 @@ preload passes through the fixed half's key all the time (49-73 MPa on the flat,
 - Unchanged: the BO-056 hub bore stays round (shaft bonded); the sprung half
   stays PETG, free on the round part of the shaft.
 
+D-136 (2026-12-12): only 1.5 mm aluminium sheet could be bought, and S.S. Wirecut cut
+the fixed half from it. The half still sits on the sprung half's 0.2 mm land (bottom
+Z 148.6), so its top drops 0.5 mm to Z 150.1 and BO-047 stands 0.5 mm proud of it. The
+peg keeps its place: the Ø2 x 4 dowel is pressed 0.5 mm proud of the half's top (top
+Z 150.6, where the 2 mm half's face was), so it still runs 1.8 mm into the slot. In the
+droid the body's 2 mm half loses its top 0.5 mm (CUTS) before the key and peg are added.
+
 World frame = body frame (the droid places the body tree unmoved). The fab frame
 is the world shifted by (-PX, -PY, -FIXED_Z[0]): no rotation, so the flat stays
 on -Y and the tooth phase is the droid's.
@@ -42,10 +49,13 @@ PY = B.YAW_PINION_CENTER[1]
 R, Z0, Z1 = B.YAW_SHAFT
 SHAFT_FLAT = 2.0                                    # from the axis; stock 4.45-4.55 across -> 1.95-2.05
 BORE_FLAT = 2.05
-FIXED_Z = (B.YAW_PINION_Z[1] - B.YAW_SCISSOR_HALF_FACE, B.YAW_PINION_Z[1])        # 148.6-150.6
+FIXED_T = 1.5                                       # D-136: 1.5 mm sheet (was B.YAW_SCISSOR_HALF_FACE, 2.0)
+FIXED_Z = (B.YAW_PINION_Z[1] - B.YAW_SCISSOR_HALF_FACE,
+           B.YAW_PINION_Z[1] - B.YAW_SCISSOR_HALF_FACE + FIXED_T)                     # 148.6-150.1 (on the land)
+PEG_TOP = B.YAW_PINION_Z[1]                         # 150.6: 0.5 proud of the 1.5 mm half (D-136; was flush)
 SPRUNG_Z = (B.YAW_PINION_Z[0], B.YAW_PINION_Z[0] + B.YAW_SCISSOR_HALF_FACE)         # 146.4-148.4
 PHASE = 270.0 + 180.0 / B.YAW_GEAR_TEETH            # body_v1_model's pinion phase at yaw 0
-PEG = dict(r=10.0, deg=90.0, d=2.0, length=4.0)     # ISO 8734 2 x 4 m6, top flush with the half
+PEG = dict(r=10.0, deg=90.0, d=2.0, length=4.0)     # ISO 8734 2 x 4 m6, top at PEG_TOP
 # Direction the preload spring turns the sprung half, seen from +Z: +1 counter-clockwise
 # (D-044/D-125 custom spring), -1 clockwise (D-127: right-hand MISUMI catalogue spring).
 # The slot is mirrored with it: the stop stays 1.2 deg past mesh in the spring's
@@ -77,9 +87,16 @@ def bore_key(cx=PX, cy=PY, z0=FIXED_Z[0], z1=FIXED_Z[1]):
     return disc & _minus_y_slab(BORE_FLAT, z0, z1, R + 1.0, cx, cy)
 
 
-def peg_pin(cx=PX, cy=PY, top=FIXED_Z[1]):
+def peg_pin(cx=PX, cy=PY, top=PEG_TOP):
     x, y = peg_xy(cx, cy)
     return Cylinder(PEG["d"] / 2, PEG["length"]).moved(Location((x, y, top - PEG["length"] / 2)))
+
+
+def fixed_trim_tool():
+    """DROID_CUTS tool (D-136): the body's 2 mm fixed half loses its top 0.5 mm, leaving the 1.5 mm plate."""
+    reach = B.YAW_GEAR_MODULE * (B.YAW_GEAR_TEETH / 2 + 1) + 1.0
+    z0, z1 = FIXED_Z[1], B.YAW_PINION_Z[1] + 1.0
+    return Box(2 * reach, 2 * reach, z1 - z0).moved(Location((PX, PY, (z0 + z1) / 2)))
 
 
 def sprung_slot_tool():
@@ -103,7 +120,7 @@ def sprung_slot_tool():
 
 def metal_half_local():
     """The fixed half as made (fab frame): gear, Ø5 bore with the D-flat, Ø2 peg hole."""
-    t = B.YAW_SCISSOR_HALF_FACE
+    t = FIXED_T
     half = B._involute_gear(B.YAW_GEAR_TEETH, B.YAW_GEAR_MODULE, 0.0, t, 0.0, 0.0, PHASE)
     half -= Cylinder(R, t + 2).moved(Location((0, 0, t / 2)))
     half += bore_key(0.0, 0.0, 0.0, t)
@@ -113,6 +130,7 @@ def metal_half_local():
 
 
 CUTS = [(r"YAW_PINION_SHAFT_D5_STEEL", shaft_flat_tool()),
-        (r"YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF", sprung_slot_tool())]
+        (r"YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF", sprung_slot_tool()),
+        (r"YAW_DRIVE_SCISSOR_PINION_FIXED_HALF", fixed_trim_tool())]   # D-136: 1.5 mm plate; cuts run before ADDS
 ADDS = [(r"YAW_DRIVE_SCISSOR_PINION_FIXED_HALF", bore_key()),
         (r"YAW_DRIVE_SCISSOR_PINION_FIXED_HALF", peg_pin())]   # the pressed dowel, fused for the droid

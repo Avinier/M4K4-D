@@ -8,7 +8,7 @@ source constants the droid geometry uses. Writes to ../fab/:
   0.5 mm D-flat full length; no tapped hole since D-125 (the fixed half is held by
   Loctite 641). Frame: axis Z, hub (bottom) end at z 0, top at z 17.4, flat on -Y.
 - BO-046_fixed_pinion_half.step + .dxf: the D-125 aluminium fixed pinion half,
-  2 mm, m1 z37 thinned involute, Ø5 bore with the D-flat at 2.05, Ø2 peg hole at
+  1.5 mm since D-136 (was 2 mm; the DXF profile is unchanged), m1 z37 thinned involute, Ø5 bore with the D-flat at 2.05, Ø2 peg hole at
   r 10 on +Y (d125_pinion_dbore.metal_half_local). Frame: the world shifted to the
   pinion axis, bottom face at z 0, flat on -Y. The DXF is the bottom-face profile
   for wire EDM or fibre laser.
@@ -60,8 +60,8 @@ BAL = dict(t=B.BALLAST_X[1] - B.BALLAST_X[0], l=2 * B.BALLAST_HALF_Y, h=B.BALLAS
 PIN5 = dict(r=B.YAW_SHAFT[0], l=B.YAW_SHAFT[2] - B.YAW_SHAFT[1], flat=0.5,
             cham_bottom=0.3, cham_top=0.2,
             bond=(0.0, B.YAW_DRIVE_COLLAR[2] - B.YAW_SHAFT[1]),                    # hub + collar, z 0..7
-            fixed_half=(B.YAW_PINION_Z[1] - B.YAW_SCISSOR_HALF_FACE - B.YAW_SHAFT[1],
-                        B.YAW_PINION_Z[1] - B.YAW_SHAFT[1]))                       # D-keyed half, z 15.4..17.4
+            fixed_half=(P125.FIXED_Z[0] - B.YAW_SHAFT[1],
+                        P125.FIXED_Z[1] - B.YAW_SHAFT[1]))                         # D-keyed half, z 15.4..16.9 (D-136)
 _t = fe.TRUNNION
 PIN6 = dict(r=_t["pin_r"], l=_t["pin_y"][1] - _t["pin_y"][0], flat=_t["pin_r"] - _t["pin_flat"],
             cham_inner=0.3, cham_outer=0.1,
@@ -232,8 +232,8 @@ def main():
                                     nominal_volume_mm3=round(nom.volume, 2))
         print(f"wrote {name}.step: {bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f} mm, {g:.2f} g")
     half_dxf(OUT / "BO-046_fixed_pinion_half.dxf")
-    facts["PINION_HALF"] = dict(t=P125.B.YAW_SCISSOR_HALF_FACE, bore_r=P125.R, bore_flat=P125.BORE_FLAT,
-                                peg=P125.PEG, teeth=P125.B.YAW_GEAR_TEETH, module=P125.B.YAW_GEAR_MODULE,
+    facts["PINION_HALF"] = dict(t=P125.FIXED_T, bore_r=P125.R, bore_flat=P125.BORE_FLAT,
+                                peg=P125.PEG, peg_proud=round(P125.PEG_TOP - P125.FIXED_Z[1], 3), teeth=P125.B.YAW_GEAR_TEETH, module=P125.B.YAW_GEAR_MODULE,
                                 backlash=P125.B.YAW_GEAR_BACKLASH, phase=P125.PHASE)
     (OUT / "cnc-facts.json").write_text(json.dumps(facts, indent=1) + "\n")
 

@@ -5,7 +5,7 @@ Prices and minimums are what the listings say, not quotes; confirm on the phone.
 Numbers starting 079 / 080 are IndiaMART forwarding lines: they ring the shop, and the
 shop sees your number.
 
-**Bought (builder, reported 2026-12-12): Rajasthan Metals, 1.5 mm sheet, 500 g for ₹250 (₹500/kg); grade not reported. No 2 mm was bought**, so the fixed pinion half may have been cut from 1.5 mm instead of the 2.0 below: measure it when it arrives (README §8).
+**Bought (builder, reported 2026-12-12): Rajasthan Metals, 1.5 mm sheet, 500 g for ₹250 (₹500/kg); grade not reported. No 2 mm was bought**, and S.S. Wirecut cut the fixed pinion half from the 1.5 mm. [D-136](../../03-build/decisions.md#d-136) makes 1.5 mm the design (the peg is pressed 0.5 mm proud), so the 2.0 in the table below is history.
 
 ## What to buy
 

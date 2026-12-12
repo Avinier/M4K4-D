@@ -71,14 +71,15 @@ def pinion_shaft_drawing():
     sheet = _shaft_sheet(
         scale=4.0, title="YAW PINION SHAFT", part_number="BO-047",
         material="5 mm D-SHAFT STOCK (SUPPLIED) OR EN8/C45 / SS303 h6",
-        revision="B",
+        revision="C",
         revisions=[("A", DATE, "FIRST ISSUE (D-044, D-125): NO TAPPED HOLE"),
-                   ("B", "2026-11-25", "LENGTH TOLERANCE ON VIEW; Z 0 END MARKED")],
+                   ("B", "2026-11-25", "LENGTH TOLERANCE ON VIEW; Z 0 END MARKED"),
+                   ("C", "2026-12-12", "BO-046 BAND Z 15.4-16.9 (D-136, 1.5 HALF); PART UNCHANGED")],
         notes=[
             "QTY 2 (1 + SPARE). CUT FROM THE SUPPLIED 5 mm GROUND D-SHAFT (FLAT 4.45-4.55 ACROSS, FULL LENGTH).",
             "DIA 5 h6 = 4.992/5.000 AS SUPPLIED. LENGTH 17.4 +/-0.1, ENDS SQUARE TO THE AXIS 0.05. NO HOLES.",
             f"CHAMFER BOTTOM END {PIN5['cham_bottom']:g} x 45, TOP END {PIN5['cham_top']:g} x 45. DEBURR THE FLAT EDGES. MASS ABOUT {mass('BO-047_pinion_shaft'):.1f} g.",
-            f"Z 0-{PIN5['bond'][1]:g}: BONDED IN THE PRINTED HUB. Z {PIN5['fixed_half'][0]:g}-{l:g}: BO-046 ALUMINIUM HALF ON LOCTITE 641.",
+            f"Z 0-{PIN5['bond'][1]:g}: BONDED IN THE PRINTED HUB. Z {PIN5['fixed_half'][0]:g}-{PIN5['fixed_half'][1]:g}: BO-046 ALUMINIUM HALF ON LOCTITE 641.",
             "LEAVE BOTH ENDS CLEAN AND OIL-FREE (ADHESIVE JOINTS).",
         ],
     )
@@ -95,6 +96,7 @@ def fixed_half_drawing():
     part = cadgen.read_step(FAB / "BO-046_fixed_pinion_half.step")
     g = FACTS["PINION_HALF"]
     t, br, bf, peg = g["t"], g["bore_r"], g["bore_flat"], g["peg"]
+    proud = g["peg_proud"]
     m, z = g["module"], g["teeth"]
     alpha = math.radians(20.0)
     inv = math.tan(alpha) - alpha
@@ -103,9 +105,10 @@ def fixed_half_drawing():
     da, df = m * (z + 2), m * (z - 2.5)
     sheet = Sheet(
         "A3", scale=2.0, title="FIXED PINION HALF", part_number="BO-046 (FIXED)",
-        material="7075-T6 ALUMINIUM PLATE 2.0 (6061-T6 ACCEPTABLE)", revision="B", author="MAKAD",
+        material=f"ALUMINIUM SHEET {t:g} (6061-T6 / 6082-T6 PREFERRED)", revision="C", author="MAKAD",
         general_tolerance="ISO 2768-m", revisions=[("A", DATE, "FIRST ISSUE (D-125): METAL HALF"),
-                                                   ("B", "2026-11-25", "PEG HOLE R10 AND TIP DIA ON VIEW")],
+                                                   ("B", "2026-11-25", "PEG HOLE R10 AND TIP DIA ON VIEW"),
+                                                   ("C", "2026-12-12", "1.5 SHEET (D-136); PEG 0.5 PROUD")],
         notes=[
             f"QTY 2 (1 + SPARE). PLATE {t:g} +/-0.05, FLAT 0.03. CUT THE PROFILE FROM BO-046_fixed_pinion_half.dxf",
             "  (MM, LAYER CUT) BY WIRE EDM (PREFERRED) OR FIBRE LASER; OR GENERATE THE GEAR FROM THE DATA BELOW.",
@@ -114,7 +117,8 @@ def fixed_half_drawing():
             f"BORE DIA {2 * br:g} H7 = 5.000/5.012 WITH A FLAT {br + bf:.2f} +0.03/0 ACROSS (BORE WALL TO FLAT).",
             f"PEG HOLE DIA {peg['d']:g} H7 THRU AT R{peg['r']:g} ON THE FLAT'S CENTRE LINE, OPPOSITE THE FLAT.",
             "BREAK TOOTH EDGES 0.3 ON THE BOTTOM FACE (MESH LEAD-IN), 0.1 ON THE TOP; DEBURR THE BORE. NO FINISH.",
-            f"ASSEMBLY: PRESS AN ISO 8734 DIA 2 x 4 m6 DOWEL FLUSH WITH THE TOP FACE. MASS ABOUT {mass('BO-046_fixed_pinion_half'):.1f} g.",
+            f"ASSEMBLY: PRESS AN ISO 8734 DIA 2 x 4 m6 DOWEL {proud:g} PROUD OF THE TOP FACE ({peg['length'] - t - proud:g} BELOW THE BOTTOM).",
+            f"  MASS ABOUT {mass('BO-046_fixed_pinion_half'):.1f} g.",
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=36)

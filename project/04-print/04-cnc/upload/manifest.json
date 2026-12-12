@@ -27,15 +27,15 @@
    "process": "Cut to length (from 5 mm D-shaft stock)",
    "files": {
     "BO-047_pinion_shaft.step": "9cf34ee7bfcadbf4fbeb1b9f660d0480473e2bfde913d0711d58ca1c4a166c6e",
-    "BO-047_pinion_shaft_drawing.pdf": "716b434b256214dea28ffd7d4cd35561de969dc9b6d421bb251fe1640e34b444"
+    "BO-047_pinion_shaft_drawing.pdf": "55cd9a8ec2b9939be5c15153b39e7b97ebc501a5426426e0158c17477e935863"
    }
   },
   "BO-046_fixed_pinion_half": {
-   "process": "Wire EDM / fibre laser (2 mm 7075-T6 plate)",
+   "process": "Wire EDM / fibre laser (1.5 mm aluminium sheet, D-136)",
    "files": {
     "BO-046_fixed_pinion_half.dxf": "73420f2cbbd0e5e1a3b6b905f4df2f4769dad09dc4e487af986800eb7ef720ef",
-    "BO-046_fixed_pinion_half.step": "07f01594447d9254d0f99f332097497707fb53bd66f8a5b8435ac1990d92eeff",
-    "BO-046_fixed_pinion_half_drawing.pdf": "1940510196fdbc100ca4b28d5fd5258ee7aeb7d39939d3b43d3446dddf43fe33"
+    "BO-046_fixed_pinion_half.step": "fafb16ae8e24cfa4b5667b1120f9b64bb00224bf9797f3d1e34e6aef2335b1f4",
+    "BO-046_fixed_pinion_half_drawing.pdf": "2f533e8d0f705d56f0b7c8cf553c78ea958bb05180da3469630ae14a9a0f11a6"
    }
   },
   "HD-004_roll_hub_collar": {

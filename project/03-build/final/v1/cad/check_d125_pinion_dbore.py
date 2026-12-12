@@ -14,6 +14,10 @@ Builds the chassis + body droid tree (module_checks.droid_tree) and checks:
 - key bearing stress (`E`): 0.22 N.m preload + demand (0.22 paper peak, 0.30 proposed
   ceiling) on the 3.0 x 2.0 mm flat, uniform and triangular pressure; screened
   against 6061-T6 yield (240 MPa; 7075-T6 is about 500) and recorded for PETG (why);
+- D-136: the 1.5 mm half sits on the land (Z 148.6-150.1), BO-047 and the peg stand
+  0.5 mm proud of it, the peg still runs 1.8 mm into the slot; tooth face against the
+  driven gear and Lewis bending (`E`) on the printed gear's teeth, D-127 spring, against
+  the values D-044 accepted for 2 mm PETG halves with the 0.22 N.m spring;
 - mass rows for check_d107_mass: half PETG -> aluminium, plus the steel peg.
 
 Run from this folder with the legacy runtime, PYTHONPATH ../../../02-body/v1/cad:.
@@ -25,10 +29,12 @@ from build123d import Axis, Cylinder, Location
 
 import module_checks as C
 import d125_pinion_dbore as D
+import d127_yaw_catalogue_spring as S
 import body_v1_model as B
 
 PRELOAD, PAPER_PEAK, CEILING = B.YAW_SCISSOR_PRELOAD_NM, 0.22, B.YAW_SERVO_TORQUE_LIMIT_NM
 AL_YIELD, PETG_SUSTAINED = 240.0, 15.0
+Y_LEWIS = 0.383   # z37, 20 deg full depth, as 02-body check_yaw_stage.py
 
 
 def segment(r, d):
@@ -109,14 +115,40 @@ def main():
             petg_sustained_screen_MPa=PETG_SUSTAINED, petg_fails=sustained[0] > PETG_SUSTAINED,
             note="E; the steel shaft side is far below its yield")
 
+    # --- D-136: 1.5 mm half -------------------------------------------------
+    above = Cylinder(30.0, 5.0).moved(Location((D.PX, D.PY, z1 + 2.5)))
+    fb = (fixed - D.peg_pin()).bounding_box()
+    proud = dict(half_z=(round(fb.min.Z, 3), round(fb.max.Z, 3)), thickness=round(fb.max.Z - fb.min.Z, 3),
+                 shaft_proud=round(D.Z1 - z1, 3), peg_proud=round(pb.max.Z - z1, 3),
+                 peg_into_slot=round(D.SPRUNG_Z[1] - pb.min.Z, 3), peg_grip_in_half=round(z1 - z0, 3),
+                 droid_half_above_top_mm3=round(C.common(fixed, above), 4))
+    r.check("d136_half_1p5_on_land", abs(proud["thickness"] - D.FIXED_T) < 1e-6 and abs(fb.min.Z - D.FIXED_Z[0]) < 1e-6
+            and abs(proud["peg_proud"] - 0.5) < 1e-6 and abs(proud["peg_into_slot"] - 1.8) < 1e-6
+            and abs(proud["droid_half_above_top_mm3"] - math.pi * (D.PEG["d"] / 2) ** 2 * 0.5) < 1e-3, **proud,
+            note="only the peg stands above the half; its top is where the 2 mm half's face was (Z 150.6)")
+    face = min(z1, B.YAW_GEAR_Z[1]) - max(z0, B.YAW_GEAR_Z[0])
+    rp = B.YAW_GEAR_PITCH_RADIUS
+    lf = S.load_facts()
+    pre_new = lf["torque_window_pm10deg"][1] / 1000.0      # D-127 spring, top of its +-10 deg window
+    loads = dict(preload_only=0.0, preload_plus_peak=B.YAW_PEAK_EXTERNAL_TORQUE_NM,
+                 preload_plus_current_limit=B.YAW_SERVO_CURRENT_LIMIT_TORQUE_NM)
+    lewis = lambda t_nm, b: round(t_nm * 1000.0 / rp / (b * B.YAW_GEAR_MODULE * Y_LEWIS), 1)
+    now = {k: lewis(pre_new + v, face) for k, v in loads.items()}
+    d044 = {k: lewis(PRELOAD + v, B.YAW_SCISSOR_HALF_FACE) for k, v in loads.items()}
+    r.check("d136_tooth_load_on_printed_gear", face >= D.FIXED_T - 1e-6 and all(now[k] <= d044[k] for k in loads),
+            face_on_driven_gear=round(face, 3), lewis_MPa_1p5_half_d127_spring=now,
+            lewis_MPa_d044_accepted_2mm_0p22_spring=d044, d127_preload_window_top_Nm=round(pre_new, 4),
+            note="E; Lewis on the narrower contact band; the wider PETG gear spreads it, so this is conservative")
+
     # --- Mass rows for check_d107_mass --------------------------------------
     t = B.YAW_SCISSOR_HALF_FACE
     petg = B._involute_gear(B.YAW_GEAR_TEETH, B.YAW_GEAR_MODULE, 0.0, t, 0.0, 0.0, D.PHASE) - \
         Cylinder(R, t + 2).moved(Location((0, 0, t / 2)))
-    c_half = (D.PX, D.PY, (z0 + z1) / 2)
+    c_petg = (D.PX, D.PY, z0 + t / 2)      # the body's 2 mm PETG half
+    c_half = (D.PX, D.PY, (z0 + z1) / 2)   # the 1.5 mm aluminium half (D-136)
     pc = pb.center()
-    rows = [("fixed pinion half PETG removed", round(-petg.volume * D.DENSITY["petg"], 3), c_half),
-            ("fixed pinion half 7075-T6", round(D.metal_half_local().volume * D.DENSITY["al7075"], 3), c_half),
+    rows = [("fixed pinion half PETG removed", round(-petg.volume * D.DENSITY["petg"], 3), c_petg),
+            ("fixed pinion half aluminium 1.5 mm", round(D.metal_half_local().volume * D.DENSITY["al7075"], 3), c_half),
             ("pre-wind peg ISO 8734 2x4", round(peg.volume * D.DENSITY["steel"], 3), (pc.X, pc.Y, pc.Z))]
     r.check("mass rows", True, rows=rows, net_g=round(sum(g for _, g, _ in rows), 3))
     r.finish()

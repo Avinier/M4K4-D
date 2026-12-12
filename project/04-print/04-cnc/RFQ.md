@@ -64,11 +64,11 @@ Keep both ends clean and oil-free (adhesive joints).
 ## BO-046 (fixed half) — Fixed pinion half (route A: wire EDM or fibre laser)
 
 ```
-BO-046 FIXED PINION HALF, rev B. Qty 2. 7075-T6 aluminium plate 2.0 ±0.05 (6061-T6 acceptable), flat within 0.03. No finish.
+BO-046 FIXED PINION HALF, rev C (D-136, 2026-12-12). Qty 2. Aluminium sheet 1.5 ±0.05 (6061-T6 / 6082-T6 preferred), flat within 0.03. No finish.
 Cut the profile from the attached DXF (mm, layer CUT) by wire EDM (preferred) or fibre laser, or generate the gear from:
 spur gear m 1, z 37, 20° pressure angle, x 0, tip Ø39.0, root Ø34.5, teeth thinned for 0.15 backlash: span over 5 teeth 13.732 -0.03/+0.
 Bore Ø5 H7 (5.000/5.012) with a flat 4.55 +0.03/0 across. Peg hole Ø2 H7 through at R10 on the flat's centre line, opposite the flat.
-Break tooth edges 0.3 on the bottom face, 0.1 on the top; deburr the bore. Mass ~5.8 g each.
+Break tooth edges 0.3 on the bottom face, 0.1 on the top; deburr the bore. Mass ~4.4 g each.
 ```
 
 ## HD-009 — Pitch pivot pin (route B, builder-supplied hardened rod)
