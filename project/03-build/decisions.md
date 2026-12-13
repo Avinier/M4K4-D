@@ -121,6 +121,7 @@ The central record of every decision and change made during the build phase. New
 | [D-134](#d-134) | 2026-12-08 | Nose return springs: MISUMI C-UY3-15 replaces RS PRO 821245 (CH-066) | The RS PRO pack was never bought (Industrybuying about ₹500 + ₹700 shipping, rejected). MISUMI C-UY3-15 fits the same Ø3.3 × 6 pockets and 9/6 mm gaps with no print change, at half the force: 1.18 N pair at rest, 1.76 N at the stop | ACTIVE; 2 ordered from MISUMI India 2026-12-09; force and trip still to bench-test |
 | [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; stub and collar turned 2026-12-12, holes drilled and tapped 2026-12-14; mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
 | [D-136](#d-136) | 2026-12-12 | Fixed pinion half BO-046 is 1.5 mm aluminium (was 2.0); the BO-072 peg is pressed 0.5 mm proud | Builder: no 2 mm sheet to be had; S.S. Wirecut cut the half from the 1.5 mm bought for the caps. The half stays on the sprung half's land (Z 148.6–150.1); the peg's top stays at Z 150.6, so it still runs 1.8 mm into the slot. Printed-gear tooth stress with the D-127 spring stays under D-044's accepted values; key stress 231 MPa worst case (old 0.22 N·m preload) against 240 for 6061-T6 | ACTIVE; CAD and checks done (check_d125 12/12); measure the half on receipt |
+| [D-137](#d-137) | 2026-12-13 | PCB-17 fuse interrupt rating accepted at 8.4 V (CH-103) | Builder accepted the Littelfuse 0466001.NRHF (50 A at 63 V) without a fault-clearing qualification. Worst prospective currents reach about 230 A, beyond the rated test, but an 8.4 V pack cannot sustain an arc (about 12 V needed) and melting takes about 3 mJ. The likeliest fault, adjacent pins at the rear port, is about 43 A, inside the rating. Condition: W02P sleeved apart from W01 where they run together. Reopen at 3S or above | ACTIVE; accepted risk; N5 and fit checks unchanged |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5133,3 +5134,35 @@ Fallback if no milling shop: the builder drills on a good drill press using the 
 **On receipt.** Thickness 1.45–1.55 and flat; then 04-cnc §5 (span over 5 teeth 13.70–13.73, bore on a BO-047, peg hole on a Ø2 dowel). BO-072 is still not ordered.
 
 **Where.** `final/v1/cad/d125_pinion_dbore.py`, `check_d125_pinion_dbore.py`, `export_cnc_fab.py`, `cnc_drawings.py`, `package_cnc.py`; `fab/BO-046_*`, `fab/BO-047_pinion_shaft_drawing.pdf`, `fab/cnc-facts.json`; 04-print/04-cnc (README, RFQ.md, upload/); BOM.csv BO-046, BO-072; 02-body/v1/BOM.md.
+
+## D-137
+
+**2026-12-13 · PCB-17 fuse interrupt rating accepted at 8.4 V (CH-103) · ACTIVE; accepted risk**
+
+**Why.** The [PCB-17 review](04-pcbs/pcb-17-balance-fuse-cards/review.md) left one high finding open: no fault-current bound for the balance taps against the fuse's 50 A interrupt rating. The desk bound (2026-12-06) gives the numbers below. Several credible faults exceed 50 A on the strict, prospective-current basis the rating uses. Builder (2026-12-13): "can't we assume the obvious and move on?"
+
+**Fault-current bound** (`E`, desk calculation). Inputs: Samsung 25R 13.2 mΩ AC / 22 mΩ DC per cell (Samsung 2013 data; 13 mΩ used as worst case); fuse 0.075 Ω cold, 50 A at 63 VAC/VDC, 0.0423 A²s melting I²t (Littelfuse 466 datasheet); AWG24 84 mΩ/m; W02P 110 + W02B 390 mm per tap; contacts and nickel links taken as zero.
+
+| Fault | Prospective (fuse shorted, as rated) | With the fuse's own resistance |
+|---|---|---|
+| Adjacent pins at the rear XHP-3 port | ~43 A | ~17 A |
+| B− to B+ at the port | ~76 A | ~32 A |
+| Tap wires crushed together near the cards | ~140–195 A | ~23–44 A |
+| A fused tap onto W01 + (cell B+, unfused to the 15 A fuse) | ~180–230 A | ~43–76 A |
+
+**Decision.** Keep the 0466001.NRHF and accept operation outside its certified interrupt test, for these reasons:
+- An 8.4 V source cannot sustain a metal-vapour arc (about 12 V minimum). Interruption at 8.4 V is far milder than the 63 V test.
+- Melting energy in the fuse is about I²t × R = 0.0423 × 0.075 ≈ 3 mJ. That is no credible rupture energy.
+- The likeliest fault, adjacent port pins, is inside the rating on the strict basis.
+- AWG24 adiabatic withstand (about 500 A²s) exceeds the fuse's I²t by about four orders of magnitude, so the fuse opens long before the wire or contacts overheat.
+- Littelfuse lists battery packs as an application of the 466 series. Ordinary hobby balance leads are unfused.
+
+No manufacturer statement or clearing test backs this. It is a builder-accepted risk.
+
+**Condition.** Where W02P runs beside W01, sleeve the three taps as a group, separately from W01 (fault 4 above). This is a harness build note; no CAD change.
+
+**Unchanged.** N5 (charger response to an open tap, an adjacent short and a lifted main lead), the received HW-391 pad and height checks, the installed stack height, panel DFM, and "W02P unbuilt until N5 passes" all stand. No live-cell fault tests.
+
+**Reopen** if the pack goes to 3S or more, the fuse part changes, the tap wiring gets shorter or thicker, or a received fuse fails the N5 heating test.
+
+**Where.** 04-pcbs/pcb-17-balance-fuse-cards (README, review.md), 05-harness README (W02P).

@@ -100,7 +100,7 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | ID | From → to / termination | Conductors; E cut | Route and check |
 |---|---|---|---|
 | `W01` | Pack protected +/− → `J-PK` pack half, solder/MF+ | 2×AWG16; 120 | Tub window; 1:+, 2:− |
-| `W02P` | Cell taps B−/mid/B+ → PH female half, its silicone leads joined via the PCB-17 fuse cards | 3×AWG24; 110 each | D-095 pack reserves beside W01. These taps bypass PCB-01's main power path and the 15 A fuse; **do not build** until a cell-end short-protection method, compatible with charger balancing/sensing, is selected and checked |
+| `W02P` | Cell taps B−/mid/B+ → PH female half, its silicone leads joined via the PCB-17 fuse cards | 3×AWG24; 110 each | D-095 pack reserves beside W01; sleeve the three taps as a group, apart from W01 ([D-137](../decisions.md#d-137)). These taps bypass PCB-01's main power path and the 15 A fuse; **do not build** until a cell-end short-protection method, compatible with charger balancing/sensing, is selected and checked |
 | `W02B` | PH male header (wires soldered to its pins) → rear XHP-3, pre-crimp/joined | 3×AWG24; 390 each | D-095 loop, deck hole X52/Y47.4, under left driver/cross rail; meter each cell at port |
 | `W03a` | `J-PK` body half → fuse input | AWG16 +; 110 | Front channel. Negative `W03a−` AWG16 to J-BAT −, E 270 |
 | `W03b` | Fuse output → `J-BAT` chassis half | AWG16 +; 250 | Front X52–82 to rear X−50, supported +Y; old W03d corridor reused |

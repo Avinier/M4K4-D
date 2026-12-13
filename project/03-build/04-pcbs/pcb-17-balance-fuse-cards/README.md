@@ -39,4 +39,6 @@ KiCad (x, y down) to droid CAD: card A X = x − 59.0, Y = 124.0 − y; card B X
 
 ## Review follow-up — 2026-11-21
 
-[Detailed review and hardware checklist](review.md): fresh ERC/DRC zero; strengthened current-board/netlist/export audit 19/19; existing installed-envelope screen 12/12. **Release HOLD** for fault-current/clearing qualification, complete installed stack height, received HW-391 fit, received-part STEP fit, panel DFM and N5. A 1 A-limited N5 source does not demonstrate opening of the selected 1 A fuse.
+[Detailed review and hardware checklist](review.md): fresh ERC/DRC zero; strengthened current-board/netlist/export audit 19/19; existing installed-envelope screen 12/12. **Release HOLD** for complete installed stack height, received HW-391 fit, received-part STEP fit, panel DFM and N5. A 1 A-limited N5 source does not demonstrate opening of the selected 1 A fuse.
+
+**2026-12-13:** the fault-current/clearing item is closed as an accepted risk ([D-137](../../decisions.md#d-137)): the fuse stays; sleeve W02P apart from W01.
