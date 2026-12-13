@@ -1,0 +1,307 @@
+<title>Makad Yaw Stage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: bench view, the 3D stage on the left with its controls, a part index on the right; stacked on phones. */
+:root {
+  --bg: #eef1ed; --panel: #f8faf7; --canvas: #e3e8e2; --fg: #18201c; --muted: #5a665f;
+  --line: #cdd5cd; --accent: #0f8a7e; --accent-soft: #d3ece8;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111613; --panel: #171e1a; --canvas: #0d1210; --fg: #e4ebe6; --muted: #98a69e;
+    --line: #2a352f; --accent: #3cc4b4; --accent-soft: #143430; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111613; --panel: #171e1a; --canvas: #0d1210; --fg: #e4ebe6; --muted: #98a69e;
+  --line: #2a352f; --accent: #3cc4b4; --accent-soft: #143430; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 24px;
+}
+header { display: grid; gap: 4px; margin-bottom: 14px; max-width: 980px; }
+h1 { font-family: var(--font-display); font-size: 1.75rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; max-width: 78ch; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.stage { position: relative; background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; height: min(76vh, 740px); min-height: 440px; overflow: hidden; }
+#view, #labels { position: absolute; inset: 0; }
+#labels { pointer-events: none; }
+.tag { font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 1.2; background: var(--panel); color: var(--fg); border: 1px solid var(--line); padding: 3px 6px; border-radius: 5px; white-space: nowrap; pointer-events: auto; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.tag.dim { opacity: .25; }
+.tag.on { border-color: var(--accent); background: var(--accent-soft); }
+.tag.key { border-color: var(--accent); }
+.controls { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.controls label { display: flex; align-items: center; gap: 8px; }
+.controls input[type=range] { width: 130px; accent-color: var(--accent); }
+.controls output { font-family: var(--font-mono); font-size: 12px; min-width: 3.5em; color: var(--muted); }
+.tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+button { font: inherit; font-size: 13px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, .item:focus-visible, .tag:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.box h2 { font-family: var(--font-display); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.box ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.list { display: flex; flex-direction: column; gap: 6px; max-height: calc(min(76vh, 740px) - 230px); overflow-y: auto; }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; display: grid; gap: 2px; }
+.item.on { border-color: var(--accent); background: var(--accent-soft); }
+.item .head { display: flex; gap: 8px; align-items: center; }
+.item .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid var(--line); }
+.item .name { font-weight: 600; }
+.item .state { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.item .what { color: var(--muted); font-size: .9rem; }
+.note { color: var(--muted); font-size: .85rem; margin-top: 14px; max-width: 95ch; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .stage { height: 70vh; min-height: 420px; }
+  .list { max-height: none; }
+  .controls input[type=range] { width: 100px; }
+}
+</style>
+
+<header>
+  <h1>Makad Yaw Stage</h1>
+  <p class="sub">There is no solid shaft. The head turns on a large ring bearing, and every part that turns has a hole through its middle, lined with a smooth Ø18 mm tube. The wires from PCB-08 rise up through that hole into the head. The view starts cut in half so you can see inside.</p>
+</header>
+
+<div class="wrap">
+  <div class="stage">
+    <div id="view"></div>
+    <div id="labels"></div>
+    <div class="tools">
+      <button id="cut" type="button" aria-pressed="true">Cut in half</button>
+      <button id="all" type="button">Show all</button>
+      <button id="reset" type="button">Reset view</button>
+    </div>
+    <div class="controls">
+      <label for="turn">Turn head <input id="turn" type="range" min="-62" max="62" step="1" value="0"><output id="turnv">0°</output></label>
+      <label for="explode">Pull apart <input id="explode" type="range" min="0" max="100" step="1" value="0"><output id="explodev">0%</output></label>
+    </div>
+  </div>
+  <aside>
+    <div class="box">
+      <h2>How the head turns</h2>
+      <ol>
+        <li>The yaw servo sits below, 37 mm off to the side.</li>
+        <li>It spins a small gear (the pinion) that meshes with a 37-tooth gear on the hub.</li>
+        <li>The hub, rotor, liner and head disc are one turning unit, carried by the bearing's inner ring. Everything else stays still.</li>
+        <li>Hard stops end the travel at ±62°. The wires in the hole twist a little and don't wrap around.</li>
+      </ol>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+</div>
+<p class="note">Geometry is the robot's own CAD (final/v1, droid edits applied, read 2026-12-13): the yaw stage, the body frame cut to a ring around the yaw plate, PCB-08 rev B, and the W47 wires along their CAD route at the straight-ahead pose. Left out: the preload spring and everything above the head disc. The wires don't move with the slider; in the robot they twist slightly in the bore. "Pull apart" spreads the parts along the axis for viewing; the distances are only for display.</p>
+
+<script type="application/json" id="data">__DATA__</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const DATA = JSON.parse(document.getElementById('data').textContent);
+// CAD is Z-up in mm, relative to the yaw axis at the bearing seat. three.js is Y-up.
+const V = (x, y, z) => new THREE.Vector3(x, z, -y);
+
+const GROUPS = [
+  { id: 'wires', name: 'W47 wires', state: 'loose', color: '#c0392b', what: 'Twelve loose wires plus the camera cable\'s inner pairs. They leave PCB-08\'s J8-9 and J8-10 and go up the middle into the head.', explode: 0, turns: false, clip: false, key: true },
+  { id: 'liner', name: 'Liner + bushing', state: 'turns', color: '#14a594', what: 'The hollow centre: a smooth tube with an Ø18 mm bore. The liner sits in the rotor and the bushing in the head disc, with flared ends so the wires don\'t chafe.', explode: 0.95, turns: true, clip: true, key: true },
+  { id: 'disc', name: 'Head disc', state: 'turns', color: '#6f8598', opacity: 0.45, what: 'The head\'s base plate. Three M3 screws fix it to the hub, so the whole head turns with it.', explode: 1.25, turns: true, clip: true },
+  { id: 'hub', name: 'Hub + 37-tooth gear', state: 'turns', color: '#3e4c5a', what: 'BO-045. The turning centre piece. It carries the large gear the servo drives, sits on the bearing\'s inner ring, and is hollow in the middle.', explode: 0.8, turns: true, clip: true },
+  { id: 'rotor', name: 'Rotor', state: 'turns', color: '#b07a3c', what: 'BO-058. Clamps the bearing\'s inner ring up against the hub from below, and carries the stop dog that hits the ±62° stops.', explode: -0.3, turns: true, clip: true },
+  { id: 'bearing', name: 'Bearing 61810-2Z', state: 'inner ring turns', color: '#a9b4bd', what: 'A big thin ball bearing: 50 mm hole, 65 mm outside, 7 mm thick. The large hole is what leaves room for the wires to pass through the middle.', explode: 0.5, turns: false, clip: true, metal: true },
+  { id: 'clamp', name: 'Clamp ring', state: 'fixed', color: '#7f8d99', what: 'BO-049. Holds the bearing\'s outer ring down into the housing with three M2 screws.', explode: 0.62, turns: false, clip: true },
+  { id: 'housing', name: 'Cartridge housing', state: 'fixed', color: '#566674', opacity: 0.85, what: 'BO-057. The fixed cup the bearing sits in, screwed to the body frame with three M3 screws.', explode: 0.35, turns: false, clip: true },
+  { id: 'frame', name: 'Body frame, yaw plate', state: 'fixed', color: '#c8a978', opacity: 0.4, what: 'The printed body frame (oak PETG), shown only as a ring around the yaw opening.', explode: 0, turns: false, clip: true },
+  { id: 'pinion', name: 'Pinion + drive hub', state: 'turns the hub', color: '#d9902f', what: 'The scissor pinion (two halves sprung against each other to remove gear slack), its shaft, and the hub on the servo horn. Same tooth count as the big gear, so 1° of servo = 1° of head.', explode: 0.25, turns: false, clip: false },
+  { id: 'servo', name: 'Yaw servo ST3215-HS', state: 'fixed', color: '#2c3136', what: 'BO-043. The motor. It sits under the frame plate, off to one side, and drives the pinion.', explode: 0, turns: false, clip: false },
+  { id: 'pcb08', name: 'PCB-08 yaw junction', state: 'fixed', color: '#1f6b45', what: 'Where W47 starts: J8-9 (power) and J8-10 (signals). It sits beside the stage, under the frame plate.', explode: 0, turns: false, clip: false },
+];
+const G = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+const PINION_PREFIX = ['YAW_DRIVE_SCISSOR', 'YAW_PINION_SHAFT', 'YAW_DRIVE_HUB', 'D127_'];
+const PINION_AXIS = { x: 0, y: 37 };
+
+// ---------- renderer ----------
+const host = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+host.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', inset: '0' });
+document.getElementById('labels').appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 1, 5000);
+const HOME = { pos: new THREE.Vector3(205, 150, 165), target: new THREE.Vector3(-6, 4, 4) };
+camera.position.copy(HOME.pos);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(HOME.target); controls.enableDamping = true; controls.minDistance = 40; controls.maxDistance = 900;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7f8f86, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(160, 260, 140); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.55); fill.position.set(-200, 60, -120); scene.add(fill);
+
+// Cut plane: keep CAD x <= 0, i.e. the half away from the default camera.
+const cutPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+let cutOn = true;
+
+// ---------- nodes ----------
+const outer = {}, inner = {}, mats = {};
+for (const g of GROUPS) {
+  const o = new THREE.Group(); o.name = g.id; scene.add(o); outer[g.id] = o;
+  const i = new THREE.Group(); o.add(i); inner[g.id] = i;
+  mats[g.id] = [];
+}
+// Pinion parts turn about their own axis: a pivot node inside the pinion group.
+const pinionPivot = new THREE.Group(); pinionPivot.position.copy(V(PINION_AXIS.x, PINION_AXIS.y, 0));
+inner.pinion.add(pinionPivot);
+const pinionHold = new THREE.Group(); pinionHold.position.copy(V(-PINION_AXIS.x, -PINION_AXIS.y, 0));
+pinionPivot.add(pinionHold);
+
+function b64(s, Type) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Type(u.buffer); }
+function makeMat(g, color) {
+  const op = g.opacity ?? 1;
+  const m = new THREE.MeshStandardMaterial({
+    color, roughness: g.metal ? 0.3 : 0.62, metalness: g.metal ? 0.65 : 0.05,
+    transparent: op < 1, opacity: op, side: THREE.DoubleSide,
+    clippingPlanes: g.clip ? [cutPlane] : [], depthWrite: op >= 0.6,
+  });
+  m.userData.base = op; mats[g.id].push(m); return m;
+}
+const partColor = (g, n) => {
+  if (g.id === 'pcb08') {
+    if (/_PCB$|pcb-08-yaw-junction_PCB/.test(n)) return '#1f6b45';
+    if (/MATED_PLUG|KEEPER|housing|=>\[/i.test(n)) return '#55595c';
+    return '#c9b36a';
+  }
+  if (g.id === 'servo' && /SCREW/.test(n)) return '#9aa2a8';
+  if (g.id === 'disc' && /M3x6/.test(n)) return '#b7bfc0';
+  if (g.id === 'hub' && /INSERT/.test(n)) return '#b08a4a';
+  if ((g.id === 'rotor' || g.id === 'housing' || g.id === 'clamp') && /SCREW|INSERT/.test(n)) return '#9aa2a8';
+  return g.color;
+};
+for (const p of DATA.parts) {
+  let gid = p.g;
+  if (PINION_PREFIX.some(s => p.n.startsWith(s))) gid = 'pinion';
+  if (!G[gid]) continue;
+  const g = G[gid];
+  const q = b64(p.p, Int16Array);
+  const pos = new Float32Array(q.length);
+  for (let k = 0; k < q.length; k += 3) { pos[k] = q[k] / 100; pos[k + 1] = q[k + 2] / 100; pos[k + 2] = -q[k + 1] / 100; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(new THREE.BufferAttribute(p.i32 ? b64(p.i, Uint32Array) : b64(p.i, Uint16Array), 1));
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, makeMat(g, partColor(g, p.n)));
+  (gid === 'pinion' ? pinionHold : inner[gid]).add(mesh);
+}
+// Wires: tubes along the CAD route, relative to the axis.
+const [ax, ay, az] = DATA.axis;
+for (const w of DATA.wires) {
+  const pts = w.pts.map(([x, y, z]) => V(x - ax, y - ay, z - az));
+  const clean = pts.filter((p, k) => k === 0 || p.distanceTo(pts[k - 1]) > 0.05);
+  if (clean.length < 2) continue;
+  const curve = new THREE.CatmullRomCurve3(clean, false, 'centripetal', 0.2);
+  const geo = new THREE.TubeGeometry(curve, Math.min(900, clean.length * 10), Math.max(0.35, w.r), 8, false);
+  inner.wires.add(new THREE.Mesh(geo, makeMat(G.wires, w.color)));
+}
+
+// ---------- labels ----------
+const tagEls = {};
+function tag(id, text, at) {
+  const el = document.createElement('div'); el.className = 'tag' + (G[id].key ? ' key' : ''); el.textContent = text; el.tabIndex = 0;
+  el.addEventListener('click', e => { e.stopPropagation(); select(id); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(id); } });
+  const o = new CSS2DObject(el); o.position.copy(V(...at)); outer[id].add(o); (tagEls[id] ||= []).push(el);
+}
+tag('wires', 'W47 wires ↑ into the head', [0, 0, 62]);
+tag('liner', 'Liner + bushing · Ø18 hollow centre', [-6, 0, -12]);
+tag('disc', 'Head disc', [-58, 0, 24]);
+tag('hub', 'Hub + 37-tooth gear', [-22, 0, 15]);
+tag('rotor', 'Rotor', [-22, 0, -11]);
+tag('bearing', 'Bearing 61810 · Ø50 hole', [-33, 0, 5]);
+tag('clamp', 'Clamp ring', [-36, -14, 12]);
+tag('housing', 'Housing', [-43, -10, 2]);
+tag('frame', 'Body frame plate', [-52, -40, -2]);
+tag('pinion', 'Pinion', [-10, 46, 16]);
+tag('servo', 'Yaw servo ST3215-HS', [-26, 38, -36]);
+tag('pcb08', 'PCB-08', [-36, -32, -16]);
+
+// ---------- list + selection ----------
+let current = null;
+const list = document.getElementById('list');
+for (const g of GROUPS) {
+  const it = document.createElement('div'); it.className = 'item'; it.dataset.id = g.id; it.tabIndex = 0; it.setAttribute('role', 'button');
+  it.innerHTML = `<div class="head"><span class="sw" style="background:${g.color}"></span><span class="name">${g.name}</span><span class="state">${g.state}</span></div><div class="what">${g.what}</div>`;
+  it.addEventListener('click', () => select(g.id));
+  it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.id); } });
+  list.appendChild(it);
+}
+function apply() {
+  for (const g of GROUPS) {
+    const on = !current || current === g.id;
+    for (const m of mats[g.id]) {
+      const op = m.userData.base * (on ? 1 : 0.1);
+      m.opacity = op; m.transparent = op < 1; m.depthWrite = op >= 0.6;
+    }
+    (tagEls[g.id] || []).forEach(el => { el.classList.toggle('dim', !on); el.classList.toggle('on', current === g.id); });
+  }
+  document.querySelectorAll('.item').forEach(it => it.classList.toggle('on', it.dataset.id === current));
+}
+function select(id) { current = current === id ? null : id; apply(); }
+document.getElementById('all').addEventListener('click', () => { current = null; apply(); });
+
+// ---------- controls ----------
+const turn = document.getElementById('turn'), turnv = document.getElementById('turnv');
+const explode = document.getElementById('explode'), explodev = document.getElementById('explodev');
+function pose() {
+  const a = THREE.MathUtils.degToRad(Number(turn.value));
+  const e = Number(explode.value) / 100;
+  turnv.textContent = `${turn.value}°`; explodev.textContent = `${explode.value}%`;
+  for (const g of GROUPS) {
+    outer[g.id].position.y = g.explode * e * 90;
+    inner[g.id].rotation.y = g.turns ? a : 0;
+  }
+  pinionPivot.rotation.y = -a;   // 1:1 external mesh: the pinion turns the other way
+}
+turn.addEventListener('input', pose); explode.addEventListener('input', pose); pose();
+const cutBtn = document.getElementById('cut');
+cutBtn.addEventListener('click', () => {
+  cutOn = !cutOn; cutBtn.setAttribute('aria-pressed', String(cutOn));
+  for (const g of GROUPS) for (const m of mats[g.id]) { m.clippingPlanes = g.clip && cutOn ? [cutPlane] : []; m.needsUpdate = true; }
+});
+document.getElementById('reset').addEventListener('click', () => { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.update(); });
+
+// ---------- theme ----------
+function syncTheme() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim() || '#e3e8e2';
+  scene.background = new THREE.Color(v);
+}
+syncTheme();
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme); } catch (e) {}
+new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// ---------- loop ----------
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+  labelRenderer.setSize(w, h); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host); resize();
+(function frame() { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); requestAnimationFrame(frame); })();
+</script>

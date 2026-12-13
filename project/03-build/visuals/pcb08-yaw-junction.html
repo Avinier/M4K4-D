@@ -1,0 +1,408 @@
+<title>PCB-08 Yaw Junction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: bench view — 3D board on the left, a connector index on the right, stacked on phones. */
+:root {
+  --bg: #eef1ed;
+  --panel: #f8faf7;
+  --canvas: #e3e8e2;
+  --fg: #18201c;
+  --muted: #5a665f;
+  --line: #cdd5cd;
+  --accent: #b5652a;
+  --accent-soft: #f1dccb;
+  --chip: #e6ebe5;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111613; --panel: #171e1a; --canvas: #0d1210; --fg: #e4ebe6; --muted: #98a69e;
+    --line: #2a352f; --accent: #e08d4f; --accent-soft: #3a2718; --chip: #212a25; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111613; --panel: #171e1a; --canvas: #0d1210; --fg: #e4ebe6; --muted: #98a69e;
+  --line: #2a352f; --accent: #e08d4f; --accent-soft: #3a2718; --chip: #212a25; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 24px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+h1 { font-family: var(--font-display); font-size: 1.75rem; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; max-width: 70ch; }
+.spec { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+.stage {
+  position: relative; background: var(--canvas); border: 1px solid var(--line); border-radius: 10px;
+  height: min(74vh, 720px); min-height: 420px; overflow: hidden;
+}
+#view { position: absolute; inset: 0; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.tag {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 1.2;
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line);
+  padding: 3px 6px; border-radius: 5px; white-space: nowrap; pointer-events: auto; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12); transition: opacity .15s;
+}
+.tag b { color: var(--accent); font-weight: 500; }
+.tag.dim { opacity: 0.25; }
+.tag.on { border-color: var(--accent); background: var(--accent-soft); }
+.hint {
+  position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px;
+}
+.tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+button {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 10px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible, .item:focus-visible, .tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.flow { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.flow h2, .list h2 { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.flow ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.flow code, .item code { font-family: var(--font-mono); font-size: 0.85em; }
+.list { display: flex; flex-direction: column; gap: 6px; max-height: calc(min(74vh, 720px) - 150px); overflow-y: auto; padding-right: 2px; }
+.item {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer;
+  display: grid; gap: 3px;
+}
+.item.on { border-color: var(--accent); background: var(--accent-soft); }
+.item .head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.item .ref { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+.item .name { font-weight: 600; }
+.item .what { color: var(--muted); font-size: 0.9rem; }
+.pins { display: none; margin: 4px 0 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 12px; gap: 2px; }
+.item.on .pins { display: grid; }
+.pins li { display: flex; gap: 8px; align-items: center; }
+.sw { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid var(--line); }
+.note { color: var(--muted); font-size: 0.85rem; margin-top: 14px; max-width: 90ch; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .stage { height: 62vh; min-height: 360px; }
+  .list { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
+</style>
+
+<header>
+  <h1>PCB-08 Yaw Junction</h1>
+  <p class="sub">The fixed junction in the body where the body's cables meet W47, the bundle that rises through the hollow centre of the yaw stage to the head. Pick a connector to see its wires and pin map.</p>
+  <span class="spec">rev B · 34 × 25 × 1.6 mm · 4 layers · all parts on top</span>
+</header>
+
+<div class="wrap">
+  <div class="stage">
+    <div id="view"></div>
+    <div id="labels"></div>
+    <div class="tools">
+      <button id="all" type="button">Show all</button>
+      <button id="cables" type="button" aria-pressed="true">Hide cables</button>
+      <button id="reset" type="button">Reset view</button>
+    </div>
+    <div class="hint">Drag to turn · scroll or pinch to zoom · right-drag to pan</div>
+  </div>
+  <aside>
+    <div class="flow">
+      <h2>Three paths through the board</h2>
+      <ol>
+        <li><b>Power:</b> J1 <code>J8-1</code> in → J3 <code>J8-9</code> out, up W47 to the head.</li>
+        <li><b>Data:</b> J2 <code>J8-4</code> in → J4 <code>J8-10</code> out, up W47 to the head.</li>
+        <li><b>Yaw servo:</b> J6 pads in (11.1 V) → J5 <code>J8-8</code> out, to the yaw servo.</li>
+      </ol>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+</div>
+<p class="note">The board, connector bodies and positions are to scale, from the rev B KiCad model. The cable routes, the yaw-bore position and which wire sits in which hole are drawn for clarity, not measured. Wire colours show what each wire does (red is +, dark is ground), not the real insulation colour. When wiring, go by the contact numbers moulded on each housing, never by left-to-right order in a picture.</p>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// Board-local mm: u along the board's 34 mm side, v along the 25 mm side, z up from the board's underside.
+const P = (u, v, z) => new THREE.Vector3(u - 17, z, 12.5 - v);
+const BOARD_T = 1.6;
+
+const C = {
+  pwr: 0xd23d2a, gnd: 0x2e3431, txp: 0x2f7fd6, txn: 0x8cc4f5, c2p: 0x8a52c9, c2n: 0xc6a6ec,
+  data: 0xe8b520, sgnd: 0x7d8a83, iso: 0xbfc6c1
+};
+const css = c => '#' + c.toString(16).padStart(6, '0');
+
+// ---------- groups (one per legend item) ----------
+const groups = [
+  { id: 'J1', ref: 'J1 · J8-1', name: 'Power in', what: 'W13 (6.3 V head-servo rail, from the M2 S18V20ALV) and W14 (two 5 V rails, C2 and display, from M5). Molex Micro-Fit 3.0 2×3, right-angle, mouth facing −X.',
+    pins: [['1', '+6V3_HEAD_PR', C.pwr], ['2', '+5V_C2', C.pwr], ['3', '+5V_DISPLAY', C.pwr], ['4', 'GND_HEAD', C.gnd], ['5', 'GND_C2', C.gnd], ['6', 'GND_DISPLAY', C.gnd]] },
+  { id: 'J3', ref: 'J3 · J8-9', name: 'Power out → head', what: 'W47 power: same six rails, same pin numbers as J1. AWG22 servo pair to the servo hub; AWG26 pairs to PCB-12 (C2) and the display.',
+    pins: [['1', '+6V3_HEAD_PR', C.pwr], ['2', '+5V_C2', C.pwr], ['3', '+5V_DISPLAY', C.pwr], ['4', 'GND_HEAD', C.gnd], ['5', 'GND_C2', C.gnd], ['6', 'GND_DISPLAY', C.gnd]] },
+  { id: 'J2', ref: 'J2 · J8-4', name: 'Data in', what: 'W24 from PCB-09 J9-1 (the C0 link adapter): two RS-422 pairs, the fast, noise-resistant serial links to the head. JST GH 6-pin, plug from above.',
+    pins: [['1', 'LINK_GND', C.sgnd], ['2', 'C0TX+', C.txp], ['3', 'C0TX−', C.txn], ['4', 'C2TX−', C.c2n], ['5', 'C2TX+', C.c2p], ['6', 'isolated (unused)', C.iso]] },
+  { id: 'J4', ref: 'J4 · J8-10', name: 'Data out → head', what: 'W47 signals: the same RS-422 pairs plus the servo-bus data wire, up to PCB-12 J1 and the servo hub. JST GH 6-pin, plug from above.',
+    pins: [['1', 'GND_SIG', C.sgnd], ['2', 'C0TX+', C.txp], ['3', 'C0TX−', C.txn], ['4', 'C2TX−', C.c2n], ['5', 'C2TX+', C.c2p], ['6', 'SERVO_DATA', C.data]] },
+  { id: 'J5', ref: 'J5 · J8-8', name: 'Yaw servo', what: 'W15, the ST3215-HS yaw servo\'s own 3-wire lead (5264-style plug). Check the plug type and wire order against these pins when the servo arrives.',
+    pins: [['1', 'GND_SIG', C.gnd], ['2', '+11V1_YAW', C.pwr], ['3', 'SERVO_DATA', C.data]] },
+  { id: 'J6', ref: 'J6', name: 'Yaw power in', what: 'W17: 2 × AWG20 soldered into these pads, 11.1 V from the M3 U3V70A step-up. A cable tie through the slot beside them takes the pull off the joints.',
+    pins: [['1', '+11V1_YAW', C.pwr], ['2', 'GND_SIG', C.gnd]] },
+  { id: 'R1', ref: 'R1', name: '100 Ω ground link', what: 'Joins LINK_GND (W24\'s ground) to GND_SIG through 100 Ω. It limits stray current between the two grounds without cutting them apart. Panasonic ERJP06J101V, 0805.',
+    pins: [] },
+  { id: 'BORE', ref: 'W47', name: 'Up the yaw bore', what: 'J3 and J4\'s wires join here as one loose bundle and rise through the Ø18 mm hole in the middle of the yaw stage to the head. The camera cable runs beside them but bypasses this board.',
+    pins: [] },
+];
+const byId = Object.fromEntries(groups.map(g => [g.id, g]));
+
+// ---------- scene ----------
+const host = document.getElementById('view');
+const labelHost = document.getElementById('labels');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+host.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.style.position = 'absolute';
+labelRenderer.domElement.style.inset = '0';
+labelHost.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 2000);
+const HOME = { pos: new THREE.Vector3(-58, 92, 118), target: new THREE.Vector3(8, 18, -6) };
+camera.position.copy(HOME.pos);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(HOME.target);
+controls.enableDamping = true;
+controls.minDistance = 25; controls.maxDistance = 420;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a90, 1.15));
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-60, 140, 90); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(90, 40, -80); scene.add(fill);
+
+const grid = new THREE.GridHelper(200, 40, 0x000000, 0x000000);
+grid.position.y = -0.01; grid.material.transparent = true; grid.material.opacity = 0.07; scene.add(grid);
+
+const meshesByGroup = {}; // id -> [materials]
+function track(id, mat) { (meshesByGroup[id] ||= []).push(mat); return mat; }
+function mat(color, id, opts = {}) {
+  const m = new THREE.MeshStandardMaterial({ color, roughness: opts.rough ?? 0.6, metalness: opts.metal ?? 0.05, transparent: true, opacity: opts.opacity ?? 1 });
+  m.userData.baseOpacity = opts.opacity ?? 1;
+  return id ? track(id, m) : m;
+}
+function box(u0, u1, v0, v1, z0, z1, color, id, opts) {
+  const g = new THREE.BoxGeometry(u1 - u0, z1 - z0, v1 - v0);
+  const m = new THREE.Mesh(g, mat(color, id, opts));
+  m.position.copy(P((u0 + u1) / 2, (v0 + v1) / 2, (z0 + z1) / 2));
+  scene.add(m); return m;
+}
+function cyl(u, v, z0, z1, r, color, id, opts) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, z1 - z0, 28), mat(color, id, opts));
+  m.position.copy(P(u, v, (z0 + z1) / 2)); scene.add(m); return m;
+}
+
+// Board: green solder mask, ENIG pads (gold), board edges.
+const board = box(0, 34, 0, 25, 0, BOARD_T, 0x1f6b45, null, { rough: 0.45 });
+const edges = new THREE.LineSegments(new THREE.EdgesGeometry(board.geometry), new THREE.LineBasicMaterial({ color: 0x0c2a1b }));
+edges.position.copy(board.position); scene.add(edges);
+// tie slot (dark) and test pads
+box(20.3, 23.8, 1.5, 3.0, BOARD_T, BOARD_T + 0.02, 0x0b1a12, 'J6');
+[[32, 22], [32, 1.2]].forEach(([u, v]) => cyl(u, v, BOARD_T, BOARD_T + 0.05, 0.75, 0xd4b25a, null, { metal: 0.7, rough: 0.3 }));
+
+// ---------- connector bodies (bounding boxes from the rev B STEP) ----------
+const HOUSING = 0x3b3f3d, GHWHITE = 0xe9e6dc, SPOX = 0xf2efe6;
+// J1 Micro-Fit RA, mouth at u = -2.4 (overhangs the -X edge)
+box(-2.42, 11.25, 4.17, 16.83, BOARD_T, 9.02, HOUSING, 'J1', { rough: 0.7 });
+// J3 Micro-Fit RA, mouth at u = 36.4 (overhangs the +X edge)
+box(22.75, 36.42, 3.67, 16.33, BOARD_T, 9.02, HOUSING, 'J3', { rough: 0.7 });
+// J2, J4 GH vertical; J5 SPOX vertical; R1 0805
+box(12.33, 23.08, 18.72, 23.68, BOARD_T, 5.82, GHWHITE, 'J2');
+box(13.52, 18.48, 5.62, 16.38, BOARD_T, 5.82, GHWHITE, 'J4');
+box(1.05, 10.95, 19.69, 25.6, BOARD_T, 7.52, SPOX, 'J5');
+box(25, 27, 21.4, 22.6, BOARD_T, 2.06, 0x1a1a1a, 'R1');
+box(25, 25.4, 21.4, 22.6, BOARD_T, 2.1, 0xcfd3d6, 'R1', { metal: 0.6 });
+box(26.6, 27, 21.4, 22.6, BOARD_T, 2.1, 0xcfd3d6, 'R1', { metal: 0.6 });
+// J6 wire pads
+[[13.5, 2], [18.1, 2]].forEach(([u, v]) => cyl(u, v, BOARD_T, BOARD_T + 0.06, 1.05, 0xd4b25a, 'J6', { metal: 0.7, rough: 0.3 }));
+
+// ---------- mated plugs (illustrative) ----------
+const PLUG = 0x4a4f4c;
+const cableParts = [];
+function plug(...a) { const m = box(...a); cableParts.push(m); return m; }
+plug(-13.5, -2.42, 4.6, 16.4, BOARD_T + 0.2, 8.8, PLUG, 'J1', { rough: 0.8 });
+plug(36.42, 47.5, 4.1, 15.9, BOARD_T + 0.2, 8.8, PLUG, 'J3', { rough: 0.8 });
+plug(12.8, 22.6, 19.2, 23.2, 5.82, 9.8, 0xf4f1e8, 'J2');
+plug(14.0, 18.0, 6.1, 15.9, 5.82, 9.8, 0xf4f1e8, 'J4');
+plug(1.5, 10.5, 20.1, 25.2, 7.52, 13.5, 0xf6f3ea, 'J5');
+const bore = cyl(64, 10, 48, 118, 9, 0x9aa7a0, 'BORE', { opacity: 0.22, rough: 0.2 });
+cableParts.push(bore);
+const boreRim = new THREE.Mesh(new THREE.TorusGeometry(9, 0.5, 10, 48), mat(0x9aa7a0, 'BORE', { opacity: 0.6 }));
+boreRim.rotation.x = Math.PI / 2; boreRim.position.copy(P(64, 10, 48)); scene.add(boreRim); cableParts.push(boreRim);
+
+// ---------- wires ----------
+function wire(points, color, r, id) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => P(...p)), false, 'centripetal');
+  const geo = new THREE.TubeGeometry(curve, Math.max(40, points.length * 24), r, 10, false);
+  const m = new THREE.Mesh(geo, mat(color, id, { rough: 0.55 }));
+  scene.add(m); cableParts.push(m); return m;
+}
+const AWG = { 20: 0.6, 22: 0.52, 26: 0.4, 28: 0.34 };
+
+// J1 in: six wires leave the plug's back toward -X, then drop to the tub plate below.
+const j1cols = [7.5, 10.5, 13.5], rows = [3.6, 6.8];
+const j1w = [ // [col, row, color, awg]
+  [0, 0, C.pwr, 20], [0, 1, C.gnd, 20],           // W13 pair
+  [1, 0, C.pwr, 22], [1, 1, C.gnd, 22],           // W14 C2 pair
+  [2, 0, C.pwr, 22], [2, 1, C.gnd, 22],           // W14 display pair
+];
+j1w.forEach(([c, r, col, g], i) => {
+  const v = j1cols[c], z = rows[r];
+  wire([[-13.5, v, z], [-22, v, z], [-30, v + 1, z - 6], [-34, v + 2, z - 22], [-35, v + 2, z - 40]], col, AWG[g], 'J1');
+});
+
+// J3 out: six wires leave toward +X, then rise into the yaw bore.
+const j3cols = [7, 10, 13];
+const j3w = [[0, 0, C.pwr, 22], [0, 1, C.gnd, 22], [1, 0, C.pwr, 26], [1, 1, C.gnd, 26], [2, 0, C.pwr, 26], [2, 1, C.gnd, 26]];
+j3w.forEach(([c, r, col, g], i) => {
+  const v = j3cols[c], z = rows[r];
+  const du = (c - 1) * 1.6, dv = (r - 0.5) * 1.6;
+  wire([[47.5, v, z], [54, v, z + 1], [61 + du, 10 + dv, z + 14], [64 + du * 0.6, 10 + dv * 0.6, 40], [64 + du * 0.6, 10 + dv * 0.6, 120]], col, AWG[g], 'J3');
+});
+
+// J4 out: six thin wires up from the GH plug, over to the bore.
+const j4cols = [C.sgnd, C.txp, C.txn, C.c2n, C.c2p, C.data];
+j4cols.forEach((col, i) => {
+  const v = 6.9 + i * 1.25 + 1.4;
+  const a = (i / 6) * Math.PI * 2;
+  wire([[16, v, 9.8], [16, v, 20], [30, 10 + (v - 11) * 0.6, 34], [52, 10 + Math.sin(a) * 2, 44], [62 + Math.cos(a) * 3, 10 + Math.sin(a) * 3, 56], [62 + Math.cos(a) * 3, 10 + Math.sin(a) * 3, 120]], col, AWG[28], 'J4');
+});
+
+// J2 in: W24 comes from PCB-09 behind the board (+v).
+const j2cols = [C.sgnd, C.txp, C.txn, C.c2n, C.c2p, C.iso];
+j2cols.forEach((col, i) => {
+  const u = 14.2 + i * 1.25;
+  wire([[u, 21.2, 9.8], [u, 21.2, 17], [u + 2, 32, 22], [u + 8, 52, 20], [u + 12, 72, 18]], col, AWG[28], 'J2');
+});
+
+// J5 out: W15 to the yaw servo, off behind-left.
+[[C.gnd, 3.5], [C.pwr, 6], [C.data, 8.5]].forEach(([col, u]) => {
+  wire([[u, 22.6, 13.5], [u, 22.6, 22], [u - 6, 36, 26], [u - 20, 52, 24], [u - 34, 64, 22]], col, AWG[22], 'J5');
+});
+
+// J6 in: W17 pair soldered from above, dressed toward the tie slot, then away to the tub plate.
+[[C.pwr, 13.5, 0.6], [C.gnd, 18.1, -0.6]].forEach(([col, u, dv]) => {
+  wire([[u, 2, BOARD_T], [u, 2, 4.2], [u + 2, 2 + dv * 0.5, 5.2], [22.05, 2.25 + dv * 0.8, 4.6], [28, 1 + dv, 4.2], [36, -8 + dv, 2], [44, -22 + dv, -14], [46, -26 + dv, -38]], col, AWG[20], 'J6');
+});
+// cable tie through the slot
+const tie = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.35, 8, 28), mat(0xf0f0ea, 'J6'));
+tie.position.copy(P(22.05, 2.25, 2.8)); tie.rotation.y = Math.PI / 2; scene.add(tie); cableParts.push(tie);
+
+// ---------- labels ----------
+const tags = {};
+function tag(id, html, at) {
+  const el = document.createElement('div');
+  el.className = 'tag'; el.innerHTML = html; el.tabIndex = 0;
+  el.addEventListener('click', e => { e.stopPropagation(); select(id); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(id); } });
+  const o = new CSS2DObject(el); o.position.copy(P(...at)); scene.add(o);
+  (tags[id] ||= []).push(el); return o;
+}
+tag('J1', '<b>J1</b> J8-1 · power in', [4, 10.5, 13]);
+tag('J3', '<b>J3</b> J8-9 · power out', [30, 10, 13]);
+tag('J2', '<b>J2</b> J8-4 · data in', [17.7, 21.2, 13.5]);
+tag('J4', '<b>J4</b> J8-10 · data out', [16, 11, 14.5]);
+tag('J5', '<b>J5</b> J8-8 · yaw servo', [6, 22.6, 17]);
+tag('J6', '<b>J6</b> W17 · 11.1 V in', [15.8, 0.5, 8.5]);
+tag('R1', '<b>R1</b> 100 Ω', [26, 22, 5.5]);
+const cableTags = [
+  tag('J1', 'W13 + W14 · from M2 &amp; M5', [-35, 12, -38]),
+  tag('J3', 'W47 power ↑ head', [70, 2, 92]),
+  tag('J4', 'W47 signals ↑ head', [52, 18, 100]),
+  tag('BORE', '<b>W47</b> yaw bore Ø18 → head', [64, 10, 124]),
+  tag('J2', 'W24 · from PCB-09', [30, 72, 22]),
+  tag('J5', 'W15 · to ST3215-HS', [-30, 64, 26]),
+  tag('J6', 'W17 · from M3 step-up', [46, -26, -42]),
+];
+
+// ---------- selection ----------
+let current = null;
+function applySel() {
+  for (const [id, mats] of Object.entries(meshesByGroup)) {
+    const on = !current || current === id || (current === 'BORE' && (id === 'J3' || id === 'J4'));
+    mats.forEach(m => { m.opacity = m.userData.baseOpacity * (on ? 1 : 0.12); m.depthWrite = on; });
+  }
+  for (const [id, els] of Object.entries(tags)) {
+    const on = !current || current === id || (current === 'BORE' && (id === 'J3' || id === 'J4'));
+    els.forEach(el => { el.classList.toggle('dim', !on); el.classList.toggle('on', !!current && current === id); });
+  }
+  document.querySelectorAll('.item').forEach(it => {
+    it.classList.toggle('on', it.dataset.id === current);
+    it.setAttribute('aria-expanded', it.dataset.id === current ? 'true' : 'false');
+  });
+}
+function select(id) { current = current === id ? null : id; applySel(); }
+document.getElementById('all').addEventListener('click', () => { current = null; applySel(); });
+
+const list = document.getElementById('list');
+groups.forEach(g => {
+  const it = document.createElement('div');
+  it.className = 'item'; it.dataset.id = g.id; it.tabIndex = 0; it.setAttribute('role', 'button'); it.setAttribute('aria-expanded', 'false');
+  it.innerHTML = `<div class="head"><span class="ref">${g.ref}</span><span class="name">${g.name}</span></div>
+    <div class="what">${g.what}</div>
+    ${g.pins.length ? `<ul class="pins">${g.pins.map(([n, net, c]) => `<li><span class="sw" style="background:${css(c)}"></span>pin ${n} · ${net}</li>`).join('')}</ul>` : ''}`;
+  it.addEventListener('click', () => select(g.id));
+  it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.id); } });
+  list.appendChild(it);
+});
+
+let cablesOn = true;
+const cablesBtn = document.getElementById('cables');
+cablesBtn.addEventListener('click', () => {
+  cablesOn = !cablesOn;
+  cableParts.forEach(m => m.visible = cablesOn);
+  cableTags.forEach(t => t.visible = cablesOn);
+  cablesBtn.textContent = cablesOn ? 'Hide cables' : 'Show cables';
+  cablesBtn.setAttribute('aria-pressed', String(cablesOn));
+});
+document.getElementById('reset').addEventListener('click', () => {
+  camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.update();
+});
+
+// ---------- theme-aware background ----------
+function syncTheme() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim() || '#e3e8e2';
+  scene.background = new THREE.Color(v);
+  const dark = new THREE.Color(v).getHSL({}).l < 0.4;
+  grid.material.color.set(dark ? 0xffffff : 0x000000);
+  grid.material.opacity = dark ? 0.06 : 0.07;
+}
+syncTheme();
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme); } catch (e) {}
+new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// ---------- render loop ----------
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false);
+  renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+  labelRenderer.setSize(w, h);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+function frame() { controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); requestAnimationFrame(frame); }
+frame();
+</script>
