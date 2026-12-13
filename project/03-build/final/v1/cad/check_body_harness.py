@@ -58,7 +58,7 @@ def turn_deg(a, b, c):
 
 
 def main():
-    entry, _, leaves = C.droid_tree()
+    entry, _, leaves = C.droid_tree(revb_pcb09=True)
     ends = resolve(leaves)
     r = C.Report("check_body_harness")
     paths = H.paths(entry, ends)

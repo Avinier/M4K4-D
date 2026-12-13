@@ -17,7 +17,7 @@ def as_bb(b):  # (x0,x1,y0,y1,z0,z1) -> (x0,y0,z0,x1,y1,z1)
 
 
 def main():
-    entry, _, leaves = C.droid_tree()
+    entry, _, leaves = C.droid_tree(revb_pcb09=True)
     ends = resolve(leaves)
     r = C.Report("check_d109_routes")
     # labels a box may touch: the endpoints of every chain that uses it

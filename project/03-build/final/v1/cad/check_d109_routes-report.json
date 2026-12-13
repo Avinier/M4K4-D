@@ -1,7 +1,7 @@
 {
  "script": "check_d109_routes",
- "passed": 98,
- "total": 100,
+ "passed": 99,
+ "total": 101,
  "rows": [
   {
    "check": "box T1_JBAT_AFT clear",
@@ -270,6 +270,12 @@
   },
   {
    "check": "box T4_W41_B clear",
+   "ok": true,
+   "hits": [],
+   "where": []
+  },
+  {
+   "check": "box T4_W41_TO_J9_4 clear",
    "ok": true,
    "hits": [],
    "where": []

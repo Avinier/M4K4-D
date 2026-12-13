@@ -454,3 +454,8 @@ Connector names, 3V3/5V/GND and board identification are printed. TP1/TP2 have t
 **R13 procurement rating:** choose a 100 Ω 0603 rated at least 0.25 W, with ≥0.14 W allowed after temperature derating at the measured enclosure temperature. A sustained ground short dissipates 3.3²/100 = 0.109 W (up to 0.137 W at 3.6 V and −5% resistance); an ordinary 0.1 W 0603 is insufficient for that fault. The grouped R5/R13 BOM line may use this higher-rated part for both. Confirm the actual MPN/rating at procurement.
 
 **P4.5 closeout (2026-11-21):** two unconstrained HEAD_TX bay segments widened from 0.16 to 0.2 mm. A production-rule trial widening the tight BASE_TX/BASE_RX band produced clearance errors; the 0.32 mm-pitch base/audio bands and the tight SCL escape retain 0.16 mm. Current board remains 227 segments / 46 vias. Hardware-I²C remapping is deliberately not selected; firmware/overlay qualification of the existing GPIO16/26 bus remains B07 in the [acceptance record](../fable5p2-hardware-acceptance.md).
+
+## Harness ends — 2026-12-13
+
+The D-109 cable model ended W24, W25, W26 and W41 at the rev A placeholder plugs, 3–12 mm from the rev B plugs. They now end at the rev B mated plugs, and the harness checks see the rev B board ([D-139](../../decisions.md#d-139)). No change to this board. Cut lengths: W24 141, W25 213, W41 80, W26 58 mm.
+

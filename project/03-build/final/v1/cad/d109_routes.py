@@ -36,8 +36,8 @@ ROUTES = {
     "T3_TO_PCB08_J6": (-45.0, -3.5, -45.4, -42.9, 115.0, 117.5),
     "T3_J6_PAD_DROP": (-8.5, -3.5, -45.4, -42.9, 113.6, 117.5),
     # T4 compute: W24, W25, W41, J6 lead
-    "T4_W24_UP": (33.0, 40.0, 36.5, 42.2, 112.3, 117.5),
-    "T4_W24_MINUS_Y": (27.5, 35.5, -11.5, 42.2, 112.5, 117.5),       # between the yaw servo (X 26.1) and J9-4 (X 37); over the Pi
+    "T4_W24_UP": (33.0, 40.0, 36.5, 42.2, 112.5, 117.5),              # 2026-12-13: over the rev B J9-1 header (top Z 112.34)
+    "T4_W24_MINUS_Y": (27.5, 35.5, -11.5, 42.2, 112.5, 117.5),       # between the yaw servo (X 26.1) and the rev B J9-1 header; over the Pi
     "T4_W24_ACROSS_X": (-8.7, 35.5, -11.5, -6.0, 112.5, 116.0),      # +Y of the D-107 camera mount (Y -12); under the HDMI pairs (Z 116.6)
     "T4_W24_TO_J8_4": (-8.7, 0.0, -22.7, -6.0, 114.0, 122.6),
     "T4_W25_J10_2_UP": (-3.4, 5.4, -52.6, -49.4, 88.5, 98.5),
@@ -45,15 +45,16 @@ ROUTES = {
     "T4_W25_RISE": (53.0, 57.0, -52.6, -49.5, 95.3, 121.0),          # outboard of the Pi camera FPC (Y -48),
     "T4_W25_TO_FRONT": (53.0, 65.0, -52.6, -49.5, 118.5, 121.0),
     "T45_FRONT_RIGHT_CORRIDOR": (61.5, 65.0, -50.0, 41.0, 117.0, 125.0),  # +X of the B0091 HDMI parts, over its board
-    "T4_W25_TO_J9_2": (52.0, 65.0, 24.0, 30.0, 115.45, 121.0),
+    "T4_W25_TO_J9_2": (55.0, 65.0, 30.0, 38.0, 115.6, 121.0),         # 2026-12-13: rev B J9-2 plug (X 55.4-64.2, Y 33.6-37.8, top Z 115.49)
     "T4_W41_A": (32.5, 39.0, 58.9, 68.9, 118.0, 124.0),
     "T4_W41_B": (33.0, 39.0, 28.0, 58.9, 118.0, 124.0),
+    "T4_W41_TO_J9_4": (38.0, 51.5, 32.5, 37.5, 115.6, 121.0),        # 2026-12-13: rev B J9-4 plug (X 47.1-50.9, Y 32.9-37.1)
     "T4_J6_RISE": (70.5, 73.5, 29.5, 32.5, 115.5, 119.5),
     "T4_J6_SHIFT": (70.5, 73.5, 18.5, 32.5, 116.0, 119.5),
     "T4_J6_AFT": (-44.0, 73.5, 18.5, 21.5, 116.0, 119.5),
     "T4_J6_DROP": (-44.0, -38.0, 18.5, 24.0, 101.0, 119.5),
     # T5 audio: W26, W27 x4, W28, W12
-    "T5_W26_UP": (54.0, 58.0, 30.5, 35.5, 115.45, 125.5),
+    "T5_W26_UP": (54.0, 59.0, 25.5, 35.5, 115.6, 125.5),              # 2026-12-13: rev B J9-3 plug (Y 25.6-29.8); over J9-2
     "T5_W26_OVER": (54.0, 64.8, 30.5, 50.0, 122.5, 125.5),
     # W27 free tails (F2 fix): the leads are dressed on the shell skin (study_d109_mic_leads.py)
     # to exits in the open front; only these tails move relative to the shell. Each box admits
@@ -113,7 +114,7 @@ CHAINS = {
     "W24": ("J9_1", ["T4_W24_UP", "T4_W24_MINUS_Y", "T4_W24_ACROSS_X", "T4_W24_TO_J8_4"], "J8_4"),
     "W25": ("J10_2", ["T4_W25_J10_2_UP", "T4_W25_CHANNEL", "T4_W25_RISE", "T4_W25_TO_FRONT",
                       "T45_FRONT_RIGHT_CORRIDOR", "T4_W25_TO_J9_2"], "J9_2"),
-    "W41": ("FAN", ["T4_W41_A", "T4_W41_B"], "J9_4"),
+    "W41": ("FAN", ["T4_W41_A", "T4_W41_B", "T4_W41_TO_J9_4"], "J9_4"),
     "J6 lead": (None, ["T4_J6_RISE", "T4_J6_SHIFT", "T4_J6_AFT", "T4_J6_DROP"], "REAR_BREAK"),
     "W44": ("REAR_BREAK", ["T6_BREAK_TO_M6"], "M6"),
     "W40 sense": ("REAR_BREAK", ["T6_BREAK_FWD", "T6_PASS_KEEPOUT", "T6_TO_BUFFER"], "BUTTON_BUFFER"),

@@ -210,7 +210,7 @@
   {
    "check": "W25 no reversal",
    "ok": true,
-   "worst_turn_deg": 92.5
+   "worst_turn_deg": 90.2
   },
   {
    "check": "W41 vs assembly",
@@ -221,7 +221,7 @@
   {
    "check": "W41 no reversal",
    "ok": true,
-   "worst_turn_deg": 63.8
+   "worst_turn_deg": 83.2
   },
   {
    "check": "J6 lead vs assembly",
@@ -289,7 +289,7 @@
   {
    "check": "W26 no reversal",
    "ok": true,
-   "worst_turn_deg": 91.2
+   "worst_turn_deg": 66.5
   },
   {
    "check": "W27 FL vs assembly",

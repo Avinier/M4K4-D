@@ -4,7 +4,7 @@
   "chassis": 4783,
   "head W47": 3999,
   "head fan-out": 93,
-  "body": 4016
+  "body": 4018
  },
  "rows": [
   {
@@ -570,25 +570,25 @@
   {
    "harness": "body",
    "label": "W24_J9_1_TO_J8_4_GH6_CABLE",
-   "cad_mm": 112.6,
-   "allowance_mm": 30.4,
-   "cut_mm_E": 143,
+   "cad_mm": 110.9,
+   "allowance_mm": 30.1,
+   "cut_mm_E": 141,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W25_J10_2_TO_J9_2_GH6_CABLE",
-   "cad_mm": 181.8,
-   "allowance_mm": 30.2,
-   "cut_mm_E": 212,
+   "cad_mm": 182.6,
+   "allowance_mm": 30.4,
+   "cut_mm_E": 213,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W41_FAN_TO_J9_4_GH2_CABLE",
-   "cad_mm": 48.1,
-   "allowance_mm": 29.9,
-   "cut_mm_E": 78,
+   "cad_mm": 50.2,
+   "allowance_mm": 29.8,
+   "cut_mm_E": 80,
    "partial": false
   },
   {
@@ -634,9 +634,9 @@
   {
    "harness": "body",
    "label": "W26_J9_3_TO_HUB_GH10_CABLE",
-   "cad_mm": 26.8,
-   "allowance_mm": 30.2,
-   "cut_mm_E": 57,
+   "cad_mm": 28.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 58,
    "partial": false
   },
   {

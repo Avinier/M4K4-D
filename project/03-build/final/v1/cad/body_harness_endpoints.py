@@ -38,11 +38,12 @@ ENDPOINTS = {
     "PI_USBC": (r"PI5_POWER_USBC_RIGHT_ANGLE_PLUG_RESERVE", (0, 0, -1), "W10"),
     "J10_1": (r"C3_J10_1_MICROFIT3_2P_MATED_PLUG|C3_CARRIER_EDGE_CONNECTOR_J101_RESERVE", (1, 0, 0), "W11"),   # the "J101" box is J10-1's own plug/lead reserve (C3_POWER_PLUG_RESERVE)
     "J10_2": (r"\w*J10_2\w*MATED_PLUG\w*", (0, 0, 1), "W25"),
-    # compute
-    "J9_1": (r"C0_\w*J9_1\w*", (0, 1, 0), "W24"),   # SM06B side-entry: the mated plug and its lead face +Y (2026-11-17)
-    "J9_2": (r"C0_\w*J9_2\w*", (0, 0, 1), "W25"),
-    "J9_3": (r"C0_\w*J9_3\w*", (0, 0, 1), "W26"),
-    "J9_4": (r"C0_LINK_ADAPTER_J94_FAN_XH2_PLUG_RESERVE", (0, 0, 1), "W41"),
+    # compute: PCB-09 rev B mated plugs (pcb_integration), swapped into the tree by
+    # droid_tree(revb_pcb09=True). Until 2026-12-13 these matched the rev A placeholders.
+    "J9_1": (r"C0_J9_1_GHR06_MATED_PLUG", (0, 1, 0), "W24"),   # SM06B side-entry: the mated plug and its lead face +Y (2026-11-17)
+    "J9_2": (r"C0_J9_2_GHR06_MATED_PLUG", (0, 0, 1), "W25"),
+    "J9_3": (r"C0_J9_3_GHR10_MATED_PLUG", (0, 0, 1), "W26"),
+    "J9_4": (r"C0_J9_4_GHR02_MATED_PLUG", (0, 0, 1), "W41"),
     "FAN": (r"ENCLOSURE_FAN_3010\w*", (1, 0, 0), "W41"),
     # audio
     "HUB_MIC_HEADERS": (r"D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE", (-1, 0, 0), "W27"),

@@ -9,6 +9,7 @@ is BRepExtrema distance, never on vendor leaves.
 
 import importlib.util
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -146,13 +147,31 @@ def _swap_pcb08_revb(tree, entry, body):
     return Compound(children=[tree, Compound(label="PCB-08 yaw junction rev B", children=[board, *plugs])])
 
 
-def droid_tree(entry=None, with_modules=True, revb_pcb08=True):
-    """(entry, tree, leaves) for the chassis + body trees with all droid edits and the bought modules."""
+def _swap_pcb09_revb(tree, entry, body):
+    """2026-12-13: the body tree still carries PCB-09's rev A placeholders (headers, plugs, SOICs,
+    socket and the J9-4 plug reserve), lifted but not moved to the rev B places. The full build
+    swaps in rev B through pcb_integration; the harness checks do the same so the cables end at
+    the real plugs. Standoffs and screws are kept: the full build keeps them too."""
+    import pcb_integration as P
+    stale = re.compile(entry.PCB09_MOVED + r"|C0_LINK_ADAPTER_J94_FAN_XH2_PLUG_RESERVE")
+    tree = _drop(tree, lambda lab: bool(stale.fullmatch(lab)))
+    board = [P.installed_board(9, i, loc) for i, loc in P.placements(9, body, entry.HEAD_ORIGIN_IN_CHASSIS)][0]
+    plugs = P.pcb09_mated_plugs(board, body)
+    return Compound(children=[tree, Compound(label="PCB-09 C0 link adapter rev B", children=[board, *plugs])])
+
+
+def droid_tree(entry=None, with_modules=True, revb_pcb08=True, revb_pcb09=False):
+    """(entry, tree, leaves) for the chassis + body trees with all droid edits and the bought modules.
+
+    revb_pcb09 swaps in the PCB-09 rev B board and plugs; the body-harness checks use it.
+    """
     entry = entry or load_entry()
     import body_v1_model as B
     tree = entry._apply_droid_cuts(Compound(children=[B.build_body_assembly(), B.chassis_v1_reference()]), strict=False)
     if revb_pcb08:
         tree = _swap_pcb08_revb(tree, entry, B)
+    if revb_pcb09:
+        tree = _swap_pcb09_revb(tree, entry, B)
     if with_modules:
         tree = Compound(children=[tree, entry.bought_modules()])
     log("droid tree built")

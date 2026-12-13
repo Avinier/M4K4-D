@@ -262,12 +262,12 @@
    "label": "W24_J9_1_TO_J8_4_GH6_CABLE",
    "cls": "signal",
    "group": "Compute signals",
-   "cad_mm": 112.6,
+   "cad_mm": 110.9,
    "slack_mm": 0.0,
-   "cut_mm_E": 143,
-   "mass_g_E": 1.0,
+   "cut_mm_E": 141,
+   "mass_g_E": 0.99,
    "centroid": [
-    19.2,
+    18.5,
     8.4,
     116.3
    ]
@@ -277,14 +277,14 @@
    "label": "W25_J10_2_TO_J9_2_GH6_CABLE",
    "cls": "signal",
    "group": "Compute signals",
-   "cad_mm": 181.8,
+   "cad_mm": 182.6,
    "slack_mm": 0.0,
-   "cut_mm_E": 212,
-   "mass_g_E": 1.48,
+   "cut_mm_E": 213,
+   "mass_g_E": 1.49,
    "centroid": [
-    41.6,
-    -28.6,
-    108.0
+    44.8,
+    -18.6,
+    109.0
    ]
   },
   {
@@ -292,14 +292,14 @@
    "label": "W41_FAN_TO_J9_4_GH2_CABLE",
    "cls": "signal",
    "group": "Compute signals",
-   "cad_mm": 48.1,
+   "cad_mm": 50.2,
    "slack_mm": 0.0,
-   "cut_mm_E": 78,
+   "cut_mm_E": 80,
    "mass_g_E": 0.19,
    "centroid": [
-    36.2,
-    48.3,
-    118.2
+    39.6,
+    48.6,
+    116.6
    ]
   },
   {
@@ -382,14 +382,14 @@
    "label": "W26_J9_3_TO_HUB_GH10_CABLE",
    "cls": "audio",
    "group": "Audio",
-   "cad_mm": 26.8,
+   "cad_mm": 28.0,
    "slack_mm": 0.0,
-   "cut_mm_E": 57,
-   "mass_g_E": 0.68,
+   "cut_mm_E": 58,
+   "mass_g_E": 0.7,
    "centroid": [
-    58.3,
-    38.4,
-    120.6
+    58.5,
+    34.4,
+    119.4
    ]
   },
   {

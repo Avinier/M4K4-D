@@ -10,7 +10,7 @@ STALE = (r"POWER_BUTTON_W40_LEAD_RESERVE_\d", r"PI5_POWER_PIGTAIL_DROP_RESERVE",
 
 
 def main():
-    _, _, leaves = C.droid_tree()
+    _, _, leaves = C.droid_tree(revb_pcb09=True)
     r = C.Report("check_body_endpoints")
     for name, e in resolve(leaves).items():
         r.check(f"endpoint {name}", e["box"] is not None, label=e["label"], matches=e["matches"],
