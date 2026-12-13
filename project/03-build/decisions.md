@@ -122,6 +122,7 @@ The central record of every decision and change made during the build phase. New
 | [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; stub and collar turned 2026-12-12, holes drilled and tapped 2026-12-14; mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
 | [D-136](#d-136) | 2026-12-12 | Fixed pinion half BO-046 is 1.5 mm aluminium (was 2.0); the BO-072 peg is pressed 0.5 mm proud | Builder: no 2 mm sheet to be had; S.S. Wirecut cut the half from the 1.5 mm bought for the caps. The half stays on the sprung half's land (Z 148.6–150.1); the peg's top stays at Z 150.6, so it still runs 1.8 mm into the slot. Printed-gear tooth stress with the D-127 spring stays under D-044's accepted values; key stress 231 MPa worst case (old 0.22 N·m preload) against 240 for 6061-T6 | ACTIVE; CAD and checks done (check_d125 12/12); measure the half on receipt |
 | [D-137](#d-137) | 2026-12-13 | PCB-17 fuse interrupt rating accepted at 8.4 V (CH-103) | Builder accepted the Littelfuse 0466001.NRHF (50 A at 63 V) without a fault-clearing qualification. Worst prospective currents reach about 230 A, beyond the rated test, but an 8.4 V pack cannot sustain an arc (about 12 V needed) and melting takes about 3 mJ. The likeliest fault, adjacent pins at the rear port, is about 43 A, inside the rating. Condition: W02P sleeved apart from W01 where they run together. Reopen at 3S or above | ACTIVE; accepted risk; N5 and fit checks unchanged |
+| [D-138](#d-138) | 2026-12-13 | PCB-08 hold narrowed to one pre-order check (CH-083) | Builder: the only order gate left is the received ST3215-HS plug type and wire order against J5, the one item that could change copper. Supplier DFM/stack-up review is part of the quote. Bench (N2b, ground current, bus edges), cradle/mating fit, harness contacts and camera wear checks move to acceptance after arrival. PCB-12's K2/K3/R7 don't change PCB-08 | ACTIVE; J5 check passed 2026-12-13 (received servo plug matches), hold lifted |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5166,3 +5167,18 @@ No manufacturer statement or clearing test backs this. It is a builder-accepted 
 **Reopen** if the pack goes to 3S or more, the fuse part changes, the tap wiring gets shorter or thicker, or a received fuse fails the N5 heating test.
 
 **Where.** 04-pcbs/pcb-17-balance-fuse-cards (README, review.md), 05-harness README (W02P).
+
+## D-138
+
+**2026-12-13 · PCB-08 hold narrowed to one pre-order check (CH-083) · ACTIVE; J5 check PASSED 2026-12-13, no pre-order gate left**
+
+**Why.** PCB-08's "HOLD — do not order" mixed three kinds of item: checks that could change the board, the supplier's own DFM, and tests that need a populated board. Only the first kind can be done before ordering, and only one item is of that kind. Builder (2026-12-13): "narrow the pcb08 hold".
+
+**Decision.** PCB-08 rev B may be ordered with the D-064 batch once the received ST3215-HS (BO-043, ordered 2026-11-19, not yet received) passes one check: its plug is a 3-way 2.5 mm 5264-style housing that mates with J5 (Molex 5267-03A), and its wires land as pin 1 GND_SIG, 2 +11V1_YAW, 3 SERVO_DATA. If either differs, J5 changes before ordering.
+- **In the quote, not a gate:** supplier DFM and stack-up review.
+- **Acceptance after arrival, not gates:** N2(b) loaded terminal voltage; W24 ground current, common-mode and bus edges; cradle, keeper, mating and head removal; THT tail trim; AWG20 in J6's 1.15 mm holes; Micro-Fit AWG22/AWG26 contacts and GH leads (harness side, both lots received); camera C0–C4 and wear checks.
+- **Not PCB-08 gates:** PCB-12's K2 (LED driver), K3 (display inlet) and R7. PCB-08 passes the same nets whatever they decide; its own R1 is a fitted 0805 whose value can change at assembly.
+
+**Where.** 04-pcbs/pcb-08-yaw-junction (README stage table and "Before ordering" / "After arrival" sections, fab/revB/README.md); 04-pcbs/README.md register; fab-handoff README and release-status.csv (via tools/prepare_fab_handoff.py); BOM.csv CH-083.
+
+**Outcome (2026-12-13).** The ST3215-HS arrived the same day and passed: the supplied 5264-3P cable latches into both 3-pin sockets on the servo case (the same Mini-SPOX family as J5), and held latch toward the viewer with the open cavities down its wires read white, red, black from left to right: data, power, ground, so ground is on the right, where J5 pin 1 GND_SIG sits seen from its ramp side (checked against the 5267-03A model). Feetech's own documents number this plug in opposite directions (STS3215 datasheet 1 GND / 3 signal; Feetech wiki 1 signal / 3 GND), so the physical plug was the evidence. J5 copper is unchanged. PCB-08 rev B has no pre-order gate left and goes in the D-064 quote like PCB-09/11/15/17; the after-arrival list above is unchanged. Powering the yaw servo through J5 still starts at a current limit (bench B1).

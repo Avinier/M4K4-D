@@ -18,7 +18,7 @@ PCB-02/03/04/05/06/07/13 are superseded. The remaining custom boards keep their 
 | H-03 | An insulated, supported AWG16 positive star lies beside M6 in the rear bay, **after** M6 `IN−`; a matching negative star lies beside it. One positive/negative feeder crosses to a tub-plate distribution feeding both #3297 drivers and M2/M3. M4/M5 branch in the body. Rated multiwire crimp splices are used, with no exposed bus bar. |
 | H-04 | Micro-Fit+ carries AWG16/18, Micro-Fit 3.0 AWG20–24, GH purchased pre-crimped signal leads. The balance break is a hobby JST-PH 3-pin set (D-123): pre-wired female on the pack side, loose male header soldered to W02B; the XH port uses **pre-crimped AWG24 leads**. Joints are staggered solder with adhesive sleeve; no JST crimp tool. Micro-Fit crimping is done by a harness shop (Lamington Road) or the lab's tool at harness build; no Molex tools are bought (2026-11-21). Qualify each joint by pull test. |
 | H-05 | Micro-Fit+ uses thin-wall UL1061-class wire, insulation OD ≤2.0 mm. Do not substitute silicone wire. Exact housing/contact/tool combinations must be checked at order. |
-| H-06 | Head power remains `J8-1` Micro-Fit 3.0 2×3. Yaw is PCB-08 `J8-8` 5264-3P; check actual cable orientation before energizing. |
+| H-06 | Head power remains `J8-1` Micro-Fit 3.0 2×3. Yaw is PCB-08 `J8-8` 5264-3P; the received cable's orientation was checked 2026-12-13 (D-138): latch facing you, cavities down, white/red/black = data/power/ground. Still energize first at a current limit. |
 | H-07 | JST PH 3-way (D-123; was JST PA, D-095) replaces the NTC/SM break in the pack channel. Female PH with silicone leads on the pack side, male PH header soldered to W02B. CAD still models the PA envelope until the received PH pair is measured. The body lead follows D-095 `M12_BALANCE_*_RESERVE`: channel loop, Ø5 front-deck hole, under left driver and cross rail, rear XHP-3 port. |
 | H-08 | After pack removal, **11 body-lift plugs**: fused feed, switched chassis feeder, two S18 outputs, and seven signals (`W29/30/31/32/33/34/36`). The balance break and `J-PK` were opened for pack removal. No bulkhead. Accessibility and slack are first-build checks. |
 | H-09 | Encoders remain on C3 3V3. PCB-10 `J10-12` is DNP. No old permit, arm, NTC or PCB-02 signal is carried. |
@@ -52,7 +52,7 @@ M6 measures the **entire switched positive bus**. [D-112](../decisions.md#d-112)
 | JST PH | One 3-way pack balance break (D-123, replaces JST PA: MOQ 100) | Hobby JST-PH 2.0 3-pin set, **ordered 2026-11-21**: female plug with silicone leads on the pack side, loose male header with W02B soldered to its pins (sleeve each pin, pot or shrink the back, tie behind). Friction lock only: tape or tie it in the channel. Measure the received pair and refit the CAD envelope (still PA) before `check_balance_channel.py` |
 | JST XH | Rear-panel balance port | XHP-3 and SXH pre-crimped AWG24 leads; check charger mate and cell order |
 | XT30 | Rear-panel **female** charge port, one; XT60→XT30 charger adapter | Two insulated AWG16 solder-cup leads; print polarity on panel; strain relieve |
-| Feetech 5264-3P | PCB-08 `J8-8` to ST3215-HS | Vendor servo lead; verify cavity orientation |
+| Feetech 5264-3P | PCB-08 `J8-8` to ST3215-HS | Vendor servo lead; cavity orientation checked 2026-12-13 (D-138) |
 | Splices and passives | Rear charge pair, rear star pair, tub branch pair; M13 | Tub pair: WAGO 221-415 (D-113, ordered). Six rear splices (charge ±, switched star ±, shared 5 V ±): **soldered inline splices under two layers of plain 2:1 heat-shrink, collars on lone wires, tied both sides** ([D-124](../decisions.md#d-124), amended 2026-12-08: no adhesive); never force multiple wires into a single-wire butt barrel. Two SMBJ8.5A, two 100 µF ≥16 V, two 0.1 µF at VM; SS34-class W11 diode; audio hub resistors |
 
 The fuse, holder, PCB-01 and cell breaker retain prior selections. The table defines families and counts for Level 6; choose exact orderable PNs after sample mating and pull tests.
@@ -250,7 +250,7 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 | `J8-9` MF3 2×3 | Same numbered net map as J8-1; head output W47 |
 | `J8-10` GH6 | 1 GND_SIG, 2 C0TX+, 3 C0TX−, 4 C2TX−, 5 C2TX+, 6 SERVO_DATA |
 | `J10-1` MF3 2-way | 1 +5V_C3 **after Schottky**, 2 GND |
-| PCB-08 `J8-8` 5264-3P | 1 GND, 2 +11V1_YAW, 3 SERVO_DATA, after received cable orientation check |
+| PCB-08 `J8-8` 5264-3P | 1 GND, 2 +11V1_YAW, 3 SERVO_DATA; received cable checked 2026-12-13 (D-138) |
 | PH break and XHP-3 | Cavity 1 B−, 2 BM, 3 B+ on both halves **by cavity number**. Exposed XHP-3: 1→2 and 2→3 each one cell; 1→3 full pack. Confirm charger plug key and its cavity order |
 | XT30 female | Moulded + fused unswitched positive, moulded − pack negative; recessed source contacts, epoxied/retained and strain-relieved |
 | `J9-3` GH10 | 1 3V3, 2 LRCLK, 3 GND, 4 BCLK, 5 GND, 6 SDO0, 7 SDI1, 8 SDI0, 9 AMP_SD, 10 isolated sense pad |

@@ -4,6 +4,14 @@ This file lists parts that have physically arrived and maps each one to its row 
 
 "Delivered" means the builder confirmed the parcel arrived. It does not mean the part has been measured, fitted or tested. Those checks stay open in each BOM row's `release_check`.
 
+## 2026-12-13: yaw servo
+
+Source: the builder's chat message of 2026-12-13 ("yaw servo has arrived").
+
+| Article | BOM row | Note |
+|---|---|---|
+| Waveshare ST3215-HS × 1, ThinkRobotics, ₹2,749.99 | BO-043 | Not measured. First use is the PCB-08 J5 plug and wire-order check ([D-138](decisions.md#d-138)); the dimension, B1 and B4 checks stay in the BOM row |
+
 ## 2026-12-12: Super Cut machined parts
 
 Source: the builder's chat message of 2026-12-12 ("yes i have all three of them"). Made by Super Cut Engineering Works from the builder's Robocraze Ø6 rod and one dc3d D-shaft; ₹905 for the job ([04-cnc §8](../04-print/04-cnc/README.md#8-quotes-and-orders)).

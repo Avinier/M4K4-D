@@ -2,7 +2,7 @@
 
 Prepared 2026-11-23. **For quotation and supplier CAM/DFM review; no order has been placed.** This is a first hardware batch, not evidence of completed functional or battery-protection qualification.
 
-**PCB-08 and PCB-12: QUOTE ONLY, ON HOLD pending their existing release gates. PCB-10: QUOTE ONLY, ON HOLD pending verification of the MPU-6050 breakout and N10 I2C test. No board in this handoff is authorized for production.** See `release-status.csv` and each board folder’s `QUOTE-ONLY.txt`. Omitting PCB-12 R7 from lab assembly does not lift its hold.
+**PCB-08: no hold; its last check, the received yaw servo plug against J5, passed on 2026-12-13 (D-138). PCB-12: QUOTE ONLY, ON HOLD pending its existing release gates. PCB-10: QUOTE ONLY, ON HOLD pending verification of the MPU-6050 breakout and N10 I2C test. No board in this handoff is authorized for production.** See `release-status.csv` and each board folder’s `QUOTE-ONLY.txt`. Omitting PCB-12 R7 from lab assembly does not lift its hold.
 
 For comparative pricing only, quote **three sets**: three each of PCB-08/09/10/11/12/15, plus three PCB-17 card A and three card B. Quote setup, fabrication, two-sided SMT where required, THT soldering, consignment handling, panel engineering, separation, electrical bare-board test, inspection and delivery separately. Quantities may be adjusted after the quote; do not assume already ordered components cover three sets.
 

@@ -17,7 +17,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "fab-handoff"
 NUMBERS = ("08", "09", "10", "11", "12", "15", "17")
 HOLDS = {
-    "08": "Existing PCB-08 HOLD and board-specific release gates remain open.",
     "10": "MPU-6050 change: verify actual breakout power/pull-ups and N10 I2C test before committing three boards; see imu-mpu6050-decision.md.",
     "12": "Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold.",
 }

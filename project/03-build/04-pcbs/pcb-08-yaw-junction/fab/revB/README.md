@@ -1,6 +1,6 @@
 # PCB-08 rev B — draft fabrication package
 
-**HOLD: do not order.** D-107 electrical outputs; received-part, populated bench, DFM/stack-up and D-064 batch release gates remain in the [board record](../../README.md#before-ordering--physical-acceptance).
+**No pre-order gate left ([D-138](../../../../decisions.md#d-138)):** the received ST3215-HS plug passed the J5 check on 2026-12-13; order with the D-064 batch. Supplier DFM/stack-up review is part of the quote; bench and fit checks are acceptance after arrival. See the [board record](../../README.md#before-ordering-d-138).
 
 - Board34×25mm, 1.6mm, **four layers**, **nominal 1 oz (35 µm) inner foil, IPC-6012 Class 2 preferred** (finished copper is not specified as ≥35 µm). F.Cu components; In1 isolated solid +6V3_HEAD_PR fill, In2 isolated solid GND_HEAD fill, solid pad connections; yaw supply/return1.5mm outer tracks; RS-422 crosses between the outer faces; C2/display use 1.5 mm outer trunks with four audited 1.0 mm pin-gap exceptions (3.5/2.8/6.5/6.0 mm long). No inner-layer routed traces. Power vias are 1.0/0.5 mm; signal vias 0.67/0.35 mm. No ground planes bond the three returns.
 - ENIG preferred; top SMD J2/J4/R1; THT J1/J3/J5; W17 on J6 by hand. Genuine Micro-Fit contacts must match both AWG22 and AWG26.

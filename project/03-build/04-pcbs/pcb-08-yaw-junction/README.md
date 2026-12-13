@@ -5,7 +5,7 @@ The stationary body junction for W47: three power pairs pass from J8-1 to J8-9; 
 | Stage | State / evidence |
 |---|---|
 | Design | Rev B electrical draft: [design](design/), Nightly ERC 0 errors/0 warnings; exported pin audit 12/12 and W47/PCB-12 audit 5/5; DRC 0 errors, 0 unconnected, 0 parity differences, six explained library-copy warnings |
-| Procure | **HOLD — do not order.** D-064 batch, received-cable checks, populated bench gates and fab DFM remain open |
+| Procure | **No pre-order gate left ([D-138](../../decisions.md#d-138)):** the received ST3215-HS plug passed the J5 check on 2026-12-13. Order with the D-064 batch; supplier DFM is part of the quote. The bench and fit checks below are acceptance after arrival, not order gates |
 | Integrate | Rev B STEP selected by final/v1/cad/pcb_integration.py. Body/plug/mount checks: `check_d107_body.py`; whole-robot check: `check_pcb_integration.py`. First real board and mount fit remain open |
 
 ## Frozen interfaces
@@ -54,19 +54,25 @@ rtk proxy .venv/bin/python project/03-build/04-pcbs/pcb-08-yaw-junction/design/a
 
 ERC is run separately with `kicad-cli sch erc --severity-all`. The export script refuses electrical errors, then exports the netlist, schematic PDF, STEP, Gerbers, drill, BOM and placements. All fab coordinates use the same bottom-left origin, world(−22,−46). Review [fab/revB](fab/revB/README.md); [fab/revA](fab/revA/README.md) remains the superseded record.
 
-## Before ordering / physical acceptance
+## Before ordering ([D-138](../../decisions.md#d-138))
 
-- Verify genuine connector contacts for **AWG22 and AWG26** in the Micro-Fit plug; a contact for 20–24AWG must not be assumed suitable for AWG26. Buy compatible pre-crimped GH leads.
-- Confirm J5/servo cavity order and conductor ratings against received parts. Trim conductive THT tails to ≤1.5 mm below the board and recheck clearance.
-- Confirm first printed cradle, keeper and body strain relief; connector mating and head removal with the received housings, through the Ø18 liner.
-- N2(b): terminal voltage under the 2.4A head allowance and low pack; review M2's 6.3V setpoint after removing the ribbon loss. Retain minimum terminal target5.23V.
+- **J5 against the received yaw servo: PASSED 2026-12-13.** The supplied 5264-3P cable latches into both sockets on the servo case. Held with the latch toward you and the open cavities down, its wires read white, red, black left to right (data, power, ground). Seen from J5's ramp side, pin 1 GND_SIG is on the right, so the copper stays as it is. Feetech's documents number this plug in opposite directions; go by the latch, not a pin number.
+- **In the quote:** the supplier's DFM and stack-up review (four layers, 1 oz, IPC-6012 Class 2 preferred), as in [fab/revB](fab/revB/README.md).
+
+PCB-12's open items (K2, K3, R7) don't change PCB-08's copper: PCB-08 passes the same nets through whatever PCB-12 decides. R1 is a fitted 0805, so its value can still change at assembly.
+
+## After arrival (acceptance, not order gates)
+
+- Harness side: genuine Micro-Fit contacts for **AWG22 and AWG26** in the J8-9 plug (a 20–24 AWG contact must not be assumed suitable for AWG26); the received pre-crimped GH leads (HN-004) on J2/J4. Both lots are in hand.
+- Trim conductive THT tails to ≤1.5 mm below the board and recheck clearance. Check the purchased AWG20 in J6's 1.15 mm holes.
+- Confirm the printed cradle, keeper and body strain relief; connector mating and head removal with the received housings, through the Ø18 liner.
+- N2(b): terminal voltage under the 2.4 A head allowance and low pack; review M2's 6.3 V setpoint after removing the ribbon loss. Retain minimum terminal target 5.23 V.
 - Measure W24 ground current at yaw stall, common-mode voltage with simultaneous display/servo load, and bus edges at J8-8.
-- Complete fab DFM/stack-up acceptance and the six-board D-064 batch release. PCB-12 still has K2 LED-driver and received Zero/B5 gates. K3 D1 power inlet remains open.
 - Camera C0–C4 and first-hour wear checks are in [the D-107 plan](../../head-umbilical-plan.md); they cannot be closed by CAD.
 
 ## Assembly amendments — 2026-11-18
 
-Solder J2, J4 and R1 before the Micro-Fit headers. Use the printed harness names, pin-1 marks and J6 polarity labels. Solid head-rail pad connections require adequate soldering heat. Check J4 plug access, the purchased AWG20 conductor in J6, and the cable-tie dress before ordering. PCB-12 R7 return-current review remains a release dependency.
+Solder J2, J4 and R1 before the Micro-Fit headers. Use the printed harness names, pin-1 marks and J6 polarity labels. Solid head-rail pad connections require adequate soldering heat. Check J4 plug access, the purchased AWG20 conductor in J6, and the cable-tie dress on the received boards (acceptance after arrival since [D-138](../../decisions.md#d-138); they were order gates until 2026-12-13). PCB-12 R7 is PCB-12's gate, not PCB-08's.
 
 ## Review closeout — 2026-11-21
 
