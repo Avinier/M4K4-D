@@ -126,6 +126,10 @@ def prepare():
                 supply = "Builder consignment intended; reconcile received quantity with 3-set quote; quote shortfall separately"
             elif number == "10" and ref == "U3":
                 supply = "Special procurement or consignment; quote TPS3436CCCBGDDFRQ1 explicitly"
+            if number == "09" and ref == "J1":
+                supply = "Builder consignment: 3 SSW-120-01-T-D ordered, in transit (2026-12-13); exactly 3 for 3 sets, no attrition spare. Confirm any attrition allowance in the quote."
+            if (number == "09" and ref in ("U1", "U2")) or (number in ("10", "12") and ref == "U2"):
+                supply = "Builder consignment: 12 SN65HVD31DR ordered for PCB-09 U1/U2, PCB-10 U2 and PCB-12 U2, in transit (2026-12-13); exactly one per position for 3 sets, no attrition spare. Confirm any attrition allowance in the quote."
             if number == "15" and ref == "U1":
                 supply = "Builder consignment: 3 DRV5055Z3QDBZR ordered (2026-11-24), receipt unconfirmed; exactly 3 for 3 sets, no attrition spare. Confirm any attrition allowance in the quote."
             population.append({"Board": f"PCB-{number}", "Reference": ref, "Value": footprints[ref][0]["Value"], "Action": action, "Supply": supply})

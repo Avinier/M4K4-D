@@ -1,6 +1,6 @@
 # PCB-09 — C0 link adapter
 
-Pi-header board: 2 × RS-422 (SN65HVD31DR fitted, [D-122](../../decisions.md#d-122); designed around the pin-identical THVD1451), audio pass-through and the enclosure-fan switch `J9-4`. **Rev A designed** ([D-092](../../decisions.md#d-092)): 77 × 22.7 × 1.6 mm, four layers, on the Pi header through a Samtec SSW-120-01-T-D socket and two M2.5 × 11 mm standoffs. **Rev B under review correction on `main`, not released** ([D-098](../../decisions.md#d-098)): 89 × 22.7 × 1.6 mm overall, adding the D-096 button/OFF and INA226 service interface. The #2813, Pi-image and populated bench gates below still apply; do not order either revision yet.
+Pi-header board: 2 × RS-422 (SN65HVD31DR fitted, [D-122](../../decisions.md#d-122); designed around the pin-identical THVD1451), audio pass-through and the enclosure-fan switch `J9-4`. **Rev A designed** ([D-092](../../decisions.md#d-092)): 77 × 22.7 × 1.6 mm, four layers, on the Pi header through a Samtec SSW-120-01-T-D socket and two M2.5 × 11 mm standoffs. **Rev B is ready to quote with the D-064 batch** ([D-098](../../decisions.md#d-098), [D-140](../../decisions.md#d-140)): 89 × 22.7 × 1.6 mm overall, adding the D-096 button/OFF and INA226 service interface. It has no pre-order gate: the pin map passed its paper check, and the real-Pi, #2813 and populated bench checks below are acceptance after arrival. Never order rev A.
 
 | | |
 |---|---|
@@ -19,14 +19,14 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 | Stage | Status | Revision / evidence | Date |
 |---|---|---|---|
 | 1. Design | **Rev B routed and CAD fitted; electrical release gates open** ([D-098](../../decisions.md#d-098)) | ERC 0; exported netlist audit PASS for 118 connected pins; Nightly DRC 0 violations / 0 unconnected / 0 parity; rev-B fit 8/8, mount 7/7, final integration PASS. `fab/revB` is a draft output, not an order release. | 2026-11-08 |
-| 2. Procure | Waits for rev B and the design batch ([D-064](../../decisions.md#d-064)) | Do not order fab/revA | — |
+| 2. Procure | **Ready to quote, no pre-order gate** ([D-140](../../decisions.md#d-140)); order with the D-064 batch. Builder consigns J1 (3) and U1/U2 (12 SN65HVD31DR across PCB-09/10/12), in transit from Mouser | Do not order fab/revA | 2026-12-13 |
 | 3. Integrate | Rev B CAD replacement complete; physical acceptance open | [pcb_integration.py](../../final/v1/cad/pcb_integration.py), `check_pcb_integration.py`; J6 lead route to rear bay passes a 3 mm CAD reserve with 0.2 mm margin. J6 must be mated before tray installation. | 2026-11-08 |
 
 ### Rev B input — D-098
 
 Preserve the rev A functions, socket, mounting and existing connector pinouts. Add accessible service access to **GPIO12 / header 32** for the qualified 0–3.3 V button-sense signal and **GPIO13 / header 33** for the M1 OFF command. The [D-098 amendment](../../decisions.md#d-098) assigns the INA226 to a local `i2c-gpio` bus: draft SDA on GPIO16 / header 36 and SCL on GPIO26 / header 37, plus Pi 3.3 V and GND. Physical pins 3/5 keep their rev A I²C1 routes to TP1/TP2 only. TP5 and TP1/TP2 are 1 mm probe pads, not harness terminations.
 
-Rev B selects J6 as a top-entry GH6 on the +X extension. CAD checks its mated plug, a 3 mm lead corridor toward the rear buffer, and pre-mated tray insertion; add strain relief and pull-test the lead on the populated build. Keep the M1 ON pack-voltage node off this board: GPIO12 receives only the output of the measured high-impedance interface, with no back-power path into an unpowered Pi. Check GPIO13's inactive state through Pi reset, boot and halt, and any M1-to-GPIO13 injection with Pi power absent, before connecting OFF. ERC/DRC, six-net continuity/no-short checks and N1 are release gates. D-096's separate electrical HOLD still applies.
+Rev B selects J6 as a top-entry GH6 on the +X extension. CAD checks its mated plug, a 3 mm lead corridor toward the rear buffer, and pre-mated tray insertion; add strain relief and pull-test the lead on the populated build. Keep the M1 ON pack-voltage node off this board: GPIO12 receives only the output of the measured high-impedance interface, with no back-power path into an unpowered Pi. Check GPIO13's inactive state through Pi reset, boot and halt, and any M1-to-GPIO13 injection with Pi power absent, before connecting OFF. ERC/DRC, six-net continuity/no-short checks and N1 are release gates. D-096's separate electrical HOLD was lifted by [D-108](../../decisions.md#d-108) (2026-11-15).
 
 ### Rev B routing study — 2026-11-08
 
@@ -379,13 +379,9 @@ Outputs:
 
 ## Open items
 
-- **Stage 2 (procure):**
-  - quote the rev B **89 × 22.7 mm**, four-layer outline with **two-sided assembly** (SMD on both faces) plus J1, one THT part on B;
-  - source the SSW-120-01-T-D from element14;
-  - order THVD1451DR × 2 from Mouser India (consign them);
-  - find the round Ø ≤ 4.5 mm M2.5 × 11 standoffs (BO-065);
-  - take the GH headers from the fab's stock;
-  - run the DFM check.
+- **Before ordering: none** ([D-140](../../decisions.md#d-140), 2026-12-13). The pin map passed its paper check against the RP1 datasheet and the official overlays (§Pi 5 header audit); confirming it on a real Pi is bring-up work.
+- **In the quote:** the rev B **89 × 22.7 mm** four-layer board with **two-sided assembly** (SMD on both faces) plus the J1 socket on B; the supplier's DFM check. The lab buys every part except the builder's consignment: 3 × SSW-120-01-T-D and the SN65HVD31DR (12 across PCB-09 U1/U2, PCB-10 U2, PCB-12 U2), both ordered from Mouser India and in transit, no spare. Standoffs: 3 × RAF M2106-2545-N (BO-065), in transit.
+- **Real Pi, after arrival** (moved from pre-order by D-140): the five-pin I²S overlay reading SDI0/SDI1 on GPIO20/22; no boot text on GPIO14 or GPIO4; GPIO13 (OFF) low through boot, reboot and halt; INA226 at 0x40 on the GPIO16/26 `i2c-gpio` bus. A failure software can't fix means a cut-and-jumper rework on the batch or a rev C.
 - **Bench:**
   - CR-02 / HA-05…07: boot console, overlays, audio overlay and the measured fan run, start and stall current against the AO3400A, 1N5819HW and GH 1 A rating;
   - TX idle level with the 4.7 kΩ pull-ups;

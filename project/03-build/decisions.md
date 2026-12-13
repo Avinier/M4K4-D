@@ -124,6 +124,7 @@ The central record of every decision and change made during the build phase. New
 | [D-137](#d-137) | 2026-12-13 | PCB-17 fuse interrupt rating accepted at 8.4 V (CH-103) | Builder accepted the Littelfuse 0466001.NRHF (50 A at 63 V) without a fault-clearing qualification. Worst prospective currents reach about 230 A, beyond the rated test, but an 8.4 V pack cannot sustain an arc (about 12 V needed) and melting takes about 3 mJ. The likeliest fault, adjacent pins at the rear port, is about 43 A, inside the rating. Condition: W02P sleeved apart from W01 where they run together. Reopen at 3S or above | ACTIVE; accepted risk; N5 and fit checks unchanged |
 | [D-138](#d-138) | 2026-12-13 | PCB-08 hold narrowed to one pre-order check (CH-083) | Builder: the only order gate left is the received ST3215-HS plug type and wire order against J5, the one item that could change copper. Supplier DFM/stack-up review is part of the quote. Bench (N2b, ground current, bus edges), cradle/mating fit, harness contacts and camera wear checks move to acceptance after arrival. PCB-12's K2/K3/R7 don't change PCB-08 | ACTIVE; J5 check passed 2026-12-13 (received servo plug matches), hold lifted |
 | [D-139](#d-139) | 2026-12-13 | Body harness ends at the PCB-09 rev B plugs (CAD correction; W24, W25, W26, W41) | The D-109 cable model still ended W24/W25/W26/W41 at PCB-09's rev A placeholder plugs, 3.3–11.8 mm from the rev B plugs (J9-2 and J9-3 had swapped rows). The harness checks now swap rev B PCB-09 into the droid tree; four route boxes moved or added. Cuts change by 1–2 mm | ACTIVE; CAD and checks done |
+| [D-140](#d-140) | 2026-12-13 | PCB-09 rev B: no pre-order gate; real-Pi pin-map checks move to bring-up (CH-084) | Builder: order on the paper pin-map check (RP1 datasheet and official overlays). The I²S overlay, boot-silent links, GPIO13 OFF state and GPIO16/26 INA226 bus are confirmed on a real Pi after arrival; #2813, socket, fan and harness checks are acceptance. Consignment confirmed: 3 sockets, 12 SN65HVD31DR | ACTIVE; ready to quote |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5200,3 +5201,18 @@ No manufacturer statement or clearing test backs this. It is a builder-accepted 
 **Open.** The two tray-standoff route failures. Other droid-tree checks still see the PCB-09 placeholders; switch them to `revb_pcb09=True` only with their own rerun.
 
 **Where.** final/v1/cad (module_checks.py, body_harness_endpoints.py, d109_routes.py, the three checks, body-harness-lengths.json, harness-cut-list.csv/json, check reports); 05-harness/README.md length table; 04-pcbs/pcb-09-c0-link-adapter/README.md.
+
+## D-140
+
+**2026-12-13 · PCB-09 rev B: no pre-order gate; real-Pi pin-map checks move to bring-up (CH-084) · ACTIVE; ready to quote**
+
+**Why.** PCB-09 was held for "#2813 measurements, Pi-image checks and populated bench gates". Sorted the D-138 way, only one item could change copper: the pin map. It passed its paper check (README §Pi 5 header audit: every pin against the RP1 peripherals datasheet, Raspberry Pi's reset-bias clarification and the official uart0-pi5/uart2-pi5/gpio-fan overlays; the 2026-11-17 review found no wrong connection). Confirming it on a real Pi needs the populated board and a custom I²S overlay, which is bring-up work. Builder (2026-12-13): "yes then".
+
+**Decision.** PCB-09 rev B goes in the D-064 quote with no pre-order gate.
+- **After arrival, real Pi:** the five-pin I²S0 overlay (SDI0 GPIO20, SDI1 GPIO22, GPIO23/24 kept out); no boot text on GPIO14 or GPIO4 (BOOT_UART, console, getty); GPIO13 OFF stays low through boot, reboot and halt; INA226 at 0x40 on the GPIO16/26 `i2c-gpio` bus (B07). Accepted risk: a failure software can't fix means a cut-and-jumper rework on three boards or a rev C.
+- **After arrival, bench:** #2813 button/OFF (N1a) and the R8–R10 values (fitted 0603s), six-net J6 continuity, TX idle level, fan run/start/stall current, socket seating and the tin-on-gold contact check after vibration, J6 strain relief and pull test.
+- **In the quote:** two-sided assembly and the supplier DFM.
+- **Consignment, confirmed by the builder:** 3 × SSW-120-01-T-D and 12 × SN65HVD31DR (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2), in transit from Mouser India, exactly three sets with no attrition spare; 3 × RAF M2106-2545-N standoffs in transit.
+
+**Where.** 04-pcbs/pcb-09-c0-link-adapter (README intro, stage table, open items; fab/revB/README.md, which also drops a stale "rear break still to select" line, D-109 selected the Micro-Fit 1×6); 04-pcbs/README.md register; BOM.csv CH-084, CH-044, BO-065; fab-handoff README and assembly-responsibility.csv (via tools/prepare_fab_handoff.py).
+
