@@ -93,6 +93,7 @@ The review is in [02-body/v1/print-release-review.md](02-body/v1/print-release-r
 - [ ] Measure the speaker in hand (BO-001) against the BO-020 cup, and the enclosure fan (BO-040) against the frame web and shell grille
 - [ ] Order the BO-018 mushroom button (the rear panel and BO-024 bezel fit it), and the M3 screws and inserts listed in the review §4
 - [ ] Harness: nudge the D-109 route boxes T2_M5_TO_S5 and T2_W10_FROM_M4 off the M2 × 6 hex standoffs under the tray (`check_d109_routes` 98/100 since the 2026-11-29 standoff change)
+- [ ] **PETG plates B1–B3 printed, received 2026-12-14** ([receipt](../04-print/02-body/receipt-2026-12-14.md)). Clean up first: clear the PCB-08 board slot (one lip by the USB relief looks torn) and the camera-ribbon passage on the frame; sand the neck gear's tooth-root ring flat (the pinion runs 0.6 mm above it). Then weigh the parts, try the bearing, pinion shaft, M4 nut, inserts, Pi and DevKitC fits, and run the D-107 100 N proofs. Printed by Gaurav Bohra Designs from body_a1_petg.3mf as sent, ₹1,442
 
 ## D-109 body harness (current)
 
