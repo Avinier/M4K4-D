@@ -126,7 +126,8 @@ The central record of every decision and change made during the build phase. New
 | [D-139](#d-139) | 2026-12-13 | Body harness ends at the PCB-09 rev B plugs (CAD correction; W24, W25, W26, W41) | The D-109 cable model still ended W24/W25/W26/W41 at PCB-09's rev A placeholder plugs, 3.3–11.8 mm from the rev B plugs (J9-2 and J9-3 had swapped rows). The harness checks now swap rev B PCB-09 into the droid tree; four route boxes moved or added. Cuts change by 1–2 mm | ACTIVE; CAD and checks done |
 | [D-140](#d-140) | 2026-12-13 | PCB-09 rev B: no pre-order gate; real-Pi pin-map checks move to bring-up (CH-084) | Builder: order on the paper pin-map check (RP1 datasheet and official overlays). The I²S overlay, boot-silent links, GPIO13 OFF state and GPIO16/26 INA226 bus are confirmed on a real Pi after arrival; #2813, socket, fan and harness checks are acceptance. Consignment confirmed: 3 sockets, 12 SN65HVD31DR | ACTIVE; ready to quote |
 | [D-141](#d-141) | 2026-12-14 | PCB-10: motion-sensor check moves to acceptance; the received DevKitC is N8R8, which blocks GPIO36/37 (CH-044, CH-045, CH-021) | N10 can't change PCB-10 copper (missing pull-ups go at the module end, an unusable breakout is replaced), so it is acceptance after arrival. The builder's DevKitC module reads `MCN8R8`: octal PSRAM, and Espressif reserves GPIO35–37 on it, where rev A has IN1_L (GPIO37) and IN2_L (GPIO36). README circuit and netlist tables corrected from the layout (no copper change) | ACTIVE (N10 to acceptance); the module-choice HOLD was resolved the same day by [D-142](#d-142): rev B |
-| [D-142](#d-142) | 2026-12-14 | PCB-10 rev B: left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) | Builder: no second ESP32; use the N8R8 in hand. IN1_L moves GPIO37 → 40 and IN2_L GPIO36 → 39; R11/R13 move under their new pins; the lines take the next two J1-row gaps on B.Cu, two +3V3 vias move out of them, and MOTOR_PRESENT (retired) crosses on In2. GPIO39's reset pull-up is covered by the U4 sleep gate. ERC 0/0, DRC 0/0/0, audit PASS, fit 7/7 | ACTIVE; rev A superseded; quote only, one pre-order check (the DevKitC's v1.1 layout) |
+| [D-142](#d-142) | 2026-12-14 | PCB-10 rev B: left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) | Builder: no second ESP32; use the N8R8 in hand. IN1_L moves GPIO37 → 40 and IN2_L GPIO36 → 39; R11/R13 move under their new pins; the lines take the next two J1-row gaps on B.Cu, two +3V3 vias move out of them, and MOTOR_PRESENT (retired) crosses on In2. GPIO39's reset pull-up is covered by the U4 sleep gate. ERC 0/0, DRC 0/0/0, audit PASS, fit 7/7 | ACTIVE; rev A superseded; its pre-order check passed the same day ([D-143](#d-143)) |
+| [D-143](#d-143) | 2026-12-14 | PCB-10 rev B: the DevKitC in hand passes its layout check; no pre-order gate (CH-044, CH-045) | Builder: silkscreen v1.1, header rows 22.86 mm apart, J3 labels in the README order. The last check that could change PCB-10 copper passed, so rev B goes in the D-064 quote like PCB-08 (D-138) and PCB-09 (D-140). Underside, N10 and the rev B boot check stay acceptance; the U3 (TPS3436) quantity is still to report | ACTIVE; ready to quote |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5238,7 +5239,7 @@ The check that could change copper was the DevKitC itself, which was received on
 
 ## D-142
 
-**2026-12-14 · PCB-10 rev B: the left motor lines move to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) · ACTIVE; rev A superseded; quote only with one pre-order check**
+**2026-12-14 · PCB-10 rev B: the left motor lines move to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) · ACTIVE; rev A superseded; its pre-order check passed the same day ([D-143](#d-143))**
 
 **Why.** [D-141](#d-141) offered two ways out: (a) a second DevKitC without octal PSRAM for the robot, with rev A unchanged, or (b) a rev B. Builder (2026-12-14): "do option b, i cannot spend money on another esp, we have to work with what we got". PCB-10 isn't ordered yet, so a re-spin costs only design time.
 
@@ -5265,7 +5266,7 @@ The check that could change copper was the DevKitC itself, which was received on
   - `check_pcb10_fit.py`: 7/7 on the rev B STEP, with rev A's clearances.
   - `check_pcb_integration.py`: PASS on the current assembly built in memory: 8 boards, 0 cross-board collisions, 0 static interferences, about 4 min. R13's new place shows only as a bounding-box neighbour of upright 2, whose hook reaches the F face; the exact check finds no overlap.
   - Both whole-robot STEPs rebuilt with `--force` (2026-12-14); `check_pcb_integration.py --from-step makad-v1.step` also PASS, with the same 8 boards and no collision or interference.
-- **Release.** Rev B is quote only, like the rest of the batch. One pre-order check remains, the only one left that could change copper: the DevKitC in hand must have Espressif's v1.1 layout. That means the silkscreen reads v1.1, the header rows are 22.86 mm apart, and the pin labels follow the README's order. Underside protrusions are checked at fitting, and N10 stays acceptance (D-141). Rev A is superseded: don't quote or order it.
+- **Release.** Rev B is quote only, like the rest of the batch. One pre-order check remains, the only one left that could change copper: the DevKitC in hand must have Espressif's v1.1 layout. That means the silkscreen reads v1.1, the header rows are 22.86 mm apart, and the pin labels follow the README's order. Underside protrusions are checked at fitting, and N10 stays acceptance (D-141). Rev A is superseded: don't quote or order it. *Passed 2026-12-14: [D-143](#d-143).*
 
 **Where.**
 - `04-pcbs/pcb-10-c3-carrier/design`: schematic, board, netlist, PDF, ERC and DRC reports; `revB_changes.py`; the label in `review_corrections.py`; `export_fab.py`, replacing `export_revA.py`; `audit_review.py`; `plot_revB_change.py` and `revB-change.png`.
@@ -5274,3 +5275,18 @@ The check that could change copper was the DevKitC itself, which was received on
 - `fab-handoff`: `boards/PCB-10-revB` replaces `PCB-10-revA`; README; `release-status.csv`; `assembly-responsibility.csv`; `file-manifest.json`; `validation.json`; `imu-mpu6050-decision.md`; the zip; `tools/prepare_fab_handoff.py`.
 - `final/v1/cad`: `pcb_integration.py`, `check_pcb_integration.py`, `check_pcb10_fit.py`, `pcb-integration-report.json`; `final/v1/README.md`.
 - `BOM.csv` CH-044 and CH-045; `visuals/pcb10-c3-carrier`.
+
+## D-143
+
+**2026-12-14 · PCB-10 rev B: the DevKitC in hand passes its layout check; no pre-order gate (CH-044, CH-045) · ACTIVE; ready to quote**
+
+**Why.** [D-142](#d-142) left one check before ordering, the only one that could still change PCB-10 copper. Rev B's footprint is Espressif's own DevKitC-1 v1.1, and boards sold under that name are not always that layout: the clone model this project first drew had its rows 25.4 mm apart ([D-068](#d-068)). Builder (2026-12-14), on the N8R8 received 2026-12-08, "all 3 points are checked and verified":
+- the silkscreen reads `ESP32-S3-DevKitC-1` and `v1.1`;
+- the two header rows are 22.86 mm apart, centre to centre;
+- the J3 labels read G, TX, RX, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, G, G from the antenna end, as in the PCB-10 README.
+
+**Decision.** PCB-10 rev B goes in the [D-064](#d-064) quote with no pre-order gate, like PCB-08 ([D-138](#d-138)) and PCB-09 ([D-140](#d-140)). Quote rev B only; rev A stays superseded.
+- **In the quote:** the supplier DFM check (U3's 0.65 mm pitch, the notch, 97 tented vias). Consignment: U2 is inside the builder's 12 SN65HVD31DR (in transit). U3 (TPS3436CCCBGDDFRQ1) was ordered 2026-11-19 and its quantity is still to report; 3 are needed.
+- **After arrival, unchanged:** the DevKitC's underside against the parts under it, at fitting; N10 ([D-141](#d-141)); the rev B boot check and the GPIO39/40 firmware rule ([D-142](#d-142)); F-25/F-26; N8.
+
+**Where.** 04-pcbs/pcb-10-c3-carrier (README amendment line, stages, gap 11, open items renumbered 1–10, log; fab/revB/README.md); 04-pcbs/README.md register; workflow.md; fab-handoff README, and `HOLDS` in tools/prepare_fab_handoff.py, rerun (release-status.csv, QUOTE-ONLY.txt, file-manifest.json, zip); BOM.csv CH-044 and CH-045; visuals/pcb10-c3-carrier.

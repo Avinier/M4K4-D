@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "fab-handoff"
 NUMBERS = ("08", "09", "10", "11", "12", "15", "17")
 HOLDS = {
-    "10": "D-142 (2026-12-14): rev B moves the left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (rev A is superseded, do not quote it). One check before committing: the builder confirms the DevKitC in hand has Espressif's v1.1 layout (header rows 22.86 mm apart, pin labels in the PCB-10 README's J1/J3 order). MPU-6050 N10 is acceptance after arrival.",
+    "10": "Rev B only (D-142, 2026-12-14): rev A is superseded, do not quote it. No pre-order hold since D-143 (the builder's DevKitC has Espressif's v1.1 layout). Quote and supplier CAM/DFM review only; separate production release required. MPU-6050 N10 is acceptance after arrival.",
     "12": "Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold.",
 }
 

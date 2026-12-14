@@ -1,6 +1,6 @@
 # PCB-10 — C3 controller carrier
 
-**Rev B — 2026-12-14 ([D-142](../../decisions.md#d-142)).** The DevKitC received on 2026-12-08 is an **N8R8** (shield marking `MCN8R8`). Its octal PSRAM takes GPIO35–37 (WROOM-1 datasheet v1.8, Table 3-1 note b; [D-141](../../decisions.md#d-141)), and rev A had the left driver's IN1_L on GPIO37 and IN2_L on GPIO36. The builder keeps that DevKitC, so **rev B moves IN1_L to GPIO40 (J3-8) and IN2_L to GPIO39 (J3-9)**. Nothing else changes: same outline, connectors, parts and nets. Rev B fits any 3.3 V DevKitC-1 v1.1: N8, N8R2, N8R8 or N16R8, but not an R16V (*The DevKitC as built*). Rev A is superseded; don't order it. **One check before ordering:** the DevKitC in hand must have Espressif's v1.1 layout (*Open items* 1).
+**Rev B — 2026-12-14 ([D-142](../../decisions.md#d-142)).** The DevKitC received on 2026-12-08 is an **N8R8** (shield marking `MCN8R8`). Its octal PSRAM takes GPIO35–37 (WROOM-1 datasheet v1.8, Table 3-1 note b; [D-141](../../decisions.md#d-141)), and rev A had the left driver's IN1_L on GPIO37 and IN2_L on GPIO36. The builder keeps that DevKitC, so **rev B moves IN1_L to GPIO40 (J3-8) and IN2_L to GPIO39 (J3-9)**. Nothing else changes: same outline, connectors, parts and nets. Rev B fits any 3.3 V DevKitC-1 v1.1: N8, N8R2, N8R8 or N16R8, but not an R16V (*The DevKitC as built*). Rev A is superseded; don't order it. **No pre-order check left:** on 2026-12-14 the builder confirmed the DevKitC in hand has Espressif's v1.1 layout ([D-143](../../decisions.md#d-143)).
 
 **MPU-6050 amendment — 2026-11-23 ([D-126](../../decisions.md#d-126)):** GPIO8/9 copper unchanged in rev A and rev B; J10-7 pin 3 / GPIO8 becomes I2C SCL through R28 (33 Ω), pin 4 / GPIO9 becomes SDA through R29 (33 Ω), initially 100 kHz. Pins 5/6/8 are unused at the IMU end; pin 7 / GPIO12 is INT through R32 (1 kΩ). SPI names below identify existing copper, not the new protocol. Since [D-141](../../decisions.md#d-141) the module's rails, pull-ups and N10 I2C test are **acceptance after arrival**, not an order gate: no outcome changes this copper. See [the interface decision and wiring conditions](../fab-handoff/imu-mpu6050-decision.md).
 
@@ -23,7 +23,7 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 | Stage | Status | Revision / evidence | Date |
 |---|---|---|---|
 | 1. Design | **Done: rev B** ([D-142](../../decisions.md#d-142)): the left motor lines on GPIO40/39 for the N8R8. ERC 0/0; DRC 0 errors, 0 unconnected, parity clean; fit in the robot 7/7; fab outputs in [`fab/revB/`](fab/revB/README.md). Rev A (lesson 5, 2026-10-28) is superseded; inputs frozen with [D-068](../../decisions.md#d-068) | [`check_pcb10_mount.py`](../../final/v1/cad/check_pcb10_mount.py) 9/9, [`check_pcb10_fit.py`](../../final/v1/cad/check_pcb10_fit.py) 7/7 (rev B) | 2026-12-14 |
-| 2. Procure | **Quote only**, rev B in the [lab handoff](../fab-handoff/README.md). One pre-order check: the DevKitC in hand has Espressif's v1.1 layout (*Open items* 1). U2 is inside the builder's 12 SN65HVD31DR (in transit); U3 ordered 2026-11-19, quantity not reported; DevKitC (N8R8) received 2026-12-08 | CH-044, CH-045 | 2026-12-14 |
+| 2. Procure | **Ready to quote, no pre-order gate** ([D-143](../../decisions.md#d-143): the DevKitC's v1.1 layout confirmed); rev B in the [lab handoff](../fab-handoff/README.md), with the D-064 batch. U2 is inside the builder's 12 SN65HVD31DR (in transit); U3 ordered 2026-11-19, quantity not reported; DevKitC (N8R8) received 2026-12-08 | CH-044, CH-045 | 2026-12-14 |
 | 3. Integrate | Rev B STEP installed in the final CAD (`pcb_integration.py`); physical integration and acceptance open | [Final CAD and verification](../../final/v1/README.md#pcb-geometry-in-the-whole-robot-assembly) | 2026-12-14 |
 
 ## Inputs
@@ -263,7 +263,7 @@ India-held window watchdogs on element14 (TPS3813K33, MAX6323) have windows of h
 8. GP2Y bypass: Sharp asks for ≥ 10 µF "near this product", but its end of `W34` is wires soldered to the S3B-PH pins (D-027). Its LED pulses return on the same GND wire as the Hall, which offsets the Hall reading (`E`: a 300 mA pulse × about 75 mΩ of AWG30 ≈ 22 mV ≈ 1.5 mT, an eighth of the 12 mT trip). Proposed: 10 µF at `J10-8` on PCB-10, a 10 µF 0805 tacked across the S3B-PH pins, and Hall sampling between GP2Y pulses. Bench item 19 measures it.
 9. GP2Y `Vo` scaling into GPIO1 (series resistor or divider), and the `HALL_OUT` open-wire pull (1 MΩ to GND): values at lesson 2.
 10. `JP_SVC` must be reachable with the module fitted, so not under the DevKitC: a 2-pin header or solder jumper in the GH band's free corner.
-11. DevKitC revision: confirm v1.1 (GPIO38 LED) on the received board and measure the bottom-side protrusions (USB shell legs, header joints) against the 2.0 mm under-board limit. *Module checked 2026-12-14: N8R8 ([D-141](../../decisions.md#d-141)), which rev B fits ([D-142](../../decisions.md#d-142)). Before ordering, check the board's layout (Open items 1). Check the underside protrusions when fitting it.*
+11. DevKitC revision: confirm v1.1 (GPIO38 LED) on the received board and measure the bottom-side protrusions (USB shell legs, header joints) against the 2.0 mm under-board limit. *Module checked 2026-12-14: N8R8 ([D-141](../../decisions.md#d-141)), which rev B fits ([D-142](../../decisions.md#d-142)). Layout confirmed 2026-12-14: v1.1 silkscreen, rows 22.86 mm, J3 labels in order ([D-143](../../decisions.md#d-143)). Check the underside protrusions when fitting it.*
 12. CAD: the body source keeps the clone DevKitC and four screws (subsystem sources are not edited); the final CAD replaces them (D-068 `DROID_REMOVES`/`DROID_INSERTS`). Espressif's footprint (`espressif/kicad-libraries`, `ESP32-S3-DevKitC`) is the DevKitC footprint, with the drill opened to about 1.0 mm for 0.64 mm square pins.
 13. **Stage 3 harness:** the v1.1 board's UART USB-C touches `HARNESS_HEAD_RISER_LOWER` (0.5 × 0.6 mm), and that reserve already crosses the USB service corridor. Re-route the head riser. *Closed: D-109 deleted that reserve from the droid CAD (D-141 note).*
 
@@ -501,41 +501,33 @@ Rev B, 2026-12-14 ([D-142](../../decisions.md#d-142)). Rev A's outputs stay in [
 
 Everything still to do for PCB-10, by stage. The design is closed.
 
-**Before ordering ([D-142](../../decisions.md#d-142)), one check on the DevKitC in hand.** Rev B is drawn for Espressif's own v1.1 board. A look and a ruler confirm yours is one (gap 11):
-
-1. **The board.** The silkscreen reads `ESP32-S3-DevKitC-1` and `v1.1` (on v1.1 the RGB LED is wired to GPIO38).
-   - **Row spacing:** the two header rows are **22.86 mm** apart, centre to centre, or nine pin pitches. Some clones space them 25.4 mm (ten pitches), and a clone won't fit this board at all.
-   - **Pin labels:** they read in the order of the *Header pins* table above. On J3, from the antenna end: G, TX, RX, 1, 2, 42, 41, **40, 39**, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, G, G.
-
-   If any of these differ, stop before ordering: the footprint would need changing.
-
 **In the quote (stage 2, with the batch, D-064)**, details in [`fab/revB/README.md`](fab/revB/README.md):
 
-2. The supplier DFM check. Watch U3's 0.65 mm pitch, the notch and the 97 tented vias.
-3. The lab buys and fits every part on the lab BOM, including the J10 connectors (the GH headers and the Micro-Fit) and JP1. Passive selections are in `design/assembly-parts.json`.
-4. Consignment:
+1. The supplier DFM check. Watch U3's 0.65 mm pitch, the notch and the 97 tented vias.
+2. The lab buys and fits every part on the lab BOM, including the J10 connectors (the GH headers and the Micro-Fit) and JP1. Passive selections are in `design/assembly-parts.json`.
+3. Consignment:
    - U2, SN65HVD31DR: inside the builder's 12, in transit from Mouser India;
    - U3, TPS3436CCCBGDDFRQ1: ordered from Mouser India on 2026-11-19, quantity not reported, 3 needed.
-5. Three boards: one installed, a spare and a bench board. Quote rev B only.
+4. Three boards: one installed, a spare and a bench board. Quote rev B only.
 
 **After arrival (acceptance):**
 
-6. Hand-solder the DevKitC flat on its header plastic after assembly, then clip the tails to 1.5 mm. Check the DevKitC's underside on the way (USB shell legs, header joints): nothing may reach the parts under it, which stand up to 1.45 mm in the 2.5 mm gap.
-7. **N10, the motion sensor (D-141):**
+5. Hand-solder the DevKitC flat on its header plastic after assembly, then clip the tails to 1.5 mm. Check the DevKitC's underside on the way (USB shell legs, header joints): nothing may reach the parts under it, which stand up to 1.45 mm in the 2.5 mm gap.
+6. **N10, the motion sensor (D-141):**
    - identify the breakout, its rails and its pull-ups;
    - read WHO_AM_I 0x68 at 100 kHz;
    - get live samples.
 
    The conditions are in [the IMU decision](../fab-handoff/imu-mpu6050-decision.md). An early breadboard run on the DevKitC in hand is optional.
-8. N8 with D1 alone (*Review corrections* below), then decide on the W11 SS34.
-9. Watchdog fault injections F-25/F-26: stop the feed, feed too fast, and fit JP1. Each must put both drivers to sleep.
+7. N8 with D1 alone (*Review corrections* below), then decide on the W11 SS34.
+8. Watchdog fault injections F-25/F-26: stop the feed, feed too fast, and fit JP1. Each must put both drivers to sleep.
    - **Rev B boot check (D-142):** at power-up and through a reset, `SLP` (TP12) stays low while GPIO39 floats up on its reset pull-up. After firmware init, `J10-5` pins 2/3 read low before `SLP` rises.
-10. Wire `W25` (`J10-2` ↔ PCB-09 `J9-2`) 1:1 in the reordered pin order.
-11. Bench:
+9. Wire `W25` (`J10-2` ↔ PCB-09 `J9-2`) 1:1 in the reordered pin order.
+10. Bench:
     - fit R18/R19 (RS-422 bias) and R24–R27 (encoder pull-ups) only if needed;
     - check the clearance where the J10-1 cable bends past the motor inline pair.
 
-**Done since rev A:** rev B ([D-142](../../decisions.md#d-142)), and the stage-3 harness re-routes. W34 has ended at `J10-8` and W36 at `J10-10` since 2026-11-17 (check_d106_harness 134/134, check_chassis_harness 96/96), and D-109 deleted the head-riser reserve. The droid CAD still draws a plug on the DNP `J10-12`, which is harmless.
+**Done since rev A:** rev B ([D-142](../../decisions.md#d-142)); the DevKitC layout check (v1.1 silkscreen, rows 22.86 mm, J3 labels; builder 2026-12-14, [D-143](../../decisions.md#d-143)); and the stage-3 harness re-routes. W34 has ended at `J10-8` and W36 at `J10-10` since 2026-11-17 (check_d106_harness 134/134, check_chassis_harness 96/96), and D-109 deleted the head-riser reserve. The droid CAD still draws a plug on the DNP `J10-12`, which is harmless.
 
 ## Log
 
@@ -557,6 +549,7 @@ Record dated entries: decisions raised, revisions, orders, bench results.
   - GPIO39's reset pull-up was found in the datasheet; the U4 sleep gate covers it, and a firmware rule and a boot check were added.
   - The schematic notes lost their v0.2 pin numbers.
   - Results: ERC 0/0; DRC 0/0/0 (57 library warnings, as rev A); audit PASS 65; fit 7/7; whole-robot integration PASS; fab outputs in `fab/revB/`. `pcb_integration.py` installs rev B, and the lab handoff carries `PCB-10-revB`.
+- **2026-12-14:** [D-143](../../decisions.md#d-143). The builder checked the DevKitC in hand: silkscreen `v1.1`, header rows 22.86 mm apart, J3 labels in the README order. Rev B's last pre-order check passed, so it is ready to quote with the batch, with no gate.
 
 ## Review corrections — 2026-11-19
 

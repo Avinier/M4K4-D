@@ -168,7 +168,7 @@ th { font-weight: 600; color: var(--muted); font-size: .8rem; }
     <span class="chip ok">Rev B done 14 Dec · ERC 0 · DRC 0 errors · parity clean</span>
     <span class="chip ok">Fit in the robot 7/7 (rev B) · mount 9/9 · cable ends 134/134</span>
     <span class="chip ok">Your N8R8 DevKitC fits: left motor lines moved to pins 40/39 (D-142)</span>
-    <span class="chip warn">Before ordering: one look at your DevKitC's layout</span>
+    <span class="chip ok">DevKitC layout checked 14 Dec: ready to quote (D-143)</span>
     <span class="chip ok">Motion-sensor test moved to after arrival (D-141)</span>
   </div>
 </header>
@@ -314,14 +314,14 @@ th { font-weight: 600; color: var(--muted); font-size: .8rem; }
       <div class="rec"><b>Decided (D-141):</b> the test (N10) runs after the boards arrive, as for PCB-08 and PCB-09. Optional and good practice: try it on a breadboard any time with your N8R8 DevKitC, the MPU-6050 and four jumper wires. Ask the chip for its ID and it should answer <span class="mono">0x68</span>.</div>
     </div>
 
-    <div class="card cad">
-      <span class="eyebrow">Before ordering · one look at your DevKitC (D-142)</span>
-      <h3>Is it Espressif's own v1.1 board?</h3>
-      <p>Rev B is drawn for Espressif's own v1.1 board. A ruler and two minutes confirm yours is one:</p>
+    <div class="card done">
+      <span class="eyebrow">Checked 14 Dec · your DevKitC (D-143)</span>
+      <h3>It's Espressif's own v1.1 board</h3>
+      <p>Rev B is drawn for Espressif's own v1.1 board. You checked the three things that could have changed the copper, and all three match, so rev B goes to the quote as drawn:</p>
       <ol>
         <li><b>Printed on the board:</b> <span class="mono">ESP32-S3-DevKitC-1</span> and <span class="mono">v1.1</span>.</li>
         <li><b>Row spacing:</b> from the centre of a pin to the centre of the pin opposite it: <span class="mono">22.86 mm</span>, nine pin steps. Some clones use 25.4 mm (ten steps), and those won't fit the holes.</li>
-        <li><b>Pin labels</b> along the row by the module: <span class="mono">G, TX, RX, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, G, G</span>, starting at the antenna end. If yours differ, stop before ordering.</li>
+        <li><b>Pin labels</b> along the row by the module: <span class="mono">G, TX, RX, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, G, G</span>, starting at the antenna end.</li>
       </ol>
     </div>
 

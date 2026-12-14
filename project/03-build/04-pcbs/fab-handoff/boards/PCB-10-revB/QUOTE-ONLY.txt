@@ -1,4 +1,4 @@
 QUOTE / CAM REVIEW ONLY — NOT AUTHORIZED FOR PRODUCTION
 
-D-142 (2026-12-14): rev B moves the left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (rev A is superseded, do not quote it). One check before committing: the builder confirms the DevKitC in hand has Espressif's v1.1 layout (header rows 22.86 mm apart, pin labels in the PCB-10 README's J1/J3 order). MPU-6050 N10 is acceptance after arrival.
+Rev B only (D-142, 2026-12-14): rev A is superseded, do not quote it. No pre-order hold since D-143 (the builder's DevKitC has Espressif's v1.1 layout). Quote and supplier CAM/DFM review only; separate production release required. MPU-6050 N10 is acceptance after arrival.
 Quoted quantity: 3. Production authorization: NONE. Do not build from this package without a separate release.

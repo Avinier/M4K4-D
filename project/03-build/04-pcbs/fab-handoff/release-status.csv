@@ -1,7 +1,7 @@
 Board,Quoted sets,Production authorization,Hold / restriction
 PCB-08,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
 PCB-09,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
-PCB-10,3,NONE — QUOTE ONLY,"D-142 (2026-12-14): rev B moves the left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (rev A is superseded, do not quote it). One check before committing: the builder confirms the DevKitC in hand has Espressif's v1.1 layout (header rows 22.86 mm apart, pin labels in the PCB-10 README's J1/J3 order). MPU-6050 N10 is acceptance after arrival."
+PCB-10,3,NONE — QUOTE ONLY,"Rev B only (D-142, 2026-12-14): rev A is superseded, do not quote it. No pre-order hold since D-143 (the builder's DevKitC has Espressif's v1.1 layout). Quote and supplier CAM/DFM review only; separate production release required. MPU-6050 N10 is acceptance after arrival."
 PCB-11,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
 PCB-12,3,NONE — QUOTE ONLY,"Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold."
 PCB-15,3,NONE — QUOTE ONLY,Quote and supplier CAM/DFM review only; separate production release required.
