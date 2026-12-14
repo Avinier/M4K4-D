@@ -5264,6 +5264,7 @@ The check that could change copper was the DevKitC itself, which was received on
   - `audit_review.py`: PASS. 65 assembled parts; the BOM is unchanged, and R11/R13 are the only placement change.
   - `check_pcb10_fit.py`: 7/7 on the rev B STEP, with rev A's clearances.
   - `check_pcb_integration.py`: PASS on the current assembly built in memory: 8 boards, 0 cross-board collisions, 0 static interferences, about 4 min. R13's new place shows only as a bounding-box neighbour of upright 2, whose hook reaches the F face; the exact check finds no overlap.
+  - Both whole-robot STEPs rebuilt with `--force` (2026-12-14); `check_pcb_integration.py --from-step makad-v1.step` also PASS, with the same 8 boards and no collision or interference.
 - **Release.** Rev B is quote only, like the rest of the batch. One pre-order check remains, the only one left that could change copper: the DevKitC in hand must have Espressif's v1.1 layout. That means the silkscreen reads v1.1, the header rows are 22.86 mm apart, and the pin labels follow the README's order. Underside protrusions are checked at fitting, and N10 stays acceptance (D-141). Rev A is superseded: don't quote or order it.
 
 **Where.**
