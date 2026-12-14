@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 # D-093/D-095: PCB-05 and PCB-06 became bought modules and PCB-13 was deleted.
 # D107: six completed designs; PCB08 rev B and PCB12 rev A replace
 # the superseded cassette, PCB14 and PCB16 installation.
+# D-142: PCB-10 is rev B (left motor lines on GPIO40/39, for the N8R8 DevKitC).
 BOARDS = {8:"pcb-08-yaw-junction", 9:"pcb-09-c0-link-adapter", 10:"pcb-10-c3-carrier", 11:"pcb-11-status-led",
           12:"pcb-12-c2-head-carrier", 15:"pcb-15-nose-hall", 17:"pcb-17-balance-fuse-cards"}
 GROUPS = {8:"PCB-08 yaw junction", 9:"PCB-09 C0 link adapter", 10:"PCB-10 C3 controller carrier",
@@ -23,7 +24,7 @@ GROUPS = {8:"PCB-08 yaw junction", 9:"PCB-09 C0 link adapter", 10:"PCB-10 C3 con
           15:"PCB-15 nose Hall carrier", 17:"PCB-17 balance-tap fuse cards"}
 def source_path(number):
     name = BOARDS[number]
-    revision = "revB" if number in (8,9) else "revA"
+    revision = "revB" if number in (8,9,10) else "revA"
     return ROOT / "04-pcbs" / name / "cad" / (name + f"-{revision}.step")
 
 
@@ -128,7 +129,7 @@ def installed_board(number, instance, loc):
         if label.endswith("_PCB"):
             part.color=Color(0.08,0.36,0.16)
         parts.append(part)
-    revision = "REVB" if number in (8,9) else "REVA"
+    revision = "REVB" if number in (8,9,10) else "REVA"
     return Compound(label=f"PCB{number:02d}_KICAD_{revision}_{instance}",children=parts)
 
 

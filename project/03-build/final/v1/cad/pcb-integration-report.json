@@ -3,10 +3,10 @@
     "obsolete_labels": [],
     "individual_W47_wires": 12,
     "head_retaining_tie_bbox": [
-      -25.181259231222995,
+      -25.18125923122285,
       -28.25,
       257.0,
-      8.018740768777,
+      8.018740768777146,
       -25.75,
       260.6
     ]
@@ -74,14 +74,14 @@
       "components": 3,
       "dnp_omitted": [],
       "core_bbox": [
-        50.473740768777,
+        50.47374076877715,
         12.700000000000003,
         278.8,
-        51.183740768777,
+        51.18374076877715,
         17.700000000000003,
         283.8
       ],
-      "transform_bbox_error_mm": 1.4921397450962104e-13
+      "transform_bbox_error_mm": 0.0
     },
     {
       "board": 12,
@@ -89,14 +89,14 @@
       "components": 21,
       "dnp_omitted": [],
       "core_bbox": [
-        33.418740768777,
+        33.41874076877715,
         -44.0,
         197.5,
-        34.128740768777,
+        34.12874076877715,
         -14.0,
         241.0
       ],
-      "transform_bbox_error_mm": 1.4921397450962104e-13
+      "transform_bbox_error_mm": 0.0
     },
     {
       "board": 15,
@@ -104,14 +104,14 @@
       "components": 4,
       "dnp_omitted": [],
       "core_bbox": [
-        126.245,
+        126.24499999999999,
         7.0,
         30.400000000000006,
-        126.955,
+        126.95499999999998,
         13.0,
         35.0
       ],
-      "transform_bbox_error_mm": 1.4210854715202004e-14
+      "transform_bbox_error_mm": 0.0
     },
     {
       "board": 17,
@@ -217,7 +217,7 @@
     {
       "part": "PCB08_MAIN_06__pcb-08-yaw-junction_PCB",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/D107_PCB08_REMOVABLE_KEEPER",
-      "bbox_gap_lower_bound_mm": 0.23499999999999943
+      "bbox_gap_lower_bound_mm": 0.23499999999998522
     },
     {
       "part": "PCB08_MAIN_06__pcb-08-yaw-junction_PCB",
@@ -456,8 +456,8 @@
     },
     {
       "part": "PCB09_MAIN_25__J1",
-      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/=>[0:1:1:361]",
-      "bbox_gap_lower_bound_mm": 0.2725009252405215
+      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/?",
+      "bbox_gap_lower_bound_mm": 0.2725009252406565
     },
     {
       "part": "PCB09_MAIN_25__J1",
@@ -511,18 +511,18 @@
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/C0_RASPBERRY_PI5_EXACT_STEP/=>[0:1:1:346]",
+      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/C0_RASPBERRY_PI5_EXACT_STEP/?",
       "bbox_gap_lower_bound_mm": 0
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/=>[0:1:1:361]",
+      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/?",
       "bbox_gap_lower_bound_mm": 0
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/=>[0:1:1:362]",
-      "bbox_gap_lower_bound_mm": 0.19999990000022905
+      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/PI5_ACTIVE_COOLER_STEP/?",
+      "bbox_gap_lower_bound_mm": 0.19999990000001588
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
@@ -531,17 +531,17 @@
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:506]",
+      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/?",
       "bbox_gap_lower_bound_mm": 0
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:509]",
+      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/?",
       "bbox_gap_lower_bound_mm": 0
     },
     {
       "part": "PCB09_MAIN_30__pcb-09-c0-link-adapter_PCB",
-      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/=>[0:1:1:510]",
+      "obstacle": "Makad v1/BODY_V1/BODY_YAW_STAGE/YAW_SERVO_ST3215_HS_STEP/?",
       "bbox_gap_lower_bound_mm": 0
     },
     {
@@ -1171,6 +1171,11 @@
     },
     {
       "part": "PCB10_MAIN_56__R13",
+      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/C3_CARRIER_PCB10_WITH_DEVKITC/BODY_FRAME_C3_CARRIER_UPRIGHT_2",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB10_MAIN_56__R13",
       "obstacle": "Makad v1/BODY_V1/BODY_SHELL",
       "bbox_gap_lower_bound_mm": 0
     },
@@ -1187,6 +1192,11 @@
     {
       "part": "PCB10_MAIN_58__R11",
       "obstacle": "Makad v1/BODY_V1/BODY_PRIMARY_FRAME/BODY_FRAME_MAIN_PRINT",
+      "bbox_gap_lower_bound_mm": 0
+    },
+    {
+      "part": "PCB10_MAIN_58__R11",
+      "obstacle": "Makad v1/BODY_V1/BODY_INTERNAL_ELECTRONICS/C3_CARRIER_PCB10_WITH_DEVKITC/BODY_FRAME_C3_CARRIER_UPRIGHT_2",
       "bbox_gap_lower_bound_mm": 0
     },
     {
@@ -1727,7 +1737,7 @@
     {
       "part": "PCB15_NOSE_04__pcb-15-nose-hall_PCB",
       "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/GP2Y0A21YK0F_STEP",
-      "bbox_gap_lower_bound_mm": 0
+      "bbox_gap_lower_bound_mm": 0.0
     },
     {
       "part": "PCB17_BM_02__F1",
@@ -1743,11 +1753,6 @@
       "part": "PCB17_BM_04__pcb-17-balance-fuse-cards_PCB",
       "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
       "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB17_BM_04__pcb-17-balance-fuse-cards_PCB",
-      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/BATTERY_2S1P_18650_PACK/BATTERY_BMS_PCB01_PACK_PROTECTION",
-      "bbox_gap_lower_bound_mm": 0.29999999999999716
     },
     {
       "part": "PCB17_BM_04__pcb-17-balance-fuse-cards_PCB",
@@ -1778,11 +1783,6 @@
       "part": "PCB17_BMINUS_BPLUS_03__pcb-17-balance-fuse-cards_PCB",
       "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/CHASSIS_PRIMARY_FRAME/CHASSIS_FRAME_FRONT_MODULE",
       "bbox_gap_lower_bound_mm": 0
-    },
-    {
-      "part": "PCB17_BMINUS_BPLUS_03__pcb-17-balance-fuse-cards_PCB",
-      "obstacle": "Makad v1/CHASSIS_V1_REFERENCE/BATTERY_2S1P_18650_PACK/BATTERY_BMS_PCB01_PACK_PROTECTION",
-      "bbox_gap_lower_bound_mm": 0.29999999999999716
     },
     {
       "part": "PCB17_BMINUS_BPLUS_03__pcb-17-balance-fuse-cards_PCB",
@@ -1800,8 +1800,8 @@
       "sha256": "e5239bacd4fc9d49453fb01d22a75762b7252b239d77fca7125ab50525fe1d76"
     },
     "10": {
-      "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-10-c3-carrier/cad/pcb-10-c3-carrier-revA.step",
-      "sha256": "5d4f41a85a8e7397c44d6ae41c0ca0ee96ea6c311ce1b1d89188e81a60d2e475"
+      "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-10-c3-carrier/cad/pcb-10-c3-carrier-revB.step",
+      "sha256": "510044dd56eba886d603b51004fed4e4de129e893ebddf3b7637d4e6bc9584a9"
     },
     "11": {
       "path": "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-11-status-led/cad/pcb-11-status-led-revA.step",
@@ -1821,9 +1821,5 @@
     }
   },
   "scope": "replacement count, core transforms, duplicate placeholder removal and exact static cross-board/robot intersection volume; static bbox neighbours are conservative candidates, not measured clearances; own fixing/plug contacts and the PCB09 socket on the Pi header excluded; bought modules are obstacles; per-board installation sweeps are separate",
-  "checked_step": {
-    "path": "makad-v1.step",
-    "sha256": "c758144bde3800078b0b73ca18d4b6b4195eebc027d25202da87f8acf71a7ff2"
-  },
   "result": "PASS"
 }

@@ -1,6 +1,8 @@
 # PCB-10 — C3 controller carrier
 
-**MPU-6050 amendment — 2026-11-23 ([D-126](../../decisions.md#d-126)):** retain rev A copper; J10-7 pin 3 / GPIO8 becomes I2C SCL through R28 (33 Ω), pin 4 / GPIO9 becomes SDA through R29 (33 Ω), initially 100 kHz. Pins 5/6/8 are unused at the IMU end; pin 7 / GPIO12 is INT through R32 (1 kΩ). SPI names below identify existing copper, not the new protocol. **Quote only: hold the three-board batch until the actual module’s rails/pull-ups and N10 I2C operation are verified.** See [the interface decision and wiring conditions](../fab-handoff/imu-mpu6050-decision.md).
+**Rev B — 2026-12-14 ([D-142](../../decisions.md#d-142)).** The DevKitC received on 2026-12-08 is an **N8R8** (shield marking `MCN8R8`). Its octal PSRAM takes GPIO35–37 (WROOM-1 datasheet v1.8, Table 3-1 note b; [D-141](../../decisions.md#d-141)), and rev A had the left driver's IN1_L on GPIO37 and IN2_L on GPIO36. The builder keeps that DevKitC, so **rev B moves IN1_L to GPIO40 (J3-8) and IN2_L to GPIO39 (J3-9)**. Nothing else changes: same outline, connectors, parts and nets. Rev B fits any 3.3 V DevKitC-1 v1.1: N8, N8R2, N8R8 or N16R8, but not an R16V (*The DevKitC as built*). Rev A is superseded; don't order it. **One check before ordering:** the DevKitC in hand must have Espressif's v1.1 layout (*Open items* 1).
+
+**MPU-6050 amendment — 2026-11-23 ([D-126](../../decisions.md#d-126)):** GPIO8/9 copper unchanged in rev A and rev B; J10-7 pin 3 / GPIO8 becomes I2C SCL through R28 (33 Ω), pin 4 / GPIO9 becomes SDA through R29 (33 Ω), initially 100 kHz. Pins 5/6/8 are unused at the IMU end; pin 7 / GPIO12 is INT through R32 (1 kΩ). SPI names below identify existing copper, not the new protocol. Since [D-141](../../decisions.md#d-141) the module's rails, pull-ups and N10 I2C test are **acceptance after arrival**, not an order gate: no outcome changes this copper. See [the interface decision and wiring conditions](../fab-handoff/imu-mpu6050-decision.md).
 
 Carrier for the C3 DevKitC: watchdog, READY, sleep gate, Hall and TCRT circuits.
 
@@ -20,9 +22,9 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 
 | Stage | Status | Revision / evidence | Date |
 |---|---|---|---|
-| 1. Design | **Done: rev A** (lesson 5). DRC 0 errors, 0 unconnected, parity clean; fit in the robot 7/7; fab outputs in [`fab/revA/`](fab/revA/README.md); inputs frozen with [D-068](../../decisions.md#d-068) | [`check_pcb10_mount.py`](../../final/v1/cad/check_pcb10_mount.py) 9/9, [`check_pcb10_fit.py`](../../final/v1/cad/check_pcb10_fit.py) 7/7 | 2026-10-28 |
-| 2. Procure | — | — | — |
-| 3. Integrate | CAD replacement complete; physical integration/acceptance open | [Final CAD and verification](../../final/v1/README.md#pcb-geometry-in-the-whole-robot-assembly) | 2026-11-01 |
+| 1. Design | **Done: rev B** ([D-142](../../decisions.md#d-142)): the left motor lines on GPIO40/39 for the N8R8. ERC 0/0; DRC 0 errors, 0 unconnected, parity clean; fit in the robot 7/7; fab outputs in [`fab/revB/`](fab/revB/README.md). Rev A (lesson 5, 2026-10-28) is superseded; inputs frozen with [D-068](../../decisions.md#d-068) | [`check_pcb10_mount.py`](../../final/v1/cad/check_pcb10_mount.py) 9/9, [`check_pcb10_fit.py`](../../final/v1/cad/check_pcb10_fit.py) 7/7 (rev B) | 2026-12-14 |
+| 2. Procure | **Quote only**, rev B in the [lab handoff](../fab-handoff/README.md). One pre-order check: the DevKitC in hand has Espressif's v1.1 layout (*Open items* 1). U2 is inside the builder's 12 SN65HVD31DR (in transit); U3 ordered 2026-11-19, quantity not reported; DevKitC (N8R8) received 2026-12-08 | CH-044, CH-045 | 2026-12-14 |
+| 3. Integrate | Rev B STEP installed in the final CAD (`pcb_integration.py`); physical integration and acceptance open | [Final CAD and verification](../../final/v1/README.md#pcb-geometry-in-the-whole-robot-assembly) | 2026-12-14 |
 
 ## Inputs
 
@@ -35,7 +37,7 @@ Frozen 2026-10-27 with [D-068](../../decisions.md#d-068): the builder left gaps 
 - RP-03 [base-control-architecture.md §3](../../../02-prototypes/RP-03-locomotion/base-control-architecture.md#3-pin-map-v01--esp32-s3-devkitc-1-n8) (pin map v0.1).
 - [power-boards.md §2.4](../power-boards.md#24-logic-to-c3-j10-5--j10-6-gh-6) (`J10-5`/`J10-6`, AND gate, `FLT`) and §6 (D-041: no E-stop, `J10-11` not fitted).
 - [D-013](../../decisions.md#d-013) and [nose-hall-board.md](../../01-chassis/v1/research/nose-hall-board.md) (`J10-8`); [D-016](../../decisions.md#d-016)/[D-021](../../decisions.md#d-021) and [rear-tcrt-lead.md](../../01-chassis/v1/research/rear-tcrt-lead.md) (`J10-10` and its circuit); [D-039](../../decisions.md#d-039) and [05-harness §5](../../05-harness/README.md#5-pinouts) (pinouts; encoders on the carrier 3V3); [D-048](../../decisions.md#d-048) (row repack).
-- BOM rows CH-044 (this board) and CH-045 (DevKitC-1-N8).
+- BOM rows CH-044 (this board) and CH-045 (DevKitC-1; the builder's is N8R8, D-142).
 - CAD: `C3_*` constants and `c3_carrier()` in [`body_v1_model.py`](../../02-body/v1/cad/body_v1_model.py), measured in the built body (*Envelope*).
 
 **Datasheets read.** Espressif [ESP32-S3-DevKitC-1 v1.1 user guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html), [dimension drawing](https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf) and [schematic](https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf); TI [THVD1451](https://www.ti.com/lit/ds/symlink/thvd1451.pdf) (SLLSEY3E), [TPS3436-Q1](https://www.ti.com/lit/ds/symlink/tps3436-q1.pdf) (SLVSGF1A), [SN74LVC1G08](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf), [SN74LVC1G11](https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf), [DRV5055](https://www.ti.com/lit/ds/symlink/drv5055.pdf); Sharp [GP2Y0A21YK0F](https://global.sharp/products/device/lineup/data/pdf/datasheet/gp2y0a21yk_e.pdf); AOS AO3400A (LCSC C20917 page); ThinkRobotics [MOT3001 page](https://thinkrobotics.com/products/25mm-encoder-dc-metal-gearmotors).
@@ -68,11 +70,19 @@ Two facts the pin map v0.1 did not have:
 - **On v1.1 the RGB LED is on GPIO38**, not GPIO48 (v1.0 had it on 48). So GPIO48 is free for `WDI` on v1.1, and GPIO38 drives the LED's data input, so it is not a clean spare. On a v1.0 board `WDI` would also clock the LED: harmless flicker, no fault.
 - **The 5V header pin is `VCC_5V`, downstream of the USB diodes** (1N5819 from each USB `VBUS`). A service USB cable therefore powers the DevKitC-side 5 V net. The fitted D1 blocks its direct path to `J10-1` and W11; N8 must still test indirect back-feed paths. See gap 4 and the review corrections below.
 
-GPIO35–37 are free on the N8 module (they go to octal PSRAM only on R8 variants, `CA-03`).
+**Which module variants fit.** Each WROOM-1 variant changes which pins the module keeps for itself. These are Espressif's facts: WROOM-1/1U datasheet v1.8, Tables 1-1 and 3-1; ESP32-S3 datasheet v2.2, Table 2-1.
 
-### GPIO map (v0.3, set at layout)
+| Module | GPIO35–37 | GPIO47/48 (`MCU_RDY`, `WDI`) | Ambient rating | Rev A | Rev B |
+|---|---|---|---|---|---|
+| N8, N8R2 (no PSRAM, or quad PSRAM) | Free | 3.3 V | −40…85 °C | Fits | Fits |
+| N8R8, N16R8 (octal PSRAM, ESP32-S3R8) | **PSRAM**: "not available for other uses" (note b) | 3.3 V | **−40…65 °C** (85 °C with PSRAM ECC, at 1/16 less PSRAM) | No: GPIO36/37 clash | **Fits** (the builder's board) |
+| N16R16VA and other R16V | PSRAM | **1.8 V** (note c): too low for U5 and U3's inputs at 3.3 V | −40…65 °C | No | No |
 
-v0.2 (D-068) assigned the pins by function; v0.3 reassigns them at placement (lesson 4, 2026-10-28) so that every track runs from its DevKitC pin to its connector without crossing another. The bottom pin row (J1, nearest the connectors) feeds the connectors in their left-to-right order; the top row (J3) carries the signals that go further down (row B and C connectors) and the watchdog cluster. The roles are unchanged and every rule still holds: no strapping or USB pins, the three analog inputs on ADC1, `MCU_RDY`/`WDI`/`NSLEEP` on plain GPIO, LEDC, PCNT, UART1 and the IMU's SPI through the GPIO matrix (the IMU runs at 10 MHz or less).
+GPIO35–37 stay unconnected on rev B. The 65 °C rating is the air around the module; Makad works indoors, so its body isn't expected to come near that, but don't box the DevKitC in with a hot part.
+
+### GPIO map (v0.4, rev B)
+
+v0.2 (D-068) assigned the pins by function; v0.3 reassigns them at placement (lesson 4, 2026-10-28) so that every track runs from its DevKitC pin to its connector without crossing another. **v0.4 (rev B, [D-142](../../decisions.md#d-142)) changes one row:** `IN1_L`/`IN2_L` move from GPIO37/36 to GPIO40/39, two pins further along the same J3 row, because GPIO35–37 belong to the N8R8's octal PSRAM. The pair keeps its left-to-right order, so its tracks still cross nothing else on their layer (*Rev B re-route*). The bottom pin row (J1, nearest the connectors) feeds the connectors in their left-to-right order; the top row (J3) carries the signals that go further down (row B and C connectors) and the watchdog cluster. The roles are unchanged and every rule still holds: no strapping or USB pins, the three analog inputs on ADC1, `MCU_RDY`/`WDI`/`NSLEEP` on plain GPIO, LEDC, PCNT, UART1 and the IMU's SPI through the GPIO matrix (the IMU runs at 10 MHz or less).
 
 | Function | GPIO | DevKitC pin | Carrier net / connector | v0.2 |
 |---|---:|---|---|---:|
@@ -89,30 +99,37 @@ v0.2 (D-068) assigned the pins by function; v0.3 reassigns them at placement (le
 | `GP2Y_VO` (ADC1_CH0) | 1 | J3-4 | `J10-8` pin 3 through the 10k/22k divider | 1 |
 | `HALL_OUT` (ADC1_CH1) | 2 | J3-5 | `J10-8` pin 5 (1 kΩ, 1 MΩ open-wire pull-down) | 10 |
 | `IN1_R`, `IN2_R` (LEDC) | 42, 41 | J3-6, J3-7 | `J10-6` pins 2, 3 | 12, 14 |
-| `IN1_L`, `IN2_L` (LEDC) | 37, 36 | J3-11, J3-12 | `J10-5` pins 2, 3 | 11, 13 |
+| `IN1_L`, `IN2_L` (LEDC) | **40, 39** (v0.3: 37, 36) | J3-8, J3-9 | `J10-5` pins 2, 3 | 11, 13 |
 | `WDI` | 48 | J3-16 | TPS3436 `WDI`, 10 kΩ pull-up | 48 |
 | `MCU_RDY` | 47 | J3-17 | READY gate input, pull-down | 2 |
 | `nSLEEP` | 21 | J3-18 | Sleep gate U4 input A, 100 kΩ pull-down | 21 |
 | IMU `INT2` | — | — | `J10-7` pin 8: not connected (PCB-07 is HOLD) | — |
 | Unused | 0, 3, 45, 46 (strapping); 19, 20, 43, 44 (USB) | | Not connected | |
-| Spare | **35, 39, 40**; 38 drives the v1.1 RGB LED | J3-13, J3-9, J3-8; J3-10 | Not connected | 15, 16, 39 |
+| Octal PSRAM (R8 modules) | 35, 36, 37 | J3-13, J3-12, J3-11 | Not connected: on the N8R8 they belong to the module | — |
+| Spare | 38 drives the v1.1 RGB LED | J3-10 | Not connected | — |
 
-**Budget.** 24 of the 28 assignable GPIO are used, as in v0.2. Unassigned and safe: **35, 39, 40**, plus 38 behind the board LED, so the `CA` §3 gate of at least two safe spares holds. ADC1 left free: GPIO6–10 are used digitally but stay ADC1-capable. `ENERGY_OK` (v0.1 GPIO39) still has no cable to C3; `ESTOP_N` (GPIO3) was deleted by D-041. The firmware's `c3_board_role.h` (RP-02 phase A) still has v0.1 and is regenerated from this table when the board is released (`CA-14`).
+**Budget.** The N8R8 leaves 25 assignable GPIO (the 28 of v0.2 less GPIO35–37), and the copper uses 24 of them, as before. The `CA` §3 gate (at least two safe spares) now rests on three pins whose jobs were retired after layout. Each already has copper to a connector:
+- **GPIO10 and GPIO11**: `J10-7` pins 5 and 6, through 33 Ω. These were the IMU's MISO and CS, unused since D-126 (I2C).
+- **GPIO17**: `J10-12` pin 3 through 1 kΩ, with a 100 kΩ pull-down. This was `MOTOR_PRESENT`; `J10-12` has been DNP since D-093.
+
+GPIO38 sits behind the board LED. ADC1 left free: GPIO6–10 are used digitally but stay ADC1-capable. `ENERGY_OK` (v0.1 GPIO39) still has no cable to C3; `ESTOP_N` (GPIO3) was deleted by D-041. The firmware's `c3_board_role.h` (RP-02 phase A) still has v0.1 and is regenerated from this table when the board is released (`CA-14`).
+
+**GPIO39 at reset (rev B).** Per the ESP32-S3 datasheet v2.2, Table 2-1 note 7, MTCK (GPIO39) has its 45 kΩ weak pull-up on after reset while `EFUSE_DIS_PAD_JTAG` is 0, which is the factory state. GPIO40–42 are plain inputs, and none of GPIO35–42 glitches at power-up (Table 2-2). So `IN2_L` may read high from reset until firmware sets GPIO39, and the left driver could then run one way. It can't, because the hardware holds both drivers asleep: U4 keeps `SLP` low until firmware raises both `NSLEEP` (GPIO21, 100 kΩ pull-down) and `MCU_RDY` (GPIO47, 10 kΩ pull-down). A reset releases those two pins to their pull-downs, so the drivers fall asleep whenever GPIO39 floats up. **Firmware rule:** set GPIO40 and GPIO39 to LEDC at 0 % (or drive them low) before raising `NSLEEP` or `MCU_RDY`. The right pair is unaffected: GPIO41/42 have no pull.
 
 ### Circuit
 
 | Block | Parts | Rules |
 |---|---|---|
-| DevKitC | U1 ESP32-S3-DevKitC-1-N8 (CH-045), soldered through its 2 × 22 headers | 5V pin from `J10-1` (gap 4); 3V3 pins feed the carrier's 3.3 V logic; EN (J1-3) pulled low by the watchdog |
+| DevKitC | U1 ESP32-S3-DevKitC-1 v1.1, the builder's N8R8 (CH-045; rev B fits any 3.3 V module), soldered through its 2 × 22 headers | 5V pin from `J10-1` (gap 4); 3V3 pins feed the carrier's 3.3 V logic; EN (J1-3) pulled low by the watchdog |
 | Base link (`CA-05`) | U2 SN65HVD31DR ([D-122](../../decisions.md#d-122); designed around the pin-identical THVD1451) (or gap 3), 120 Ω across the receiver `A`/`B`, 0.1 µF at `VCC` | Full duplex, 921.6 kbaud. Open, short and idle fail-safe in the part, so no bias resistors. PCB-10 terminates its own receiver; PCB-09 terminates its own |
 | Watchdog (`BD-10`, D-068) | U3 **TPS3436CCCBGDDFRQ1**, pinout C, SOT-23-8 (DDF) | `SET0`, `SET1` to GND: tWC 5 ms, tWO 15 ms, so feed every 10 ms (window 5.5–18 ms, late fault ≤ 22 ms); 500 ms startup delay (first edge from early boot), 200 ms `WDO` assert. `WDI` from GPIO48 with 10 kΩ pull-up. `WDO` open drain, 10 kΩ pull-up, to DevKitC EN and the READY gate. `WD-EN` pulled high; service jumper `JP_SVC` to GND disables the watchdog and forces READY low. `MR`: see gap 7. 0.1 µF at `VDD` (datasheet) |
-| READY (`BD-10`, `BC-08`) | U5 74LVC1G11 (3-input AND) | `C3_READY = WDO ∧ WD-EN ∧ MCU_RDY`. `MCU_RDY` (GPIO2) has a 10 kΩ pull-down. Output through ≥ 1 kΩ to `J10-12` pin 2 (`BASE_READY` at PCB-03) and to U4 |
+| READY (`BD-10`, `BC-08`) | U5 74LVC1G11 (3-input AND) | `C3_READY = WDO ∧ WD-EN ∧ MCU_RDY`. `MCU_RDY` (GPIO47) has a 10 kΩ pull-down. Output through ≥ 1 kΩ to `J10-12` pin 2 (`BASE_READY` at PCB-03) and to U4 |
 | Sleep gate (power-boards §2.4) | U4 74LVC1G08 | `SLP = nSLEEP ∧ C3_READY`, each input with 100 kΩ to GND, output to `J10-5`/`J10-6` pin 1. Replaces the N-FET stages (`VIH` 2.5 V) |
-| Driver fault | R | `FLT` wired-OR, 10 kΩ to 3V3 at GPIO9 |
-| Rear TCRT ([rear-tcrt-lead.md](../../01-chassis/v1/research/rear-tcrt-lead.md)) | R 100 Ω (LED), Q1 AO3400A, R 100 kΩ gate pull-down, R 10 kΩ load (bench value), C 1 nF | As specified there; plus ≥ 1 kΩ series into GPIO8 (harness rule) |
-| Nose (`J10-8`) | 10 µF + 0.1 µF on +5V; series ≥ 1 kΩ into GPIO1 and GPIO10; a defined bias on `HALL_OUT` | GP2Y `Vo` reaches 0.55 + 2.15 = **2.70 V maximum at 10 cm** and more nearer (abs. max `Vcc` + 0.3 V): divider or series resistor at lesson 2. An unplugged Hall line needs a pull (nose-hall-board.md review gate): 1 MΩ to GND reads an open wire as 0 V |
+| Driver fault | R | `FLT` wired-OR, 10 kΩ to 3V3, then 1 kΩ (R16) into GPIO18 |
+| Rear TCRT ([rear-tcrt-lead.md](../../01-chassis/v1/research/rear-tcrt-lead.md)) | R 100 Ω (LED), Q1 AO3400A, R 100 kΩ gate pull-down, R 10 kΩ load (bench value), C 1 nF | As specified there: LED switch Q1 on GPIO4, plus 1 kΩ series (R37) into GPIO5 (harness rule) |
+| Nose (`J10-8`) | 10 µF + 0.1 µF on +5V; series ≥ 1 kΩ into GPIO1 (through the divider) and GPIO2; a defined bias on `HALL_OUT` | GP2Y `Vo` reaches 0.55 + 2.15 = **2.70 V maximum at 10 cm** and more nearer (abs. max `Vcc` + 0.3 V): divider or series resistor at lesson 2. An unplugged Hall line needs a pull (nose-hall-board.md review gate): 1 MΩ to GND reads an open wire as 0 V |
 | Encoders | 33–100 Ω series on A/B; pull-up footprints | MOT3001 encoder runs on 3.3–5 V with digital outputs (vendor page). Output type unknown, so fit-optional pull-ups |
-| IMU (`J10-7`) | 33–100 Ω series on SCLK, MOSI, MISO, CS | PCB-07 is HOLD |
+| IMU (`J10-7`) | 33 Ω series on GPIO8–11, 1 kΩ on INT1 (GPIO12) | Since [D-126](../../decisions.md#d-126): MPU-6050 on I2C, GPIO8 SCL and GPIO9 SDA; GPIO10/11 (old MISO, CS) unused |
 | Inputs from other boards | ≥ 1 kΩ series and 100 kΩ pull-down on `MOTOR_PRESENT` | Fail-inactive; harness rule `PA-11.6` |
 | Test points | Every rail, both link pairs, `WDI`, `WDO`, `C3_READY`, `SLP`, `FLT` | Not under the DevKitC: they would be unreachable once it is soldered |
 
@@ -246,9 +263,9 @@ India-held window watchdogs on element14 (TPS3813K33, MAX6323) have windows of h
 8. GP2Y bypass: Sharp asks for ≥ 10 µF "near this product", but its end of `W34` is wires soldered to the S3B-PH pins (D-027). Its LED pulses return on the same GND wire as the Hall, which offsets the Hall reading (`E`: a 300 mA pulse × about 75 mΩ of AWG30 ≈ 22 mV ≈ 1.5 mT, an eighth of the 12 mT trip). Proposed: 10 µF at `J10-8` on PCB-10, a 10 µF 0805 tacked across the S3B-PH pins, and Hall sampling between GP2Y pulses. Bench item 19 measures it.
 9. GP2Y `Vo` scaling into GPIO1 (series resistor or divider), and the `HALL_OUT` open-wire pull (1 MΩ to GND): values at lesson 2.
 10. `JP_SVC` must be reachable with the module fitted, so not under the DevKitC: a 2-pin header or solder jumper in the GH band's free corner.
-11. DevKitC revision: confirm v1.1 (GPIO38 LED) on the received board and measure the bottom-side protrusions (USB shell legs, header joints) against the 2.0 mm under-board limit.
+11. DevKitC revision: confirm v1.1 (GPIO38 LED) on the received board and measure the bottom-side protrusions (USB shell legs, header joints) against the 2.0 mm under-board limit. *Module checked 2026-12-14: N8R8 ([D-141](../../decisions.md#d-141)), which rev B fits ([D-142](../../decisions.md#d-142)). Before ordering, check the board's layout (Open items 1). Check the underside protrusions when fitting it.*
 12. CAD: the body source keeps the clone DevKitC and four screws (subsystem sources are not edited); the final CAD replaces them (D-068 `DROID_REMOVES`/`DROID_INSERTS`). Espressif's footprint (`espressif/kicad-libraries`, `ESP32-S3-DevKitC`) is the DevKitC footprint, with the drill opened to about 1.0 mm for 0.64 mm square pins.
-13. **Stage 3 harness:** the v1.1 board's UART USB-C touches `HARNESS_HEAD_RISER_LOWER` (0.5 × 0.6 mm), and that reserve already crosses the USB service corridor. Re-route the head riser.
+13. **Stage 3 harness:** the v1.1 board's UART USB-C touches `HARNESS_HEAD_RISER_LOWER` (0.5 × 0.6 mm), and that reserve already crosses the USB service corridor. Re-route the head riser. *Closed: D-109 deleted that reserve from the droid CAD (D-141 note).*
 
 ## Schematic
 
@@ -270,55 +287,55 @@ KiCad ships no 3D model for the DDF package (`Texas_DDF0008A…`) or the Micro-F
 
 | Ref | Part | Nets |
 |---|---|---|
-| U1 | Espressif ESP32-S3-DevKitC-1-N8 v1.1 (CH-045) | GPIO map v0.3 (set at layout). 3V3 (pads 1, 2) is the carrier's `+3V3`; 5V (21) on `+5V_DK`; RST/EN (3) on `WDO`; G (22, 23, 24, 44). Unused pads 13, 14, 25, 26, 30, 31, 32, 35, 36, 37, 42, 43 carry no-connect flags. Not in the position file: hand-soldered after PCBA, tails clipped to 1.5 mm |
+| U1 | Espressif ESP32-S3-DevKitC-1 v1.1, value `ESP32-S3-DevKitC-1-N8R8` since rev B (CH-045) | GPIO map v0.4 (rev B). 3V3 (pads 1, 2) is the carrier's `+3V3`; 5V (21) on `+5V_DK`; RST/EN (3) on `WDO`; G (22, 23, 24, 44). Unused pads 13, 14, 25, 26, 30, 31, 32, 33, 34, 35, 42, 43 carry no-connect flags (rev A: 36 and 37 instead of 33 and 34). Not in the position file: hand-soldered after PCBA, tails clipped to 1.5 mm |
 | J1 (`J10-1`) | Molex 43650-0200, W11 | 1 `+5V_IN`, 2 GND |
 | D1 | B5819W Schottky, SOD-123 (LCSC C8598) | `+5V_IN` → `+5V_DK` (D-068 E) |
 | C1, C2 / C3, C4 | 10 µF 0805 + 100 nF | `+5V_IN` / `+3V3` bulk |
 | U3 | TPS3436CCCBGDDFRQ1 | `WDI` (3) ← GPIO48, `MR` (2), `WD_EN` (6), SET0 (1) and SET1 (5) to GND, `WDO` (7), VDD (8) `+3V3`; C5 100 nF |
 | R1–R4 | 10 kΩ | Pull-ups on `WDI`, `WDO`, `WD_EN`, `MR` (board-specs §7; `MR` per gap 7) |
 | JP1 | 2.00 mm 1 × 2 header | `JP_SVC`: `WD_EN` to GND = watchdog off and READY low |
-| U5 | 74LVC1G11 | `READY` = `WDO` (A) ∧ `WD_EN` (B) ∧ `MCU_RDY` (C); C6 100 nF; R5 10 kΩ pull-down on `MCU_RDY` (GPIO2) |
+| U5 | 74LVC1G11 | `READY` = `WDO` (A) ∧ `WD_EN` (B) ∧ `MCU_RDY` (C); C6 100 nF; R5 10 kΩ pull-down on `MCU_RDY` (GPIO47) |
 | R6 | 1 kΩ | `READY` → `C3_READY` (`J10-12` pin 2) |
 | U4 | 74LVC1G08 | `SLP` = `NSLEEP` (GPIO21) ∧ `READY`; C7 100 nF; R7, R8 100 kΩ pull-downs on both inputs (power-boards §2.4) |
 | R9, R10 | 1 kΩ | `SLP` → `SLP_L` (`J10-5` pin 1), `SLP_R` (`J10-6` pin 1) |
 | J5, J6 (`J10-5/6`) | BM06B-GHS-TBT | 1 SLP, 2 IN1, 3 IN2, 4 `FLT`, 5 GND, 6 no connect |
-| R11–R14 | 100 Ω | GPIO11/12 → `IN1_L/R`, GPIO13/14 → `IN2_L/R` |
-| R15, R16 | 10 kΩ, 1 kΩ | `FLT` pull-up; `FLT` → `NFAULT` (GPIO9) |
+| R11–R14 | 100 Ω | R11 GPIO40 → `IN1_L`, R12 GPIO42 → `IN1_R`, R13 GPIO39 → `IN2_L`, R14 GPIO41 → `IN2_R` (rev A: R11 on GPIO37, R13 on GPIO36) |
+| R15, R16 | 10 kΩ, 1 kΩ | `FLT` pull-up; `FLT` → `NFAULT` (GPIO18) |
 | J2 (`J10-2`) | BM06B-GHS-TBT | 1 GND, 2 `C0TX_P`, 3 `C0TX_N`, 4 `C3TX_N`, 5 `C3TX_P`, 6 no connect (reordered at layout) |
-| U2 | THVD1451DR (alternate MAX3490EESA+) | D (3) ← `UART_TX` GPIO17, R (2) → `UART_RX` GPIO18, Y/Z (5/6) → `C3TX_P/N`, A/B (8/7) ← `C0TX_P/N`; C8 100 nF |
+| U2 | SN65HVD31DR ([D-122](../../decisions.md#d-122); drawn as the pin-identical THVD1451DR; alternate MAX3490EESA+) | D (3) ← `UART_TX` GPIO14, R (2) → `UART_RX` GPIO13, Y/Z (5/6) → `C3TX_P/N`, A/B (8/7) ← `C0TX_P/N`; C8 100 nF |
 | R17 | 120 Ω | Across `C0TX_P/N`: this end's receiver termination |
 | R18, R19 | 560 Ω, DNP | Idle bias `C0TX_P` to 3V3 and `C0TX_N` to GND, fitted only with the MAX3490 (about 0.32 V across 120 Ω) |
 | J3, J4 (`J10-3/4`) | BM04B-GHS-TBT | 1 GND, 2 `+3V3`, 3 A, 4 B |
-| R20–R23; R24–R27 | 100 Ω; 10 kΩ DNP | Encoder series into GPIO4–7; pull-ups to 3V3 until the encoder output type is known |
-| J7 (`J10-7`) | BM08B-GHS-TBT | 1 `+3V3`, 2 GND, 3 SCLK, 4 MOSI, 5 MISO, 6 CS, 7 INT1, 8 (INT2) no connect |
-| R28–R31; R32; R33 | 33 Ω; 1 kΩ; 10 kΩ | SPI series (GPIO37, 35, 36, 41); INT1 into GPIO42; CS pull-up so the IMU is deselected at boot |
+| R20–R23; R24–R27 | 100 Ω; 10 kΩ DNP | Encoder series: R20/R21 left A/B into GPIO15/16, R22/R23 right A/B into GPIO6/7; pull-ups to 3V3 until the encoder output type is known |
+| J7 (`J10-7`) | BM08B-GHS-TBT | 1 `+3V3`, 2 GND, 3 SCLK, 4 MOSI, 5 MISO, 6 CS, 7 INT1, 8 (INT2) no connect. Since D-126: 3 SCL, 4 SDA, 5 and 6 unused |
+| R28–R31; R32; R33 | 33 Ω; 1 kΩ; 10 kΩ | Series on GPIO8 (SCLK, now SCL), GPIO9 (MOSI, now SDA), GPIO10 (MISO) and GPIO11 (CS); INT1 into GPIO12; CS pull-up. Since D-126 only SCL, SDA and INT are used |
 | J10 (`J10-10`) | BM04B-GHS-TBT | 1 `LED_A`, 2 `LED_K`, 3 `TCRT_OUT`, 4 GND |
-| R34, Q1, R35 | 100 Ω 0603, AO3400A, 100 kΩ | LED from 3V3, low-side switch on GPIO47, gate pull-down (rear-tcrt-lead.md R1, Q1, R3) |
-| R36, C9, R37 | 10 kΩ 0603 (bench value), 1 nF, 1 kΩ | `TCRT_OUT` load and fail-safe pull-up (R2), ADC filter (C3), series into GPIO8 |
+| R34, Q1, R35 | 100 Ω 0603, AO3400A, 100 kΩ | LED from 3V3, low-side switch on GPIO4, gate pull-down (rear-tcrt-lead.md R1, Q1, R3) |
+| R36, C9, R37 | 10 kΩ 0603 (bench value), 1 nF, 1 kΩ | `TCRT_OUT` load and fail-safe pull-up (R2), ADC filter (C3), series into GPIO5 |
 | J8 (`J10-8`) | BM05B-GHS-TBT | 1 `+5V_IN`, 2 GND, 3 `GP2Y_VO`, 4 `+3V3`, 5 `HALL_OUT` |
 | C10 | 10 µF 0805 | `+5V_IN` at J8 pin 1 (GP2Y bypass, gap 8) |
 | R38, R39, C11 | 10 kΩ, 22 kΩ, 100 nF | `GP2Y_VO` → `GP2Y_ADC` (GPIO1): × 0.69, so 2.70 V at 10 cm reads 1.86 V and a 5 V fault 3.44 V (under the S3's 3.6 V). The GP2Y updates every ~38 ms, so the 0.7 ms filter costs nothing (gap 9) |
-| R40, R41, C12 | 1 MΩ, 1 kΩ, 1 nF | `HALL_OUT` open-wire pull-down (reads 0 V = fault), series and sample cap into GPIO10 (gap 9) |
+| R40, R41, C12 | 1 MΩ, 1 kΩ, 1 nF | `HALL_OUT` open-wire pull-down (reads 0 V = fault), series and sample cap into GPIO2 (gap 9) |
 | J12 (`J10-12`) | BM04B-GHS-TBT | 1 GND, 2 `C3_READY`, 3 `MOTOR_PRESENT`, 4 GND |
-| R42, R43 | 1 kΩ, 100 kΩ | `MOTOR_PRESENT` series into GPIO40, pull-down (fail-inactive) |
+| R42, R43 | 1 kΩ, 100 kΩ | `MOTOR_PRESENT` series into GPIO17, pull-down (fail-inactive); retired with J10-12 (D-093) |
 | TP1–TP4, TP9–TP12 | Ø1.0 pads, not in the BOM | `+5V_IN`, `+5V_DK`, `+3V3`, GND, `WDI`, `WDO`, `C3_READY`, `SLP`. Placed outside the DevKitC's shadow (lesson 1). Cut at layout (2026-10-28) from 15: the RS-422 pairs are probed on U2's pins, FLT on R16, WD_EN on JP1; MR is a static pull-up; TP11 moved from `READY` to `C3_READY`, the signal PCB-03 actually sees |
 | H1, H2 | Ø2.7 mm holes | The two lower M2.5 screws (D-068 A); no net |
 
 `PWR_FLAG` sits on `+5V_IN` (enters on J1), `+5V_DK` (the diode's output), `+3V3` (the DevKitC's regulator, whose pins Espressif types as power inputs) and GND. Unfitted parts carry KiCad's DNP flag.
 
-**ERC** (nightly `kicad-cli sch erc --severity-all`, 2026-10-28): **0 errors, 0 warnings.**
+**ERC** (nightly `kicad-cli sch erc --severity-all`, 2026-10-28): **0 errors, 0 warnings.** Rev B (2026-12-14): **0 errors, 0 warnings.** Rev B also corrected the notes column, which still quoted v0.2 pins (MCU_RDY "GPIO2", FLT "GPIO9", Q1 "GPIO47", TCRT "GPIO8", Hall "GPIO10"). The netlist never used them.
 
 **Check against the inputs**, row by row, from the exported netlist:
 
 | Input (lesson 1, D-068) | Netlist | Result |
 |---|---|---|
-| GPIO map v0.3 (re-checked after each layout change) | `TCRT_LED_EN` U1.4, `TCRT_ADC` U1.5, `ENC_R_A/B` U1.6/7, `ENC_L_A/B` U1.8/9, `MOTOR_PRESENT_MCU` U1.10, `NFAULT` U1.11, `IMU_SCLK_MCU` U1.12, `IMU_MOSI/MISO/CS/INT1_MCU` U1.15–18, `UART_RX/TX` U1.19/20, `NSLEEP` U1.27, `MCU_RDY` U1.28, `WDI` U1.29, `IN2_L/IN1_L_MCU` U1.33/34, `IN2_R/IN1_R_MCU` U1.38/39, `HALL_ADC` U1.40, `GP2Y_ADC` U1.41 | Match |
-| Unused pins open | U1 8, 9, 13, 14, 25, 26, 30, 31, 35, 36, 42, 43 unconnected (GPIO15, 16, 3, 46, 19, 20, 45, 0, 38, 39, 44, 43) | Match |
+| GPIO map v0.4 (rev B; re-checked after each layout change) | `TCRT_LED_EN` U1.4, `TCRT_ADC` U1.5, `ENC_R_A/B` U1.6/7, `ENC_L_A/B` U1.8/9, `MOTOR_PRESENT_MCU` U1.10, `NFAULT` U1.11, `IMU_SCLK_MCU` U1.12, `IMU_MOSI/MISO/CS/INT1_MCU` U1.15–18, `UART_RX/TX` U1.19/20, `NSLEEP` U1.27, `MCU_RDY` U1.28, `WDI` U1.29, `IN2_L/IN1_L_MCU` **U1.36/37** (rev A: 33/34), `IN2_R/IN1_R_MCU` U1.38/39, `HALL_ADC` U1.40, `GP2Y_ADC` U1.41 | Match |
+| Unused pins open | U1 13, 14, 25, 26, 30, 31, 32, 33, 34, 35, 42, 43 unconnected (GPIO3, 46, 19, 20, 45, 0, 35, 36, 37, 38, 44, 43) | Match |
 | 5 V in, back-feed diode | `+5V_IN`: J1.1, D1.2 (A), C1, C2, C10, J8.1, TP1. `+5V_DK`: D1.1 (K), U1.21, TP2 | Match |
 | Watchdog pinout C, SET 00 | `WDI` U3.3, R1, U1.29, TP9. `WDO` U3.7, R2, U1.3 (EN), U5.1, TP10. `WD_EN` U3.6, R3, JP1.1, U5.3. `MR` U3.2, R4. U3.1, U3.5, U3.4 on GND | Match |
-| READY = WDO ∧ WD-EN ∧ MCU_RDY; 1k out | `MCU_RDY` U5.6, R5, U1.40. `READY` U5.4, R6, R8, U4.2. `C3_READY` R6, J12.2, TP11 | Match |
+| READY = WDO ∧ WD-EN ∧ MCU_RDY; 1k out | `MCU_RDY` U5.6, R5, U1.28. `READY` U5.4, R6, R8, U4.2. `C3_READY` R6, J12.2, TP11 | Match |
 | SLP = NSLEEP ∧ READY, pulled down | `NSLEEP` U1.27, R7, U4.1. `SLP` U4.4, R9, R10, TP12 → `SLP_L` J5.1, `SLP_R` J6.1 | Match |
-| `FLT` wired-OR, 10k pull-up, GPIO9 | `FLT` J5.4, J6.4, R15, R16. `NFAULT` R16, U1.15 | Match |
+| `FLT` wired-OR, 10k pull-up, GPIO18 | `FLT` J5.4, J6.4, R15, R16. `NFAULT` R16, U1.11 | Match |
 | `J10-2` by direction, 120 Ω at this receiver | `C3TX_P/N` U2.5/6 → J2.5/4. `C0TX_P/N` J2.2/3 → U2.8/7, R17 across, R18/R19 (DNP). J2.6 open (order as reordered at layout) | Match |
 | `J10-8` order; nose circuits | J8.1 `+5V_IN`, J8.2 GND, J8.3 `GP2Y_VO` → R38 → `GP2Y_ADC` (R39, C11), J8.4 `+3V3`, J8.5 `HALL_OUT` (R40) → R41 → `HALL_ADC` (C12) | Match |
 | `J10-10` order; TCRT circuit | J10.1 `LED_A` ← R34 ← `+3V3`. J10.2 `LED_K` → Q1.3 (D); Q1.1 (G) `TCRT_LED_EN` with R35; Q1.2 (S) GND. J10.3 `TCRT_OUT` R36, C9, R37 → `TCRT_ADC` | Match |
@@ -326,6 +343,8 @@ KiCad ships no 3D model for the DDF package (`Texas_DDF0008A…`) or the Micro-F
 | One ground; every GH mounting pad on GND | `GND`: U1.22/23/24/44, U2–U5 grounds, J1.2, every J pin and MP named GND, JP1.2, Q1.2, all pull-downs and capacitors | Match |
 | `+3V3` from the DevKitC | `+3V3`: U1.1/2, U2–U5 VCC, C3–C8, J3.2, J4.2, J7.1, J8.4, all pull-ups, R34, R36, TP3 | Match |
 | Fixings no net | H1, H2 have no pins | Match |
+
+*Re-read 2026-12-14 ([D-141](../../decisions.md#d-141)) from the layout's pad nets: all 44 DevKitC pads matched GPIO map v0.3; the circuit and reference tables above had kept v0.2 pin numbers in places and now give the routed ones. Rev B ([D-142](../../decisions.md#d-142)) re-checked from its exported netlist and the board's pad nets: `IN1_L_MCU` R11.1–U1.37, `IN2_L_MCU` R13.1–U1.36, pads 32–35 open; the rows above match.*
 
 ## Board set-up
 
@@ -391,7 +410,7 @@ On two layers PCB-10 would not route. Under the DevKitC, every net from the top 
 | Group | Parts and positions | Why there |
 |---|---|---|
 | Bottom-row band | One series resistor flat over each DevKitC pin it serves, at y 124.4 (R37, R22, R23, R20, R21, R42, R16, R28–R32); pull-ups and pull-downs above them at y 122.6 (R24–R27, R43, R15, R33) | Each MCU end drops straight onto its pin, and each connector end leaves through the gap beside it. This is what GPIO map v0.3 is built around |
-| Top-row band | R38, R41, R12, R14, R11, R13, R7 at y 105.8; C11, R39, C12, R40 below | The same idea for the top row |
+| Top-row band | R38, R41, R12, R14, R11, R13, R7 at y 105.8; C11, R39, C12, R40 below. Rev B: R11/R13 under J3-8/9 (x 129.44, 131.98), beside R12/R14 | The same idea for the top row |
 | TCRT | R34 (112.42, 118.0), Q1 (117.9, 120.5), R35, R36, C9 by pins 1–5 | The LED switch and the receiver load sit next to the pins and J10-10 |
 | Watchdog and READY gate | U3 (148, 114), U5 (154, 114), U4 (160.6, 114) left to right in signal order, with C5–C7 above, R4 (MR), R1/R5/R7 under pins 29/28/27, R8 and R6 below | WDO → U5 → U4 → SLP flows left to right; nothing doubles back |
 | Supply | D1, C1, C2, C10 and TP1 by `J10-1`; C3/C4 on DevKitC pins 1/2 | |
@@ -406,7 +425,7 @@ Routed by hand through KiPy, 2026-10-28; every segment 0°, 45° or 90° (D-060)
 |---|---|
 | F.Cu | All parts. The bottom-row band (each resistor's drop onto its pin, then down its gap to the connector), the encoder, TCRT and IMU fans into row A, the FLT channel at y 135.7 between rows A and B, `SLP_R`'s channel at y 142.45 between rows B and C, the watchdog cluster, RS-422 from U2 to `J10-2`, `+5V_IN` |
 | In1.Cu | **Solid GND, no tracks.** One polygon over the whole board |
-| In2.Cu | +3V3 plane, plus three slow, static nets as tracks: `WDO` (y 112.25 across under the DevKitC, then down to pin 3), `C3_READY` (TP11 → `J10-12` pin 2) and `SLP` (TP12 → R9/R10). The plane still fills as one polygon |
+| In2.Cu | +3V3 plane, plus slow, static nets as tracks: `WDO` (y 112.25 across under the DevKitC, then down to pin 3), `C3_READY` (TP11 → `J10-12` pin 2), `SLP` (TP12 → R9/R10) and, since rev B, 8 mm of `MOTOR_PRESENT` where the left motor lines cross it. The plane still fills as one polygon |
 | B.Cu | The six top-row descents (GP2Y_VO, HALL_OUT, IN1/2_R, IN1/2_L), each in its own gap; `WDI`, `NSLEEP`, `WD_EN`; UART RX/TX from pins 19/20 under U2; `MOTOR_PRESENT` to row C; `+5V_DK` round the top and left edges to D1 |
 
 **What this board teaches** (new since PCB-05):
@@ -417,7 +436,7 @@ Routed by hand through KiPy, 2026-10-28; every segment 0°, 45° or 90° (D-060)
 - **Power takes the long way when the short way is full.** `+5V_DK` (D1 → DevKitC 5V pin, up to about 0.5 A) has no room through the middle, so it runs on B round the board edges: about 190 mm at 0.8 mm, roughly 0.12 Ω, so 60 mV at 0.5 A. The DevKitC's 3.3 V regulator has plenty of headroom after D1's 0.4 V.
 - **Via spacing is copper to copper.** A via (Ø0.67) next to a 0.2 mm track needs its centre 0.745 mm from the track's centreline (0.335 + 0.31 + 0.1). That is why most plane vias sit off-axis from their pads: they had to clear a B or In2 line running under them.
 
-Totals: 610 mm of track on F.Cu, 121 mm on In2, 469 mm on B.Cu; 96 vias, all 0.67/0.35.
+Totals (rev A): 610 mm of track on F.Cu, 121 mm on In2, 469 mm on B.Cu; 96 vias, all 0.67/0.35. Rev B: 610, 129 and 467 mm; 97 vias.
 
 **DRC** (nightly `kicad-cli pcb drc --schematic-parity --severity-all`, fab-neutral `.kicad_dru`, 2026-10-28): **0 errors, 0 unconnected pads, 0 schematic-parity issues**, no keep-out, courtyard or clearance hits, first time through. Both planes refilled before the check and fill as one polygon each. What remains:
 - 57 `lib_footprint_mismatch` warnings, the 1 nm round-off on parts that were turned during placement;
@@ -425,13 +444,45 @@ Totals: 610 mm of track on F.Cu, 121 mm on In2, 469 mm on B.Cu; 96 vias, all 0.6
 
 Reference labels are on the fab layers (`refs_to_fab()`). `audit()`: every part has its 3D model except U1, whose model is built at lesson 5. TP1–TP4 and TP9–TP12 are out of the BOM and position file, and so is U1 (the DevKitC is hand-soldered after assembly, not placed by the fab).
 
-## Checks and outputs (rev A)
+### Rev B re-route (2026-12-14, D-142)
 
-- **ERC** 0 errors, 0 warnings. **DRC** with schematic parity: 0 errors, 0 unconnected, plus the cosmetic warnings explained under Routing. **`audit()`**: every part that is placed has its 3D model, U1 included; TP1–TP4, TP9–TP12 and the holes are out of the position file.
-- **DevKitC model:** built from `pcb10_devkitc()` in `final/v1/cad/makad-v1.step.py`, so the board STEP and the robot CAD can't disagree about the DevKitC. Only a rotation and a shift into the footprint's frame (pad 1 at the origin, Z up from the F face) separate the two.
-- **Board STEP:** [`cad/pcb-10-c3-carrier-revA.step`](cad/pcb-10-c3-carrier-revA.step) (`--user-origin 0x0mm`): the board and all 73 modelled parts, unfitted ones included (the worst case for fit). The core runs Z 0–1.516, and parts sit 0.04 mm proud of the copper.
-- **Outputs:** [`fab/revA/`](fab/revA/README.md): Gerber X2 for the four copper layers, both masks, front paste and both silkscreens; Excellon drill (plated: 96 vias, the DevKitC's 44 holes, JP1, the Micro-Fit; non-plated: the two screw holes and the Micro-Fit's peg); the BOM and placement (65 parts each after the review, U1/J12 and the other unfitted parts out) in KiCad and JLCPCB CPL formats; a Gerber zip and the order parameters. Everything is from the board-local origin, and vias are tented both sides.
-- **Fit in the robot:** [`final/v1/cad/check_pcb10_fit.py`](../../final/v1/cad/check_pcb10_fit.py) places the STEP where the droid CAD has the carrier (droid edits applied) and measures the real parts against the chassis and body (about 6 min). **PASS, 7/7:**
+![Rev A and rev B around the left motor lines](design/revB-change.png)
+
+*Thick lines: `IN1_L`, `IN2_L` and `MOTOR_PRESENT`. Red F.Cu, blue B.Cu, amber In2. Drawn by `design/plot_revB_change.py`.*
+
+[`design/revB_changes.py`](design/revB_changes.py) makes the whole change from the rev A board, by hand-given coordinates as everywhere on this board (D-060). It is safe to rerun.
+
+| Change | Rev A | Rev B |
+|---|---|---|
+| `IN1_L` | GPIO37 (U1 pad 34) → R11 at x 137.06 → B.Cu down the x 137.82 gap | GPIO40 (pad 37) → R11 at x 129.44 → via (130.2, 107) → B.Cu down the **x 130.2** gap → 45° to the `J10-5` pin 2 via (141.035, 139) |
+| `IN2_L` | GPIO36 (pad 33) → R13 at x 139.6 → B.Cu down the x 140.36 gap | GPIO39 (pad 36) → R13 at x 131.98 → via (132.74, 107) → B.Cu down the **x 132.74** gap → 45° to the pin 3 via (142.285, 139), parallel to `IN1_L` 0.88 mm away |
+| R24/R25 `+3V3` vias | (129.95, 121.2), (132.49, 121.2): in those two gaps | 0.75 mm up and left, at (129.2, 121.34) and (131.74, 121.34) |
+| `MOTOR_PRESENT` | B.Cu from (135.6, 128.6) to (135.6, 140.725) | **In2** to a new via at (135.6, 136.6), below the F.Cu `FLT` channel, then B.Cu as before |
+| Back silkscreen | PCB-10 A | PCB-10 B |
+
+**What rev B teaches:**
+- **A pin map belongs to one module variant.** v0.3 was right for the N8 it was drawn for. The variant decides which pins exist, so read the module's marking before ordering the carrier, not after.
+- **Reuse a proven pattern.** The new left pair copies the right pair two pins over: resistor under the pin, via just below, B.Cu straight down the next gap. Its clearances (0.17 mm to the header pads) were already proven, so DRC passed at the first try.
+- **A crossing costs one via, so give it to the cheapest net.** The new lines had to cross `MOTOR_PRESENT`: it starts right of them at the DevKitC and ends left of them at `J10-12`. `MOTOR_PRESENT` is retired and never changes, so it dives to the inner +3V3 layer for 8 mm. The motor lines stay on B over unbroken copper.
+- **After you put a track in a plane, check the plane is still one piece.** In1 and In2 each still fill as a single polygon.
+
+**DRC, rev B** (nightly `kicad-cli pcb drc --schematic-parity --severity-all`, 2026-12-14): **0 errors, 0 unconnected pads, 0 schematic-parity issues**. What remains is rev A's 57 `lib_footprint_mismatch` warnings, nothing new.
+
+## Checks and outputs (rev B)
+
+Rev B, 2026-12-14 ([D-142](../../decisions.md#d-142)). Rev A's outputs stay in [`fab/revA/`](fab/revA/README.md) and [`cad/pcb-10-c3-carrier-revA.step`](cad/pcb-10-c3-carrier-revA.step) as the record; don't order them.
+
+- **ERC** 0 errors, 0 warnings. **DRC** with schematic parity: 0 errors, 0 unconnected, 0 parity, plus the 57 cosmetic library warnings explained under Routing. **`audit_review.py`**: PASS. D1's polarity is right, J12 is DNP, R42/R43 are kept, and BOM and placement agree on the same 65 parts. Every placed part has its 3D model, U1 included. TP1–TP4, TP9–TP12 and the holes are out of the position file.
+- **DevKitC model:** built from `pcb10_devkitc()` in `final/v1/cad/makad-v1.step.py`, so the board STEP and the robot CAD can't disagree about the DevKitC. Only a rotation and a shift into the footprint's frame (pad 1 at the origin, Z up from the F face) separate the two. Every DevKitC-1 v1.1 variant has the same outline, so it stands for the N8R8.
+- **Board STEP:** [`cad/pcb-10-c3-carrier-revB.step`](cad/pcb-10-c3-carrier-revB.step) (`--user-origin 0x0mm`). It holds the board and all 73 modelled parts, unfitted ones included (the worst case for fit). The core runs Z 0–1.516, and parts sit 0.04 mm proud of the copper. Against rev A only R11 and R13 have moved.
+- **Outputs:** [`fab/revB/`](fab/revB/README.md), from `design/export_fab.py`:
+  - Gerber X2 for the four copper layers, both masks, front paste and both silkscreens;
+  - Excellon drill: plated (97 vias, the DevKitC's 44 holes, JP1, the Micro-Fit) and non-plated (the two screw holes and the Micro-Fit's peg);
+  - the BOM and placement, 65 parts each, in KiCad and JLCPCB CPL formats; U1, J12 and the other unfitted parts are out. The BOM is the same as rev A's;
+  - a Gerber zip and the order parameters.
+
+  Everything is from the board-local origin, and vias are tented both sides.
+- **Fit in the robot:** [`final/v1/cad/check_pcb10_fit.py`](../../final/v1/cad/check_pcb10_fit.py) places the STEP where the droid CAD has the carrier, with the droid edits applied, and measures the real parts against the chassis and body (about 4 min). Rev B, 2026-12-14: **PASS, 7/7**, with the same numbers as rev A:
 
   | Check | Result |
   |---|---|
@@ -439,33 +490,52 @@ Reference labels are on the fab layers (`refs_to_fab()`). `audit()`: every part 
   | DevKitC | On the CAD's DevKitC to 0.000 mm, 0.043 higher (KiCad's part offset); pin tails to Y −59.86 |
   | Connectors | All ten (`J10-1` … `J10-12`) on the CAD headers to 0.00 mm, tops 0.04 higher, so the CAD's mated plugs and harness reserves stand as drawn |
   | Under the DevKitC | 49 parts. Tallest by datasheet: U4/U5 (SOT-23-5/6) **1.45 max** (KiCad's models 1.59), C1/C3 0805 1.45, Q1 1.45; U3 TPS3436 1.10. All ≤ 2.0 (D-068 B), so at least **0.91 mm** to the DevKitC's underside even with KiCad's tall models. The nearest model to the DevKitC itself is 0.56 mm away |
-  | Clear of the droid | Nearest: the board edge **0.50** to the frame; the notch **0.53** to the right DRV8833's terminal block; `J10-8` 1.74 to it; D1 2.00 to the compute tray |
-  | Behind the board | Micro-Fit tails to Y −60.06, **6.10** from the frame; DevKitC tails 3.90; JP1's 14.35 from the shell |
-  | Install | The 2 mm slide up under the hooks is clear; the approach toward the wall is clear for 5.0 mm (2.5 needed), then the DevKitC meets the yaw junction board, PCB-08 |
+  | Clear of the droid | Nearest: the board edge **0.50** to the frame; the notch **0.53** to the right DRV8833's terminal block; the DevKitC 1.54 to the frame; `J10-8` 1.74 to the terminal block |
+  | Behind the board | Micro-Fit tails to Y −60.06, **6.10** from the frame; DevKitC tails 3.90; JP1's 12.71 from the shell |
+  | Install | The 2 mm slide up under the hooks is clear; the approach toward the wall is clear for the 2.5 mm needed, then the DevKitC meets the PCB-08 cradle (0.313 mm at the insertion pose, 2026-11-20 correction) |
 
-  Reserves touched at 0.00, by design, as with the CAD carrier: the DevKitC against its own USB service corridor and the head-riser harness route, and the GH headers against the plug-layer reserve their plugs fill. `check_pcb10_mount.py` owns the uprights, hooks, reliefs and screws, and passed 9/9 at set-up; this board changes none of them.
+  Some reserves are touched at 0.00, by design, as with the CAD carrier. The DevKitC touches its own USB service corridor, and the GH headers touch the plug-layer reserve their plugs fill. `check_pcb10_mount.py` owns the uprights, hooks, reliefs and screws (9/9 at set-up), and rev B changes none of them.
+- **Whole robot:** `final/v1/cad/check_pcb_integration.py` loads the rev B STEP through `pcb_integration.py`. Run 2026-12-14 on the current assembly, built in memory: **PASS**, 8 boards installed, 0 cross-board collisions, 0 static interferences. R13's new place shows only as a bounding-box neighbour of upright 2, whose hook reaches the F face; the exact intersection is zero, and the fit check above measures the real clearances.
 
-## Open items (after rev A)
+## Open items (after rev B)
 
-Everything still to do for PCB-10, by stage. Design is closed; nothing here changes the board unless stage 2 or 3 finds a fault.
+Everything still to do for PCB-10, by stage. The design is closed.
 
-**Stage 2 (procure, with the batch, D-064)** — details in [`fab/revA/README.md`](fab/revA/README.md):
-1. Upload `pcb-10-c3-carrier-revA-gerbers.zip` to each quoting fab's DFM check; watch U3's 0.65 mm pitch, the notch and the 96 tented vias.
-2. Choose stocked MPNs for every resistor and capacitor (values and voltages are in the fab parts table).
-3. Look up the LCSC parts for the JST GH headers (BM04B/05B/06B/08B-GHS-TBT), or source them.
-4. Buy U2 (THVD1451DR) and U3 (TPS3436CCCBGDDFRQ1) from Mouser India on a GST business invoice (DDP), and consign them to the fab.
-5. Buy the genuine Espressif ESP32-S3-DevKitC-1-N8 v1.1 (CH-045; Tech Depot, Sharvi or Compoindia) and the JP1 header and shunt.
-6. Order at least 3 boards (one installed, a spare, a bench board).
+**Before ordering ([D-142](../../decisions.md#d-142)), one check on the DevKitC in hand.** Rev B is drawn for Espressif's own v1.1 board. A look and a ruler confirm yours is one (gap 11):
 
-**Stage 3 (integrate):**
-7. On receipt, confirm the DevKitC is v1.1 (LED on GPIO38) and measure its bottom-side protrusions against the 2.0 mm limit (gap 11). Hand-solder it after assembly, seated flat, and clip the tails to 1.5 mm.
-8. Harness: the connectors moved at set-up (three rows, D-068 amended), so the robot CAD's harness reserves still end at the old positions. Re-route and re-measure:
-   - **head riser** (`HARNESS_HEAD_RISER_LOWER`): touches the DevKitC's UART USB-C and crosses its USB service corridor (gap 13);
-   - **nose `W34`** (`HARNESS_NOSE_J10_8_*`, GH5 300 mm): its end moves to `J10-8` in row C;
-   - **rear TCRT `W36`** (350 mm, CH-020): its end moves to `J10-10` in row A.
-   Confirm each lead length still reaches with slack.
-9. `W25` (`J10-2` ↔ PCB-09 `J9-2`): wire it 1:1 in the reordered pin order (recorded at PCB-09 and 05-harness §5.2).
-10. Bench: the unfitted R18/R19 (RS-422 bias) and R24–R27 (encoder pull-ups) are fitted only if the bench shows a need.
+1. **The board.** The silkscreen reads `ESP32-S3-DevKitC-1` and `v1.1` (on v1.1 the RGB LED is wired to GPIO38).
+   - **Row spacing:** the two header rows are **22.86 mm** apart, centre to centre, or nine pin pitches. Some clones space them 25.4 mm (ten pitches), and a clone won't fit this board at all.
+   - **Pin labels:** they read in the order of the *Header pins* table above. On J3, from the antenna end: G, TX, RX, 1, 2, 42, 41, **40, 39**, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, G, G.
+
+   If any of these differ, stop before ordering: the footprint would need changing.
+
+**In the quote (stage 2, with the batch, D-064)**, details in [`fab/revB/README.md`](fab/revB/README.md):
+
+2. The supplier DFM check. Watch U3's 0.65 mm pitch, the notch and the 97 tented vias.
+3. The lab buys and fits every part on the lab BOM, including the J10 connectors (the GH headers and the Micro-Fit) and JP1. Passive selections are in `design/assembly-parts.json`.
+4. Consignment:
+   - U2, SN65HVD31DR: inside the builder's 12, in transit from Mouser India;
+   - U3, TPS3436CCCBGDDFRQ1: ordered from Mouser India on 2026-11-19, quantity not reported, 3 needed.
+5. Three boards: one installed, a spare and a bench board. Quote rev B only.
+
+**After arrival (acceptance):**
+
+6. Hand-solder the DevKitC flat on its header plastic after assembly, then clip the tails to 1.5 mm. Check the DevKitC's underside on the way (USB shell legs, header joints): nothing may reach the parts under it, which stand up to 1.45 mm in the 2.5 mm gap.
+7. **N10, the motion sensor (D-141):**
+   - identify the breakout, its rails and its pull-ups;
+   - read WHO_AM_I 0x68 at 100 kHz;
+   - get live samples.
+
+   The conditions are in [the IMU decision](../fab-handoff/imu-mpu6050-decision.md). An early breadboard run on the DevKitC in hand is optional.
+8. N8 with D1 alone (*Review corrections* below), then decide on the W11 SS34.
+9. Watchdog fault injections F-25/F-26: stop the feed, feed too fast, and fit JP1. Each must put both drivers to sleep.
+   - **Rev B boot check (D-142):** at power-up and through a reset, `SLP` (TP12) stays low while GPIO39 floats up on its reset pull-up. After firmware init, `J10-5` pins 2/3 read low before `SLP` rises.
+10. Wire `W25` (`J10-2` ↔ PCB-09 `J9-2`) 1:1 in the reordered pin order.
+11. Bench:
+    - fit R18/R19 (RS-422 bias) and R24–R27 (encoder pull-ups) only if needed;
+    - check the clearance where the J10-1 cable bends past the motor inline pair.
+
+**Done since rev A:** rev B ([D-142](../../decisions.md#d-142)), and the stage-3 harness re-routes. W34 has ended at `J10-8` and W36 at `J10-10` since 2026-11-17 (check_d106_harness 134/134, check_chassis_harness 96/96), and D-109 deleted the head-riser reserve. The droid CAD still draws a plug on the DNP `J10-12`, which is harmless.
 
 ## Log
 
@@ -481,15 +551,27 @@ Record dated entries: decisions raised, revisions, orders, bench results.
 
 - **2026-11-01:** rev-A KiCad STEP replaces the board/component placeholder in the final inspection and presentation assemblies. Mounting hardware, mated plugs and cable reserves are retained; DNP models are omitted according to the layout. Shared [integration verification](../../final/v1/cad/pcb-integration-report.json) records the nine-board placement/static check and the corrected PCB-10 JP1/upright clash. D-068 adds a local JP1 tail relief to upright 1: zero overlap and ≥1.05 mm sampled installation clearance; the released PCB is unchanged. This completes CAD replacement, not procurement or physical acceptance.
 - **2026-11-06:** [D-093](../../decisions.md#d-093): no re-spin. `J10-12` is unused (PCB-03 is gone) and `MOTOR_PRESENT` reads low; the watchdog and U4 AND gate become the hardware motor stop; `W11` gets a series Schottky against USB back-feed.
+- **2026-12-14:** [D-141](../../decisions.md#d-141). The builder read the DevKitC's module marking, `MCN8R8`: an N8R8 with octal PSRAM, where Espressif reserves GPIO35–37, against rev A's IN1_L/IN2_L on GPIO37/36. The batch is held on the module choice; N10 becomes acceptance; the circuit, reference and netlist tables were rewritten from the layout's pad nets (no copper change).
+- **2026-12-14:** **rev B** ([D-142](../../decisions.md#d-142)). The builder keeps the N8R8 ("work with what we got"), so IN1_L/IN2_L move to GPIO40/39, using `design/revB_changes.py`:
+  - R11/R13 move under J3-8/9; the two B.Cu descents use the x 130.2/132.74 gaps; the R24/R25 +3V3 vias move out of them; `MOTOR_PRESENT` crosses on In2.
+  - GPIO39's reset pull-up was found in the datasheet; the U4 sleep gate covers it, and a firmware rule and a boot check were added.
+  - The schematic notes lost their v0.2 pin numbers.
+  - Results: ERC 0/0; DRC 0/0/0 (57 library warnings, as rev A); audit PASS 65; fit 7/7; whole-robot integration PASS; fab outputs in `fab/revB/`. `pcb_integration.py` installs rev B, and the lab handoff carries `PCB-10-revB`.
 
 ## Review corrections — 2026-11-19
 
 J12 (`J10-12`) is DNP in the schematic and board and excluded from the assembly outputs. R42/R43 and the internal READY/sleep gate remain unchanged. Firmware must continue treating the retired MOTOR_PRESENT input as low; no W39 cable is built.
 
-Functional silkscreen identifies the J10 harnesses and test-pad nets. Crowded J10-6/J10-8 labels are inside their connector outlines with duplicate back-face legends; read those before fitting plugs. The back also carries PCB-10 A and the J10-1 polarity legend. Existing library pin-1 graphics remain. The clipped J1 outline is on Fab.
+Functional silkscreen identifies the J10 harnesses and test-pad nets. Crowded J10-6/J10-8 labels are inside their connector outlines with duplicate back-face legends; read those before fitting plugs. The back also carries the revision (PCB-10 B since D-142) and the J10-1 polarity legend. Existing library pin-1 graphics remain. The clipped J1 outline is on Fab.
 
 The active supply is M5 through W11, not PCB-04. D1 blocks the direct DevKitC-to-J10-1 path. The already bought W11 SS34 remains in the current harness pending **N8 with D1 alone**: under the specified running load, measure M5 output, J10-1 and the DevKitC 5 V pin (minimum **4.5 V**). With main power off and service USB connected, record M5 output and the switched bus (required **0 V**). Only after both pass remove the W11 SS34 and revise the harness, purchased-parts record and CAD envelope together. An indirect back-feed path requires diagnosis; schematic polarity alone does not close N8.
 
-Reproduce labels/DNP with `design/review_corrections.py`, then fabrication outputs with `design/export_revA.py`. The exporter refuses electrical errors and non-library DRC warnings. Physical motor-inline-pair/J10-1 bend clearance remains an assembly check.
+Reproduce rev B from the rev A board in four steps, each from `design/`:
+1. `revB_changes.py`: the rev B schematic and copper, D-142.
+2. `review_corrections.py`: labels, DNP, refill and DRC with parity.
+3. `export_fab.py`: fabrication outputs, STEP, netlist and schematic PDF; it was `export_revA.py` until rev B.
+4. `audit_review.py`.
+
+The exporter refuses electrical errors and non-library DRC warnings. Physical motor-inline-pair/J10-1 bend clearance remains an assembly check.
 
 **Current fit verification (2026-11-20):** PCB-10 fit passes 7/7 after the PCB-08 cradle beam/USB relief correction. The approach clears 2.5 mm and the slide is clear; minimum DevKitC-to-cradle clearance at that insertion pose is 0.313 mm. D-106 motor connector/harness checks pass 134/134. Verify printed and received part tolerances on assembly.

@@ -2,6 +2,8 @@
 
 Recorded as [D-126](../../decisions.md#d-126).
 
+**2026-12-14, [D-141](../../decisions.md#d-141):** the checks below are PCB-10 acceptance after arrival, no longer an order gate. None of their outcomes changes PCB-10 copper: missing pull-ups go at the module or harness end, and an incompatible breakout is replaced by a documented 3.3 V module on the same J10-7 wires. PCB-10 was then held on its DevKitC module; [D-142](../../decisions.md#d-142) (same day) resolved that with rev B, which moves only the left motor lines (GPIO40/39) and leaves this GPIO8/9 copper unchanged.
+
 2026-11-23. **Retain PCB-10 rev A copper and use I2C on GPIO8/9. PCB-10 is quote-only until the actual breakout passes the checks below; do not commit the three-board batch yet.** The unidentified breakout replaces the old LSM6DSOX. This decision selects the interface but does not claim tested compatibility or completed firmware/CAD migration.
 
 Readback of the actual KiCad board confirms:

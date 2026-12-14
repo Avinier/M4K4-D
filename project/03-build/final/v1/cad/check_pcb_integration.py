@@ -65,7 +65,7 @@ def check(robot,body,head_origin):
     for n,name in P.GROUPS.items():
         print(f'Checking PCB-{n:02d} replacement and datums...',flush=True)
         group=next(c for c in groups.children if c.label==name)
-        revision="REVB" if n in (8,9) else "REVA"
+        revision="REVB" if n in (8,9,10) else "REVA"
         real=[c for c in group.children if c.label.startswith(f"PCB{n:02d}_KICAD_{revision}_")]
         expected=P.placements(n,body,head_origin)
         assert len(real)==len(expected),(n,len(real))

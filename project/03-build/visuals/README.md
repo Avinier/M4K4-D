@@ -6,6 +6,7 @@ Interactive pages published as claude.ai artifacts. The sources live here so eac
 |---|---|---|---|
 | PCB-08 yaw junction | [artifact](https://claude.ai/artifact/BGyA5wLiPYEEe888WUDGEc) | `pcb08-yaw-junction.html` | Hand-written; edit the file |
 | PCB-09 C0 link adapter | [artifact](https://claude.ai/artifact/E9pJj5cwyfdtmMZPCigvNi) | `pcb09-link-adapter/` | `.venv/bin/python project/03-build/visuals/pcb09-link-adapter/extract.py`, then `python3 project/03-build/visuals/pcb09-link-adapter/build.py`. The first step writes `pcb09.json` (gitignored) from the droid CAD |
+| PCB-10 C3 carrier | [artifact](https://claude.ai/artifact/VnHBoivuYZGUiPobqBcZg7) | `pcb10-c3-carrier/` | `.venv/bin/python project/03-build/visuals/pcb10-c3-carrier/extract.py` (about 1.5 min), then `python3 project/03-build/visuals/pcb10-c3-carrier/build.py`. The first step writes `pcb10.json` (gitignored) from the droid CAD, the PCB-10 KiCad STEP and the chassis and body harness routes |
 | Yaw stage | [artifact](https://claude.ai/artifact/AGYnhRQhUCYna3kAFyPRan) | `yaw-stage/` | `.venv/bin/python project/03-build/visuals/yaw-stage/extract.py` (about 2 min) |
 
 After a rebuild, republish the HTML to the same link (Artifact publish with `url`), then update the row here if anything changed.

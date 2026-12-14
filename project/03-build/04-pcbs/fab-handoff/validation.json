@@ -10,8 +10,28 @@
       "geometry_and_placement_unchanged": true
     },
     "10": {
-      "board_sha256": "de566e9e1e95151935a8af90263a7826f130229e658838229db2657efdcc1642",
-      "geometry_and_placement_unchanged": true
+      "validated": "2026-12-14",
+      "board_sha256": "34f1c2f56c72ff4986e26a3704dfb15b44ce1444088e742c3929ab0675d6f6ee",
+      "revision": "B",
+      "geometry_and_placement_unchanged": false,
+      "change": "D-142 (2026-12-14): IN1_L/IN2_L moved from GPIO37/36 to GPIO40/39 (U1 pads 37/36); R11/R13 moved under J3-8/9; B.Cu re-route; two +3V3 vias moved; MOTOR_PRESENT on In2 under the crossing. Outline, connectors, all other parts unchanged.",
+      "fresh_drc": {
+        "errors": 0,
+        "unconnected": 0,
+        "parity": 0,
+        "library_difference_warnings": 57
+      },
+      "fresh_erc_violations": 0,
+      "exported_u1_pin_nets": {
+        "32": "unconnected-(U1-GPIO35-Pad32)",
+        "33": "unconnected-(U1-GPIO36-Pad33)",
+        "34": "unconnected-(U1-GPIO37-Pad34)",
+        "35": "unconnected-(U1-GPIO38-Pad35)",
+        "36": "/IN2_L_MCU",
+        "37": "/IN1_L_MCU",
+        "38": "/IN2_R_MCU",
+        "39": "/IN1_R_MCU"
+      }
     },
     "11": {
       "board_sha256": "c833de8d4f4238b250fcbbf4064ab172bdcc098772f9186af574f5196a1b3aa6",

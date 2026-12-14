@@ -48,7 +48,7 @@ def main():
     b.add(f'(gr_text "J10-1: 1 +5V / 2 GND" (at 115 137 0) (layer "B.SilkS") '
           f'(uuid "{K.gen_uuid("review/power_back")}") '
           '(effects (font (size 1 1) (thickness 0.16)) (justify mirror)))')
-    for name,x,y in [("PCB-10 A",150,120),("J10-6",123,139),("J10-8",119,145.9),("J10-12 DNP",130,145.9)]:
+    for name,x,y in [("PCB-10 B",150,120),("J10-6",123,139),("J10-8",119,145.9),("J10-12 DNP",130,145.9)]:
         b.add(f'(gr_text "{name}" (at {x} {y} 0) (layer "B.SilkS") '
               f'(uuid "{K.gen_uuid(f"review/back/{name}")}") '
               '(effects (font (size 1 1) (thickness 0.16)) (justify mirror)))')

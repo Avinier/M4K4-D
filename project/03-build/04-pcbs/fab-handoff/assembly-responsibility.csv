@@ -94,7 +94,7 @@ PCB-10,R6,1k,LAB FIT,Lab procure exact BOM part; quote availability
 PCB-10,R7,100k,LAB FIT,Lab procure exact BOM part; quote availability
 PCB-10,R8,100k,LAB FIT,Lab procure exact BOM part; quote availability
 PCB-10,R9,1k,LAB FIT,Lab procure exact BOM part; quote availability
-PCB-10,U1,ESP32-S3-DevKitC-1-N8,BUILDER FIT,Builder module
+PCB-10,U1,ESP32-S3-DevKitC-1-N8R8,BUILDER FIT,Builder module
 PCB-10,U2,SN65HVD31DR,LAB FIT,"Builder consignment: 12 SN65HVD31DR ordered for PCB-09 U1/U2, PCB-10 U2 and PCB-12 U2, in transit (2026-12-13); exactly one per position for 3 sets, no attrition spare. Confirm any attrition allowance in the quote."
 PCB-10,U3,TPS3436CCCBGDDFRQ1,LAB FIT,Special procurement or consignment; quote TPS3436CCCBGDDFRQ1 explicitly
 PCB-10,U4,74LVC1G08,LAB FIT,Lab procure exact BOM part; quote availability

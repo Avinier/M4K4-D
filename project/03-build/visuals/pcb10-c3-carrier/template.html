@@ -1,0 +1,732 @@
+<title>PCB-10 C3 Carrier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: bench notebook, same family as the PCB-08/PCB-09 pages. Problems first, then the 3D board, then one section per idea (plugs, the motor stop, pin map, open items). */
+:root {
+  --bg: #eef1ed; --panel: #f8faf7; --canvas: #e3e8e2; --fg: #18201c; --muted: #5a665f;
+  --line: #cdd5cd; --accent: #0f8a7e; --accent-soft: #d3ece8;
+  --warn: #b5541c; --warn-soft: #f6e3d6; --bad: #c0392b; --ok: #2e7d4f; --ok-soft: #dcefe2;
+  --c-power: #c94f3d; --c-link: #6a5acd; --c-motor: #3a86c8; --c-enc: #4f9a3a; --c-imu: #b0559a; --c-nose: #1f9e94; --c-rear: #d47a26;
+  --c-safety: #a23a8a; --c-ground: #3b4248; --c-nc: #b9c2bb; --c-spare: #e8ece7;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111613; --panel: #171e1a; --canvas: #0d1210; --fg: #e4ebe6; --muted: #98a69e;
+    --line: #2a352f; --accent: #3cc4b4; --accent-soft: #143430;
+    --warn: #f0965a; --warn-soft: #3a2417; --bad: #f06a5a; --ok: #6cc28f; --ok-soft: #15301f;
+    --c-power: #e8705e; --c-link: #9488f0; --c-motor: #5fa8e6; --c-enc: #7cc463; --c-imu: #d47cbf; --c-nose: #3cc4b4; --c-rear: #f0a052;
+    --c-safety: #d070bb; --c-ground: #8a949b; --c-nc: #3a4540; --c-spare: #1d2621;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111613; --panel: #171e1a; --canvas: #0d1210; --fg: #e4ebe6; --muted: #98a69e;
+  --line: #2a352f; --accent: #3cc4b4; --accent-soft: #143430;
+  --warn: #f0965a; --warn-soft: #3a2417; --bad: #f06a5a; --ok: #6cc28f; --ok-soft: #15301f;
+  --c-power: #e8705e; --c-link: #9488f0; --c-motor: #5fa8e6; --c-enc: #7cc463; --c-imu: #d47cbf; --c-nose: #3cc4b4; --c-rear: #f0a052;
+  --c-safety: #d070bb; --c-ground: #8a949b; --c-nc: #3a4540; --c-spare: #1d2621;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 40px;
+}
+main { max-width: 1240px; margin: 0 auto; display: grid; gap: 34px; }
+header { display: grid; gap: 8px; max-width: 980px; }
+h1 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; text-wrap: balance; }
+h3 { font-size: 1rem; margin: 0; }
+p { margin: 0; }
+.sub { color: var(--muted); max-width: 78ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; }
+.chip.ok { border-color: var(--ok); color: var(--ok); }
+.chip.warn { border-color: var(--warn); color: var(--warn); }
+section { display: grid; gap: 14px; }
+.lede { max-width: 75ch; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); font-size: .88em; }
+
+/* problems strip */
+.probs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.prob { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--k); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.prob .eyebrow { font-family: var(--font-display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k); }
+
+/* 3D */
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.stage { position: relative; background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; height: min(74vh, 720px); min-height: 440px; overflow: hidden; }
+#view, #labels { position: absolute; inset: 0; }
+#labels { pointer-events: none; }
+.tag { font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 1.2; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-left-width: 4px; padding: 3px 6px; border-radius: 5px; white-space: nowrap; pointer-events: auto; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.tag.dim { opacity: .22; }
+.tag.on { background: var(--accent-soft); }
+.tools { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.tools .sp { flex: 1; }
+button { font: inherit; font-size: 13px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, .item:focus-visible, .tag:focus-visible, input:focus-visible, .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+aside { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 6px; max-height: min(74vh, 720px); overflow-y: auto; padding-right: 2px; }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; display: grid; gap: 2px; }
+.item.on { border-color: var(--accent); background: var(--accent-soft); }
+.item .head { display: flex; gap: 8px; align-items: center; }
+.item .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid var(--line); }
+.item .name { font-weight: 600; }
+.item .state { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.item .what { color: var(--muted); font-size: .9rem; display: none; }
+.item.on .what { display: block; }
+.note { color: var(--muted); font-size: .85rem; max-width: 100ch; }
+
+/* plug map */
+.flow { display: grid; gap: 8px; }
+.frow { display: grid; grid-template-columns: 1fr 1.25fr 1.45fr 1fr; gap: 0; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--k); border-radius: 8px; overflow: hidden; }
+.frow.headrow { background: none; border: none; font-family: var(--font-display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.frow > div { padding: 9px 12px; min-width: 0; position: relative; }
+.frow:not(.headrow) > div + div { border-left: 1px dashed var(--line); }
+.frow b { display: block; }
+.frow small { color: var(--muted); font-size: .85rem; display: block; }
+
+/* motor stop demo */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.demo canvas { width: 100%; height: 330px; display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.demo .side { display: grid; gap: 12px; }
+.seg { display: grid; gap: 6px; }
+.seg button { text-align: left; }
+.toggles { display: grid; gap: 6px; }
+.toggles label { display: flex; gap: 8px; align-items: flex-start; font-size: .92rem; cursor: pointer; }
+.toggles input { margin-top: 4px; accent-color: var(--accent); }
+.verdict { border-radius: 8px; padding: 10px 12px; border: 1px solid var(--ok); background: var(--ok-soft); }
+.verdict.stop { border-color: var(--bad); background: var(--warn-soft); }
+.verdict b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
+.chain span { border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; background: var(--panel); }
+.chain span.hi { border-color: var(--ok); color: var(--ok); }
+.chain span.lo { border-color: var(--bad); color: var(--bad); }
+.chain i { font-style: normal; color: var(--muted); }
+
+/* pins */
+.pins-wrap { overflow-x: auto; padding-bottom: 6px; }
+.pins { display: grid; grid-template-columns: repeat(22, 34px); grid-template-rows: auto 34px auto 34px auto; gap: 6px; width: max-content; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.pin { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-family: var(--font-mono); font-size: 10.5px; cursor: pointer; background: var(--bg); color: var(--fg); position: relative; padding: 0; }
+.pin.fill { color: #fff; border-color: transparent; }
+.pin.chk::after { content: ""; position: absolute; inset: -6px; border: 2px dashed var(--warn); border-radius: 50%; }
+.pin.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rowlab { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+.pinfo { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-height: 64px; max-width: 760px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.legend i.ring { background: none; border: 2px dashed var(--warn); }
+.legend i.nc { border: 2px solid var(--line); background: var(--bg); }
+
+/* open items */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card.gate { border-color: var(--warn); }
+.card.cad { border-color: var(--bad); }
+.card .eyebrow { font-family: var(--font-display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card.gate .eyebrow { color: var(--warn); }
+.card.cad .eyebrow { color: var(--bad); }
+.card.done { border-color: var(--ok); }
+.card.done .eyebrow { color: var(--ok); }
+.card ul, .card ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.rec { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 12px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+.ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ask div { border: 1px dashed var(--accent); border-radius: 8px; padding: 10px 12px; }
+.ask b { font-family: var(--font-mono); font-size: 1.3rem; display: block; }
+.ok-t { color: var(--ok); font-weight: 600; }
+.bad-t { color: var(--bad); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .wrap, .demo, .cards, .probs { grid-template-columns: minmax(0, 1fr); }
+  .stage { height: 68vh; min-height: 420px; }
+  .list { max-height: none; }
+  .frow { grid-template-columns: minmax(0, 1fr); }
+  .frow.headrow { display: none; }
+  .frow:not(.headrow) > div + div { border-left: none; border-top: 1px dashed var(--line); }
+}
+@media (max-width: 520px) { .ask { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<main>
+<header>
+  <h1>PCB-10 C3 Carrier</h1>
+  <p class="sub">The board the base controller lives on. It stands upright on the body's right-hand inner wall, just above the right motor driver. Your ESP32-S3 DevKitC gets soldered onto its face, and PCB-10 gives it a plug for everything it talks to: power, the link to the Pi, both motor drivers, both wheel encoders, the motion sensor, the nose sensors and the rear floor sensor. It also carries the watchdog that stops the wheels if the code freezes. Rev B, 70 × 49.5 mm, four copper layers, parts on the inner face only.</p>
+  <div class="chips">
+    <span class="chip ok">Rev B done 14 Dec · ERC 0 · DRC 0 errors · parity clean</span>
+    <span class="chip ok">Fit in the robot 7/7 (rev B) · mount 9/9 · cable ends 134/134</span>
+    <span class="chip ok">Your N8R8 DevKitC fits: left motor lines moved to pins 40/39 (D-142)</span>
+    <span class="chip warn">Before ordering: one look at your DevKitC's layout</span>
+    <span class="chip ok">Motion-sensor test moved to after arrival (D-141)</span>
+  </div>
+</header>
+
+<section aria-labelledby="sprob">
+  <h2 id="sprob">Problems found</h2>
+  <div class="probs">
+    <div class="prob" style="--k: var(--bad)">
+      <span class="eyebrow">Found 14 Dec: your module is N8R8</span>
+      <p>Your DevKitC's metal can reads <span class="mono">MCN8R8</span>: 8 MB of flash plus 8 MB of extra "octal" memory. On this module, Espressif's datasheet says chip pins 35–37 belong to that memory and "are not available for other uses". Rev A sent the left motor's two control lines through pins 36 and 37, so rev A and this DevKitC couldn't go together.</p>
+    </div>
+    <div class="prob" style="--k: var(--ok)">
+      <span class="eyebrow">Fixed 14 Dec · rev B (D-142)</span>
+      <p>You kept your N8R8, so rev B moves the two left motor lines to pins <b>40 and 39</b>, the next free pins along the same row, right beside the right motor's pair. Their two 100 Ω resistors move under the new pins. The lines drop through the next two gaps on the back layer, and the retired "motor present" line hops to an inner layer where they cross. Nothing else changes. ERC 0, DRC 0 errors, and the fit in the robot is 7/7 again.</p>
+    </div>
+    <div class="prob" style="--k: var(--warn)">
+      <span class="eyebrow">New with rev B: pin 39 at power-up</span>
+      <p>Pin 39 has a weak pull-up from reset until the software sets it, so the left driver's IN2 reads "on" while the ESP32 boots. The wheels still can't move: the sleep gate (U4) keeps both drivers asleep until the software wakes them. The software just sets pins 39 and 40 first. A bench check after arrival confirms it.</p>
+    </div>
+    <div class="prob" style="--k: var(--ok)">
+      <span class="eyebrow">Done 14 Dec (D-141)</span>
+      <p>The motion-sensor test moved to after the boards arrive: whatever it finds, PCB-10's copper stays the same. The README's old pin tables now match the layout. I read all 44 pins from the board file, and the copper was right all along. The closed cable notes are marked done.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s3d">
+  <h2 id="s3d">The board in the robot</h2>
+  <div class="wrap">
+    <div class="stage">
+      <div id="view"></div>
+      <div id="labels"></div>
+      <div class="tools">
+        <button id="v-front" type="button" aria-pressed="true">Board</button>
+        <button id="v-under" type="button" aria-pressed="false">Under the DevKitC</button>
+        <button id="v-route" type="button" aria-pressed="false">Where the cables go</button>
+        <span class="sp"></span>
+        <button id="t-lift" type="button" aria-pressed="false">Lift DevKitC</button>
+        <button id="t-all" type="button">Show all</button>
+      </div>
+    </div>
+    <aside>
+      <div class="list" id="list"></div>
+    </aside>
+  </div>
+  <p class="note">Geometry is the robot's own CAD (final/v1, read 14 Dec): PCB-10 rev B from its KiCad file with every fitted part, the DevKitC as drawn from Espressif's v1.1 drawing, the nine mated plugs, the two printed uprights and screws, and the ten cables along their routes. Faint context: the right motor driver under the board's notch, PCB-08 above, PCB-09, and the shared 5 V converter. You're looking from inside the robot at its right-hand wall, so the robot's front is to your left. "Under the DevKitC" lifts it off to show the parts beneath it, which must stay under 2.0 mm tall because the DevKitC sits 2.5 mm above the board. Drag to turn, scroll or pinch to zoom, and click any part or tag.</p>
+</section>
+
+<section aria-labelledby="sflow">
+  <h2 id="sflow">What each plug does</h2>
+  <p class="lede">Each row is one plug, read left to right: the plug, the cable and what it reaches, what PCB-10 does to the signal on the way, and which DevKitC pins end up using it.</p>
+  <div class="flow">
+    <div class="frow headrow"><div>Plug</div><div>Cable → far end</div><div>On PCB-10</div><div>DevKitC pins</div></div>
+    <div class="frow" style="--k: var(--c-power)">
+      <div><b>J10-1 · 5 V in</b><small>2-pin Micro-Fit, side entry at the front edge</small></div>
+      <div><b>W11 ← shared 5 V converter</b><small>through an inline SS34 diode in the cable</small></div>
+      <div><b>Diode D1, then the DevKitC's 5 V pin</b><small>D1 lets current in but not out, so a USB cable on the DevKitC can't feed 5 V back into the robot. The DevKitC turns 5 V into the 3.3 V everything else uses.</small></div>
+      <div><b>5V, 3V3</b><small>J1-21 in, J1-1/2 out</small></div>
+    </div>
+    <div class="frow" style="--k: var(--c-link)">
+      <div><b>J10-2 · base link</b><small>6-pin GH</small></div>
+      <div><b>W25 → PCB-09 → the Pi</b><small>the other end of PCB-09's base link</small></div>
+      <div><b>Link chip U2 + 120 Ω (R17)</b><small>Same chip as on PCB-09: turns the ESP32's send and receive wires into noise-proof wire pairs. R17 stops echoes on the incoming pair.</small></div>
+      <div><b>GPIO13, 14</b><small>receive, send</small></div>
+    </div>
+    <div class="frow" style="--k: var(--c-motor)">
+      <div><b>J10-5, J10-6 · motor drivers</b><small>6-pin GH each, left and right</small></div>
+      <div><b>W32, W33 → the two DRV8833 boards</b><small>the boards that power the wheel motors</small></div>
+      <div><b>Sleep gate U4 + 100 Ω resistors</b><small>Two speed/direction lines per side, plus a shared "awake" line from the safety gates. A fault line comes back from both drivers.</small></div>
+      <div><b>GPIO42, 41 · 40, 39 · 18</b><small>right, left (rev B), fault</small></div>
+    </div>
+    <div class="frow" style="--k: var(--c-enc)">
+      <div><b>J10-3, J10-4 · wheel encoders</b><small>4-pin GH each</small></div>
+      <div><b>W30, W31 → the two wheel motors</b><small>each motor has a small encoder on its back</small></div>
+      <div><b>100 Ω resistors</b><small>3.3 V out to the encoder, two pulse lines back. The ESP32 counts pulses to know how far each wheel turned. Pull-up resistors are drawn but left off until the bench shows they're needed.</small></div>
+      <div><b>GPIO15, 16 · 6, 7</b><small>left A/B, right A/B</small></div>
+    </div>
+    <div class="frow" style="--k: var(--c-imu)">
+      <div><b>J10-7 · motion sensor</b><small>8-pin GH</small></div>
+      <div><b>W29 → MPU-6050</b><small>on its printed pedestal on the chassis deck</small></div>
+      <div><b>33 Ω on the two data wires, 1 kΩ on the alert line</b><small>3.3 V, ground, clock (SCL), data (SDA) and an "I have data" alert. Pins 5, 6 and 8 are left over from the old sensor and stay unused.</small></div>
+      <div><b>GPIO8, 9, 12</b><small>clock, data, alert</small></div>
+    </div>
+    <div class="frow" style="--k: var(--c-nose)">
+      <div><b>J10-8 · nose</b><small>5-pin GH</small></div>
+      <div><b>W34 → distance sensor + magnet sensor</b><small>the GP2Y in the nose, and the Hall board that feels the nose spring</small></div>
+      <div><b>Voltage divider, filters, 10 µF</b><small>The distance sensor can put out 2.7 V or more, so R38/R39 scale it by 0.69 to keep it safe for the ESP32. A 1 MΩ resistor makes a broken magnet-sensor wire read 0 V, which software treats as a fault.</small></div>
+      <div><b>GPIO1, 2</b><small>distance, magnet</small></div>
+    </div>
+    <div class="frow" style="--k: var(--c-rear)">
+      <div><b>J10-10 · rear floor sensor</b><small>4-pin GH</small></div>
+      <div><b>W36 → TCRT at the back</b><small>an infrared light and a light sensor looking at the floor</small></div>
+      <div><b>Transistor Q1 + resistors</b><small>Q1 flashes the infrared LED only when the ESP32 asks, which saves power and lets software subtract room light. The reflected light comes back as a voltage.</small></div>
+      <div><b>GPIO4, 5</b><small>LED on, light level</small></div>
+    </div>
+  </div>
+  <p class="note">The tenth position, J10-12, is not fitted: the board it served was dropped in the simplification (D-093).</p>
+</section>
+
+<section aria-labelledby="sstop">
+  <h2 id="sstop">How PCB-10 stops the wheels</h2>
+  <p class="lede">Software can freeze or run wild, and a robot with frozen code can't be trusted to drive. So PCB-10 doesn't let the code switch the motor drivers on by itself. The drivers stay awake only while four things are all true, and two tiny logic chips check that in hardware. One of the four comes from the watchdog U3. Software must tap it every 10 ms: not too soon, not too late. Pick a scenario and watch.</p>
+  <div class="demo">
+    <canvas id="wd" aria-label="Timeline of watchdog taps, the watchdog output, READY and the motor drivers' awake line"></canvas>
+    <div class="side">
+      <div class="seg" role="group" aria-label="Scenario">
+        <button id="sc-ok" type="button" aria-pressed="true">Healthy: a tap every 10 ms</button>
+        <button id="sc-freeze" type="button" aria-pressed="false">Code freezes at 40 ms</button>
+        <button id="sc-race" type="button" aria-pressed="false">Code runs wild: taps every 3 ms</button>
+      </div>
+      <div class="toggles">
+        <label for="tg-rdy"><input id="tg-rdy" type="checkbox" checked> <span>Software says "I'm ready" <span class="mono muted">GPIO47</span></span></label>
+        <label for="tg-slp"><input id="tg-slp" type="checkbox" checked> <span>Software allows the motors <span class="mono muted">GPIO21</span></span></label>
+        <label for="tg-jp"><input id="tg-jp" type="checkbox"> <span>Service jumper JP1 fitted <span class="mono muted">watchdog off, motors off</span></span></label>
+      </div>
+      <div class="verdict" id="verdict"><b>Wheels can drive</b><span></span></div>
+      <div class="chain" id="chain"></div>
+    </div>
+  </div>
+  <p class="note">Watchdog U3 is a TPS3436 with both setting pins grounded: a tap less than 5.5 ms after the last one counts as too soon, and no tap by about 18 ms is too late (22 ms at worst, from part tolerance). Either way its output drops for 200 ms. That resets the ESP32 through its EN pin, and pulls READY low so the drivers sleep. After power-up it waits 500 ms before checking, which gives the code time to start. The service jumper is for debugging: it switches the watchdog off so a paused program doesn't get reset, and the same jumper holds READY low so the wheels can't move meanwhile.</p>
+</section>
+
+<section aria-labelledby="spins">
+  <h2 id="spins">The DevKitC's 44 pins</h2>
+  <p class="lede">Each circle is one DevKitC header pin, drawn as you see it from inside the robot: the metal module end on the left, the USB ports on the right. Colour shows what PCB-10 does with the pin. A dashed ring marks the pins that depend on which module you have. Click a pin for details.</p>
+  <div class="legend" id="legend"></div>
+  <div class="pins-wrap"><div class="pins" id="pins" role="group" aria-label="DevKitC header pins"></div></div>
+  <div class="pinfo" id="pinfo"><span class="muted">Click a pin.</span></div>
+</section>
+
+<section aria-labelledby="sopen">
+  <h2 id="sopen">Open items</h2>
+  <div class="cards">
+    <div class="card done">
+      <span class="eyebrow">Moved to after arrival · D-141, 14 Dec</span>
+      <h3>The motion-sensor test (D-126)</h3>
+      <p>When we switched to your MPU-6050 board, we couldn't tell which maker's version it is. Versions differ in how they power the chip and whether they have pull-up resistors: two small resistors that hold the data wires at 3.3 V when nobody is talking. The hold says: test the real board first.</p>
+      <ul>
+        <li><b>No pull-ups on the board?</b> Two 4.7 kΩ resistors go at the sensor end of W29. PCB-10 is unchanged.</li>
+        <li><b>Pull-ups to 5 V, or the wrong power arrangement?</b> Choose another sensor. The Adafruit LSM6DSOX you already have works on the same wires, and only the software changes.</li>
+        <li><b>It works?</b> Nothing to do.</li>
+      </ul>
+      <div class="rec"><b>Decided (D-141):</b> the test (N10) runs after the boards arrive, as for PCB-08 and PCB-09. Optional and good practice: try it on a breadboard any time with your N8R8 DevKitC, the MPU-6050 and four jumper wires. Ask the chip for its ID and it should answer <span class="mono">0x68</span>.</div>
+    </div>
+
+    <div class="card cad">
+      <span class="eyebrow">Before ordering · one look at your DevKitC (D-142)</span>
+      <h3>Is it Espressif's own v1.1 board?</h3>
+      <p>Rev B is drawn for Espressif's own v1.1 board. A ruler and two minutes confirm yours is one:</p>
+      <ol>
+        <li><b>Printed on the board:</b> <span class="mono">ESP32-S3-DevKitC-1</span> and <span class="mono">v1.1</span>.</li>
+        <li><b>Row spacing:</b> from the centre of a pin to the centre of the pin opposite it: <span class="mono">22.86 mm</span>, nine pin steps. Some clones use 25.4 mm (ten steps), and those won't fit the holes.</li>
+        <li><b>Pin labels</b> along the row by the module: <span class="mono">G, TX, RX, 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, G, G</span>, starting at the antenna end. If yours differ, stop before ordering.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Your parts for the lab</span>
+      <div class="ask">
+        <div><b>?</b>Watchdog chips TPS3436 (U3). Ordered from Mouser on 19 Nov, count not reported. <b style="font-size:1rem;display:inline">3 needed</b>, one per board.</div>
+        <div><b>3</b>Link chips SN65HVD31DR (U2): already inside your 12, in transit.</div>
+      </div>
+      <p class="muted">The DevKitC doesn't go to the lab. You solder it on yourself after the boards come back, then clip its pin tails to 1.5 mm so they clear the printed uprights.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Covered by the quote</span>
+      <ul>
+        <li>The board house's DFM check: the 0.65 mm pin spacing on the watchdog chip, the notch, and the 97 covered vias. Quote rev B only.</li>
+        <li>Pricing for one-sided assembly plus the two through-hole parts (the 5 V plug and the jumper).</li>
+        <li>Three boards: one for the robot, a spare and a bench board.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">After the boards arrive · acceptance, not order gates</span>
+      <ul>
+        <li><b>Solder the DevKitC</b> flat on its plastic, then clip the tails to 1.5 mm. First check its underside: the USB legs and solder blobs must stay under 2.0 mm.</li>
+        <li><b>Rev B boot check:</b> through power-up and a reset, the sleep line (TP12) stays low. After start-up, J10-5 pins 2 and 3 read low before the drivers wake.</li>
+        <li><b>Back-feed test (N8):</b> with main power off and a USB cable on the DevKitC, the robot's 5 V line must read 0 V. Under full load, the DevKitC's 5 V pin must stay at 4.5 V or more. Only then can the extra SS34 diode in W11 come out.</li>
+        <li><b>Watchdog faults:</b> stop the taps, tap too fast, fit the jumper. Each must put both motor drivers to sleep.</li>
+        <li><b>Motion sensor</b> (if not done earlier): ID 0x68, then live readings.</li>
+        <li><b>Encoder pull-ups</b> R24–R27 and link bias resistors R18/R19: fit them only if the bench shows they're needed.</li>
+        <li>Check that the 5 V plug's cable bends clear of the motor cable pair.</li>
+      </ul>
+    </div>
+
+    <div class="card done">
+      <span class="eyebrow">Stale notes · fixed 14 Dec (D-141)</span>
+      <ul>
+        <li>The README's circuit and netlist tables gave old pin numbers (fault on GPIO9, IMU on GPIO35–41 and others). They're rewritten from the layout. <b>The copper was right:</b> all 44 pins match the final plan.</li>
+        <li>"Buy THVD1451DR" now reads SN65HVD31DR, the same pins (D-122).</li>
+        <li>The schematic's notes still had old pin numbers too. Rev B fixed them (D-142).</li>
+        <li>"Re-route the nose, rear sensor and head-riser cables" is done. W34 and W36 now end at J10-8 and J10-10 (checks 134/134 and 96/96), and the old head-riser space was deleted in D-109.</li>
+        <li>The robot CAD still draws a plug on the unfitted J10-12. It's harmless, since no cable goes there, but it's a leftover.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script type="application/json" id="data">__DATA__</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// CAD is Z-up in mm; three.js is Y-up. Everything is relative to the board centre.
+const [OX, OY, OZ] = DATA.org;
+const V = (x, y, z) => new THREE.Vector3(x - OX, z - OZ, -(y - OY));
+
+const GROUPS = [
+  { id: 'c_power', name: 'J10-1 · 5 V in', state: 'side plug', color: '--c-power', what: 'Two-pin Micro-Fit at the front edge. W11 brings 5 V from the shared converter through an inline SS34 diode (the small block on the cable). On the board, diode D1 feeds the DevKitC\'s 5 V pin and blocks the reverse path.' },
+  { id: 'c_link', name: 'J10-2 · base link', state: 'GH 6', color: '--c-link', what: 'W25 runs up to PCB-09 J9-2 on the Pi. Two wire pairs (Pi to base, base to Pi) plus ground, wired pin 1 to pin 1.' },
+  { id: 'c_motor', name: 'J10-5, J10-6 · motor drivers', state: 'GH 6 ×2', color: '--c-motor', what: 'W32 to the left DRV8833, W33 to the right one. Each carries the shared awake line (SLP), two speed/direction lines and the fault line back.' },
+  { id: 'c_enc', name: 'J10-3, J10-4 · wheel encoders', state: 'GH 4 ×2', color: '--c-enc', what: 'W30 and W31 come up from the encoders on the back of the two wheel motors: 3.3 V, ground and two pulse lines each.' },
+  { id: 'c_imu', name: 'J10-7 · motion sensor', state: 'GH 8', color: '--c-imu', what: 'W29 goes to the MPU-6050 on the chassis deck: 3.3 V, ground, clock, data and the alert line.' },
+  { id: 'c_nose', name: 'J10-8 · nose', state: 'GH 5', color: '--c-nose', what: 'W34 runs forward under the deck to the nose: the GP2Y distance sensor (5 V) and the Hall magnet sensor (3.3 V) share it.' },
+  { id: 'c_rear', name: 'J10-10 · rear floor sensor', state: 'GH 4', color: '--c-rear', what: 'W36 runs back to the TCRT floor sensor. Q1 (under the DevKitC) switches its infrared LED; the light level comes back on pin 3.' },
+  { id: 'devkit', name: 'ESP32-S3 DevKitC', state: 'you have it', color: '#2b2f33', what: 'The base controller: Espressif\'s DevKitC-1 v1.1. Yours is N8R8: its octal memory takes pins 35–37, so rev B keeps PCB-10 off them, with the left motor lines on pins 40 and 39. It sits 2.5 mm above PCB-10 on its own header pins, soldered through. Two USB-C ports at the rear end stay reachable for programming.' },
+  { id: 'link', name: 'Link chip U2', state: 'SOIC-8', color: '#e0a72e', what: 'SN65HVD31DR, the same chip as PCB-09\'s two. Its pins face J10-2 in their own order, so the four pair tracks run straight. You supply it (inside your 12).' },
+  { id: 'watchdog', name: 'Watchdog U3 + jumper JP1', state: 'under DevKitC', color: '--c-safety', what: 'TPS3436: software must tap it every 10 ms. Miss a tap or tap too fast, and it resets the ESP32 and stops the motors. JP1, at the board\'s rear edge, switches it off for debugging and holds the motors off at the same time. You supply U3.' },
+  { id: 'gates', name: 'READY + sleep gates U5, U4', state: 'under DevKitC', color: '#e07b8a', what: 'U5 (3-input AND): READY = watchdog happy AND jumper out AND software ready. U4 (2-input AND): drivers awake = READY AND software allows motors. Each input has a resistor that holds it at "no" if a wire breaks.' },
+  { id: 'passives', name: 'Resistors + capacitors', state: '0402–0805', color: '#c9b36a', what: 'Series resistors on every line to and from a connector (a crossed wire can\'t burn a pin), pull-ups and pull-downs that make every input safe when nothing drives it, the 120 Ω termination R17, the nose divider, and supply smoothing.' },
+  { id: 'board', name: 'The board', state: '4 layers', color: '#1f6b45', what: '70 × 49.5 × 1.6 mm, notched at the bottom over the right motor driver\'s terminal block. Inner layers: one solid ground, one 3.3 V. All parts on this face; the back bears on the uprights.' },
+  { id: 'mount', name: 'Uprights + screws', state: '2 × M2.5', color: '#d9d2bd', what: 'Two printed uprights on the body frame. The board slides up 2 mm under hooks at the top, then two M2.5 screws at the bottom fix it. Reliefs in the uprights take the DevKitC\'s clipped pin tails.' },
+  { id: 'driver', name: 'Right motor driver', state: 'context', color: '#7d8790', opacity: 0.55, what: 'The DRV8833 board on the chassis below. Its terminal block reaches up into the board\'s plane, which is why PCB-10 has a notch there (0.53 mm clear).' },
+  { id: 'dest', name: 'Neighbours', state: 'context', color: '#8b949b', opacity: 0.3, what: 'PCB-08 (yaw junction) just above, PCB-09 on the Pi where W25 ends, the shared 5 V converter that feeds W11, and a box for the left motor driver.' },
+];
+const G = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+const colorOf = g => g.color.startsWith('--') ? (css(g.color) || '#888') : g.color;
+
+// ---------- renderer ----------
+const host = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+host.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', inset: '0' });
+document.getElementById('labels').appendChild(labelRenderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, 1, 6000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 20; controls.maxDistance = 1200;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7f8f86, 1.15));
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(120, 260, -220); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-200, -120, 160); scene.add(fill);
+
+const node = {}, mats = {};
+for (const g of GROUPS) { const o = new THREE.Group(); o.name = g.id; scene.add(o); node[g.id] = o; mats[g.id] = []; }
+function makeMat(g, color, base = g.opacity ?? 1) {
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.05, transparent: base < 1, opacity: base, side: THREE.DoubleSide, depthWrite: base >= 0.6 });
+  m.userData.base = base; m.userData.token = (g.color.startsWith('--') && color === colorOf(g)) ? g.color : null; mats[g.id].push(m); return m;
+}
+function b64(s, Type) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Type(u.buffer); }
+const realistic = (g, n) => {
+  if (g.id === 'devkit') {
+    if (/WROOM/.test(n)) return '#b9c0c7';
+    if (/USB_C/.test(n)) return '#a6adb4';
+    if (/HEADER/.test(n)) return '#1d1f22';
+    if (/PIN/.test(n)) return '#c9a43a';
+    return '#2b2f33';
+  }
+  if (g.id === 'mount') return /SCREW/.test(n) ? '#a7adb2' : '#d9d2bd';
+  if (g.id === 'driver') return /TERMINAL/.test(n) ? '#3e8f5e' : /_PCB$/.test(n) ? '#5b4b8a' : '#30343a';
+  if (g.id === 'board') return '#1f6b45';
+  if (n === 'D109_W11_SS34_POTTED_JOINT_ENVELOPE') return '#30343a';
+  return null;
+};
+for (const p of DATA.parts) {
+  const g = G[p.g]; if (!g) continue;
+  const q = b64(p.p, Int16Array);
+  const pos = new Float32Array(q.length);
+  for (let k = 0; k < q.length; k += 3) { pos[k] = q[k] / 100; pos[k + 1] = q[k + 2] / 100; pos[k + 2] = -q[k + 1] / 100; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(new THREE.BufferAttribute(p.i32 ? b64(p.i, Uint32Array) : b64(p.i, Uint16Array), 1));
+  geo.computeVertexNormals();
+  node[g.id].add(new THREE.Mesh(geo, makeMat(g, realistic(g, p.n) || colorOf(g))));
+}
+for (const b of DATA.ctxboxes) {
+  const [x0, y0, z0, x1, y1, z1] = b.box;
+  const geo = new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0);
+  const m = new THREE.Mesh(geo, makeMat(G.dest, '#8b949b', 0.25));
+  m.position.copy(V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); node.dest.add(m);
+}
+for (const w of DATA.wires) {
+  const pts = w.pts.map(p => V(...p));
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.15);
+  const geo = new THREE.TubeGeometry(curve, Math.min(1600, pts.length * 40), Math.max(0.7, w.r), 10, false);
+  node[w.g].add(new THREE.Mesh(geo, makeMat(G[w.g], colorOf(G[w.g]))));
+}
+
+// ---------- labels ----------
+const tagEls = {};
+function tag(id, text, at) {
+  const el = document.createElement('div'); el.className = 'tag'; el.textContent = text; el.tabIndex = 0;
+  el.style.borderLeftColor = colorOf(G[id]); el.dataset.gid = id;
+  el.addEventListener('click', e => { e.stopPropagation(); select(id); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(id); } });
+  const o = new CSS2DObject(el); o.position.copy(V(...at)); node[id].add(o); (tagEls[id] ||= []).push(el);
+}
+for (const t of DATA.tags) tag(t.g, t.text, t.at);
+
+// ---------- list + selection ----------
+let current = null;
+const list = document.getElementById('list');
+for (const g of GROUPS) {
+  const it = document.createElement('div'); it.className = 'item'; it.dataset.id = g.id; it.tabIndex = 0; it.setAttribute('role', 'button');
+  it.innerHTML = `<div class="head"><span class="sw"></span><span class="name">${g.name}</span><span class="state">${g.state}</span></div><div class="what">${g.what}</div>`;
+  it.addEventListener('click', () => select(g.id));
+  it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.id); } });
+  list.appendChild(it);
+}
+function apply() {
+  for (const g of GROUPS) {
+    const on = !current || current === g.id;
+    for (const m of mats[g.id]) { const op = m.userData.base * (on ? 1 : 0.08); m.opacity = op; m.transparent = op < 1; m.depthWrite = op >= 0.6; }
+    (tagEls[g.id] || []).forEach(el => { el.classList.toggle('dim', !on); el.classList.toggle('on', current === g.id); });
+  }
+  document.querySelectorAll('.item').forEach(it => it.classList.toggle('on', it.dataset.id === current));
+}
+function select(id) { current = current === id ? null : id; apply(); }
+document.getElementById('t-all').addEventListener('click', () => { current = null; apply(); });
+
+// ---------- views + DevKitC lift ----------
+const VIEWS = {
+  front: { pos: V(21, 78, 118), target: V(21, -55, 100), lift: false },
+  under: { pos: V(16, 12, 112), target: V(16, -56, 104), lift: true },
+  route: { pos: V(70, 250, 250), target: V(18, -8, 72), lift: false },
+};
+const liftBtn = document.getElementById('t-lift');
+let liftTo = 0;   // three.js -Z is the robot's +Y: toward the inside, away from the board
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setLift(on) { liftTo = on ? -32 : 0; liftBtn.setAttribute('aria-pressed', String(on)); if (reduce) node.devkit.position.z = liftTo; }
+liftBtn.addEventListener('click', () => setLift(liftTo === 0));
+function view(name) {
+  const v = VIEWS[name]; camera.position.copy(v.pos); controls.target.copy(v.target); controls.update(); setLift(v.lift);
+  for (const k of Object.keys(VIEWS)) document.getElementById('v-' + k).setAttribute('aria-pressed', String(k === name));
+}
+for (const k of Object.keys(VIEWS)) document.getElementById('v-' + k).addEventListener('click', () => view(k));
+view('front');
+
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+  labelRenderer.setSize(w, h); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host); resize();
+(function frame() {
+  const z = node.devkit.position.z; if (Math.abs(z - liftTo) > 0.01) node.devkit.position.z = z + (liftTo - z) * 0.15;
+  controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); requestAnimationFrame(frame);
+})();
+
+// ================= motor stop demo =================
+const cv = document.getElementById('wd');
+let scen = 'ok';
+const T_END = 100, CLOSED = 5.5, LATE = 18;
+function taps(s) {
+  const out = [];
+  for (let t = 10; t <= 40; t += 10) out.push(t);
+  if (s === 'ok') for (let t = 50; t <= T_END; t += 10) out.push(t);
+  if (s === 'race') for (let t = 43; t <= T_END; t += 3) out.push(t);
+  return out;
+}
+function simulate() {
+  const jp = document.getElementById('tg-jp').checked;
+  const rdy = document.getElementById('tg-rdy').checked;
+  const slp = document.getElementById('tg-slp').checked;
+  const all = taps(scen); const shown = []; let last = 0, fault = null, why = '';
+  if (!jp) {
+    for (const t of all) {
+      if (t > last + LATE) break;
+      if (t - last < CLOSED) { shown.push({ t, early: true }); fault = t; why = 'tap too soon'; break; }
+      shown.push({ t }); last = t;
+    }
+    if (fault === null && last + LATE < T_END) { fault = last + LATE; why = 'no tap in time'; }
+  } else for (const t of all) shown.push({ t });
+  return { jp, rdy, slp, shown, last, fault, why };
+}
+function drawWd() {
+  const s = simulate();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const fg = css('--fg'), muted = css('--muted'), line = css('--line'), bad = css('--bad'), ok = css('--ok'), safety = css('--c-safety'), motor = css('--c-motor');
+  const L = W < 520 ? 100 : 172, R = 12, X = t => L + (t / T_END) * (W - L - R);
+  c.font = '11px ' + (css('--font-mono') || 'monospace');
+  const rows = [
+    { y: 14, h: 56, title: W < 520 ? 'Taps' : 'Taps (GPIO48)' },
+    { y: 96, h: 40, title: W < 520 ? 'Watchdog OK' : 'Watchdog OK (WDO)' },
+    { y: 160, h: 40, title: 'READY' },
+    { y: 224, h: 40, title: W < 520 ? 'Drivers awake' : 'Drivers awake (SLP)' },
+  ];
+  // time axis
+  c.fillStyle = muted; c.strokeStyle = line; c.lineWidth = 1;
+  for (let t = 0; t <= T_END; t += 10) { const x = X(t); c.globalAlpha = .45; c.beginPath(); c.moveTo(x, 8); c.lineTo(x, 272); c.stroke(); c.globalAlpha = 1; c.fillText(String(t), x - (t >= 100 ? 9 : t >= 10 ? 6 : 3), 288); }
+  c.fillText('ms', W - R - 14, 304);
+  // tap-window shading on row 0
+  const r0 = rows[0];
+  if (!s.jp) {
+    let prev = 0; const acc = [0, ...s.shown.filter(k => !k.early).map(k => k.t)];
+    for (let i = 0; i < acc.length; i++) {
+      const a = acc[i]; const stop = s.fault ?? T_END;
+      if (a >= stop) break;
+      const c1 = Math.min(a + CLOSED, stop), o1 = Math.min(a + LATE, stop, acc[i + 1] ?? Infinity);
+      c.fillStyle = muted; c.globalAlpha = .16; c.fillRect(X(a), r0.y, X(c1) - X(a), r0.h);
+      c.fillStyle = ok; c.globalAlpha = .18; if (o1 > c1) c.fillRect(X(c1), r0.y, X(o1) - X(c1), r0.h);
+      c.globalAlpha = 1; prev = a;
+    }
+  } else { c.fillStyle = muted; c.globalAlpha = .12; c.fillRect(X(0), r0.y, X(T_END) - X(0), r0.h); c.globalAlpha = 1; c.fillStyle = muted; c.fillText('watchdog switched off by JP1', X(2), r0.y + r0.h - 6); }
+  // tap ticks
+  for (const k of s.shown) { c.strokeStyle = k.early ? bad : fg; c.lineWidth = 2; c.beginPath(); c.moveTo(X(k.t), r0.y + 8); c.lineTo(X(k.t), r0.y + r0.h - 8); c.stroke(); }
+  // fault marker
+  if (s.fault !== null) {
+    c.setLineDash([4, 4]); c.strokeStyle = bad; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(s.fault), 8); c.lineTo(X(s.fault), 272); c.stroke(); c.setLineDash([]);
+    c.fillStyle = bad; const lab = 'fault: ' + s.why; const tw = c.measureText(lab).width;
+    c.fillText(lab, Math.min(X(s.fault) + 5, W - R - tw), r0.y + 12);
+  }
+  // logic traces
+  const wdo = t => s.fault === null || t < s.fault ? 1 : 0;
+  const ready = t => (wdo(t) && !s.jp && s.rdy) ? 1 : 0;
+  const awake = t => (ready(t) && s.slp) ? 1 : 0;
+  const trace = (row, f, col) => {
+    c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath();
+    for (let i = 0; i <= 400; i++) { const t = i / 400 * T_END; const y = row.y + (f(t) ? 4 : row.h - 4); i ? c.lineTo(X(t), y) : c.moveTo(X(t), y); }
+    c.stroke();
+    if (W >= 520) { c.fillStyle = muted; c.fillText('on', L - 22, row.y + 8); c.fillText('off', L - 24, row.y + row.h - 2); }
+  };
+  trace(rows[1], wdo, safety); trace(rows[2], ready, safety); trace(rows[3], awake, motor);
+  c.fillStyle = fg; for (const r of rows) { c.font = '600 12px ' + (css('--font-body') || 'sans-serif'); c.fillText(r.title, 6, r.y + r.h / 2 + 4); }
+  c.font = '11px ' + (css('--font-mono') || 'monospace');
+  if (!s.jp) { c.fillStyle = muted; const lg = [['too soon', muted, .3], ['tap now', ok, .35]]; let lx = L; for (const [t, col, a] of lg) { c.fillStyle = col; c.globalAlpha = a; c.fillRect(lx, 0, 10, 8); c.globalAlpha = 1; c.fillStyle = muted; c.fillText(t, lx + 14, 8); lx += c.measureText(t).width + 30; } }
+  // verdict + chain
+  const endAwake = awake(T_END - 0.01);
+  const v = document.getElementById('verdict');
+  let reason = '';
+  if (s.jp) reason = 'The service jumper holds READY low. Good for debugging; the wheels can\'t move.';
+  else if (s.fault !== null) reason = `The watchdog saw a ${s.why === 'tap too soon' ? 'tap too soon' : 'missing tap'} at ${s.fault.toFixed(s.fault % 1 ? 1 : 0)} ms, dropped its output for 200 ms and reset the ESP32. READY fell, so both drivers sleep.`;
+  else if (!s.rdy) reason = 'Software hasn\'t said it\'s ready, so READY stays low.';
+  else if (!s.slp) reason = 'READY is high, but software is holding the motors asleep.';
+  else reason = 'All four are true: watchdog happy, jumper out, software ready, motors allowed.';
+  v.className = 'verdict' + (endAwake ? '' : ' stop');
+  v.innerHTML = `<b>${endAwake ? 'Wheels can drive' : 'Wheels stopped'}</b><span>${reason}</span>`;
+  const st = (n, on) => `<span class="${on ? 'hi' : 'lo'}">${n} ${on ? '✓' : '✗'}</span>`;
+  const e = T_END - 0.01;
+  document.getElementById('chain').innerHTML = `${st('watchdog OK', wdo(e))}<i>and</i>${st('jumper out', !s.jp)}<i>and</i>${st('ready', s.rdy)}<i>=</i>${st('READY', ready(e))}<i>and</i>${st('motors allowed', s.slp)}<i>=</i>${st('drivers awake', awake(e))}`;
+}
+for (const [id, sc] of [['sc-ok', 'ok'], ['sc-freeze', 'freeze'], ['sc-race', 'race']]) {
+  document.getElementById(id).addEventListener('click', () => {
+    scen = sc; for (const b of ['sc-ok', 'sc-freeze', 'sc-race']) document.getElementById(b).setAttribute('aria-pressed', String(b === id)); drawWd();
+  });
+}
+for (const id of ['tg-jp', 'tg-rdy', 'tg-slp']) document.getElementById(id).addEventListener('change', drawWd);
+new ResizeObserver(drawWd).observe(cv);
+
+// ================= pin map =================
+const KIND = {
+  link: ['--c-link', 'Base link'], motor: ['--c-motor', 'Motor drivers'], enc: ['--c-enc', 'Encoders'], imu: ['--c-imu', 'Motion sensor'],
+  nose: ['--c-nose', 'Nose'], rear: ['--c-rear', 'Rear floor sensor'], safety: ['--c-safety', 'Watchdog + gates'],
+  power: ['--c-power', 'Power'], ground: ['--c-ground', 'Ground'], unused: [null, 'Not connected'],
+};
+// [kind, name, info, depends-on-module]
+const J1 = {
+  1: ['power', '3V3', '3.3 V from the DevKitC\'s own regulator. It feeds everything 3.3 V on PCB-10: link chip, watchdog, gates, encoders, motion sensor, magnet sensor.'],
+  2: ['power', '3V3', 'Same 3.3 V as pin 1.'],
+  3: ['safety', 'EN (reset)', 'The watchdog\'s output (WDO). When software misses a tap, the watchdog pulls this low for 200 ms and the ESP32 restarts.'],
+  4: ['rear', 'GPIO4 · rear LED on', 'Turns on Q1, which flashes the rear floor sensor\'s infrared LED. 100 kΩ holds it off at boot.'],
+  5: ['rear', 'GPIO5 · rear light level', 'Reflected light from the floor sensor (J10-10 pin 3), through 1 kΩ. Analog input ADC1_CH4.'],
+  6: ['enc', 'GPIO6 · right encoder A', 'J10-4 pin 3, through 100 Ω.'],
+  7: ['enc', 'GPIO7 · right encoder B', 'J10-4 pin 4, through 100 Ω.'],
+  8: ['enc', 'GPIO15 · left encoder A', 'J10-3 pin 3, through 100 Ω.'],
+  9: ['enc', 'GPIO16 · left encoder B', 'J10-3 pin 4, through 100 Ω.'],
+  10: ['unused', 'GPIO17 · retired', 'Was "motor present" from the old power board on J10-12. That connector isn\'t fitted since D-093; 100 kΩ holds this pin low, and software must ignore it.'],
+  11: ['motor', 'GPIO18 · driver fault', 'Both drivers\' fault lines, joined, with a 10 kΩ pull-up, through 1 kΩ. Low means one driver has a fault.'],
+  12: ['imu', 'GPIO8 · sensor clock (SCL)', 'J10-7 pin 3 through 33 Ω. The wire was laid out for the old sensor\'s SPI clock; the MPU-6050 uses it as the I²C clock with no copper change (D-126).'],
+  13: ['unused', 'GPIO3 · boot-mode pin', 'Strapping pin: it sets how the chip starts, so it\'s left alone.'],
+  14: ['unused', 'GPIO46 · boot-mode pin', 'Strapping pin, left alone.'],
+  15: ['imu', 'GPIO9 · sensor data (SDA)', 'J10-7 pin 4 through 33 Ω. Was SPI data out; now I²C data (D-126).'],
+  16: ['unused', 'GPIO10 · old sensor line', 'Copper runs to J10-7 pin 5 through 33 Ω, but the MPU-6050 doesn\'t use it. Leave it as an input; insulate that wire at the sensor end.'],
+  17: ['unused', 'GPIO11 · old sensor line', 'Copper runs to J10-7 pin 6 (with a 10 kΩ pull-up), unused by the MPU-6050. Insulate that wire at the sensor end.'],
+  18: ['imu', 'GPIO12 · sensor alert', 'J10-7 pin 7 through 1 kΩ: the sensor\'s "new data" interrupt, if software uses it.'],
+  19: ['link', 'GPIO13 · link receive', 'From link chip U2\'s receiver: data from the Pi.'],
+  20: ['link', 'GPIO14 · link send', 'To link chip U2\'s driver: data to the Pi.'],
+  21: ['power', '5V', '5 V in from J10-1 through diode D1. A USB cable on the DevKitC also powers this pin, and D1 stops that from reaching the robot.'],
+  22: ['ground', 'G', 'Ground.'],
+};
+const J3 = {
+  1: ['ground', 'G', 'Ground.'],
+  2: ['unused', 'GPIO43 · USB-serial TX', 'Wired on the DevKitC to its USB-serial chip (the "UART" USB port): the programming and log port. Not used by PCB-10.'],
+  3: ['unused', 'GPIO44 · USB-serial RX', 'Same as GPIO43: the DevKitC\'s own programming port.'],
+  4: ['nose', 'GPIO1 · distance', 'The GP2Y\'s output through the 10 k / 22 k divider (× 0.69), so 2.70 V at 10 cm reads 1.86 V. Analog input ADC1_CH0.'],
+  5: ['nose', 'GPIO2 · magnet sensor', 'The Hall board\'s output through 1 kΩ, with 1 MΩ to ground: a broken wire reads 0 V. Analog input ADC1_CH1.'],
+  6: ['motor', 'GPIO42 · right IN1', 'Right driver speed/direction, J10-6 pin 2, through 100 Ω.'],
+  7: ['motor', 'GPIO41 · right IN2', 'Right driver speed/direction, J10-6 pin 3, through 100 Ω.'],
+  8: ['motor', 'GPIO40 · left IN1', 'Left driver speed/direction, J10-5 pin 2, through 100 Ω (R11). Rev B moved it here from GPIO37 (D-142).'],
+  9: ['motor', 'GPIO39 · left IN2', 'Left driver speed/direction, J10-5 pin 3, through 100 Ω (R13). Rev B moved it here from GPIO36. It pulls up weakly from reset until software sets it; the sleep gate keeps the driver asleep meanwhile.'],
+  10: ['unused', 'GPIO38 · board LED', 'On v1.1 the DevKitC\'s RGB LED is driven from here, so it isn\'t a clean spare. PCB-10 leaves it alone.'],
+  11: ['unused', 'GPIO37 · octal memory', 'Your N8R8\'s octal memory uses it. Rev A had the left IN1 here; rev B leaves it open.', 1],
+  12: ['unused', 'GPIO36 · octal memory', 'Same as GPIO37. Rev A had the left IN2 here; rev B leaves it open.', 1],
+  13: ['unused', 'GPIO35 · octal memory', 'Taken by the octal memory on your N8R8. PCB-10 never used it.', 1],
+  14: ['unused', 'GPIO0 · BOOT button', 'Strapping pin, wired to the DevKitC\'s BOOT button. Left alone.'],
+  15: ['unused', 'GPIO45 · boot-mode pin', 'Strapping pin, left alone.'],
+  16: ['safety', 'GPIO48 · watchdog tap', 'Software toggles this every 10 ms to tell the watchdog it\'s alive. 10 kΩ pull-up. On a v1.0 DevKitC this pin also drives the LED: harmless flicker.'],
+  17: ['safety', 'GPIO47 · "I\'m ready"', 'Into the READY gate U5, with a 10 kΩ pull-down: a pin that isn\'t driving reads as not ready.'],
+  18: ['safety', 'GPIO21 · motors allowed', 'Into the sleep gate U4, with a 100 kΩ pull-down.'],
+  19: ['unused', 'GPIO20 · native USB D+', 'The DevKitC\'s second USB port ("USB"). Not used by PCB-10.'],
+  20: ['unused', 'GPIO19 · native USB D−', 'The DevKitC\'s second USB port. Not used by PCB-10.'],
+  21: ['ground', 'G', 'Ground.'],
+  22: ['ground', 'G', 'Ground.'],
+};
+const pinsEl = document.getElementById('pins'), pinfo = document.getElementById('pinfo');
+let pinOn = 'J3-11';
+function drawPins() {
+  const legend = document.getElementById('legend'); legend.innerHTML = '';
+  for (const [k, [tok, name]] of Object.entries(KIND)) {
+    const s = document.createElement('span'); const i = document.createElement('i');
+    if (tok) i.style.background = css(tok); else i.className = 'nc';
+    s.append(i, name); legend.append(s);
+  }
+  const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'ring'; s.append(i, 'Depends on the module label'); legend.append(s);
+  pinsEl.innerHTML = '';
+  const lab = (a, b) => { const d = document.createElement('div'); d.className = 'rowlab'; d.innerHTML = `<span>${a}</span><span>${b}</span>`; return d; };
+  const row = (name, map) => { for (let n = 1; n <= 22; n++) { const [kind, label, info, chk] = map[n]; const id = `${name}-${n}`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pin' + (kind !== 'unused' ? ' fill' : '') + (chk ? ' chk' : '') + (pinOn === id ? ' on' : '');
+    b.textContent = n; b.title = `${id}: ${label}`; b.setAttribute('aria-label', `${id}, ${label}`);
+    const tok = KIND[kind][0]; if (tok) b.style.background = css(tok);
+    b.addEventListener('click', () => { pinOn = id; drawPins(); showPin(id); });
+    pinsEl.append(b); } };
+  pinsEl.append(lab('J3 · top row · pin 1 at the module (antenna) end', 'USB end →'));
+  row('J3', J3);
+  pinsEl.append(lab('&nbsp;', '&nbsp;'));
+  row('J1', J1);
+  pinsEl.append(lab('J1 · bottom row, nearest the plugs · pin 1 at the module end', 'USB end →'));
+}
+function showPin(id) {
+  const [row, n] = id.split('-'); const [kind, label, info, chk] = (row === 'J1' ? J1 : J3)[n];
+  pinfo.innerHTML = `<b>${id} · ${label}</b> <span class="muted">· ${KIND[kind][1]}</span><br>${info}${chk ? '<br><span style="color:var(--warn)">Your module is N8R8: Espressif reserves pins 35–37 for its memory, so rev B leaves them open (D-141, D-142).</span>' : ''}`;
+}
+
+// ---------- theme ----------
+function syncTheme() {
+  scene.background = new THREE.Color(css('--canvas') || '#e3e8e2');
+  for (const g of GROUPS) for (const m of mats[g.id]) if (m.userData.token) m.color.set(css(m.userData.token) || '#888');
+  for (const g of GROUPS) (tagEls[g.id] || []).forEach(el => el.style.borderLeftColor = colorOf(g));
+  document.querySelectorAll('.item').forEach(it => { it.querySelector('.sw').style.background = colorOf(G[it.dataset.id]); });
+  drawWd(); drawPins(); showPin(pinOn);
+}
+syncTheme();
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme); } catch (e) {}
+new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

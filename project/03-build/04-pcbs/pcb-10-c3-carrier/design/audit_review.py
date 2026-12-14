@@ -2,6 +2,7 @@
 import csv
 import json
 from review_corrections import K, HERE, BOARD
+from export_fab import REV
 
 b = K.Board(BOARD)
 n = K.parse((HERE / "pcb-10-c3-carrier.net").read_text())
@@ -9,10 +10,10 @@ nets = {K.find(a, "name")[1]: {(K.find(x, "ref")[1], K.find(x, "pin")[1])
         for x in K.find_all(a, "node")} for a in K.find(n, "nets")[1:]}
 footprints = {next(p[2] for p in K.find_all(K.parse(raw), "property")
                   if p[1] == "Reference"): K.parse(raw) for raw in b.blocks("footprint")}
-fab = HERE.parent / "fab/revA"
-with (fab / "pcb-10-c3-carrier-revA-bom.csv").open() as f:
+fab = HERE.parent / "fab" / REV
+with (fab / f"pcb-10-c3-carrier-{REV}-bom.csv").open() as f:
     bom = list(csv.DictReader(f))
-with (fab / "pcb-10-c3-carrier-revA-cpl-jlcpcb.csv").open() as f:
+with (fab / f"pcb-10-c3-carrier-{REV}-cpl-jlcpcb.csv").open() as f:
     cpl = list(csv.DictReader(f))
 br = {ref for row in bom for ref in row["Designator"].split(",")}
 cr = {row["Designator"] for row in cpl}

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/avinier/robotics/makad/project/03-build/04-pcbs/pcb-10-c3-carrier/design/pcb-10-c3-carrier.kicad_sch")
-		(date "2026-11-20T21:27:28")
+		(date "2026-12-14T01:00:46")
 		(tool "Eeschema 10.99.0-5923-gde08734017")
 		(sheet
 			(number "1")
@@ -11,8 +11,8 @@
 			(title_block
 				(title "PCB-10 C3 controller carrier")
 				(company "Makad")
-				(rev "A")
-				(date "2026-10-28")
+				(rev "B")
+				(date "2026-12-14")
 				(source "pcb-10-c3-carrier.kicad_sch")
 				(comment
 					(number "1")
@@ -4598,16 +4598,16 @@
 		)
 		(comp
 			(ref "U1")
-			(value "ESP32-S3-DevKitC-1-N8")
+			(value "ESP32-S3-DevKitC-1-N8R8")
 			(footprint "pcb10:ESP32-S3-DevKitC-1_v1.1_1.0mm")
 			(datasheet "~")
 			(fields
 				(field
-					(name "MPN") "ESP32-S3-DevKitC-1-N8 (board v1.1)")
+					(name "MPN") "ESP32-S3-DevKitC-1-N8R8 (board v1.1); rev B fits any 3.3 V DevKitC-1 v1.1")
 				(field
 					(name "Manufacturer") "Espressif")
 				(field
-					(name "Supplier") "Tech Depot India / Sharvi (CH-045, D-068)")
+					(name "Supplier") "Builder: received from Sharvi 2026-12-08 (CH-045, D-141, D-142)")
 				(field
 					(name "Assembly") "Not fab-assembled: genuine Espressif v1.1 hand-soldered through its own headers after PCBA; clip tails to 1.5 mm (D-068)")
 				(field
@@ -4625,7 +4625,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "ESP32-S3-DevKitC-1-N8 (board v1.1)")
+				(value "ESP32-S3-DevKitC-1-N8R8 (board v1.1); rev B fits any 3.3 V DevKitC-1 v1.1")
 			)
 			(property
 				(name "Manufacturer")
@@ -4633,7 +4633,7 @@
 			)
 			(property
 				(name "Supplier")
-				(value "Tech Depot India / Sharvi (CH-045, D-068)")
+				(value "Builder: received from Sharvi 2026-12-08 (CH-045, D-141, D-142)")
 			)
 			(property
 				(name "Assembly")
@@ -7214,8 +7214,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "34")
-				(pinfunction "GPIO37_34")
+				(pin "37")
+				(pinfunction "GPIO40/MTDO_37")
 				(pintype "bidirectional")
 			)
 		)
@@ -7278,8 +7278,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "33")
-				(pinfunction "GPIO36_33")
+				(pin "36")
+				(pinfunction "GPIO39/MTCK_36")
 				(pintype "bidirectional")
 			)
 		)
@@ -7829,34 +7829,34 @@
 		)
 		(net
 			(code "70")
+			(name "unconnected-(U1-GPIO36-Pad33)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "33")
+				(pinfunction "GPIO36_33")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "71")
+			(name "unconnected-(U1-GPIO37-Pad34)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GPIO37_34")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "72")
 			(name "unconnected-(U1-GPIO38-Pad35)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "35")
 				(pinfunction "GPIO38_35")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "71")
-			(name "unconnected-(U1-GPIO39{slash}MTCK-Pad36)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "36")
-				(pinfunction "GPIO39/MTCK_36")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "72")
-			(name "unconnected-(U1-GPIO40{slash}MTDO-Pad37)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "37")
-				(pinfunction "GPIO40/MTDO_37")
 				(pintype "bidirectional+no_connect")
 			)
 		)

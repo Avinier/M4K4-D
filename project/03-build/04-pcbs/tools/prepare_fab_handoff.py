@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "fab-handoff"
 NUMBERS = ("08", "09", "10", "11", "12", "15", "17")
 HOLDS = {
-    "10": "MPU-6050 change: verify actual breakout power/pull-ups and N10 I2C test before committing three boards; see imu-mpu6050-decision.md.",
+    "10": "D-142 (2026-12-14): rev B moves the left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (rev A is superseded, do not quote it). One check before committing: the builder confirms the DevKitC in hand has Espressif's v1.1 layout (header rows 22.86 mm apart, pin labels in the PCB-10 README's J1/J3 order). MPU-6050 N10 is acceptance after arrival.",
     "12": "Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold.",
 }
 
@@ -54,7 +54,7 @@ def prepare():
     for number in NUMBERS:
         board_dir, = ROOT.glob(f"pcb-{number}-*")
         stem = board_dir.name
-        rev = "revB" if number in ("08", "09") else "revA"
+        rev = "revB" if number in ("08", "09", "10") else "revA"
         fab = board_dir / "fab" / rev
         board = K.Board(board_dir / "design" / f"{stem}.kicad_pcb")
         footprints = {}

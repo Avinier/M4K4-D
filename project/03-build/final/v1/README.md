@@ -19,7 +19,7 @@ The subsystem checks don't see these changes, so each one has a check script her
 
 | [Whole-robot chassis harness context snapshot](cad/snapshots/chassis-harness-in-robot-updated_20261115T093235Z.png) | Updated wires within the translucent printed assembly. |
 | `cad/makad-v1-presentation.step.py` | The same robot as built: every part opaque and in its real finish colour, reservations and overlays left out (D-050). Use it to judge appearance. |
-| `cad/pcb_integration.py` | Replaces the custom boards with their KiCad STEP inputs after droid edits and grouping: PCB-09 rev B draft; PCB-10/11/15 rev A; PCB-08 rev B, PCB-12 rev A and both PCB-17 rev A cards. Seven designs/eight installed pieces (PCB-17 has two fuse cards); PCB14/16 are retired by D107. Keeps mounting hardware, plugs and cable reserves; omits layout-marked DNP components. Placement datums come from the existing board fit scripts. PCB-09's five mated plugs are rebuilt on its KiCad headers (D-092/D-098) |
+| `cad/pcb_integration.py` | Replaces the custom boards with their KiCad STEP inputs after droid edits and grouping: PCB-09 rev B draft; PCB-10 rev B (D-142); PCB-11/15 rev A; PCB-08 rev B, PCB-12 rev A and both PCB-17 rev A cards. Seven designs/eight installed pieces (PCB-17 has two fuse cards); PCB14/16 are retired by D107. Keeps mounting hardware, plugs and cable reserves; omits layout-marked DNP components. Placement datums come from the existing board fit scripts. PCB-09's five mated plugs are rebuilt on its KiCad headers (D-092/D-098) |
 | `cad/check_pcb_integration.py` | Checks board/component counts, installed core datums, duplicate placeholder removal, static board-to-board and board-to-robot interferences. Writes `cad/pcb-integration-report.json`; own fixing/plug contacts are excluded explicitly. Existing fit scripts own tolerance and installation-sweep checks |
 | `cad/pcbs-integrated.step.py` | Focused review of the ten completed KiCad boards at the same world placements, without the robot |
 | `cad/purchased/` | Pololu STEP, dimension drawing and drill guide for the S13V30F5 (0J1808), S18V20x (0J1416) and #2813 power switch (0J1405), read 2026-11-07 (D-095) |
@@ -96,7 +96,7 @@ The final assembly now calls `pcb_integration.replace_completed_boards()` after 
 
 | Board | Geometry installed by the final source | Kept from the CAD installation |
 |---|---|---|
-| [PCB-10](../../04-pcbs/pcb-10-c3-carrier/README.md) | Rev-A carrier including the DevKitC v1.1 and headers; seven DNP options omitted, including retired J12; no second CAD DevKitC | Ten mated plugs, two lower screws (four pieces), existing printed uprights/hooks, including the D-068 JP1 pin relief |
+| [PCB-10](../../04-pcbs/pcb-10-c3-carrier/README.md) | Rev-B carrier (D-142; rev A until 2026-12-14) including the DevKitC v1.1 and headers; seven DNP options omitted, including retired J12; no second CAD DevKitC | Ten mated plugs, two lower screws (four pieces), existing printed uprights/hooks, including the D-068 JP1 pin relief |
 | [PCB-11](../../04-pcbs/pcb-11-status-led/README.md) | Rev-A board, LED, capacitor and resistor in the head's world frame | D-065 crown socket and light pipe |
 | [PCB-15](../../04-pcbs/pcb-15-nose-hall/README.md) | Rev-A board and fitted parts at the D-063 mid-plane | Seat relief and the magnet/cap mechanism |
 | [PCB-09](../../04-pcbs/pcb-09-c0-link-adapter/README.md) | Rev-B draft (D-098) on the Pi header, with the socket, both transceivers, five GH headers and the fan switch | Two M2.5 × 11 round standoffs and two screws at Pi holes 3/4 (D-092 CAD); five mated plugs rebuilt on the real headers (`pcb09_mated_plugs()`); `check_pcb09_mount.py` 7/7, `check_pcb09_fit.py` 8/8; physical release gates remain |
@@ -145,6 +145,8 @@ or physical proof.
 
 
 **D107 corrections,2026-11-14:** [Functional record](d107-corrections.md) supersedes the first clearance-only implementation. Broad two-root PCB08 cradle and saddle gusset, positively seated liner flange, separate150mm head/Pi ribbons, isolated head-power fills and1.5mm yaw conductors are implemented. `check_d107_functional.py` adds section/load, rigid retention and purchased-length screens. The dense roll check enforces1mm to the PCB12 screw. Fabrication remains HOLD for actual HDMI dimensions, printed-process strength/proof, cable dressing, received mass/tipping and powered thermal/camera gates.
+
+**PCB-10 rev B (2026-12-14, [D-142](../../decisions.md#d-142)).** `pcb_integration.py` and `check_pcb_integration.py` now take PCB-10's rev B STEP (left motor lines on GPIO40/39; only R11/R13 moved). `check_pcb10_fit.py` passes 7/7 with rev A's clearances. `check_pcb_integration.py` passes on the in-memory build with 8 boards and no static interference or cross-board collision. `makad-v1.step` and the presentation STEP were not rebuilt: rebuild them with `--force` before viewing.
 
 **PCB review update (2026-11-19):** see the [execution record](../../04-pcbs/fable5p2-execution.md). PCB-08 solder relief and tie slot, PCB-09 service protection/socket pads/R7 DNP, and PCB-10 J12 DNP are the current inputs. PCB-10 fit now passes 7/7 after the rear cradle beam and USB-clearance correction; PCB-08 removal/support checks pass 33/33 and functional screens 10/10.
 

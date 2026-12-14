@@ -1,4 +1,6 @@
-"""Reproducible rev A fabrication outputs; refuses electrical errors.
+"""Reproducible fabrication outputs for the current revision (REV); refuses electrical errors.
+
+Rev A outputs (fab/revA, cad/...-revA.step) came from export_revA.py at the rev A commit; rev B (D-142) from this file.
 
 Library-copy warnings from Fab label/model edits remain explicitly reported.
 """
@@ -6,8 +8,9 @@ import json
 import re
 from pathlib import Path
 from review_corrections import K, HERE, BOARD
-FAB=HERE.parent/"fab/revA"
-STEP=HERE.parent/"cad/pcb-10-c3-carrier-revA.step"
+REV="revB"
+FAB=HERE.parent/"fab"/REV
+STEP=HERE.parent/f"cad/pcb-10-c3-carrier-{REV}.step"
 LAYERS="F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 MPN=json.loads((HERE/"assembly-parts.json").read_text())
 def export(include_step=True):
@@ -23,7 +26,7 @@ def export(include_step=True):
     run("pcb", "export", "gerbers", "--layers", LAYERS, "--use-drill-file-origin", "-o", str(gerb) + "/")
     run("pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm", "--drill-origin", "plot",
         "--excellon-separate-th", "--generate-map", "--map-format", "pdf", "-o", str(gerb) + "/")
-    pos = FAB / "pcb-10-c3-carrier-revA-pos.csv"
+    pos = FAB / f"pcb-10-c3-carrier-{REV}-pos.csv"
     run("pcb", "export", "pos", "--side", "both", "--format", "csv", "--units", "mm", "--use-drill-file-origin",
         "--exclude-dnp", "-o", str(pos))
     with open(pos) as f:
@@ -32,7 +35,7 @@ def export(include_step=True):
     with open(pos,"w",newline="") as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader();writer.writerows(rows)
-    with open(pos) as f, open(FAB / "pcb-10-c3-carrier-revA-cpl-jlcpcb.csv", "w", newline="") as g:
+    with open(pos) as f, open(FAB / f"pcb-10-c3-carrier-{REV}-cpl-jlcpcb.csv", "w", newline="") as g:
         w = csv.writer(g)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for row in csv.DictReader(f):
@@ -51,13 +54,13 @@ def export(include_step=True):
             continue
         groups.setdefault((props["Value"], n[1], *MPN[ref]), []).append(ref)
     natural = lambda r: (re.match(r"\D+", r).group(0), int(re.search(r"\d+", r).group(0)))
-    with open(FAB / "pcb-10-c3-carrier-revA-bom.csv", "w", newline="") as g:
+    with open(FAB / f"pcb-10-c3-carrier-{REV}-bom.csv", "w", newline="") as g:
         w = csv.writer(g, quoting=csv.QUOTE_ALL)
         w.writerow(["Comment", "Designator", "Footprint", "Quantity", "MPN", "Manufacturer", "LCSC Part #"])
         for (val, fp, mpn, mfr, lcsc), refs in sorted(groups.items(), key=lambda kv: natural(sorted(kv[1], key=natural)[0])):
             refs = sorted(refs, key=natural)
             w.writerow([val, ",".join(refs), fp, len(refs), mpn, mfr, lcsc])
-    with zipfile.ZipFile(FAB / "pcb-10-c3-carrier-revA-gerbers.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(FAB / f"pcb-10-c3-carrier-{REV}-gerbers.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(gerb.iterdir()):
             if f.suffix != ".pdf":
                 z.write(f, f.name)

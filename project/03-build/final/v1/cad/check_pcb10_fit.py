@@ -1,4 +1,4 @@
-"""PCB-10 rev A fit: place the KiCad board STEP where the droid CAD has the C3 carrier and measure it.
+"""PCB-10 fit (rev B since D-142; rev A before): place the KiCad board STEP where the droid CAD has the C3 carrier and measure it.
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md.
 Builds the chassis and body trees with the droid edits (about 3 min), not the head.
@@ -22,7 +22,7 @@ from OCP.TopLoc import TopLoc_Location
 from check_pcb10_mount import CARRIER, RESERVE, UPRIGHT, VENDOR, _blk, _box, _hit, _leaves, _place, _vol
 
 HERE = Path(__file__).resolve().parent
-BOARD_STEP = HERE.parents[2] / "04-pcbs/pcb-10-c3-carrier/cad/pcb-10-c3-carrier-revA.step"
+BOARD_STEP = HERE.parents[2] / "04-pcbs/pcb-10-c3-carrier/cad/pcb-10-c3-carrier-revB.step"
 spec = importlib.util.spec_from_file_location("makad_v1_entry", HERE / "makad-v1.step.py")
 entry = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = entry

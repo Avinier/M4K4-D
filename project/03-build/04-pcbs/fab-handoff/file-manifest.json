@@ -40,24 +40,24 @@
     "sha256": "0a09ab5ba8e8555df062cc5e6351fd3bb50aa7dbf0df489229bd40b99363d7eb"
   },
   {
-    "path": "boards/PCB-10-revA/QUOTE-ONLY.txt",
-    "sha256": "c213246e22bb9eaa2f706953bc06509b932a80e25c7ce2e66571ef04de121684"
+    "path": "boards/PCB-10-revB/QUOTE-ONLY.txt",
+    "sha256": "d5bfcd6ede0f422d29caab373b4168d1727abbc8944a8479ac90d05eff081ee7"
   },
   {
-    "path": "boards/PCB-10-revA/lab-bom.csv",
+    "path": "boards/PCB-10-revB/lab-bom.csv",
     "sha256": "4b09688ff8bb5feb356b10c2322a30033baa9956ab1577fb95ebe2f88da0e00e"
   },
   {
-    "path": "boards/PCB-10-revA/lab-cpl-jlcpcb.csv",
-    "sha256": "394dbf107a958d648438f014a2f34d9e19f3084a7fd47d694e9e255fcd9bf7cc"
+    "path": "boards/PCB-10-revB/lab-cpl-jlcpcb.csv",
+    "sha256": "c6b6ee8a2a6ac4ea2c196fc052747e1efece4a84e9ff78606f21185b30afb1ce"
   },
   {
-    "path": "boards/PCB-10-revA/lab-pos.csv",
-    "sha256": "21d90ddaf9b0483e6703301ff4b894236363c8e554000b8601a4bbad580a6bdf"
+    "path": "boards/PCB-10-revB/lab-pos.csv",
+    "sha256": "c32ec526ea8840de38f80311bc362dae58eaabef4cb12301e4d8f5b03341df61"
   },
   {
-    "path": "boards/PCB-10-revA/pcb-10-c3-carrier-revA-gerbers.zip",
-    "sha256": "25241f08799427654d856116bf3b06a572f21d37db2bfa2c95ccae141b040de1"
+    "path": "boards/PCB-10-revB/pcb-10-c3-carrier-revB-gerbers.zip",
+    "sha256": "8a642d419e82d678d14f0fd1f534c9c6c2d421c7331ed47e2f84c4ae85c7aae0"
   },
   {
     "path": "boards/PCB-11-revA/QUOTE-ONLY.txt",

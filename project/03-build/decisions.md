@@ -125,6 +125,8 @@ The central record of every decision and change made during the build phase. New
 | [D-138](#d-138) | 2026-12-13 | PCB-08 hold narrowed to one pre-order check (CH-083) | Builder: the only order gate left is the received ST3215-HS plug type and wire order against J5, the one item that could change copper. Supplier DFM/stack-up review is part of the quote. Bench (N2b, ground current, bus edges), cradle/mating fit, harness contacts and camera wear checks move to acceptance after arrival. PCB-12's K2/K3/R7 don't change PCB-08 | ACTIVE; J5 check passed 2026-12-13 (received servo plug matches), hold lifted |
 | [D-139](#d-139) | 2026-12-13 | Body harness ends at the PCB-09 rev B plugs (CAD correction; W24, W25, W26, W41) | The D-109 cable model still ended W24/W25/W26/W41 at PCB-09's rev A placeholder plugs, 3.3–11.8 mm from the rev B plugs (J9-2 and J9-3 had swapped rows). The harness checks now swap rev B PCB-09 into the droid tree; four route boxes moved or added. Cuts change by 1–2 mm | ACTIVE; CAD and checks done |
 | [D-140](#d-140) | 2026-12-13 | PCB-09 rev B: no pre-order gate; real-Pi pin-map checks move to bring-up (CH-084) | Builder: order on the paper pin-map check (RP1 datasheet and official overlays). The I²S overlay, boot-silent links, GPIO13 OFF state and GPIO16/26 INA226 bus are confirmed on a real Pi after arrival; #2813, socket, fan and harness checks are acceptance. Consignment confirmed: 3 sockets, 12 SN65HVD31DR | ACTIVE; ready to quote |
+| [D-141](#d-141) | 2026-12-14 | PCB-10: motion-sensor check moves to acceptance; the received DevKitC is N8R8, which blocks GPIO36/37 (CH-044, CH-045, CH-021) | N10 can't change PCB-10 copper (missing pull-ups go at the module end, an unusable breakout is replaced), so it is acceptance after arrival. The builder's DevKitC module reads `MCN8R8`: octal PSRAM, and Espressif reserves GPIO35–37 on it, where rev A has IN1_L (GPIO37) and IN2_L (GPIO36). README circuit and netlist tables corrected from the layout (no copper change) | ACTIVE (N10 to acceptance); the module-choice HOLD was resolved the same day by [D-142](#d-142): rev B |
+| [D-142](#d-142) | 2026-12-14 | PCB-10 rev B: left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) | Builder: no second ESP32; use the N8R8 in hand. IN1_L moves GPIO37 → 40 and IN2_L GPIO36 → 39; R11/R13 move under their new pins; the lines take the next two J1-row gaps on B.Cu, two +3V3 vias move out of them, and MOTOR_PRESENT (retired) crosses on In2. GPIO39's reset pull-up is covered by the U4 sleep gate. ERC 0/0, DRC 0/0/0, audit PASS, fit 7/7 | ACTIVE; rev A superseded; quote only, one pre-order check (the DevKitC's v1.1 layout) |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5216,3 +5218,58 @@ No manufacturer statement or clearing test backs this. It is a builder-accepted 
 
 **Where.** 04-pcbs/pcb-09-c0-link-adapter (README intro, stage table, open items; fab/revB/README.md, which also drops a stale "rear break still to select" line, D-109 selected the Micro-Fit 1×6); 04-pcbs/README.md register; BOM.csv CH-084, CH-044, BO-065; fab-handoff README and assembly-responsibility.csv (via tools/prepare_fab_handoff.py).
 
+## D-141
+
+**2026-12-14 · PCB-10: the motion-sensor check moves to acceptance; the received DevKitC is N8R8, which blocks GPIO36/37 (CH-044, CH-045, CH-021) · HOLD on the module choice, resolved 2026-12-14 by [D-142](#d-142) (rev B)**
+
+**Why.** [D-126](#d-126) held the PCB-10 batch until the unidentified MPU-6050 breakout's rails, pull-ups and N10 passed. Sorted the D-138 way, none of those outcomes changes PCB-10's copper. J10-7 offers +3V3, GND, SCL (GPIO8), SDA (GPIO9) and INT (GPIO12). A breakout without pull-ups gets two 4.7 kΩ at the module or harness end (imu-mpu6050-decision.md, condition 2). A breakout with 5 V pull-ups or an unsuitable supply is replaced by a documented 3.3 V module on the same five wires, such as the LSM6DSOX already in hand, with only firmware changing.
+
+The check that could change copper was the DevKitC itself, which was received on 2026-12-08. Builder (2026-12-14): the module's shield reads `ESP32-S3-WROOM-1` and `MCN8R8`. That is the N8R8 module: 8 MB quad flash and 8 MB octal PSRAM in an ESP32-S3R8. It came on Sharvi's "ESP32-S3-DevKitC-1-N8" listing, whose page also tags N8R8. Espressif's ESP32-S3-WROOM-1/1U datasheet v1.8, Table 3-1 note b, says that on modules with octal PSRAM "pins IO35, IO36, and IO37 are connected to the Octal SPI PSRAM and are not available for other uses"; the DevKitC-1 user guide says the same. PCB-10 rev A (GPIO map v0.3) routes IN1_L to GPIO37 (J3-11) and IN2_L to GPIO36 (J3-12), the left DRV8833's speed and direction inputs. Running them on this module with PSRAM left off is outside Espressif's specification and is not accepted for a motor line. R8 modules are also rated to 65 °C ambient, against 85 °C for N8 and N8R2. Builder (2026-12-14): "do the paperwork right away", taken as agreement to the N10 change.
+
+**Decision.**
+- **N10 becomes PCB-10 acceptance after arrival:** identify the breakout and its rails and pull-ups, read WHO_AM_I 0x68 at 100 kHz, and get live samples. The conditions in `04-pcbs/fab-handoff/imu-mpu6050-decision.md` are unchanged. An early breadboard run on the DevKitC in hand is optional.
+- **PCB-10 stays QUOTE ONLY, on one gate: the DevKitC module.** The builder chooses between:
+  - **(a) rev A unchanged**, with a genuine DevKitC-1 that has no octal PSRAM fitted in the robot. N8 is discontinued (CH-045), so this means N8R2, whose quad PSRAM uses pins the module doesn't bring out, leaving GPIO35–37 free. Buy it from an authorized source and check the shield label on receipt. The N8R8 becomes the bench and firmware board.
+  - **(b) rev B**, which moves IN1_L and IN2_L to the spares GPIO40 (J3-8) and GPIO39 (J3-9), so that any 3.3 V DevKitC-1 (N8, N8R2 or N8R8) fits. Scoped from the layout (no change yet): R11 and R13 move under J3-8/9; the two B.Cu descents take the x 130.2 and 132.7 gaps, where two +3V3 stitching vias at y 121.2 must move; the retired MOTOR_PRESENT B.Cu track (J10-12 is DNP) is removed or re-routed. ERC, DRC with parity, the fit check and the fab outputs are then redone. The spares left would be GPIO10 and GPIO11 (the unused IMU lines since D-126) and GPIO17.
+- **Still to report from the DevKitC in hand:** the board revision (v1.1), row spacing 22.86 mm, and underside protrusions of 2.0 mm or less. Also the TPS3436 quantity ordered on 2026-11-19 (3 needed).
+- **Paperwork, no copper change:** the PCB-10 README circuit table, schematic reference table and netlist check still gave v0.2 pins (for example FLT → GPIO9, TCRT switch on GPIO47, IMU on GPIO35–42). They have been rewritten from the layout's pad nets, and all 44 DevKitC pads match GPIO map v0.3. Also corrected: the THVD1451 purchase line (now SN65HVD31DR, D-122), and the stage-3 harness item. W34 and W36 have ended at J10-8 and J10-10 since 2026-11-17 (check_d106_harness 134/134, check_chassis_harness 96/96), and D-109 deleted the head-riser reserve. The droid CAD still draws a plug on DNP J10-12, which is noted and harmless.
+
+**Where.** 04-pcbs/pcb-10-c3-carrier (README amendment line, GPIO map note, Circuit and schematic tables, netlist check, stages, open items and log; fab/revA/README.md); 04-pcbs/README.md register; fab-handoff README, imu-mpu6050-decision.md and QUOTE-ONLY text (tools/prepare_fab_handoff.py); BOM.csv CH-044, CH-045, CH-021; simplification-plan.md N10; visuals/pcb10-c3-carrier.
+
+## D-142
+
+**2026-12-14 · PCB-10 rev B: the left motor lines move to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) · ACTIVE; rev A superseded; quote only with one pre-order check**
+
+**Why.** [D-141](#d-141) offered two ways out: (a) a second DevKitC without octal PSRAM for the robot, with rev A unchanged, or (b) a rev B. Builder (2026-12-14): "do option b, i cannot spend money on another esp, we have to work with what we got". PCB-10 isn't ordered yet, so a re-spin costs only design time.
+
+**Decision.**
+- **GPIO map v0.4.** IN1_L moves from GPIO37 to **GPIO40** (J3-8, U1 pad 37) and IN2_L from GPIO36 to **GPIO39** (J3-9, pad 36). The pair keeps its left-to-right order, so neither track crosses another on its layer. GPIO35–37 stay unconnected. Every other pin, net and part is unchanged.
+- **Copper.** `design/revB_changes.py` makes the change with hand-given coordinates (D-060) and is safe to rerun.
+  - R11 and R13 move to x 129.44 and 131.98, under their pins and beside R12/R14. Vias at (130.2, 107) and (132.74, 107) take the lines onto B.Cu.
+  - The lines run straight down the J1-row gaps at x 130.2 and 132.74. This copies the right pair's proven pattern (0.17 mm to the header pads). Two parallel 45° lines, 0.88 mm apart, then reach the existing J10-5 vias.
+  - R24/R25's +3V3 stitching vias stood in those gaps; they move 0.75 mm up and left.
+  - MOTOR_PRESENT crossed the new lines on B.Cu. It is retired, and J10-12 has been DNP since D-093. It now runs 8 mm on In2 to a new via at (135.6, 136.6), as the board already does with WDO, C3_READY and SLP, its other slow static nets.
+  - Both planes still fill as one polygon each. Totals: 610/129/467 mm on F/In2/B; 97 vias.
+- **GPIO39 at reset.** ESP32-S3 datasheet v2.2, Table 2-1 note 7: MTCK (GPIO39) has its 45 kΩ weak pull-up on after reset while EFUSE_DIS_PAD_JTAG is 0, the factory state. GPIO40–42 are inputs without pulls, and GPIO35–42 have no power-up glitch (Table 2-2).
+  - So IN2_L can sit high during boot. U4 holds SLP low until firmware raises NSLEEP (GPIO21) and MCU_RDY (GPIO47). Both are pulled down, and any reset releases them first, so no part is added.
+  - Firmware rule: set GPIO39/40 (LEDC at 0 %, or driven low) before raising NSLEEP or MCU_RDY. Acceptance adds a boot check on SLP and J10-5 pins 2/3.
+- **Module facts checked** (WROOM-1/1U datasheet v1.8):
+  - N8R8 keeps GPIO47/48 at 3.3 V, so WDI and MCU_RDY are unaffected. Note c: only R16V modules run them at 1.8 V.
+  - R8 modules are rated −40…65 °C ambient, or 85 °C with PSRAM ECC.
+  - Rev B fits DevKitC-1 v1.1 boards with N8, N8R2, N8R8 or N16R8 modules, not R16V.
+- **Also corrected (no electrical change):** the schematic notes still gave v0.2 pins (MCU_RDY GPIO2, FLT GPIO9, Q1 GPIO47, TCRT GPIO8, Hall GPIO10). U1's value is now ESP32-S3-DevKitC-1-N8R8, and the back silkscreen reads "PCB-10 B".
+- **Results:**
+  - ERC: 0 errors, 0 warnings.
+  - DRC with schematic parity: 0 errors, 0 unconnected, 0 parity, plus rev A's 57 library-copy warnings.
+  - `audit_review.py`: PASS. 65 assembled parts; the BOM is unchanged, and R11/R13 are the only placement change.
+  - `check_pcb10_fit.py`: 7/7 on the rev B STEP, with rev A's clearances.
+  - `check_pcb_integration.py`: PASS on the current assembly built in memory: 8 boards, 0 cross-board collisions, 0 static interferences, about 4 min. R13's new place shows only as a bounding-box neighbour of upright 2, whose hook reaches the F face; the exact check finds no overlap.
+- **Release.** Rev B is quote only, like the rest of the batch. One pre-order check remains, the only one left that could change copper: the DevKitC in hand must have Espressif's v1.1 layout. That means the silkscreen reads v1.1, the header rows are 22.86 mm apart, and the pin labels follow the README's order. Underside protrusions are checked at fitting, and N10 stays acceptance (D-141). Rev A is superseded: don't quote or order it.
+
+**Where.**
+- `04-pcbs/pcb-10-c3-carrier/design`: schematic, board, netlist, PDF, ERC and DRC reports; `revB_changes.py`; the label in `review_corrections.py`; `export_fab.py`, replacing `export_revA.py`; `audit_review.py`; `plot_revB_change.py` and `revB-change.png`.
+- The rest of `04-pcbs/pcb-10-c3-carrier`: `cad/pcb-10-c3-carrier-revB.step`; `fab/revB` (new); `fab/revA/README.md` (superseded); the README.
+- `04-pcbs`: the `README.md` register; `workflow.md`.
+- `fab-handoff`: `boards/PCB-10-revB` replaces `PCB-10-revA`; README; `release-status.csv`; `assembly-responsibility.csv`; `file-manifest.json`; `validation.json`; `imu-mpu6050-decision.md`; the zip; `tools/prepare_fab_handoff.py`.
+- `final/v1/cad`: `pcb_integration.py`, `check_pcb_integration.py`, `check_pcb10_fit.py`, `pcb-integration-report.json`; `final/v1/README.md`.
+- `BOM.csv` CH-044 and CH-045; `visuals/pcb10-c3-carrier`.

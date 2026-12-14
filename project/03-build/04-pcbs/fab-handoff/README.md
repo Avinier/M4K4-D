@@ -2,7 +2,7 @@
 
 Prepared 2026-11-23. **For quotation and supplier CAM/DFM review; no order has been placed.** This is a first hardware batch, not evidence of completed functional or battery-protection qualification.
 
-**PCB-08: no hold; its last check, the received yaw servo plug against J5, passed on 2026-12-13 (D-138). PCB-12: QUOTE ONLY, ON HOLD pending its existing release gates. PCB-10: QUOTE ONLY, ON HOLD pending verification of the MPU-6050 breakout and N10 I2C test. No board in this handoff is authorized for production.** See `release-status.csv` and each board folder’s `QUOTE-ONLY.txt`. Omitting PCB-12 R7 from lab assembly does not lift its hold.
+**PCB-08: no hold; its last check, the received yaw servo plug against J5, passed on 2026-12-13 (D-138). PCB-12: QUOTE ONLY, ON HOLD pending its existing release gates. PCB-10 is rev B (D-142): its left motor lines moved from GPIO37/36 to GPIO40/39 so the builder's N8R8 DevKitC fits; one check remains: before committing, the builder confirms the DevKitC in hand has Espressif's v1.1 layout (header rows 22.86 mm apart, pin labels in the PCB-10 README's J1/J3 order). No board in this handoff is authorized for production.** See `release-status.csv` and each board folder’s `QUOTE-ONLY.txt`. Omitting PCB-12 R7 from lab assembly does not lift its hold.
 
 For comparative pricing only, quote **three sets**: three each of PCB-08/09/10/11/12/15, plus three PCB-17 card A and three card B. Quote setup, fabrication, two-sided SMT where required, THT soldering, consignment handling, panel engineering, separation, electrical bare-board test, inspection and delivery separately. Quantities may be adjusted after the quote; do not assume already ordered components cover three sets.
 
@@ -12,7 +12,7 @@ Each `boards/PCB-xx-revX/` directory contains its unchanged individual-board Ger
 
 The individual-board coordinates are not panel coordinates. PCB-15 uses an absolute KiCad origin; the other designs use board-local origins. All are internally consistent. The supplier must transform copper, drills, mask, paste and placements together when panelizing, and provide a reannotated panel BOM/CPL and top/bottom placement preview.
 
-**PCB-10 IMU decision:** retain rev A copper and use GPIO8/SCL and GPIO9/SDA through the existing 33 Ω resistors at 100 kHz. Identify and verify the actual breakout’s supply and pull-ups, then pass N10 before committing the three-board batch. See [the wiring and release conditions](imu-mpu6050-decision.md).
+**PCB-10 IMU decision:** the GPIO8/9 copper is unchanged in rev B; use GPIO8/SCL and GPIO9/SDA through the existing 33 Ω resistors at 100 kHz. Identifying the breakout's supply and pull-ups and passing N10 are acceptance after arrival since D-141; no outcome changes PCB-10 copper. See [the wiring conditions](imu-mpu6050-decision.md).
 
 **PCB-12 exception:** its lab BOM/CPL deliberately omit U1 (builder-installed castellated module) and R7 (leave empty until the return-current measurement selects its value). The design BOM retains U1 and the draft 0 Ω R7. Do not use that unfiltered BOM for this lab assembly order. PCB-12 is not ready for servo commissioning with R7 unpopulated; the builder must complete that selection first.
 
@@ -22,7 +22,7 @@ The individual-board coordinates are not panel coordinates. PCB-15 uses an absol
 |---|---|---|---|---|---|
 | PCB-08 B | 4 | 1.6 mm | 1 oz outer and inner | 34 × 25 mm, internal slot | Top SMT + THT J1/J3/J5 |
 | PCB-09 B | 4 | 1.6 mm | 1 oz outer, 0.5 oz inner | 89 × 22.7 mm overall, stepped | Both SMT faces + J1 socket |
-| PCB-10 A | 4 | 1.6 mm | 1 oz outer, 0.5 oz inner | 70 × 49.5 mm, notched | Top SMT + THT J1/JP1 |
+| PCB-10 B | 4 | 1.6 mm | 1 oz outer, 0.5 oz inner | 70 × 49.5 mm, notched | Top SMT + THT J1/JP1 |
 | PCB-11 A | 2 | 0.8 mm ±10% | 1 oz outer | 5 × 5 mm | Both faces; panel |
 | PCB-12 A | 2 | 0.8 mm ±10% | 1 oz outer | 30 × 43.5 mm | Top SMT, excluding U1/R7 |
 | PCB-15 A | 2 | 0.8 mm ±10% | 1 oz outer | 6 × 4.6 mm | Both faces; panel |
@@ -41,7 +41,7 @@ The single-board DRC rules use 0.16 mm copper clearance (PCB-15: 0.15 mm), 0.2 m
 - **PCB-09 J1 and the SN65HVD31DR transceivers (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2):** builder consignment, exactly three sets' worth: 3 SSW-120-01-T-D and 12 SN65HVD31DR, in transit from Mouser India (2026-12-13), no spare. State any attrition allowance in the quote.
 - **PCB-10 JP1:** Samtec **TMM-102-01-G-S**, 2 mm pitch, 0.50 mm square pins in the existing 0.8 mm holes. Supply a compatible 2 mm two-contact shunt loose; leave JP1 open in normal operation. A fitted shunt disables the watchdog and holds READY low.
 - Preserve all existing DNP parts: notably PCB-09 R7/C5 and PCB-10 J12/R18/R19/R24–R27. No extra bias resistors are to be fitted for SN65HVD31DR.
-- Builder installs PCB-10 U1 (genuine ESP32-S3-DevKitC-1-N8 v1.1) after lab assembly; clip its tails to 1.5 mm. PCB-10 J1 retains the specified full tails. Builder installs PCB-12 U1 (Waveshare ESP32-S3-Zero SKU 25081, without headers) after reflow, then selects/fits R7 during bring-up.
+- Builder installs PCB-10 U1 (the builder's genuine ESP32-S3-DevKitC-1 v1.1, N8R8; rev B fits any 3.3 V DevKitC-1 v1.1, D-142) after lab assembly; clip its tails to 1.5 mm. PCB-10 J1 retains the specified full tails. Builder installs PCB-12 U1 (Waveshare ESP32-S3-Zero SKU 25081, without headers) after reflow, then selects/fits R7 during bring-up.
 - Lab fits all other BOM components, including THT connectors, and both faces of PCB-09/11/15. Consigned parts must be reconciled before scheduling. If consignment is insufficient, quote the shortfall explicitly rather than silently omitting components.
 - Builder attaches all harness wires, the PCB-11/15 back-side wire pads, and PCB-17 balance wires, insulation and potting. Preserve bare wire pads with no stencil paste. The assembly drawings in `wire-pad-drawings/` control PCB-11/15 pad polarity.
 
@@ -52,7 +52,7 @@ The single-board DRC rules use 0.16 mm copper clearance (PCB-15: 0.15 mm), 0.2 m
 3. Reannotated panel BOM/CPL, top/bottom placement previews, and confirmation of consigned quantities and substitutions.
 4. Reviewable final manufacturing files. The reference panel drawing is not production Gerber tooling and has no qualified breakaway tabs.
 
-Functional checks (Pi/MCU boot, link communication, display/servo interface, R7 selection, Hall calibration, mechanical fit and PCB-17 fuse coordination) remain first-batch acceptance work. These checks do not by themselves identify an artwork defect, but the explicit PCB-08/12 holds and PCB-10 IMU hold remain in force; this package does not release them. PCB-17 must not be connected to the battery system before its protection assessment/testing is completed.
+Functional checks (Pi/MCU boot, link communication, display/servo interface, R7 selection, Hall calibration, mechanical fit and PCB-17 fuse coordination) remain first-batch acceptance work. These checks do not by themselves identify an artwork defect, but the explicit PCB-12 hold and PCB-10's DevKitC layout check remain in force; this package does not release them. PCB-17 must not be connected to the battery system before its protection assessment/testing is completed.
 
 ## Reproduction
 

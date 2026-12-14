@@ -1,6 +1,6 @@
 # PCB-10 rev A: fabrication outputs
 
-**QUOTE ONLY — MPU-6050 change on hold (2026-11-23).** The existing GPIO8/9 paths are selected for I2C with no copper change. Do not commit three PCB-10s until the actual breakout’s power, 3.3 V bus pull-ups and N10 communication are verified. See [the decision](../../../fab-handoff/imu-mpu6050-decision.md).
+**SUPERSEDED by [rev B](../revB/README.md), 2026-12-14 ([D-142](../../../../decisions.md#d-142)). Don't quote or order rev A.** It puts the left motor lines IN1_L/IN2_L on GPIO37/36, which the builder's N8R8 DevKitC keeps for its octal PSRAM ([D-141](../../../../decisions.md#d-141)). Kept as the record of rev A; everything below describes rev A as exported on 2026-11-19.
 
 Review export 2026-11-19 from `../../design/pcb-10-c3-carrier.kicad_pcb` with the KiCad 10.99 nightly `kicad-cli`. These are design outputs, not an order: stage 2 (procure) chooses the fab by quote ([D-062](../../../../decisions.md#d-062)), and every board is designed before any is ordered ([D-064](../../../../decisions.md#d-064)).
 
@@ -41,7 +41,7 @@ Review export 2026-11-19 from `../../design/pcb-10-c3-carrier.kicad_pcb` with th
 
 | Ref | Part | Source (lesson 1, 2026-10-27) |
 |---|---|---|
-| U1 | **ESP32-S3-DevKitC-1-N8, genuine Espressif board v1.1** (CH-045) | Builder: Tech Depot (GST invoice), Sharvi or Compoindia (D-068). Not on the fab BOM |
+| U1 | **Genuine Espressif ESP32-S3-DevKitC-1 v1.1 without octal PSRAM: N8, or N8R2** (CH-045; [D-141](../../../../decisions.md#d-141)) | Builder. The board received from Sharvi on 2026-12-08 is **N8R8** and doesn't suit this artwork (GPIO36/37). Not on the fab BOM |
 | U2 | **SN65HVD31DR**, SOIC-8 ([D-122](../../../../decisions.md#d-122); THVD1451DR out of stock, same pinout) | Mouser India, ordered 2026-11-20. Pin-compatible fallback: MAX3490EESA+, element14 India 2518822 (fit R18/R19) |
 | U3 | **TPS3436CCCBGDDFRQ1**, DDF0008A (CH-086) | **Mouser India** 595-S3436CCCBGDDFRQ1; DDP on a GST business invoice, otherwise duty at delivery. Consign it: no LCSC stock |
 | U4 | SN74LVC1G08DBVR | element14 India 3120596, or LCSC C7666 |
@@ -72,7 +72,7 @@ Review export 2026-11-19 from `../../design/pcb-10-c3-carrier.kicad_pcb` with th
 
 - **DFM check.** Upload the zip to each quoting fab's DFM check. Watch U3's 0.65 mm pitch, the notched outline and the via tenting.
 - **Consign U2 and U3.** Neither is at LCSC with stock. Order them from Mouser India with the build's other Mouser parts (one GST business invoice ships DDP), and consign them to the fab, as PCB-06 does with its mic.
-- **The DevKitC goes on last.** Solder it after assembly, by hand, through its own header pins: check it sits flat on its plastic, then clip the tails to 1.5 mm below the board. Before soldering, confirm it is the genuine Espressif v1.1 (LED on GPIO38).
+- **The DevKitC goes on last.** Solder it after assembly, by hand, through its own header pins: check it sits flat on its plastic, then clip the tails to 1.5 mm below the board. Before soldering, confirm it is the genuine Espressif v1.1 (LED on GPIO38) and that the module's shield reads N8 or N8R2, not N8R8 or N16R8 (D-141).
 - **Quantity.** One board is installed; order at least 3 (a spare and a bench board).
 
 Review population: **J12 DNP** (no W39); preserve the internal READY circuit. The W11 SS34 is retained pending N8 with D1 alone, as specified in the [board assembly instructions](../../README.md#review-corrections--2026-11-19). Do not infer release of the diode change from these fabrication files.
