@@ -1060,9 +1060,12 @@ PCB08_SERVO = dict(header=(-7.95, 1.95, -42.92, -37.17, 113.6, 119.6),
 # and J-S18-H moves 7.5 mm outboard, so J-BAT's chassis end is free; both J-S18 rise 2.4 mm so their
 # chassis leads pass over the right motor tie bridge (0.5 mm under the M5 tray module). Chassis half
 # +X, body half -X on all four. check_d106_harness.py measures the lead exits.
+# D-144: J-BAT and J-CHASSIS are AMASS XT30U pairs (Micro-Fit+ plug side unobtainable). Mated XT30U
+# 20.1 x 5.6 x 10.2 (AMASS drawing; contacts stacked in Z), solder cups inside the 20.1; the 22 mm X
+# span keeps the D-106 faces and covers the heat-shrink collars. Same centres; 0.2 mm taller.
 BODYLIFT = dict(
-    plugs=(("J_BAT", "MICROFIT_PLUS", (-19.5, 2.5, -31.0, -22.7, 57.0, 67.0)),
-           ("J_CHASSIS", "MICROFIT_PLUS", (-19.5, 2.5, 22.7, 31.0, 57.0, 67.0)),
+    plugs=(("J_BAT", "XT30U", (-19.5, 2.5, -29.65, -24.05, 57.0, 67.2)),
+           ("J_CHASSIS", "XT30U", (-19.5, 2.5, 24.05, 29.65, 57.0, 67.2)),
            ("J_S18_H", "MICROFIT3", (-3.0, 16.0, -45.5, -38.5, 59.4, 69.4)),
            ("J_S18_Y", "MICROFIT3", (-3.0, 16.0, -38.0, -31.0, 59.4, 69.4))),
     star_r=3.25, star_y=(-12.0, 12.0), star_z=74.25,
@@ -1686,13 +1689,22 @@ def bodylift_parts():
     m, out = BODYLIFT, []
     for name, fam, (x0, x1, y0, y1, z0, z1) in m["plugs"]:
         xm = (x0 + x1) / 2.0
-        out.append(_tag(_blk(x0, xm, y0, y1, z0, z1), f"{name}_{fam}_1X2_RECEPTACLE_HALF", "#2E3336"))
-        out.append(_tag(_blk(xm, x1, y0, y1, z0, z1), f"{name}_{fam}_1X2_PLUG_HALF", "#3A4044"))
+        out.append(_tag(_blk(x0, xm, y0, y1, z0, z1), f"{name}_{fam}_1X2_BODY_HALF", "#2E3336"))
+        out.append(_tag(_blk(xm, x1, y0, y1, z0, z1), f"{name}_{fam}_1X2_CHASSIS_HALF", "#3A4044"))
     y0, y1 = m["star_y"]
     for pol, x in m["stars"]:
         star = Cylinder(m["star_r"], y1 - y0, rotation=(90, 0, 0)).moved(Location((x, (y0 + y1) / 2.0, m["star_z"])))
         out.append(_tag(star, f"SWITCHED_STAR_{pol}_AWG16_SPLICE", "#202020" if pol == "NEG" else "#8B1E1E"))
     return out
+
+
+# D-144: J-PK as an AMASS XT30U mated pair in the body model's J-PK place (27..49, 39.5..47.8,
+# 40..50): same X faces (20.1 mated + heat-shrink collars), 5.6 wide on the old centre line, 10.2 tall.
+D144_JPK = (27.0, 49.0, 40.85, 46.45, 40.0, 50.2)
+
+
+def d144_pack_disconnect():
+    return _tag(_blk(*D144_JPK), "PACK_DISCONNECT_XT30U_1X2_MATED_ENVELOPE", "#E7A95B")
 
 
 def d109_tie_lugs():
@@ -1794,6 +1806,8 @@ DROID_REMOVES = [
     # D-079: the CNC Kitchen M3 x 5.7 insert models (OnlyScrews M3 x 6 below) and the 1.0 mm TCRT shims (1.2 mm below).
     *_NOSE_KEEL_REMOVES,
     *_NOSE_SPRING_REMOVES,  # CH-066: RS PRO 821245 nose springs -> MISUMI C-UY3-15 below
+    # D-144: the body model's Micro-Fit+ J-PK envelope; the XT30U pair goes in below.
+    r"PACK_DISCONNECT_MICROFIT_PLUS_1X2_MATED_ENVELOPE",
     # D-092: the Pi's header-side M2.5 x 6 screws, replaced by PCB-09's standoffs below.
     r"PI5_M25X6_SCREW_[34]",
     # D-095 (D-093): the dropped boards' placeholders with their plugs and reserves (PCB-02, 03, 04,
@@ -1839,6 +1853,7 @@ DROID_INSERTS = [
     *[(r"CHASSIS_PRIMARY_FRAME", part) for part in tub_bay_hardware()],
     (r"CHASSIS_PRIMARY_FRAME", imu_adapter()),
     (r"CHASSIS_PRIMARY_FRAME", d130_fuse_shelf()),   # D-130: the main-fuse shelf, now its own print
+    (r"POWER_DISTRIBUTION_BOARDS", d144_pack_disconnect()),   # D-144: J-PK as an XT30U pair
     (r"BODY_PRIMARY_FRAME", rear_bay_plate()),
     *[(r"BODY_PRIMARY_FRAME", part) for part in rear_bay_hardware()],
     *[(r"YAW_JUNCTION_PCB08", part) for part in pcb08_servo_plug()],

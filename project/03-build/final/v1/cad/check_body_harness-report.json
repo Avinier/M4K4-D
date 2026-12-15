@@ -78,7 +78,7 @@
   {
    "check": "W05c no reversal",
    "ok": true,
-   "worst_turn_deg": 62.3
+   "worst_turn_deg": 62.2
   },
   {
    "check": "W05b M4 vs assembly",
@@ -232,7 +232,7 @@
   {
    "check": "J6 lead no reversal",
    "ok": true,
-   "worst_turn_deg": 91.7
+   "worst_turn_deg": 90.0
   },
   {
    "check": "W44 vs assembly",
@@ -243,7 +243,7 @@
   {
    "check": "W44 no reversal",
    "ok": true,
-   "worst_turn_deg": 16.0
+   "worst_turn_deg": 25.6
   },
   {
    "check": "W40 sense vs assembly",
@@ -254,7 +254,7 @@
   {
    "check": "W40 sense no reversal",
    "ok": true,
-   "worst_turn_deg": 99.6
+   "worst_turn_deg": 91.8
   },
   {
    "check": "W40 switch vs assembly",

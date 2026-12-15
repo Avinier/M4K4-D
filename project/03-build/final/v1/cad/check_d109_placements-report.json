@@ -40,7 +40,7 @@
    ]
   },
   {
-   "check": "D109_J6_REAR_BREAK_MICROFIT3_1X6_MATED_ENVELOPE clear",
+   "check": "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE clear",
    "ok": true,
    "hits": [],
    "gap": [

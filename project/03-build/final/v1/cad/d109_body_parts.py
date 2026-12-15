@@ -17,9 +17,11 @@ SHARED_5V = {"POS": (-12.0, -38.2, 77.6), "NEG": (-12.0, -43.4, 77.6)}   # Z 75.
 SHARED_5V_R, SHARED_5V_LEN = 2.5, 16.0   # X -20..-4: W10 drops through the tray at X -3..3
 SS34_POTTED = dict(centre=(12.0, -38.5, 75.5), r=3.0, length=18.0)
 
-# B-04: Micro-Fit 3.0 1x6 inline pair, mated (E 21 x 7.3 x 10), on the rear plate's
-# +Y half above M6, between the J6 lead from PCB-09 and the W40/W44 tails.
-REAR_BREAK = (-45.5, -35.5, 14.0, 35.0, 94.0, 101.5)
+# B-04: the J6 rear service break on the rear plate's +Y half above M6, between the J6 lead from
+# PCB-09 (in from above) and the W40/W44 tails (out below and forward). D-144: a pre-wired JST-XH
+# 6-pin plug + socket pair (XHP-6 17.3 x 5.7 x 7.5 with its pin housing), mated E 18 x 6.5 x 15
+# along Z, replacing the Micro-Fit 3.0 1x6 (plug housing unobtainable); was (-45.5, -35.5, 14, 35, 94, 101.5).
+REAR_BREAK = (-45.5, -39.0, 15.5, 33.5, 94.0, 109.0)
 
 # B-01: audio hub v2 replaces the M13 perfboard. Below it the fuse-holder envelope
 # tops out at Z 99; beyond Y 58.5 is the frame's front +Y post. So the board grows
@@ -54,7 +56,7 @@ def parts(tag):
     s = SS34_POTTED
     out.append(tag(Cylinder(s["r"], s["length"], rotation=(0, 90, 0)).moved(Location(s["centre"])),
                    "D109_W11_SS34_POTTED_JOINT_ENVELOPE", "#555555"))
-    out.append(tag(_box(REAR_BREAK), "D109_J6_REAR_BREAK_MICROFIT3_1X6_MATED_ENVELOPE", "#3A4044"))
+    out.append(tag(_box(REAR_BREAK), "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE", "#3A4044"))
     out.append(tag(_box(HUB_V2_BOARD), "D109_AUDIO_HUB_V2_PERFBOARD", "#C8A060"))
     out.append(tag(_box(MIC_HEADERS_MATED), "D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE", "#F4F1E6"))
     out.append(tag(_box(SPEAKER_BREAK), "D109_W28_SPEAKER_INLINE_BREAK_ENVELOPE", "#F4F1E6"))

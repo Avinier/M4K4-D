@@ -9,98 +9,98 @@
    "count": 10
   },
   {
-   "check": "clear_J_BAT_MICROFIT_PLUS_1X2_RECEPTACLE_HALF",
+   "check": "clear_J_BAT_XT30U_1X2_BODY_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 1.0,
    "nearest": "CHASSIS_FRAME_REAR_MODULE"
   },
   {
-   "check": "outside_reserves_J_BAT_MICROFIT_PLUS_1X2_RECEPTACLE_HALF",
+   "check": "outside_reserves_J_BAT_XT30U_1X2_BODY_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_BAT_MICROFIT_PLUS_1X2_PLUG_HALF",
+   "check": "clear_J_BAT_XT30U_1X2_CHASSIS_HALF",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.7342,
-   "nearest": "M5_POLOLU_4082_S13V30F5_SHARED_5V_STEP"
+   "min_gap": 2.8,
+   "nearest": "MOTOR_R_MOT3001_6V230_GEARBOX"
   },
   {
-   "check": "outside_reserves_J_BAT_MICROFIT_PLUS_1X2_PLUG_HALF",
+   "check": "outside_reserves_J_BAT_XT30U_1X2_CHASSIS_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_CHASSIS_MICROFIT_PLUS_1X2_RECEPTACLE_HALF",
+   "check": "clear_J_CHASSIS_XT30U_1X2_BODY_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 1.0,
    "nearest": "CHASSIS_FRAME_REAR_MODULE"
   },
   {
-   "check": "outside_reserves_J_CHASSIS_MICROFIT_PLUS_1X2_RECEPTACLE_HALF",
+   "check": "outside_reserves_J_CHASSIS_XT30U_1X2_BODY_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_CHASSIS_MICROFIT_PLUS_1X2_PLUG_HALF",
+   "check": "clear_J_CHASSIS_XT30U_1X2_CHASSIS_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 2.8,
    "nearest": "MOTOR_L_MOT3001_6V230_GEARBOX"
   },
   {
-   "check": "outside_reserves_J_CHASSIS_MICROFIT_PLUS_1X2_PLUG_HALF",
+   "check": "outside_reserves_J_CHASSIS_XT30U_1X2_CHASSIS_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_H_MICROFIT3_1X2_RECEPTACLE_HALF",
+   "check": "clear_J_S18_H_MICROFIT3_1X2_BODY_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_H_MICROFIT3_1X2_RECEPTACLE_HALF",
+   "check": "outside_reserves_J_S18_H_MICROFIT3_1X2_BODY_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_H_MICROFIT3_1X2_PLUG_HALF",
+   "check": "clear_J_S18_H_MICROFIT3_1X2_CHASSIS_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_H_MICROFIT3_1X2_PLUG_HALF",
+   "check": "outside_reserves_J_S18_H_MICROFIT3_1X2_CHASSIS_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_Y_MICROFIT3_1X2_RECEPTACLE_HALF",
+   "check": "clear_J_S18_Y_MICROFIT3_1X2_BODY_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_Y_MICROFIT3_1X2_RECEPTACLE_HALF",
+   "check": "outside_reserves_J_S18_Y_MICROFIT3_1X2_BODY_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_Y_MICROFIT3_1X2_PLUG_HALF",
+   "check": "clear_J_S18_Y_MICROFIT3_1X2_CHASSIS_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_Y_MICROFIT3_1X2_PLUG_HALF",
+   "check": "outside_reserves_J_S18_Y_MICROFIT3_1X2_CHASSIS_HALF",
    "ok": true,
    "reserves": []
   },
@@ -137,11 +137,11 @@
     "+Y": 40.0,
     "-X": 8.0,
     "+X": 14.0,
-    "+Z": 8.0
+    "+Z": 6.0
    },
    "separate_12mm": {
-    "receptacle -X": false,
-    "plug +X": true
+    "body half -X": false,
+    "chassis half +X": true
    }
   },
   {
@@ -153,11 +153,11 @@
     "+Y": 8.0,
     "-X": 8.0,
     "+X": 14.0,
-    "+Z": 16.0
+    "+Z": 20.0
    },
    "separate_12mm": {
-    "receptacle -X": false,
-    "plug +X": true
+    "body half -X": false,
+    "chassis half +X": true
    }
   },
   {
@@ -172,8 +172,8 @@
     "+Z": 32.0
    },
    "separate_12mm": {
-    "receptacle -X": false,
-    "plug +X": true
+    "body half -X": false,
+    "chassis half +X": true
    }
   },
   {
@@ -188,8 +188,8 @@
     "+Z": 6.0
    },
    "separate_12mm": {
-    "receptacle -X": true,
-    "plug +X": true
+    "body half -X": true,
+    "chassis half +X": true
    }
   },
   {

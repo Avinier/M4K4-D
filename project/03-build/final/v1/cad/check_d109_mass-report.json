@@ -6,21 +6,21 @@
   {
    "check": "routed body harness within the 95 g allowance",
    "ok": true,
-   "routed_g": 53.8,
-   "allowance_left_for_fasteners_g": 41.2
+   "routed_g": 53.4,
+   "allowance_left_for_fasteners_g": 41.6
   },
   {
    "check": "tipping bound with routed body harness (informational)",
    "ok": true,
    "d_com_mm": [
-    -0.306,
-    -0.104,
+    -0.294,
+    -0.102,
     0.085
    ],
-   "d_equiv_mm": 18.58,
-   "a_tip_worst_bound": 1.6248,
-   "margin_pct_bound": 2.688,
-   "baseline_margin_pct": 4.5922,
+   "d_equiv_mm": 18.56,
+   "a_tip_worst_bound": 1.6198,
+   "margin_pct_bound": 2.369,
+   "baseline_margin_pct": 4.2,
    "note": "stationary bound, worst direction; not a re-run of the 1068120-pose sweep"
   },
   {
@@ -83,11 +83,11 @@
     ],
     [
      "W05c_STARS_TO_JCHASSIS_2XAWG16",
-     2.62,
+     2.61,
      [
       -22.8,
       21.1,
-      69.2
+      69.3
      ]
     ],
     [
@@ -96,7 +96,7 @@
      [
       -18.5,
       10.6,
-      72.4
+      72.1
      ]
     ],
     [
@@ -105,7 +105,7 @@
      [
       -18.5,
       -3.2,
-      72.4
+      72.1
      ]
     ],
     [
@@ -114,16 +114,16 @@
      [
       1.9,
       -16.4,
-      80.0
+      79.9
      ]
     ],
     [
      "W05s_M5_TO_SHARED_5V_2XAWG18",
-     0.88,
+     0.89,
      [
       -6.4,
       -32.0,
-      74.0
+      73.7
      ]
     ],
     [
@@ -182,56 +182,56 @@
     ],
     [
      "W24_J9_1_TO_J8_4_GH6_CABLE",
-     1.0,
+     0.99,
      [
-      19.2,
+      18.5,
       8.4,
       116.3
      ]
     ],
     [
      "W25_J10_2_TO_J9_2_GH6_CABLE",
-     1.48,
+     1.49,
      [
-      41.6,
-      -28.6,
-      108.0
+      44.8,
+      -18.6,
+      109.0
      ]
     ],
     [
      "W41_FAN_TO_J9_4_GH2_CABLE",
      0.19,
      [
-      36.2,
-      48.3,
-      118.2
+      39.6,
+      48.6,
+      116.6
      ]
     ],
     [
      "J6_PCB09_TO_REAR_BREAK_GH6_CABLE",
-     1.45,
+     1.41,
      [
-      15.7,
-      22.4,
-      111.6
+      15.0,
+      22.7,
+      113.5
      ]
     ],
     [
      "W44_REAR_BREAK_TO_M6_4XAWG28",
-     0.22,
+     0.24,
      [
-      -41.0,
-      13.9,
-      91.1
+      -41.9,
+      14.7,
+      92.1
      ]
     ],
     [
      "W40_REAR_BREAK_TO_BUTTON_BUFFER_2XAWG28",
      0.23,
      [
-      -32.8,
-      -0.2,
-      100.0
+      -33.8,
+      0.3,
+      100.8
      ]
     ],
     [
@@ -254,11 +254,11 @@
     ],
     [
      "W26_J9_3_TO_HUB_GH10_CABLE",
-     0.68,
+     0.7,
      [
-      58.3,
-      38.4,
-      120.6
+      58.5,
+      34.4,
+      119.4
      ]
     ],
     [
@@ -310,8 +310,8 @@
      "ties and sleeve",
      3.0,
      [
-      5.3,
-      -6.0,
+      5.4,
+      -5.7,
       92.5
      ]
     ],
@@ -352,12 +352,12 @@
      ]
     ],
     [
-     "D109_J6_REAR_BREAK_MICROFIT3_1X6_MATED_ENVELOPE",
-     1.6,
+     "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE",
+     1.2,
      [
-      -40.5,
+      -42.2,
       24.5,
-      97.8
+      101.5
      ]
     ],
     [

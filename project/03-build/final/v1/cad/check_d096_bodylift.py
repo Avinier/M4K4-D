@@ -33,7 +33,7 @@ def main():
 
     # 2. Unmating before the lift. Either the mated pair can be drawn 40 mm out on its lead slack in
     #    some direction, or it unmates in place: one half moves 12 mm along the mating axis (X) away
-    #    from its mate (Micro-Fit engagement is under 10 mm) and the pair has 20 mm of hand room in
+    #    from its mate (Micro-Fit and XT30 engagement is under 10 mm) and the pair has 20 mm of hand room in
     #    some direction. The 40 mm lead slack itself is a first-build harness check (05-harness §7.2).
     for name, fam, box in m["plugs"]:
         pair = [(lf.label, lf.shape) for lf in mine if lf.label.startswith(name + "_")]
@@ -41,10 +41,10 @@ def main():
         for d, v in DIRECTIONS.items():
             hit = C.sweep(pair, leaves, v, WITHDRAW, skip=OWN)
             draw[d] = 40.0 if hit is None else hit[0] - 2.0
-        rec = [p for p in pair if "RECEPTACLE" in p[0]]
-        plg = [p for p in pair if "PLUG_HALF" in p[0]]
-        sep = {"receptacle -X": C.sweep(rec, leaves, (-1, 0, 0), UNMATE, skip=OWN) is None,
-               "plug +X": C.sweep(plg, leaves, (1, 0, 0), UNMATE, skip=OWN) is None}
+        rec = [p for p in pair if "BODY_HALF" in p[0]]
+        plg = [p for p in pair if "CHASSIS_HALF" in p[0]]
+        sep = {"body half -X": C.sweep(rec, leaves, (-1, 0, 0), UNMATE, skip=OWN) is None,
+               "chassis half +X": C.sweep(plg, leaves, (1, 0, 0), UNMATE, skip=OWN) is None}
         drawn = any(v >= 40.0 for v in draw.values())
         in_place = any(sep.values()) and max(draw.values()) >= 20.0
         route = "draw 40 mm" if drawn else ("unmate in place" if in_place else "none")

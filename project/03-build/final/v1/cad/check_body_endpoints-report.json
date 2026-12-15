@@ -156,12 +156,12 @@
   {
    "check": "endpoint J_BAT_BODY",
    "ok": true,
-   "label": "J_BAT_MICROFIT_PLUS_1X2_RECEPTACLE_HALF",
+   "label": "J_BAT_XT30U_1X2_BODY_HALF",
    "matches": 1,
    "mouth": [
     -19.5,
     -26.85,
-    62.0
+    62.1
    ],
    "direction": [
     -1,
@@ -171,22 +171,22 @@
    "wires": "W03r",
    "box": [
     -19.5,
-    -31.0,
+    -29.65,
     57.0,
     -8.5,
-    -22.7,
-    67.0
+    -24.05,
+    67.2
    ]
   },
   {
    "check": "endpoint J_CHASSIS_BODY",
    "ok": true,
-   "label": "J_CHASSIS_MICROFIT_PLUS_1X2_RECEPTACLE_HALF",
+   "label": "J_CHASSIS_XT30U_1X2_BODY_HALF",
    "matches": 1,
    "mouth": [
     -19.5,
     26.85,
-    62.0
+    62.1
    ],
    "direction": [
     -1,
@@ -196,17 +196,17 @@
    "wires": "W05c",
    "box": [
     -19.5,
-    22.7,
+    24.05,
     57.0,
     -8.5,
-    31.0,
-    67.0
+    29.65,
+    67.2
    ]
   },
   {
    "check": "endpoint J_S18_H_BODY",
    "ok": true,
-   "label": "J_S18_H_MICROFIT3_1X2_RECEPTACLE_HALF",
+   "label": "J_S18_H_MICROFIT3_1X2_BODY_HALF",
    "matches": 1,
    "mouth": [
     -3.0,
@@ -231,7 +231,7 @@
   {
    "check": "endpoint J_S18_Y_BODY",
    "ok": true,
-   "label": "J_S18_Y_MICROFIT3_1X2_RECEPTACLE_HALF",
+   "label": "J_S18_Y_MICROFIT3_1X2_BODY_HALF",
    "matches": 1,
    "mouth": [
     -3.0,
@@ -881,12 +881,12 @@
   {
    "check": "endpoint REAR_BREAK",
    "ok": true,
-   "label": "D109_J6_REAR_BREAK_MICROFIT3_1X6_MATED_ENVELOPE",
+   "label": "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE",
    "matches": 1,
    "mouth": [
-    -40.5,
-    14.0,
-    97.75
+    -42.25,
+    15.5,
+    101.5
    ],
    "direction": [
     0,
@@ -896,11 +896,11 @@
    "wires": "J6 W40 W44",
    "box": [
     -45.5,
-    14.0,
+    15.5,
     94.0,
-    -35.5,
-    35.0,
-    101.5
+    -39.0,
+    33.5,
+    109.0
    ]
   },
   {

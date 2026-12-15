@@ -6,7 +6,7 @@ Measures:
    balance-lead and charge-splice reserves) clear of every part, and the D-106 routes outside every
    non-harness reserve or keep-out (speaker cavity, plug corridors, PCB plug layers);
 2. each route chain continuous (consecutive boxes touch or overlap);
-3. room for the leads at both ends of every body-lift plug: 8 mm (Micro-Fit+) or 6 mm (Micro-Fit 3.0)
+3. room for the leads at both ends of every body-lift plug: 8 mm (XT30U, D-144) or 6 mm (Micro-Fit 3.0)
    along X past each end face, over the housing section, clear of parts;
 4. the print features: the W03a deck slot, the J10-8 tunnel, notch and bore, the fuse-holder tie
    tunnel open on their axes; each tie lug standing on its print with its tunnel open.
@@ -18,7 +18,7 @@ OWN_GROUP = "D-106 chassis harness routes"
 OLDER = ("MOTOR_L_PIGTAIL_RESERVE", "MOTOR_R_PIGTAIL_RESERVE", "GP2Y_J10_8_SOLDERED_LEAD_RESERVE",
          "M12_BALANCE_", "CHARGE_SPLICE_AND_LEADS_RESERVE")
 HARNESS_LIKE = ("HARNESS", "PIGTAIL", "BALANCE", "LEAD_RESERVE", "CHARGE_SPLICE")
-EXIT = {"MICROFIT_PLUS": 8.0, "MICROFIT3": 6.0}
+EXIT = {"XT30U": 8.0, "MICROFIT3": 6.0}   # D-144: XT30U keeps the AWG16 8 mm
 
 
 def _touch(a, b, tol=0.01):

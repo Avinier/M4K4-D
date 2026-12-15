@@ -91,8 +91,8 @@
    "check": "clear_M5_POLOLU_4082_S13V30F5_SHARED_5V_STEP",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.7342,
-   "nearest": "J_BAT_MICROFIT_PLUS_1X2_PLUG_HALF"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
    "check": "clear_M5_M2X6_FF_HEX_STANDOFF_1",
