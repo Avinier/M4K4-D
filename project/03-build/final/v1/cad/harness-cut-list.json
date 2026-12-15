@@ -434,16 +434,16 @@
   {
    "harness": "body",
    "label": "W03r_JBAT_TO_CHARGE_SPLICE_POS_AWG16",
-   "cad_mm": 44.6,
-   "allowance_mm": 70.4,
+   "cad_mm": 44.5,
+   "allowance_mm": 70.5,
    "cut_mm_E": 115,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W03r_JBAT_TO_CHARGE_SPLICE_NEG_AWG16",
-   "cad_mm": 34.2,
-   "allowance_mm": 69.8,
+   "cad_mm": 34.1,
+   "allowance_mm": 69.9,
    "cut_mm_E": 104,
    "partial": false
   },
@@ -594,25 +594,25 @@
   {
    "harness": "body",
    "label": "J6_PCB09_TO_REAR_BREAK_GH6_CABLE",
-   "cad_mm": 146.6,
-   "allowance_mm": 60.4,
-   "cut_mm_E": 207,
+   "cad_mm": 142.0,
+   "allowance_mm": 60.0,
+   "cut_mm_E": 202,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W44_REAR_BREAK_TO_M6_4XAWG28",
-   "cad_mm": 15.6,
+   "cad_mm": 19.6,
    "allowance_mm": 30.4,
-   "cut_mm_E": 46,
+   "cut_mm_E": 50,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W40_REAR_BREAK_TO_BUTTON_BUFFER_2XAWG28",
-   "cad_mm": 64.2,
-   "allowance_mm": 29.8,
-   "cut_mm_E": 94,
+   "cad_mm": 65.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 95,
    "partial": false
   },
   {
