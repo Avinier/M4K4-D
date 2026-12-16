@@ -52,7 +52,7 @@ The CAD's DevKitC (`ESP32-S3-WROOM-1_devkit_2xUSBC_c.step`, a FreeCAD model of a
 | Header row spacing | 25.4 mm | **22.86 mm** (pins 1.27 mm in from each long edge) |
 | Pins | 2 × 22, 2.54 mm pitch | Same |
 | Antenna end past pin 1 | 8.2 mm | about 7.9 mm (module overhangs the board end by about 6.4 mm) |
-| USB end past pin 22 | 2.6 mm | **8.0 mm** (two USB-C) |
+| USB end past pin 22 | 2.6 mm | **8.0 mm** (two Micro-USB: the builder's board, 2026-12-16, and the user guide's Standard-A to Micro-B cable; the final CAD's USB-C solids are larger, so they over-reserve) |
 | Pins modelled | No, only the 44 pad holes | — |
 | Bottom side | Flat | Flat; header plastic 2.5 mm; USB shell legs and solder joints not dimensioned (`U`) |
 
@@ -168,7 +168,7 @@ Ten GH headers and one Micro-Fit, as in the CAD (`C3_GH_ROWS`): row Z 86 `J10-2`
 |---|---|---|
 | `J10-1` (MF3 1×2) | +5V (`PB-SAFE-BASE`), GND | 05-harness §5.1 (D-039), mates M5 through W11 |
 | **`J10-2`** (GH6) | GND, `C0TX+`, `C0TX−`, `C3TX−`, `C3TX+`, spare (reordered at layout) | **Set here (below)**; PCB-09 `J9-2` follows |
-| `J10-3`/`J10-4` (GH4) | GND, +3V3_ENC, ENC_A, ENC_B | 05-harness §5.2 (D-039); single-ended lead re-crimped on the motor |
+| `J10-3`/`J10-4` (GH4) | GND, +3V3_ENC, ENC_A, ENC_B | 05-harness §5.2 (D-039); single-ended lead re-crimped on the motor. Received motor cable (2026-12-16, 05-harness §5; red sits at OUT2): yellow GND, green +3V3, black A (OUT1), red B (OUT2); white/blue are the motor and never come here |
 | `J10-5`/`J10-6` (GH6) | SLP, IN1, IN2, FLT, GND, spare | power-boards §2.4 (fixed) |
 | `J10-7` (GH8) | +3V3, GND, SCLK, MOSI, MISO, CS, INT1, INT2 | 05-harness §5.2; PCB-07 follows when it leaves HOLD |
 | **`J10-8`** (GH5) | +5V, GND, GP2Y_VO, +3V3, HALL_OUT | **Set here (below)**; PCB-15 pads fixed (rev A) |
@@ -263,7 +263,7 @@ India-held window watchdogs on element14 (TPS3813K33, MAX6323) have windows of h
 8. GP2Y bypass: Sharp asks for ≥ 10 µF "near this product", but its end of `W34` is wires soldered to the S3B-PH pins (D-027). Its LED pulses return on the same GND wire as the Hall, which offsets the Hall reading (`E`: a 300 mA pulse × about 75 mΩ of AWG30 ≈ 22 mV ≈ 1.5 mT, an eighth of the 12 mT trip). Proposed: 10 µF at `J10-8` on PCB-10, a 10 µF 0805 tacked across the S3B-PH pins, and Hall sampling between GP2Y pulses. Bench item 19 measures it.
 9. GP2Y `Vo` scaling into GPIO1 (series resistor or divider), and the `HALL_OUT` open-wire pull (1 MΩ to GND): values at lesson 2.
 10. `JP_SVC` must be reachable with the module fitted, so not under the DevKitC: a 2-pin header or solder jumper in the GH band's free corner.
-11. DevKitC revision: confirm v1.1 (GPIO38 LED) on the received board and measure the bottom-side protrusions (USB shell legs, header joints) against the 2.0 mm under-board limit. *Module checked 2026-12-14: N8R8 ([D-141](../../decisions.md#d-141)), which rev B fits ([D-142](../../decisions.md#d-142)). Layout confirmed 2026-12-14: v1.1 silkscreen, rows 22.86 mm, J3 labels in order ([D-143](../../decisions.md#d-143)). Check the underside protrusions when fitting it.*
+11. DevKitC revision: confirm v1.1 (GPIO38 LED) on the received board and measure the bottom-side protrusions (USB shell legs, header joints) against the 2.0 mm under-board limit. *Module checked 2026-12-14: N8R8 ([D-141](../../decisions.md#d-141)), which rev B fits ([D-142](../../decisions.md#d-142)). Layout confirmed 2026-12-14: v1.1 silkscreen, rows 22.86 mm, J3 labels in order ([D-143](../../decisions.md#d-143)). Check the underside protrusions when fitting it.* **Closed 2026-12-16 (bench Lesson 4):** the RGB LED answers on GPIO38, so the board is v1.1; esptool reads 8 MB flash and 8 MB embedded PSRAM. Builder's calliper: board 1.6 mm, USB socket legs about 0.1 mm proud, header strips 2.5 mm. The tallest parts under the DevKitC (1.45 mm) keep about 0.95 mm clear.
 12. CAD: the body source keeps the clone DevKitC and four screws (subsystem sources are not edited); the final CAD replaces them (D-068 `DROID_REMOVES`/`DROID_INSERTS`). Espressif's footprint (`espressif/kicad-libraries`, `ESP32-S3-DevKitC`) is the DevKitC footprint, with the drill opened to about 1.0 mm for 0.64 mm square pins.
 13. **Stage 3 harness:** the v1.1 board's UART USB-C touches `HARNESS_HEAD_RISER_LOWER` (0.5 × 0.6 mm), and that reserve already crosses the USB service corridor. Re-route the head riser. *Closed: D-109 deleted that reserve from the droid CAD (D-141 note).*
 
@@ -306,7 +306,7 @@ KiCad ships no 3D model for the DDF package (`Texas_DDF0008A…`) or the Micro-F
 | R17 | 120 Ω | Across `C0TX_P/N`: this end's receiver termination |
 | R18, R19 | 560 Ω, DNP | Idle bias `C0TX_P` to 3V3 and `C0TX_N` to GND, fitted only with the MAX3490 (about 0.32 V across 120 Ω) |
 | J3, J4 (`J10-3/4`) | BM04B-GHS-TBT | 1 GND, 2 `+3V3`, 3 A, 4 B |
-| R20–R23; R24–R27 | 100 Ω; 10 kΩ DNP | Encoder series: R20/R21 left A/B into GPIO15/16, R22/R23 right A/B into GPIO6/7; pull-ups to 3V3 until the encoder output type is known |
+| R20–R23; R24–R27 | 100 Ω; 10 kΩ, **fit** (bench Lesson 4, 2026-12-16) | Encoder series: R20/R21 left A/B into GPIO15/16, R22/R23 right A/B into GPIO6/7; pull-ups to 3V3. The MOT3001 encoder only pulls its outputs low (open-collector; bench README, Lesson 4 C2), so the pull-ups are needed; still marked DNP in the design files until the next export |
 | J7 (`J10-7`) | BM08B-GHS-TBT | 1 `+3V3`, 2 GND, 3 SCLK, 4 MOSI, 5 MISO, 6 CS, 7 INT1, 8 (INT2) no connect. Since D-126: 3 SCL, 4 SDA, 5 and 6 unused |
 | R28–R31; R32; R33 | 33 Ω; 1 kΩ; 10 kΩ | Series on GPIO8 (SCLK, now SCL), GPIO9 (MOSI, now SDA), GPIO10 (MISO) and GPIO11 (CS); INT1 into GPIO12; CS pull-up. Since D-126 only SCL, SDA and INT are used |
 | J10 (`J10-10`) | BM04B-GHS-TBT | 1 `LED_A`, 2 `LED_K`, 3 `TCRT_OUT`, 4 GND |
@@ -524,7 +524,10 @@ Everything still to do for PCB-10, by stage. The design is closed.
    - **Rev B boot check (D-142):** at power-up and through a reset, `SLP` (TP12) stays low while GPIO39 floats up on its reset pull-up. After firmware init, `J10-5` pins 2/3 read low before `SLP` rises.
 9. Wire `W25` (`J10-2` ↔ PCB-09 `J9-2`) 1:1 in the reordered pin order.
 10. Bench:
-    - fit R18/R19 (RS-422 bias) and R24–R27 (encoder pull-ups) only if needed;
+    - fit R18/R19 (RS-422 bias) only if needed;
+    - R24–R27 (encoder pull-ups) are fitted: decided 2026-12-16 from bench Lesson 4 (open-collector encoder; 10 k on 3V3 is harmless even if a later encoder drives high itself);
+    - encoder supply: the MOT3001 encoder switched on 3V3 at the bench, but only through a chattering breadboard contact. If it misbehaves at bring-up, feed its VCC from 5 V instead: the outputs are open-collector with no pull-ups of their own, so R24–R27 still hold GPIO15/16/6/7 at 3.3 V;
+    - measure counts per output turn at bring-up (nominal 11 PPR × 4 × about 26:1 ≈ 1,144), with the DevKitC in its sockets rather than a breadboard;
     - check the clearance where the J10-1 cable bends past the motor inline pair.
 
 **Done since rev A:** rev B ([D-142](../../decisions.md#d-142)); the DevKitC layout check (v1.1 silkscreen, rows 22.86 mm, J3 labels; builder 2026-12-14, [D-143](../../decisions.md#d-143)); and the stage-3 harness re-routes. W34 has ended at `J10-8` and W36 at `J10-10` since 2026-11-17 (check_d106_harness 134/134, check_chassis_harness 96/96), and D-109 deleted the head-riser reserve. The droid CAD still draws a plug on the DNP `J10-12`, which is harmless.

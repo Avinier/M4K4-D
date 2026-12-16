@@ -112,7 +112,7 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | `W05t` | Tub +/−distribution → M2 and M3 VIN/GND pads | 2×AWG18 per module; E 110 each | Front tub plate; keep input and output leads on separate labelled sides, verify pad bend clearance |
 | `W05s` | M5 VOUT/GND pads → insulated shared-5 V +/− distribution | 2×0.5 mm² ([D-133](../decisions.md#d-133); was AWG18); E 60 | One supported pigtail pair leaves M5; W11/W12/W14 branch at rated multiwire splices so the module pads do not carry three cables |
 | `W06/07` | Tub branch → #3297 L/R VM/GND pads | 2×AWG18 each; 90 | VM TVS/bulk/ceramic **at each driver** |
-| `W08/09` | #3297 paralleled outputs → MOT3001 via existing MF3 inline | 2×AWG22 each; 230 | Existing motor route/tie; the right inline pair sits on top of the right board (D-106: its D-031 place is PCB-10), verify forward polarity |
+| `W08/09` | #3297 paralleled outputs → MOT3001 via existing MF3 inline | 2×AWG22 each; 230 | Existing motor route/tie; the right inline pair sits on top of the right board (D-106: its D-031 place is PCB-10), verify forward polarity. Motor cable: **white = motor +, blue = motor −** (§5, checked 2026-12-16); its red and black are encoder signals |
 | `W10` | M4 VOUT/GND → Pi right-angle USB-C solder plug | 2×0.5 mm² ([D-133](../decisions.md#d-133); was AWG18); 100 | Under tray; ≤13 mm shell overhang, 56 kΩ Rp CC-to-VBUS per CN-03; N12 |
 | `W11` | M5 VOUT→SS34 anode→cathode→C3 `J10-1.1`; GND→.2 | 2×AWG22; 110 | Diode beside M5, **stripe toward C3**, separately sleeved/tied; N8. **Ordered 2026-11-08: Slkor SS34, SMA (DO-214AC) SMD**, so no leads: tin both pads, solder the AWG22 wires flat along the body, then pot the joint in epoxy or hot glue under heat-shrink so the wires cannot lever on the pads |
 | `W12` | M5 VOUT/GND → M8 amp VIN/GND pins | 2×AWG22; 160 | Amp bracket; solder and strain relief |
@@ -133,7 +133,7 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | `W27` | Hub → four INMP441 breakout pads | **6×AWG28 per mic**: VDD, GND, SCK, WS, SD, L/R. E 250 front / 190 rear, revise from CAD pigtail reserves. Front pair shares SDI0, rear pair SDI1; opposite L/R straps within each pair |
 | `W28` | M8 amp screw terminal → speaker | Twisted 2×AWG22, E 100, mark polarity |
 | `W29` | C3 `J10-7` GH8 → MPU-6050 breakout (variant not yet identified) | E 220. Selected I2C map: 1 verified 3V3-compatible supply, 2 GND, 3 GPIO8/SCL via 33 Ω, 4 GPIO9/SDA via 33 Ω, 7 GPIO12/INT via 1 kΩ; 5/6/8 unused and individually insulated. AD0 low locally. **HOLD wiring/production until rails, 3V3 pull-ups and N10 pass**; [interface decision](../04-pcbs/fab-handoff/imu-mpu6050-decision.md). No IMU-end GH8 |
-| `W30/31` | MOT3001 encoder → `J10-3/.4` | Existing GH4 220/230, 3V3 |
+| `W30/31` | MOT3001 encoder → `J10-3/.4` | Existing GH4 220/230, 3V3. Motor cable to GH4 (§5): **yellow → 1 GND, green → 2 +3V3, black → 3 A, red → 4 B**. Encoder switches on 3.3 V; its outputs are open-collector, so PCB-10 R24–R27 are fitted (bench Lesson 4, step C2) |
 | `W32/33` | #3297 logic → `J10-5/.6` | Existing GH6 180/80 |
 | `W34` | Nose sensor/Hall → `J10-8` | Existing GH5 220 |
 | `W36` | Rear TCRT → `J10-10` | Existing GH4 CH-020, 350 |
@@ -255,6 +255,7 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 | XT30 female | Moulded + fused unswitched positive, moulded − pack negative; recessed source contacts, epoxied/retained and strain-relieved |
 | `J9-3` GH10 | 1 3V3, 2 LRCLK, 3 GND, 4 BCLK, 5 GND, 6 SDO0, 7 SDI1, 8 SDI0, 9 AMP_SD, 10 isolated sense pad |
 | `J10-7` GH8 | 1 3V3, 2 GND, 3 SCLK, 4 MOSI, 5 MISO, 6 CS, 7 INT1, 8 INT2 |
+| MOT3001 encoder-board header and its supplied 6-wire cable (received motors, checked 2026-12-16, [bench Lesson 4](../bench/README.md)) | The board prints, in pin order, **+, −, VCC, GND, OUT1, OUT2**; with the plug in, the red wire sits at OUT2 (builder; first reported as +, corrected the same day). So **white motor +, blue motor −, green encoder VCC, yellow encoder GND, black OUT1 (A), red OUT2 (B)**. Red and black are encoder signals, not motor power. This is not the common JGA25-370 order (motor, GND, A, B, VCC, motor): wire by these labels, not by a generic diagram. White/blue go to W08/W09 through the MF3 inline pair; green/yellow/black/red go to the `J10-3`/`J10-4` GH4 as 2 +3V3, 1 GND, 3 A, 4 B. Which white/blue end meets which driver output (forward polarity) and the A/B count sign per side are set at chassis stage B1 |
 | PCB-12 `J1` GH7 (D-102) | 1 GND_SIG, 2 C0TX+, 3 C0TX−, 4 C2TX−, 5 C2TX+ (J9-1 order), 6 +5V_C2, 7 GND_C2. From W47 direct wire fan-out (§4.3) |
 | PCB-12 `J2` GH2 | 1 GND_HEAD reference, 2 SERVO_DATA. Servo power does not pass PCB-12 |
 | PCB-12 `J3` GH3 | 1 GND_DISPLAY, 2 RS-485 B, 3 RS-485 A, to D1's RS-485 port; check D1's terminal labels before crimping |

@@ -1,0 +1,1205 @@
+<title>Lesson 4 Drive Motor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: bench manual, same frame as Lesson 3. What the lesson closes, then a turnable 3D stage beside the step card, the step index, the kit and the readings sheet. */
+:root{
+  --bg:#eceeec; --panel:#f8f9f8; --panel-2:#e3e7ea; --ink:#141b22; --muted:#55606b; --line:#cfd6dc;
+  --accent:#1d5c9e; --accent-ink:#ffffff; --accent-soft:#dbe6f3;
+  --stage:#dce1e3; --bench:#8f9390; --hud:rgba(248,249,248,.88); --hud-ink:#141b22;
+  --warn:#9b3412; --warn-soft:#f6e2d8; --ok:#2b6a3d; --ok-soft:#dcebdf;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+    --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+    --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+    --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+  --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+  --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+  --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.page{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.08;max-width:22ch}
+.lede{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.closes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.closes li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.closes b{font-weight:600;line-height:1.3}
+.closes span{color:var(--muted);font-size:14px;line-height:1.45}
+.closes code{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+.later{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:86ch}
+.later strong{color:var(--ink);font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.stage-col{display:grid;gap:10px;min-width:0}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/11;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+@media (max-width:600px){.stage{aspect-ratio:4/3.6}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hud{position:absolute;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-top{top:10px;left:10px;right:10px;justify-content:space-between}
+.hud-bottom{bottom:10px;left:10px;right:10px;justify-content:space-between;align-items:flex-end}
+.chip{background:var(--hud);color:var(--hud-ink);font-family:var(--f-mono);font-size:12px;padding:5px 9px;border-radius:6px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.chip strong{font-weight:600;color:var(--accent)}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ix:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.stage canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#scrub{flex:1 1 140px;min-width:0;accent-color:var(--accent);height:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;display:grid;gap:14px;min-width:0}
+.card-part{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.card h2{font-size:1.55rem;font-weight:700;line-height:1.15}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;max-width:62ch}
+.card ol li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:1px}
+.block{display:grid;gap:6px;padding:12px 14px;border-radius:10px}
+.block h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.block ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.block li{position:relative;padding-left:22px}
+.check{background:var(--ok-soft)}
+.check h3{color:var(--ok)}
+.check li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{background:var(--panel-2)}
+.note h3{color:var(--muted)}
+.warn{background:var(--warn-soft)}
+.warn h3{color:var(--warn)}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:1.35rem;font-weight:700}
+.section-head p{margin:0;color:var(--muted)}
+.parts{display:grid;gap:22px}
+.part h3{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ix:hover{border-color:var(--accent)}
+.ix[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.ix-n{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);grid-row:span 2;padding-top:1px}
+.ix-t{font-weight:600;line-height:1.3}
+.ix-s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.ix-d{grid-row:1;grid-column:3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.ix.is-done .ix-d{background:var(--ok);border-color:var(--ok)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kit h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.kit ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kit li::marker{color:var(--accent)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:18px;min-width:0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+th.rowhead{text-transform:none;font-family:var(--f-body);font-size:14px;letter-spacing:0;color:var(--ink);font-weight:500}
+td input{width:100%;min-width:80px;font:500 14px var(--f-mono);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:grid;gap:6px;align-content:start}
+.field label{font-weight:500}
+.field input,.field select,.field textarea{font:400 14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.field textarea{min-height:72px;resize:vertical}
+.sheet-note{margin:0;color:var(--muted);font-size:14px}
+.sheet-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#copyStatus{color:var(--muted);font-size:14px}
+#copyFallback{width:100%;min-height:150px;font:13px var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{color:var(--muted);font-size:13px;max-width:80ch;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Bench lesson 4 · drive motor · chassis test stage B1</p>
+    <h1>One drive motor on the bench</h1>
+    <p class="lede">Fourteen steps in four parts. The motor runs straight off the bench supply, and the ESP32 reads its encoder the way the robot will. Every step measures something the design has only assumed so far. Drag the scene to turn it, scroll or pinch to zoom; the arrow keys move between steps.</p>
+    <ul class="closes" aria-label="What this lesson settles">
+      <li><b>Speed and current at 6.0 V and 5.3 V</b><span>Sets the chassis speed and acceleration limits, kept low until these were measured.</span><code>D-003 action 3</code></li>
+      <li><b>Encoder counts per wheel turn, and direction</b><span>How far the robot has rolled per pulse, and which motor wire is forward.</span><code>CH-014 · W08/W09 polarity</code></li>
+      <li><b>What signal the encoder gives</b><span>Decides whether four resistors get fitted on the chassis controller board.</span><code>PCB-10 R24–R27</code></li>
+      <li><b>Motor winding resistance</b><span>Gives the stall current estimate before a brake rig exists.</span><code>D-003</code></li>
+      <li><b>ESP32 version, memory and underside</b><span>Confirms the board matches, and fits, the controller board it will be soldered to.</span><code>PCB-10 check 11</code></li>
+    </ul>
+    <p class="later"><strong>Not in this lesson:</strong> speed under load and the stall test need a rig that brakes the wheel. The motor driver boards wait for their own leads, because on the robot their wires solder straight to the board. The motion sensor waits for the controller board.</p>
+  </header>
+
+  <section class="workspace" aria-label="Current step">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <div class="hud hud-top"><span class="chip" id="hudStep">Step</span><span class="chip" id="hudHint">Drag to turn · scroll to zoom</span></div>
+        <div class="hud hud-bottom"><span class="chip">Mat grid: 10 mm squares</span><span class="chip" id="hudSample" hidden>Readouts are examples</span></div>
+        <div class="fallback" id="fallback" hidden><p>The 3D view needs WebGL, which this browser didn't start. The step text works without it.</p></div>
+      </div>
+      <div class="transport" role="group" aria-label="Step controls">
+        <button class="btn" id="prev" type="button" aria-label="Previous step">&#8592; Prev</button>
+        <button class="btn primary" id="play" type="button">Pause</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position">
+        <button class="btn" id="replay" type="button">Replay</button>
+        <button class="btn" id="next" type="button" aria-label="Next step">Next &#8594;</button>
+      </div>
+    </div>
+
+    <article class="card" id="card" aria-live="polite">
+      <p class="card-part" id="cardPart">Part</p>
+      <h2 id="cardTitle">Step</h2>
+      <ol id="cardBody"></ol>
+      <div class="block check" id="cardCheckWrap"><h3>Check</h3><ul id="cardCheck"></ul></div>
+      <div class="block note" id="cardNoteWrap"><h3>Note</h3><p id="cardNote" style="margin:0"></p></div>
+      <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><p id="cardWarn" style="margin:0"></p></div>
+      <label class="done"><input type="checkbox" id="doneBox"> Mark this step done</label>
+    </article>
+  </section>
+
+  <section aria-labelledby="ixHead">
+    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount">0 of 14 done</p></div>
+    <div class="parts" id="index"></div>
+  </section>
+
+  <section aria-labelledby="kitHead">
+    <div class="section-head"><h2 id="kitHead">On the bench</h2><p>Everything this lesson uses.</p></div>
+    <div class="kit-grid">
+      <div class="kit"><h3>ESP32 side</h3><ul><li>ESP32-S3 board (DevKitC)</li><li>Micro-USB data cable (USB-A to Micro-B), with your USB-C to USB-A adapter for the Mac</li><li>Breadboard</li><li>Four jumper wires</li><li>Calliper</li></ul></div>
+      <div class="kit"><h3>Motors</h3><ul><li>Both drive motors, with their cables</li><li>Masking tape and a pen</li><li>Two spare header pins</li></ul></div>
+      <div class="kit"><h3>Measuring</h3><ul><li>Bench supply and its crocodile leads</li><li>Multimeter</li><li>The Mac, which I run from the chat</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sheetHead">
+    <div class="section-head"><h2 id="sheetHead">Readings to send back</h2><p>Fill these in as you go, then copy them into the chat.</p></div>
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="row-fields">
+        <div class="field"><label for="legs">USB legs stick out by (mm)</label><input id="legs" inputmode="decimal"></div>
+        <div class="field"><label for="strip">Header strip height (mm)</label><input id="strip" inputmode="decimal"></div>
+        <div class="field"><label for="light">Board light</label><select id="light"><option value="">Choose</option><option>Red, green and blue</option><option>Some colours only</option><option>No light</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Reading</th><th scope="col">Motor L</th><th scope="col">Motor R</th></tr></thead>
+          <tbody id="readRows"></tbody>
+        </table>
+      </div>
+      <p class="sheet-note">The encoder counts and the speeds come from the Mac, so I record those myself.</p>
+      <div class="field"><label for="notes">Anything that went wrong</label><textarea id="notes" placeholder="e.g. the CC light stayed on at the first start"></textarea></div>
+      <div class="sheet-actions"><button class="btn primary" type="submit" id="copyBtn">Copy readings</button><span id="copyStatus" role="status"></span></div>
+      <textarea id="copyFallback" readonly hidden aria-label="Readings text to copy"></textarea>
+    </form>
+  </section>
+
+  <footer>
+    <p>These are illustrations. The ESP32 board follows Espressif's DevKitC-1 v1.1 layout: pin rows 22.86 mm apart and the printed pin names in order. Its two Micro-USB sockets are drawn as plain boxes, so go by the labels printed on your board.</p>
+    <p>The motor is drawn as a generic 25 mm encoder gearmotor. Its six wire colours follow your motor L (checked 16 Dec from the labels on its encoder board, red at OUT2): white and blue drive the motor, green is the encoder supply, yellow its ground, black channel A and red channel B. Red and black are encoder signals on this motor, not power. The meter test in step B2 confirms the motor pair. The supply, meter, calliper and Mac numbers in the scenes are examples too.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ------------------------------------------------------------------ steps */
+const STEPS = [
+ {id:'a1',part:'A',title:'Measure under the ESP32 board',summary:'How far the USB legs stick out underneath. Limit 2.0 mm.',
+  body:['Before anything is plugged in, turn the ESP32 board over. Underneath are the two black plastic header strips and the small metal legs of the USB sockets.','With the calliper, measure the board’s thickness at a bare edge. Expect about 1.6 mm.','Then measure from the top of the board, between the USB sockets, to the tips of their legs underneath. Take away the first number: that is how far the legs stick out.','Measure one header strip’s height too, from the underside of the board to the bottom of the strip.'],
+  check:['The legs stick out less than 2.0 mm.'],
+  note:'On the robot this board is soldered onto the chassis controller board and sits on these header strips. Anything under it taller than 2.0 mm would press on the board below. The design assumed it fits; this is the first measurement.',
+  dur:9,cam:{p:[62,112,160],t:[0,41,4]},size:75,sample:true},
+ {id:'a2',part:'A',title:'Seat it in the breadboard',summary:'One pin row in column b, the other in column i.',
+  body:['Line the board up across the breadboard’s middle gap: one row of pins in column b and the other in column i. The column letters are printed at the ends of the breadboard.','That leaves one free hole outside each row: column a on one side, column j on the other.','Press down evenly on the board’s edges until the plastic strips touch the breadboard. Don’t press on the metal can.'],
+  check:['Every pin is in a hole and the board sits level.','The row with 3V3, 15, 16 and G printed beside it is next to column a.'],
+  note:'Each short row of five holes, a to e, is joined inside the breadboard. A wire pushed into column a connects to the pin in column b on the same row.',
+  dur:6,cam:{p:[-50,175,235],t:[-75,10,40]},size:120},
+ {id:'a3',part:'A',title:'Plug in and check the light',summary:'UART socket to the Mac. The light goes red, green, blue.',
+  body:['Plug the cable into the board’s socket marked UART. The other end goes into the Mac, through your adapter if needed. (The socket marked USB would also work; UART is the one used on 16 Dec, and the Mac sees it as a Silicon Labs CP2102N.)','Straight away the red power light comes on and the colour light cycles through several colours: that is Espressif’s factory demo. It disappears once MicroPython is loaded.','Many USB cables only charge. If the light comes on but I can’t see the board, try another cable.','Tell me in the chat. I load MicroPython onto the board from the Mac and run a short check.','Watch the small light on the board: it turns red, then green, then blue.'],
+  check:['The light shows all three colours. Only version 1.1 of this board has its light on pin 38, the pin the check drives.','On the Mac I read 8 MB of flash and about 8 MB of extra memory: the N8R8 that revision B of the controller board was drawn for.'],
+  note:'MicroPython is a small version of Python that runs on the board. It is only for testing; the robot’s own program replaces it later.',
+  dur:9.5,cam:{p:[50,300,390],t:[-70,25,-30]},size:260,sample:true},
+ {id:'b1',part:'B',title:'Label the motors and flag a shaft',summary:'L and R on tape, a tape flag on motor L’s shaft, one photo.',
+  body:['Put a strip of tape on each motor. Write L on one and R on the other.','Wrap a short strip of masking tape round motor L’s output shaft, leaving a tab about 1 cm long. It marks the turns when you count them later.','Photograph the back of motor L, where the cable plugs into the small round board, and both ends of the cable. Send me the photo.'],
+  note:'The small round board on the back is the encoder. A magnet on the motor’s shaft spins past two sensors, and each sensor sends a pulse as it passes. Counting the pulses tells the robot how far the wheel has turned.',
+  dur:6,cam:{p:[240,180,270],t:[95,10,-10]},size:160},
+ {id:'b2',part:'B',title:'Find the motor’s two wires',summary:'Meter on Ω. The pair with a few ohms between them drives the motor.',
+  body:['Press SEL on the meter until it shows Ω, for resistance.','Touch the probes to two wire ends at a time. Four of the six wires belong to the encoder. The two motor wires read a few ohms between them. On your motor these should be white and blue: white sits at the + printed beside the motor’s socket, and red at the far end, at OUT2.','Keep the probes on the motor pair and turn the shaft slowly by hand. Write down the lowest steady reading and the colours of those two wires.'],
+  check:['One pair reads a few ohms. Other pairs read much higher, or OL.'],
+  note:'Go by this reading, not by the colours. The resistance also gives the motor’s stall current: the voltage divided by the resistance.',
+  dur:11,cam:{p:[60,310,400],t:[15,10,70]},size:200,sample:true},
+ {id:'b3',part:'B',title:'Check the motor wires are separate',summary:'Continuity: no beep from a motor wire to any encoder wire.',
+  body:['Press SEL until the meter shows the beeper symbol, for continuity. Touch the probes together once: it beeps.','Hold one probe on white. Touch the other probe to green, yellow, black and red in turn.','Do the same from blue. (White to blue does beep: that is the motor itself.)'],
+  check:['No beep on any of the eight touches.'],
+  warn:'If anything beeps, stop and tell me. The encoder wires go to the ESP32, and a link to the motor wires would put the motor’s voltage onto it.',
+  dur:8.5,cam:{p:[55,290,380],t:[15,10,80]},size:190,sample:true},
+ {id:'c1',part:'C',title:'Connect the encoder to the ESP32',summary:'Four jumper wires: 3V3, G, pin 15, pin 16.',
+  body:['Leave the two motor wires unconnected, with their ends apart.','Push four jumper wires into column a, beside the pins labelled 3V3, 15, 16 and G. Read the labels printed beside the pins rather than counting holes.','Connect the encoder wires: green (supply) to 3V3, yellow (ground) to G, black (channel A) to 15 and red (channel B) to 16. These follow the labels printed on the motor’s encoder board: +, −, VCC, GND, OUT1, OUT2, with red at OUT2. On this motor red and black are signals: neither goes to power.','If the cable ends in anything other than small black sockets, tell me first.'],
+  check:['Four wires in, each beside the right label.','The USB cable is still plugged in.'],
+  note:'Pins 15 and 16 are the ones the robot uses for the left motor’s encoder, and on the robot the encoder runs on 3.3 V too. So this tests it the way it will be wired.',
+  warn:'Never connect the encoder’s supply wire to the pin labelled 5V. The ESP32’s pins take at most 3.3 V.',
+  dur:7,cam:{p:[-30,290,360],t:[-55,10,55]},size:210},
+ {id:'c2',part:'C',title:'Turn it by hand',summary:'I watch the count and test what signal the encoder gives.',
+  body:['Tell me when the four wires are in. I start a live count on the Mac.','Turn the shaft slowly a little one way, then back. I tell you whether the count follows.','While you turn it, I switch the ESP32’s inputs between pulled up and pulled down. That shows whether the encoder drives its signal high by itself.'],
+  check:['The count goes up one way and down the other.'],
+  note:'The chassis controller board has four resistors drawn but not fitted, R24 to R27. They are only needed if the encoder can’t drive its signal high on its own. This step decides whether they get fitted.',
+  dur:10,cam:{p:[210,320,440],t:[10,30,-40]},size:280,sample:true},
+ {id:'c3',part:'C',title:'Count ten turns',summary:'Flag up, ten slow turns, flag up again.',
+  body:['Point the tape flag straight up and hold it still. I zero the count.','Turn the shaft slowly, exactly ten full turns, and stop with the flag straight up again.','Then turn it ten turns back. The count should come back close to zero.'],
+  check:['I read the count after ten turns. Divided by ten, it is the count for one wheel turn.'],
+  note:'That number tells the robot how far it has rolled for each pulse, and it gives the gearbox’s real ratio.',
+  dur:9,cam:{p:[232,82,112],t:[152,18,15]},size:70,sample:true},
+ {id:'d1',part:'D',title:'Supply on the motor wires',summary:'6.0 V, a 0.50 A limit, output off.',
+  body:['Tape the motor to the mat with two strips so it can’t roll or twist. Leave the shaft and its flag free.','On the supply, set 6.0 V and a 0.50 A current limit, with the output off.','If the motor wires end in small black sockets, push a spare header pin into each, so the clips have metal to grip.','Clip the supply’s red lead to one motor wire and its black lead to the other. The motor wires are white and blue. Write down which colour has the red clip. Leave the encoder on the ESP32 and the USB cable in.'],
+  check:['The motor is held down and nothing touches the shaft.','Both clips are on white and blue, not on the cable’s red and black wires.'],
+  warn:'The cable’s red and black wires are encoder signals, wired to the ESP32. A supply clip on either would put 6 V into the ESP32. Keep fingers, hair and loose wires away from the shaft before you turn the output on.',
+  dur:7,cam:{p:[210,380,480],t:[110,20,0]},size:290},
+ {id:'d2',part:'D',title:'Run at 6.0 V',summary:'Output on. After 30 seconds, read the current. I read the speed.',
+  body:['Turn the output on. The CC light may flash for a moment as the motor starts; then CV comes on.','Note which way the shaft turns, seen from the shaft end: clockwise or anticlockwise.','After 30 seconds, read the supply’s current and tell me. I read the speed from the encoder at the same time.'],
+  check:['CV is lit and the current holds steady, well under 0.50 A.'],
+  warn:'If CC stays lit or the motor doesn’t turn, turn the output off at once.',
+  note:'The chassis speed and acceleration limits were kept low on purpose until these numbers were measured.',
+  dur:9,cam:{p:[340,250,390],t:[130,30,-40]},size:270,sample:true},
+ {id:'d3',part:'D',title:'Reverse it',summary:'Output off, swap the clips, run again.',
+  body:['Turn the output off and let the shaft stop.','Swap the two clips over.','Turn the output on. The shaft turns the other way. After 30 seconds, read the current.'],
+  check:['The current is close to the first run’s.','On the Mac, the count now runs the other way.'],
+  dur:9,cam:{p:[175,190,310],t:[100,5,100]},size:150,sample:true},
+ {id:'d4',part:'D',title:'Run at 5.3 V',summary:'Same direction, a lower voltage, one more reading.',
+  body:['With the output on, turn the voltage down to 5.3 V.','After 30 seconds, read the current and tell me. I read the speed.','Turn the output off.'],
+  note:'Two voltages let me check the motor’s winding and gearing: the speed should drop roughly in proportion to the voltage.',
+  dur:8,cam:{p:[350,240,370],t:[165,40,-60]},size:260,sample:true},
+ {id:'d5',part:'D',title:'Second motor',summary:'Repeat B2 to D4 with motor R, then send the sheet.',
+  body:['Unclip motor L, take its wires off the jumpers and set it aside.','Flag motor R’s shaft the same way, then repeat steps B2 to D4 with it.','Fill in the readings sheet below and send it to me.'],
+  note:'The robot drives both motors, so both are measured. Small differences between them are normal, and the robot’s program can correct for them.',
+  dur:5,cam:{p:[200,120,170],t:[120,12,-15]},size:120}
+];
+const PARTS = {A:'Part A · ESP32 board',B:'Part B · Motor wires, no power',C:'Part C · Encoder on the ESP32',D:'Part D · Powered runs'};
+
+/* --------------------------------------------------------------- page UI */
+let doneSet = new Set();
+try { const raw = localStorage.getItem('l4-done'); if (raw) doneSet = new Set(JSON.parse(raw)); } catch(e) {}
+function saveDone(){ try { localStorage.setItem('l4-done', JSON.stringify([...doneSet])); } catch(e) {} }
+
+const indexEl = $('#index');
+function renderIndex(){
+  indexEl.innerHTML = '';
+  Object.keys(PARTS).forEach(p => {
+    const wrap = document.createElement('div'); wrap.className = 'part';
+    const h = document.createElement('h3'); h.textContent = PARTS[p]; wrap.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'ix-grid';
+    STEPS.forEach((s, i) => {
+      if (s.part !== p) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ix' + (doneSet.has(s.id) ? ' is-done' : ''); b.dataset.i = i;
+      if (i === cur) b.setAttribute('aria-current', 'step');
+      b.innerHTML = '<span class="ix-n"></span><span class="ix-t"></span><span class="ix-d" aria-hidden="true"></span><span class="ix-s"></span>';
+      b.querySelector('.ix-n').textContent = s.id.toUpperCase();
+      b.querySelector('.ix-t').textContent = s.title;
+      b.querySelector('.ix-s').textContent = s.summary;
+      b.setAttribute('aria-label', s.id.toUpperCase() + ', ' + s.title + (doneSet.has(s.id) ? ', done' : ''));
+      b.addEventListener('click', () => { go(i); $('#stage').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'}); });
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid); indexEl.appendChild(wrap);
+  });
+  $('#doneCount').textContent = doneSet.size + ' of ' + STEPS.length + ' done';
+}
+
+function renderCard(){
+  const s = STEPS[cur];
+  $('#cardPart').textContent = PARTS[s.part] + ' · ' + s.id.toUpperCase();
+  $('#cardTitle').textContent = s.title;
+  const ol = $('#cardBody'); ol.innerHTML = '';
+  s.body.forEach(t => { const li = document.createElement('li'); const sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); ol.appendChild(li); });
+  const cw = $('#cardCheckWrap'), cl = $('#cardCheck'); cl.innerHTML = '';
+  if (s.check && s.check.length){ cw.hidden = false; s.check.forEach(t => { const li = document.createElement('li'); li.textContent = t; cl.appendChild(li); }); } else cw.hidden = true;
+  $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || '';
+  $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
+  $('#doneBox').checked = doneSet.has(s.id);
+  $('#hudStep').innerHTML = '';
+  const strong = document.createElement('strong'); strong.textContent = s.id.toUpperCase();
+  $('#hudStep').append(strong, document.createTextNode(' · step ' + (cur + 1) + ' of ' + STEPS.length));
+  $('#hudSample').hidden = !s.sample;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
+}
+
+$('#doneBox').addEventListener('change', e => { const id = STEPS[cur].id; if (e.target.checked) doneSet.add(id); else doneSet.delete(id); saveDone(); renderIndex(); });
+
+/* readings sheet */
+const READ_ROWS = [
+  ['col','Motor wire colours (from B2)','text'],
+  ['ohm','Winding resistance, lowest steady reading (Ω)','decimal'],
+  ['beep','Any beep from a motor wire to an encoder wire? (B3)','text'],
+  ['dir','Shaft direction at 6.0 V, seen from the shaft end','text'],
+  ['red','Wire colour with the red clip in D2','text'],
+  ['i60','Current at 6.0 V (A)','decimal'],
+  ['i60r','Current at 6.0 V, reversed (A)','decimal'],
+  ['i53','Current at 5.3 V (A)','decimal']
+];
+const tbody = $('#readRows');
+READ_ROWS.forEach(([k, label, mode]) => {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th'); th.scope = 'row'; th.className = 'rowhead'; th.textContent = label; tr.appendChild(th);
+  [['mL','motor L'],['mR','motor R']].forEach(([m, name]) => { const td = document.createElement('td'); const inp = document.createElement('input'); inp.id = m + '_' + k; inp.inputMode = mode; inp.setAttribute('aria-label', label + ', ' + name); td.appendChild(inp); tr.appendChild(td); });
+  tbody.appendChild(tr);
+});
+const FORM_IDS = ['legs','strip','light','notes'].concat(...READ_ROWS.map(([k]) => ['mL_' + k, 'mR_' + k]));
+try { const saved = JSON.parse(localStorage.getItem('l4-sheet') || '{}'); FORM_IDS.forEach(id => { if (saved[id] != null && document.getElementById(id)) document.getElementById(id).value = saved[id]; }); } catch(e) {}
+$('#sheet').addEventListener('input', () => { try { const o = {}; FORM_IDS.forEach(id => { o[id] = document.getElementById(id).value; }); localStorage.setItem('l4-sheet', JSON.stringify(o)); } catch(e) {} });
+function sheetText(){
+  const v = id => (document.getElementById(id).value || '').trim() || '-';
+  const lines = ['Lesson 4 readings', 'ESP32: USB legs stick out ' + v('legs') + ' mm; header strip ' + v('strip') + ' mm; light: ' + v('light')];
+  [['mL','L'],['mR','R']].forEach(([m, name]) => {
+    lines.push('Motor ' + name + ': wires ' + v(m + '_col') + '; winding ' + v(m + '_ohm') + ' ohm; beep to encoder: ' + v(m + '_beep') + '; direction at 6.0 V: ' + v(m + '_dir') + '; red clip on ' + v(m + '_red') + '; current 6.0 V = ' + v(m + '_i60') + ' A, reversed = ' + v(m + '_i60r') + ' A, 5.3 V = ' + v(m + '_i53') + ' A');
+  });
+  lines.push('Notes: ' + v('notes'));
+  return lines.join('\n');
+}
+$('#sheet').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = sheetText(); const fb = $('#copyFallback'); const st = $('#copyStatus');
+  const fallback = () => { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); st.textContent = 'Select the text below and copy it.'; };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { st.textContent = 'Copied. Paste it into the chat.'; fb.hidden = true; }).catch(fallback);
+    else fallback();
+  } catch(err) { fallback(); }
+});
+
+/* --------------------------------------------------------------- 3D setup */
+let cur = 0;
+const hashIdx = () => { const h = (location.hash || '').slice(1).toLowerCase(); return STEPS.findIndex(s => s.id === h); };
+if (hashIdx() >= 0) cur = hashIdx();
+
+const stageEl = $('#stage');
+let gl = null;
+try { if (window.THREE && THREE.OrbitControls) gl = initGL(); } catch(err) { gl = null; if (window.console) console.error(err); }
+if (!gl) { $('#fallback').hidden = false; $('#hudHint').hidden = true; ['#play','#replay','#scrub'].forEach(s => { $(s).disabled = true; }); }
+
+function go(i){
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  renderCard(); renderIndex();
+  try { history.replaceState(null, '', '#' + STEPS[cur].id); } catch(e) {}
+  if (gl) gl.load(cur);
+}
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+});
+
+renderCard(); renderIndex();
+if (gl) gl.load(cur);
+
+/* ================================================================ WebGL */
+function initGL(){
+  const T = THREE;
+  const V = (x=0, y=0, z=0) => new T.Vector3(x, y, z);
+  const UP = V(0, 1, 0), ZF = V(0, 0, 1);
+  const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+  const seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  const lerpV = (a, b, k) => a.clone().lerp(b, k);
+
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.88;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('tabindex', '0');
+  stageEl.prepend(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1.45, 0.5, 9000);
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = true;
+  controls.maxPolarAngle = Math.PI * 0.495;
+
+  (function(){
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    const g = new T.SphereGeometry(50, 32, 16);
+    const cols = []; const pos = g.attributes.position;
+    const top = new T.Color('#d4d9dc'), mid = new T.Color('#646b70'), bot = new T.Color('#1b1f22');
+    for (let i = 0; i < pos.count; i++){ const y = pos.getY(i) / 50; const c = y > 0 ? mid.clone().lerp(top, y) : mid.clone().lerp(bot, -y); cols.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    es.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors:true, side:T.BackSide})));
+    const panel = (w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:0xffffff, side:T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(46, 16, 12, 40, 14); panel(22, 30, -42, 14, -10); panel(16, 16, 30, 10, -36);
+    scene.environment = pm.fromScene(es, 0.03).texture;
+    pm.dispose();
+  })();
+
+  const hemi = new T.HemisphereLight(0xf3f6f8, 0x2a2f32, 0.32); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xffffff, 1.25); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(sun); scene.add(sun.target);
+  const SUN_DIR = V(0.45, 1, 0.38).normalize();
+  function setShadow(target, size){
+    sun.position.copy(target).addScaledVector(SUN_DIR, size * 4); sun.target.position.copy(target);
+    const c = sun.shadow.camera; c.left = -size; c.right = size; c.top = size; c.bottom = -size; c.near = size * 0.2; c.far = size * 10; c.updateProjectionMatrix();
+    sun.shadow.bias = -0.0003; sun.shadow.normalBias = size * 0.002;
+  }
+
+  /* materials */
+  const std = (color, rough=.5, metal=0, extra={}) => new T.MeshStandardMaterial(Object.assign({color, roughness:rough, metalness:metal, envMapIntensity: metal >= .5 ? .85 : .32}, extra));
+  const M = {
+    tin:std('#dfe3e6',.16,1), chrome:std('#e7e9eb',.14,1), steel:std('#a8acb0',.35,1), rubber:std('#26292c',.82),
+    plasticBlack:std('#151617',.55), plasticRed:std('#b3261e',.45), gold:std('#d8ac45',.25,1), ic:std('#18191b',.4), smd:std('#c8b490',.6),
+    pcbBlack:std('#141618',.45,.05), modBase:std('#1d2731',.5,.05), shield:std('#c7cacd',.3,.95), usb:std('#d4d7da',.22,1), btnBody:std('#e6e5df',.5),
+    bboard:std('#f0efe9',.72), groove:std('#d6d5ce',.8), bbHole:new T.MeshBasicMaterial({color:'#3a3d40'}),
+    can:std('#c2c5c8',.26,.95), gearbox:std('#b7b1a1',.38,.85), encPcb:std('#215a8e',.5,.05), conn:std('#efe9da',.55), magnet:std('#2a2b2e',.6,.2),
+    dupont:std('#141516',.6), laptop:std('#b4b8bc',.35,.8), keys:std('#26282b',.6), pad:std('#a9acb0',.3,.8), calHead:std('#2b2e31',.5,.2),
+    wRed:std('#c42b23',.45), wBlack:std('#1d1e20',.5), wYellow:std('#e2b62a',.45), wGreen:std('#2f8f4e',.45), wBlue:std('#2d63c4',.45), wWhite:std('#e8e8e4',.5),
+    jOrange:std('#e07b2a',.45), jPurple:std('#7d4fc4',.45), jGrey:std('#8d949b',.45), jBlack:std('#2a2b2d',.5),
+    mat:std('#2f6a4e',.88), bench:std('#8f9390',.78), meterBoot:std('#e7b12a',.62), face:std('#25282b',.5), supply:std('#c9ccce',.55,.3),
+    tape:std('#e7dcc0',.85), tapeDS:std('#e7dcc0',.85,0,{side:T.DoubleSide}), hole:new T.MeshBasicMaterial({color:'#120d09'})
+  };
+  Object.values(M).forEach(m => { m.userData.shared = true; });
+  const own = m => { m.userData.shared = false; return m; };
+
+  /* geometry helpers */
+  const mesh = (geo, mat, cast=true) => { const m = new T.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; };
+  const box = (w, h, d, mat) => mesh(new T.BoxGeometry(w, h, d), mat);
+  const cylX = (r, len, mat, seg=24) => { const m = mesh(new T.CylinderGeometry(r, r, len, seg), mat); m.rotation.z = Math.PI / 2; return m; };
+  const tube = (pts, r, mat, seg=64, rs=10) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false), mat);
+  const setTube = (m, pts, r, seg=64, rs=10) => { m.geometry.dispose(); m.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false); };
+  const aim = (obj, tip, dir) => { obj.position.copy(tip); obj.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); };
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); draw(ctx, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; t.userData = {canvas:c, ctx, draw}; return t; }
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function screenPlane(w, h, tex){ return new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshBasicMaterial({map:tex, toneMapped:false}))); }
+
+  /* labels: screen-constant sprites */
+  const SANS = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+  function makeLabel(text, o={}){
+    const fs = 34, pad = 16, lh = fs * 1.22, dot = o.dot !== false;
+    const c = document.createElement('canvas'); let ctx = c.getContext('2d');
+    const font = '600 ' + fs + 'px ' + SANS; ctx.font = font;
+    const lines = String(text).split('\n');
+    const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width));
+    const lx = pad + (dot ? 24 : 0);
+    c.width = Math.ceil(lx + tw + pad); c.height = Math.ceil(lines.length * lh + pad * 1.1);
+    ctx = c.getContext('2d'); ctx.font = font;
+    ctx.fillStyle = o.bg || 'rgba(14,19,24,0.9)'; rr(ctx, 0, 0, c.width, c.height, 12); ctx.fill();
+    if (dot){ ctx.fillStyle = o.dotColor || '#7fb6f5'; ctx.beginPath(); ctx.arc(pad + 7, c.height / 2, 7, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = o.color || '#f2f5f7'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => ctx.fillText(l, lx, pad * 0.55 + lh * (i + 0.5)));
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.42);
+    return s;
+  }
+  function dynTag(at, o={}){
+    const c = document.createElement('canvas'); c.width = 980; c.height = 64; const ctx = c.getContext('2d');
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.position.copy(at); s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.46);
+    let last = null;
+    s.userData.set = text => {
+      if (text === last) return; last = text;
+      ctx.font = '600 32px ' + SANS; const W = Math.ceil(ctx.measureText(text).width + 34);
+      ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = 'rgba(14,19,24,0.9)'; rr(ctx, (c.width - W) / 2, 0, W, c.height, 12); ctx.fill();
+      ctx.fillStyle = '#f2f5f7'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText(text, c.width / 2, c.height / 2 + 1);
+      tex.needsUpdate = true;
+    };
+    s.userData.set(o.text || ' ');
+    const g = new T.Group(); g.add(s); g.userData.set = s.userData.set; return g;
+  }
+  function dotSprite(){
+    const c = document.createElement('canvas'); c.width = c.height = 32; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(14,19,24,0.85)'; ctx.beginPath(); ctx.arc(16, 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(16, 16, 9, 0, Math.PI * 2); ctx.fill();
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1001; s.userData.aspect = 1; s.userData.px = 10; return s;
+  }
+  const lineMat = () => new T.LineBasicMaterial({color:0xffcf4a, transparent:true, depthTest:false, depthWrite:false, toneMapped:false});
+  function callout(text, anchor, offset, o={}){
+    const g = new T.Group(); const s = makeLabel(text, o); const p = anchor.clone().add(offset); s.position.copy(p);
+    const ln = new T.Line(new T.BufferGeometry().setFromPoints([anchor, p]), lineMat()); ln.renderOrder = 999;
+    const d = dotSprite(); d.position.copy(anchor); g.add(ln, d, s); return g;
+  }
+  function tag(text, at, o={}){ const g = new T.Group(); const s = makeLabel(text, o); s.position.copy(at); g.add(s); return g; }
+  function fade(g, k){ g.visible = k > 0.005; g.traverse(o => { if (o.material && !o.material.userData.shared){ o.material.transparent = true; o.material.opacity = k; } }); }
+
+  /* ----------------------------------------------------- permanent bench */
+  (function(){
+    const bench = mesh(new T.PlaneGeometry(5000, 5000), M.bench, false); bench.rotation.x = -Math.PI / 2; bench.position.y = -2.02; scene.add(bench);
+    const mat = box(610, 2, 457, M.mat); mat.position.y = -1; mat.castShadow = false; scene.add(mat);
+    const minor = [], major = [];
+    for (let x = -300; x <= 300; x += 10) (x % 50 === 0 ? major : minor).push(x, .06, -226, x, .06, 226);
+    for (let z = -220; z <= 220; z += 10) (z % 50 === 0 ? major : minor).push(-302, .06, z, 302, .06, z);
+    const mk = (arr, col, op) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const l = new T.LineSegments(g, new T.LineBasicMaterial({color:col, transparent:true, opacity:op})); scene.add(l); };
+    mk(minor, 0x6fa98a, .45); mk(major, 0x9fd0b4, .75);
+  })();
+
+  const stage = new T.Group(); scene.add(stage);
+
+  /* ------------------------------------------------------------ builders */
+  const PIN = 2.54;
+  function makeFillet(scale=1){
+    const p = [[1.0,0],[0.86,0.12],[0.62,0.45],[0.45,0.88],[0.37,1.2]].map(([r, y]) => new T.Vector2(r * scale, y * scale));
+    return mesh(new T.LatheGeometry(p, 20), M.tin);
+  }
+
+  /* ESP32-S3-DevKitC-1 v1.1. Long axis along X, module (pin 1) end at -X, USB sockets at +X.
+     J1 (3V3 ... G) at local z = +11.43, J3 at -11.43; rows 22.86 mm apart. */
+  const DK = {L:63, W:25.4, T:1.6, rz:11.43, px0:-25.17,
+    J1:['3V3','3V3','RST','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V','G'],
+    J3:['G','TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','G','G']};
+  const dkPinX = k => DK.px0 + (k - 1) * PIN;
+  function makeDevKit(){
+    const g = new T.Group(); const Lh = DK.L / 2, Wh = DK.W / 2, Th = DK.T / 2;
+    g.add(box(DK.L, DK.T, DK.W, M.pcbBlack));
+    const silk = canvasTex(1260, 508, (ctx, w, h) => {
+      const X = x => (x + Lh) * 20, Z = z => (z + Wh) * 20;
+      ctx.fillStyle = '#141618'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#c9a64a';
+      for (let k = 1; k <= 22; k++) [DK.rz, -DK.rz].forEach(z => { ctx.beginPath(); ctx.arc(X(dkPinX(k)), Z(z), 17, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#eef0ec'; ctx.font = '600 21px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let k = 1; k <= 22; k++){ ctx.fillText(DK.J1[k - 1], X(dkPinX(k)), Z(DK.rz - 1.75)); ctx.fillText(DK.J3[k - 1], X(dkPinX(k)), Z(-DK.rz + 1.75)); }
+      ctx.font = '600 23px ' + SANS; ctx.fillText('ESP32-S3-DevKitC-1 v1.1', X(4.5), Z(1.6));
+      ctx.font = '600 19px ' + SANS; ctx.fillText('USB', X(22.6), Z(-6)); ctx.fillText('UART', X(22.6), Z(6));
+      ctx.fillText('BOOT', X(14.8), Z(-3.6)); ctx.fillText('RST', X(14.8), Z(3.6)); ctx.fillText('RGB', X(8), Z(-7.3));
+    });
+    const sp = new T.Mesh(new T.PlaneGeometry(DK.L, DK.W), own(new T.MeshStandardMaterial({map:silk, roughness:.5, metalness:.05})));
+    sp.rotation.x = -Math.PI / 2; sp.position.y = Th + 0.01; sp.receiveShadow = true; g.add(sp);
+    const mb = box(25.5, 0.8, 18, M.modBase); mb.position.set(-21.25, Th + 0.4, 0); g.add(mb);
+    const sh = box(18.4, 2.3, 16.8, M.shield); sh.position.set(-17.7, Th + 1.95, 0); g.add(sh);
+    const ant = canvasTex(140, 360, (ctx, w, h) => { ctx.fillStyle = '#1d2731'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#c9a64a'; ctx.lineWidth = 6; ctx.beginPath(); let y = 30; ctx.moveTo(20, y); for (let i = 0; i < 9; i++){ ctx.lineTo(120, y); y += 16; ctx.lineTo(120, y); ctx.lineTo(20, y); y += 16; ctx.lineTo(20, y); } ctx.stroke(); });
+    const ap = new T.Mesh(new T.PlaneGeometry(6.6, 17), own(new T.MeshStandardMaterial({map:ant, roughness:.5}))); ap.rotation.x = -Math.PI / 2; ap.position.set(-30.6, Th + 0.81, 0); g.add(ap);
+    const ports = {};
+    [['USB', -6], ['UART', 6]].forEach(([name, z]) => {
+      const p = box(5.5, 2.6, 7.5, M.usb); p.position.set(29.95, Th + 1.3, z); g.add(p);
+      const mouth = new T.Mesh(new T.PlaneGeometry(7.4, 2.0), M.hole); mouth.rotation.y = Math.PI / 2; mouth.position.set(32.72, Th + 1.6, z); g.add(mouth);
+      ports[name] = V(32.7, Th + 1.6, z);
+    });
+    [-2.2, 2.2].forEach(z => { const leg = box(4.5, 1.3, 0.6, M.usb); leg.position.set(28.5, -Th - 0.65, z); g.add(leg); });
+    [-3.6, 3.6].forEach(z => { const b = box(3.6, 1.5, 4.2, M.btnBody); b.position.set(19, Th + 0.75, z); g.add(b); const c = mesh(new T.CylinderGeometry(0.95, 0.95, 0.7, 14), M.plasticBlack); c.position.set(19, Th + 1.85, z); g.add(c); });
+    [[-2, 6, 6.5, 1.3, 3.5], [12.5, 6.5, 4, 0.9, 4], [3, -6.5, 2, 0.6, 1.2], [6, 7.5, 1.6, 0.6, 0.8], [-4, -7, 1.6, 0.6, 0.8]].forEach(([x, z, w, hh, d], i) => { const c = box(w, hh, d, i < 2 ? M.ic : M.smd); c.position.set(x, Th + hh / 2, z); g.add(c); });
+    const ledMat = own(new T.MeshStandardMaterial({color:'#f4f4f0', emissive:'#000000', emissiveIntensity:1, roughness:.3}));
+    const led = box(2.2, 0.9, 2.2, ledMat); led.position.set(8, Th + 0.45, -5); g.add(led);
+    const glow = new T.PointLight(0xffffff, 0, 50); glow.position.set(8, Th + 5, -5); g.add(glow);
+    [DK.rz, -DK.rz].forEach(z => {
+      const bar = box(22 * PIN, 2.5, 2.5, M.plasticBlack); bar.position.set(DK.px0 + 10.5 * PIN, -Th - 1.25, z); g.add(bar);
+      for (let k = 1; k <= 22; k++){
+        const x = dkPinX(k);
+        const pin = box(0.64, 11.6, 0.64, M.gold); pin.position.set(x, -4.0, z); g.add(pin);
+        const f = makeFillet(0.85); f.position.set(x, Th, z); g.add(f);
+      }
+    });
+    g.userData.ports = ports;
+    g.userData.setLed = hex => { if (hex){ ledMat.emissive.set(hex); ledMat.emissiveIntensity = 2.4; glow.color.set(hex); glow.intensity = 1.3; } else { ledMat.emissive.set('#000000'); glow.intensity = 0; } };
+    return g;
+  }
+
+  /* 830-hole breadboard, rows along X (1..63), columns a..j along Z */
+  const BBC = {a:5.5,b:4.5,c:3.5,d:2.5,e:1.5,f:-1.5,g:-2.5,h:-3.5,i:-4.5,j:-5.5};
+  function makeBreadboard(){
+    const g = new T.Group(); const L = 165, D = 55, Hb = 8.5;
+    const body = box(L, Hb, D, M.bboard); body.position.y = Hb / 2; g.add(body);
+    const groove = box(L - 6, 0.4, 2.4, M.groove); groove.position.y = Hb - 0.1; g.add(groove);
+    const pts = [];
+    for (let r = 1; r <= 63; r++) Object.values(BBC).forEach(c => pts.push([(r - 32) * PIN, c * PIN]));
+    [7.6, 8.6, -7.6, -8.6].forEach(c => { for (let r = 2; r <= 62; r++) if (r % 6 !== 1) pts.push([(r - 32) * PIN, c * PIN]); });
+    const inst = new T.InstancedMesh(new T.PlaneGeometry(1.0, 1.0), M.bbHole, pts.length);
+    const m4 = new T.Matrix4(), q = new T.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2), s1 = V(1, 1, 1);
+    pts.forEach(([x, z], i) => { m4.compose(V(x, Hb + 0.02, z), q, s1); inst.setMatrixAt(i, m4); });
+    g.add(inst);
+    const tex = canvasTex(1650, 550, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const X = x => (x + L / 2) * 10, Z = z => (z + D / 2) * 10;
+      [[-9.3, '#c62f2a'], [-6.9, '#2b5fb8'], [6.9, '#2b5fb8'], [9.3, '#c62f2a']].forEach(([c, col]) => { ctx.fillStyle = col; ctx.fillRect(X(-78), Z(c * PIN) - 3, X(78) - X(-78), 6); });
+      ctx.fillStyle = '#5a5e62'; ctx.font = '700 24px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      Object.entries(BBC).forEach(([n, c]) => { ctx.fillText(n, X(-80.9), Z(c * PIN)); ctx.fillText(n, X(80.9), Z(c * PIN)); });
+      ctx.font = '600 17px ' + SANS;
+      [1, 10, 20, 30, 40, 50, 60].forEach(r => { ctx.fillText(String(r), X((r - 32) * PIN), Z(6.55 * PIN)); ctx.fillText(String(r), X((r - 32) * PIN), Z(-6.55 * PIN)); });
+    });
+    const top = new T.Mesh(new T.PlaneGeometry(L, D), own(new T.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false})));
+    top.rotation.x = -Math.PI / 2; top.position.y = Hb + 0.03; g.add(top);
+    g.userData.hole = (r, c) => V((r - 32) * PIN, Hb, BBC[c] * PIN);
+    return g;
+  }
+
+  /* 25 mm encoder gearmotor along +X: encoder at -X, output shaft at +X. Axis at the group origin. */
+  function makeMotor(o={}){
+    const g = new T.Group();
+    const can = cylX(12.2, 31, M.can, 36); can.position.x = -15.5; g.add(can);
+    const seam = cylX(12.45, 1.4, M.steel, 36); seam.position.x = 0.4; g.add(seam);
+    const gb = cylX(12.5, 20, M.gearbox, 36); gb.position.x = 11; g.add(gb);
+    const face = cylX(12.6, 1.2, M.steel, 36); face.position.x = 21.6; g.add(face);
+    [8.5, -8.5].forEach(z => { const s = cylX(1.6, 0.6, M.hole, 12); s.position.set(22.3, 0, z); g.add(s); });
+    const boss = cylX(3.6, 2, M.steel, 24); boss.position.x = 23.2; g.add(boss);
+    const shaft = new T.Group(); shaft.position.x = 24.2; g.add(shaft);
+    const sh = cylX(2, 10, M.chrome, 20); sh.position.x = 5; shaft.add(sh);
+    const flat = box(7.5, 0.3, 3.3, M.steel); flat.position.set(5.6, 1.75, 0); shaft.add(flat);
+    if (o.flag){ const wrap = cylX(2.4, 5, M.tape, 20); wrap.position.x = 6; shaft.add(wrap); const tab = box(5, 9, 0.35, M.tapeDS); tab.position.set(6, 2 + 4.5, 0); shaft.add(tab); }
+    const cap = cylX(11.8, 2.5, M.plasticBlack, 36); cap.position.x = -32.25; g.add(cap);
+    const pcb = cylX(12.8, 1.3, M.encPcb, 40); pcb.position.x = -34.15; g.add(pcb);
+    [[-5.5, 3], [-5.5, -3]].forEach(([y, z]) => { const hs = box(0.9, 1.6, 2, M.ic); hs.position.set(-35.2, y, z); g.add(hs); });
+    const mag = cylX(6, 2.6, M.magnet, 28); mag.position.x = -36.1; g.add(mag);
+    const conn = box(3.6, 4.4, 13.6, M.conn); conn.position.set(-36.6, 9, 0); g.add(conn);
+    g.userData.shaft = shaft;
+    g.userData.pin = i => V(-38.6, 9, (i - 2.5) * 2.0);
+    return g;
+  }
+  /* wire roles on the cable, in connector order. Builder's motor L, 2026-12-16: the board prints
+     +, -, VCC, GND, OUT1, OUT2 beside the header, and the red wire sits at OUT2
+     (builder's correction the same day; first reported as +) */
+  const WIRES = [{role:'M+', mat:'wWhite'}, {role:'M-', mat:'wBlue'}, {role:'VCC', mat:'wGreen'}, {role:'GND', mat:'wYellow'}, {role:'A', mat:'wBlack'}, {role:'B', mat:'wRed'}];
+  function female(S, E, dir){ const h = box(2.6, 2.6, 14, M.dupont); h.quaternion.setFromUnitVectors(ZF, dir); h.position.copy(E).addScaledVector(dir, -7); S.add(h); return h; }
+  function motorCable(S, mot, ends){
+    ends.forEach((e, i) => {
+      if (!e) return;
+      const start = mot.position.clone().add(mot.userData.pin(i));
+      female(S, e.E, e.dir);
+      const B = e.E.clone().addScaledVector(e.dir, -14);
+      const pts = [start, start.clone().add(V(-6, 0, 0)), start.clone().add(V(-13, -6, 0))].concat(e.via || []).concat([B.clone().addScaledVector(e.dir, -9), B]);
+      S.add(tube(pts, 0.6, M[WIRES[i].mat], 90, 6));
+    });
+  }
+  function endsFan(z, dirZ, viaZ){ return [0, 1, 2, 3, 4, 5].map(i => { const E = V(15 + i * 13, 1.3, z); return {E, dir:V(0, 0, dirZ), via:[V(70, 9, viaZ[0] + dirZ * i * 1.2), V(E.x * 0.5 + 32, 1.3, viaZ[1])]}; }); }
+
+  function makeCaliper(){
+    const g = new T.Group();
+    const beam = box(3, 80, 16, M.steel); beam.position.set(1.5, 32, 0); g.add(beam);
+    const fj = box(12, 4, 4.6, M.steel); fj.position.set(-6, -2, 0); g.add(fj);
+    const base = box(6, 10, 16, M.steel); base.position.set(1.5, -5, 0); g.add(base);
+    const slider = new T.Group(); g.add(slider);
+    const sj = box(12, 4, 4.6, M.steel); sj.position.set(-6, 2, 0); slider.add(sj);
+    const head = box(8, 30, 22, M.calHead); head.position.set(7, 18, 0); slider.add(head);
+    const draw = (ctx, w, h, s) => { ctx.fillStyle = '#9fae9a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#1b1e1a'; ctx.font = '600 92px ' + MONO; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(s, w - 74, h / 2 + 6); ctx.font = '600 34px ' + SANS; ctx.textAlign = 'left'; ctx.fillText('mm', w - 68, h / 2 + 22); };
+    const tex = canvasTex(320, 200, (ctx, w, h) => draw(ctx, w, h, '0.00'));
+    const scr = screenPlane(19, 12, tex); scr.rotation.y = Math.PI / 2; scr.position.set(11.05, 22, 0); slider.add(scr);
+    let last = '';
+    g.userData.set = gap => { slider.position.y = gap; const s = gap.toFixed(2); if (s !== last){ last = s; const d = tex.userData; draw(d.ctx, d.canvas.width, d.canvas.height, s); tex.needsUpdate = true; } };
+    return g;
+  }
+
+  function drawTerm(ctx, w, h, lines){
+    ctx.fillStyle = '#121518'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#262b30'; ctx.fillRect(0, 0, w, 58);
+    ['#ff5f57','#febc2e','#28c840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(34 + i * 34, 29, 11, 0, Math.PI * 2); ctx.fill(); });
+    ctx.font = '500 38px ' + MONO; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    lines.slice(-12).forEach((l, i) => { ctx.fillStyle = l.charAt(0) === '$' ? '#8fe0ae' : '#dfe7e2'; ctx.fillText(l, 30, 82 + i * 50); });
+  }
+  function makeLaptop(){
+    const g = new T.Group();
+    const base = box(304, 11, 212, M.laptop); base.position.y = 5.5; g.add(base);
+    const kb = box(272, 0.4, 104, M.keys); kb.position.set(0, 11.2, -38); g.add(kb);
+    const pad = box(124, 0.3, 74, M.pad); pad.position.set(0, 11.15, 60); g.add(pad);
+    const hinge = new T.Group(); hinge.position.set(0, 11, -104); hinge.rotation.x = -0.3; g.add(hinge);
+    const lid = box(304, 206, 5, M.laptop); lid.position.set(0, 103, -2.5); hinge.add(lid);
+    const tex = canvasTex(1120, 700, (ctx, w, h) => drawTerm(ctx, w, h, []));
+    const scr = screenPlane(282, 176, tex); scr.position.set(0, 108, 0.15); hinge.add(scr);
+    const port = box(1, 2.6, 8.8, M.hole); port.position.set(-152.2, 5.5, 50); g.add(port);
+    let last = '';
+    g.userData.set = lines => { const k = lines.join('\n'); if (k === last) return; last = k; const d = tex.userData; drawTerm(d.ctx, d.canvas.width, d.canvas.height, lines); tex.needsUpdate = true; };
+    return g;
+  }
+
+  function drawSupplyFace(ctx, w, h, st){
+    ctx.fillStyle = '#2a2d30'; ctx.fillRect(0, 0, w, h);
+    const win = (x, y, ww, hh) => { ctx.fillStyle = '#0b0c0d'; rr(ctx, x, y, ww, hh, 8); ctx.fill(); };
+    win(26, 26, 266, 118); win(308, 26, 266, 118);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    ctx.font = '600 62px ' + MONO; ctx.fillStyle = '#ffb02e'; ctx.fillText(st.v, 250, 84);
+    ctx.fillStyle = '#58f08a'; ctx.fillText(st.a, 532, 84);
+    ctx.font = '600 30px ' + SANS; ctx.fillStyle = '#ffb02e'; ctx.fillText('V', 280, 112); ctx.fillStyle = '#58f08a'; ctx.fillText('A', 562, 112);
+    const lamp = (x, label, on, col) => { ctx.fillStyle = on ? col : '#3b3f43'; ctx.beginPath(); ctx.arc(x, 182, 9, 0, Math.PI * 2); ctx.fill(); ctx.textAlign = 'left'; ctx.font = '600 22px ' + SANS; ctx.fillStyle = '#c9cdd0'; ctx.fillText(label, x + 16, 183); };
+    lamp(40, 'CV', st.cv, '#58f08a'); lamp(130, 'CC', st.cc, '#ff5a4a');
+    ctx.textAlign = 'center'; ctx.font = '600 20px ' + SANS; ctx.fillStyle = '#aeb3b7';
+    ctx.fillText('VOLTAGE', 90, 380); ctx.fillText('CURRENT', 230, 380); ctx.fillText('OUTPUT', 470, 270);
+    ctx.fillStyle = st.out ? '#58f08a' : '#3b3f43'; ctx.beginPath(); ctx.arc(520, 230, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#aeb3b7'; ctx.fillText('+', 430, 384); ctx.fillText('−', 510, 384);
+  }
+  function makeSupply(){
+    const g = new T.Group();
+    const body = box(150, 110, 220, M.supply); body.position.set(0, 55, 0); g.add(body);
+    const tex = canvasTex(600, 440, (ctx, w, h) => drawSupplyFace(ctx, w, h, {v:'06.00', a:'0.500', cv:false, cc:false, out:false}));
+    const face = screenPlane(150, 110, tex); face.position.set(0, 55, 110.15); g.add(face);
+    const knob = x => { const k = mesh(new T.CylinderGeometry(11, 12, 12, 32), M.rubber); k.rotation.x = Math.PI / 2; k.position.set(x, 35, 116); g.add(k); };
+    knob(-52.5); knob(-17.5);
+    const post = (x, mat) => { const p = mesh(new T.CylinderGeometry(4.5, 5, 10, 20), mat); p.rotation.x = Math.PI / 2; p.position.set(x, 27.5, 115); g.add(p); const n = mesh(new T.CylinderGeometry(2, 2, 6, 12), M.chrome); n.rotation.x = Math.PI / 2; n.position.set(x, 27.5, 122); g.add(n); };
+    post(32.5, M.plasticRed); post(52.5, M.plasticBlack);
+    const btn = box(16, 9, 5, M.rubber); btn.position.set(42.5, 52, 112); g.add(btn);
+    let last = '';
+    g.userData.set = st => { const key = JSON.stringify(st); if (key === last) return; last = key; const d = tex.userData; drawSupplyFace(d.ctx, d.canvas.width, d.canvas.height, st); tex.needsUpdate = true; };
+    g.userData.posts = {red:V(32.5, 27.5, 125), black:V(52.5, 27.5, 125)};
+    return g;
+  }
+  function drawMeterFace(ctx, w, h, st){
+    ctx.fillStyle = '#a9b3a3'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#1c1f1b'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.font = '600 118px ' + MONO; ctx.fillText(st.v, w - 86, h / 2 + 8);
+    ctx.font = '600 44px ' + SANS; ctx.textAlign = 'left'; ctx.fillText(st.u || 'V', w - 78, h / 2 + 28);
+    ctx.font = '600 30px ' + SANS; ctx.fillText(st.mode || 'DC', 20, 36);
+    if (st.beep){ ctx.fillStyle = '#1c1f1b'; ctx.font = '700 30px ' + SANS; ctx.fillText('BEEP', 20, h - 34); }
+  }
+  function makeMeter(){
+    const g = new T.Group();
+    const body = box(82, 30, 160, M.meterBoot); body.position.y = 15; g.add(body);
+    const face = box(70, 1, 146, M.face); face.position.y = 30.5; g.add(face);
+    const tex = canvasTex(400, 300, (ctx, w, h) => drawMeterFace(ctx, w, h, {v:'0.00'}));
+    const scr = screenPlane(62, 46.5, tex); scr.rotation.x = -Math.PI / 2; scr.position.set(0, 31.1, -36); g.add(scr);
+    [-24, -8, 8, 24].forEach(x => { const b = box(11, 2, 7, M.rubber); b.position.set(x, 32, 8); g.add(b); });
+    const jack = (x, col) => { const j = mesh(new T.CylinderGeometry(4.2, 4.2, 2, 18), col); j.position.set(x, 31.5, 56); g.add(j); const hl = new T.Mesh(new T.CircleGeometry(1.8, 14), M.hole); hl.rotation.x = -Math.PI / 2; hl.position.set(x, 32.6, 56); g.add(hl); };
+    jack(-16, M.plasticBlack); jack(16, M.plasticRed);
+    let last = '';
+    g.userData.set = st => { const key = JSON.stringify(st); if (key === last) return; last = key; const d = tex.userData; drawMeterFace(d.ctx, d.canvas.width, d.canvas.height, st); tex.needsUpdate = true; };
+    g.userData.jacks = {black:V(-16, 32, 56), red:V(16, 32, 56)};
+    return g;
+  }
+  function makeProbe(mat){
+    const g = new T.Group();
+    const tip = mesh(new T.CylinderGeometry(0.35, 0.8, 16, 12), M.chrome); tip.position.y = 8; g.add(tip);
+    const guard = mesh(new T.CylinderGeometry(6, 6, 2.5, 20), mat); guard.position.y = 17; g.add(guard);
+    const handle = mesh(new T.CylinderGeometry(4.2, 4.6, 72, 20), mat); handle.position.y = 54; g.add(handle);
+    return g;
+  }
+  function makeClip(boot){
+    const g = new T.Group();
+    const j1 = box(4, 1.2, 14, M.chrome); j1.position.set(0, 1.1, -5); j1.rotation.x = 0.06; g.add(j1);
+    const j2 = box(4, 1.2, 14, M.chrome); j2.position.set(0, -1.1, -5); j2.rotation.x = -0.06; g.add(j2);
+    const hinge = mesh(new T.CylinderGeometry(1.4, 1.4, 5, 12), M.steel); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, 0, -12); g.add(hinge);
+    if (boot){ const b = box(6.5, 6, 13, boot); b.position.set(0, 0, -15); g.add(b); }
+    return g;
+  }
+  function tapeFlag(text){
+    const g = new T.Group();
+    const tex = canvasTex(480, 220, (ctx, w, h) => { ctx.fillStyle = '#e7dcc0'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#26282a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 120px ' + SANS; ctx.fillText(text, w / 2, h / 2 + 6); });
+    const p = new T.Mesh(new T.PlaneGeometry(30, 13.75), own(new T.MeshStandardMaterial({map:tex, roughness:.85, side:T.DoubleSide})));
+    p.castShadow = true; g.add(p); return g;
+  }
+  function spinArrow(r){
+    const outer = new T.Group(); const inner = new T.Group(); outer.add(inner); outer.rotation.y = Math.PI / 2;
+    const mat = own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false}));
+    const arcLen = Math.PI * 1.4;
+    inner.add(new T.Mesh(new T.TorusGeometry(r, 0.7, 8, 48, arcLen), mat));
+    const head = new T.Mesh(new T.ConeGeometry(2.1, 5.5, 14), mat); head.position.set(r * Math.cos(arcLen), r * Math.sin(arcLen), 0); head.rotation.z = arcLen; inner.add(head);
+    outer.userData.setDir = s => { inner.scale.x = s; };
+    return outer;
+  }
+  function tapeBand(S, x, z){
+    const g = new T.Group(); g.position.set(x, 0, z); S.add(g);
+    const shell = mesh(new T.CylinderGeometry(12.9, 12.9, 16, 28, 1, true, 0, Math.PI), M.tapeDS); shell.rotation.z = Math.PI / 2; shell.position.y = 12.5; g.add(shell);
+    [1, -1].forEach(s => { const f = box(16, 0.3, 20, M.tape); f.position.set(0, 0.15, s * 22.9); g.add(f); });
+    return g;
+  }
+
+  /* ------------------------------------------------------------ rigs */
+  const BB_POS = V(-70, 0, 40), DK_POS = V(-75.31, 11.8, 40), MOT_POS = V(125, 12.5, 15), LAP_POS = V(-60, 0, -110), SUP_POS = V(230, 0, -130);
+  const pinW = k => V(DK_POS.x + dkPinX(k), DK_POS.y + 1.8, DK_POS.z + DK.rz);
+  const holeA = k => V(DK_POS.x + dkPinX(k), 8.5, BB_POS.z + BBC.a * PIN);
+  const SCREEN = V(-60, 114, -246);
+  function usbCable(S){
+    const port = DK_POS.clone().add(V(32.7, DK.T / 2 + 1.6, 6));
+    const plug = new T.Group(); S.add(plug);
+    const tg = box(6.5, 2.4, 8.2, M.usb); tg.position.x = -3.25; plug.add(tg);
+    const om = box(16, 6, 11, M.rubber); om.position.x = 8; plug.add(om);
+    const cable = mesh(new T.BufferGeometry(), M.rubber); S.add(cable);
+    const lapPort = LAP_POS.clone().add(V(-152, 6, 50));
+    const set = off => {
+      plug.position.copy(port).add(V(off, 0, 0)); const s = plug.position.clone().add(V(16, 0, 0));
+      setTube(cable, [s, s.clone().add(V(9, 0, -2)), V(-6, 15, 8), V(-40, 3, 3), V(-180, 1.8, 4), V(-221, 3, -18), V(-220, 6, -52), lapPort], 1.9, 90, 8);
+    };
+    set(0); return {set, port};
+  }
+  function rigBase(S, o={}){
+    const bb = makeBreadboard(); bb.position.copy(BB_POS); S.add(bb);
+    const dk = makeDevKit(); dk.position.copy(DK_POS); S.add(dk);
+    const R = {bb, dk};
+    if (o.laptop){ R.lap = makeLaptop(); R.lap.position.copy(LAP_POS); S.add(R.lap); R.usb = usbCable(S); }
+    return R;
+  }
+  const ENC = [{i:3, k:22, mat:'jBlack'}, {i:4, k:8, mat:'jPurple'}, {i:5, k:9, mat:'jGrey'}, {i:2, k:1, mat:'jOrange'}];
+  function jumper(S, k, E, dir, mat){
+    const g = new T.Group(); S.add(g);
+    const h = holeA(k);
+    const v = box(2.5, 12, 2.5, M.dupont); v.position.copy(h).add(V(0, 6, 0)); g.add(v);
+    const m = box(2.5, 2.5, 14, M.dupont); m.quaternion.setFromUnitVectors(ZF, dir); m.position.copy(E).addScaledVector(dir, 7); g.add(m);
+    const a = h.clone().add(V(0, 12, 0)), b = E.clone().addScaledVector(dir, 14);
+    g.add(tube([a, a.clone().add(V(0, 8, 2)), b.clone().addScaledVector(dir, 10).add(V(0, 7, 0)), b.clone().addScaledVector(dir, 2.5), b], 0.75, mat, 40, 8));
+    return g;
+  }
+  function rigC(S, o={}){
+    const R = rigBase(S, {laptop:true});
+    const mot = makeMotor({flag:true}); mot.position.copy(MOT_POS); S.add(mot); R.mot = mot;
+    const ends = [];
+    ENC.forEach(e => { const E = V(DK_POS.x + dkPinX(e.k), 1.3, 92); ends[e.i] = {E, dir:V(0, 0, -1), via:[V(72, 8, 30 + e.i), V(58, 1.3, 70 + e.i * 2), V(30, 1.3, 128 + e.i * 2), V(E.x + 22, 1.3, 126 + e.i * 2)]}; });
+    [[0, 95], [1, 110]].forEach(([i, x]) => { ends[i] = {E:V(x, 1.3, 105), dir:V(0, 0, 1), via:[V(74, 10, 30), V(x - 4, 1.3, 62)]}; });
+    motorCable(S, mot, ends);
+    R.jumpers = ENC.map(e => jumper(S, e.k, ends[e.i].E, ends[e.i].dir, M[e.mat]));
+    R.mEnds = {M1:ends[0].E, M2:ends[1].E};
+    if (o.pins) [ends[0], ends[1]].forEach(e => { const p = box(0.64, 0.64, 8, M.gold); p.position.copy(e.E).addScaledVector(e.dir, 4); S.add(p); });
+    R.arrow = spinArrow(9); R.arrow.position.copy(MOT_POS).add(V(24.2 + 13, 0, 0)); R.arrow.visible = false; S.add(R.arrow);
+    return R;
+  }
+  function rigD(S){
+    const R = rigC(S, {pins:true});
+    const sup = makeSupply(); sup.position.copy(SUP_POS); S.add(sup); R.sup = sup;
+    const posts = {red:sup.userData.posts.red.clone().add(sup.position), black:sup.userData.posts.black.clone().add(sup.position)};
+    const clips = {red:makeClip(M.plasticRed), black:makeClip(M.plasticBlack)};
+    const leads = {red:mesh(new T.BufferGeometry(), M.plasticRed), black:mesh(new T.BufferGeometry(), M.plasticBlack)};
+    ['red', 'black'].forEach(c => { clips[c].rotation.y = Math.PI; S.add(clips[c], leads[c]); });
+    R.place = (col, P) => {
+      clips[col].position.copy(P); const back = P.clone().add(V(0, 0, 22)); const p = posts[col];
+      setTube(leads[col], [p, p.clone().add(V(4, -6, 26)), V(p.x - 14, 4, 70), V(back.x + 50, 2, back.z + 26), V(back.x + 12, 1.5, back.z + 8), back], 1.7, 80, 8);
+    };
+    R.clipAt = name => V(R.mEnds[name].x, 1.3, 110);
+    R.place('red', R.clipAt('M1')); R.place('black', R.clipAt('M2'));
+    R.bands = [MOT_POS.x - 18, MOT_POS.x + 12].map(x => tapeBand(S, x, MOT_POS.z));
+    return R;
+  }
+  function rigB(S){
+    const mot = makeMotor({flag:true}); mot.position.copy(MOT_POS); S.add(mot);
+    const ends = endsFan(100, 1, [26, 58]); motorCable(S, mot, ends);
+    const met = makeMeter(); met.position.set(-60, 0, 110); S.add(met);
+    const jacks = {red:met.userData.jacks.red.clone().add(met.position), black:met.userData.jacks.black.clone().add(met.position)};
+    const probes = {red:makeProbe(M.plasticRed), black:makeProbe(M.plasticBlack)};
+    const cables = {red:mesh(new T.BufferGeometry(), M.plasticRed), black:mesh(new T.BufferGeometry(), M.plasticBlack)};
+    Object.keys(probes).forEach(k => S.add(probes[k], cables[k]));
+    const PDIR = {red:V(0.14, 0.8, 0.58).normalize(), black:V(-0.14, 0.8, 0.58).normalize()};
+    const setProbe = (k, tip) => { aim(probes[k], tip, PDIR[k]); const tail = tip.clone().addScaledVector(PDIR[k], 90); const j = jacks[k]; setTube(cables[k], [tail, tail.clone().addScaledVector(PDIR[k], 16), tail.clone().lerp(j, 0.5).add(V(0, 14, 0)), j.clone().add(V(0, 14, 0)), j], 1.6, 60, 8); };
+    return {mot, ends, met, setProbe, tipOf: i => ends[i].E.clone().add(V(0, 0.3, 0.6))};
+  }
+  function probeAnim(R, kfs, t){
+    const pos = x => (x && x.isVector3) ? x : R.tipOf(x);
+    let i = kfs.findIndex(k => t < k.t1); if (i < 0) i = kfs.length - 1;
+    const k = kfs[i];
+    if (t >= k.t0 || i === 0){ R.setProbe('red', pos(k.r)); R.setProbe('black', pos(k.b)); return k; }
+    const p = kfs[i - 1]; const u = seg(t, p.t1, k.t0);
+    const mv = (a, b) => lerpV(pos(a), pos(b), u).add(V(0, 22 * Math.sin(Math.PI * u), 0));
+    R.setProbe('red', mv(p.r, k.r)); R.setProbe('black', mv(p.b, k.b)); return null;
+  }
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+
+  /* ------------------------------------------------------------- scenes */
+  const SC = {};
+  SC.a1 = S => {
+    const dk = makeDevKit(); dk.rotation.x = Math.PI; dk.position.set(0, 40, 0); S.add(dk);
+    const cal = makeCaliper(); S.add(cal);
+    const L1 = callout('1 · Bare edge: about 1.6 mm', V(-29.5, 40, 11.3), V(-26, -30, 38));
+    const L2 = callout('2 · Board top to the USB legs', V(28.5, 42.1, 2.2), V(16, 34, 40));
+    const L3 = tag('Legs stick out by 2 minus 1 · limit 2.0 mm', V(2, 84, 6), {scale:0.46});
+    const L4 = callout('Header strip: measure its height too', V(0, 43.3, -11.43), V(-34, 34, -8));
+    S.add(L1, L2, L3, L4);
+    return t => {
+      if (t < 4.0){ cal.rotation.y = Math.PI; cal.position.set(-39.5, 39.2, 11.3); cal.userData.set(lerp(12, 1.6, seg(t, 0.6, 2.4))); }
+      else { cal.rotation.y = 0; cal.position.set(35.5, 39.2, 0); cal.userData.set(lerp(9, 2.9, seg(t, 4.4, 6.0))); }
+      cal.scale.setScalar(Math.max(0.001, 1 - (seg(t, 3.5, 4.0) * (1 - seg(t, 4.0, 4.5)))));
+      fade(L1, seg(t, 1.8, 2.3) * (1 - seg(t, 3.6, 4.0))); fade(L2, seg(t, 5.6, 6.1)); fade(L3, seg(t, 6.5, 7.0)); fade(L4, seg(t, 7.4, 7.9));
+    };
+  };
+  SC.a2 = S => {
+    const R = rigBase(S);
+    const hole = (r, c) => R.bb.userData.hole(r, c).add(BB_POS);
+    const L1 = callout('This row (3V3 … G) in column b', pinW(4), V(8, 48, 52));
+    const L2 = callout('Column a stays free', hole(26, 'a'), V(14, 30, 46));
+    const L3 = callout('Other row in column i', V(DK_POS.x + dkPinX(12), 13.6, DK_POS.z - DK.rz), V(24, 44, -40));
+    S.add(L1, L2, L3);
+    return t => {
+      const k = seg(t, 0.6, 2.6);
+      R.dk.position.copy(DK_POS).add(V(0, 46 * (1 - k), 0)); R.dk.rotation.z = 0.05 * (1 - k);
+      fade(L1, seg(t, 2.8, 3.3)); fade(L2, seg(t, 3.4, 3.9)); fade(L3, seg(t, 4.0, 4.5));
+    };
+  };
+  SC.a3 = S => {
+    const R = rigBase(S, {laptop:true});
+    const ledAt = DK_POS.clone().add(V(8, 1.3, -5));
+    const L1 = callout('Socket marked UART', R.usb.port, V(36, 52, 56));
+    const L2 = callout('Light: red, then green, then blue', ledAt, V(-24, 58, 56));
+    const L3 = callout('8 MB flash and about 8 MB extra memory', SCREEN, V(90, 40, 70));
+    S.add(L1, L2, L3);
+    return t => {
+      R.usb.set(42 * (1 - seg(t, 0.4, 1.8)));
+      const col = t > 7.8 ? '#2f6bff' : t > 6.3 ? '#22e05a' : t > 4.8 ? '#ff2a1a' : null;
+      R.dk.userData.setLed(col);
+      const L = ['$ esptool write-flash 0 micropython-1.29.bin'];
+      if (t > 2.0) L.push('Connecting... ESP32-S3 found');
+      if (t > 2.8) L.push('Wrote 1.7 MB. Hard resetting.');
+      if (t > 3.6) L.push('$ mpremote run board_check.py');
+      if (t > 4.3) L.push('flash MB: 8.0', 'free RAM MB: 8.1');
+      if (t > 4.8) L.push('LED red');
+      if (t > 6.3) L.push('LED green');
+      if (t > 7.8) L.push('LED blue', 'done');
+      R.lap.userData.set(L);
+      fade(L1, seg(t, 0.2, 0.6) * (1 - seg(t, 2.6, 3.0))); fade(L2, seg(t, 4.8, 5.3)); fade(L3, seg(t, 5.2, 5.7));
+    };
+  };
+  SC.b1 = S => {
+    const ML = makeMotor({flag:true}); ML.position.copy(MOT_POS); S.add(ML);
+    const MR = makeMotor(); MR.position.set(MOT_POS.x, MOT_POS.y, -45); S.add(MR);
+    motorCable(S, ML, endsFan(100, 1, [26, 58]));
+    motorCable(S, MR, [0, 1, 2, 3, 4, 5].map(i => { const E = V(15 + i * 13, 1.3, -125); return {E, dir:V(0, 0, -1), via:[V(70, 9, -56 - i * 1.2), V(E.x * 0.5 + 32, 1.3, -88)]}; }));
+    const fL = tapeFlag('L'); fL.position.set(110, 33, 15); fL.rotation.x = -0.3; fL.scale.setScalar(0.6); S.add(fL);
+    const fR = tapeFlag('R'); fR.position.set(110, 33, -45); fR.rotation.x = -0.3; fR.scale.setScalar(0.6); S.add(fR);
+    const L1 = callout('Encoder board: photograph this end', V(88, 14, 15), V(-10, 50, 56));
+    const L2 = callout('Tape flag on the shaft', V(155.2, 19, 15), V(16, 34, 44));
+    const L3 = callout('Photograph both cable ends too', V(48, 2, 100), V(-30, 34, 44));
+    S.add(L1, L2, L3);
+    return t => {
+      [fL, fR].forEach((f, i) => { const k = seg(t, 0.4 + i * 0.6, 1.2 + i * 0.6); f.scale.setScalar(Math.max(0.001, 0.6 * k)); f.visible = k > 0.01; });
+      fade(L2, seg(t, 1.8, 2.3)); fade(L1, seg(t, 2.8, 3.3)); fade(L3, seg(t, 3.6, 4.1));
+    };
+  };
+  SC.b2 = S => {
+    const R = rigB(S);
+    const kfs = [{t0:0, t1:2.4, r:2, b:3, v:'OL'}, {t0:3.0, t1:5.2, r:4, b:1, v:'OL'}, {t0:5.8, t1:99, r:0, b:1, v:'3.4'}];
+    const L1 = callout('Encoder wires: much higher, or OL', R.ends[2].E.clone().add(V(6, 2, 0)), V(10, 44, 46));
+    const L2 = callout('Motor pair: a few ohms', R.ends[0].E.clone().add(V(0, 2, 0)), V(-40, 52, 40));
+    const L3 = callout('Turn the shaft slowly; note the lowest reading', MOT_POS.clone().add(V(32, 4, 0)), V(10, 40, 50));
+    S.add(L1, L2, L3);
+    return t => {
+      const k = probeAnim(R, kfs, t);
+      R.met.userData.set({v: k ? k.v : 'OL', u:'Ω', mode:'Ω'});
+      R.mot.userData.shaft.rotation.x = t > 6.4 ? (t - 6.4) * 0.9 : 0;
+      fade(L1, seg(t, 0.6, 1.0) * (1 - seg(t, 5.0, 5.4))); fade(L2, seg(t, 6.2, 6.7)); fade(L3, seg(t, 7.0, 7.5));
+    };
+  };
+  SC.b3 = S => {
+    const R = rigB(S);
+    const touch = V(-10, 34, 150);
+    const kfs = [{t0:0, t1:1.6, r:touch, b:touch, v:'0.0', beep:true}, {t0:2.2, t1:3.2, r:2, b:0, v:'OL'}, {t0:3.6, t1:4.6, r:3, b:0, v:'OL'}, {t0:5.0, t1:6.0, r:4, b:0, v:'OL'}, {t0:6.4, t1:99, r:5, b:0, v:'OL'}];
+    const L1 = tag('Probes together: it beeps', V(-60, 80, 120), {scale:0.46});
+    const L2 = callout('One probe stays on a motor wire', R.ends[0].E.clone().add(V(0, 2, 0)), V(-36, 48, 40));
+    const L3 = tag('No beep on any encoder wire', V(50, 70, 60), {scale:0.46});
+    S.add(L1, L2, L3);
+    return t => {
+      const k = probeAnim(R, kfs, t);
+      R.met.userData.set({v: k ? k.v : 'OL', u:'Ω', mode:'·)))', beep: !!(k && k.beep)});
+      fade(L1, seg(t, 0.2, 0.5) * (1 - seg(t, 1.8, 2.2))); fade(L2, seg(t, 2.4, 2.9)); fade(L3, seg(t, 4.0, 4.5));
+    };
+  };
+  SC.c1 = S => {
+    const R = rigC(S);
+    const names = {3:'G · yellow (ground)', 4:'15 · black (A)', 5:'16 · red (B)', 2:'3V3 · green (supply)'};
+    const offs = {2:V(-46, 50, -36), 4:V(-14, 76, -44), 5:V(14, 62, -42), 3:V(42, 48, -32)};
+    const order = [2, 3, 4, 5];
+    const Ls = order.map(i => { const e = ENC.find(x => x.i === i); const L = callout(names[i], pinW(e.k), offs[i]); S.add(L); return {L, j:R.jumpers[ENC.indexOf(e)]}; });
+    const L5 = callout('Motor wires: leave unconnected', V(102, 2, 105), V(30, 40, 44));
+    S.add(L5);
+    return t => {
+      Ls.forEach((o, n) => { const k = seg(t, 0.6 + n * 1.1, 1.0 + n * 1.1); o.j.visible = k > 0.5; fade(o.L, k); });
+      fade(L5, seg(t, 5.2, 5.7));
+    };
+  };
+  SC.c2 = S => {
+    const R = rigC(S);
+    R.arrow.visible = true;
+    const L1 = callout('Turn a little each way', MOT_POS.clone().add(V(36, 10, 0)), V(-20, 56, 60));
+    const L2 = callout('The count follows on the Mac', SCREEN, V(100, 30, 80));
+    S.add(L1, L2);
+    return t => {
+      const ang = 1.5 * Math.sin(0.85 * t);
+      R.mot.userData.shaft.rotation.x = ang;
+      R.arrow.userData.setDir(Math.cos(0.85 * t) >= 0 ? 1 : -1);
+      const c = Math.round(182 * ang);
+      const L = ['$ mpremote run encoder_watch.py', 'pins 15 and 16, encoder on 3.3 V', 'inputs pulled up', 'count ' + (c >= 0 ? '+' : '') + c];
+      if (t > 5) L.push('inputs pulled down', 'count still follows: drives high itself');
+      R.lap.userData.set(L);
+      fade(L1, seg(t, 0.4, 0.9)); fade(L2, seg(t, 1.4, 1.9));
+    };
+  };
+  SC.c3 = S => {
+    const R = rigC(S);
+    const turnTag = dynTag(MOT_POS.clone().add(V(22, 30, 0)), {scale:0.5}); S.add(turnTag);
+    const L1 = callout('Flag straight up to start and finish', MOT_POS.clone().add(V(30.2, 9, 0)), V(-6, 36, 30));
+    S.add(L1);
+    return t => {
+      const turns = 10 * seg(t, 1.2, 7.6);
+      R.mot.userData.shaft.rotation.x = turns * Math.PI * 2;
+      const n = Math.min(10, Math.floor(turns + 1e-6));
+      turnTag.userData.set(t < 1.2 ? 'Count zeroed on the Mac' : t < 7.7 ? 'Turn ' + Math.min(10, n + 1) + ' of 10' : '10 turns · count ' + fmt(1144 * 10) + ' · 1,144 per turn');
+      fade(L1, seg(t, 0.2, 0.6) * (1 - seg(t, 1.4, 1.8)));
+    };
+  };
+  SC.d1 = S => {
+    const R = rigD(S);
+    R.sup.userData.set({v:'06.00', a:'0.500', cv:false, cc:false, out:false});
+    const L1 = callout('6.0 V, limit 0.50 A, output off', SUP_POS.clone().add(V(-40, 90, 110)), V(-40, 60, 60));
+    const L2 = callout('Tape the motor down; shaft free', MOT_POS.clone().add(V(-18, 13.4, 0)), V(-30, 50, -40));
+    const L3 = callout('Header pin in each motor socket, clip onto it', V(102, 3, 110), V(-50, 40, 50));
+    S.add(L1, L2, L3);
+    return t => {
+      R.bands.forEach((b, i) => { const k = seg(t, 0.4 + i * 0.4, 1.2 + i * 0.4); b.scale.set(1, Math.max(0.001, k), 1); b.visible = k > 0.01; });
+      const kc = seg(t, 2.4, 4.0);
+      R.place('red', R.clipAt('M1').add(V(0, 26 * Math.sin(Math.PI * kc) * 0.6, 60 * (1 - kc))));
+      R.place('black', R.clipAt('M2').add(V(0, 26 * Math.sin(Math.PI * kc) * 0.6, 60 * (1 - kc))));
+      fade(L2, seg(t, 1.0, 1.5)); fade(L1, seg(t, 0.2, 0.7)); fade(L3, seg(t, 4.0, 4.5));
+    };
+  };
+  function runState(t, on, start, volt, amps){
+    if (!on) return {v:volt, a:'0.500', cv:false, cc:false, out:false};
+    if (t - start < 0.6) return {v:'04.70', a:'0.500', cv:false, cc:true, out:true};
+    return {v:volt, a:amps, cv:true, cc:false, out:true};
+  }
+  SC.d2 = S => {
+    const R = rigD(S); R.arrow.visible = true; R.arrow.userData.setDir(1);
+    const L1 = callout('CC may flash at the start, then CV', SUP_POS.clone().add(V(-62, 64.5, 110.2)), V(-60, 50, 60));
+    const L2 = callout('Seen from the shaft end: which way?', MOT_POS.clone().add(V(37, 9, 0)), V(30, 40, 50));
+    const L3 = callout('Speed: I read it on the Mac', SCREEN, V(120, 30, 70));
+    S.add(L1, L2, L3);
+    return t => {
+      const on = t > 0.8;
+      R.sup.userData.set(runState(t, on, 0.8, '06.00', (0.15 + 0.003 * Math.sin(t * 3)).toFixed(3)));
+      R.mot.userData.shaft.rotation.x = on ? -7 * Math.max(0, t - 1.0) : 0;
+      const L = ['$ mpremote run encoder_watch.py'];
+      if (t > 2.5) L.push('speed 229 rpm, count rising');
+      if (t > 4.5) L.push('30 s average: 229 rpm');
+      R.lap.userData.set(L);
+      fade(L1, seg(t, 0.8, 1.2)); fade(L2, seg(t, 2.2, 2.7)); fade(L3, seg(t, 3.6, 4.1));
+    };
+  };
+  SC.d3 = S => {
+    const R = rigD(S); R.arrow.visible = true;
+    const L1 = tag('Output off, then swap the clips', V(100, 70, 120), {scale:0.46});
+    const L2 = tag('It runs the other way', V(150, 60, 40), {scale:0.46});
+    S.add(L1, L2);
+    let spin = 0, lastT = 0;
+    return t => {
+      const on = t < 0.8 || t > 4.2;
+      R.sup.userData.set(runState(t, on, t < 0.8 ? -9 : 4.2, '06.00', (0.15 + 0.003 * Math.sin(t * 3)).toFixed(3)));
+      const k = seg(t, 1.3, 3.6);
+      const a = R.clipAt('M1'), b = R.clipAt('M2');
+      R.place('red', lerpV(a, b, k).add(V(0, 30 * Math.sin(Math.PI * k), 0)));
+      R.place('black', lerpV(b, a, k).add(V(0, 16 * Math.sin(Math.PI * k), 10 * Math.sin(Math.PI * k))));
+      const dir = t > 4.2 ? 1 : -1;
+      const dt = Math.max(0, Math.min(0.1, t - lastT)); lastT = t;
+      if (t < 0.05) spin = 0;
+      const speed = t < 0.8 ? 7 : t < 1.6 ? 7 * (1 - seg(t, 0.8, 1.6)) : t > 4.4 ? 7 : 0;
+      spin += (t < 4.2 ? -1 : 1) * speed * dt;
+      R.mot.userData.shaft.rotation.x = spin;
+      R.arrow.userData.setDir(dir); R.arrow.visible = speed > 0.5;
+      fade(L1, seg(t, 0.9, 1.3) * (1 - seg(t, 3.8, 4.2))); fade(L2, seg(t, 5.0, 5.5));
+    };
+  };
+  SC.d4 = S => {
+    const R = rigD(S); R.arrow.visible = true; R.arrow.userData.setDir(1);
+    const L1 = callout('Turn it down to 5.3 V', SUP_POS.clone().add(V(-46, 84, 110.2)), V(-60, 50, 60));
+    const L2 = tag('Output off at the end', V(230, 150, -20), {scale:0.46});
+    S.add(L1, L2);
+    let spin = 0, lastT = 0;
+    return t => {
+      const k = seg(t, 1.4, 2.8), on = t < 6.2;
+      const volt = (6 - 0.7 * k).toFixed(2).padStart(5, '0');
+      R.sup.userData.set(on ? {v:volt, a:(0.15 - 0.01 * k + 0.003 * Math.sin(t * 3)).toFixed(3), cv:true, cc:false, out:true} : {v:'05.30', a:'0.500', cv:false, cc:false, out:false});
+      const dt = Math.max(0, Math.min(0.1, t - lastT)); lastT = t; if (t < 0.05) spin = 0;
+      const sp = on ? 7 - 0.85 * k : Math.max(0, 6.15 * (1 - seg(t, 6.2, 7.0)));
+      spin -= sp * dt; R.mot.userData.shaft.rotation.x = spin; R.arrow.visible = sp > 0.5;
+      const L = ['$ mpremote run encoder_watch.py', 'speed 229 rpm'];
+      if (t > 3.2) L.push('speed 201 rpm');
+      if (t > 5.0) L.push('30 s average at 5.3 V: 201 rpm');
+      R.lap.userData.set(L);
+      fade(L1, seg(t, 0.6, 1.0) * (1 - seg(t, 3.6, 4.0))); fade(L2, seg(t, 5.8, 6.2));
+    };
+  };
+  SC.d5 = S => {
+    const ML = makeMotor({flag:true}); ML.position.set(MOT_POS.x, MOT_POS.y, -50); S.add(ML);
+    const MR = makeMotor({flag:true}); MR.position.copy(MOT_POS); S.add(MR);
+    const fL = tapeFlag('L'); fL.position.set(110, 33, -50); fL.rotation.x = -0.3; fL.scale.setScalar(0.6); S.add(fL);
+    const fR = tapeFlag('R'); fR.position.set(110, 33, 15); fR.rotation.x = -0.3; fR.scale.setScalar(0.6); S.add(fR);
+    const L1 = tag('Motor L: done', V(125, 62, -50), {scale:0.46});
+    const L2 = callout('Motor R: repeat B2 to D4', MOT_POS.clone().add(V(0, 13, 0)), V(30, 46, 50));
+    S.add(L1, L2);
+    return t => {
+      const k = seg(t, 0.3, 1.6);
+      ML.position.z = lerp(15, -50, k); fL.position.z = lerp(15, -50, k);
+      MR.position.x = lerp(260, MOT_POS.x, seg(t, 1.2, 2.6)); fR.position.x = MR.position.x - 15;
+      fade(L1, seg(t, 1.4, 1.8)); fade(L2, seg(t, 2.6, 3.0));
+    };
+  };
+
+  /* ------------------------------------------------------- load + loop */
+  const tmp = V();
+  let update = null, t = 0, playing = !reduced, holdEnd = 1.6;
+  let tween = null;
+  const playBtn = $('#play'), scrub = $('#scrub');
+  function setPlaying(p){ playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; }
+  setPlaying(playing);
+  function clearStage(){
+    stage.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach(m => { if (m && !m.userData.shared){ if (m.map) m.map.dispose(); m.dispose(); } });
+    });
+    while (stage.children.length) stage.remove(stage.children[0]);
+  }
+  function load(i, keepCam){
+    const s = STEPS[i];
+    clearStage();
+    update = SC[s.id] ? SC[s.id](stage) : null;
+    t = (reduced && !playing) ? s.dur : 0;
+    const p = V(...s.cam.p), tg = V(...s.cam.t);
+    setShadow(tg, s.size);
+    const d = p.distanceTo(tg);
+    scene.fog = new T.Fog(stageColor(), d * 2.6, d * 8);
+    renderer.domElement.setAttribute('aria-label', '3D illustration: ' + s.title);
+    if (!keepCam){
+      if (reduced){ camera.position.copy(p); controls.target.copy(tg); tween = null; }
+      else tween = {p0:camera.position.clone(), t0:controls.target.clone(), p1:p, t1:tg, start:performance.now(), dur:900};
+    }
+    if (update) update(t, performance.now() / 1000);
+  }
+  function stageColor(){ const c = getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#dce1e3'; return new T.Color(c); }
+  function applyTheme(){
+    const css = getComputedStyle(document.documentElement);
+    const sc = new T.Color(css.getPropertyValue('--stage').trim() || '#dce1e3');
+    renderer.setClearColor(sc, 1); if (scene.fog) scene.fog.color.copy(sc);
+    M.bench.color.set(css.getPropertyValue('--bench').trim() || '#8f9390');
+  }
+  applyTheme();
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch(e) {}
+  new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+  playBtn.addEventListener('click', () => { const s = STEPS[cur]; if (!playing && t >= s.dur) t = 0; setPlaying(!playing); });
+  $('#replay').addEventListener('click', () => { t = 0; setPlaying(true); });
+  scrub.addEventListener('input', () => { setPlaying(false); t = scrub.value / 1000 * STEPS[cur].dur; });
+  renderer.domElement.addEventListener('keydown', e => { if (e.key === ' '){ setPlaying(!playing); e.preventDefault(); } });
+
+  function resize(){
+    const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stageEl); resize();
+
+  function scaleSprites(){
+    const hpx = renderer.domElement.clientHeight || 1; const k = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / hpx;
+    const ui = stageEl.clientWidth < 600 ? 0.82 : 1;
+    stage.traverse(o => { if (o.isSprite && o.userData.px){ const d = camera.position.distanceTo(o.getWorldPosition(tmp)); const hh = o.userData.px * ui * d * k; o.scale.set(hh * o.userData.aspect, hh, 1); } });
+  }
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const s = STEPS[cur];
+    if (playing){ t += dt; if (t > s.dur + holdEnd) t = 0; }
+    const tt = Math.min(t, s.dur);
+    if (update) update(tt, now / 1000);
+    if (document.activeElement !== scrub) scrub.value = Math.round(tt / s.dur * 1000);
+    if (tween){ const k = ease(clamp((now - tween.start) / tween.dur)); camera.position.copy(tween.p0).lerp(tween.p1, k); controls.target.copy(tween.t0).lerp(tween.t1, k); if (k >= 1) tween = null; }
+    controls.update(); scaleSprites(); renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  const s0 = STEPS[cur]; camera.position.set(...s0.cam.p); controls.target.set(...s0.cam.t);
+  requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => load(cur, true));
+  return {load: i => load(i, false)};
+}
+})();
+</script>

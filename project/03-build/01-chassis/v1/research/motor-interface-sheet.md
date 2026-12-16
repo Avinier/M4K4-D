@@ -1,6 +1,6 @@
 # Drive gearmotor interface sheet (CH-014)
 
-**Status:** parked reference sheet; no motor is currently on hand and no measurement task is active. The chassis design may proceed using the clearly labeled CAD/supplier assumptions in this sheet and a replaceable motor interface. If the selected **6V230RPM** units become available, record actual values here rather than copying the CAD assumptions. The [axle stack proposal](axle-stack.md) identifies the fit-critical rows with ★.
+**Status (2026-12-16):** both 6V230RPM motors received 2026-11-01; [bench Lesson 4](../../../bench/README.md) is filling this sheet (motor L = #1, motor R = #2). *Earlier status:* parked reference sheet; no motor was on hand and no measurement task was active. The chassis design may proceed using the clearly labeled CAD/supplier assumptions in this sheet and a replaceable motor interface. If the selected **6V230RPM** units become available, record actual values here rather than copying the CAD assumptions. The [axle stack proposal](axle-stack.md) identifies the fit-critical rows with ★.
 
 Tools: digital caliper (0.01 mm), M3 screw or tap to check thread, small hex key or pin gauge to test hole depth, scale (0.1 g), phone photo of each face with a ruler in shot.
 
@@ -42,18 +42,19 @@ Take the **output faceplate** as Y = 0, with + toward the shaft tip. The **flat*
 | B3 | Can diameter | 24.4 | | | |
 | B4 | Faceplate to encoder board rear face | 61.0 | | | |
 | B5 | Faceplate to rear of mated plug / cable exit | ~65 | | | Include the plug in the mated state |
-| B6 | Connector position, pin count: angle from the flat datum, and radial reach | rearward, 6-pin (the 2026-11-25 vendor drawing numbers the pins 1–5: count them) | | | Photo. Also its angle from the face holes: it sets how the motor is clocked ([axle-stack.md §7](axle-stack.md#7-motor-assumptions-and-where-they-live), D-072) |
-| B7 | Lead length and wire gauge | — | | | |
+| B6 | Connector position, pin count: angle from the flat datum, and radial reach | rearward, 6-pin (the 2026-11-25 vendor drawing numbers the pins 1–5: count them) | 6-pin white header on the edge of the encoder board (marked `A370`), plug in from the rear; angle from the face holes not yet recorded (photos 2026-12-16) | | Photo. Also its angle from the face holes: it sets how the motor is clocked ([axle-stack.md §7](axle-stack.md#7-motor-assumptions-and-where-they-live), D-072) |
+| B7 | Lead length and wire gauge | — | Separate 6-wire cable with a white plug at the motor end; length and far end not yet recorded | | |
+| B9 | Header pin labels and cable colours | — | Board prints **+, −, VCC, GND, OUT1, OUT2**; red sits at OUT2 (builder; first reported as +, corrected the same day), so white motor +, blue motor −, green VCC, yellow GND, black OUT1 (A), red OUT2 (B) (2026-12-16; 05-harness §5) | | Not the common JGA25-370 order; red and black are encoder signals, not power. Check #2 the same way |
 | B8 | Mass with the supplied lead | 110 g | | | Scale reading |
 
 ## Performance (230RPM units only; bench test from [D-003](../../../decisions.md#d-003))
 
 | # | Test | 230RPM #1 | 230RPM #2 |
 |---|---|---|---|
-| P1 | No-load rpm and current at 6.0 V | | |
-| P2 | No-load rpm and current at 5.3 V | | |
-| P3 | Encoder counts per output revolution | | |
+| P1 | No-load rpm and current at 6.0 V | Current **0.14 A** both directions (motor L, 2026-12-16; motor R the same per builder). rpm not measured: encoder speed moved to robot bring-up | |
+| P2 | No-load rpm and current at 5.3 V | Current about **0.14 A** (motor L, 2026-12-16, "same result" per builder). rpm at bring-up | |
+| P3 | Encoder counts per output revolution | Moved to robot bring-up (breadboard contact too patchy on the bench). Nominal 11 × 4 × about 26 ≈ 1,144. Outputs are open-collector and switch on 3.3 V (bench Lesson 4 C2) | |
 | P4 | Speed at 0.063 N·m and 0.110 N·m | | |
-| P5 | Current-limited brief stall: current and torque | | |
+| P5 | Current-limited brief stall: current and torque | Not run. Winding 3.4 Ω (white–blue, 2026-12-16), so about 1.8 A at 6.0 V by Ohm's law, as D-003 estimated | |
 
 If physical-fit work later fills the ★ rows, update `MOTOR_*` in [`cad/body_chassis_model.py`](../cad/body_chassis_model.py) and log the change in the [build ledger](../../../decisions.md). This is a future verification record, not an active checklist item.
