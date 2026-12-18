@@ -1,0 +1,1213 @@
+<title>Chassis Build Phases</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: bench manual, same frame as Lessons 3 and 4. Where things stand, then a turnable 3D stage of the real chassis CAD beside the phase card, the phase index, the kit and the torques. */
+:root{
+  --bg:#eceeec; --panel:#f8f9f8; --panel-2:#e3e7ea; --ink:#141b22; --muted:#55606b; --line:#cfd6dc;
+  --accent:#1d5c9e; --accent-ink:#ffffff; --accent-soft:#dbe6f3;
+  --stage:#dce1e3; --hud:rgba(248,249,248,.88); --hud-ink:#141b22;
+  --warn:#9b3412; --warn-soft:#f6e2d8; --ok:#2b6a3d; --ok-soft:#dcebdf; --wait:#7a5a08; --wait-soft:#f3e8c6;
+  --plastic:#c3cad0; --plastic-edge:#87919a; --brass:#d2a646; --brass-edge:#7d5a17; --steel:#9aa3ab; --steel-edge:#56606a;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+    --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+    --stage:#192026; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+    --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324; --wait:#e8c66a; --wait-soft:#33291a;
+    --plastic:#48525c; --plastic-edge:#76828d; --brass:#cfa54c; --brass-edge:#f0d48a; --steel:#7f8890; --steel-edge:#c3cad0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+  --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+  --stage:#192026; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+  --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324; --wait:#e8c66a; --wait-soft:#33291a;
+  --plastic:#48525c; --plastic-edge:#76828d; --brass:#cfa54c; --brass-edge:#f0d48a; --steel:#7f8890; --steel-edge:#c3cad0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.page{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.08;max-width:22ch}
+.lede{color:var(--muted);max-width:72ch;margin:12px 0 0}
+.state{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.state li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.state b{font-weight:600;line-height:1.3}
+.state span{color:var(--muted);font-size:14px;line-height:1.45}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px;justify-self:start;white-space:nowrap}
+.pill.now{background:var(--ok-soft);color:var(--ok)}
+.pill.wait{background:var(--wait-soft);color:var(--wait)}
+.pill.later{background:var(--panel-2);color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.stage-col{display:grid;gap:10px;min-width:0}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/11;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+@media (max-width:600px){.stage{aspect-ratio:4/4.4} #hudHint,.hud-bottom .chip:not(.legend){display:none} .hud-bottom .legend{font-size:10.5px;gap:3px 8px;padding:4px 7px}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hud{position:absolute;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-top{top:10px;left:10px;right:10px;justify-content:space-between}
+.hud-btn{pointer-events:auto;cursor:pointer;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.hud-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ins tbody tr{cursor:pointer}
+.ins tbody tr:hover td,.ins tbody tr:focus-visible td{background:var(--accent-soft)}
+.ins tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ins td.go{color:var(--accent);font-family:var(--f-mono);font-size:12px;white-space:nowrap;text-align:right}
+.hud-bottom{bottom:10px;left:10px;right:10px;justify-content:space-between;align-items:flex-end}
+.chip{background:var(--hud);color:var(--hud-ink);font-family:var(--f-mono);font-size:12px;padding:5px 9px;border-radius:6px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.chip strong{font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ix:focus-visible,input:focus-visible,.stage canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#scrub{flex:1 1 140px;min-width:0;accent-color:var(--accent);height:32px}
+.toggle{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;cursor:pointer}
+.toggle input{width:16px;height:16px;accent-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;display:grid;gap:14px;min-width:0}
+.card-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card-part{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.card h2{font-size:1.55rem;font-weight:700;line-height:1.15}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;max-width:64ch}
+.card ol li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:1px}
+.block{display:grid;gap:6px;padding:12px 14px;border-radius:10px}
+.block h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.block ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.block li{position:relative;padding-left:22px}
+.need{background:var(--panel-2)}
+.need h3{color:var(--muted)}
+.need li::before{content:"";position:absolute;left:6px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.check{background:var(--ok-soft)}
+.check h3{color:var(--ok)}
+.check li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{background:var(--panel-2)}
+.note h3{color:var(--muted)}
+.warn{background:var(--warn-soft)}
+.warn h3{color:var(--warn)}
+.howto{background:var(--panel-2);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+.howto h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.howto p{margin:0;max-width:64ch}
+.how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.how-grid figure{margin:0;display:grid;gap:6px;align-content:start}
+.how-grid svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:8px}
+.how-grid figcaption{font-size:13.5px;line-height:1.4}
+.how-grid figcaption b{display:block;font-size:14px;margin-bottom:2px}
+.how-grid svg text{font:600 12px var(--f-mono);fill:var(--muted)}
+.howto ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.howto li{position:relative;padding-left:22px;font-size:14px}
+.howto li::before{content:"";position:absolute;left:6px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ins-wrap{overflow-x:auto}
+.ins{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.ins th,.ins td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ins th{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.ins td.n{font-family:var(--f-mono);font-weight:600;color:var(--accent);width:24px}
+.ins td.q{font-family:var(--f-mono);white-space:nowrap}
+.ins tfoot td{font-weight:600;border-bottom:0}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:1.35rem;font-weight:700}
+.section-head p{margin:0;color:var(--muted)}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:4px 10px;align-items:start;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ix:hover{border-color:var(--accent)}
+.ix[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.ix-n{font-family:var(--f-display);font-size:22px;font-weight:800;color:var(--accent);grid-row:span 3;line-height:1}
+.ix-t{font-weight:600;line-height:1.3}
+.ix-s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.ix .pill{grid-column:2}
+.ix-d{grid-row:1;grid-column:3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.ix.is-done .ix-d{background:var(--ok);border-color:var(--ok)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.kit h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.kit ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kit li::marker{color:var(--accent)}
+.kit .small{color:var(--muted);font-size:13px;margin:10px 0 0}
+.tq-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 2px;overflow-x:auto}
+.tq{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+.tq th,.tq td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+.tq th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.tq tr:last-child td{border-bottom:0}
+.tq td.v{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.tq-note{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:80ch}
+footer{color:var(--muted);font-size:13px;max-width:82ch;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Chassis build · phase by phase · 17 Dec 2026</p>
+    <h1>Building the chassis</h1>
+    <p class="lede">Seven phases, in order. The first five use parts you have now, apart from a few screws and the M4 inserts still to buy (listed below). Every part in the 3D view is the robot's own CAD at its real position; parts slide in from a short distance to show which way they go in. Drag to turn, scroll or pinch to zoom; the arrow keys move between phases. Click a label to zoom in on those holes or screws; they turn pink.</p>
+    <ul class="state" aria-label="Where things stand">
+      <li><span class="pill now">Can start now</span><b>Phases 1 to 5</b><span>Inserts, the frame, both motors aligned, nose and keel, both wheels. The prints, Loctite, the two aluminium caps and most screws and inserts are in hand. Still to buy for these phases: 3 M4×8 inserts (phase 1), 3 M2×6 pan heads (IMU pedestal in phase 2, wear shoe in phase 4) and 4 M3×30 socket heads (keel, phase 4). Everything else in them can be done now.</span></li>
+      <li><span class="pill wait">Waits for the stubs</span><b>Phase 6: axles and wheels on</b><span>The two axle stubs are turned. Umesh CNC is drilling and tapping their holes (agreed 15 Dec). Loctite 243 for the set screws is still to buy.</span></li>
+      <li><span class="pill later">Later</span><b>Phase 7: sensors, drivers, battery</b><span>Waits for the PCB order (nose sensor board, balance fuse cards), the nose springs, the GH housings, and two soldering jobs.</span></li>
+    </ul>
+  </header>
+
+  <section class="workspace" aria-label="Current phase">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <div class="hud hud-top"><span class="chip" id="hudStep">Phase</span><span class="chip" id="hudHint">Drag to turn · scroll to zoom · click a label</span><button type="button" class="chip hud-btn" id="fullView" hidden>&#8592; Full view</button></div>
+        <div class="hud hud-bottom"><span class="chip legend" id="legend"></span><span class="chip">Grid: 20 mm squares</span></div>
+        <div class="fallback" id="fallback" hidden><p>The 3D view needs WebGL, which this browser didn't start. The phase text works without it.</p></div>
+      </div>
+      <div class="transport" role="group" aria-label="Phase controls">
+        <button class="btn" id="prev" type="button" aria-label="Previous phase">&#8592; Prev</button>
+        <button class="btn primary" id="play" type="button">Pause</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position">
+        <button class="btn" id="replay" type="button">Replay</button>
+        <button class="btn" id="next" type="button" aria-label="Next phase">Next &#8594;</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="dimBox" checked> Grey out parts from earlier phases</label>
+    </div>
+
+    <article class="card" id="card" aria-live="polite">
+      <div class="card-head"><p class="card-part" id="cardPart">Phase</p><span class="pill" id="cardPill"></span></div>
+      <h2 id="cardTitle">Phase</h2>
+      <ol id="cardBody"></ol>
+      <div class="howto" id="howWrap" hidden></div>
+      <div class="ins-wrap" id="insWrap" hidden></div>
+      <div class="block need" id="cardNeedWrap"><h3>On the bench</h3><ul id="cardNeed"></ul></div>
+      <div class="block check" id="cardCheckWrap"><h3>Check</h3><ul id="cardCheck"></ul></div>
+      <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><ul id="cardWarn"></ul></div>
+      <div class="block note" id="cardNoteWrap"><h3>Note</h3><p id="cardNote" style="margin:0"></p></div>
+      <label class="done"><input type="checkbox" id="doneBox"> Mark this phase done</label>
+    </article>
+  </section>
+
+  <section aria-labelledby="ixHead">
+    <div class="section-head"><h2 id="ixHead">All phases</h2><p id="doneCount">0 of 7 done</p></div>
+    <div class="ix-grid" id="index"></div>
+  </section>
+
+  <section aria-labelledby="kitHead">
+    <div class="section-head"><h2 id="kitHead">On the bench</h2><p>Everything the seven phases use.</p></div>
+    <div class="kit-grid">
+      <div class="kit"><h3>Tools</h3><ul>
+        <li>Soldering iron, used only to heat the inserts (no solder): a pointed (conical) tip, or an insert tip (M3, M2.5) if you have one</li>
+        <li>Tweezers or fine pliers to place the inserts</li>
+        <li>Hex keys 1.5, 2 and 2.5 mm, straight and L-shaped</li>
+        <li>A spare 2 mm L-key to cut short for the nose pod</li>
+        <li>Small Phillips drivers for the M2 pan heads</li>
+        <li>Torque screwdriver covering 0.15 to 0.6 N·m, with 1.5, 2 and 2.5 mm hex bits</li>
+        <li>A 2.5 mm rod, a steel rule, a flat tile or glass, a file, the calliper</li>
+        <li>Phase 6: a bench vice or press with a tube that pushes only on a bearing's inner ring; the bench supply</li>
+      </ul></div>
+      <div class="kit"><h3>Glue</h3><ul>
+        <li><b>Loctite 222</b> (purple, in hand): motor face screws, wheel screws</li>
+        <li><b>Loctite 641</b> (yellow, in hand): bearings onto the stubs</li>
+        <li><b>Loctite 243</b> (to buy): the set screw into the aluminium stub</li>
+      </ul><p class="small">Check the 222 and 641 packs both came; the delivery was logged as "Loctite" without saying which.</p></div>
+      <div class="kit"><h3>Inserts and screws</h3><ul>
+        <li>Phase 1: 23 × M3×6 and 10 × M3×4 inserts, 4 × M2.5×4 inserts, 3 × M4×8 inserts (to buy)</li>
+        <li>Phase 2: 8 × M3×8 button, 2 × M2×6 pan (to buy), 1 zip tie; dry-fits use 6 × M3×6 and 2 × M3×8</li>
+        <li>Phase 3: 4 × M3×6 button, 8 × M3×16 button (used again in phase 6)</li>
+        <li>Phase 4: 5 × M3×8 button; to buy: 4 × M3×30 socket, 1 × M2×6 pan</li>
+        <li>Phase 5: 12 × M3×4 inserts, 12 × M3×8 button</li>
+        <li>Phase 6: 6 × M3×6 button; to buy: 2 × M3×3 cup-point grub, 2 × M3×10 button</li>
+      </ul><p class="small">In hand: 35 M3×4 inserts, 25 M3×6 inserts (15 slant-knurled, 10 of the other kind), 40 M3×8, 15 + 10 M3×6 button heads.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tqHead">
+    <div class="section-head"><h2 id="tqHead">Torques</h2><p>From the chassis assembly pages. Most of these screws clamp PETG, which creeps, so they're set low on purpose.</p></div>
+    <div class="tq-wrap">
+      <table class="tq">
+        <thead><tr><th scope="col">Joint</th><th scope="col">Screw</th><th scope="col">Torque</th><th scope="col">Phase</th></tr></thead>
+        <tbody>
+          <tr><td>Motor carrier to the frame rails</td><td>M3×8 button</td><td class="v">0.3 N·m</td><td>2</td></tr>
+          <tr><td>Battery hatch</td><td>M3×6 button</td><td class="v">0.2 N·m</td><td>2</td></tr>
+          <tr><td>Motor face screws</td><td>M3×6 button</td><td class="v">0.3 N·m</td><td>3</td></tr>
+          <tr><td>Bearing housing and cap</td><td>M3×16 button</td><td class="v">0.4 N·m</td><td>3, 6</td></tr>
+          <tr><td>Caster base to the pod</td><td>M3×8 button</td><td class="v">0.3 N·m</td><td>4</td></tr>
+          <tr><td>Pod to the front crossmember</td><td>M3×8 button</td><td class="v">0.2 N·m</td><td>4</td></tr>
+          <tr><td>Keel to the rear crossmember</td><td>M3×30 socket</td><td class="v">0.3 N·m</td><td>4</td></tr>
+          <tr><td>Set screw into the aluminium stub</td><td>M3×3 grub, filed to 2.5</td><td class="v">snug</td><td>6</td></tr>
+          <tr><td>Wheel to the stub flange</td><td>M3×6 button</td><td class="v">0.3 N·m</td><td>6</td></tr>
+          <tr><td>Hub cap</td><td>M3×10 button</td><td class="v">0.2 N·m</td><td>6</td></tr>
+          <tr><td>M2 screws into plastic (pedestal, shoe, lid, bezel)</td><td>M2 pan or countersunk</td><td class="v">snug</td><td>2, 4, 7</td></tr>
+          <tr><td>Driver boards</td><td>M2.5×6</td><td class="v">0.15 N·m</td><td>7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tq-note">"Snug" means stop as soon as the head seats. The set screw was 0.6 N·m when the stub was to be steel; in aluminium it has about four threads, so it goes in snug with Loctite 243.</p>
+  </section>
+
+  <footer>
+    <p>The 3D parts come from the robot's final v1 CAD with every droid edit applied, read on 16 Dec 2026. Prints are coloured like your Sunlu PETG Oak and the tyres like the lab's blue TPU. The alignment plug is drawn orange so it stands out; yours is the same PETG as the rest.</p>
+    <p>The stubs are drawn as designed; yours are turned in aluminium. The caps are drawn 1.2 mm thick; yours are 1.5 mm, inside the accepted 1.0–1.5 mm, and the CAD leaves 1.5 mm between the cap and the stub flange, so they still clear. The regulators on the tub plate aren't drawn: the mount for the yaw step-up is still to be designed. Phase 7's parts are drawn see-through in blue because they aren't fitted yet.</p>
+    <p>Steps, counts and torques come from the chassis assembly pages (frame, axle, wheels, nose and keel) and the decisions log. Where they differ from older notes, the newer decision wins: the aluminium stub's set screw (snug, Loctite 243) and the in-hand plain-machine M2 screws in place of thread-forming ones.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const DATA = __DATA__;
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ------------------------------------------------------------------ phases */
+const STATUS = {now:'Can start now', wait:'Waits for the stubs', later:'Waits for parts'};
+const PHASES = [
+ {id:'phase-1', status:'now', title:'Clean up and fit the inserts', dur:16, howto:true,
+  summary:'40 brass inserts into the loose prints, all flush. Practise on the scrap module first.',
+  body:[
+   'Clean the prints: supports and brim off. Push a 2.5 mm rod through the nose cable tunnel under the front crossmember. Clear the lump out of the keel’s sensor window.',
+   'Practise first on the scrapped old front module: two or three spare M3×4 inserts and one of the 10 non-slant M3×6, done as in the four pictures below. When each has cooled, drive a screw in: the insert must not spin.',
+   'Fit the inserts, each flush, while the parts are still loose. Each label in the 3D view says which insert goes there and how many; its number matches the table. Click a label, or a row of the table, to zoom in: those holes turn pink. Use the 15 slant-knurled M3×6 first.',
+   'Scrape each motor carrier’s outer plate face flat after its four inserts: the bearing housing sits on that face.'],
+  inserts:[
+   [1,'Motor carrier plates, outer face','M3×4','4 + 4'],
+   [2,'Rail end faces, front and rear modules, along the rail','M3×6','4 + 4'],
+   [3,'Driver posts, front module, from above','M2.5×4','4'],
+   [4,'Regulator-plate holes, from above: rear pair in the deck strip, front pair in the front crossmember','M3×4, M3×6','2 + 2'],
+   [5,'Body-bolt holes in the deck, from above: two in the rear module, one in the front','M4×8','3'],
+   [6,'Front crossmember face, from the front (nose pod)','M3×6','2'],
+   [7,'Battery tub bosses, from below','M3×6','4'],
+   [8,'Rear crossmember, from below (keel)','M3×6','4'],
+   [9,'Caster pod seat, from below, on a flat plate','M3×6','3']],
+  insTotal:'23 × M3×6, 10 × M3×4, 4 × M2.5×4, 3 × M4×8',
+  need:['Soldering iron with a pointed tip (no solder)','Tweezers, the steel rule, the scrap front module, a flat tile','2.5 mm rod, a scraper or craft knife, a file','Inserts as in the table'],
+  check:['Every insert flush and square; none spins when a screw goes in.','Both carrier plate faces flat.'],
+  warn:['Stop at flush. The pod seat holes go right through and the insert fills the whole 6 mm, so pressing past flush pushes it out the other side.'],
+  note:'Row 5, the M4×8 inserts for the body bolts, aren’t bought yet: the 20 Nov OnlyScrews cart they were on was never ordered. Buy them about 5.9 mm across, since the holes are 5.5 mm. Until then skip row 5: they press in later from the deck top without taking anything apart. The pin hole in the rear deck takes one of the 4 mm steel pins (in hand) that line the body up; no drill is needed. When the body goes on, push a pin in from the deck top, and if the small lip at the top stops it, shave the lip with a craft knife. The 12 rim inserts are in phase 5.'},
+ {id:'phase-2', status:'now', title:'Join the frame', dur:13,
+  summary:'IMU pedestal on, the two carriers bridge the modules, deck check, fuse shelf.',
+  body:[
+   'IMU pedestal: thread a zip tie through the groove under its base first. Then fix it to the front deck with two M2×6 pan heads, snug. These screws are still to buy; do the rest of this phase meanwhile. The IMU board goes on later.',
+   'Carriers: seat each carrier’s cheeks on the front and rear rail ends, keys in their pockets. Drive four M3×8 per carrier from inside the motor bay with the L-key, short leg in the screw and long leg up through the bay: 0.3 N·m.',
+   'Lay the steel rule across both decks at each side and along the centre. No gap over 0.2 mm.',
+   'Fuse shelf: drop its socket over the key on top of the fuse column. Sit your BF-013A holder on it to see whether it fits; the holder the design was drawn for isn’t sold in India.',
+   'Dry-fit the battery hatch (four M3×6 from below, 0.2 N·m) and the regulator plate (two M3×6 at the rear edge, two M3×8 at the front, from above, snug). Then take both off: the pack and the regulators go on them later. These two aren’t animated.'],
+  need:['8 × M3×8 button, 1 zip tie; 2 × M2×6 pan heads (to buy)','2 mm L-key, torque screwdriver, steel rule','BF-013A fuse holder','For the dry-fits: 6 × M3×6, 2 × M3×8'],
+  check:['The keys seat by hand, without force.','Deck gap 0.2 mm or less; no cracks at the rail ends.'],
+  warn:['Do the carrier screws now, before the motors: a motor in the bay covers every one of them.'],
+  note:'The frame is two printed modules, and the only thing joining them is the pair of motor carriers.'},
+ {id:'phase-3', status:'now', title:'Fit and align the motors', dur:14,
+  summary:'Motor in, centred by the printed plug inside the housing, face screws tightened, housing off again.',
+  body:[
+   'Check the two aluminium caps first. Lay one on a bearing: it should rest on the outer ring while the inner ring still turns freely. Both lie flat on glass, bores deburred. A magnet must not stick to either: aluminium isn’t magnetic. Ask the shop why one cap is darker and what the red-ringed hole means.',
+   'Drop the motor into its bay and slide it outboard until its round front boss sits in the plate hole. Start the two M3×6 face screws with a drop of Loctite 222, finger-tight only.',
+   'Push the alignment plug into the housing’s bearing seat, small nose toward the plate. It must slide in with no rock. Put the cap over it so the plug can’t fall out.',
+   'Offer the housing to the plate. The plug’s bore slides onto the motor shaft and pulls the motor onto the housing’s axis. Drive the four M3×16, snug.',
+   'Put a straight 2 mm key through each cap key hole, housing slot and plug notch onto a face screw, and tighten both to 0.3 N·m.',
+   'Take the four M3×16 out, slide the housing off and push the plug out. Keep the plug: refitting a motor needs it. Then do the other side.'],
+  need:['The 16.3 housings and 16.26 plugs from the 2 Dec bed, both caps','4 × M3×6 button, 8 × M3×16 button, Loctite 222','Straight 2 mm key, torque screwdriver'],
+  check:['The plug went in with no rock you can feel.','Both face screws at 0.3 N·m before the housing came off.'],
+  warn:['Don’t tighten the face screws before the housing and plug are on. The plug is what centres the motor.'],
+  note:'Once the bearings and stub are in, the face screws can’t be reached. So the motor is lined up now, with the printed plug standing in for the bearings. The housing is drawn see-through so you can see the plug.'},
+ {id:'phase-4', status:'now', title:'Nose pod and rear keel', dur:14,
+  summary:'Caster onto the pod, pod onto the front crossmember; keel and wear shoe under the rear.',
+  body:[
+   'Caster: put its base plate on the pod seat from below, with the ball housing and ball off. Three M3×8, 0.3 N·m. Then snap the housing, rollers and ball back on.',
+   'Cut a spare 2 mm L-key short: 8 mm from the screw-head face to the bend. Hold the pod against the front crossmember and drive its two M3×8 with that key, short leg in the head and long leg up through the pocket, swinging it inward across the pocket. 0.2 N·m.',
+   'Keel: hold it up against the rear crossmember and drive four M3×30 socket heads from below with the 2.5 mm key, in diagonal order, 0.3 N·m. These screws are still to buy.',
+   'Wear shoe: slide it in from the front to the end of its groove. One M2×6 pan head from the left side, snug (also still to buy).',
+   'Leave the IR sensor, lid, touch cap, floor sensor, bezel and shims for phase 7.'],
+  need:['The caster','5 × M3×8 button','To buy: 4 × M3×30 socket head, 1 × M2×6 pan head','2 and 2.5 mm keys, the shortened L-key'],
+  check:['The ball rolls freely.','Pod and keel sit flat on their faces; the shoe is at its stop.'],
+  warn:['A straight key hits the lid boss on the pod: don’t cut the boss.','Don’t use the keel screws to pull a warped face flat.'],
+  note:'The nose and keel sensors fit later without taking these parts off again.'},
+ {id:'phase-5', status:'now', title:'Wheels on the bench', dur:11,
+  summary:'Rim inserts, tyres with the V forward, clamp rings. Both wheels then wait for the stubs.',
+  body:[
+   'If a tyre is still on from the lab fit test, take it off. Stand the rim lip-down on the flat plate and melt six M3×4 inserts into the ring-seat face, vertical, until flush. Scrape off raised plastic: the ring must sit flat.',
+   'Hold the rim the way it sits on its side of the robot: hub cap outward, nose forward. Look at the chevrons at the top of the tyre: the V’s point must face forward. If it doesn’t, turn the tyre over.',
+   'Line up the 12 tyre slots with the 12 rim ribs and push the tyre on from the outer end until it stops on the lip. A firm push, no tools.',
+   'Clamp ring, flat face to the tyre, holes lined up. Six M3×8 in a star pattern, a little at a time, until the ring sits on the rim all round. Then stop.',
+   'Do the second wheel the same way. The 3D view shows the left one.'],
+  need:['12 × M3×4 inserts, 12 × M3×8 button','Iron, flat plate, 2 mm key'],
+  check:['No gap between the clamp ring and the rim anywhere round.','The tyre sits on the lip all round.'],
+  warn:['The insert holes leave only 0.8 mm of PETG under the tyre seat. Press slowly and let the plastic flow.','More torque on the ring screws only strips the inserts.'],
+  note:'Don’t mark a tyre face “outer”: the same face goes outward on one wheel and inward on the other.'},
+ {id:'phase-6', status:'wait', title:'Axles in, wheels on', dur:16,
+  summary:'Bearings onto the aluminium stubs, cartridge into the housing, housing settles on the shaft, wheel and hub cap on.',
+  body:[
+   'Buy the M3×3 cup-point grub screws and two M3×10 button heads for the hub caps; neither is in hand. Then, before the stubs come, file two grubs down to 2.5 mm at the hex end. When the stubs arrive, try a bearing on each seat and each stub’s bore on its motor shaft.',
+   'Loctite 641 on a stub’s bearing seats. Press both bearings on from the shaft end, pushing on the inner ring only, until the second meets the shoulder. Let it cure as the pack says; full strength usually takes 24 h.',
+   'Push this cartridge into the housing seat from the outside until the first outer ring meets the shoulder, and put the cap over the outer rings. Turn the stub’s set-screw hole to face up, then pulse the motor from the bench supply until the shaft’s flat faces up too. The shaft is too stiff to turn by hand.',
+   'Slide the stub onto the shaft and seat the housing on the plate. Start the four M3×16 finger-tight only, so the housing can still shift. Set screw through the housing slot onto the flat, Loctite 243, snug. Paint a thin line across the screw and stub to show any slip.',
+   'Turn the stub a few turns by its flange, or run the motor a few seconds at about 3 V, then stop. Tighten the housing screws diagonally in two passes, snug then 0.4 N·m, turning the stub between passes.',
+   'Wheel: rim bore onto the spigot until the web sits flat on the flange, three M3×6 with Loctite 222, 0.3 N·m. Hub cap over its two pegs, M3×10 into the stub’s centre, 0.2 N·m, holding the tyre while you tighten.'],
+  need:['Both stubs, 4 bearings','8 × M3×16 (from phase 3), 6 × M3×6 button','To buy: M3×3 cup-point grubs, 2 × M3×10 button','Loctite 641, 243 and 222','Vice or press with a tube on the inner ring; the bench supply'],
+  check:['The stub turns as freely after the last pass as before it, and there’s no end play you can feel.','The wheel spins with no wobble at the tyre edge.','At 6.0 V with no load the motor draws 0.19 A or less: 0.14 A on its own in Lesson 4, plus the 0.05 A allowed.'],
+  warn:['Never tighten the housing screws while the motor runs: the key sits 0.35 mm from the flange. If the stub got stiffer, loosen all four and settle it again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
+  note:'After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
+ {id:'phase-7', status:'later', title:'Then: sensors, drivers and battery', dur:12,
+  summary:'What finishes the chassis after the mechanics, and what each part waits for.',
+  body:[
+   'Driver boards, in hand: the soldering lesson comes first. On each board, join its two channels and fit the protection diode and capacitors. Then each board goes on its two posts with M2.5×6 screws, 0.15 N·m.',
+   'IMU board, in hand: check it on the ESP32 first (its supply, pull-ups and ID). Then it sits on the pedestal on foam tape, held by the tie.',
+   'Nose: IR sensor on the pod floor, Hall sensor board, lid, two return springs, the magnet and the touch cap. Waits for the Hall board (PCB order not placed) and the springs (ordered from MISUMI on 9 Dec).',
+   'Floor sensor: solder the TCRT5000 to its lead, then into the bezel with two 1.2 mm shims and one M2×10 from below, snug. Waits for that soldering, the GH housings from Mouser and the M2×10 screw (to buy; so is the nose lid’s M2×8 countersunk).',
+   'Battery: two cells and the protection board, held down by two hook-and-loop straps through the hatch slots, with foam pads on the tub’s end walls. The straps and the foam sheet are in hand. Waits for the balance fuse cards (PCB order) and a way to join the cells.',
+   'The controller board, power switch and 5 V regulators live in the body. So the first drive runs on a bench tether: the bench supply feeds the drivers and the ESP32 runs on USB.'],
+  need:['Soldering kit','Parts as each line says'],
+  check:['None of this needs the mechanics in phases 1 to 6 taken apart.'],
+  note:'The parts drawn in blue aren’t fitted yet. The regulators on the tub plate aren’t drawn at all, because the yaw step-up’s mount is still to be designed. The ballast bar isn’t drawn either: it waits until the whole robot is built and tip-tested (decided 25 Nov), and its deck holes stay empty until then.'}
+];
+
+/* --------------------------------------------------------------- page UI */
+let cur = 0;
+let doneSet = new Set();
+try { const raw = localStorage.getItem('chassis-phases-done'); if (raw) doneSet = new Set(JSON.parse(raw)); } catch(e) {}
+function saveDone(){ try { localStorage.setItem('chassis-phases-done', JSON.stringify([...doneSet])); } catch(e) {} }
+
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function fillList(ul, wrap, items){ ul.innerHTML = ''; if (items && items.length){ wrap.hidden = false; items.forEach(t => ul.appendChild(el('li', null, t))); } else wrap.hidden = true; }
+
+function renderIndex(){
+  const grid = $('#index'); grid.innerHTML = '';
+  PHASES.forEach((p, i) => {
+    const b = el('button', 'ix' + (doneSet.has(p.id) ? ' is-done' : '')); b.type = 'button';
+    if (i === cur) b.setAttribute('aria-current', 'step');
+    b.append(el('span', 'ix-n', String(i + 1)), el('span', 'ix-t', p.title));
+    const d = el('span', 'ix-d'); d.setAttribute('aria-hidden', 'true'); b.appendChild(d);
+    b.append(el('span', 'ix-s', p.summary), el('span', 'pill ' + p.status, STATUS[p.status]));
+    b.setAttribute('aria-label', 'Phase ' + (i + 1) + ', ' + p.title + ', ' + STATUS[p.status] + (doneSet.has(p.id) ? ', done' : ''));
+    b.addEventListener('click', () => { go(i); $('#stage').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'}); });
+    grid.appendChild(b);
+  });
+  $('#doneCount').textContent = doneSet.size + ' of ' + PHASES.length + ' done';
+}
+
+/* ------------------------------------------- how to fit one insert (phase 1) */
+/* Cross-sections to scale, 10 units per mm: M3 insert OD 4.4 x 6 long in a Ø4.0 hole. */
+(function buildHowTo(){
+  const plastic = '<path d="M8 110 H60 V178 H100 V110 H152 V186 H8 Z" fill="var(--plastic)" stroke="var(--plastic-edge)" stroke-width="1.2" stroke-linejoin="round"/>';
+  const axis = '<path d="M80 12 V184" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" opacity=".6"/>';
+  function insert(y0){
+    let d = 'M67 ' + y0 + ' L60 ' + y0;                       // knurled outside, x 58-61
+    for (let i = 0; i < 10; i++) d += ' L58 ' + (y0 + 6 * i + 3) + ' L61 ' + (y0 + 6 * i + 6);
+    d += ' L60 ' + (y0 + 60) + ' L67 ' + (y0 + 60);
+    for (let i = 11; i >= 1; i--) d += ' L' + (i % 2 ? 68 : 66.5) + ' ' + (y0 + 5 * i);   // thread inside
+    d += ' Z';
+    return '<g fill="var(--brass)" stroke="var(--brass-edge)" stroke-width="1" stroke-linejoin="round"><path d="' + d + '"/><path transform="matrix(-1 0 0 1 160 0)" d="' + d + '"/></g>';
+  }
+  function iron(y0){                                          // cone touches the thread at the insert's top
+    const pt = y0 + 42, b = pt - 56;
+    return '<g stroke="var(--steel-edge)" stroke-width="1.2" stroke-linejoin="round"><path fill="var(--steel)" d="M60 -2 H100 V' + (b - 22) + ' H96 V' + b + ' L80 ' + pt + ' L64 ' + b + ' V' + (b - 22) + ' H60 Z"/></g>' +
+      '<path d="M74.3 ' + (pt - 20) + ' L85.7 ' + (pt - 20) + ' L80 ' + pt + ' Z" fill="var(--warn)" opacity=".6"/>';
+  }
+  function arrow(x, y1, y2){
+    return '<g stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M' + x + ' ' + y1 + ' V' + y2 + '"/><path d="M' + (x - 5) + ' ' + (y2 - 7) + ' L' + x + ' ' + y2 + ' L' + (x + 5) + ' ' + (y2 - 7) + '"/></g>';
+  }
+  const wave = x => '<path d="M' + x + ' 60 q-4 5 0 10 q4 5 0 10 q-4 5 0 10 q4 5 0 10" stroke="var(--warn)" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  const label = (x, y, s, a) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'start') + '">' + s + '</text>';
+  const melt = '<g fill="var(--warn)" opacity=".5"><rect x="53" y="110" width="7" height="32"/><rect x="100" y="110" width="7" height="32"/>' +
+    '<path d="M50 110 Q54 103 58 104 V110 Z"/><path d="M110 110 Q106 103 102 104 V110 Z"/></g>';
+  const svg = body => '<svg viewBox="0 0 160 190" aria-hidden="true">' + body + '</svg>';
+  const HOW = [
+    ['1 · Sit it on the hole', 'It is a little wider than the hole, so it sits on top. Place it straight with tweezers. If one end is smooth or narrower, that end goes down.',
+      svg(axis + plastic + insert(50))],
+    ['2 · Heat it', 'Iron at 240 °C. Put the tip into the insert’s threaded hole, touching only the brass, never the plastic. Wait 3–5 seconds.',
+      svg(axis + plastic + insert(50) + iron(50) + wave(44) + wave(116) + label(106, 24, '3–5 s'))],
+    ['3 · Let it sink', 'Press very lightly, straight down. The plastic melts around it and it slides in; don’t force it. Stop just before it is flush.',
+      svg(axis + plastic + melt + insert(80) + iron(80) + arrow(136, 20, 54) + label(136, 72, 'light', 'middle'))],
+    ['4 · Flatten and cool', 'Lift the iron straight up. While the plastic is still soft, press the insert flush with something flat and metal, like the steel rule. Leave it 30 seconds.',
+      svg(plastic + insert(110) + '<rect x="26" y="98" width="108" height="12" rx="1.5" fill="var(--steel)" stroke="var(--steel-edge)" stroke-width="1.2"/>' + arrow(80, 46, 90) + label(90, 62, 'flush'))]];
+  const w = $('#howWrap');
+  w.innerHTML = '<h3>How to fit one insert</h3>' +
+    '<p>A heat-set insert is a small brass nut with ridges on the outside. Heated, it melts its way into the plastic hole; the plastic cools round the ridges and grips them, so a screw can go in and out many times without wearing the print. <b>No solder is used: the soldering iron is only the heater.</b> The pictures are cut through the middle so you can see inside the hole.</p>' +
+    '<div class="how-grid">' + HOW.map(([h, c, s]) => '<figure>' + s + '<figcaption><b>' + h + '</b>' + c + '</figcaption></figure>').join('') + '</div>' +
+    '<ul>' +
+    '<li>Sinks in under 2 seconds with plastic welling up: turn the iron down to 220 °C. Hardly moves after 10 seconds: turn it up to 260 °C.</li>' +
+    '<li>Where the table says “from below”, turn the part over so the hole faces up. Always press straight down.</li>' +
+    '<li>Crooked? Put the iron back in for a few seconds, straighten it while the plastic is soft, then flatten it again.</li>' +
+    '<li>Wipe the melted plastic off the tip on the brass wool while it is hot. Trim any raised ring of plastic round the insert with a craft knife.</li>' +
+    '<li>The brass stays too hot to touch for about a minute.</li>' +
+    '</ul>';
+})();
+
+function renderCard(){
+  const p = PHASES[cur];
+  $('#cardPart').textContent = 'Phase ' + (cur + 1) + ' of ' + PHASES.length;
+  const pill = $('#cardPill'); pill.className = 'pill ' + p.status; pill.textContent = STATUS[p.status];
+  $('#cardTitle').textContent = p.title;
+  const ol = $('#cardBody'); ol.innerHTML = '';
+  p.body.forEach(t => { const li = el('li'); li.appendChild(el('span', null, t)); ol.appendChild(li); });
+  $('#howWrap').hidden = !p.howto;
+  const iw = $('#insWrap'); iw.innerHTML = '';
+  if (p.inserts){
+    iw.hidden = false;
+    const tb = el('table', 'ins');
+    const th = el('thead'); const hr = el('tr'); ['#','Where','Insert','Qty', gl ? '3D' : ''].forEach(h => { const c = el('th', null, h); c.scope = 'col'; hr.appendChild(c); }); th.appendChild(hr); tb.appendChild(th);
+    const body = el('tbody');
+    p.inserts.forEach(([n, w, s, q]) => {
+      const r = el('tr'); r.append(el('td', 'n', String(n)), el('td', null, w), el('td', 'q', s), el('td', 'q', q), el('td', 'go', gl ? 'Show ›' : ''));
+      if (gl){
+        r.tabIndex = 0; r.setAttribute('role', 'button'); r.setAttribute('aria-label', 'Show row ' + n + ' in the 3D view: ' + w);
+        const show = () => { gl.focusNum(n); $('#stage').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'nearest'}); };
+        r.addEventListener('click', show);
+        r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ show(); e.preventDefault(); } });
+      }
+      body.appendChild(r);
+    });
+    tb.appendChild(body);
+    const tf = el('tfoot'); const fr = el('tr'); const fc = el('td', null, 'In all: ' + p.insTotal); fc.colSpan = 5; fr.appendChild(fc); tf.appendChild(fr); tb.appendChild(tf);
+    iw.appendChild(tb);
+  } else iw.hidden = true;
+  fillList($('#cardNeed'), $('#cardNeedWrap'), p.need);
+  fillList($('#cardCheck'), $('#cardCheckWrap'), p.check);
+  fillList($('#cardWarn'), $('#cardWarnWrap'), p.warn);
+  $('#cardNoteWrap').hidden = !p.note; $('#cardNote').textContent = p.note || '';
+  $('#doneBox').checked = doneSet.has(p.id);
+  const hs = $('#hudStep'); hs.innerHTML = ''; const st = el('strong', null, 'Phase ' + (cur + 1)); hs.append(st, document.createTextNode(' of ' + PHASES.length + ' · ' + p.title));
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === PHASES.length - 1;
+  renderLegend();
+}
+function renderLegend(){
+  const lg = $('#legend'); lg.innerHTML = '';
+  const items = [['#c9a227','Brass insert'],['#9aa1a8','Screw'],['#ffd36b','Yellow text: what to use']];
+  if (cur === 2) items.push(['#e07b2a','Alignment plug']);
+  if (cur === 6) items.push(['#4f8fd6','Not fitted yet']);
+  if ($('#dimBox').checked && cur > 0) items.push(['#8e9499','Earlier phase']);
+  items.forEach(([c, t]) => { const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); lg.appendChild(s); });
+}
+$('#doneBox').addEventListener('change', e => { const id = PHASES[cur].id; if (e.target.checked) doneSet.add(id); else doneSet.delete(id); saveDone(); renderIndex(); });
+
+const hashIdx = () => { const h = (location.hash || '').slice(1).toLowerCase(); return PHASES.findIndex(p => p.id === h); };
+if (hashIdx() >= 0) cur = hashIdx();
+
+const stageEl = $('#stage');
+let gl = null;
+try { if (window.THREE && THREE.OrbitControls && typeof DATA !== 'undefined') gl = initGL(); } catch(err) { gl = null; if (window.console) console.error(err); }
+if (gl && /[?&]debug\b/.test(location.search)) window.__chassis = gl;
+if (!gl) { $('#fallback').hidden = false; $('#hudHint').hidden = true; ['#play','#replay','#scrub'].forEach(s => { $(s).disabled = true; }); }
+
+function go(i){
+  cur = Math.max(0, Math.min(PHASES.length - 1, i));
+  renderCard(); renderIndex();
+  try { history.replaceState(null, '', '#' + PHASES[cur].id); } catch(e) {}
+  if (gl) gl.load(cur);
+}
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+$('#dimBox').addEventListener('change', () => { renderLegend(); if (gl) gl.refresh(); });
+window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+});
+renderCard(); renderIndex();
+if (gl) gl.load(cur);
+
+/* ================================================================ WebGL */
+function initGL(){
+  const T = THREE;
+  const V = (x=0, y=0, z=0) => new T.Vector3(x, y, z);
+  const C = (x, y, z) => new T.Vector3(x, z, -y);          // CAD mm (X fwd, Y left, Z up) -> three
+  const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+  const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+  const seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const Z3 = [0, 0, 0];
+
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('tabindex', '0');
+  stageEl.prepend(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1.45, 2, 6000);
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = true;
+  controls.minDistance = 60; controls.maxDistance = 1400;
+  let camFree = false;
+  controls.addEventListener('start', () => { camFree = true; tween = null; });
+
+  (function(){
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    const g = new T.SphereGeometry(50, 32, 16);
+    const cols = []; const pos = g.attributes.position;
+    const top = new T.Color('#d4d9dc'), mid = new T.Color('#646b70'), bot = new T.Color('#1b1f22');
+    for (let i = 0; i < pos.count; i++){ const y = pos.getY(i) / 50; const c = y > 0 ? mid.clone().lerp(top, y) : mid.clone().lerp(bot, -y); cols.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    es.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors:true, side:T.BackSide})));
+    const panel = (w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:0xffffff, side:T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(46, 16, 12, 40, 14); panel(22, 30, -42, 14, -10); panel(16, 16, 30, 10, -36);
+    scene.environment = pm.fromScene(es, 0.03).texture;
+    pm.dispose();
+  })();
+  scene.add(new T.HemisphereLight(0xf3f6f8, 0x2a2f32, 0.42));
+  const sun = new T.DirectionalLight(0xffffff, 1.15); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.position.copy(C(160, 120, 420)); sun.target.position.copy(C(30, 0, 40));
+  const sc = sun.shadow.camera; sc.left = -260; sc.right = 260; sc.top = 260; sc.bottom = -260; sc.near = 50; sc.far = 1200; sc.updateProjectionMatrix();
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.4;
+  scene.add(sun); scene.add(sun.target);
+  const fill = new T.DirectionalLight(0xffffff, 0.35); fill.position.copy(C(-200, -150, -120)); scene.add(fill);
+
+  /* ground: shadow catcher + 20 mm grid at Z 0 */
+  const ground = new T.Mesh(new T.PlaneGeometry(1600, 1600), new T.ShadowMaterial({opacity:0.16}));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const grid = new T.GridHelper(800, 40, 0x7d868e, 0x7d868e); grid.material.transparent = true; grid.material.opacity = 0.22; grid.material.depthWrite = false; scene.add(grid);
+  const fwd = new T.ArrowHelper(new T.Vector3(1, 0, 0), C(40, -135, 0.5), 80, 0x5b6670, 12, 8); scene.add(fwd);
+
+  /* ------------------------------------------------------------ parts */
+  const COLOR = {
+    oak:'#c39563', oak2:'#b68757', oak3:'#cba274', tyre:'#2f5fa8', brass:'#c9a227', steel:'#9aa1a8', alu:'#c9cdd1', bearing:'#b8bdc2',
+    motor:'#a2a8ad', enc:'#215a8e', conn:'#ece6d6', caster:'#2c2e31', ball:'#e6e3da', plug:'#e07b2a', fuse:'#d9822b', ghost:'#4f8fd6'
+  };
+  const colorOf = k => {
+    if (k.startsWith('ins_')) return COLOR.brass;
+    if (k.startsWith('scr_')) return COLOR.steel;
+    switch (k){
+      case 'front': case 'rear': case 'keel': case 'rim': return COLOR.oak;
+      case 'carrier': case 'ring': case 'shoe': case 'hubcap': case 'lid': return COLOR.oak2;
+      case 'housing': case 'podseat': case 'imuped': case 'fuseshelf': case 'hatch': case 'tubplate': case 'bezel': case 'shim': case 'nosecap': return COLOR.oak3;
+      case 'tyre': return COLOR.tyre;
+      case 'cap': case 'stub': return COLOR.alu;
+      case 'bearing': return COLOR.bearing;
+      case 'motor': case 'shaft': return COLOR.motor;
+      case 'motorenc': return COLOR.enc;
+      case 'motorconn': return COLOR.conn;
+      case 'casterbase': case 'casterhousing': return COLOR.caster;
+      case 'casterball': return COLOR.ball;
+      case 'plug': return COLOR.plug;
+      case 'imutie': return '#e9e6dc';
+      default: return '#8a9096';
+    }
+  };
+  const METAL = new Set(['cap','stub','bearing','motor','shaft']);
+  const EDGED = new Set(['front','rear','carrier','housing','podseat','keel','rim','ring','hubcap','tyre','shoe','imuped','fuseshelf','cap','stub','plug','casterbase','casterhousing','motor']);
+  const GHOST = new Set(['strap','foam','driver','scr_driver','imuboard','gp2y','lid','scr_lid','nosecap','spring','magnet','hall','bezel','shim','tcrt','scr_bezel','cell','bms','hatch','scr_hatch','tubplate','scr_tub']);
+  const MUTED = new T.Color('#8e9499');
+
+  function b64(s, Type){ const bin = atob(s); const u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Type(u.buffer); }
+  const sideOf = n => /(^|_)(L|LEFT)(_|$)/.test(n) ? 1 : (/(^|_)(R|RIGHT)(_|$)/.test(n) ? -1 : 0);
+  const root = new T.Group(); scene.add(root);
+  const parts = [];
+  for (const p of DATA.parts){
+    const q = b64(p.p, Int16Array);
+    const pos = new Float32Array(q.length);
+    for (let k = 0; k < q.length; k += 3){ pos[k] = q[k] / 100; pos[k + 1] = q[k + 2] / 100; pos[k + 2] = -q[k + 1] / 100; }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    geo.setIndex(new T.BufferAttribute(p.i32 ? b64(p.i, Uint32Array) : b64(p.i, Uint16Array), 1));
+    geo.computeVertexNormals();
+    const base = new T.Color(colorOf(p.k));
+    const metal = METAL.has(p.k) || p.k.startsWith('scr_') || p.k.startsWith('ins_');
+    const mat = new T.MeshStandardMaterial({color:base.clone(), roughness: metal ? 0.34 : 0.66, metalness: metal ? 0.85 : 0.02, envMapIntensity: metal ? 0.9 : 0.35, side:T.DoubleSide, emissive:new T.Color('#ffb020'), emissiveIntensity:0});
+    const mesh = new T.Mesh(geo, mat); mesh.castShadow = true; mesh.receiveShadow = true;
+    const grp = new T.Group(); grp.add(mesh);
+    let edges = null;
+    if (EDGED.has(p.k)){
+      edges = new T.LineSegments(new T.EdgesGeometry(geo, 28), new T.LineBasicMaterial({color:0x2a2420, transparent:true, opacity:0.28, depthWrite:false}));
+      grp.add(edges);
+    }
+    root.add(grp);
+    geo.computeBoundingBox();
+    parts.push({k:p.k, n:p.n, s:sideOf(p.n), cx:(geo.boundingBox.min.x + geo.boundingBox.max.x) / 2, grp, mesh, mat, edges, base, metal,
+      front:/_FRONT_/.test(p.n), rear:/_REAR_/.test(p.n)});
+  }
+  const ghostMat = new T.MeshStandardMaterial({color:COLOR.ghost, transparent:true, opacity:0.5, depthWrite:false, depthTest:false, roughness:0.5, metalness:0, side:T.DoubleSide});
+  const fuseMat = new T.MeshStandardMaterial({color:COLOR.fuse, transparent:true, opacity:0.35, depthWrite:false, roughness:0.6, side:T.DoubleSide});
+  const seeMat = {};
+
+  /* ---------------------------------------------------- choreography */
+  // Every offset is in CAD mm and is added to the part's real position. t runs 0..1 over a phase.
+  const EF = [30, 0, 0], ER = [-30, 0, 0];
+  const EC = s => [0, 30 * s, 0];
+  const POD1 = [60, 0, 0], POD4 = [40, 0, 0];
+  const WB = s => [0, 75 * s, 0], WIN = s => [0, 70 * s, 0];
+  const KH = s => [0, 40 * s, 0], KS = s => [0, 80 * s, 0];
+  const arrive = (t, a, b, from) => mul3(from, 1 - seg(t, a, b));
+  const bump = (t, a, b) => { const k = clamp((t - a) / Math.max(0.001, b - a + 0.12)); return k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k); };
+
+  function hostOff(host, s, ph, t){
+    switch (host){
+      case 'front': return ph === 0 ? EF : ph === 1 ? lerp3(EF, Z3, seg(t, .04, .20)) : Z3;
+      case 'rear': return ph === 0 ? ER : ph === 1 ? lerp3(ER, Z3, seg(t, .04, .20)) : Z3;
+      case 'carrier': return ph === 0 ? EC(s) : ph === 1 ? lerp3(EC(s), Z3, seg(t, .42, .60)) : Z3;
+      case 'pod': return ph === 0 ? POD1 : ph === 3 ? lerp3(POD4, Z3, seg(t, .32, .46)) : Z3;
+      case 'wheel': return ph === 4 ? WB(s) : ph === 5 ? lerp3(WIN(s), Z3, seg(t, .72, .84)) : Z3;
+      default: return Z3;
+    }
+  }
+  const INS = { // key: [host, approach (CAD), window in phase 1]
+    ins_plate: ['carrier', s => [0, 12 * s, 0], [.04, .14]],
+    ins_j04: [null, null, [.16, .28]],
+    ins_driver: ['front', () => [0, 0, 12], [.30, .37]],
+    ins_tub: ['front', () => [0, 0, 12], [.38, .45]],
+    ins_m4: [null, () => [0, 0, 14], [.46, .52]],
+    ins_pod: ['front', () => [12, 0, 0], [.53, .58]],
+    ins_hatch: ['front', () => [0, 0, -12], [.66, .75]],
+    ins_keel: ['rear', () => [0, 0, -12], [.76, .85]],
+    ins_seat: ['pod', () => [0, 0, -12], [.86, .95]]
+  };
+  const INSTALL = {front:1, rear:1, carrier:1, imuped:1, imutie:1, scr_imu:1, scr_j04:1, fuseshelf:1,
+    motor:2, motorenc:2, motorconn:2, shaft:2, scr_face:2,
+    podseat:3, casterbase:3, casterhousing:3, casterball:3, scr_caster:3, scr_pod:3, keel:3, scr_keel:3, shoe:3, scr_shoe:3,
+    rim:4, tyre:4, ring:4, scr_ring:4, ins_rim:4,
+    housing:5, cap:5, scr_cap:5, bearing:5, stub:5, scr_set:5, scr_wheel:5, hubcap:5, scr_hubcap:5};
+
+  // returns {vis, off, look:'n'|'m'|'g'|'see'|'fuse', glow}
+  function pose(P, ph, t){
+    const k = P.k, s = P.s;
+    const R = {vis:false, off:Z3, look:'n', glow:0};
+    const done = ph2 => { R.look = (dim && ph > ph2) ? 'm' : 'n'; };
+    if (GHOST.has(k)){
+      if (ph !== 6) return R;
+      R.vis = true; R.look = 'g';
+      let w = null, from = [0, 0, 20];
+      if (k === 'driver' || k === 'scr_driver') w = [.04, .16];
+      else if (k === 'imuboard') { w = [.18, .26]; from = [0, 0, 15]; }
+      else if (['gp2y','lid','scr_lid','spring','magnet','hall'].includes(k)) w = [.30, .44];
+      else if (k === 'nosecap') { w = [.30, .44]; from = [15, 0, 0]; }
+      else if (['bezel','shim','tcrt','scr_bezel'].includes(k)) { w = [.48, .60]; from = [0, 0, -15]; }
+      else if (['cell','bms','hatch','scr_hatch','strap','foam'].includes(k)) { w = [.64, .78]; from = [0, 0, -30]; }
+      else { w = [.82, .92]; }
+      R.vis = t >= w[0] - 0.005; R.off = arrive(t, w[0], w[1], from); return R;
+    }
+    if (k === 'fuseholder'){
+      if (ph !== 1) return R;
+      R.vis = t >= .84; R.look = 'fuse'; return R;
+    }
+    if (k === 'imuboard') return R;
+    if (k.startsWith('ins_') && k !== 'ins_rim'){
+      const d = INS[k]; let host = d[0], from;
+      if (k === 'ins_j04'){ host = P.front ? 'front' : 'rear'; from = P.front ? [-12, 0, 0] : [12, 0, 0]; }
+      else { from = d[1](s); if (k === 'ins_m4') host = P.cx > 0 ? 'front' : 'rear'; }
+      if (host === 'pod' && (ph === 1 || ph === 2)) return R;
+      if (ph === 0){
+        const [a, b] = d[2]; R.vis = t >= a - 0.005;
+        R.off = add3(hostOff(host, s, 0, t), arrive(t, a, b, from)); R.glow = bump(t, a, b); R.look = 'n'; return R;
+      }
+      R.vis = true; R.off = hostOff(host, s, ph, t); R.look = (dim && ph > (host === 'pod' ? 3 : 1)) ? 'm' : 'n'; return R;
+    }
+    switch (k){
+      case 'front': case 'rear': case 'carrier': {
+        R.vis = true; R.off = hostOff(k, s, ph, t); R.look = (ph <= 1 || !dim) ? 'n' : 'm'; return R;
+      }
+      case 'imuped': case 'imutie': case 'scr_imu': {
+        if (ph < 1) return R;
+        R.vis = true; done(1);
+        if (ph === 1){
+          const w = k === 'scr_imu' ? [.31, .36] : [.24, .32];
+          R.vis = t >= w[0] - 0.005;
+          R.off = add3(hostOff('front', s, 1, t), arrive(t, w[0], w[1], k === 'scr_imu' ? [0, 0, 10] : [0, 0, 30]));
+          R.glow = bump(t, w[0], w[1]);
+        }
+        return R;
+      }
+      case 'scr_j04': {
+        if (ph < 1) return R;
+        R.vis = true; done(1);
+        if (ph === 1){ R.vis = t >= .615; R.off = arrive(t, .62, .72, P.front ? [-12, 0, 0] : [12, 0, 0]); R.glow = bump(t, .62, .72); }
+        return R;
+      }
+      case 'fuseshelf': {
+        if (ph < 1) return R;
+        R.vis = true; done(1);
+        if (ph === 1){ R.vis = t >= .755; R.off = arrive(t, .76, .84, [0, 0, 25]); R.glow = bump(t, .76, .84); }
+        return R;
+      }
+      case 'motor': case 'motorenc': case 'motorconn': case 'shaft': {
+        if (ph < 2) return R;
+        R.vis = true; done(2);
+        if (ph === 2){
+          R.off = t < .13 ? lerp3([0, -12 * s, 60], [0, -12 * s, 0], seg(t, .02, .13)) : lerp3([0, -12 * s, 0], Z3, seg(t, .13, .24));
+          R.glow = bump(t, .02, .24) * 0.6;
+        }
+        return R;
+      }
+      case 'scr_face': {
+        if (ph < 2) return R;
+        R.vis = true; done(2);
+        if (ph === 2){ R.vis = t >= .245; R.off = arrive(t, .25, .32, [0, 14 * s, 0]); R.glow = Math.max(bump(t, .25, .32), bump(t, .62, .74)); }
+        return R;
+      }
+      case 'plug': {
+        if (ph !== 2) return R;
+        R.look = 'n';
+        R.vis = t >= .355;
+        R.off = t < .8 ? arrive(t, .36, .50, [0, 45 * s, 0]) : mul3([0, 45 * s, 0], seg(t, .84, .94));
+        return R;
+      }
+      case 'housing': case 'cap': case 'scr_cap': {
+        if (ph === 2){
+          R.look = k === 'scr_cap' ? 'n' : 'see';
+          if (k === 'scr_cap'){
+            R.vis = t >= .495 && t < .845;
+            R.off = t < .7 ? arrive(t, .50, .58, [0, 14 * s, 0]) : mul3([0, 14 * s, 0], seg(t, .78, .84));
+            R.glow = bump(t, .50, .58);
+          } else {
+            R.vis = t >= .355;
+            R.off = t < .8 ? arrive(t, .36, .50, [0, 45 * s, 0]) : mul3([0, 45 * s, 0], seg(t, .84, .94));
+          }
+          return R;
+        }
+        if (ph < 5) return R;
+        R.vis = true; done(5);
+        if (ph === 5){
+          const grpOff = t < .38 ? KH(s) : lerp3(KH(s), Z3, seg(t, .38, .52));
+          if (k === 'housing') R.off = grpOff;
+          else if (k === 'cap'){ R.vis = t >= .305; R.off = add3(grpOff, arrive(t, .31, .36, [0, 14 * s, 0])); R.glow = bump(t, .31, .36); }
+          else { R.vis = t >= .525; R.off = arrive(t, .53, .60, [0, 14 * s, 0]); R.glow = Math.max(bump(t, .53, .60), bump(t, .67, .73)); }
+        }
+        return R;
+      }
+      case 'stub': case 'bearing': case 'scr_set': {
+        if (ph < 5) return R;
+        R.vis = true; done(5);
+        if (ph === 5){
+          const grpOff = t < .38 ? KH(s) : lerp3(KH(s), Z3, seg(t, .38, .52));
+          const stubOff = t < .18 ? KS(s) : t < .30 ? lerp3(KS(s), KH(s), seg(t, .18, .30)) : grpOff;
+          if (k === 'stub') R.off = stubOff;
+          else if (k === 'bearing'){ R.off = add3(stubOff, arrive(t, .04, .14, [0, -22 * s, 0])); R.glow = bump(t, .04, .14); }
+          else { R.vis = t >= .605; R.off = arrive(t, .61, .67, [0, 0, 12]); R.glow = bump(t, .61, .67); }
+        }
+        return R;
+      }
+      case 'podseat': case 'ins_seat': {
+        if (ph === 0){ R.vis = true; R.off = POD1; return R; }
+        if (ph < 3) return R;
+        R.vis = true; done(3); if (ph === 3) R.off = hostOff('pod', s, 3, t); return R;
+      }
+      case 'casterbase': case 'casterhousing': case 'casterball': case 'scr_caster': {
+        if (ph < 3) return R;
+        R.vis = true; done(3);
+        if (ph === 3){
+          const h = hostOff('pod', s, 3, t);
+          const w = k === 'casterbase' ? [.03, .13] : k === 'scr_caster' ? [.14, .21] : [.22, .30];
+          const from = k === 'casterbase' ? [0, 0, -30] : k === 'scr_caster' ? [0, 0, -12] : [0, 0, -22];
+          R.vis = t >= w[0] - 0.005; R.off = add3(h, arrive(t, w[0], w[1], from)); R.glow = bump(t, w[0], w[1]);
+        }
+        return R;
+      }
+      case 'scr_pod': case 'keel': case 'scr_keel': case 'shoe': case 'scr_shoe': {
+        if (ph < 3) return R;
+        R.vis = true; done(3);
+        if (ph === 3){
+          const W = {scr_pod:[[.47, .55], [12, 0, 0]], keel:[[.58, .68], [0, 0, -30]], scr_keel:[[.69, .77], [0, 0, -14]], shoe:[[.79, .88], [20, 0, 0]], scr_shoe:[[.89, .96], [0, 10, 0]]}[k];
+          R.vis = t >= W[0][0] - 0.005; R.off = arrive(t, W[0][0], W[0][1], W[1]); R.glow = bump(t, W[0][0], W[0][1]);
+        }
+        return R;
+      }
+      case 'rim': case 'tyre': case 'ring': case 'scr_ring': case 'ins_rim': {
+        if (ph < 4) return R;
+        R.vis = true; done(4);
+        if (ph === 4){
+          const h = WB(s);
+          const W = {rim:null, ins_rim:[[.04, .18], [0, 12 * s, 0]], tyre:[[.26, .46], [0, 45 * s, 0]], ring:[[.52, .64], [0, 35 * s, 0]], scr_ring:[[.66, .78], [0, 12 * s, 0]]}[k];
+          if (W){ R.vis = t >= W[0][0] - 0.005; R.off = add3(h, arrive(t, W[0][0], W[0][1], W[1])); R.glow = bump(t, W[0][0], W[0][1]); }
+          else R.off = h;
+        } else if (ph === 5){
+          R.vis = t >= .70; R.off = hostOff('wheel', s, 5, t); R.look = 'n';
+        }
+        return R;
+      }
+      case 'scr_wheel': case 'hubcap': case 'scr_hubcap': {
+        if (ph < 5) return R;
+        R.vis = true; done(5);
+        if (ph === 5){
+          const W = {scr_wheel:[[.85, .90], [0, 12 * s, 0]], hubcap:[[.90, .95], [0, 20 * s, 0]], scr_hubcap:[[.95, .99], [0, 12 * s, 0]]}[k];
+          R.vis = t >= W[0][0] - 0.005; R.off = arrive(t, W[0][0], W[0][1], W[1]); R.glow = bump(t, W[0][0], W[0][1]);
+        }
+        return R;
+      }
+    }
+    return R;
+  }
+
+  /* ---------------------------------------------------------- labels */
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  const SANS = '"IBM Plex Sans", system-ui, sans-serif';
+  function makeLabel(text, o){
+    const fs = 34, pad = 16, lh = fs * 1.22, num = o.num;
+    const c = document.createElement('canvas'); let ctx = c.getContext('2d');
+    const font = '600 ' + fs + 'px ' + SANS; ctx.font = font;
+    const lines = String(text).split('\n');
+    const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width));
+    const lx = pad + (num ? 46 : 24);
+    c.width = Math.ceil(lx + tw + pad); c.height = Math.ceil(lines.length * lh + pad * 1.1);
+    ctx = c.getContext('2d'); ctx.font = font;
+    ctx.fillStyle = 'rgba(14,19,24,0.9)'; rr(ctx, 0, 0, c.width, c.height, 12); ctx.fill();
+    if (num){
+      ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(pad + 16, c.height / 2, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#141b22'; ctx.font = '700 26px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(num), pad + 16, c.height / 2 + 1);
+      ctx.textAlign = 'left'; ctx.font = font;
+    } else { ctx.fillStyle = o.dot || '#7fb6f5'; ctx.beginPath(); ctx.arc(pad + 7, c.height / 2, 7, 0, Math.PI * 2); ctx.fill(); }
+    ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => { ctx.fillStyle = (i > 0 || o.hw) ? '#ffd36b' : '#f2f5f7'; ctx.fillText(l, lx, pad * 0.55 + lh * (i + 0.5)); });
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const sp = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    sp.renderOrder = 1000; sp.userData.aspect = c.width / c.height; sp.userData.px = c.height * 0.4;
+    return sp;
+  }
+  function dotSprite(){
+    const c = document.createElement('canvas'); c.width = c.height = 32; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(14,19,24,0.85)'; ctx.beginPath(); ctx.arc(16, 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(16, 16, 9, 0, Math.PI * 2); ctx.fill();
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const sp = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    sp.renderOrder = 1001; sp.userData.aspect = 1; sp.userData.px = 10; return sp;
+  }
+  const labelRoot = new T.Group(); scene.add(labelRoot);
+  const fixedRoot = new T.Group(); scene.add(fixedRoot);
+  // [text, anchor CAD, label offset CAD, from, number, until, short text, short from]
+  // Line 1 says where; the lines after it (amber) say which insert or screw and how many.
+  // Phase 1 labels shrink to their short form once the next group of inserts starts.
+  const LABELS = [
+    [['Carrier plates, outer face\nM3×4 insert · 4 per plate', [8.5, 102, 50.5], [0, 20, 30], .04, 1, null, 'M3×4 insert · 4 per plate', .16],
+     ['Rail ends, front module\nM3×6 insert · 4', [50, 54, 48], [10, 10, 38], .16, 2, null, 'M3×6 insert · 4', .30],
+     ['Rail ends, rear module\nM3×6 insert · 4', [-50, 58.5, 48], [0, 10, 30], .16, 2, null, 'M3×6 insert · 4', .30],
+     ['Driver posts, from above\nM2.5×4 insert · 4', [71, 34, 64], [0, 0, 30], .30, 3, null, 'M2.5×4 insert · 4', .38],
+     ['Regulator plate, rear pair\nM3×4 insert · 2', [51, 24.5, 54], [0, -30, 30], .38, 4, null, 'M3×4 insert · 2', .46],
+     ['Regulator plate, front pair\nM3×6 insert · 2', [113, -20, 53], [20, -30, 30], .38, 4, null, 'M3×6 insert · 2', .46],
+     ['Body bolts, rear module, from above\nM4×8 insert · 2', [-52, 48, 56], [10, 10, 45], .46, 5, null, 'M4×8 insert · 2', .53],
+     ['Body bolt, front module, from above\nM4×8 insert · 1', [94, -48, 56], [10, -30, 30], .46, 5, null, 'M4×8 insert · 1', .53],
+     ['Pod face, from the front\nM3×6 insert · 2', [119, 10, 42], [30, 20, 14], .53, 6, null, 'M3×6 insert · 2', .66],
+     ['Battery tub bosses, from below\nM3×6 insert · 4', [58, 39.5, 33], [0, 30, -34], .66, 7, null, 'M3×6 insert · 4', .76],
+     ['Keel holes, from below\nM3×6 insert · 4', [-66.5, 5.5, 34], [0, 0, -30], .76, 8, null, 'M3×6 insert · 4', .86],
+     ['Caster pod seat, from below\nM3×6 insert · 3', [166.5, 6, 30], [-30, 10, -30], .86, 9, null, 'M3×6 insert · 3', .95]],
+    [['IMU pedestal: tie through the groove first\nM2×6 pan head · 2, snug', [21, 0, 62], [-10, -60, 40], .24, 0, .42],
+     ['Keys into the rail-end pockets', [18, 62, 44], [40, 45, 30], .42, 0, .62],
+     ['Carrier screws, from inside the bay\nM3×8 button head · 4 per carrier, 0.3 N·m', [15, 54, 43], [30, 40, 45], .62, 0, .76],
+     ['Steel rule across both decks: gap ≤ 0.2 mm', [0, -55, 58], [10, -40, 45], .66, 0, 1],
+     ['Fuse shelf over the column key\nno screws', [67, 44, 73], [40, 50, 30], .76, 0, 1],
+     ['Does the BF-013A holder sit here?', [67, 44, 95], [40, 20, 25], .84, 0, 1]],
+    [['Motor in from above, slide outboard\nface screws: M3×6 button head · 2\n+ Loctite 222, finger-tight', [0, 40, 56], [10, -30, 30], .18, 0, .34],
+     ['Plug inside the housing (drawn see-through)\nM3×16 button head · 4, snug', [0, 82, 50], [30, 35, 40], .50, 0, .62],
+     ['Tighten both M3×6 face screws\n0.3 N·m, straight 2 mm key through the slot', [8.5, 70, 42], [40, 25, 5], .62, 0, .80],
+     ['Housing off; keep the plug\nkeep the 4 × M3×16 for phase 6', [0, 125, 50], [20, 20, 30], .92, 0, 1]],
+    [['Caster base, from below\nM3×8 button head · 3, 0.3 N·m', [150, 0, 22], [25, 40, -25], .03, 0, .32],
+     ['Pod onto the crossmember, short L-key\nM3×8 button head · 2, 0.2 N·m', [96, 10, 42], [-10, -10, 15], .46, 0, .55],
+     ['Keel, from below\nM3×30 socket head · 4, 0.3 N·m', [-40, 5, 8], [-25, 40, -25], .60, 0, .80],
+     ['Wear shoe slides in from the front\nM2×6 pan head · 1, from the left side', [-27, 5, 6], [10, 50, -28], .80, 0, 1]],
+    [['Rim, ring-seat face\nM3×4 insert · 6 per wheel', [17, 167, 71], [25, 25, 30], .04, 0, .26],
+     ['Chevron V points forward at the top', [0, 160, 84], [30, 15, 25], .30, 0, 1],
+     ['Clamp ring, star pattern\nM3×8 button head · 6 per wheel', [-17, 171, 13], [-30, 20, -15], .54, 0, 1]],
+    [['Bearings onto the stub\nLoctite 641, push on the inner ring only', [0, 159, 50], [25, 25, 32], .04, 0, .20],
+     ['Cartridge into the housing, cap on', [0, 127, 50], [25, 25, 32], .20, 0, .38],
+     ['Housing screws: finger-tight, settle, then 0.4 N·m\nM3×16 button head · 4 (from phase 3)', [8, 88, 50], [30, 30, 30], .52, 0, .74],
+     ['Set screw, through the housing slot\nM3×3 grub filed to 2.5 mm\n+ Loctite 243, snug', [0, 74.8, 46], [30, -30, 45], .60, 0, .74],
+     ['Wheel and hub cap\nM3×6 button head · 3 + Loctite 222, 0.3 N·m\nhub cap: M3×10 button head · 1, 0.2 N·m', [0, 100, 42], [30, 30, 30], .76, 0, 1]],
+    [['Driver boards: soldering lesson first\nM2.5×6 round head · 2 per board, 0.15 N·m', [47, 44, 68], [25, 40, 38], .04, 0, 1],
+     ['IMU board: its ESP32 check first\nfoam tape, held by the tie', [21, 0, 64], [-10, -50, 45], .18, 0, 1],
+     ['Nose sensor: Hall board (PCB) + springs\nlid: M2×8 countersunk · 1', [127, 10, 33], [-3, -40, 57], .30, 0, 1],
+     ['Floor sensor: solder its lead; GH housings\nM2×10 · 1 from below, two 1.2 mm shims', [-54, 0, 12], [-30, 30, -15], .48, 0, 1],
+     ['Battery: fuse cards (PCB) + joining the cells\nhatch: M3×6 · 4 from below, 0.2 N·m\nstraps and foam pads: in hand', [56, -30, 41], [10, -50, -45], .64, 0, 1]]
+  ];
+  // What each label points at: [which parts light up, view direction in CAD axes (null = keep the current one)].
+  const K = (...ks) => P => ks.includes(P.k);
+  const KL = (...ks) => P => ks.includes(P.k) && P.s === 1;
+  const KN = (k, re) => P => P.k === k && re.test(P.n);
+  const UP = [0.45, 0.55, 1], DOWN = [0.3, 0.45, -1];
+  const FOCUS = [
+    [[KL('ins_plate'), [0.25, 1, 0.5]], [P => P.k === 'ins_j04' && P.front, [-1, 0.15, 0.8]], [P => P.k === 'ins_j04' && P.rear, [1, 0.15, 0.8]],
+     [K('ins_driver'), UP], [KN('ins_tub', /M3X4/), UP], [KN('ins_tub', /M3X6/), UP],
+     [P => P.k === 'ins_m4' && P.cx < 0, UP], [P => P.k === 'ins_m4' && P.cx > 0, UP],
+     [K('ins_pod'), [1, 0.1, 0.9]], [K('ins_hatch'), DOWN], [K('ins_keel'), [-0.3, 0.45, -1]], [K('ins_seat'), DOWN]],
+    [[K('imuped', 'scr_imu', 'imutie'), null], [KL('carrier'), null], [KL('scr_j04'), null], [null, null], [K('fuseshelf'), null], [K('fuseholder'), null]],
+    [[KL('motor', 'scr_face'), null], [KL('plug', 'scr_cap'), null], [KL('scr_face'), null], [KL('plug'), null]],
+    [[K('casterbase', 'scr_caster'), null], [K('scr_pod'), null], [K('scr_keel'), null], [K('shoe', 'scr_shoe'), null]],
+    [[KL('ins_rim'), null], [null, null], [KL('scr_ring'), null]],
+    [[KL('bearing'), null], [KL('stub', 'cap'), null], [KL('scr_cap'), null], [KL('scr_set'), null], [KL('scr_wheel', 'scr_hubcap'), null]],
+    [[K('driver', 'scr_driver'), null], [K('imuboard'), null], [K('hall', 'spring', 'magnet', 'scr_lid'), null], [K('tcrt', 'bezel', 'shim', 'scr_bezel'), null], [K('cell', 'bms', 'scr_hatch', 'strap', 'foam'), null]]
+  ];
+  const VIEW_NUM = {2: [0.2, 1, 0.9]};   // table row 2 covers both modules' rail ends
+  { const f = makeLabel('Front', {dot:'#9aa6b1'}); f.position.copy(C(132, -135, 6)); fixedRoot.add(f); }
+  let labelObjs = [];
+  function buildLabels(ph){
+    labelObjs.forEach(o => { labelRoot.remove(o.g); o.g.traverse(x => { if (x.material){ if (x.material.map) x.material.map.dispose(); x.material.dispose(); } if (x.geometry) x.geometry.dispose(); }); });
+    labelObjs = [];
+    LABELS[ph].forEach(([text, at, off, a, num, b, short, sw], li) => {
+      const g = new T.Group(); const anchor = C(...at), p = C(...add3(at, off));
+      const sp = makeLabel(text, {num}); sp.position.copy(p);
+      const sp2 = short ? makeLabel(short, {num, hw:true}) : null;
+      if (sp2){ sp2.position.copy(p); g.add(sp2); }
+      const ln = new T.Line(new T.BufferGeometry().setFromPoints([anchor, p]), new T.LineBasicMaterial({color:0xffcf4a, transparent:true, depthTest:false, depthWrite:false, toneMapped:false}));
+      ln.renderOrder = 999; ln.frustumCulled = false;
+      const d = dotSprite(); d.position.copy(anchor);
+      g.add(ln, d, sp); labelRoot.add(g);
+      labelObjs.push({g, a, b: (b == null || b >= 1) ? 1.01 : b, sp, sp2, sw, p, ln, dot:d, anchor, num, text, focus:(FOCUS[ph] || [])[li] || null});
+    });
+  }
+
+  /* ---------------------------------------------------------- cameras */
+  // [t, camera CAD, target CAD]
+  const CAMS = [
+    [[0, [210, 300, 290], [45, 0, 40]], [.58, [210, 300, 290], [45, 0, 40]], [.65, [170, 290, -170], [40, 0, 30]], [.93, [170, 290, -170], [40, 0, 30]], [1, [210, 300, 290], [45, 0, 40]]],
+    [[0, [210, 270, 230], [30, 0, 48]]],
+    [[0, [125, 235, 150], [0, 55, 44]]],
+    [[0, [270, 165, 15], [110, 0, 30]], [.52, [270, 165, 15], [110, 0, 30]], [.58, [-235, 165, 5], [-40, 0, 22]]],
+    [[0, [215, 340, 150], [0, 150, 42]]],
+    [[0, [200, 320, 160], [0, 105, 42]]],
+    [[0, [240, 270, 230], [35, 0, 40]]]
+  ];
+  function camAt(ph, t){
+    const ks = CAMS[ph];
+    if (t <= ks[0][0] || ks.length === 1) return [ks[0][1], ks[0][2]];
+    for (let i = 1; i < ks.length; i++){
+      if (t <= ks[i][0]){ const k = seg(t, ks[i - 1][0], ks[i][0]); return [lerp3(ks[i - 1][1], ks[i][1], k), lerp3(ks[i - 1][2], ks[i][2], k)]; }
+    }
+    const l = ks[ks.length - 1]; return [l[1], l[2]];
+  }
+
+  /* ---------------------------------------------------------- apply */
+  let dim = true;
+  const tmp = V();
+  let focus = null;   // {set: parts lit pink, labels: label indices}
+  const hiMat = new T.MeshBasicMaterial({color:'#ff2d87', transparent:true, opacity:0.9, depthTest:false, depthWrite:false, side:T.DoubleSide});
+  function apply(ph, t){
+    dim = $('#dimBox').checked;
+    for (const P of parts){
+      const r = pose(P, ph, t);
+      P.grp.visible = r.vis;
+      if (!r.vis) continue;
+      P.grp.position.copy(C(...r.off));
+      let m;
+      if (r.look === 'g') m = ghostMat;
+      else if (r.look === 'fuse') m = fuseMat;
+      else if (r.look === 'see'){ m = seeMat[P.k] || (seeMat[P.k] = new T.MeshStandardMaterial({color:P.base, transparent:true, opacity:0.38, depthWrite:false, roughness:0.6, side:T.DoubleSide})); }
+      else {
+        m = P.mat;
+        if (r.look === 'm'){ m.color.copy(P.base).lerp(MUTED, 0.62); m.metalness = 0.05; }
+        else { m.color.copy(P.base); m.metalness = P.metal ? 0.85 : 0.02; }
+        m.emissiveIntensity = r.glow * 0.55;
+      }
+      const hi = !!(focus && focus.set.has(P));
+      if (hi) m = hiMat;
+      if (P.mesh.material !== m) P.mesh.material = m;
+      P.mesh.renderOrder = hi ? 960 : (r.look === 'g') ? 500 : 0;
+      P.mesh.castShadow = !(r.look === 'g' || r.look === 'see' || r.look === 'fuse');
+      if (P.edges) P.edges.visible = r.look === 'n' || r.look === 'm' || r.look === 'see';
+      if (P.edges) P.edges.material.opacity = r.look === 'm' ? 0.12 : 0.28;
+    }
+    labelObjs.forEach((o, i) => {
+      o.g.visible = t >= o.a && t < o.b && !(focus && !focus.labels.has(i));
+      if (o.sp2){ const s = t >= o.sw; o.sp.visible = !s; o.sp2.visible = s; }
+    });
+    const below = camera.position.y < 0, low = camera.position.y < 40;
+    grid.visible = !below; fwd.visible = !low; fixedRoot.visible = !low;
+  }
+
+  /* ------------------------------------------------------- load + loop */
+  let t = 0, playing = !reduced, holdEnd = 1.8, tween = null, ph = cur;
+  const playBtn = $('#play'), scrub = $('#scrub');
+  function setPlaying(p){ playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; }
+  setPlaying(playing);
+  function load(i, keepCam){
+    ph = i; camFree = false; focus = null;
+    buildLabels(i);
+    const P = PHASES[i];
+    t = (reduced && !playing) ? P.dur : 0;
+    renderer.domElement.setAttribute('aria-label', '3D view of the chassis: phase ' + (i + 1) + ', ' + P.title);
+    const [cp, ct] = camAt(i, t / P.dur);
+    if (!keepCam){
+      if (reduced){ camera.position.copy(C(...cp)); controls.target.copy(C(...ct)); tween = null; }
+      else tween = {p0:camera.position.clone(), t0:controls.target.clone(), p1:C(...cp), t1:C(...ct), start:performance.now(), dur:900};
+    }
+    apply(i, t / P.dur);
+  }
+  function applyTheme(){
+    const css = getComputedStyle(document.documentElement);
+    const c = new T.Color(css.getPropertyValue('--stage').trim() || '#dce1e3');
+    renderer.setClearColor(c, 1);
+    const dark = c.getHSL({h:0, s:0, l:0}).l < 0.3;
+    grid.material.color.set(dark ? 0x56606a : 0x7d868e); ground.material.opacity = dark ? 0.32 : 0.16;
+  }
+  applyTheme();
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch(e) {}
+  new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+  playBtn.addEventListener('click', () => { const P = PHASES[ph]; if (focus) fullView(); if (!playing && t >= P.dur) t = 0; setPlaying(!playing); });
+  $('#replay').addEventListener('click', () => { t = 0; camFree = false; focus = null; setPlaying(true); });
+  scrub.addEventListener('input', () => { setPlaying(false); t = scrub.value / 1000 * PHASES[ph].dur; });
+  renderer.domElement.addEventListener('keydown', e => { if (e.key === ' '){ setPlaying(!playing); e.preventDefault(); } });
+
+  function resize(){
+    const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return;
+    // Narrower than the desktop stage (16:11): widen the view so the same width of chassis stays in frame.
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = camera.aspect < 16 / 11 ? 2 * T.MathUtils.radToDeg(Math.atan(Math.tan(T.MathUtils.degToRad(16)) * (16 / 11) / camera.aspect)) : 32;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stageEl); resize();
+
+  function scaleSprites(){
+    const hpx = renderer.domElement.clientHeight || 1; const k = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / hpx;
+    const ui = stageEl.clientWidth < 600 ? 0.66 : 1;
+    [labelRoot, fixedRoot].forEach(r => r.traverse(o => { if (o.isSprite && o.userData.px){ const d = camera.position.distanceTo(o.getWorldPosition(tmp)); const hh = o.userData.px * ui * d * k; o.scale.set(hh * o.userData.aspect, hh, 1); } }));
+    keepLabelsInside(ui, k, hpx);
+  }
+  // Nudge each visible label back inside the stage (clear of the top and bottom bars); its leader follows.
+  const hudTopEl = stageEl.querySelector('.hud-top'), hudBotEl = stageEl.querySelector('.hud-bottom');
+  const camRight = V(), camUp = V(), lp = V();
+  function keepLabelsInside(ui, k, hpx){
+    const wpx = renderer.domElement.clientWidth || 1;
+    const top = hudTopEl.offsetHeight + 16, bot = hpx - hudBotEl.offsetHeight - 16;
+    camRight.setFromMatrixColumn(camera.matrixWorld, 0); camUp.setFromMatrixColumn(camera.matrixWorld, 1);
+    const L = [];
+    for (const o of labelObjs){
+      if (!o.g.visible) continue;
+      tmp.copy(o.anchor).project(camera);                 // its spot is off-screen (zoomed in): hide it rather than drag it in
+      if (tmp.z > 1 || Math.abs(tmp.x) > 1 || Math.abs(tmp.y) > 1){ o.g.visible = false; continue; }
+      const s = (o.sp2 && o.sp2.visible) ? o.sp2 : o.sp;
+      const h = s.userData.px * ui, w = h * s.userData.aspect;
+      tmp.copy(o.p).project(camera);
+      const sx = (tmp.x + 1) / 2 * wpx, sy = (1 - tmp.y) / 2 * hpx;
+      L.push({o, w, h, sx, sy, x: sx, y: sy, ok: tmp.z < 1});
+    }
+    const clampX = l => { l.x = Math.min(Math.max(l.x, 6 + l.w / 2), wpx - 6 - l.w / 2); };
+    const clampY = l => { l.y = Math.min(Math.max(l.y, top + l.h / 2), bot - l.h / 2); };
+    L.forEach(l => { if (l.ok){ clampX(l); clampY(l); } });
+    for (let pass = 0; pass < 4; pass++){                 // push overlapping labels apart, down first, up at the bottom
+      L.sort((a, b) => a.y - b.y);
+      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){
+        const a = L[i], b = L[j]; if (!a.ok || !b.ok) continue;
+        const ox = (a.w + b.w) / 2 + 4 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 3 - Math.abs(a.y - b.y);
+        if (ox > 0 && oy > 0){
+          if (b.y + oy + b.h / 2 <= bot) b.y += oy; else a.y -= oy;
+          clampY(a); clampY(b);
+        }
+      }
+    }
+    for (const l of L){
+      const wpp = camera.position.distanceTo(l.o.p) * k;
+      const dx = l.ok ? l.x - l.sx : 0, dy = l.ok ? l.y - l.sy : 0;
+      lp.copy(l.o.p).addScaledVector(camRight, dx * wpp).addScaledVector(camUp, -dy * wpp);
+      l.o.sp.position.copy(lp); if (l.o.sp2) l.o.sp2.position.copy(lp);
+      const pa = l.o.ln.geometry.attributes.position; pa.setXYZ(1, lp.x, lp.y, lp.z); pa.needsUpdate = true;
+    }
+  }
+  /* ------------------------------------------- focus: click a label */
+  const fullBtn = $('#fullView'), hintEl = $('#hudHint');
+  function focusOn(idxs, viewOverride){
+    idxs = idxs.filter(i => labelObjs[i]);
+    if (!idxs.length) return;
+    scene.updateMatrixWorld(true);
+    const sels = idxs.map(i => labelObjs[i].focus && labelObjs[i].focus[0]).filter(Boolean);
+    const set = new Set(parts.filter(P => P.grp.visible && sels.some(f => f(P))));
+    const box = new T.Box3();
+    set.forEach(P => box.expandByObject(P.mesh));
+    idxs.forEach(i => box.expandByPoint(labelObjs[i].anchor));
+    const c = box.getCenter(V()), r = Math.max(box.getSize(V()).length() / 2, 14);
+    const vd = viewOverride || (labelObjs[idxs[0]].focus && labelObjs[idxs[0]].focus[1]);
+    const dir = vd ? C(...vd).normalize() : camera.position.clone().sub(controls.target).normalize();
+    const vf = T.MathUtils.degToRad(camera.fov) / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
+    const dist = clamp(r / Math.sin(Math.min(vf, hf)) * 1.3, 75, 700);
+    focus = {set, labels:new Set(idxs)};
+    setPlaying(false); camFree = true;
+    const p1 = c.clone().addScaledVector(dir, dist);
+    if (reduced){ camera.position.copy(p1); controls.target.copy(c); tween = null; }
+    else tween = {p0:camera.position.clone(), t0:controls.target.clone(), p1, t1:c, start:performance.now(), dur:900, fixed:true};
+  }
+  function fullView(){
+    focus = null; camFree = false;
+    tween = {p0:camera.position.clone(), t0:controls.target.clone(), p1:camera.position.clone(), t1:controls.target.clone(), start:performance.now(), dur: reduced ? 1 : 900};
+  }
+  const ray = new T.Raycaster(), ndc = new T.Vector2(); let down = null;
+  function pickLabel(e){
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const objs = [];
+    labelObjs.forEach((o, i) => { if (!o.g.visible) return; const s = (o.sp2 && o.sp2.visible) ? o.sp2 : o.sp; s.userData.li = i; o.dot.userData.li = i; objs.push(s, o.dot); });
+    const h = ray.intersectObjects(objs, false);
+    return h.length ? h[0].object.userData.li : null;
+  }
+  renderer.domElement.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY, t:performance.now()}; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!down) return;
+    const tap = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7 && performance.now() - down.t < 700; down = null;
+    if (!tap) return;
+    const i = pickLabel(e);
+    if (i != null) focusOn([i]); else if (focus) focus = null;
+  });
+  renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; renderer.domElement.style.cursor = pickLabel(e) != null ? 'pointer' : ''; });
+  fullBtn.addEventListener('click', fullView);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (focus || camFree)) fullView(); });
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const P = PHASES[ph];
+    if (playing){ t += dt; if (t > P.dur + holdEnd){ t = 0; camFree = false; } }
+    const tt = Math.min(t, P.dur), u = tt / P.dur;
+    apply(ph, u);
+    if (document.activeElement !== scrub) scrub.value = Math.round(u * 1000);
+    if (tween){
+      const k = ease(clamp((now - tween.start) / tween.dur));
+      if (!tween.fixed){ const [cp, ct] = camAt(ph, u); tween.p1 = C(...cp); tween.t1 = C(...ct); }
+      camera.position.copy(tween.p0).lerp(tween.p1, k); controls.target.copy(tween.t0).lerp(tween.t1, k);
+      if (k >= 1) tween = null;
+    } else if (!camFree){
+      const [cp, ct] = camAt(ph, u); camera.position.copy(C(...cp)); controls.target.copy(C(...ct));
+    }
+    hiMat.opacity = 0.62 + 0.33 * (0.5 + 0.5 * Math.sin(now / 170));
+    if (fullBtn.hidden === camFree){ fullBtn.hidden = !camFree; hintEl.hidden = camFree; }
+    controls.update(); scaleSprites(); renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  const [cp0, ct0] = camAt(cur, 0); camera.position.copy(C(...cp0)); controls.target.copy(C(...ct0));
+  requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => buildLabels(ph));
+  return {load: i => load(i, false), refresh: () => apply(ph, Math.min(t, PHASES[ph].dur) / PHASES[ph].dur),
+    // Phase 1 table rows: jump to the end of the phase (every insert in place) and focus that row's labels.
+    focusNum: n => {
+      if (ph !== 0) return;
+      t = PHASES[0].dur; apply(0, 1);
+      const idx = labelObjs.map((o, i) => o.num === n ? i : -1).filter(i => i >= 0);
+      focusOn(idx, VIEW_NUM[n]);
+    },
+    // Test hook (?debug): screen position of each visible label, and the focus state.
+    labelXY: () => { const r = renderer.domElement.getBoundingClientRect(); return labelObjs.map((o, i) => { if (!o.g.visible) return null; const s = (o.sp2 && o.sp2.visible) ? o.sp2 : o.sp; const v = s.position.clone().project(camera); return {i, text:o.text, x:r.left + (v.x + 1) / 2 * r.width, y:r.top + (1 - v.y) / 2 * r.height}; }).filter(Boolean); },
+    focusState: () => focus ? {labels:[...focus.labels], parts:[...focus.set].map(P => P.n)} : null,
+    // Test hook (?debug): for each label, the parts it lights up and how far its dot sits from the nearest of them.
+    debugLabels: () => {
+      const out = [];
+      for (let q = 0; q < LABELS.length; q++){
+        buildLabels(q);
+        labelObjs.forEach((o, i) => {
+          const u = Math.min(o.b, 1) - 0.004;
+          apply(q, u); scene.updateMatrixWorld(true);
+          const sel = o.focus && o.focus[0];
+          const set = sel ? parts.filter(P => P.grp.visible && sel(P)) : [];
+          let dmin = null;
+          set.forEach(P => { const d = new T.Box3().setFromObject(P.mesh).distanceToPoint(o.anchor); dmin = dmin == null ? d : Math.min(dmin, d); });
+          out.push({phase:q + 1, i, num:o.num, text:o.text, n:set.length, names:set.map(P => P.n), dist:dmin});
+        });
+      }
+      buildLabels(ph); apply(ph, Math.min(t, PHASES[ph].dur) / PHASES[ph].dur);
+      return out;
+    }};
+}
+})();
+</script>
