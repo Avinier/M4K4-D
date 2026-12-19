@@ -14,7 +14,7 @@ inspected and weighed.
 | [02-body/](02-body/README.md) | Body v1 prints: 22 STLs and two A1 projects (PETG structure + yaw stage, ASA skins), sliced 2026-12-04; PETG plates B1–B3 printed, received 2026-12-14 ([log](02-body/log.md)) |
 | [04-cnc/](04-cnc/README.md) | Machined and cut parts (CH-012, CH-013, CH-052, BO-046 fixed half, BO-047, HD-004, HD-009, HD-034): order pack, quote text, upload files copied from `final/v1/fab/` |
 | `03-head/` | Head v1 prints (not started) |
-| `05-finish/` | Primer, paint and weathering (not started) |
+| [05-finish/](05-finish/README.md) | Primer, paint and weathering: which parts get painted, colours, masking, order of work (started 2026-12-19) |
 
 ## Rules
 

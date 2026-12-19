@@ -67,6 +67,7 @@ All presets are Bambu Lab A1 0.4 nozzle, 0.20 mm Standard, on the textured PEI p
 - Keep the printer out of draughts. A cardboard box over it helps.
 - Leave the part on the bed until the bed has cooled.
 - The shell (S1) is the riskiest plate. Print it on an enclosed Bambu (P1S, X1C) if one is available: change the printer in Studio and keep the same plates.
+- **2026-12-19 (builder): S1 and S2 go to Gaurav Bohra Designs, on his enclosed P1S, in white ASA** (agreed with him). When Studio switches the printer, keep the transferred settings so the per-object modifiers stay.
 
 **Not used:**
 - **Fuzzy skin.** The print guide's housing grain asks for fuzzy skin on the outer walls, but kept off mating faces, seams, bosses and the mic and grille openings. A whole-object setting can't do that. The parts are primed and painted anyway. If wanted, paint fuzzy skin onto the outer faces in Studio.

@@ -23,7 +23,9 @@ screenshot.
 
 **2026-12-07 (builder): the nose touch cap moves to PETG** (Sunlu Oak, painted ivory), because print
 services don't print ASA. It is on the chassis reprint bed. Moving the body and head skins to PETG as well
-is proposed but not yet recorded; the rest of this entry still describes the ASA plan.
+was proposed. **2026-12-19 (builder): the skins stay white ASA.** Gaurav Bohra Designs has an enclosed
+Bambu P1S and has agreed to print ASA. The nose cap stays PETG (already printed, 2026-12-08). The rest of
+this entry describes the ASA plan, which stands.
 
 No ivory or cream ASA exists in the builder's market; ASA is sold in black and
 white only, while PETG and PLA come in ivory. Decision: **white ASA, painted
