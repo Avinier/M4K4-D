@@ -41,7 +41,7 @@ def main():
             taps.append((tap, round(((cx - px) ** 2 + (cy - py) ** 2) ** .5, 1)))
     r.check("one_fuse_per_tap", sorted(t for t, _ in taps) == ["B_MINUS", "B_PLUS", "MID"], taps=taps)
     r.check("pad_to_fuse_stubs_at_most_15mm", all(d <= 15.0 for _, d in taps),
-            stub_mm=dict(taps), note="straight-line pad-to-fuse distance; pads E from HW-391 photos")
+            stub_mm=dict(taps), note="straight-line pad-to-fuse distance; pads measured on the received HW-391 (2026-12-20)")
     r.finish()
 
 

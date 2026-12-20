@@ -1,0 +1,1132 @@
+<title>Lesson 5 Battery Protection</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: bench manual, same frame as Lessons 3 and 4. What the lesson releases, then a turnable 3D stage beside the step card, the step index, the kit and the readings sheet. */
+:root{
+  --bg:#eceeec; --panel:#f8f9f8; --panel-2:#e3e7ea; --ink:#141b22; --muted:#55606b; --line:#cfd6dc;
+  --accent:#1d5c9e; --accent-ink:#ffffff; --accent-soft:#dbe6f3;
+  --stage:#dce1e3; --bench:#8f9390; --hud:rgba(248,249,248,.88); --hud-ink:#141b22;
+  --warn:#9b3412; --warn-soft:#f6e2d8; --ok:#2b6a3d; --ok-soft:#dcebdf;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+    --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+    --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+    --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+  --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+  --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+  --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.page{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.08;max-width:22ch}
+.lede{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.closes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.closes li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.closes b{font-weight:600;line-height:1.3}
+.closes span{color:var(--muted);font-size:14px;line-height:1.45}
+.closes code{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+.later{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:86ch}
+.later strong{color:var(--ink);font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.stage-col{display:grid;gap:10px;min-width:0}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/11;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+@media (max-width:600px){.stage{aspect-ratio:4/3.6}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hud{position:absolute;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-top{top:10px;left:10px;right:10px;justify-content:space-between}
+.hud-bottom{bottom:10px;left:10px;right:10px;justify-content:space-between;align-items:flex-end}
+.chip{background:var(--hud);color:var(--hud-ink);font-family:var(--f-mono);font-size:12px;padding:5px 9px;border-radius:6px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.chip strong{font-weight:600;color:var(--accent)}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ix:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.stage canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#scrub{flex:1 1 140px;min-width:0;accent-color:var(--accent);height:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;display:grid;gap:14px;min-width:0}
+.card-part{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.card h2{font-size:1.55rem;font-weight:700;line-height:1.15}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;max-width:62ch}
+.card ol li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:1px}
+.block{display:grid;gap:6px;padding:12px 14px;border-radius:10px}
+.block h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.block ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.block li{position:relative;padding-left:22px}
+.check{background:var(--ok-soft)}
+.check h3{color:var(--ok)}
+.check li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{background:var(--panel-2)}
+.note h3{color:var(--muted)}
+.warn{background:var(--warn-soft)}
+.warn h3{color:var(--warn)}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:1.35rem;font-weight:700}
+.section-head p{margin:0;color:var(--muted)}
+.parts{display:grid;gap:22px}
+.part h3{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ix:hover{border-color:var(--accent)}
+.ix[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.ix-n{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);grid-row:span 2;padding-top:1px}
+.ix-t{font-weight:600;line-height:1.3}
+.ix-s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.ix-d{grid-row:1;grid-column:3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.ix.is-done .ix-d{background:var(--ok);border-color:var(--ok)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kit h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.kit ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kit li::marker{color:var(--accent)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:18px;min-width:0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+th.rowhead{text-transform:none;font-family:var(--f-body);font-size:14px;letter-spacing:0;color:var(--ink);font-weight:500}
+td input{width:100%;min-width:80px;font:500 14px var(--f-mono);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:grid;gap:6px;align-content:start}
+.field label{font-weight:500}
+.field input,.field select,.field textarea{font:400 14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.field textarea{min-height:72px;resize:vertical}
+.sheet-note{margin:0;color:var(--muted);font-size:14px}
+.sheet-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#copyStatus{color:var(--muted);font-size:14px}
+#copyFallback{width:100%;min-height:150px;font:13px var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{color:var(--muted);font-size:13px;max-width:80ch;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Bench lesson 5 · battery protection board · before the cells go on</p>
+    <h1>The battery protection board on the bench</h1>
+    <p class="lede">Ten steps in five parts. The bench supply stands in for the two cells, two equal resistors make the joint between them, and an LED shows whether the board is letting power out. No cells are used. Drag the scene to turn it, scroll or pinch to zoom; the arrow keys move between steps.</p>
+    <ul class="closes" aria-label="What this lesson settles">
+      <li><b>The balance fuses get their place</b><span>The real pad layout and height of this board decide where the three small balance fuses sit under the chassis battery pocket, whether on the little fuse cards or soldered straight onto these pads as the budget plan proposes.</span><code>CH-023 · PCB-17 · CH-106 pocket</code></li>
+      <li><b>The pack cuts out last</b><span>The board's low-voltage cut-off must sit between 2.30 and 2.70 V per cell, so the robot's own low-battery stop always acts first.</span><code>CH-023 · power-boards §3</code></li>
+      <li><b>What it drains while the robot is off</b><span>16 µA or less keeps the switched-off robot inside its standby budget.</span><code>CH-023</code></li>
+      <li><b>A board is cleared for the robot</b><span>You have two boards, both HW-391 REV2.1. Test one; if it passes it goes in the robot, and the other stays untouched as the spare.</span><code>CH-023 · two units</code></li>
+    </ul>
+    <p class="later"><strong>Not in this lesson:</strong> the overcharge cut-off, because near 4.2 V per cell the board's balancing resistors pull on the stand-in cells and the reading wanders; the balance charger is the first line there. The overcurrent and short-circuit trips need 15 to 40 A, far past the supply's 5 A; they are checked with the finished pack. The cells themselves wait for the balance fuses.</p>
+  </header>
+
+  <section class="workspace" aria-label="Current step">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <div class="hud hud-top"><span class="chip" id="hudStep">Step</span><span class="chip" id="hudHint">Drag to turn · scroll to zoom</span></div>
+        <div class="hud hud-bottom"><span class="chip">Mat grid: 10 mm squares</span><span class="chip" id="hudSample" hidden>Readouts are examples</span></div>
+        <div class="fallback" id="fallback" hidden><p>The 3D view needs WebGL, which this browser didn't start. The step text works without it.</p></div>
+      </div>
+      <div class="transport" role="group" aria-label="Step controls">
+        <button class="btn" id="prev" type="button" aria-label="Previous step">&#8592; Prev</button>
+        <button class="btn primary" id="play" type="button">Pause</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position">
+        <button class="btn" id="replay" type="button">Replay</button>
+        <button class="btn" id="next" type="button" aria-label="Next step">Next &#8594;</button>
+      </div>
+    </div>
+
+    <article class="card" id="card" aria-live="polite">
+      <p class="card-part" id="cardPart">Part</p>
+      <h2 id="cardTitle">Step</h2>
+      <ol id="cardBody"></ol>
+      <div class="block check" id="cardCheckWrap"><h3>Check</h3><ul id="cardCheck"></ul></div>
+      <div class="block note" id="cardNoteWrap"><h3>Note</h3><p id="cardNote" style="margin:0"></p></div>
+      <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><p id="cardWarn" style="margin:0"></p></div>
+      <label class="done"><input type="checkbox" id="doneBox"> Mark this step done</label>
+    </article>
+  </section>
+
+  <section aria-labelledby="ixHead">
+    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount">0 of 10 done</p></div>
+    <div class="parts" id="index"></div>
+  </section>
+
+  <section aria-labelledby="kitHead">
+    <div class="section-head"><h2 id="kitHead">On the bench</h2><p>Everything this lesson uses. Nothing to buy.</p></div>
+    <div class="kit-grid">
+      <div class="kit"><h3>Boards</h3><ul><li>Both battery protection boards (HW-391, 20A, REV2.1); you test one</li><li>Masking tape and a pen</li><li>Steel rule, calliper, phone camera</li></ul></div>
+      <div class="kit"><h3>From the Elegoo kit</h3><ul><li>Breadboard</li><li>Two 100 Ω resistors</li><li>One 1 kΩ and one 10 kΩ resistor</li><li>One red LED</li><li>Three male-to-male jumper wires to cut into tails, plus one more male-to-male uncut</li><li>Two header pins</li></ul></div>
+      <div class="kit"><h3>Soldering</h3><ul><li>Iron at 350 °C with the chisel tip</li><li>Solder and flux</li><li>Wire stripper and side cutters</li></ul></div>
+      <div class="kit"><h3>Measuring</h3><ul><li>Bench supply and its crocodile leads</li><li>Multimeter</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sheetHead">
+    <div class="section-head"><h2 id="sheetHead">Readings to send back</h2><p>Fill these in as you go, then copy them into the chat.</p></div>
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="row-fields">
+        <div class="field"><label for="boards">What is printed on the board</label><input id="boards" placeholder="e.g. 20A, HW-391"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Reading</th><th scope="col">Board</th></tr></thead>
+          <tbody id="readRows"></tbody>
+        </table>
+      </div>
+      <p class="sheet-note">The A1 photos are in (2026-12-20); the pad positions in the scenes come from them.</p>
+      <div class="field"><label for="notes">Anything that went wrong</label><textarea id="notes" placeholder="e.g. the LED needed the jumper before it lit"></textarea></div>
+      <div class="sheet-actions"><button class="btn primary" type="submit" id="copyBtn">Copy readings</button><span id="copyStatus" role="status"></span></div>
+      <textarea id="copyFallback" readonly hidden aria-label="Readings text to copy"></textarea>
+    </form>
+  </section>
+
+  <footer>
+    <p>These are illustrations. The protection board is drawn from your photos and calliper readings (HW-391 REV2.1, 48 × 19.9 mm, 3.8 mm tall): 0V and 8.4V in the corners of one end, 4.2V in the middle of the other, ⊖ (P−) and ⊕ (P+) just in from it, four square transistors in the middle. The pads are placed to about 0.3 mm; the small parts are placed by eye.</p>
+    <p>The breadboard rows are the ones the steps name. The supply, meter and calliper numbers in the scenes are examples, not expected results.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ------------------------------------------------------------------ steps */
+const STEPS = [
+ {id:'a1',part:'A',title:'Photograph the board',summary:'Both sides, with the steel rule in the picture.',
+  body:['Put both protection boards on the mat. Note what is printed on them.','Find the five copper pads for wires, each with a hole through it: 0V and 8.4V in the corners of one end, 4.2V in the middle of the other end, and two pads marked ⊖ and ⊕ just in from it. ⊖ is P− and ⊕ is P+.','Photograph it from straight above, top side and underside, with the steel rule along its long edge. Hold the phone about 25 cm up.'],
+  check:['Five pads: 0V, 8.4V, 4.2V, ⊖ (P−) and ⊕ (P+).','The rule’s millimetre marks are readable in every photo.'],
+  note:'The protection board sits between the two cells and the robot. It switches the power off if the cells run too low or something shorts. 0V and 8.4V go to the two ends of the cell pair, 4.2V to the joint between the cells, and the robot draws its power from P+ and P−.',
+  dur:7,cam:{p:[0,150,178],t:[0,6,-2]},size:120},
+ {id:'a2',part:'A',title:'Measure the board',summary:'Calliper: length, width, thickness, and height over the tallest part.',
+  body:['Measure the length and width of the board itself.','Measure the thickness at a bare edge, away from parts and pads.','Height: hold the board up, put one jaw under the board and close the other onto the top of the tallest part, one of the black square transistors.','Look at the underside too. If anything sticks out below the board, measure how far.'],
+  check:['Height 4.5 mm or less.'],
+  note:'In the robot this board lies under a printed plate, with the fuse cards on top of it. The plate leaves room for a board up to 4.0 mm tall. If yours is taller, I deepen the plate’s recesses before the fuse cards are ordered.',
+  dur:8,cam:{p:[-95,120,165],t:[-4,40,0]},size:80,sample:true},
+ {id:'b1',part:'B',title:'Solder five test tails',summary:'Half a jumper wire in each pad’s hole, so the board plugs into the breadboard.',
+  body:['Cut three male-to-male jumper wires in half. That gives six tails with a pin at one end; you need five. Female-to-male wires work too if you cut five and keep only the male halves.','Strip about 3 mm from each cut end and tin it.','Push each tail’s bare end about 1 mm into a pad’s hole from the top and solder it there: 0V, 8.4V, 4.2V, ⊖ (P−) and ⊕ (P+). The hole holds the wire while you solder.','Put a tape flag on each tail: 0V, 8.4, 4.2, P+, P−.'],
+  check:['Five shiny joints, none touching a neighbouring pad.','A gentle tug doesn’t move any tail.'],
+  note:'The pads are big areas of copper, so they take longer to heat than a wire. Hold the iron on the pad first, then feed the solder to the pad.',
+  warn:'⊖ and ⊕ are only 1.5 mm apart: check that no solder bridges them. These pads take the pack wires later, so keep the joints small; to take a tail off, heat the joint and pull the wire out.',
+  dur:10,cam:{p:[-20,115,135],t:[0,2,0]},size:90},
+ {id:'b2',part:'B',title:'Build the test circuit',summary:'Two 100 Ω stand in for the cell joint; an LED shows when power gets out.',
+  body:['Check each resistor with the meter on Ω before fitting it: two of 100 Ω, one of 1 kΩ (1,000), one of 10 kΩ. Put the 10 kΩ aside for part D.','Tails into column a: 8.4 into row 8, 4.2 into row 16, 0V into row 24, P+ (⊕) into row 34, P− (⊖) into row 42.','One 100 Ω from row 8 to row 16, the other from row 16 to row 24.','The 1 kΩ from row 34 to row 40. The LED with its long leg in row 40 and its short leg in row 42.','A header pin in column e of row 8 and another in column e of row 24. The supply clips go on these.'],
+  check:['Each part has its two legs in different rows.','The LED’s long leg is the one next to the 1 kΩ.'],
+  note:'Two equal resistors split the supply in half, so the board sees two equal cells and its 4.2V pad sits at the joint. Each row of five holes, a to e, is joined inside the breadboard.',
+  dur:12,cam:{p:[-60,215,268],t:[-25,18,22]},size:150},
+ {id:'b3',part:'B',title:'Supply on at 7.4 V',summary:'7.40 V with a 0.10 A limit. The LED lights.',
+  body:['Set the supply to 7.40 V with a 0.10 A current limit, output off.','Red clip on the pin in row 8, black clip on the pin in row 24. Check them twice.','Turn the output on. The LED lights, and the supply shows about 0.04 A.','If the LED stays dark, push the spare jumper wire between row 42 and row 24 for one second, then pull it out. Some boards stay off until a charger is connected, and this jumper does the same job.'],
+  check:['LED lit, CV lit, current about 0.04 A.'],
+  note:'7.4 V is two cells at 3.7 V each, a half-charged pack. No real cell is used in this lesson.',
+  warn:'Swapped clips can damage the board: red goes to the 8.4V row. Keep the supply at 7.4 V or below for the whole lesson.',
+  dur:9,cam:{p:[70,250,330],t:[40,20,-40]},size:270,sample:true},
+ {id:'c1',part:'C',title:'Turn it down until the LED goes out',summary:'Small steps down. The voltage where the LED goes out is the cut-off.',
+  body:['Turn the voltage down 0.10 V at a time, waiting about two seconds after each step.','Below 6.0 V, use 0.05 V steps.','The moment the LED goes out, stop turning. Write down the voltage on the supply.'],
+  check:['The LED went out between 4.60 and 5.40 V on the supply: 2.30 to 2.70 V per cell.'],
+  note:'Below its cut-off the board opens its switch on P−, so the LED loses its path. That stops the cells being run flat. The robot’s own low-battery stop has to act first, which is why the board’s cut-off must sit low.',
+  dur:10,cam:{p:[40,200,320],t:[60,30,-30]},size:260,sample:true},
+ {id:'c2',part:'C',title:'Measure both cells at the cut-off',summary:'Meter on volts across each half of the stand-in pack.',
+  body:['Leave the supply where it stopped.','Meter on V. Black probe into a free hole in row 24, red probe into row 16: that is the lower cell. Write it down.','Black probe into row 16, red probe into row 8: the upper cell. Write it down.'],
+  check:['Each reads about half of the supply voltage.'],
+  note:'The meter is more accurate than the supply’s display, so these two readings are the ones I use.',
+  dur:9,cam:{p:[70,175,240],t:[-70,15,15]},size:200,sample:true},
+ {id:'c3',part:'C',title:'Bring it back',summary:'Turn back up to 7.4 V and note when the LED returns.',
+  body:['Turn the voltage slowly back up to 7.40 V. If the LED comes back on, note the voltage where it did.','Still dark at 7.40 V? Pull the LED out for five seconds and push it back in.','Still dark? Use the spare jumper from row 42 to row 24 for one second, as in B3. Note which of the three brought it back.'],
+  check:['The LED is lit again at 7.40 V.'],
+  note:'After a cut-off the board has to switch back on when the pack is recharged. Here the jumper stands in for the charger.',
+  dur:9,cam:{p:[40,200,320],t:[60,30,-30]},size:260,sample:true},
+ {id:'d1',part:'D',title:'Standby current',summary:'The 10 kΩ in the 8.4V feed; the meter reads the voltage across it.',
+  body:['Turn the output off. Pull the LED out of the breadboard.','Move the 8.4 tail from row 8 to row 4. Fit the 10 kΩ from row 4 to row 8.','Output on at 7.40 V. Wait ten seconds.','Meter on V: red probe into row 8, black probe into row 4. The reading is in millivolts; write it down.'],
+  check:['160 mV or less, which is 16 µA or less.'],
+  note:'Every 10 mV across the 10 kΩ means 1 µA flowing into the board. The board takes this from the cells all the time, even with the robot switched off.',
+  dur:10,cam:{p:[70,170,235],t:[-70,15,10]},size:200,sample:true},
+ {id:'e1',part:'E',title:'Send the readings',summary:'Fill in the sheet and copy it into the chat with the photos.',
+  body:['Turn the output off and switch the supply off.','Fill in the sheet below and copy it into the chat.','Leave the tails soldered on and the circuit on the breadboard for now, in case I ask for one more reading.'],
+  check:['Every row of the sheet filled in.'],
+  note:'You have two boards. The one you tested goes in the robot if it passes; keep the other untouched as the spare.',
+  dur:7,cam:{p:[-60,190,250],t:[-25,5,60]},size:170}
+];
+const PARTS = {A:'Part A · Receive and measure',B:'Part B · Wire it up',C:'Part C · Low-voltage cut-off',D:'Part D · Standby current',E:'Part E · Send the readings'};
+
+/* --------------------------------------------------------------- page UI */
+let doneSet = new Set();
+try { const raw = localStorage.getItem('l5-done'); if (raw) doneSet = new Set(JSON.parse(raw)); } catch(e) {}
+function saveDone(){ try { localStorage.setItem('l5-done', JSON.stringify([...doneSet])); } catch(e) {} }
+
+const indexEl = $('#index');
+function renderIndex(){
+  indexEl.innerHTML = '';
+  Object.keys(PARTS).forEach(p => {
+    const wrap = document.createElement('div'); wrap.className = 'part';
+    const h = document.createElement('h3'); h.textContent = PARTS[p]; wrap.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'ix-grid';
+    STEPS.forEach((s, i) => {
+      if (s.part !== p) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ix' + (doneSet.has(s.id) ? ' is-done' : ''); b.dataset.i = i;
+      if (i === cur) b.setAttribute('aria-current', 'step');
+      b.innerHTML = '<span class="ix-n"></span><span class="ix-t"></span><span class="ix-d" aria-hidden="true"></span><span class="ix-s"></span>';
+      b.querySelector('.ix-n').textContent = s.id.toUpperCase();
+      b.querySelector('.ix-t').textContent = s.title;
+      b.querySelector('.ix-s').textContent = s.summary;
+      b.setAttribute('aria-label', s.id.toUpperCase() + ', ' + s.title + (doneSet.has(s.id) ? ', done' : ''));
+      b.addEventListener('click', () => { go(i); $('#stage').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'}); });
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid); indexEl.appendChild(wrap);
+  });
+  $('#doneCount').textContent = doneSet.size + ' of ' + STEPS.length + ' done';
+}
+
+function renderCard(){
+  const s = STEPS[cur];
+  $('#cardPart').textContent = PARTS[s.part] + ' · ' + s.id.toUpperCase();
+  $('#cardTitle').textContent = s.title;
+  const ol = $('#cardBody'); ol.innerHTML = '';
+  s.body.forEach(t => { const li = document.createElement('li'); const sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); ol.appendChild(li); });
+  const cw = $('#cardCheckWrap'), cl = $('#cardCheck'); cl.innerHTML = '';
+  if (s.check && s.check.length){ cw.hidden = false; s.check.forEach(t => { const li = document.createElement('li'); li.textContent = t; cl.appendChild(li); }); } else cw.hidden = true;
+  $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || '';
+  $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
+  $('#doneBox').checked = doneSet.has(s.id);
+  $('#hudStep').innerHTML = '';
+  const strong = document.createElement('strong'); strong.textContent = s.id.toUpperCase();
+  $('#hudStep').append(strong, document.createTextNode(' · step ' + (cur + 1) + ' of ' + STEPS.length));
+  $('#hudSample').hidden = !s.sample;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
+}
+
+$('#doneBox').addEventListener('change', e => { const id = STEPS[cur].id; if (e.target.checked) doneSet.add(id); else doneSet.delete(id); saveDone(); renderIndex(); });
+
+/* readings sheet */
+const READ_ROWS = [
+  ['len','Length (mm)','decimal'],
+  ['wid','Width (mm)','decimal'],
+  ['thk','Thickness at a bare edge (mm)','decimal'],
+  ['hgt','Height over the tallest part (mm)','decimal'],
+  ['under','Anything below the board (mm, or none)','text'],
+  ['lit','LED lit at 7.40 V? Did it need the jumper?','text'],
+  ['amp','Supply current at 7.40 V (A)','decimal'],
+  ['cut','Supply voltage when the LED went out (V)','decimal'],
+  ['lo','Lower cell at the cut-off, rows 24 to 16 (V)','decimal'],
+  ['up','Upper cell at the cut-off, rows 16 to 8 (V)','decimal'],
+  ['back','LED back on at (V), or what brought it back','text'],
+  ['sb','Standby: meter across the 10 kΩ (mV)','decimal']
+];
+const COLS = [['b1','board 1']];
+const tbody = $('#readRows');
+READ_ROWS.forEach(([k, label, mode]) => {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th'); th.scope = 'row'; th.className = 'rowhead'; th.textContent = label; tr.appendChild(th);
+  COLS.forEach(([m, name]) => { const td = document.createElement('td'); const inp = document.createElement('input'); inp.id = m + '_' + k; inp.inputMode = mode; inp.setAttribute('aria-label', label + ', ' + name); td.appendChild(inp); tr.appendChild(td); });
+  tbody.appendChild(tr);
+});
+const FORM_IDS = ['boards','notes'].concat(...READ_ROWS.map(([k]) => COLS.map(([m]) => m + '_' + k)));
+try { const saved = JSON.parse(localStorage.getItem('l5-sheet') || '{}'); FORM_IDS.forEach(id => { if (saved[id] != null && document.getElementById(id)) document.getElementById(id).value = saved[id]; }); } catch(e) {}
+$('#sheet').addEventListener('input', () => { try { const o = {}; FORM_IDS.forEach(id => { o[id] = document.getElementById(id).value; }); localStorage.setItem('l5-sheet', JSON.stringify(o)); } catch(e) {} });
+function sheetText(){
+  const v = id => (document.getElementById(id).value || '').trim() || '-';
+  const lines = ['Lesson 5 readings (HW-391 REV2.1, the board under test)', 'Printed on it: ' + v('boards')];
+  COLS.forEach(([m, name]) => {
+    const mv = parseFloat(v(m + '_sb').replace(',', '.'));
+    const ua = isFinite(mv) ? ' = ' + (mv / 10).toFixed(1) + ' uA' : '';
+    lines.push('Board ' + name.slice(-1) + ': ' + v(m + '_len') + ' x ' + v(m + '_wid') + ' mm, board ' + v(m + '_thk') + ' mm, height ' + v(m + '_hgt') + ' mm, below ' + v(m + '_under') +
+      '; LED at 7.40 V: ' + v(m + '_lit') + '; current ' + v(m + '_amp') + ' A; cut-off at ' + v(m + '_cut') + ' V (cells ' + v(m + '_lo') + ' / ' + v(m + '_up') + ' V); back on: ' + v(m + '_back') +
+      '; standby ' + v(m + '_sb') + ' mV' + ua);
+  });
+  lines.push('Notes: ' + v('notes'));
+  return lines.join('\n');
+}
+$('#sheet').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = sheetText(); const fb = $('#copyFallback'); const st = $('#copyStatus');
+  const fallback = () => { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); st.textContent = 'Select the text below and copy it.'; };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { st.textContent = 'Copied. Paste it into the chat.'; fb.hidden = true; }).catch(fallback);
+    else fallback();
+  } catch(err) { fallback(); }
+});
+
+/* --------------------------------------------------------------- 3D setup */
+let cur = 0;
+const hashIdx = () => { const h = (location.hash || '').slice(1).toLowerCase(); return STEPS.findIndex(s => s.id === h); };
+if (hashIdx() >= 0) cur = hashIdx();
+
+const stageEl = $('#stage');
+let gl = null;
+try { if (window.THREE && THREE.OrbitControls) gl = initGL(); } catch(err) { gl = null; if (window.console) console.error(err); }
+if (!gl) { $('#fallback').hidden = false; $('#hudHint').hidden = true; ['#play','#replay','#scrub'].forEach(s => { $(s).disabled = true; }); }
+
+function go(i){
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  renderCard(); renderIndex();
+  try { history.replaceState(null, '', '#' + STEPS[cur].id); } catch(e) {}
+  if (gl) gl.load(cur);
+}
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+});
+
+renderCard(); renderIndex();
+if (gl) gl.load(cur);
+
+/* ================================================================ WebGL */
+function initGL(){
+  const T = THREE;
+  const V = (x=0, y=0, z=0) => new T.Vector3(x, y, z);
+  const UP = V(0, 1, 0), ZF = V(0, 0, 1);
+  const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+  const seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  const lerpV = (a, b, k) => a.clone().lerp(b, k);
+
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.88;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('tabindex', '0');
+  stageEl.prepend(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1.45, 0.5, 9000);
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = true;
+  controls.maxPolarAngle = Math.PI * 0.495;
+
+  (function(){
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    const g = new T.SphereGeometry(50, 32, 16);
+    const cols = []; const pos = g.attributes.position;
+    const top = new T.Color('#d4d9dc'), mid = new T.Color('#646b70'), bot = new T.Color('#1b1f22');
+    for (let i = 0; i < pos.count; i++){ const y = pos.getY(i) / 50; const c = y > 0 ? mid.clone().lerp(top, y) : mid.clone().lerp(bot, -y); cols.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    es.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors:true, side:T.BackSide})));
+    const panel = (w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:0xffffff, side:T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(46, 16, 12, 40, 14); panel(22, 30, -42, 14, -10); panel(16, 16, 30, 10, -36);
+    scene.environment = pm.fromScene(es, 0.03).texture;
+    pm.dispose();
+  })();
+
+  const hemi = new T.HemisphereLight(0xf3f6f8, 0x2a2f32, 0.32); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xffffff, 1.25); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(sun); scene.add(sun.target);
+  const SUN_DIR = V(0.45, 1, 0.38).normalize();
+  function setShadow(target, size){
+    sun.position.copy(target).addScaledVector(SUN_DIR, size * 4); sun.target.position.copy(target);
+    const c = sun.shadow.camera; c.left = -size; c.right = size; c.top = size; c.bottom = -size; c.near = size * 0.2; c.far = size * 10; c.updateProjectionMatrix();
+    sun.shadow.bias = -0.0003; sun.shadow.normalBias = size * 0.002;
+  }
+
+  /* materials */
+  const std = (color, rough=.5, metal=0, extra={}) => new T.MeshStandardMaterial(Object.assign({color, roughness:rough, metalness:metal, envMapIntensity: metal >= .5 ? .85 : .32}, extra));
+  const M = {
+    tin:std('#dfe3e6',.16,1), chrome:std('#e7e9eb',.14,1), steel:std('#a8acb0',.35,1), rubber:std('#26292c',.82),
+    plasticBlack:std('#151617',.55), plasticRed:std('#b3261e',.45), gold:std('#d8ac45',.25,1), ic:std('#18191b',.4), smd:std('#c8b490',.6),
+    bmsPcb:std('#1d6a3e',.5,.05), fetTab:std('#cfd3d6',.25,1),
+    bboard:std('#f0efe9',.72), groove:std('#d6d5ce',.8), bbHole:new T.MeshBasicMaterial({color:'#3a3d40'}),
+    dupont:std('#141516',.6), calHead:std('#2b2e31',.5,.2),
+    resBody:std('#5c86c6',.45), bBrown:std('#6b3a1e',.55), bBlack:std('#141414',.55), bRed:std('#c22a26',.5), bOrange:std('#e0741f',.5),
+    jOrange:std('#e07b2a',.45), jPurple:std('#7d4fc4',.45), jGrey:std('#8d949b',.45), jYellow:std('#e2b62a',.45), jGreen:std('#2f8f4e',.45), jWhite:std('#e8e8e4',.5),
+    ironHandle:std('#2c3238',.7), ironGrip:std('#3d6f93',.8),
+    mat:std('#2f6a4e',.88), bench:std('#8f9390',.78), meterBoot:std('#e7b12a',.62), face:std('#25282b',.5), supply:std('#c9ccce',.55,.3),
+    tape:std('#e7dcc0',.85), hole:new T.MeshBasicMaterial({color:'#120d09'})
+  };
+  Object.values(M).forEach(m => { m.userData.shared = true; });
+  const own = m => { m.userData.shared = false; return m; };
+
+  /* geometry helpers */
+  const mesh = (geo, mat, cast=true) => { const m = new T.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; };
+  const box = (w, h, d, mat) => mesh(new T.BoxGeometry(w, h, d), mat);
+  const tube = (pts, r, mat, seg=64, rs=10) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false), mat);
+  const setTube = (m, pts, r, seg=64, rs=10) => { m.geometry.dispose(); m.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false); };
+  const aim = (obj, tip, dir) => { obj.position.copy(tip); obj.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); };
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); draw(ctx, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; t.userData = {canvas:c, ctx, draw}; return t; }
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function screenPlane(w, h, tex){ return new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshBasicMaterial({map:tex, toneMapped:false}))); }
+
+  /* labels: screen-constant sprites */
+  const SANS = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+  function makeLabel(text, o={}){
+    const fs = 34, pad = 16, lh = fs * 1.22, dot = o.dot !== false;
+    const c = document.createElement('canvas'); let ctx = c.getContext('2d');
+    const font = '600 ' + fs + 'px ' + SANS; ctx.font = font;
+    const lines = String(text).split('\n');
+    const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width));
+    const lx = pad + (dot ? 24 : 0);
+    c.width = Math.ceil(lx + tw + pad); c.height = Math.ceil(lines.length * lh + pad * 1.1);
+    ctx = c.getContext('2d'); ctx.font = font;
+    ctx.fillStyle = o.bg || 'rgba(14,19,24,0.9)'; rr(ctx, 0, 0, c.width, c.height, 12); ctx.fill();
+    if (dot){ ctx.fillStyle = o.dotColor || '#7fb6f5'; ctx.beginPath(); ctx.arc(pad + 7, c.height / 2, 7, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = o.color || '#f2f5f7'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => ctx.fillText(l, lx, pad * 0.55 + lh * (i + 0.5)));
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.42);
+    return s;
+  }
+  function dynTag(at, o={}){
+    const c = document.createElement('canvas'); c.width = 980; c.height = 64; const ctx = c.getContext('2d');
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.position.copy(at); s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.46);
+    let last = null;
+    s.userData.set = text => {
+      if (text === last) return; last = text;
+      ctx.font = '600 32px ' + SANS; const W = Math.ceil(ctx.measureText(text).width + 34);
+      ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = 'rgba(14,19,24,0.9)'; rr(ctx, (c.width - W) / 2, 0, W, c.height, 12); ctx.fill();
+      ctx.fillStyle = '#f2f5f7'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText(text, c.width / 2, c.height / 2 + 1);
+      tex.needsUpdate = true;
+    };
+    s.userData.set(o.text || ' ');
+    const g = new T.Group(); g.add(s); g.userData.set = s.userData.set; return g;
+  }
+  function dotSprite(){
+    const c = document.createElement('canvas'); c.width = c.height = 32; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(14,19,24,0.85)'; ctx.beginPath(); ctx.arc(16, 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(16, 16, 9, 0, Math.PI * 2); ctx.fill();
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1001; s.userData.aspect = 1; s.userData.px = 10; return s;
+  }
+  const lineMat = () => new T.LineBasicMaterial({color:0xffcf4a, transparent:true, depthTest:false, depthWrite:false, toneMapped:false});
+  function callout(text, anchor, offset, o={}){
+    const g = new T.Group(); const s = makeLabel(text, o); const p = anchor.clone().add(offset); s.position.copy(p);
+    const ln = new T.Line(new T.BufferGeometry().setFromPoints([anchor, p]), lineMat()); ln.renderOrder = 999;
+    const d = dotSprite(); d.position.copy(anchor); g.add(ln, d, s); return g;
+  }
+  function tag(text, at, o={}){ const g = new T.Group(); const s = makeLabel(text, o); s.position.copy(at); g.add(s); return g; }
+  function fade(g, k){ g.visible = k > 0.005; g.traverse(o => { if (o.material && !o.material.userData.shared){ o.material.transparent = true; o.material.opacity = k; } }); }
+
+  /* ----------------------------------------------------- permanent bench */
+  (function(){
+    const bench = mesh(new T.PlaneGeometry(5000, 5000), M.bench, false); bench.rotation.x = -Math.PI / 2; bench.position.y = -2.02; scene.add(bench);
+    const mat = box(610, 2, 457, M.mat); mat.position.y = -1; mat.castShadow = false; scene.add(mat);
+    const minor = [], major = [];
+    for (let x = -300; x <= 300; x += 10) (x % 50 === 0 ? major : minor).push(x, .06, -226, x, .06, 226);
+    for (let z = -220; z <= 220; z += 10) (z % 50 === 0 ? major : minor).push(-302, .06, z, 302, .06, z);
+    const mk = (arr, col, op) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const l = new T.LineSegments(g, new T.LineBasicMaterial({color:col, transparent:true, opacity:op})); scene.add(l); };
+    mk(minor, 0x6fa98a, .45); mk(major, 0x9fd0b4, .75);
+  })();
+
+  const stage = new T.Group(); scene.add(stage);
+
+  /* ------------------------------------------------------------ builders */
+  const PIN = 2.54;
+
+  /* 2S protection board, HW-391 REV2.1, drawn from the builder's photos and calliper (2026-12-20):
+     48 x 19.9 mm, 3.8 mm over the transistors. Long side along X, origin at the middle of its
+     underside. 0V and 8.4V pads in the corners of the -X end, 4.2V in the middle of the +X end,
+     P- (marked ⊖) and P+ (⊕) 6.9 mm in from it. Every pad has a plated hole (hx, r). */
+  const BMS = {L:48, W:19.9, T:1.6, H:3.8};
+  const PADS = {
+    '8.4V':{x:-21.55, z:-7.5,  w:4.4, d:3.6, hx:-21.6, r:0.85, out:[-1, 0]},
+    '0V':  {x:-21.55, z: 7.5,  w:4.4, d:3.6, hx:-21.6, r:0.85, out:[-1, 0]},
+    '4.2V':{x: 22.7,  z: 0,    w:2.5, d:4.3, hx: 22.85, r:0.7, out:[1, 0]},
+    'P+':  {x: 16.85, z:-2.55, w:4.4, d:3.6, hx: 17.0, r:1.0, out:[1, -0.45]},
+    'P-':  {x: 16.85, z: 2.55, w:4.4, d:3.6, hx: 17.0, r:1.0, out:[1, 0.45]}
+  };
+  const padOut = n => V(PADS[n].out[0], 0, PADS[n].out[1]).normalize();
+  function bmsSilk(top){
+    const {L, W} = BMS, S = 20;
+    return canvasTex(L * S, Math.round(W * S), (ctx, w, h) => {
+      const X = x => (x + L / 2) * S, Z = z => (top ? z + W / 2 : W / 2 - z) * S;
+      ctx.fillStyle = '#1d6a3e'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#e9efe9'; ctx.fillStyle = '#e9efe9'; ctx.lineWidth = 3; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const txt = (s, x, z, size, rot=0, col='#e9efe9') => { ctx.save(); ctx.translate(X(x), Z(z)); ctx.rotate(rot); ctx.fillStyle = col; ctx.font = '700 ' + Math.round(size * S) + 'px ' + SANS; ctx.fillText(s, 0, 0); ctx.restore(); };
+      const rect = (x0, x1, z0, z1) => { const a = X(x0), b = X(x1), c = Z(z0), d = Z(z1); ctx.strokeRect(Math.min(a, b), Math.min(c, d), Math.abs(b - a), Math.abs(d - c)); };
+      const mark = (x, z, plus) => { ctx.beginPath(); ctx.arc(X(x), Z(z), 1.25 * S, 0, 2 * Math.PI); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(x), Z(z - 1.25)); ctx.lineTo(X(x), Z(z + 1.25)); if (plus){ ctx.moveTo(X(x - 1.25), Z(z)); ctx.lineTo(X(x + 1.25), Z(z)); } ctx.stroke(); };
+      if (top){
+        ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(X(-24), Z(-9.95), X(4) - X(-24), Z(9.95) - Z(-9.95));
+        [[-19.7, -7.9, 2.5, 9.8], [-19.7, -7.9, -4.7, 2.4], [-7.7, 3.7, 2.5, 9.8], [-7.7, 3.7, -4.7, 2.4]].forEach(r => rect(...r));
+        rect(-20.2, 22.2, -9.75, -5.7);
+        txt('0V', -21.9, 4.3, 1.8); txt('8.4V', -21.6, -4.4, 1.6);
+        mark(13.4, 3.2, false); mark(13.4, -2.3, true);
+        txt('CD', 5.6, 3.6, 1.0); txt('PD', 5.6, -1.9, 1.0);
+        ctx.fillStyle = '#eef3ee'; ctx.fillRect(X(15.4), Z(6.7), X(21.9) - X(15.4), Z(9.8) - Z(6.7));
+        txt('20A', 18.65, 8.25, 2.2, 0, '#1d6a3e');
+        txt('4.2V', 22.7, 3.9, 1.5, -Math.PI / 2); txt('HW-391', 22.9, -6.4, 1.5, -Math.PI / 2);
+      } else {
+        ctx.strokeStyle = 'rgba(233,239,233,.35)'; ctx.lineWidth = 4;
+        [[-14, 0, 13, 0], [-2, 0, -2, -9.9], [9, 0, 9, 9.9]].forEach(([a, b, c, d]) => { ctx.beginPath(); ctx.moveTo(X(a), Z(b)); ctx.lineTo(X(c), Z(d)); ctx.stroke(); });
+        ctx.strokeStyle = '#e9efe9'; ctx.lineWidth = 3;
+        txt('8.4V', -21.6, -4.4, 1.6); txt('0V', -21.9, 4.3, 1.8);
+        txt('8.4V锂电池保护板  REV2.1', -2, -7.6, 1.7);
+        rect(-11.5, -6.5, -4.6, -2.4); txt('20A', -9, -3.5, 1.5); txt('均衡充', -1.5, -3.5, 1.5);
+        txt('充电/放电', 9.5, -3.4, 1.3);
+        mark(13.4, -2.3, true); mark(13.4, 3.2, false);
+        txt('4.2V', 22.7, -3.9, 1.5, Math.PI / 2);
+      }
+    });
+  }
+  function makeBMS(){
+    const g = new T.Group(); const {L, W, T:th, H} = BMS;
+    const b = box(L, th, W, M.bmsPcb); b.position.y = th / 2; g.add(b);
+    [true, false].forEach(top => {
+      const sp = new T.Mesh(new T.PlaneGeometry(L, W), own(new T.MeshStandardMaterial({map:bmsSilk(top), roughness:.5, metalness:.05})));
+      sp.rotation.x = top ? -Math.PI / 2 : Math.PI / 2; sp.position.y = top ? th + 0.01 : -0.01; sp.receiveShadow = true; g.add(sp);
+    });
+    Object.values(PADS).forEach(p => [1, -1].forEach(s => {
+      const pd = box(p.w, 0.06, p.d, M.tin); pd.position.set(p.x, s > 0 ? th + 0.04 : -0.04, p.z); g.add(pd);
+      const hl = new T.Mesh(new T.CircleGeometry(p.r, 24), M.hole); hl.rotation.x = -s * Math.PI / 2; hl.position.set(p.hx, s > 0 ? th + 0.075 : -0.075, p.z); g.add(hl);
+    }));
+    const FH = H - th;
+    /* four TO-252 transistors: legs toward the board ends, metal tabs toward the middle */
+    [[-13.1, 1], [-3.3, -1]].forEach(([x, s]) => [6.15, -1.05].forEach(z => {
+      const body = box(6.0, FH, 6.6, M.ic); body.position.set(x, th + FH / 2, z); g.add(body);
+      const tab = box(1.4, 0.5, 5.4, M.fetTab); tab.position.set(x + s * 3.6, th + 0.25, z); g.add(tab);
+      [-2.3, 2.3].forEach(dz => { const leg = box(2.6, 0.45, 0.8, M.fetTab); leg.position.set(x - s * 4.2, th + 0.22, z + dz); g.add(leg); });
+    }));
+    const chip = (x, z, len, wid, mat, alongZ, h=0.55) => {
+      const bb = alongZ ? box(wid, h, len * 0.64, mat) : box(len * 0.64, h, wid, mat); bb.position.set(x, th + h / 2, z); g.add(bb);
+      [-1, 1].forEach(s => { const e = alongZ ? box(wid, h + 0.02, len * 0.18, M.tin) : box(len * 0.18, h + 0.02, wid, M.tin); e.position.set(x + (alongZ ? 0 : s * len * 0.41), th + h / 2, z + (alongZ ? s * len * 0.41 : 0)); g.add(e); });
+    };
+    /* the two big "430" resistors (43 ohm, 2512) in the strip along the 8.4V side */
+    const r430 = canvasTex(256, 128, (ctx, w, h) => { ctx.fillStyle = '#17181a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#e6e6e6'; ctx.font = '600 74px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('430', w / 2, h / 2 + 4); });
+    [-15.5, 17.9].forEach(x => {
+      chip(x, -7.8, 6.3, 3.2, M.ic, false, 0.6);
+      const lp = new T.Mesh(new T.PlaneGeometry(3.6, 2.6), own(new T.MeshBasicMaterial({map:r430, toneMapped:false}))); lp.rotation.x = -Math.PI / 2; lp.position.set(x, th + 0.62, -7.8); g.add(lp);
+    });
+    const sot = (x, z, six) => { const bd = box(six ? 1.6 : 1.4, 1.0, 2.9, M.ic); bd.position.set(x, th + 0.5, z); g.add(bd); const lg = box(six ? 2.7 : 2.4, 0.2, six ? 2.4 : 2.0, M.tin); lg.position.set(x, th + 0.1, z); g.add(lg); };
+    sot(-9.4, -7.8); sot(-5.1, -7.8, true); sot(6.9, -7.8); sot(10.9, -7.8);
+    chip(-0.85, -6.9, 2.0, 1.25, M.smd); chip(-0.85, -8.8, 2.0, 1.25, M.smd); chip(3.2, -6.9, 2.0, 1.25, M.smd); chip(3.2, -8.8, 2.0, 1.25, M.ic);
+    /* protection chip and its parts, between the transistors and the P pads */
+    const ic = box(1.7, 1.0, 3.0, M.ic); ic.position.set(9.7, th + 0.5, 0.4); g.add(ic);
+    const icl = box(2.8, 0.2, 2.6, M.tin); icl.position.set(9.7, th + 0.1, 0.4); g.add(icl);
+    [[7.4, M.ic], [5.1, M.ic], [3.2, M.smd], [-2.1, M.smd], [-4.0, M.ic]].forEach(([z, m]) => chip(9.7, z, 2.0, 1.25, m));
+    chip(13.0, 6.4, 3.2, 1.6, M.ic, true);
+    [[6.5, 2.2], [6.5, -0.65]].forEach(([x, z]) => { const tp = box(1.0, 0.05, 1.0, M.tin); tp.position.set(x, th + 0.03, z); g.add(tp); });
+    g.userData.pad = n => V(PADS[n].hx, th + 0.06, PADS[n].z);
+    return g;
+  }
+  const padW = (bms, n) => bms.userData.pad(n).add(bms.position);
+
+  /* 830-hole breadboard, rows along X (1..63), columns a..j along Z */
+  const BBC = {a:5.5,b:4.5,c:3.5,d:2.5,e:1.5,f:-1.5,g:-2.5,h:-3.5,i:-4.5,j:-5.5};
+  function makeBreadboard(){
+    const g = new T.Group(); const L = 165, D = 55, Hb = 8.5;
+    const body = box(L, Hb, D, M.bboard); body.position.y = Hb / 2; g.add(body);
+    const groove = box(L - 6, 0.4, 2.4, M.groove); groove.position.y = Hb - 0.1; g.add(groove);
+    const pts = [];
+    for (let r = 1; r <= 63; r++) Object.values(BBC).forEach(c => pts.push([(r - 32) * PIN, c * PIN]));
+    [7.6, 8.6, -7.6, -8.6].forEach(c => { for (let r = 2; r <= 62; r++) if (r % 6 !== 1) pts.push([(r - 32) * PIN, c * PIN]); });
+    const inst = new T.InstancedMesh(new T.PlaneGeometry(1.0, 1.0), M.bbHole, pts.length);
+    const m4 = new T.Matrix4(), q = new T.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2), s1 = V(1, 1, 1);
+    pts.forEach(([x, z], i) => { m4.compose(V(x, Hb + 0.02, z), q, s1); inst.setMatrixAt(i, m4); });
+    g.add(inst);
+    const tex = canvasTex(1650, 550, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const X = x => (x + L / 2) * 10, Z = z => (z + D / 2) * 10;
+      [[-9.3, '#c62f2a'], [-6.9, '#2b5fb8'], [6.9, '#2b5fb8'], [9.3, '#c62f2a']].forEach(([c, col]) => { ctx.fillStyle = col; ctx.fillRect(X(-78), Z(c * PIN) - 3, X(78) - X(-78), 6); });
+      ctx.fillStyle = '#5a5e62'; ctx.font = '700 24px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      Object.entries(BBC).forEach(([n, c]) => { ctx.fillText(n, X(-80.9), Z(c * PIN)); ctx.fillText(n, X(80.9), Z(c * PIN)); });
+      ctx.font = '600 17px ' + SANS;
+      [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60].forEach(r => { ctx.fillText(String(r), X((r - 32) * PIN), Z(6.55 * PIN)); ctx.fillText(String(r), X((r - 32) * PIN), Z(-6.55 * PIN)); });
+    });
+    const top = new T.Mesh(new T.PlaneGeometry(L, D), own(new T.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false})));
+    top.rotation.x = -Math.PI / 2; top.position.y = Hb + 0.03; g.add(top);
+    return g;
+  }
+  const HB = 8.5;
+  const hole = (r, c) => V((r - 32) * PIN, HB, BBC[c] * PIN);
+
+  /* half a jumper wire soldered to a pad; the pin end goes into a breadboard hole */
+  const outDir = out => typeof out === 'number' ? V(out, 0, 0) : out.clone();
+  function tail(S, pad, out, h, mat){
+    const g = new T.Group(); S.add(g); const o = outDir(out);
+    const v = box(2.5, 12, 2.5, M.dupont); v.position.copy(h).add(V(0, 6, 0)); g.add(v);
+    const a = h.clone().add(V(0, 12, 0));
+    const p1 = pad.clone().addScaledVector(o, 5).add(V(0, 1.2, 0)), p2 = pad.clone().addScaledVector(o, 13).add(V(0, 9, 0));
+    const mid = p2.clone().lerp(a, 0.5).add(V(0, 24, 0));
+    g.add(tube([pad.clone().add(V(0, -1.2, 0)), pad.clone().add(V(0, 0.85, 0)), p1, p2, mid, a.clone().add(V(0, 10, 0)), a], 0.75, mat, 70, 8));
+    const blob = mesh(new T.SphereGeometry(1.5, 14, 10), M.tin); blob.scale.set(1.3, 0.45, 1.0); blob.position.copy(pad).add(V(0, 0.55, 0)); g.add(blob);
+    return g;
+  }
+  function tailLoose(S, pad, out, end, dir, mat){
+    const g = new T.Group(); S.add(g); const o = outDir(out);
+    const hz = box(2.5, 2.5, 14, M.dupont); hz.quaternion.setFromUnitVectors(ZF, dir); hz.position.copy(end).addScaledVector(dir, 7); g.add(hz);
+    const p1 = pad.clone().addScaledVector(o, 5).add(V(0, 1.2, 0)), p2 = pad.clone().addScaledVector(o, 14).add(V(0, 5, 0));
+    g.add(tube([pad.clone().add(V(0, -1.2, 0)), pad.clone().add(V(0, 0.85, 0)), p1, p2, end.clone().addScaledVector(dir, -10).add(V(0, 2, 0)), end], 0.75, mat, 60, 8));
+    const blob = mesh(new T.SphereGeometry(1.5, 14, 10), M.tin); blob.scale.set(1.3, 0.45, 1.0); blob.position.copy(pad).add(V(0, 0.55, 0)); g.add(blob);
+    return g;
+  }
+
+  /* axial resistor between two holes; bands are material keys */
+  function resistor(S, h1, h2, bands){
+    const g = new T.Group(); S.add(g);
+    const lift = 3.4, y = HB + lift;
+    const dir = h2.clone().sub(h1); dir.y = 0; dir.normalize();
+    const mid = h1.clone().lerp(h2, 0.5); mid.y = y;
+    const body = mesh(new T.CylinderGeometry(1.15, 1.15, 6.2, 16), M.resBody); body.quaternion.setFromUnitVectors(UP, dir); body.position.copy(mid); g.add(body);
+    [-2.3, -1.4, -0.5, 0.4, 2.2].forEach((o, i) => { const bd = mesh(new T.CylinderGeometry(1.2, 1.2, 0.5, 16), M[bands[i]]); bd.quaternion.copy(body.quaternion); bd.position.copy(mid).addScaledVector(dir, o); g.add(bd); });
+    const leg = (h, sgn) => { const e = mid.clone().addScaledVector(dir, sgn * 3.1); g.add(tube([h.clone().add(V(0, -1.5, 0)), h.clone().add(V(0, lift * 0.75, 0)), h.clone().add(V(0, lift, 0)).addScaledVector(dir, -sgn * 0.8), e], 0.28, M.tin, 24, 6)); };
+    leg(h1, -1); leg(h2, 1);
+    return g;
+  }
+  const R100 = ['bBrown','bBlack','bBlack','bBlack','bBrown'], R1K = ['bBrown','bBlack','bBlack','bBrown','bBrown'], R10K = ['bBrown','bBlack','bBlack','bRed','bBrown'];
+
+  function makeLed(S, hA, hK){
+    const g = new T.Group(); S.add(g);
+    const c = hA.clone().lerp(hK, 0.5);
+    [hA, hK].forEach((h, i) => g.add(tube([h.clone().add(V(0, -1.5, 0)), h.clone().add(V(0, 6, 0)), c.clone().add(V((h.x - c.x) * 0.5, 10, 0))], 0.25, M.tin, 16, 6)));
+    const lm = own(new T.MeshStandardMaterial({color:'#c8282c', roughness:.25, transparent:true, opacity:.92, emissive:'#000000', emissiveIntensity:1}));
+    const rim = mesh(new T.CylinderGeometry(2.9, 2.9, 1, 24), lm); rim.position.copy(c).add(V(0, 10.5, 0)); g.add(rim);
+    const body = mesh(new T.CylinderGeometry(2.5, 2.5, 5, 24), lm); body.position.copy(c).add(V(0, 13.5, 0)); g.add(body);
+    const dome = mesh(new T.SphereGeometry(2.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), lm); dome.position.copy(c).add(V(0, 16, 0)); g.add(dome);
+    const glow = new T.PointLight(0xff3020, 0, 60); glow.position.copy(c).add(V(0, 18, 0)); g.add(glow);
+    g.userData.set = on => { lm.emissive.set(on ? '#ff2a1a' : '#000000'); lm.emissiveIntensity = on ? 2.6 : 1; glow.intensity = on ? 1.4 : 0; };
+    g.userData.top = c.clone().add(V(0, 18, 0));
+    return g;
+  }
+  function clipPin(S, h){
+    const sp = box(2.5, 2.5, 2.5, M.plasticBlack); sp.position.copy(h).add(V(0, 1.25, 0)); S.add(sp);
+    const p = box(0.64, 13, 0.64, M.gold); p.position.copy(h).add(V(0, 2, 0)); S.add(p);
+    return h.clone().add(V(0, 7, 0));
+  }
+
+  function makeIron(){
+    const g = new T.Group();
+    const tip = mesh(new T.CylinderGeometry(1.6, 0.35, 7, 14), M.chrome); tip.position.y = 3.5; g.add(tip);
+    const shaft = mesh(new T.CylinderGeometry(2.3, 2.3, 32, 16), M.steel); shaft.position.y = 23; g.add(shaft);
+    const grip = mesh(new T.CylinderGeometry(5.4, 4.6, 42, 20), M.ironGrip); grip.position.y = 60; g.add(grip);
+    const handle = mesh(new T.CylinderGeometry(5.6, 5.4, 50, 20), M.ironHandle); handle.position.y = 106; g.add(handle);
+    return g;
+  }
+  function makeRule(len){
+    const g = new T.Group();
+    const b = box(len, 0.8, 18, M.steel); b.position.y = 0.4; g.add(b);
+    const tex = canvasTex(len * 10, 180, (ctx, w, h) => {
+      ctx.fillStyle = '#c9cdd0'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#1b1d1f';
+      for (let mm = 0; mm <= len; mm++){ const x = mm * 10 + 2; const l = mm % 10 === 0 ? 70 : mm % 5 === 0 ? 48 : 30; ctx.fillRect(x - 1.5, 0, 3, l); if (mm % 10 === 0 && mm > 0 && mm < len){ ctx.font = '600 40px ' + SANS; ctx.textAlign = 'center'; ctx.fillText(String(mm / 10), x, 110); } }
+    });
+    const top = new T.Mesh(new T.PlaneGeometry(len, 18), own(new T.MeshStandardMaterial({map:tex, roughness:.35, metalness:.5})));
+    top.rotation.x = -Math.PI / 2; top.position.y = 0.81; g.add(top);
+    return g;
+  }
+
+  function makeCaliper(){
+    const g = new T.Group();
+    const beam = box(3, 80, 16, M.steel); beam.position.set(1.5, 32, 0); g.add(beam);
+    const fj = box(12, 4, 4.6, M.steel); fj.position.set(-6, -2, 0); g.add(fj);
+    const base = box(6, 10, 16, M.steel); base.position.set(1.5, -5, 0); g.add(base);
+    const slider = new T.Group(); g.add(slider);
+    const sj = box(12, 4, 4.6, M.steel); sj.position.set(-6, 2, 0); slider.add(sj);
+    const head = box(8, 30, 22, M.calHead); head.position.set(7, 18, 0); slider.add(head);
+    const draw = (ctx, w, h, s) => { ctx.fillStyle = '#9fae9a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#1b1e1a'; ctx.font = '600 92px ' + MONO; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(s, w - 74, h / 2 + 6); ctx.font = '600 34px ' + SANS; ctx.textAlign = 'left'; ctx.fillText('mm', w - 68, h / 2 + 22); };
+    const tex = canvasTex(320, 200, (ctx, w, h) => draw(ctx, w, h, '0.00'));
+    const scr = screenPlane(19, 12, tex); scr.rotation.y = Math.PI / 2; scr.position.set(11.05, 22, 0); slider.add(scr);
+    let last = '';
+    g.userData.set = gap => { slider.position.y = gap; const s = gap.toFixed(2); if (s !== last){ last = s; const d = tex.userData; draw(d.ctx, d.canvas.width, d.canvas.height, s); tex.needsUpdate = true; } };
+    return g;
+  }
+
+  function drawSupplyFace(ctx, w, h, st){
+    ctx.fillStyle = '#2a2d30'; ctx.fillRect(0, 0, w, h);
+    const win = (x, y, ww, hh) => { ctx.fillStyle = '#0b0c0d'; rr(ctx, x, y, ww, hh, 8); ctx.fill(); };
+    win(26, 26, 266, 118); win(308, 26, 266, 118);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    ctx.font = '600 62px ' + MONO; ctx.fillStyle = '#ffb02e'; ctx.fillText(st.v, 250, 84);
+    ctx.fillStyle = '#58f08a'; ctx.fillText(st.a, 532, 84);
+    ctx.font = '600 30px ' + SANS; ctx.fillStyle = '#ffb02e'; ctx.fillText('V', 280, 112); ctx.fillStyle = '#58f08a'; ctx.fillText('A', 562, 112);
+    const lamp = (x, label, on, col) => { ctx.fillStyle = on ? col : '#3b3f43'; ctx.beginPath(); ctx.arc(x, 182, 9, 0, Math.PI * 2); ctx.fill(); ctx.textAlign = 'left'; ctx.font = '600 22px ' + SANS; ctx.fillStyle = '#c9cdd0'; ctx.fillText(label, x + 16, 183); };
+    lamp(40, 'CV', st.cv, '#58f08a'); lamp(130, 'CC', st.cc, '#ff5a4a');
+    ctx.textAlign = 'center'; ctx.font = '600 20px ' + SANS; ctx.fillStyle = '#aeb3b7';
+    ctx.fillText('VOLTAGE', 90, 380); ctx.fillText('CURRENT', 230, 380); ctx.fillText('OUTPUT', 470, 270);
+    ctx.fillStyle = st.out ? '#58f08a' : '#3b3f43'; ctx.beginPath(); ctx.arc(520, 230, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#aeb3b7'; ctx.fillText('+', 430, 384); ctx.fillText('−', 510, 384);
+  }
+  function makeSupply(){
+    const g = new T.Group();
+    const body = box(150, 110, 220, M.supply); body.position.set(0, 55, 0); g.add(body);
+    const tex = canvasTex(600, 440, (ctx, w, h) => drawSupplyFace(ctx, w, h, {v:'07.40', a:'0.100', cv:false, cc:false, out:false}));
+    const face = screenPlane(150, 110, tex); face.position.set(0, 55, 110.15); g.add(face);
+    const knob = x => { const k = mesh(new T.CylinderGeometry(11, 12, 12, 32), M.rubber); k.rotation.x = Math.PI / 2; k.position.set(x, 35, 116); g.add(k); return k; };
+    g.userData.vKnob = knob(-52.5); knob(-17.5);
+    const post = (x, mat) => { const p = mesh(new T.CylinderGeometry(4.5, 5, 10, 20), mat); p.rotation.x = Math.PI / 2; p.position.set(x, 27.5, 115); g.add(p); const n = mesh(new T.CylinderGeometry(2, 2, 6, 12), M.chrome); n.rotation.x = Math.PI / 2; n.position.set(x, 27.5, 122); g.add(n); };
+    post(32.5, M.plasticRed); post(52.5, M.plasticBlack);
+    const btn = box(16, 9, 5, M.rubber); btn.position.set(42.5, 52, 112); g.add(btn);
+    let last = '';
+    g.userData.set = st => { const key = JSON.stringify(st); if (key === last) return; last = key; const d = tex.userData; drawSupplyFace(d.ctx, d.canvas.width, d.canvas.height, st); tex.needsUpdate = true; };
+    g.userData.posts = {red:V(32.5, 27.5, 125), black:V(52.5, 27.5, 125)};
+    return g;
+  }
+  function drawMeterFace(ctx, w, h, st){
+    ctx.fillStyle = '#a9b3a3'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#1c1f1b'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.font = '600 118px ' + MONO; ctx.fillText(st.v, w - 96, h / 2 + 8);
+    ctx.font = '600 44px ' + SANS; ctx.textAlign = 'left'; ctx.fillText(st.u || 'V', w - 88, h / 2 + 28);
+    ctx.font = '600 30px ' + SANS; ctx.fillText(st.mode || 'DC', 20, 36);
+  }
+  function makeMeter(){
+    const g = new T.Group();
+    const body = box(82, 30, 160, M.meterBoot); body.position.y = 15; g.add(body);
+    const face = box(70, 1, 146, M.face); face.position.y = 30.5; g.add(face);
+    const tex = canvasTex(400, 300, (ctx, w, h) => drawMeterFace(ctx, w, h, {v:'0.00'}));
+    const scr = screenPlane(62, 46.5, tex); scr.rotation.x = -Math.PI / 2; scr.position.set(0, 31.1, -36); g.add(scr);
+    [-24, -8, 8, 24].forEach(x => { const b = box(11, 2, 7, M.rubber); b.position.set(x, 32, 8); g.add(b); });
+    const jack = (x, col) => { const j = mesh(new T.CylinderGeometry(4.2, 4.2, 2, 18), col); j.position.set(x, 31.5, 56); g.add(j); const hl = new T.Mesh(new T.CircleGeometry(1.8, 14), M.hole); hl.rotation.x = -Math.PI / 2; hl.position.set(x, 32.6, 56); g.add(hl); };
+    jack(-16, M.plasticBlack); jack(16, M.plasticRed);
+    let last = '';
+    g.userData.set = st => { const key = JSON.stringify(st); if (key === last) return; last = key; const d = tex.userData; drawMeterFace(d.ctx, d.canvas.width, d.canvas.height, st); tex.needsUpdate = true; };
+    g.userData.jacks = {black:V(-16, 32, 56), red:V(16, 32, 56)};
+    return g;
+  }
+  function makeProbe(mat){
+    const g = new T.Group();
+    const tip = mesh(new T.CylinderGeometry(0.35, 0.8, 16, 12), M.chrome); tip.position.y = 8; g.add(tip);
+    const guard = mesh(new T.CylinderGeometry(6, 6, 2.5, 20), mat); guard.position.y = 17; g.add(guard);
+    const handle = mesh(new T.CylinderGeometry(4.2, 4.6, 72, 20), mat); handle.position.y = 54; g.add(handle);
+    return g;
+  }
+  function makeClip(boot){
+    const g = new T.Group();
+    const j1 = box(4, 1.2, 14, M.chrome); j1.position.set(0, 1.1, -5); j1.rotation.x = 0.06; g.add(j1);
+    const j2 = box(4, 1.2, 14, M.chrome); j2.position.set(0, -1.1, -5); j2.rotation.x = -0.06; g.add(j2);
+    const hinge = mesh(new T.CylinderGeometry(1.4, 1.4, 5, 12), M.steel); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, 0, -12); g.add(hinge);
+    if (boot){ const b = box(6.5, 6, 13, boot); b.position.set(0, 0, -15); g.add(b); }
+    return g;
+  }
+
+  /* ------------------------------------------------------------ rigs */
+  const BMS_POS = V(-30, 0, 80), SUP_POS = V(180, 0, -160), MET_POS = V(-175, 0, 60);
+  const ROW = {bp:8, bm:16, bn:24, pp:34, led:40, pn:42, sb:4};
+  const TAILS = [
+    {pad:'8.4V', row:ROW.bp, mat:'jOrange'},
+    {pad:'4.2V', row:ROW.bm, mat:'jYellow'},
+    {pad:'0V',   row:ROW.bn, mat:'jGrey'},
+    {pad:'P+',   row:ROW.pp, mat:'jPurple'},
+    {pad:'P-',   row:ROW.pn, mat:'jGreen'}
+  ];
+  /* o.tails: which tails to draw (true = all), o.parts: resistors + LED + pins, o.sb: standby layout (8.4 tail in row 4, 10 k fitted, LED out) */
+  function rigBoard(S, o={}){
+    const R = {};
+    const bb = makeBreadboard(); S.add(bb); R.bb = bb;
+    const bms = makeBMS(); bms.position.copy(o.bmsAt || BMS_POS); S.add(bms); R.bms = bms;
+    R.tails = {};
+    if (o.tails !== false) TAILS.forEach(tl => {
+      const row = (o.sb && tl.pad === '8.4V') ? ROW.sb : tl.row;
+      R.tails[tl.pad] = tail(S, padW(bms, tl.pad), padOut(tl.pad), hole(row, 'a'), M[tl.mat]);
+    });
+    if (o.parts !== false){
+      R.r1 = resistor(S, hole(ROW.bp, 'c'), hole(ROW.bm, 'c'), R100);
+      R.r2 = resistor(S, hole(ROW.bm, 'b'), hole(ROW.bn, 'b'), R100);
+      R.r3 = resistor(S, hole(ROW.pp, 'c'), hole(ROW.led, 'c'), R1K);
+      R.led = makeLed(S, hole(ROW.led, 'd'), hole(ROW.pn, 'd'));
+      R.pinTop = {red:clipPin(S, hole(ROW.bp, 'e')), black:clipPin(S, hole(ROW.bn, 'e'))};
+      if (o.sb){ R.r10k = resistor(S, hole(ROW.sb, 'c'), hole(ROW.bp, 'd'), R10K); }
+    }
+    return R;
+  }
+  function addSupply(S, R){
+    const sup = makeSupply(); sup.position.copy(SUP_POS); S.add(sup); R.sup = sup;
+    const posts = {red:sup.userData.posts.red.clone().add(SUP_POS), black:sup.userData.posts.black.clone().add(SUP_POS)};
+    const clips = {red:makeClip(M.plasticRed), black:makeClip(M.plasticBlack)};
+    const leads = {red:mesh(new T.BufferGeometry(), M.plasticRed), black:mesh(new T.BufferGeometry(), M.plasticBlack)};
+    ['red', 'black'].forEach(c => S.add(clips[c], leads[c]));
+    R.place = (col, P) => {
+      clips[col].position.copy(P); const back = P.clone().add(V(0, 0, -22)); const p = posts[col];
+      const lane = col === 'red' ? -46 : -54;
+      setTube(leads[col], [p, p.clone().add(V(0, -8, 14)), V(p.x - 18, 2, -12), V(Math.max(back.x + 60, 95), 2, lane), V(back.x + 6, 3, lane + 4), V(back.x + 2, 13, -31), back], 1.7, 90, 8);
+    };
+    R.clipAt = col => R.pinTop[col].clone().add(V(0, -1, 3));
+    R.place('red', R.clipAt('red')); R.place('black', R.clipAt('black'));
+    R.knobAt = SUP_POS.clone().add(V(-52.5, 35, 122));
+    return R;
+  }
+  function addMeter(S, R){
+    const met = makeMeter(); met.position.copy(MET_POS); S.add(met); R.met = met;
+    const jacks = {red:met.userData.jacks.red.clone().add(MET_POS), black:met.userData.jacks.black.clone().add(MET_POS)};
+    const probes = {red:makeProbe(M.plasticRed), black:makeProbe(M.plasticBlack)};
+    const cables = {red:mesh(new T.BufferGeometry(), M.plasticRed), black:mesh(new T.BufferGeometry(), M.plasticBlack)};
+    Object.keys(probes).forEach(k => S.add(probes[k], cables[k]));
+    const PDIR = {red:V(-0.3, 0.85, 0.35).normalize(), black:V(-0.5, 0.8, 0.2).normalize()};
+    R.setProbe = (k, tip) => { aim(probes[k], tip, PDIR[k]); const tl = tip.clone().addScaledVector(PDIR[k], 90); const j = jacks[k]; setTube(cables[k], [tl, tl.clone().addScaledVector(PDIR[k], 16), tl.clone().lerp(j, 0.5).add(V(0, 18, 0)), j.clone().add(V(0, 14, 0)), j], 1.6, 60, 8); };
+    R.inHole = (r, c) => hole(r, c).add(V(0, 0.8, 0));
+    return R;
+  }
+  function probeAnim(R, kfs, t){
+    let i = kfs.findIndex(k => t < k.t1); if (i < 0) i = kfs.length - 1;
+    const k = kfs[i];
+    if (t >= k.t0 || i === 0){ R.setProbe('red', k.r); R.setProbe('black', k.b); return k; }
+    const p = kfs[i - 1]; const u = seg(t, p.t1, k.t0);
+    const mv = (a, b) => lerpV(a, b, u).add(V(0, 26 * Math.sin(Math.PI * u), 0));
+    R.setProbe('red', mv(p.r, k.r)); R.setProbe('black', mv(p.b, k.b)); return null;
+  }
+  const vStr = v => v.toFixed(2).padStart(5, '0');
+  const amps = (v, lit) => (v / 200 + (lit ? Math.max(0, v - 1.9) / 1000 : 0));
+  const supOn = (v, lit) => ({v:vStr(v), a:amps(v, lit).toFixed(3), cv:true, cc:false, out:true});
+
+  /* ------------------------------------------------------------- scenes */
+  const SC = {};
+  SC.a1 = S => {
+    const b1 = makeBMS(); b1.position.set(-32, 0, -4); S.add(b1);
+    const b2 = makeBMS(); b2.rotation.x = Math.PI; b2.position.set(32, BMS.H, -4); S.add(b2);
+    const rule = makeRule(150); rule.position.set(0, 0, 22); S.add(rule);
+    const L1 = callout('0V and 8.4V in the corners of this end', padW(b1, '8.4V'), V(-4, 30, -30));
+    const L1b = callout('4.2V in the middle of this end; ⊖ (P−) and ⊕ (P+) just in from it', padW(b1, '4.2V'), V(4, 40, -40));
+    const L2 = callout('Underside: the same pads, through the holes', V(40, BMS.H, -4), V(-20, 26, -28));
+    const L3 = callout('Steel rule along the long edge', V(-50, 0.8, 22), V(4, 12, 34));
+    const L4 = tag('Photo from straight above, about 25 cm up', V(6, 2, 62), {scale:0.46});
+    S.add(L1, L1b, L2, L3, L4);
+    return t => {
+      const k = seg(t, 0.4, 1.8);
+      b2.position.y = BMS.H + 30 * (1 - k); b2.rotation.x = Math.PI * k;
+      fade(L1, seg(t, 1.6, 2.1)); fade(L1b, seg(t, 2.2, 2.7)); fade(L2, seg(t, 2.9, 3.4)); fade(L3, seg(t, 3.7, 4.2)); fade(L4, seg(t, 4.6, 5.1));
+    };
+  };
+  SC.a2 = S => {
+    const b = makeBMS(); b.position.set(0, 40, 0); S.add(b);
+    const cal = makeCaliper(); cal.rotation.y = -Math.PI / 2; cal.position.set(-13.1, 40, 13.8); S.add(cal);
+    const L1 = callout('One jaw under the board', V(-13.1, 39.5, 7), V(-40, -8, 18));
+    const L2 = callout('Other jaw on a transistor', V(-13.1, 40 + BMS.H + 0.1, 6), V(-34, 30, 30));
+    const L3 = tag('Length, width and thickness: the same calliper', V(0, 80, 0), {scale:0.46});
+    S.add(L1, L2, L3);
+    return t => {
+      cal.userData.set(lerp(12, BMS.H, seg(t, 1.6, 3.6)));
+      fade(L1, seg(t, 0.4, 0.9)); fade(L2, seg(t, 3.6, 4.1)); fade(L3, seg(t, 5.2, 5.7));
+    };
+  };
+  SC.b1 = S => {
+    const b = makeBMS(); b.position.set(0, 0, 0); S.add(b);
+    const iron = makeIron(); S.add(iron);
+    const order = ['8.4V', '0V', '4.2V', 'P+', 'P-'];
+    const mats = {'8.4V':'jOrange', '4.2V':'jYellow', '0V':'jGrey', 'P+':'jPurple', 'P-':'jGreen'};
+    const ends = {'8.4V':[V(-62, 1.3, -24), V(0, 0, -1)], '0V':[V(-62, 1.3, 24), V(0, 0, 1)], 'P+':[V(62, 1.3, -26), V(0, 0, -1)], '4.2V':[V(72, 1.3, 0), V(1, 0, 0)], 'P-':[V(62, 1.3, 26), V(0, 0, 1)]};
+    const names = {'8.4V':'8.4V', '0V':'0V', '4.2V':'4.2V', 'P+':'⊕ = P+', 'P-':'⊖ = P−'};
+    const offs = {'8.4V':V(-14, 26, -16), '0V':V(-14, 26, 16), '4.2V':V(22, 24, 0), 'P+':V(8, 32, -20), 'P-':V(8, 32, 20)};
+    const tails = order.map(n => { const p = padW(b, n); const [e, d] = ends[n]; const g = tailLoose(S, p, padOut(n), e, d, M[mats[n]]); g.visible = false; return g; });
+    const Ls = order.map(n => { const L = callout(names[n], padW(b, n), offs[n]); S.add(L); return L; });
+    const L6 = tag('Wire end into the hole, iron on the pad, then the solder', V(0, 64, -10), {scale:0.46});
+    S.add(L6);
+    const IDIR = V(0.15, 0.75, 0.62).normalize();
+    return t => {
+      const step = 1.6, t0 = 0.6;
+      const i = clamp(Math.floor((t - t0) / step), 0, 4);
+      const u = (t - t0 - i * step) / step;
+      const p = padW(b, order[i]).addScaledVector(padOut(order[i]), -1.6).add(V(0, 0.4, 0));
+      const hover = p.clone().add(V(0, 22, 8));
+      const tip = t < t0 ? hover : t > t0 + 5 * step ? hover : u < 0.25 ? lerpV(hover, p, seg(u, 0, 0.25)) : u > 0.75 ? lerpV(p, hover, seg(u, 0.75, 1)) : p;
+      aim(iron, tip, IDIR);
+      tails.forEach((g, k) => { g.visible = t > t0 + k * step + step * 0.6; });
+      Ls.forEach((L, k) => fade(L, seg(t, t0 + k * step + step * 0.6, t0 + k * step + step * 0.9)));
+      fade(L6, seg(t, 0.4, 0.8) * (1 - seg(t, 3.0, 3.4)));
+    };
+  };
+  SC.b2 = S => {
+    const R = rigBoard(S);
+    const groups = [Object.values(R.tails), [R.r1, R.r2], [R.r3, R.led]];
+    const L1 = callout('Tails in column a: rows 8, 16, 24, 34, 42', hole(ROW.bm, 'a').add(V(0, 12, 0)), V(-40, 40, 48));
+    const L2 = callout('Two 100 Ω: rows 8 to 16 and 16 to 24', hole(ROW.bm, 'c').add(V(0, 4, 0)), V(-20, 46, -44));
+    const L3 = callout('1 kΩ, then the LED, long leg in row 40', R.led.userData.top, V(24, 30, -40));
+    const L4 = callout('Header pins in column e: rows 8 and 24', R.pinTop.black, V(30, 34, -30));
+    S.add(L1, L2, L3, L4);
+    const pins = [];
+    S.traverse(o => { if (o.isMesh && (o.material === M.gold || o.material === M.plasticBlack) && Math.abs(o.position.z - BBC.e * PIN) < 0.5) pins.push(o); });
+    return t => {
+      groups[0].forEach((g, k) => { g.visible = t > 0.4 + k * 0.45; });
+      groups[1].forEach((g, k) => { g.visible = t > 3.4 + k * 0.6; });
+      groups[2].forEach((g, k) => { g.visible = t > 5.6 + k * 0.6; });
+      pins.forEach(p => { p.visible = t > 7.8; });
+      fade(L1, seg(t, 2.6, 3.0)); fade(L2, seg(t, 4.6, 5.0)); fade(L3, seg(t, 6.8, 7.2)); fade(L4, seg(t, 8.2, 8.6));
+    };
+  };
+  SC.b3 = S => {
+    const R = addSupply(S, rigBoard(S));
+    const L1 = callout('7.40 V, limit 0.10 A, output off', SUP_POS.clone().add(V(-40, 90, 110)), V(-60, 50, 60));
+    const L2 = callout('Red clip on row 8, black on row 24', R.pinTop.red, V(-20, 44, -30));
+    const L3 = callout('Output on: the LED lights', R.led.userData.top, V(30, 36, 40));
+    S.add(L1, L2, L3);
+    return t => {
+      const kc = seg(t, 1.2, 3.0);
+      R.place('red', R.clipAt('red').add(V(0, 30 * Math.sin(Math.PI * kc) * 0.6, -50 * (1 - kc))));
+      R.place('black', R.clipAt('black').add(V(0, 30 * Math.sin(Math.PI * kc) * 0.6, -50 * (1 - kc))));
+      const on = t > 4.2;
+      R.sup.userData.set(on ? supOn(7.4, true) : {v:'07.40', a:'0.100', cv:false, cc:false, out:false});
+      R.led.userData.set(on);
+      fade(L1, seg(t, 0.2, 0.7)); fade(L2, seg(t, 3.0, 3.4)); fade(L3, seg(t, 4.4, 4.9));
+    };
+  };
+  const CUT = 5.00, BACK = 6.00;
+  function vDown(t){
+    if (t < 1.0) return 7.40;
+    const a = Math.floor((t - 1.0) / 0.2); if (a < 14) return 7.40 - 0.10 * (a + 1);
+    const b = Math.floor((t - 1.0 - 14 * 0.2) / 0.17); return Math.max(CUT, 6.00 - 0.05 * (b + 1));
+  }
+  SC.c1 = S => {
+    const R = addSupply(S, rigBoard(S));
+    const L1 = callout('Voltage knob: down in small steps', R.knobAt, V(-70, 40, 60));
+    const L2 = callout('LED out: stop and note the voltage', R.led.userData.top, V(30, 40, 46));
+    const vt = dynTag(V(40, 72, 20), {scale:0.5}); S.add(vt);
+    S.add(L1, L2);
+    return t => {
+      const v = vDown(t), lit = v > CUT + 1e-6;
+      R.sup.userData.set(supOn(v, lit)); R.led.userData.set(lit);
+      R.sup.userData.vKnob.rotation.y = -(7.4 - v) * 0.9;
+      vt.userData.set(lit ? (v > 6.0 ? '0.10 V steps' : '0.05 V steps below 6 V') : 'Cut-off at ' + v.toFixed(2) + ' V = ' + (v / 2).toFixed(2) + ' V per cell');
+      fade(L1, seg(t, 0.2, 0.7) * (1 - seg(t, 6.6, 7.0))); fade(L2, seg(t, 8.0, 8.5));
+    };
+  };
+  SC.c2 = S => {
+    const R = addMeter(S, addSupply(S, rigBoard(S)));
+    R.sup.userData.set(supOn(CUT, false)); R.led.userData.set(false);
+    const kfs = [{t0:0, t1:3.6, r:R.inHole(ROW.bm, 'd'), b:R.inHole(ROW.bn, 'd'), v:'2.50'}, {t0:4.4, t1:99, r:R.inHole(ROW.bp, 'd'), b:R.inHole(ROW.bm, 'd'), v:'2.50'}];
+    const L1 = tag('Lower cell: row 24 (black) to row 16 (red)', V(-40, 90, 0), {scale:0.46});
+    const L2 = tag('Upper cell: row 16 (black) to row 8 (red)', V(-40, 90, 0), {scale:0.46});
+    S.add(L1, L2);
+    return t => {
+      const k = probeAnim(R, kfs, t);
+      R.met.userData.set({v: k ? k.v : '----', u:'V', mode:'DC'});
+      fade(L1, seg(t, 0.6, 1.0) * (1 - seg(t, 3.4, 3.8))); fade(L2, seg(t, 4.8, 5.2));
+    };
+  };
+  SC.c3 = S => {
+    const R = addSupply(S, rigBoard(S));
+    const L1 = callout('Slowly back up to 7.40 V', R.knobAt, V(-70, 40, 60));
+    const L2 = callout('Note where the LED comes back', R.led.userData.top, V(30, 40, 46));
+    const vt = dynTag(V(40, 72, 20), {scale:0.5}); S.add(vt);
+    S.add(L1, L2);
+    return t => {
+      const v = t < 0.8 ? CUT : Math.min(7.4, CUT + Math.floor((t - 0.8) / 0.18) * 0.1);
+      const lit = v >= BACK - 1e-6;
+      R.sup.userData.set(supOn(v, lit)); R.led.userData.set(lit);
+      R.sup.userData.vKnob.rotation.y = -(7.4 - v) * 0.9;
+      vt.userData.set(lit ? 'Back on at ' + BACK.toFixed(2) + ' V in this example' : 'LED still out');
+      fade(L1, seg(t, 0.2, 0.7) * (1 - seg(t, 5.0, 5.4))); fade(L2, seg(t, 4.4, 4.9));
+    };
+  };
+  SC.d1 = S => {
+    const Ra = rigBoard(S, {sb:true});
+    const R = addMeter(S, addSupply(S, Ra));
+    const ledFrom = R.led.position.clone();
+    const oldTail = tail(S, padW(R.bms, '8.4V'), -1, hole(ROW.bp, 'a'), M.jOrange);
+    const L1 = callout('LED out', hole(ROW.led, 'd').add(V(0, 4, 0)), V(30, 40, 40));
+    const L2 = callout('8.4 tail moves to row 4', hole(ROW.sb, 'a').add(V(0, 12, 0)), V(-40, 40, 46));
+    const L3 = callout('10 kΩ from row 4 to row 8', hole(6, 'c').add(V(0, 4, 0)), V(-30, 44, -40));
+    const L4 = tag('Every 10 mV here is 1 µA into the board', V(-70, 96, 0), {scale:0.46});
+    S.add(L1, L2, L3, L4);
+    const kfs = [{t0:0, t1:4.4, r:V(-120, 60, 90), b:V(-140, 60, 90), v:'0.00'}, {t0:5.2, t1:99, r:R.inHole(ROW.bp, 'b'), b:R.inHole(ROW.sb, 'd'), v:'58.0'}];
+    return t => {
+      R.led.position.copy(ledFrom).add(V(0, 60 * seg(t, 0.4, 1.4), 0)); R.led.visible = t < 1.4;
+      oldTail.visible = t <= 2.0; R.tails['8.4V'].visible = t > 2.0; R.r10k.visible = t > 3.0;
+      const on = t > 3.6;
+      R.sup.userData.set(on ? {v:'07.40', a:'0.037', cv:true, cc:false, out:true} : {v:'07.40', a:'0.100', cv:false, cc:false, out:false});
+      const k = probeAnim(R, kfs, t);
+      R.met.userData.set({v: k && t > 5.4 ? k.v : '0.00', u:'mV', mode:'DC'});
+      fade(L1, seg(t, 0.4, 0.8) * (1 - seg(t, 1.8, 2.2))); fade(L2, seg(t, 2.0, 2.4) * (1 - seg(t, 4.0, 4.4))); fade(L3, seg(t, 3.0, 3.4) * (1 - seg(t, 5.0, 5.4))); fade(L4, seg(t, 6.0, 6.5));
+    };
+  };
+  SC.e1 = S => {
+    const R = rigBoard(S, {});
+    R.led.userData.set(false);
+    const t1 = tag('Done: copy the sheet into the chat', V(-30, 40, 150), {scale:0.46});
+    S.add(t1);
+    return t => { fade(t1, seg(t, 0.4, 1.0)); };
+  };
+
+  /* ------------------------------------------------------- load + loop */
+  const tmp = V();
+  let update = null, t = 0, playing = !reduced, holdEnd = 1.6;
+  let tween = null;
+  const playBtn = $('#play'), scrub = $('#scrub');
+  function setPlaying(p){ playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; }
+  setPlaying(playing);
+  function clearStage(){
+    stage.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach(m => { if (m && !m.userData.shared){ if (m.map) m.map.dispose(); m.dispose(); } });
+    });
+    while (stage.children.length) stage.remove(stage.children[0]);
+  }
+  function load(i, keepCam){
+    const s = STEPS[i];
+    clearStage();
+    update = SC[s.id] ? SC[s.id](stage) : null;
+    t = (reduced && !playing) ? s.dur : 0;
+    const p = V(...s.cam.p), tg = V(...s.cam.t);
+    setShadow(tg, s.size);
+    const d = p.distanceTo(tg);
+    scene.fog = new T.Fog(stageColor(), d * 2.6, d * 8);
+    renderer.domElement.setAttribute('aria-label', '3D illustration: ' + s.title);
+    if (!keepCam){
+      if (reduced){ camera.position.copy(p); controls.target.copy(tg); tween = null; }
+      else tween = {p0:camera.position.clone(), t0:controls.target.clone(), p1:p, t1:tg, start:performance.now(), dur:900};
+    }
+    if (update) update(t, performance.now() / 1000);
+  }
+  function stageColor(){ const c = getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#dce1e3'; return new T.Color(c); }
+  function applyTheme(){
+    const css = getComputedStyle(document.documentElement);
+    const sc = new T.Color(css.getPropertyValue('--stage').trim() || '#dce1e3');
+    renderer.setClearColor(sc, 1); if (scene.fog) scene.fog.color.copy(sc);
+    M.bench.color.set(css.getPropertyValue('--bench').trim() || '#8f9390');
+  }
+  applyTheme();
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch(e) {}
+  new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+  playBtn.addEventListener('click', () => { const s = STEPS[cur]; if (!playing && t >= s.dur) t = 0; setPlaying(!playing); });
+  $('#replay').addEventListener('click', () => { t = 0; setPlaying(true); });
+  scrub.addEventListener('input', () => { setPlaying(false); t = scrub.value / 1000 * STEPS[cur].dur; });
+  renderer.domElement.addEventListener('keydown', e => { if (e.key === ' '){ setPlaying(!playing); e.preventDefault(); } });
+
+  function resize(){
+    const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stageEl); resize();
+
+  function scaleSprites(){
+    const hpx = renderer.domElement.clientHeight || 1; const k = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / hpx;
+    const ui = stageEl.clientWidth < 600 ? 0.82 : 1;
+    stage.traverse(o => { if (o.isSprite && o.userData.px){ const d = camera.position.distanceTo(o.getWorldPosition(tmp)); const hh = o.userData.px * ui * d * k; o.scale.set(hh * o.userData.aspect, hh, 1); } });
+  }
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const s = STEPS[cur];
+    if (playing){ t += dt; if (t > s.dur + holdEnd) t = 0; }
+    const tt = Math.min(t, s.dur);
+    if (update) update(tt, now / 1000);
+    if (document.activeElement !== scrub) scrub.value = Math.round(tt / s.dur * 1000);
+    if (tween){ const k = ease(clamp((now - tween.start) / tween.dur)); camera.position.copy(tween.p0).lerp(tween.p1, k); controls.target.copy(tween.t0).lerp(tween.t1, k); if (k >= 1) tween = null; }
+    controls.update(); scaleSprites(); renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  const s0 = STEPS[cur]; camera.position.set(...s0.cam.p); controls.target.set(...s0.cam.t);
+  requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => load(cur, true));
+  return {load: i => load(i, false)};
+}
+})();
+</script>

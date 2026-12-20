@@ -75,15 +75,15 @@
    "taps": [
     [
      "MID",
-     11.5
+     4.0
     ],
     [
      "B_MINUS",
-     5.9
+     4.2
     ],
     [
      "B_PLUS",
-     9.8
+     8.2
     ]
    ]
   },
@@ -91,11 +91,11 @@
    "check": "pad_to_fuse_stubs_at_most_15mm",
    "ok": true,
    "stub_mm": {
-    "MID": 11.5,
-    "B_MINUS": 5.9,
-    "B_PLUS": 9.8
+    "MID": 4.0,
+    "B_MINUS": 4.2,
+    "B_PLUS": 8.2
    },
-   "note": "straight-line pad-to-fuse distance; pads E from HW-391 photos"
+   "note": "straight-line pad-to-fuse distance; pads measured on the received HW-391 (2026-12-20)"
   }
  ]
 }

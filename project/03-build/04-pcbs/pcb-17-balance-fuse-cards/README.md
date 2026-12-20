@@ -33,7 +33,7 @@ KiCad (x, y down) to droid CAD: card A X = x − 59.0, Y = 124.0 − y; card B X
 
 ## Open
 
-- **Received HW-391:** confirm the pad corners (the `BMS_PADS` values are estimates from the listing photos) and the full board height. If board + card exceeds the pack-to-plate gap at either end, deepen that CH-106 relief, keeping at least a 1.5 mm roof, and re-run `check_ch103_protection.py`.
+- **Received HW-391: measured 2026-12-20** (bench Lesson 5 A1/A2). 48.0 × 19.9 mm, 3.8 mm over the TO-252s, inside the 4.0 mm the cards and CH-106 reliefs were drawn for, so no relief changes. The pads are not all in corners: 0V and 8.4V are (15.0 mm apart, 2.4 mm in), but 4.2V is centred on its end, so card A's tap is 4.0 mm from its fuse instead of 11.5 mm. Every pad is plated through. `BMS_PADS` now holds the measured positions, with B− at −X (board component side down); with the component side up, B− and B+ swap sides, so card B's two inputs would cross. Decide the face at the pack build. `check_ch103_protection.py` re-run with the measured pads: 12/12, pad-to-fuse 4.0 (BM) / 4.2 (B−) / 8.2 (B+) mm, was 11.5 / 5.9 / 9.8.
 - **Potting:** thin silicone or epoxy, ≤ 0.6 mm over the fuse. The fuse ratings assume an uncoated part, so N5 is run with the cards potted ([D-116](../../decisions.md#d-116)).
 - **N5:** the PD60 open-tap, adjacent-short and main-lead-off cases, plus 0.5 A fuse heating, per D-116. W02P stays unbuilt until N5 passes.
 

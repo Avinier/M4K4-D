@@ -35,7 +35,7 @@ Source: the builder's chat message of 2026-12-08, answering the chassis parts li
 | Araldite Standard (ordered 2026-11-21) | CH-112 | Pack count not reported |
 | Espressif ESP32-S3-DevKitC-1-N8 (Sharvi Electronics, ordered 2026-11-19) | CH-045 | Check the module label says N8 with no R, and the board is v1.1 (RGB LED on GPIO38) |
 | Motor-driver protection set (ordered 2026-11-08) | CH-104 | Article never reported. Check for 2 × SMBJ8.5A, 2 × 100 µF ≥ 16 V and 2 × 0.1 µF |
-| 2S battery protection board | CH-023 | Two orders are on record: Robocraze TIFPS0629 (2026-11-19) and FlyRobo (2026-11-27). The builder did not say which came, or how many boards. Run the D-038 bench acceptance before any cells go on |
+| 2S battery protection board | CH-023 | Two HW-391 REV2.1 boards in hand (builder's photo, 2026-12-20): the FlyRobo one (order 1126014, 2026-11-27, Rs 75) and a second identical board, likely the Robocraze TIFPS0629 order (2026-11-19). Bench Lesson 5 A1/A2 done 2026-12-20 (48.0 × 19.9 mm, 3.8 mm tall); the builder skipped the cut-off, release and standby tests (2026-12-20); at the pack build check P+ to P− reads the pack voltage, and the other board is the spare |
 | WAGO 221-415 lever splices (ordered 2026-11-21) | HN-006 | Quantity not reported; 3 advised (2 fitted + 1 spare) |
 | Micro-Fit 3.0 housings and terminals (ordered 2026-11-21) | HN-003 | Not yet counted against the order lines on the BOM row |
 

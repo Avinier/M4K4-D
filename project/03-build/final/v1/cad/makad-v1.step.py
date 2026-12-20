@@ -982,7 +982,13 @@ BALANCE = dict(
 # worst-case BMS height 4.0 mm, listing 3.4 mm, CAD board still the 2.9 mm
 # placeholder, so the cards are drawn 1.1 mm above it and 0.2 mm under the
 # pocket floor). Card B's pocket stops at X 49.0, clear of the M2 boss pilot at X 50.3.
-BMS_PADS = {"B_MINUS": (37.5, -22.8), "B_PLUS": (55.0, -22.8), "MID": (55.0, 22.8)}  # E: corners per HW-391 photos
+# Pads measured 2026-12-20 (bench Lesson 5 A1/A2, builder's photos against the calliper, +-0.3 mm):
+# the received HW-391 REV2.1 is 48.0 x 19.9 mm, 3.8 mm over its TO-252s; every pad is plated through.
+# 0V and 8.4V hole centres sit 2.4 mm in from their end, 15.0 mm apart; 4.2V is centred on the
+# other end, 1.1 mm in; P-/P+ (silk ⊖/⊕) sit 6.9 mm in from that end, 5.1 mm apart, P- on the 0V
+# side. B- is kept at -X as before, which is the board lying component side down; component side
+# up swaps B- and B+.
+BMS_PADS = {"B_MINUS": (38.75, -21.6), "B_PLUS": (53.75, -21.6), "MID": (46.25, 22.85)}  # measured 2026-12-20
 BALANCE_FUSE = dict(cards=(
     dict(name="PY_BM", carrier=(41.0, 47.0, 15.0, 24.0, 55.3, 57.3),          # PCB-17 card A, 6 x 9
          fuses=(("MID", (43.2, 44.8, 17.9, 21.1, 56.1, 56.65)),),
