@@ -2,7 +2,7 @@
 
 Prepared 2026-11-23. **For quotation and supplier CAM/DFM review; no order has been placed.** This is a first hardware batch, not evidence of completed functional or battery-protection qualification.
 
-**PCB-08: no hold; its last check, the received yaw servo plug against J5, passed on 2026-12-13 (D-138). PCB-12: QUOTE ONLY, ON HOLD pending its existing release gates. PCB-10 is rev B (D-142): its left motor lines moved from GPIO37/36 to GPIO40/39 so the builder's N8R8 DevKitC fits; no hold: its last check, the DevKitC's v1.1 layout (header rows 22.86 mm apart, pin labels in order), passed on 2026-12-14 (D-143). Quote rev B only; rev A is superseded. No board in this handoff is authorized for production.** See `release-status.csv` and each board folder’s `QUOTE-ONLY.txt`. Omitting PCB-12 R7 from lab assembly does not lift its hold.
+**PCB-08: no hold; its last check, the received yaw servo plug against J5, passed on 2026-12-13 (D-138). PCB-12: no hold; its two checks, the yaw servo on the 3.3 V bus and the builder's ESP32-S3-Zero, passed on 2026-12-20 (D-147). PCB-10 is rev B (D-142): its left motor lines moved from GPIO37/36 to GPIO40/39 so the builder's N8R8 DevKitC fits; no hold: its last check, the DevKitC's v1.1 layout (header rows 22.86 mm apart, pin labels in order), passed on 2026-12-14 (D-143). Quote rev B only; rev A is superseded. No board in this handoff is authorized for production.** See `release-status.csv` and each board folder’s `QUOTE-ONLY.txt`. PCB-12 R7 stays off the lab assembly; the builder fits it at bring-up (D-147).
 
 For comparative pricing only, quote **three sets**: three each of PCB-08/09/10/11/12/15, plus three PCB-17 card A and three card B. Quote setup, fabrication, two-sided SMT where required, THT soldering, consignment handling, panel engineering, separation, electrical bare-board test, inspection and delivery separately. Quantities may be adjusted after the quote; do not assume already ordered components cover three sets.
 
@@ -52,7 +52,7 @@ The single-board DRC rules use 0.16 mm copper clearance (PCB-15: 0.15 mm), 0.2 m
 3. Reannotated panel BOM/CPL, top/bottom placement previews, and confirmation of consigned quantities and substitutions.
 4. Reviewable final manufacturing files. The reference panel drawing is not production Gerber tooling and has no qualified breakaway tabs.
 
-Functional checks (Pi/MCU boot, link communication, display/servo interface, R7 selection, Hall calibration, mechanical fit and PCB-17 fuse coordination) remain first-batch acceptance work. These checks do not by themselves identify an artwork defect, but the explicit PCB-12 hold and PCB-10's DevKitC layout check remain in force; this package does not release them. PCB-17 must not be connected to the battery system before its protection assessment/testing is completed.
+Functional checks (Pi/MCU boot, link communication, display/servo interface, R7 selection, Hall calibration, mechanical fit and PCB-17 fuse coordination) remain first-batch acceptance work. These checks do not by themselves identify an artwork defect. The PCB-12 hold and PCB-10's DevKitC layout check are closed (D-147, D-143); this package still authorizes no production. PCB-17 must not be connected to the battery system before its protection assessment/testing is completed.
 
 ## Reproduction
 

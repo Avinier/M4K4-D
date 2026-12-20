@@ -7,6 +7,7 @@ Plug in ONE servo at a time. Run from project/03-build/bench:
     .venv/bin/python feetech_check.py info  --id 1      # read-only report, changes nothing
     .venv/bin/python feetech_check.py watch --id 1      # torque off: turn the horn by hand, watch the angle
     .venv/bin/python feetech_check.py move  --id 1      # small move at a 30 % torque limit, then torque off
+    .venv/bin/python feetech_check.py talk  --id 1      # 1,000 position reads; counts any that fail
     .venv/bin/python feetech_check.py setid 2 --id 1    # change the ID (stored in the servo's EEPROM)
 
 Make the venv once:  uv venv .venv && uv pip install --python .venv feetech-servo-sdk pyserial
@@ -130,7 +131,8 @@ def cmd_scan(bus, args):
             print(f"  found ID {sid}, model number {model}, at {baud} baud")
     if not any_found:
         print("Nothing answered. Check: servo plugged into a 3-pin GVS port, supply ON at the\n"
-              "V1/G terminal, adapter switch on 5V. Then try --all-bauds.")
+              "V1/G terminal, adapter switch where the lesson says (5V, or 3.3V for the PCB-12 test).\n"
+              "Then try --all-bauds.")
 
 
 def cmd_info(bus, sid):
@@ -163,6 +165,30 @@ def cmd_info(bus, sid):
     print(f"Servo ID {sid} at {bus.baud} baud")
     for name, val in rows:
         print(f"  {name:<20} {val}")
+
+
+def cmd_talk(bus, sid, count):
+    """Read the position `count` times and count replies that are missing or corrupted.
+    Each read is a command the servo must decode and a reply the adapter must decode, so a
+    clean run at the 3.3V switch setting shows the bus works both ways at 3.3 V (PCB-12 B5)."""
+    if bus.ping(sid) is None:
+        sys.exit(f"No answer from ID {sid} at {bus.baud} baud. Run 'scan' first.")
+    bad = {}
+    t0 = time.time()
+    for i in range(count):
+        _, result, _ = bus.pk.read2ByteTxRx(bus.port, sid, POS)
+        if result != COMM_SUCCESS:
+            why = bus.pk.getTxRxResult(result)
+            bad[why] = bad.get(why, 0) + 1
+        if (i + 1) % 250 == 0:
+            print(f"  {i + 1} reads, {sum(bad.values())} failed", flush=True)
+    failed = sum(bad.values())
+    print(f"{count} reads of ID {sid} at {bus.baud} baud in {time.time() - t0:.1f} s: "
+          f"{count - failed} good, {failed} failed")
+    for why, n in bad.items():
+        print(f"  {n} x {why}")
+    print("PASS: every reply came back clean." if failed == 0 else
+          "FAIL: some replies were lost or corrupted. Note the count and tell Claude.")
 
 
 def cmd_watch(bus, sid, seconds):
@@ -251,7 +277,7 @@ def cmd_setid(bus, sid, new):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["scan", "info", "watch", "move", "setid"])
+    ap.add_argument("command", choices=["scan", "info", "watch", "move", "talk", "setid"])
     ap.add_argument("new_id", nargs="?", type=int, help="for setid: the new ID")
     ap.add_argument("--id", type=int, default=1, help="servo ID to talk to (factory default 1)")
     ap.add_argument("--port", help="serial port (found automatically if only one)")
@@ -263,6 +289,7 @@ def main():
     ap.add_argument("--acc", type=int, default=20, help="move: acceleration (0 means unlimited)")
     ap.add_argument("--torque", type=int, default=300, help="move: torque limit, 0-1000 (300 = 30 %%)")
     ap.add_argument("--settle", type=float, default=1.5, help="move: seconds per step")
+    ap.add_argument("--count", type=int, default=1000, help="talk: how many reads")
     args = ap.parse_args()
     if args.speed <= 0 or args.acc <= 0:
         sys.exit("speed and acc must be above 0 (0 means unlimited on these servos)")
@@ -277,6 +304,8 @@ def main():
             cmd_watch(bus, args.id, args.seconds)
         elif args.command == "move":
             cmd_move(bus, args.id, args)
+        elif args.command == "talk":
+            cmd_talk(bus, args.id, args.count)
         elif args.command == "setid":
             if args.new_id is None:
                 sys.exit("setid needs the new ID, e.g. 'setid 2 --id 1'")

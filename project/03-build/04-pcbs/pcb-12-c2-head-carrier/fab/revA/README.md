@@ -48,12 +48,12 @@ Exported 2026-11-10 from `../../design/pcb-12-c2-head-carrier.kicad_pcb` by `pyt
 
 ## Before ordering
 
-- Meter a received Zero: 5V pad to USB VBUS, GND, 3V3. Confirm GPIO1–9 by firmware toggle, and confirm that the castellation pitch and edge positions match the land pattern.
-- B5: ST3215-HS VIH/VIL, output high and unpowered leakage against the 3.3 V LVC bus.
+- Meter a received Zero: 5V pad to USB VBUS, GND, 3V3. Confirm GPIO1–9 by firmware toggle, and confirm that the castellation pitch and edge positions match the land pattern. **Passed 2026-12-20** ([bench lesson 6](../../../../bench/README.md), B1–B6): labels match pads 1–18 (right edge top down: TX, RX, 13, 12 … 7); outline 18.0 × 23.6 mm; drops onto 9-pin strips 15.24 mm apart; sits flat; 5V pad 5 V, 3V3 pad 3.3 V; GPIO1–9 each on its own pad by firmware ([D-147](../../../../decisions.md#d-147)).
+- B5: ST3215-HS VIH/VIL, output high and unpowered leakage against the 3.3 V LVC bus. **Passed 2026-12-20** ([bench lesson 6](../../../../bench/README.md), A1–A9): FE-URT-1 on 3.3V, ST3215-HS at 7.4 V. Scan, info and 11,000 reads came back with 0 failures, and a 20 % torque move ran with error flags 0x00. The signal rests at 3.30 V with the adapter alone, 3.3 V with the servo powered and 3.2 V with it unpowered, so the servo neither pushes the bus above 3.3 V nor drags it down. U3/U4 stay 3.3 V parts.
 - K2: verify the received D1 J6 header, GPIO6 ownership and loaded 3.3 V for PCB-11; the selected candidate is D1, not a new PCB-12 GPIO.
 - K3: verify D1 Type_C1 power-only pigtail contacts and polarity; measure peak/steady 5 V current and loaded voltage. Do not use the VBAT connector J5.
 - W47: verify Micro-Fit/GH cavity order, head-local branch lengths and strain relief, J1–J3 access and head fit. PCB-14/16 and W42/W43 are superseded and must not be ordered or built.
-- R7: HOLD population until return-current and servo-bus measurements select the value; the draft 0 Ω BOM is not a release decision. Include R1/R10 in the calculation.
+- R7: HOLD population until return-current and servo-bus measurements select the value; the draft 0 Ω BOM is not a release decision. Include R1/R10 in the calculation. Since [D-147](../../../../decisions.md#d-147) this is a bring-up step: order without R7 and fit it by hand before servo commissioning.
 - PCB-08 and all current D-064 batch release gates.
 
 ## First-batch handoff — 2026-11-23

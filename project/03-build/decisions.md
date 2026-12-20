@@ -65,7 +65,7 @@ The central record of every decision and change made during the build phase. New
 | [D-059](#d-059) | 2026-10-14 | PCBs / PCB-15 seat relief (CH-064; final v1 CAD) | Cut a 0.9 mm relief pocket into the nose seat behind the Hall board, so C1, R1 and C2 all go on the board's back face; the cut is made in `final/v1/cad`, not in the chassis source | ACTIVE; cut measured; schematic and layout not started |
 | [D-060](#d-060) | 2026-10-14 | PCBs / layout method (all custom boards; 04-pcbs workflow) | LLM-driven layout uses **KiCad 10.99 nightly** through KiPy and computer-use tools, places parts one at a time or in small functional groups, and routes by hand-planned octolinear buses with current-sized tracks; **no autorouter**. Replaces D-058's KiCad version and Freerouting | ACTIVE; nightly and KiPy installed 2026-10-25; no board laid out |
 | [D-061](#d-061) | 2026-10-25 | PCBs / fab-neutral design rules (all custom boards; 04-pcbs workflow) | Design every board to the **strictest of JLCPCB, Lion Circuits and PCB Power** standard 2-layer limits, so either the Chinese default or an Indian fab can make it; choose the fab by quote at procure. Replaces D-058's "layout follows JLCPCB's limits"; JLCPCB stays the default | SUPERSEDED by D-062 |
-| [D-062](#d-062) | 2026-10-25 | PCBs / fab shortlist and design rules (all custom boards; 04-pcbs workflow) | Only **JLCPCB, PCBWay and Lion Circuits** make Makad boards. Every layout meets the strictest standard 2-layer limits of the three, with Lion Circuits' **MII (Make in India)** service as the target, which sets the vias at 0.35/0.67 mm and 0.31 mm via spacing. PCB Power is dropped. Replaces D-061 | ACTIVE; PCB-15 re-laid to it, DRC clean |
+| [D-062](#d-062) | 2026-10-25 | PCBs / fab shortlist and design rules (all custom boards; 04-pcbs workflow) | Only **JLCPCB, PCBWay and Lion Circuits** make Makad boards. Every layout meets the strictest standard 2-layer limits of the three, with Lion Circuits' **MII (Make in India)** service as the target, which sets the vias at 0.35/0.67 mm and 0.31 mm via spacing. PCB Power is dropped. Replaces D-061 | ACTIVE; PCB-15 re-laid to it, DRC clean; fabs narrowed to Lion Circuits only by [D-145](#d-145) |
 | [D-063](#d-063) | 2026-10-25 | Chassis / nose: PCB-15 moved 0.4 mm back (CH-064, CH-065; final v1 CAD) | The nose Hall board and its 1.0 mm slot move **0.4 mm back** (board X 126.2–127.0). The relief pocket deepens to 1.3 mm. U1 then clears the cap magnet at the 3 mm stop by 0.195 mm in the worst case, where D-013 had assumed 0.1 mm and the real part could hit it by 0.205 mm | ACTIVE; fit and relief checks pass; trip point to re-measure on the bench |
 | [D-064](#d-064) | 2026-10-25 | PCBs / workflow order (all custom boards; 04-pcbs workflow) | **Design every board first**, one at a time, then procure them together in shared orders, then integrate. Replaces the one-board-at-a-time path through all three stages | ACTIVE; PCB-15 rev A designed, its procurement waits for the batch |
 | [D-065](#d-065) | 2026-10-26 | Head / crown: PCB-11 status LED socket, part and circuit (CH-085; final v1 CAD) | A printed **socket fused inside the crown** holds the PCB-11 board and the light pipe, which nothing held. The LED is the **WS2812B-2020-V6** (LCSC C52917434), not the pre-V6 C965555 the BOM named. PCB-11 gains **C1 100 nF** and **R1 330 Ω** in DIN, and its wire pads move to the back's right half | ACTIVE; socket check passes; India V6 stock to confirm at procure |
@@ -129,6 +129,8 @@ The central record of every decision and change made during the build phase. New
 | [D-142](#d-142) | 2026-12-14 | PCB-10 rev B: left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) | Builder: no second ESP32; use the N8R8 in hand. IN1_L moves GPIO37 → 40 and IN2_L GPIO36 → 39; R11/R13 move under their new pins; the lines take the next two J1-row gaps on B.Cu, two +3V3 vias move out of them, and MOTOR_PRESENT (retired) crosses on In2. GPIO39's reset pull-up is covered by the U4 sleep gate. ERC 0/0, DRC 0/0/0, audit PASS, fit 7/7 | ACTIVE; rev A superseded; its pre-order check passed the same day ([D-143](#d-143)) |
 | [D-143](#d-143) | 2026-12-14 | PCB-10 rev B: the DevKitC in hand passes its layout check; no pre-order gate (CH-044, CH-045) | Builder: silkscreen v1.1, header rows 22.86 mm apart, J3 labels in the README order. The last check that could change PCB-10 copper passed, so rev B goes in the D-064 quote like PCB-08 (D-138) and PCB-09 (D-140). Underside, N10 and the rev B boot check stay acceptance; the U3 (TPS3436) quantity is still to report | ACTIVE; ready to quote |
 | [D-144](#d-144) | 2026-12-15 | Harness power plugs J-PK, J-BAT and J-CHASSIS become AMASS XT30U pairs; the J6 rear break becomes a JST-XH 6-pin pair (CH-027, HN-002, HN-003, HN-008, HN-012) | element14 India deleted the Micro-Fit+ 223794-0201 plug housings and the Micro-Fit 3.0 43640-0601 1x6 plug for stock; the Micro-Fit+ male terminal was already out. The only small-lot terminal source (Microplacer, ~₹1,300 with RS plug housings) and 5-packs at RS India were rejected on cost. XT30U: 20 A with 16 AWG (15 A rated) against Micro-Fit+'s 13 A, solder cups for the PVC 16 AWG in hand, no crimping, no thin-wall wire; mostly already bought (CH-101 spares). Live side female. CAD envelopes swapped in final/v1; checks below | ACTIVE; parts ordered by the builder; HOLD on receipt |
+| [D-145](#d-145) | 2026-12-19 | PCBs / fab: Lion Circuits only (all custom boards; amends D-062) | Builder: an Indian fab. The consigned chips come from Mouser India and reach Bengaluru by courier, with no export parcel and no customs on the boards. JLCPCB and PCBWay are dropped. D-062 already targeted Lion MII, so no layout changes. Quote questions: rails or a panel for every board (50 × 100 mm assembly minimum), PCB-11's V6 LED source, four-layer stack-ups, attrition on consigned parts | ACTIVE; batch quote goes to Lion Circuits |
+| [D-147](#d-147) | 2026-12-20 | PCB-12: the yaw servo on the 3.3 V bus and the received Zero both pass; no pre-order gate, R7 chosen at bring-up (CH-086, HD-031) | Bench lesson 6. The ST3215-HS on the FE-URT-1's 3.3V setting: 11,000 reads with 0 failed, a clean 20 % move, signal 3.3 V with the servo powered and 3.2 V unpowered. The Zero's labels, outline, dry fit, flatness, power pads and GPIO1–9 all match the land pattern. R7 depends on the assembled board's return current, so it is fitted by hand at bring-up. D-146 is held by the budget plan on branch `pcb-budget-mii` | ACTIVE; ready to quote |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -2618,6 +2620,8 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 ## D-062
 
 **2026-10-25 · PCBs / fab shortlist and design rules: JLCPCB, PCBWay, Lion Circuits MII (all custom boards; [04-pcbs workflow](04-pcbs/workflow.md)) · ACTIVE; PCB-15 re-laid to it, DRC clean**
+
+**Amended 2026-12-19 by [D-145](#d-145):** Lion Circuits only; JLCPCB and PCBWay are dropped. The design rules below are unchanged.
 
 **Why.** The builder ruled on 2026-10-25 that only three fabs will be used: Lion Circuits, JLCPCB and PCBWay. D-061 listed JLCPCB, Lion Circuits and PCB Power. It also took Lion Circuits' limits from the wrong column. Lion's capabilities page has three columns, one per service: **MII** (Make in India), **Custom** and **Rush**. D-061 used the Custom column (0.25 mm drill, 10 mil via spacing). MII is Lion's base service, and its Indian manufacture is the reason D-061 brought in an Indian fab: it avoids the import duty on Chinese boards. MII's limits are tighter (0.35 mm drill, 12 mil via spacing).
 
@@ -5315,3 +5319,68 @@ The check that could change copper was the DevKitC itself, which was received on
 **Where.** final/v1/cad (makad-v1.step.py, d109_body_parts.py, d109_routes.py, body_harness_endpoints.py, check_d096_bodylift.py, check_d106_harness.py, check_chassis_harness.py, check_d109_service.py, check_d109_mass.py); BOM.csv CH-027, CH-101, HN-002, HN-003, HN-007, HN-008, new HN-012; 05-harness README (H-04, H-05, §3 connector table, J6, §6 rating text); final/v1 README.
 
 **Holds (on receipt).** AMASS logo and XT30U-F/-M marking; a dry mate of each pair; solder each cup with the AWG16 fully seated, sleeve, pull test; measure each mated pair with its sleeves against the 22 × 5.6 × 10.2 envelope. XH break: 6 wires at 2.5 mm pitch, wire gauge and OD; measure the mated length (E 15) and the housing section (E 18 × 6.5) and refit `REAR_BREAK`; meter the six circuits end to end; cable-tie support. N1/N2 heat logs at J-PK and J-BAT as before.
+
+## D-145
+
+**2026-12-19 · PCBs / fab: Lion Circuits only (all custom boards; amends [D-062](#d-062)) · ACTIVE; batch quote goes to Lion Circuits**
+
+**Why.** Builder (2026-12-19): "we are going to be working with Lion Circuits only because they are from India." The parts the builder consigns (SN65HVD31DR, SSW-120-01-T-D sockets, TPS3436, DRV5055Z3, the PCB-17 fuses) come from Mouser India. A Bengaluru fab takes them by domestic courier; JLCPCB or PCBWay would need an export parcel to China, and the boards would come back through customs. [D-062](#d-062) already made Lion's MII service the design target, so no layout changes.
+
+**Decision.**
+- Lion Circuits, MII service, makes and assembles every custom board. JLCPCB and PCBWay are dropped, and the [D-064](#d-064) batch quote goes to Lion only. Another fab needs a decision.
+- D-062's fab-neutral rules stand. The [lab handoff](04-pcbs/fab-handoff/README.md) names no fab and needs no change; send `lab-pos.csv` as the position file (the JLCPCB-format CPL stays in the package as an alternative).
+
+**Ask in the quote** (items the records leave to the fab):
+- Lion's published assembly minimum is 50 × 100 mm and no Makad board reaches it, so every board needs rails or a panel. The handoff already asks for panel tooling and reannotated files ([panel brief](04-pcbs/fab-handoff/panel-brief.md)).
+- PCB-11's LED, WS2812B-2020-V6: the handoff gives LCSC C52917434, which is JLCPCB's stock. Ask Lion to source V6, or consign it (Hubtronics RFQ).
+- Four-layer stack-ups for PCB-08/09/10 (1 oz outer; 1 oz inner on PCB-08, 0.5 oz on PCB-09/10), the 0.8 mm boards, ENIG, black mask on the small-board panel, the 0.35 mm minimum drill D-062 left unconfirmed, and PCB-10 U3's 0.65 mm pitch.
+- Attrition on the consigned parts, which have no spares.
+
+**Where.** decisions.md (index, D-062 index status and amendment line); 04-pcbs/README.md (tools table, fab rules); 04-pcbs/workflow.md (stage 2 quote, layout note).
+
+## D-147
+
+**2026-12-20 · PCB-12: the yaw servo on the 3.3 V bus and the received Zero both pass; no pre-order gate, R7 chosen at bring-up (CH-086, HD-031) · ACTIVE; ready to quote**
+
+**Why.** PCB-12 was the only board in the [D-064](#d-064) batch still on hold. Two checks could still change its copper or its parts:
+- **B5:** does the ST3215-HS yaw servo work on the 3.3 V bus that U3/U4 drive and R5 pulls up?
+- **The Zero:** does the received module match `Waveshare_ESP32-S3-Zero_Castellated`?
+
+[Bench lesson 6](bench/README.md), 2026-12-20, answered both.
+
+**B5 (steps A1–A9).** FE-URT-1 switch on 3.3V, Korad at 7.40 V, servo on its own cable.
+- `scan`: ID 1, model 777, firmware 3.9, voltage window 5.0–14.0 V, error flags 0x00.
+- `talk`: 1,000 position reads, then 10,000 more, with 0 failures.
+- A move at a 20 % torque limit ran with no errors.
+- Signal wire, S to G: 3.30 V with the adapter alone, 3.3 V with the servo powered, 3.2 V with the servo's supply off. The servo neither pushes the bus above 3.3 V nor drags it down when unpowered.
+
+**The Zero (steps B1–B6).**
+- Chip ESP32-S3FH4R2.
+- Edge labels match pads 1–18. Left, top to bottom: 5V, GND, 3V3, GPIO1–6. Right, top to bottom: TX, RX, 13, 12 … 7. This settles the order of pads 16–18, which the footprint sources disputed; all three are unused.
+- Outline 18.0 × 23.6 mm. USB-C stands 0.7 mm proud, against the 1.5 mm reserved.
+- Dry fit: drops onto two 9-pin strips 15.24 mm apart.
+- Sits flat: the USB-C shell legs don't rock it.
+- On USB, the 5V pad reads 5 V and the 3V3 pad 3.3 V.
+- Under MicroPython 1.29.0, the GPIO1–9 levels read in order on their pads, GPIO9 at 3.3 V.
+- The back-side pads (GPIO17/18/38–42/45) face only solder mask and tented vias on PCB-12.
+
+**Decision.**
+- PCB-12 goes in the D-064 quote to Lion Circuits ([D-145](#d-145)) with no pre-order gate, like PCB-08 ([D-138](#d-138)), PCB-09 ([D-140](#d-140)) and PCB-10 ([D-143](#d-143)). U3/U4 stay 3.3 V LVC parts, and the land pattern stays.
+- **R7 is chosen at bring-up, not before ordering.** The J2.1 return current and the bus levels it depends on can only be measured on an assembled board in the head. The lab BOM and CPL already leave R7 off. The builder fits 0 Ω or 10 Ω by hand before servo commissioning, using the README's return-path calculation (R1/R10 included). Only when R7 is chosen changes, not how.
+- Rev A (0.8 mm, current handoff) and the 1.6 mm rev B on branch `pcb-budget-mii` share this copper, so this holds for whichever is ordered.
+- **After arrival, unchanged:**
+  - K2 and K3, which are display (D1) items and add no PCB-12 landing;
+  - W47 crimped to J1/J2;
+  - the R7 selection;
+  - servo commissioning;
+  - fit.
+
+**Where.**
+- bench/README.md (lesson 6).
+- 04-pcbs/pcb-12-c2-head-carrier: README (stages, log, R7 paragraph) and fab/revA/README.md (before ordering).
+- 04-pcbs/README.md register; workflow.md.
+- fab-handoff README, and `HOLDS` in tools/prepare_fab_handoff.py, rerun (release-status.csv, QUOTE-ONLY.txt, file-manifest.json, zip).
+- BOM.csv CH-086 and HD-031.
+- visuals/lesson6-yaw-servo-zero.
+
+D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.

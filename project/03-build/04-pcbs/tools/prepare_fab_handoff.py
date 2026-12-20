@@ -18,7 +18,7 @@ OUT = ROOT / "fab-handoff"
 NUMBERS = ("08", "09", "10", "11", "12", "15", "17")
 HOLDS = {
     "10": "Rev B only (D-142, 2026-12-14): rev A is superseded, do not quote it. No pre-order hold since D-143 (the builder's DevKitC has Espressif's v1.1 layout). Quote and supplier CAM/DFM review only; separate production release required. MPU-6050 N10 is acceptance after arrival.",
-    "12": "Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold.",
+    "12": "No pre-order hold since D-147 (2026-12-20): the yaw servo (ST3215-HS) on the 3.3 V bus and the builder's ESP32-S3-Zero both passed on the bench. The lab BOM/CPL omit U1 and R7: the builder fits U1, and fits R7 (0 ohm or 10 ohm) by hand at bring-up. Quote and supplier CAM/DFM review only; separate production release required.",
 }
 
 

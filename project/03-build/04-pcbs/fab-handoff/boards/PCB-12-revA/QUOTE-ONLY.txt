@@ -1,4 +1,4 @@
 QUOTE / CAM REVIEW ONLY — NOT AUTHORIZED FOR PRODUCTION
 
-Existing PCB-12 HOLD and board-specific gates remain open, including R7 selection. Omitting R7 from assembly does not release this hold.
+No pre-order hold since D-147 (2026-12-20): the yaw servo (ST3215-HS) on the 3.3 V bus and the builder's ESP32-S3-Zero both passed on the bench. The lab BOM/CPL omit U1 and R7: the builder fits U1, and fits R7 (0 ohm or 10 ohm) by hand at bring-up. Quote and supplier CAM/DFM review only; separate production release required.
 Quoted quantity: 3. Production authorization: NONE. Do not build from this package without a separate release.

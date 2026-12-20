@@ -1,0 +1,763 @@
+<title>Lesson 6 Yaw Servo and Zero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: bench manual, same frame as Lessons 3 to 5. What the lesson settles, then a drawing beside the step card, the step index, what the results mean, the kit and the readings sheet. */
+:root{
+  --bg:#eceeec; --panel:#f8f9f8; --panel-2:#e3e7ea; --ink:#141b22; --muted:#55606b; --line:#cfd6dc;
+  --accent:#1d5c9e; --accent-ink:#ffffff; --accent-soft:#dbe6f3;
+  --warn:#9b3412; --warn-soft:#f6e2d8; --ok:#2b6a3d; --ok-soft:#dcebdf;
+  --stage:#dce1e3; --device:#c9ced1; --device-edge:#9aa3aa; --lcd:#1b2320; --lcd-v:#ff6b4a; --lcd-a:#58e08a;
+  --pcb:#1f4f8f; --pcb-ink:#e8f0fb; --term:#10161b; --term-ink:#d7e2ea; --term-dim:#7f93a3; --term-ok:#7fd99a;
+  --servo:#2b2f33; --servo-ink:#d9dde0; --horn:#e9ebec; --socket:#f2efe6; --terminal:#2f8a4a; --screw:#b9bec2;
+  --meter:#f0c419; --meter-ink:#2a2306; --wire-red:#d23b2e; --wire-blk:#22272b; --wire-wht:#f7f7f5; --cable:#7b858d;
+  --zero:#1d2126; --pad:#d6a94c; --pad-edge:#a97f2a; --silk:#eef1f3; --hole:#8f989f; --bb:#f3f4f2; --bb-hole:#b7bdc2;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+    --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+    --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    --stage:#192026; --device:#3a4249; --device-edge:#56616b; --lcd:#0a0e0c;
+    --pcb:#2a5d9e; --term:#070a0d; --servo:#4a5056; --horn:#c9cdd0; --socket:#d9d5ca;
+    --bb:#2b3136; --bb-hole:#4d565d; --zero:#0b0d10; --wire-blk:#0b0d0f; --cable:#8d979f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+  --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+  --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+  --stage:#192026; --device:#3a4249; --device-edge:#56616b; --lcd:#0a0e0c;
+  --pcb:#2a5d9e; --term:#070a0d; --servo:#4a5056; --horn:#c9cdd0; --socket:#d9d5ca;
+  --bb:#2b3136; --bb-hole:#4d565d; --zero:#0b0d10; --wire-blk:#0b0d0f; --cable:#8d979f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.page{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+code,kbd{font-family:var(--f-mono);font-size:.88em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.08;max-width:24ch}
+.lede{color:var(--muted);max-width:72ch;margin:12px 0 0}
+.closes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.closes li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.closes b{font-weight:600;line-height:1.3}
+.closes span{color:var(--muted);font-size:14px;line-height:1.45}
+.closes code{font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+.later{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:90ch}
+.later strong{color:var(--ink);font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.stage-col{display:grid;gap:10px;min-width:0}
+.stage{position:relative;width:100%;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto}
+.stage-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.stage-cap strong{color:var(--accent);font-weight:600}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ix:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pos{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-left:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;display:grid;gap:14px;min-width:0}
+.card-part{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.card h2{font-size:1.5rem;font-weight:700;line-height:1.15}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;max-width:64ch}
+.card ol li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:1px}
+.cmd{display:block;margin-top:6px;background:var(--term);color:var(--term-ink);font-family:var(--f-mono);font-size:12.5px;padding:8px 10px;border-radius:6px;overflow-x:auto;white-space:pre}
+.block{display:grid;gap:6px;padding:12px 14px;border-radius:10px}
+.block h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.block ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.block li{position:relative;padding-left:22px}
+.check{background:var(--ok-soft)}
+.check h3{color:var(--ok)}
+.check li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{background:var(--panel-2)}
+.note h3{color:var(--muted)}
+.note li::before{content:"";position:absolute;left:6px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.warn{background:var(--warn-soft)}
+.warn h3{color:var(--warn)}
+.warn li::before{content:"!";position:absolute;left:4px;top:0;font-weight:700;color:var(--warn)}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:1.35rem;font-weight:700}
+.section-head p{margin:0;color:var(--muted)}
+.parts{display:grid;gap:22px}
+.part h3{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ix:hover{border-color:var(--accent)}
+.ix[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.ix-n{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);grid-row:span 2;padding-top:1px}
+.ix-t{font-weight:600;line-height:1.3}
+.ix-s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.ix-d{grid-row:1;grid-column:3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.ix.is-done .ix-d{background:var(--ok);border-color:var(--ok)}
+.meaning{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mean{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.mean h3{font-size:1rem;font-weight:700}
+.mean dl{margin:0;display:grid;gap:10px}
+.mean dt{font-weight:600;display:flex;gap:8px;align-items:baseline}
+.mean dd{margin:0;color:var(--muted);font-size:14px}
+.pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--warn-soft);color:var(--warn)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kit h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.kit ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kit li::marker{color:var(--accent)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:20px;min-width:0}
+.sheet h3{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{display:grid;gap:5px;align-content:start;min-width:0}
+.field label{font-weight:500;font-size:14px}
+.field small{color:var(--muted);font-size:12.5px}
+.field input,.field select,.field textarea{font:400 14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.field input.num{font-family:var(--f-mono)}
+.field textarea{min-height:76px;resize:vertical;font-family:var(--f-mono);font-size:13px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+td.mono{font-family:var(--f-mono);font-size:13px}
+td input{width:100%;min-width:80px;font:500 14px var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sheet-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#copyStatus{color:var(--muted);font-size:14px}
+#copyFallback{width:100%;min-height:160px;font:13px var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{color:var(--muted);font-size:13px;max-width:86ch;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 6px}
+/* drawing */
+.svg-t{font-family:var(--f-mono)}
+.flow{stroke-dasharray:5 13;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.swing{animation:swing 3.2s ease-in-out infinite;transform-box:view-box}
+@keyframes swing{0%,100%{transform:rotate(0deg)}25%{transform:rotate(13deg)}60%{transform:rotate(-13deg)}}
+.focus-ring{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+@media (prefers-reduced-motion: reduce){.flow,.swing{animation:none}}
+</style>
+
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Bench lesson 6 · yaw servo and ESP32-S3-Zero · before the PCB-12 order</p>
+    <h1>The yaw servo on 3.3 V, and the Zero's pads</h1>
+    <p class="lede">Two short bench jobs, about half an hour each. Part A checks that the yaw servo understands the 3.3 V signal the Zero will send it on PCB-12. Part B checks that the Zero in your hand matches the pads drawn for it. These are the last two checks that could change PCB-12's copper. When both pass, PCB-12 joins the other six boards in the Lion Circuits quote.</p>
+    <ul class="closes" aria-label="What this lesson settles">
+      <li><b>PCB-12's servo-bus chips stay as drawn</b><span>If the yaw servo answers 1,000 messages in a row with the adapter set to 3.3 V, the two small gate chips on PCB-12 stay. If it only works at 5 V, they change to a 5 V type before the order.</span><code>B5 · CH-086</code></li>
+      <li><b>The Zero's pads are right</b><span>Pin spacing, row spacing and which pin is which, checked on the real module. PCB-12's pattern for it came from two community drawings that agree, not from a Waveshare drawing.</span><code>CH-086 · HD-031</code></li>
+      <li><b>PCB-12's hold lifts</b><span>With both parts passed, PCB-12 goes to Lion Circuits with PCB-08, 09, 10, 11, 15 and 17.</span><code>D-145</code></li>
+    </ul>
+    <p class="later"><strong>Not in this lesson:</strong> the yaw servo at its real 11.1 V (that waits for the step-up board's wiring), load and stall tests, choosing R7 (done once the head is built and running), and the display link.</p>
+  </header>
+
+  <section class="workspace" aria-label="Current step">
+    <div class="stage-col">
+      <div class="stage" id="stage" role="img" aria-label="Drawing of the current step"></div>
+      <div class="stage-cap"><span id="capL"></span><span id="capR"></span></div>
+      <div class="transport">
+        <button class="btn" id="prev" type="button">← Back</button>
+        <button class="btn primary" id="next" type="button">Next step →</button>
+        <span class="pos" id="pos"></span>
+      </div>
+    </div>
+    <article class="card" id="card" aria-live="polite">
+      <p class="card-part" id="cardPart"></p>
+      <h2 id="cardTitle"></h2>
+      <ol id="cardBody"></ol>
+      <div class="block check" id="cardCheckWrap"><h3>You should see</h3><ul id="cardCheck"></ul></div>
+      <div class="block warn" id="cardWarnWrap"><h3>If not</h3><ul id="cardWarn"></ul></div>
+      <div class="block note" id="cardNoteWrap"><h3>Why</h3><ul id="cardNote"></ul></div>
+      <label class="done"><input type="checkbox" id="doneBox"> Step done</label>
+    </article>
+  </section>
+
+  <section aria-labelledby="ixHead">
+    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount"></p></div>
+    <div class="parts" id="index"></div>
+  </section>
+
+  <section aria-labelledby="meanHead">
+    <div class="section-head"><h2 id="meanHead">What the results mean</h2><p>Send me the sheet; I'll record the decision either way.</p></div>
+    <div class="meaning">
+      <div class="mean">
+        <h3>Part A · yaw servo</h3>
+        <dl>
+          <div><dt><span class="pill ok">Pass</span> 1,000 good replies at 3.3V, readings in range</dt><dd>PCB-12 stays as drawn. The yaw servo hears the Zero through the gate chip that talks, at 3.3 V.</dd></div>
+          <div><dt><span class="pill bad">Fail</span> Found at 5V but not at 3.3V, or many failed replies</dt><dd>The servo needs a higher signal. PCB-12's two gate chips change to 5 V types in the same tiny package, fed from the 5 V already on its J1 plug: one small re-layout before the quote.</dd></div>
+          <div><dt><span class="pill bad">Check</span> Signal above 3.6 V, or below 2.5 V with the servo off</dt><dd>Not a fail by itself. I work out what it means for PCB-12's pull-up resistor and the other two servos on the same wire.</dd></div>
+        </dl>
+      </div>
+      <div class="mean">
+        <h3>Part B · the Zero</h3>
+        <dl>
+          <div><dt><span class="pill ok">Pass</span> Drops onto the header strips, power and pin readings in place</dt><dd>PCB-12's pad pattern matches the module. Nothing changes.</dd></div>
+          <div><dt><span class="pill bad">Fail</span> 5V on the wrong edge, or pins in a different order</dt><dd>The pattern is mirrored or the pin map is wrong. I fix the footprint and its traces before the quote.</dd></div>
+          <div><dt><span class="pill bad">Check</span> Spacing or outline off by more than about 0.3 mm</dt><dd>I compare it with the pad sizes. Each pad is 3.0 mm long across the edge, so the spacing across the board has room. The 2.54 mm spacing along each edge has much less.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kitHead">
+    <div class="section-head"><h2 id="kitHead">On the bench</h2></div>
+    <div class="kit-grid">
+      <div class="kit"><h3>Part A</h3><ul>
+        <li>Korad KA3005D, its banana-to-crocodile leads and two breadboard jumpers, as in lesson 2</li>
+        <li>FE-URT-1 adapter, its mini-USB lead and the USB-C converter</li>
+        <li>Yaw servo ST3215-HS and the 3-pin cable that came with it</li>
+        <li>Multimeter</li>
+        <li>Some tape to hold the servo down</li>
+      </ul></div>
+      <div class="kit"><h3>Part B</h3><ul>
+        <li>The ESP32-S3-Zero, no headers</li>
+        <li>Breadboard and two 9-pin male header strips (snap them from a longer strip)</li>
+        <li>Callipers</li>
+        <li>Multimeter</li>
+        <li>USB-C data cable (one that carries data, not a charge-only lead)</li>
+        <li>Phone camera</li>
+      </ul></div>
+      <div class="kit"><h3>On the Mac</h3><ul>
+        <li>Terminal in <code>project/03-build/bench</code></li>
+        <li><code>feetech_check.py</code>, which now has a <code>talk</code> command for step A6</li>
+        <li><code>mpy/zero_pads.py</code>, new for step B6</li>
+        <li><code>firmware/ESP32_GENERIC_S3-20260824-v1.29.0.bin</code>, already downloaded: the standard MicroPython build, which suits the Zero's 4 MB flash</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sheetHead">
+    <div class="section-head"><h2 id="sheetHead">Readings to send back</h2><p>Saved in this browser as you type.</p></div>
+    <form class="sheet" id="sheet" autocomplete="off">
+      <h3>Part A · yaw servo</h3>
+      <div class="row-fields">
+        <div class="field"><label for="a_supply">Korad set to (V)</label><input class="num" id="a_supply" inputmode="decimal" placeholder="7.40"></div>
+        <div class="field"><label for="a_alone">A3 · signal, adapter alone (V)</label><input class="num" id="a_alone" inputmode="decimal" placeholder="about 3.3"></div>
+        <div class="field"><label for="a_scan">A4 · scan result</label><input id="a_scan" placeholder="found ID 1, model …, 1000000 baud"></div>
+        <div class="field"><label for="a_idle">A4 · supply current at idle (A)</label><input class="num" id="a_idle" inputmode="decimal"></div>
+        <div class="field"><label for="a_talk">A6 · talk result</label><input id="a_talk" placeholder="1000 good, 0 failed"></div>
+        <div class="field"><label for="a_move">A7 · the four move errors (counts)</label><input class="num" id="a_move" placeholder="+0 +1 -1 +0"></div>
+        <div class="field"><label for="a_peak">A7 · highest current while moving (A)</label><input class="num" id="a_peak" inputmode="decimal"></div>
+        <div class="field"><label for="a_on">A8 · signal, servo powered (V)</label><input class="num" id="a_on" inputmode="decimal"></div>
+        <div class="field"><label for="a_off">A9 · signal, servo switched off (V)</label><input class="num" id="a_off" inputmode="decimal"></div>
+      </div>
+      <div class="field"><label for="a_info">A5 · info printout (paste it all)</label><textarea id="a_info" placeholder="Servo ID 1 at 1000000 baud&#10;  model number …"></textarea></div>
+
+      <h3>Part B · the Zero</h3>
+      <div class="row-fields">
+        <div class="field"><label for="b_edge">B1 · the edge pads are</label><select id="b_edge"><option value="">choose</option><option>half-holes cut into the edge</option><option>round holes a little in from the edge</option><option>both: holes in from the edge and half-holes on it</option></select></div>
+        <div class="field"><label for="b_fit">B2 · dry fit on columns b and f</label><select id="b_fit"><option value="">choose</option><option>dropped onto all 18 pins</option><option>one edge fits, the other doesn't</option><option>the last pins miss along the edge</option><option>fits columns a and f instead</option><option>not tried (no headers)</option></select></div>
+        <div class="field"><label for="b_w">B3 · width (mm)</label><input class="num" id="b_w" inputmode="decimal" placeholder="about 18.0"></div>
+        <div class="field"><label for="b_l">B3 · length, board only (mm)</label><input class="num" id="b_l" inputmode="decimal" placeholder="about 23.5"></div>
+        <div class="field"><label for="b_lusb">B3 · length to the USB-C front (mm)</label><input class="num" id="b_lusb" inputmode="decimal"></div>
+        <div class="field"><label for="b_pitch">B3 · hole 1 to hole 9, only if B2 failed (mm)</label><input class="num" id="b_pitch" inputmode="decimal" placeholder="20.32"></div>
+        <div class="field"><label for="b_across">B3 · across the rows, only if B2 failed (mm)</label><input class="num" id="b_across" inputmode="decimal" placeholder="15.24"></div>
+        <div class="field"><label for="b_5v">B4 · left edge, pad 1 (V)</label><input class="num" id="b_5v" inputmode="decimal" placeholder="about 5"></div>
+        <div class="field"><label for="b_3v3">B4 · left edge, pad 3 (V)</label><input class="num" id="b_3v3" inputmode="decimal" placeholder="about 3.3"></div>
+        <div class="field"><label for="b_flash">B6 · "flash MB" and "free RAM MB" lines</label><input class="num" id="b_flash" placeholder="flash MB: 4.0 / free RAM MB: …"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pad (chip side up, USB-C at top)</th><th>Should be</th><th>Expected</th><th>You read (V)</th></tr></thead>
+          <tbody id="padRows"></tbody>
+        </table>
+      </div>
+      <div class="field"><label for="notes">Anything else (esptool's first lines, odd readings, photos sent)</label><textarea id="notes"></textarea></div>
+      <div class="sheet-actions">
+        <button class="btn primary" type="button" id="copyBtn">Copy the readings</button>
+        <span id="copyStatus" role="status"></span>
+      </div>
+      <textarea id="copyFallback" hidden readonly aria-label="Readings as text"></textarea>
+    </form>
+  </section>
+
+  <footer>
+    <p>Sources: PCB-12 README (pin use and the Zero pad pattern: 2 × 9 pads at 2.54 mm, rows 15.24 mm apart, 3.0 × 1.5 mm pads), <code>lib/generate_esp32s3_zero.py</code>, bench lesson 2 (adapter set-up), the BOM note on the yaw servo's plug (D-138), <code>bench/feetech_check.py</code> and <code>bench/mpy/zero_pads.py</code>.</p>
+    <p>The drawings are diagrams, not to scale, except the Zero, which is drawn to its pad pattern. Where the drawing and the real part differ, trust the part's own labels and tell me.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const STORE = "makad-lesson6-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { saved = {}; }
+saved.done = saved.done || {}; saved.fields = saved.fields || {};
+function persist(){ try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} }
+
+const C = s => `<span class="cmd">${s}</span>`;
+const STEPS = [
+  { id:"A1", part:"A", t:"Set the supply, nothing connected", s:"7.40 V, 0.10 A, output off",
+    body:["Korad output <b>OFF</b> (the OUTPUT light is dark).","Set the voltage to <b>7.40 V</b> and the current limit to <b>0.10 A</b> for now.","Nothing is plugged into the Korad yet."],
+    check:["The display reads 7.40 and 0.100, output off."],
+    note:["The adapter's power input is marked 6–9 V and the yaw servo takes 6–12.6 V, so 7.40 V suits both. In the robot the servo gets 11.1 V, but its signal input runs from the servo's own internal regulator, so the supply voltage shouldn't change what it reads as a 1."],
+    scene:{korad:{v:"7.40",a:"0.100",on:false}, focus:"korad", dim:["adapter","servo"]} },
+  { id:"A2", part:"A", t:"Adapter on 3.3V, power leads on", s:"switch, USB, leads, polarity",
+    body:["Slide the adapter's level switch to <b>3.3V</b>. In lesson 2 it was on 5V.","Plug the adapter's mini-USB lead into the Mac through the USB-C converter.","Korad red lead to the adapter's <b>V1</b> screw, black to its <b>G</b> screw, the same way as lesson 2.","Polarity check: output <b>ON</b>, still at 0.10 A. Meter on DC volts, red probe on V1, black on G. Then output <b>OFF</b>.","Now set the current limit to <b>1.000 A</b>."],
+    check:["The meter reads +7.4 V during the check.","The Korad shows 7.40 V and <b>0.000 A</b>. Zero current is right: nothing uses power until the servo goes in. Once the output is on, the screen shows the current actually flowing, not the limit you set.","The switch sits at 3.3V."],
+    warn:["A minus sign on the meter means the leads are swapped. Output off, swap them, check again."],
+    note:["The 0.10 A limit during the check means a swapped lead can't push much current anywhere."],
+    scene:{korad:{v:"7.40",a:"0.000",on:true}, sw:"3.3", usb:true, leads:true, meter:{red:"v1",black:"g",txt:"+7.40"}, focus:"switch", dim:["servo"]} },
+  { id:"A3", part:"A", t:"Measure the signal wire with no servo", s:"should be about 3.3 V",
+    body:["Korad output <b>ON</b> (now at the 1.000 A limit). No servo yet.","Black probe on the adapter's <b>G</b> screw. Keep it there.","Red probe on the <b>S</b> pin of the adapter's empty 3-pin socket (the board labels its pins G, V, S). Touch only that pin.","Write the reading in the sheet, then output <b>OFF</b>."],
+    check:["About 3.3 V (3.1 to 3.5). The Korad still shows 0.000 A: no servo yet."],
+    warn:["Near 5 V: the switch is on 5V. Slide it to 3.3V and measure again."],
+    note:["When nobody is talking, the signal wire rests at the adapter's high level. That resting level is exactly what the switch sets, so this shows the switch really is on 3.3 V before the servo joins."],
+    scene:{korad:{v:"7.40",a:"0.000",on:true}, sw:"3.3", usb:true, leads:true, meter:{red:"adS",black:"g",txt:"≈3.30"}, focus:"socket", dim:["servo"]} },
+  { id:"A4", part:"A", t:"Plug in the yaw servo and find it", s:"scan",
+    body:["Output <b>OFF</b>. Plug the servo's own cable into the adapter's G V S socket and into <b>one</b> of the two sockets on the servo. Leave the servo's other socket empty.","Nothing on the horn. Lay the servo on the bench, horn up.","Output <b>ON</b>. Write down the current the Korad shows.","In Terminal:"+C("cd project/03-build/bench\n.venv/bin/python feetech_check.py scan"),"Write the result in the sheet."],
+    check:["“found ID 1, model number …, at 1000000 baud”. The Korad shows a few tens of mA."],
+    warn:["Nothing answered: run <code>scan --all-bauds</code>.","Still nothing: output off, slide the switch to 5V, output on, scan again, and write down both results. Found at 5V but not at 3.3V is exactly what this test looks for. Stop there and tell me.","The port refuses every setting (EINVAL): unplug and replug the adapter's USB, as in lesson 2."],
+    note:["The factory ID is 1, which is also the yaw servo's ID in Makad. If scan finds another ID, use that number wherever the steps say <code>--id 1</code>."],
+    scene:{korad:{v:"7.40",a:"0.024",on:true}, sw:"3.3", usb:true, leads:true, servo:true, flow:true, focus:"s1",
+      screen:["$ …/feetech_check.py scan","Scanning IDs 0-252 at 1000000 baud","  found ID 1, model number …,","  at 1000000 baud"]} },
+  { id:"A5", part:"A", t:"Read its settings", s:"info",
+    body:["Run:"+C(".venv/bin/python feetech_check.py info --id 1"),"Paste the whole printout into the sheet's info box."],
+    check:["“supply voltage” about 7.4 V.","“error flags 0x00 (none)”."],
+    warn:["Error flag “voltage”: the servo's stored minimum is above 7.4 V. Output off, set 9.00 V (the adapter's maximum), output on, run info again."],
+    note:["info only reads. It changes nothing inside the servo."],
+    scene:{korad:{v:"7.40",a:"0.024",on:true}, sw:"3.3", usb:true, leads:true, servo:true, flow:true, focus:"screen",
+      screen:["$ …/feetech_check.py info --id 1","Servo ID 1 at 1000000 baud","  voltage window   … V","  supply voltage   7.4 V","  error flags      0x00 (none)"]} },
+  { id:"A6", part:"A", t:"Talk to it 1,000 times", s:"talk: the core of the test",
+    body:["Run:"+C(".venv/bin/python feetech_check.py talk --id 1"),"It reads the servo's position 1,000 times and counts the replies that go missing or come back garbled. About 10 to 30 seconds.","Write the last lines in the sheet."],
+    check:["“1000 good, 0 failed” and “PASS”."],
+    warn:["One or two failures: run it again and write down both results.","Many failures: write the numbers down, then repeat with the switch on 5V and compare."],
+    note:["Each read is a message from the adapter that the servo must understand at 3.3 V, and a reply the adapter must understand. A thousand clean round trips in a row is strong evidence that the Zero, which also talks at 3.3 V, will be understood."],
+    scene:{korad:{v:"7.40",a:"0.026",on:true}, sw:"3.3", usb:true, leads:true, servo:true, flow:true, focus:"cable",
+      screen:["$ …/feetech_check.py talk --id 1","  250 reads, 0 failed","  500 reads, 0 failed","  1000 reads, 0 failed","1000 reads … 1000 good, 0 failed","PASS: every reply came back clean."]} },
+  { id:"A7", part:"A", t:"A small move", s:"±150 counts at 20 % torque",
+    body:["Tape the servo body to the bench or hold it down. Nothing touches the horn.","Run:"+C(".venv/bin/python feetech_check.py move --id 1 --delta 150 --torque 200 --speed 200"),"The horn turns about 13° one way, past the start to the other side, and back. Watch the Korad's current while it moves.","Write the four “error” numbers and the highest current you saw."],
+    check:["Each error within a few counts, no error flags.","Current well under the 1.000 A limit."],
+    warn:["If the horn keeps turning instead of stopping, the script cuts the torque by itself. Switch the output off and on before trying again, the same as lesson 2.","Don't turn the horn by hand before this step."],
+    note:["<code>--torque 200</code> is 20 % torque, too weak to hurt a finger or the servo."],
+    scene:{korad:{v:"7.40",a:"0.180",on:true}, sw:"3.3", usb:true, leads:true, servo:true, flow:true, swing:true, focus:"horn",
+      screen:["$ …/feetech_check.py move --id 1 …","  goal  …  error  +0 counts","  goal  …  error  +1 counts","  goal  …  error  -1 counts","Torque off. Peak drive … %"]} },
+  { id:"A8", part:"A", t:"Signal wire with the servo powered", s:"should still be about 3.3 V",
+    body:["Servo plugged in, output <b>ON</b>, nothing running in Terminal.","Black probe on the adapter's <b>G</b> screw.","Red probe on the <b>signal pin of the servo's empty socket</b>: the pin on the same side as the white wire in the socket next to it.","Write the reading in the sheet."],
+    check:["About 3.3 V, within 0.2 V of your reading in step A3."],
+    warn:["Don't touch the middle pin with the red probe: that one carries the 7.4 V supply.","Above 3.6 V means the servo pushes its own higher level onto the wire. Write the number down and tell me."],
+    note:["The servo's two sockets are wired straight through to each other, so the empty one is a safe place to reach the signal wire while the cable is plugged in."],
+    scene:{korad:{v:"7.40",a:"0.024",on:true}, sw:"3.3", usb:true, leads:true, servo:true, meter:{red:"svS",black:"g",txt:"≈3.30"}, focus:"s2"} },
+  { id:"A9", part:"A", t:"Signal wire with the servo switched off", s:"3.0 V or more",
+    body:["Korad output <b>OFF</b>. Leave the USB lead and the servo cable in.","Probes as in step A8.","Write the reading in the sheet.","Then unplug the servo cable and the USB lead. Part A is done."],
+    check:["3.0 V or more: a switched-off servo doesn't drag the wire down."],
+    warn:["Below 2.5 V: the unpowered servo is pulling the signal down. In the robot that matters when the yaw servo's power is off but the head servos still run on the same wire. Write it down and tell me."],
+    note:["The adapter still gets power from the Mac's USB, so it keeps the wire at 3.3 V by itself. Only the servo is unpowered."],
+    scene:{korad:{v:"7.40",a:"1.000",on:false}, sw:"3.3", usb:true, leads:true, servo:true, meter:{red:"svS",black:"g",txt:"≥3.0"}, focus:"output"} },
+
+  { id:"B1", part:"B", t:"Look at it and take photos", s:"three photos, edge type",
+    body:["Never fit headers to this Zero. It is soldered flat onto PCB-12 by its edge pads.","Lay it <b>chip side up with the USB-C socket at the top</b>. All of Part B uses this view: “left edge” and “right edge” mean in this position.","Photograph the chip side, then the back, straight from above and filling the frame, so the printed pin labels are readable. Then one photo of a long edge from the side.","Look at the long edges: are the pads half-holes cut into the edge, round holes a little in from the edge, or both? Choose in the sheet."],
+    check:["Nine pads down each long edge.","The pin labels readable in your photos."],
+    note:["Drag the photos into the Claude Code terminal when you send the readings. The labels the drawing shows are PCB-12's expectation, which your photos confirm or correct."],
+    scene:{b:"look"} },
+  { id:"B2", part:"B", t:"Dry fit on two header strips", s:"checks both spacings at once",
+    body:["Snap two strips of 9 pins from a male header strip.","Push them into the breadboard, long pins down, in columns <b>b</b> and <b>f</b>, rows 1 to 9. The strips are then 15.24 mm apart.","Lower the Zero onto the pins, chip side up, USB-C toward row 1. Don't press hard and don't solder.","Lift it off again."],
+    check:["It drops onto all 18 pins at once without forcing. That proves the pads are 2.54 mm apart along each edge (20.32 mm from first to ninth) and the rows 15.24 mm apart, the spacing PCB-12 uses."],
+    warn:["It fits columns a and f instead: the rows are 17.78 mm apart. Choose that in the sheet.","Only one edge fits, or the last pins miss: measure with the callipers in step B3 and tell me."],
+    note:["Breadboard holes are exactly 2.54 mm apart, and columns b and f sit 6 holes apart across the middle channel: 15.24 mm. The pins are a ruler you can't misread."],
+    scene:{b:"fit"} },
+  { id:"B3", part:"B", t:"Callipers: the outline", s:"width, length, USB-C",
+    body:["Width across the two long edges.","Length from the bottom edge to the top edge of the board, not counting the USB-C socket.","Length from the bottom edge to the front of the USB-C socket.","<b>Only if step B2 failed:</b> along one edge, from the top side of hole 1 to the top side of hole 9 (the same side of both holes gives centre to centre). Then across, from the left side of a left-edge hole to the left side of the hole opposite."],
+    check:["About 18.0 × 23.5 mm, within 0.2 mm.","The USB-C socket sticks out past the board by a millimetre or two."],
+    note:["PCB-12 was laid out around an 18 × 23.5 mm module. The outline matters for the head, where the board sits close to the display frame."],
+    scene:{b:"dims"} },
+  { id:"B4", part:"B", t:"Power pads", s:"5 V and 3.3 V where expected",
+    body:["Tape the Zero to the desk by its middle so it can't slide.","Plug it into the Mac with the USB-C data cable. A small light may come on: the factory demo.","Meter on DC volts. Black probe on the <b>left edge, pad 2 from the top</b> (GND). Hold it there.","Red probe on the <b>left edge, pad 1</b>, then on <b>pad 3</b>. Touch the flat pad, one at a time, and don't let the tip bridge two pads.","Write both readings."],
+    check:["Pad 1: about 5 V (4.6 to 5.2).","Pad 3: 3.3 V (3.2 to 3.4)."],
+    warn:["5 V turns up on the right edge, or the order differs: stop. That means PCB-12's pattern is mirrored, which is a board change. Tell me."],
+    note:["Pad 1 comes straight from the USB socket, and pad 3 from the Zero's own 3.3 V regulator. On PCB-12 the 5 V pad is how the Zero gets its power from the J1 plug."],
+    scene:{b:"power"} },
+  { id:"B5", part:"B", t:"Load MicroPython on it", s:"erase, then write",
+    body:["Still plugged in. In Terminal:"+C("cd project/03-build/bench\nls /dev/cu.usbmodem*")+"Note the name, for example <code>/dev/cu.usbmodem1101</code>. This is the Zero's own USB, not the serial port of lesson 4.","Erase it (use your port name):"+C(".venv/bin/esptool --port /dev/cu.usbmodem1101 erase-flash"),"Write MicroPython:"+C(".venv/bin/esptool --port /dev/cu.usbmodem1101 write-flash 0 firmware/ESP32_GENERIC_S3-20260824-v1.29.0.bin"),"Unplug and replug the USB-C, then run <code>ls /dev/cu.usbmodem*</code> again. The name may change."],
+    check:["esptool names the chip as ESP32-S3 and ends the write with “Hash of data verified”."],
+    warn:["esptool can't connect: hold the <b>BOOT</b> button, tap <b>RESET</b>, let go of BOOT, and run the command again. That puts the chip into download mode."],
+    note:["It's a test firmware only. The robot's own program replaces it later. Copy esptool's first lines (chip, flash size, PSRAM) into the notes box: they confirm which ESP32-S3 version is on your Zero."],
+    scene:{b:"flash", screen:["$ ls /dev/cu.usbmodem*","/dev/cu.usbmodem1101","$ …esptool … erase-flash","Chip is ESP32-S3 …","$ …esptool … write-flash 0 …bin","Hash of data verified."]} },
+  { id:"B6", part:"B", t:"Find each pin with the meter", s:"one probe names each pin",
+    body:["Run (your port name):"+C(".venv/bin/mpremote connect /dev/cu.usbmodem1101 run mpy/zero_pads.py"),"It prints the flash and RAM, gives GPIO1 to 9 each their own steady voltage, and lights the small LED. The levels stay on for 10 minutes.","Black probe on <b>left edge, pad 2</b> (GND). Red probe on each pad in turn: the <b>left edge, pads 4 to 9</b> from the top, then the <b>right edge, pads 1 to 3 from the bottom</b>.","Write each reading in the pad table of the sheet.","Press Ctrl-C in Terminal when done."],
+    check:["Each pad within about 0.15 V of its expected value: 0.33, 0.66, 0.99, 1.32, 1.65, 1.98 down the left edge; 2.31, 2.64, 3.30 up the right edge from the bottom.","“flash MB: 4.0” in the printout."],
+    warn:["A reading in the wrong place (for example 2.31 V on the left edge) means the pin map differs. Stop and send me the table.","The other six right-edge pads aren't used on PCB-12. Ignore what they read."],
+    note:["A meter on DC volts averages a fast on-off signal. A pin that is on 30 % of the time reads 30 % of 3.3 V, about 0.99 V. Each pin gets a different share, so one probe tells you which pin it is."],
+    scene:{b:"ladder", screen:["$ …mpremote … run mpy/zero_pads.py","flash MB: 4.0","GPIO  expected on the meter","  1   0.33 V   …   8   2.64 V","  9   3.30 V (steady)","Levels on. 10 min left"]} },
+  { id:"B7", part:"B", t:"Pack it away and send", s:"sheet and photos",
+    body:["Unplug the USB-C.","Back in its bag, no headers. It waits for PCB-12.","Press <b>Copy the readings</b> at the bottom of this page and paste the text into Claude Code, with the photos."],
+    check:["Every field you measured is filled in the sheet."],
+    note:["With Part A and Part B passed, I record the decision, lift PCB-12's hold and add it to the Lion Circuits quote."],
+    scene:{b:"done"} }
+];
+
+/* ---------- Part A drawing ---------- */
+const P = {
+  v1:[412,333], g:[444,333], adS:[561,326], svS:[624,226]
+};
+function ring(key){
+  const r = {
+    korad:'<rect class="focus-ring" x="12" y="312" width="256" height="192" rx="14"/>',
+    "switch":'<rect class="focus-ring" x="413" y="262" width="86" height="48" rx="8"/>',
+    socket:'<rect class="focus-ring" x="541" y="283" width="40" height="60" rx="8"/>',
+    s1:'<rect class="focus-ring" x="609" y="171" width="30" height="44" rx="7"/>',
+    s2:'<rect class="focus-ring" x="609" y="211" width="30" height="44" rx="7"/>',
+    screen:'<rect class="focus-ring" x="12" y="12" width="346" height="176" rx="12"/>',
+    cable:'<rect class="focus-ring" x="568" y="178" width="56" height="156" rx="12"/>',
+    horn:'<circle class="focus-ring" cx="720" cy="205" r="42"/>',
+    output:'<circle class="focus-ring" cx="215" cy="460" r="22"/>'
+  };
+  return r[key] || "";
+}
+function terminal(x,y,w,h,lines){
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--term)"/>`;
+  s += `<circle cx="${x+14}" cy="${y+13}" r="4" fill="var(--wire-red)"/><circle cx="${x+27}" cy="${y+13}" r="4" fill="var(--meter)"/><circle cx="${x+40}" cy="${y+13}" r="4" fill="var(--terminal)"/>`;
+  (lines||["$ _"]).forEach((l,i)=>{
+    const col = l.startsWith("$") ? "var(--term-ink)" : (/PASS|verified|0 failed|0x00/.test(l) ? "var(--term-ok)" : "var(--term-dim)");
+    s += `<text class="svg-t" x="${x+14}" y="${y+38+i*19}" font-size="12" fill="${col}">${esc(l)}</text>`;
+  });
+  return s;
+}
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function sceneA(sc){
+  const k = sc.korad || {v:"7.40",a:"0.100",on:false};
+  const dim = new Set(sc.dim||[]);
+  const op = n => dim.has(n) ? ' opacity="0.32"' : '';
+  let s = `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  // Mac
+  s += `<g>${terminal(20,20,330,160,sc.screen||["$ cd project/03-build/bench","$ _"])}<rect x="0" y="180" width="370" height="12" rx="5" fill="var(--device)" stroke="var(--device-edge)"/><text class="svg-t" x="185" y="208" font-size="12" text-anchor="middle" fill="var(--muted)">Mac</text></g>`;
+  // USB cable
+  if (sc.usb) s += `<path d="M150 192 C150 250 300 279 372 279" fill="none" stroke="var(--cable)" stroke-width="5" stroke-linecap="round"/>`;
+  // Korad
+  s += `<g><rect x="20" y="320" width="240" height="176" rx="12" fill="var(--device)" stroke="var(--device-edge)"/>
+    <rect x="36" y="338" width="208" height="74" rx="6" fill="var(--lcd)"/>
+    <text class="svg-t" x="48" y="388" font-size="26" font-weight="600" fill="var(--lcd-v)">${k.v}</text><text class="svg-t" x="116" y="388" font-size="13" fill="var(--lcd-v)">V</text>
+    <text class="svg-t" x="146" y="388" font-size="26" font-weight="600" fill="var(--lcd-a)">${k.a}</text><text class="svg-t" x="231" y="388" font-size="13" fill="var(--lcd-a)">A</text>
+    <text class="svg-t" x="36" y="434" font-size="11" fill="var(--muted)">Korad KA3005D</text>
+    <circle cx="70" cy="462" r="11" fill="var(--wire-red)"/><circle cx="118" cy="462" r="11" fill="var(--wire-blk)"/>
+    <text class="svg-t" x="70" y="488" font-size="11" text-anchor="middle" fill="var(--muted)">+</text><text class="svg-t" x="118" y="488" font-size="11" text-anchor="middle" fill="var(--muted)">−</text>
+    <circle cx="215" cy="460" r="13" fill="${k.on ? 'var(--ok)' : 'var(--device-edge)'}" stroke="var(--line)"/>
+    <text class="svg-t" x="215" y="440" font-size="10" text-anchor="middle" fill="var(--muted)">OUTPUT ${k.on ? 'ON' : 'OFF'}</text></g>`;
+  // supply leads
+  if (sc.leads){
+    s += `<path d="M70 462 C70 515 340 515 412 345" fill="none" stroke="var(--wire-red)" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<path d="M118 462 C118 505 380 505 444 345" fill="none" stroke="var(--wire-blk)" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  // adapter
+  const sw = sc.sw || "5";
+  s += `<g${op("adapter")}><rect x="380" y="250" width="200" height="120" rx="6" fill="var(--pcb)"/>
+    <rect x="372" y="268" width="14" height="22" rx="2" fill="var(--screw)"/>
+    <text class="svg-t" x="520" y="364" font-size="12" text-anchor="middle" fill="var(--pcb-ink)">FE-URT-1</text>
+    <text class="svg-t" x="439" y="278" font-size="11" text-anchor="middle" fill="var(--pcb-ink)" font-weight="${sw==='3.3'?'700':'400'}">3.3V</text>
+    <text class="svg-t" x="473" y="278" font-size="11" text-anchor="middle" fill="var(--pcb-ink)" font-weight="${sw==='5'?'700':'400'}">5V</text>
+    <rect x="420" y="283" width="72" height="22" rx="4" fill="var(--term)"/>
+    <rect x="${sw==='3.3'?423:457}" y="286" width="32" height="16" rx="3" fill="var(--horn)"/>
+    <rect x="396" y="318" width="64" height="30" rx="3" fill="var(--terminal)"/>
+    <circle cx="412" cy="333" r="8" fill="var(--screw)"/><line x1="407" y1="333" x2="417" y2="333" stroke="var(--wire-blk)" stroke-width="2"/>
+    <circle cx="444" cy="333" r="8" fill="var(--screw)"/><line x1="439" y1="333" x2="449" y2="333" stroke="var(--wire-blk)" stroke-width="2"/>
+    <text class="svg-t" x="412" y="361" font-size="10" text-anchor="middle" fill="var(--pcb-ink)">V1</text><text class="svg-t" x="444" y="361" font-size="10" text-anchor="middle" fill="var(--pcb-ink)">G</text>
+    <rect x="548" y="290" width="26" height="46" rx="3" fill="var(--socket)"/>
+    <circle cx="561" cy="300" r="3.5" fill="var(--screw)"/><circle cx="561" cy="313" r="3.5" fill="var(--screw)"/><circle cx="561" cy="326" r="3.5" fill="var(--screw)"/>
+    <text class="svg-t" x="541" y="304" font-size="10" text-anchor="end" fill="var(--pcb-ink)">G</text><text class="svg-t" x="541" y="317" font-size="10" text-anchor="end" fill="var(--pcb-ink)">V</text><text class="svg-t" x="541" y="330" font-size="10" text-anchor="end" fill="var(--pcb-ink)">S</text></g>`;
+  // servo
+  s += `<g${op("servo")}><rect x="630" y="150" width="150" height="120" rx="10" fill="var(--servo)"/>
+    <rect x="616" y="178" width="16" height="30" rx="2" fill="var(--socket)"/><rect x="616" y="218" width="16" height="30" rx="2" fill="var(--socket)"/>
+    <circle cx="624" cy="186" r="2.6" fill="var(--screw)"/><circle cx="624" cy="193" r="2.6" fill="var(--screw)"/><circle cx="624" cy="200" r="2.6" fill="var(--screw)"/>
+    <circle cx="624" cy="226" r="2.6" fill="var(--screw)"/><circle cx="624" cy="233" r="2.6" fill="var(--screw)"/><circle cx="624" cy="240" r="2.6" fill="var(--screw)"/>
+    <circle cx="720" cy="205" r="30" fill="var(--horn)"/>
+    <g class="${sc.swing ? 'swing' : ''}" style="transform-origin:720px 205px"><rect x="714" y="160" width="12" height="46" rx="6" fill="var(--horn)" stroke="var(--device-edge)"/><circle cx="720" cy="168" r="2.5" fill="var(--device-edge)"/></g>
+    <circle cx="720" cy="205" r="7" fill="var(--device-edge)"/>
+    <text class="svg-t" x="705" y="290" font-size="12" text-anchor="middle" fill="var(--ink)">Yaw servo ST3215-HS</text>
+    <text class="svg-t" x="604" y="166" font-size="10" text-anchor="end" fill="var(--muted)">socket 1</text>
+    <text class="svg-t" x="640" y="256" font-size="10" fill="var(--servo-ink)">◂ socket 2 (empty)</text></g>`;
+  // servo cable
+  if (sc.servo){
+    const d = "M574 313 C600 313 592 193 616 193";
+    s += `<g><path d="${d}" transform="translate(0,-4)" fill="none" stroke="var(--wire-blk)" stroke-width="3"/><path d="${d}" fill="none" stroke="var(--wire-red)" stroke-width="3"/><path d="${d}" transform="translate(0,4)" fill="none" stroke="var(--wire-wht)" stroke-width="3"/></g>`;
+    if (sc.flow) s += `<path class="flow" d="${d}" transform="translate(0,4)" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+  }
+  // meter
+  if (sc.meter){
+    const m = sc.meter, R = P[m.red], B = P[m.black];
+    s += `<g><rect x="610" y="330" width="170" height="172" rx="16" fill="var(--meter)"/>
+      <rect x="626" y="346" width="138" height="50" rx="6" fill="var(--lcd)"/>
+      <text class="svg-t" x="695" y="380" font-size="24" font-weight="600" text-anchor="middle" fill="var(--lcd-a)">${m.txt} V</text>
+      <text class="svg-t" x="695" y="414" font-size="10" text-anchor="middle" fill="var(--meter-ink)">expected reading</text>
+      <circle cx="695" cy="446" r="20" fill="var(--term)"/><line x1="695" y1="446" x2="707" y2="434" stroke="var(--horn)" stroke-width="3"/>
+      <circle cx="660" cy="486" r="6" fill="var(--wire-red)"/><circle cx="730" cy="486" r="6" fill="var(--wire-blk)"/></g>`;
+    s += `<path d="M660 486 C640 520 ${R[0]+40} ${R[1]+120} ${R[0]} ${R[1]}" fill="none" stroke="var(--wire-red)" stroke-width="2.5"/>`;
+    s += `<path d="M730 486 C720 525 ${B[0]+60} ${B[1]+150} ${B[0]} ${B[1]}" fill="none" stroke="var(--wire-blk)" stroke-width="2.5"/>`;
+    s += `<circle cx="${R[0]}" cy="${R[1]}" r="5.5" fill="var(--wire-red)" stroke="var(--horn)" stroke-width="1.5"/>`;
+    s += `<circle cx="${B[0]}" cy="${B[1]}" r="5.5" fill="var(--wire-blk)" stroke="var(--horn)" stroke-width="1.5"/>`;
+  }
+  s += ring(sc.focus) + `</svg>`;
+  return s;
+}
+
+/* ---------- Part B drawing: the Zero to its pad pattern ---------- */
+const S = 12, CX = 250, CY = 272;           // 12 px per mm, module centre
+const X = mm => CX + mm*S, Y = mm => CY + mm*S;
+const LEFT = ["5V","GND","3V3","GP1","GP2","GP3","GP4","GP5","GP6"];          // top to bottom
+const RIGHT = ["TX?","RX?","GP13?","GP12","GP11","GP10","GP9","GP8","GP7"];     // top to bottom
+const NET = {GP1:"DISP_TX",GP2:"DISP_DE",GP3:"strap, unused",GP4:"DISP_RX",GP5:"LINK_TX",GP6:"LINK_RX",GP7:"SERVO_RX",GP8:"SERVO_TX",GP9:"SERVO_DIR","5V":"+5V_C2",GND:"GND","3V3":"+3V3"};
+const LADDER = {GP1:.33,GP2:.66,GP3:.99,GP4:1.32,GP5:1.65,GP6:1.98,GP7:2.31,GP8:2.64,GP9:3.30};
+const padY = k => Y(-10.16 + 2.54*k);
+function zero(opts){
+  opts = opts || {};
+  let s = "";
+  const a = opts.alpha || 1;
+  s += `<g opacity="${a}">`;
+  s += `<rect x="${X(-4.5)}" y="${Y(-13.25)}" width="${9*S}" height="${1.5*S+4}" rx="4" fill="var(--screw)"/>`;   // USB-C
+  s += `<rect x="${X(-9)}" y="${Y(-11.75)}" width="${18*S}" height="${23.5*S}" rx="8" fill="var(--zero)"/>`;
+  s += `<rect x="${X(-3.5)}" y="${Y(-3.5)}" width="${7*S}" height="${7*S}" rx="3" fill="var(--servo)"/>`;
+  s += `<text class="svg-t" x="${X(0)}" y="${Y(0.4)}" font-size="11" text-anchor="middle" fill="var(--silk)">ESP32-S3</text>`;
+  s += `<rect x="${X(-6.75)}" y="${Y(9.25)}" width="${10.75*S}" height="${2.5*S}" rx="2" fill="none" stroke="var(--silk)" stroke-dasharray="3 3"/>`;
+  s += `<text class="svg-t" x="${X(-1.4)}" y="${Y(10.85)}" font-size="10" text-anchor="middle" fill="var(--silk)">antenna end</text>`;
+  s += `<text class="svg-t" x="${X(0)}" y="${Y(-12.1)}" font-size="10" text-anchor="middle" fill="var(--term)">USB-C</text>`;
+  for (let k=0;k<9;k++){
+    for (const side of [-1,1]){
+      const y = padY(k), xe = X(9*side);
+      s += `<rect x="${X(8.7*side) - 1.5*S}" y="${y - .75*S}" width="${3*S}" height="${1.5*S}" rx="3" fill="var(--pad)" stroke="var(--pad-edge)"/>`;
+      s += `<circle cx="${xe}" cy="${y}" r="${.45*S}" fill="var(--stage)"/>`;
+    }
+  }
+  s += `</g>`;
+  return s;
+}
+function padLabels(mode){
+  let s = "";
+  for (let k=0;k<9;k++){
+    const y = padY(k)+4;
+    const L = LEFT[k], R = RIGHT[k];
+    const ru = k < 6;            // right pads 1..6 from top: unused on PCB-12
+    s += `<text class="svg-t" x="${X(-10.6)}" y="${y}" font-size="11.5" text-anchor="end" font-weight="600" fill="var(--ink)">${L}</text>`;
+    s += `<text class="svg-t" x="${X(10.6)}" y="${y}" font-size="11.5" font-weight="600" fill="${ru ? 'var(--muted)' : 'var(--ink)'}">${R}</text>`;
+    if (mode === "nets"){
+      s += `<text class="svg-t" x="${X(-13.6)}" y="${y}" font-size="10" text-anchor="end" fill="var(--accent)">${NET[L]||""}</text>`;
+      s += `<text class="svg-t" x="${X(13.9)}" y="${y}" font-size="10" fill="${ru ? 'var(--muted)' : 'var(--accent)'}">${ru ? 'unused' : (NET[R]||'')}</text>`;
+    }
+  }
+  return s;
+}
+function panel(x,y,w,title,lines){
+  let s = `<text class="svg-t" x="${x}" y="${y}" font-size="11" letter-spacing="1.2" fill="var(--accent)">${esc(title.toUpperCase())}</text>`;
+  lines.forEach((l,i)=>{ s += `<text x="${x}" y="${y+24+i*21}" font-size="13" fill="var(--ink)" font-family="var(--f-body)">${l}</text>`; });
+  return s;
+}
+function dimH(x1,x2,y,label){
+  return `<g stroke="var(--accent)" stroke-width="1.5"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y-6}" x2="${x1}" y2="${y+6}"/><line x1="${x2}" y1="${y-6}" x2="${x2}" y2="${y+6}"/></g><text class="svg-t" x="${(x1+x2)/2}" y="${y-7}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--accent)">${label}</text>`;
+}
+function dimV(x,y1,y2,label,side){
+  const tx = side === "l" ? x-8 : x+8, an = side === "l" ? "end" : "start";
+  return `<g stroke="var(--accent)" stroke-width="1.5"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x-6}" y1="${y1}" x2="${x+6}" y2="${y1}"/><line x1="${x-6}" y1="${y2}" x2="${x+6}" y2="${y2}"/></g><text class="svg-t" x="${tx}" y="${(y1+y2)/2+4}" font-size="12" font-weight="600" text-anchor="${an}" fill="var(--accent)">${label}</text>`;
+}
+function sceneB(sc){
+  let s = `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  const m = sc.b;
+  if (m === "fit"){
+    // breadboard under the module: columns a-e, channel, f-j; rows at the pad pitch
+    const cols = {a:-10.16,b:-7.62,c:-5.08,d:-2.54,e:0,f:7.62,g:10.16,h:12.7,i:15.24,j:17.78};
+    s += `<rect x="${X(-12.4)}" y="${padY(-1.4)}" width="${32.6*S}" height="${(2.54*10.8)*S}" rx="8" fill="var(--bb)" stroke="var(--line)"/>`;
+    s += `<rect x="${X(1.6)}" y="${padY(-1.4)}" width="${4.4*S}" height="${(2.54*10.8)*S}" fill="var(--panel-2)"/>`;
+    for (const [c,mm] of Object.entries(cols)){
+      s += `<text class="svg-t" x="${X(mm)}" y="${padY(-1.4)-6}" font-size="11" text-anchor="middle" fill="var(--muted)">${c}</text>`;
+      for (let k=-1;k<10;k++) s += `<rect x="${X(mm)-3}" y="${padY(k)-3}" width="6" height="6" rx="1" fill="var(--bb-hole)"/>`;
+    }
+    for (let k=0;k<9;k++) s += `<text class="svg-t" x="${X(-11.6)}" y="${padY(k)+4}" font-size="10" text-anchor="middle" fill="var(--muted)">${k+1}</text>`;
+    s += zero({alpha:.55});
+    for (let k=0;k<9;k++) for (const mm of [cols.b, cols.f]) s += `<rect x="${X(mm)-4.5}" y="${padY(k)-4.5}" width="9" height="9" rx="1.5" fill="var(--pad-edge)" stroke="var(--ink)" stroke-width="1"/>`;
+    s += dimH(X(cols.b), X(cols.f), Y(15.4), "15.24 mm");
+    s += dimV(X(cols.f)+ (cols.j-cols.f)*S + 30, padY(0), padY(8), "20.32 mm", "r");
+    s += panel(578, 60, 210, "Dry fit", ["Header pins in columns b and f,","rows 1 to 9. USB-C toward row 1.","","Drops onto all 18 pins:","2.54 mm along each edge","and 15.24 mm across. Pass."]);
+  } else {
+    s += zero();
+    if (m === "look" || m === "power" || m === "done") s += padLabels(m === "look" ? "nets" : "");
+    if (m === "look"){
+      s += panel(560, 60, 220, "Photos", ["1  chip side, from above","2  the back, from above","3  a long edge, from the side","","Labels here are what PCB-12","expects. Your photos confirm","or correct them."]);
+    }
+    if (m === "dims"){
+      s += dimH(X(-9), X(9), Y(13.6), "18.0 mm");
+      s += dimV(X(11.2), Y(-11.75), Y(11.75), "23.5 mm", "r");
+      s += dimV(X(-11.2), Y(-13.25), Y(11.75), "to USB-C front", "l");
+      s += panel(560, 60, 220, "Callipers", ["Width across the long edges","Length, board only","Length to the USB-C front","","Only if the dry fit failed:","hole 1 → hole 9 (20.32)","and across (15.24)"]);
+    }
+    if (m === "power"){
+      const t1 = padY(0), t2 = padY(1), t3 = padY(2);
+      s += `<path d="M${X(-8.7)} ${t2} C 40 ${t2}, 40 486, 240 490 S 560 486, 640 470" fill="none" stroke="var(--wire-blk)" stroke-width="2.5"/>`;
+      s += `<path d="M${X(-8.7)} ${t1} C 24 ${t1}, 24 500, 230 502 S 540 492, 600 470" fill="none" stroke="var(--wire-red)" stroke-width="2.5"/>`;
+      s += `<circle cx="${X(-8.7)}" cy="${t1}" r="6" fill="var(--wire-red)" stroke="var(--horn)" stroke-width="1.5"/>`;
+      s += `<circle cx="${X(-8.7)}" cy="${t2}" r="6" fill="var(--wire-blk)" stroke="var(--horn)" stroke-width="1.5"/>`;
+      s += `<circle cx="${X(-8.7)}" cy="${t3}" r="6" fill="none" stroke="var(--wire-red)" stroke-width="2" stroke-dasharray="3 2"/>`;
+      s += `<text class="svg-t" x="${X(-3.6)}" y="${t1+4}" font-size="11" font-weight="600" fill="var(--silk)">≈5 V</text>`;
+      s += `<text class="svg-t" x="${X(-3.6)}" y="${t3+4}" font-size="11" font-weight="600" fill="var(--silk)">≈3.3 V</text>`;
+      s += `<path d="M${X(0)} ${Y(-13.25)} C ${X(0)} 40, 560 40, 600 70" fill="none" stroke="var(--cable)" stroke-width="5" stroke-linecap="round"/>`;
+      s += `<text class="svg-t" x="606" y="74" font-size="12" fill="var(--muted)">to the Mac</text>`;
+      s += `<rect x="560" y="330" width="170" height="140" rx="16" fill="var(--meter)"/><rect x="576" y="346" width="138" height="50" rx="6" fill="var(--lcd)"/>`;
+      s += `<text class="svg-t" x="645" y="380" font-size="22" font-weight="600" text-anchor="middle" fill="var(--lcd-a)">≈5.0 V</text>`;
+      s += `<text class="svg-t" x="645" y="418" font-size="10" text-anchor="middle" fill="var(--meter-ink)">pad 1, then pad 3</text>`;
+      s += panel(560, 130, 220, "Probes", ["Black: left edge, pad 2 (GND)","Red: left pad 1, then pad 3"]);
+    }
+    if (m === "flash"){
+      s += `<path d="M${X(0)} ${Y(-13.25)} C ${X(0)} 40, 470 70, 500 100" fill="none" stroke="var(--cable)" stroke-width="5" stroke-linecap="round"/>`;
+      s += terminal(470, 90, 320, 150, sc.screen);
+      s += panel(470, 290, 300, "If esptool can't connect", ["Hold BOOT, tap RESET, let go of BOOT,","then run the command again.","","Unplug and replug after the write;","the port name may change."]);
+    }
+    if (m === "ladder"){
+      s += `<path d="M${X(0)} ${Y(-13.25)} C ${X(0)} 40, 500 60, 530 80" fill="none" stroke="var(--cable)" stroke-width="5" stroke-linecap="round"/>`;
+      s += terminal(500, 60, 290, 150, sc.screen);
+      for (let k=0;k<9;k++){
+        const y = padY(k);
+        const L = LEFT[k], R = RIGHT[k];
+        if (LADDER[L] !== undefined){
+          const len = LADDER[L]*24;
+          s += `<rect x="${X(-10.4)-len}" y="${y-6}" width="${len}" height="12" rx="3" fill="var(--accent)" opacity=".85"/>`;
+          s += `<text class="svg-t" x="${X(-10.4)-len-5}" y="${y+4}" font-size="11" font-weight="600" text-anchor="end" fill="var(--ink)">${LADDER[L].toFixed(2)}</text>`;
+          s += `<text class="svg-t" x="${X(-7)}" y="${y+4}" font-size="10" fill="var(--silk)">${L}</text>`;
+        } else if (k < 3){
+          s += `<text class="svg-t" x="${X(-10.6)}" y="${y+4}" font-size="11" text-anchor="end" fill="var(--muted)">${L}</text>`;
+        }
+        if (LADDER[R] !== undefined){
+          const len = LADDER[R]*24;
+          s += `<rect x="${X(10.4)}" y="${y-6}" width="${len}" height="12" rx="3" fill="var(--accent)" opacity=".85"/>`;
+          s += `<text class="svg-t" x="${X(10.4)+len+5}" y="${y+4}" font-size="11" font-weight="600" fill="var(--ink)">${LADDER[R].toFixed(2)}</text>`;
+          s += `<text class="svg-t" x="${X(7)}" y="${y+4}" font-size="10" text-anchor="end" fill="var(--silk)">${R}</text>`;
+        } else {
+          s += `<text class="svg-t" x="${X(10.6)}" y="${y+4}" font-size="10" fill="var(--muted)">unused</text>`;
+        }
+      }
+      s += `<circle cx="${X(-8.7)}" cy="${padY(1)}" r="6" fill="var(--wire-blk)" stroke="var(--horn)" stroke-width="1.5"/>`;
+      s += panel(520, 262, 250, "Expected on the meter (V)", ["Black probe stays on GND,","left edge, pad 2.","Left, pads 4–9: 0.33 to 1.98","Right, from the bottom:","2.31, 2.64, 3.30","Each within about 0.15 V."]);
+    }
+    if (m === "done"){
+      s += panel(560, 60, 220, "Send back", ["The readings sheet (copy button)","Three photos","esptool's first lines"]);
+    }
+  }
+  s += `</svg>`;
+  return s;
+}
+
+/* ---------- wiring the page ---------- */
+const $ = id => document.getElementById(id);
+let cur = 0;
+const want = (location.hash||"").replace("#","").toUpperCase();
+const fromHash = STEPS.findIndex(x => x.id === want);
+if (fromHash >= 0) cur = fromHash;
+else if (saved.step){ const i = STEPS.findIndex(x => x.id === saved.step); if (i >= 0) cur = i; }
+
+function list(el, items, wrap){
+  el.innerHTML = (items||[]).map(t => `<li>${t}</li>`).join("");
+  wrap.hidden = !(items && items.length);
+}
+function render(){
+  const st = STEPS[cur];
+  $("stage").innerHTML = st.part === "A" ? sceneA(st.scene) : sceneB(st.scene);
+  $("cardPart").textContent = (st.part === "A" ? "Part A · yaw servo on 3.3 V" : "Part B · the Zero's pads") + " · step " + st.id;
+  $("cardTitle").textContent = st.t;
+  $("cardBody").innerHTML = st.body.map(t => `<li><div>${t}</div></li>`).join("");
+  list($("cardCheck"), st.check, $("cardCheckWrap"));
+  list($("cardWarn"), st.warn, $("cardWarnWrap"));
+  list($("cardNote"), st.note, $("cardNoteWrap"));
+  $("doneBox").checked = !!saved.done[st.id];
+  $("capL").innerHTML = `<strong>${st.id}</strong> · ${esc(st.t)}`;
+  $("capR").textContent = st.part === "A" ? "diagram, not to scale" : (st.scene.b === "fit" ? "Zero to scale over a 2.54 mm breadboard" : "Zero drawn to its pad pattern, chip side up");
+  $("pos").textContent = `${cur+1} of ${STEPS.length}`;
+  $("prev").disabled = cur === 0;
+  $("next").disabled = cur === STEPS.length - 1;
+  document.querySelectorAll(".ix").forEach((b,i) => {
+    if (i === cur) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+    b.classList.toggle("is-done", !!saved.done[STEPS[i].id]);
+  });
+  const n = STEPS.filter(x => saved.done[x.id]).length;
+  $("doneCount").textContent = `${n} of ${STEPS.length} done`;
+  saved.step = st.id; persist();
+}
+function go(i){
+  cur = Math.max(0, Math.min(STEPS.length-1, i));
+  try { history.replaceState(null, "", "#" + STEPS[cur].id.toLowerCase()); } catch (e) {}
+  render();
+}
+// index
+(function(){
+  const parts = [["A","Part A · yaw servo on 3.3 V"],["B","Part B · the Zero's pads"]];
+  $("index").innerHTML = parts.map(([p,title]) => `<div class="part"><h3>${title}</h3><div class="ix-grid">${
+    STEPS.map((x,i) => x.part !== p ? "" : `<button class="ix" type="button" data-i="${i}"><span class="ix-n">${x.id}</span><span class="ix-t">${esc(x.t)}</span><span class="ix-d" aria-hidden="true"></span><span class="ix-s">${esc(x.s)}</span></button>`).join("")
+  }</div></div>`).join("");
+  document.querySelectorAll(".ix").forEach(b => b.addEventListener("click", () => { go(+b.dataset.i); $("card").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest"}); }));
+})();
+$("prev").addEventListener("click", () => go(cur-1));
+$("next").addEventListener("click", () => go(cur+1));
+$("doneBox").addEventListener("change", e => { saved.done[STEPS[cur].id] = e.target.checked; persist(); render(); });
+window.addEventListener("hashchange", () => {
+  const i = STEPS.findIndex(x => x.id === (location.hash||"").replace("#","").toUpperCase());
+  if (i >= 0 && i !== cur){ cur = i; render(); }
+});
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))) return;
+  if (e.key === "ArrowRight") go(cur+1);
+  if (e.key === "ArrowLeft") go(cur-1);
+});
+
+// pad table
+const PADS = [
+  ["left, pad 4 from top","GPIO1 · display TX","0.33"],["left, pad 5","GPIO2 · display DE","0.66"],["left, pad 6","GPIO3 · unused","0.99"],
+  ["left, pad 7","GPIO4 · display RX","1.32"],["left, pad 8","GPIO5 · link TX","1.65"],["left, pad 9 (bottom)","GPIO6 · link RX","1.98"],
+  ["right, pad 1 from bottom","GPIO7 · servo RX","2.31"],["right, pad 2 from bottom","GPIO8 · servo TX","2.64"],["right, pad 3 from bottom","GPIO9 · servo DIR","3.30"]
+];
+$("padRows").innerHTML = PADS.map((p,i) => `<tr><td>${p[0]}</td><td>${p[1]}</td><td class="mono">${p[2]} V</td><td><input id="pad${i}" class="num" inputmode="decimal" aria-label="${p[0]} reading"></td></tr>`).join("");
+
+// sheet persistence
+const FIELDS = ["a_supply","a_alone","a_scan","a_idle","a_talk","a_move","a_peak","a_on","a_off","a_info","b_edge","b_fit","b_w","b_l","b_lusb","b_pitch","b_across","b_5v","b_3v3","b_flash","notes"].concat(PADS.map((_,i)=>"pad"+i));
+FIELDS.forEach(id => {
+  const el = $(id); if (!el) return;
+  if (saved.fields[id] !== undefined) el.value = saved.fields[id];
+  el.addEventListener("input", () => { saved.fields[id] = el.value; persist(); });
+  el.addEventListener("change", () => { saved.fields[id] = el.value; persist(); });
+});
+$("sheet").addEventListener("submit", e => e.preventDefault());
+
+function v(id){ const x = ($(id).value||"").trim(); return x || "—"; }
+function report(){
+  const L = [];
+  L.push("Lesson 6 readings");
+  L.push("");
+  L.push("Part A, yaw servo (adapter switch on 3.3V)");
+  L.push("  Korad set: " + v("a_supply") + " V");
+  L.push("  A3 signal, adapter alone: " + v("a_alone") + " V");
+  L.push("  A4 scan: " + v("a_scan") + "; idle current " + v("a_idle") + " A");
+  L.push("  A6 talk: " + v("a_talk"));
+  L.push("  A7 move errors: " + v("a_move") + "; peak current " + v("a_peak") + " A");
+  L.push("  A8 signal, servo powered: " + v("a_on") + " V");
+  L.push("  A9 signal, servo off: " + v("a_off") + " V");
+  L.push("  A5 info:");
+  (($("a_info").value||"—").split("\n")).forEach(l => L.push("    " + l));
+  L.push("");
+  L.push("Part B, ESP32-S3-Zero");
+  L.push("  B1 edge pads: " + v("b_edge"));
+  L.push("  B2 dry fit: " + v("b_fit"));
+  L.push("  B3 width " + v("b_w") + " mm, length " + v("b_l") + " mm, to USB-C front " + v("b_lusb") + " mm");
+  L.push("  B3 hole 1-9 " + v("b_pitch") + " mm, across " + v("b_across") + " mm");
+  L.push("  B4 left pad 1: " + v("b_5v") + " V; left pad 3: " + v("b_3v3") + " V");
+  L.push("  B6 " + v("b_flash"));
+  PADS.forEach((p,i) => L.push(`  ${p[0]} (${p[1]}, expect ${p[2]}): ${v("pad"+i)} V`));
+  L.push("");
+  L.push("Notes: " + v("notes"));
+  return L.join("\n");
+}
+$("copyBtn").addEventListener("click", () => {
+  const text = report();
+  const fb = $("copyFallback");
+  const fallback = () => { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); $("copyStatus").textContent = "Select all in the box below and copy it."; };
+  try {
+    navigator.clipboard.writeText(text).then(() => { $("copyStatus").textContent = "Copied. Paste it into Claude Code."; fb.hidden = true; }, fallback);
+  } catch (e) { fallback(); }
+});
+
+render();
+})();
+</script>

@@ -19,7 +19,7 @@ See [workflow.md](../workflow.md) for what each stage involves and when it is do
 | Stage | Status | Revision / evidence | Date |
 |---|---|---|---|
 | 1. Design | **Rev A draft complete** ([D-102](../../decisions.md#d-102)); [fab/revA](fab/revA/README.md) written (**do not order**) | [design/](design/): Nightly ERC 0/0, netlist audit 13/13 on 76 pins, parity DRC 0/0/0; [STEP](cad/pcb-12-c2-head-carrier-revA.step); [fit](../../final/v1/cad/check_pcb12_fit.py) 7/7 | 2026-11-10 |
-| 2. Procure | Waits for the gates in [fab/revA](fab/revA/README.md#before-ordering) (D-064 batch) | Do not order fab/revA yet | — |
+| 2. Procure | Ready to quote with the D-064 batch, Lion Circuits ([D-147](../../decisions.md#d-147)): the yaw servo on the 3.3 V bus and the received Zero both passed on the bench; R7 is fitted at bring-up | Quote only; no order placed | 2026-12-20 |
 | 3. Integrate | Rev A STEP installed in final CAD (`pcb_integration.py`, integration PASS) | Physical acceptance open | 2026-11-10 |
 
 ## Historical inputs (2026-11-06–10; FFC route superseded by D-107)
@@ -106,6 +106,7 @@ Record dated entries: decisions raised, revisions, orders, bench results.
 - **2026-11-10:** PCB-14 rev A ([D-101](../../decisions.md#d-101)): head FFC conductor 1 arrives on the −X edge (straight-through joiner); recorded as an input.
 - **2026-11-10:** rev A draft ([D-102](../../decisions.md#d-102)): signals-only carrier replacing the C2 tray (30 × 43.5 mm, 0.8 mm), head FFCs end at a separate head-harness break. ERC 0/0, netlist audit 13/13, parity DRC 0/0/0, fit 7/7 through the roll/pitch envelope; fab/revA written, do not order.
 - **2026-11-10:** stage 3: rev A STEP installed in the final CAD; head-side break is PCB-16 ([D-103](../../decisions.md#d-103)).
+- **2026-12-20:** [bench lesson 6](../../bench/README.md). B5 passed: the ST3215-HS on the 3.3 V bus, 11,000 reads with 0 failed, signal 3.3 V with the servo powered and 3.2 V unpowered. The received Zero passed: labels, outline 18.0 × 23.6 mm, dry fit, flatness, power pads and GPIO1–9. Pads 16–18 are GPIO13, RX and TX, bottom to top. Hold lifted; R7 moves to bring-up ([D-147](../../decisions.md#d-147)).
 
 ## D-107 interface replacement — current
 
@@ -115,4 +116,4 @@ W47 replaces every W42/W43/PCB14/PCB16 reference above. PCB12 rev A electrical f
 
 K2's design candidate is **D1 J6 Sensor AD → PCB-11**, owned by D1 firmware (GPIO6/RMT), with +3V3 and GND from the same header. No C2 GPIO or PCB-12 landing is added. The official D1 schematic supports this pin map, but received header identity, GPIO availability and loaded 3.3 V remain acceptance gates. K3's documented candidate is D1 **Type_C1**: VBUS contacts receive +5V_DISPLAY and GND contacts receive GND_DISPLAY through a power-only USB-C pigtail. The battery connector J5 is VBAT and must not receive this 5 V feed. See [head wiring and acceptance](../head-review-wiring.md), including the remaining current measurement.
 
-R7 population is **not released**. Its saved 0 Ω assembly data is historical draft data, not authorization to order it. Compare 0 Ω and 10 Ω using the documented return-path sensitivity calculation, then measure J2.1 current and servo-bus levels before selecting population. Include R1/R10 and every return path; a ferrite does not stop DC sharing.
+R7 population is **not released**. Its saved 0 Ω assembly data is historical draft data, not authorization to order it. Since [D-147](../../decisions.md#d-147) this is a bring-up step, not a pre-order gate: the board is ordered without R7, and the builder fits the chosen part by hand before servo commissioning. Compare 0 Ω and 10 Ω using the documented return-path sensitivity calculation, then measure J2.1 current and servo-bus levels before selecting population. Include R1/R10 and every return path; a ferrite does not stop DC sharing.
