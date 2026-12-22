@@ -119,6 +119,12 @@ Guide: [visuals/lesson7-driver-boards.html](../visuals/lesson7-driver-boards.htm
 - **CH-104 can:** board L upright, legs jogged 1.5 mm toward the terminal end (0.67 mm from the fuse holder envelope); board R bent over flat toward the board's middle (under J10-1).
 - **Control tails:** bench and tethered drive only; on the robot cut to about 15 mm and joined to the GH6 cables (W32/W33 now start over the boards). Links: IN1 20 mm, IN2 15 mm.
 
+**Board R spun, 2026-12-23.** Motor R on its #3297 at 6.0 V / 0.50 A limit, 50 % power, 4 s each way, three rounds: turns both ways (builder), supply 0.073–0.074 A. The earlier runs gave no movement and 0 A: the breadboard did not connect the GND, SLP, IN1 and IN2 tails to the DevKitC pins (3.2 V on the ESP32 pins, nothing on the tails). GND was moved to the other G pin; IN1/IN2 now share the DevKitC pins' own holes. Measure SLP/AIN1/AIN2/BIN1/BIN2 to the board's GND at the board before any spin.
+
+**As built, differs from D-148 (CAD not updated yet).** Board R's CH-104 block hangs under the board, because the 104 clashed with the screw terminal on top; it still has to be folded flat under the board's middle (droid-tree probe: free there, can axis Z about 60–62; the same space under board L is taken by W02B/W03a). Board L's block stands on two short blue wire extensions (upright still clear in CAD to 10 mm higher). Tail colours: board R AIN1 red, AIN2 red, SLP white, FLT black, GND red (at the can's − leg); board L AIN1 yellow, AIN2 yellow, SLP white, FLT black, GND red. The encoder wires on at least one motor cable were cut short with white/blue; the offcut is kept for splicing.
+
+**Board L not powered yet.** The 2026-12-22 photo shows its can's − stripe leg going to VM (reversed) and BIN2 unsoldered; both to be fixed and metered first.
+
 **Wire in hand (builder, 2026-12-21/22):** power leads in the AWG16 red/black PVC bought at Lamington Road on 2026-11-24 (2 m each; the robot's AWG16 runs need about 96 cm red and 76 cm black, so about 1 m of each is spare; this lesson uses about 28 cm per colour; fits the 3.5 mm terminal and the WAGO 221), with the 0.5 mm² from Lesson 3 as the fallback; and a thinner red/black for the motor Y leads (gauge not reported; 22 or 24 AWG is fine, and 20–24 AWG with insulation ≤ 1.85 mm also takes the MF3 crimp).
 
 **Chassis phases 1–5 done (builder, 2026-12-20).** Phase 6 waits for the OnlyScrews order, placed and dispatched (builder, 2026-12-21); the chassis guide marks phases 1–5 done.

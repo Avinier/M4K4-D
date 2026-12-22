@@ -1,4 +1,5 @@
 <title>Lesson 7 Driver Boards</title>
+<meta name="claude:search" content="Step-by-step bench guide for building two DRV8833 motor driver boards: 3D animated steps, a wiring map for the input links, a wire cut sheet, a parts list and a short results form. Soldering tutorial, wiring guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +54,11 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .later strong{color:var(--ink);font-weight:600}
 .workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
-.stage-col{display:grid;gap:10px;min-width:0}
+.stage-col{display:grid;gap:10px;min-width:0;align-content:start}
+.map{margin:0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.map[hidden]{display:none}
+.map figcaption{font-weight:600;font-size:15px;margin-bottom:8px}
+.map svg{display:block;width:100%;max-width:620px;margin:auto}
 .stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/11;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 @media (max-width:600px){.stage{aspect-ratio:4/3.6}}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
@@ -229,6 +234,7 @@ footer p{margin:0 0 6px}
         <button class="btn" id="replay" type="button">Replay</button>
         <button class="btn" id="next" type="button" aria-label="Next step">Next &#8594;</button>
       </div>
+      <figure class="map" id="mapB1" hidden><figcaption>Wiring map: the 8-hole row seen from the top, screw terminal on the left</figcaption><svg viewBox="0 0 483 250" role="img" aria-label="Yellow tail and the 20 mm link share AIN1; the link ends in BIN1. Orange tail and the 15 mm link share AIN2; the link ends in BIN2. Green tail in SLP, blue tail in FLT. VM and GND stay empty until B3." text-anchor="middle" fill="var(--ink)"><path d="M441 128V46Q441 34 429 34H225Q213 34 213 46V128" fill="none" stroke="var(--w-edge)" stroke-width="9"/><path d="M441 128V46Q441 34 429 34H225Q213 34 213 46V128" fill="none" stroke="var(--w-yellow)" stroke-width="7"/><path d="M384 128V90Q384 78 372 78H282Q270 78 270 90V128" fill="none" stroke="var(--w-edge)" stroke-width="9"/><path d="M384 128V90Q384 78 372 78H282Q270 78 270 90V128" fill="none" stroke="var(--w-orange)" stroke-width="7"/><path d="M441 128V206" fill="none" stroke="var(--w-edge)" stroke-width="9"/><path d="M441 128V206" fill="none" stroke="var(--w-yellow)" stroke-width="7"/><path d="M384 128V206" fill="none" stroke="var(--w-edge)" stroke-width="9"/><path d="M384 128V206" fill="none" stroke="var(--w-orange)" stroke-width="7"/><path d="M327 128V206" fill="none" stroke="var(--w-edge)" stroke-width="9"/><path d="M327 128V206" fill="none" stroke="var(--w-green)" stroke-width="7"/><path d="M156 128V206" fill="none" stroke="var(--w-edge)" stroke-width="9"/><path d="M156 128V206" fill="none" stroke="var(--w-blue)" stroke-width="7"/><rect x="8" y="104" width="467" height="48" rx="8" fill="#22366b" opacity=".18"/><circle cx="42" cy="128" r="21" fill="var(--panel)" stroke="var(--line)" stroke-width="3"/><text x="42" y="132.5" font-size="13" font-weight="600" fill="var(--muted)">VM</text><circle cx="99" cy="128" r="21" fill="var(--panel)" stroke="var(--line)" stroke-width="3"/><text x="99" y="132.5" font-size="13" font-weight="600" fill="var(--muted)">GND</text><circle cx="156" cy="128" r="21" fill="var(--panel)" stroke="var(--copper)" stroke-width="3"/><text x="156" y="132.5" font-size="13" font-weight="600" fill="var(--ink)">FLT</text><circle cx="213" cy="128" r="21" fill="var(--panel)" stroke="var(--copper)" stroke-width="3"/><text x="213" y="132.5" font-size="13" font-weight="600" fill="var(--ink)">BIN1</text><circle cx="270" cy="128" r="21" fill="var(--panel)" stroke="var(--copper)" stroke-width="3"/><text x="270" y="132.5" font-size="13" font-weight="600" fill="var(--ink)">BIN2</text><circle cx="327" cy="128" r="21" fill="var(--panel)" stroke="var(--copper)" stroke-width="3"/><text x="327" y="132.5" font-size="13" font-weight="600" fill="var(--ink)">SLP</text><circle cx="384" cy="128" r="21" fill="var(--panel)" stroke="var(--copper)" stroke-width="3"/><text x="384" y="132.5" font-size="13" font-weight="600" fill="var(--ink)">AIN2</text><circle cx="441" cy="128" r="21" fill="var(--panel)" stroke="var(--copper)" stroke-width="3"/><text x="441" y="132.5" font-size="13" font-weight="600" fill="var(--ink)">AIN1</text><text x="327.0" y="22" font-size="15" font-weight="600">20 mm link</text><text x="327" y="66" font-size="15" font-weight="600">15 mm link</text><text x="441" y="224" font-size="14">yellow</text><text x="441" y="241" font-size="14" font-weight="600">IN1</text><text x="384" y="224" font-size="14">orange</text><text x="384" y="241" font-size="14" font-weight="600">IN2</text><text x="327" y="224" font-size="14">green</text><text x="327" y="241" font-size="14" font-weight="600">SLP</text><text x="156" y="224" font-size="14">blue</text><text x="156" y="241" font-size="14" font-weight="600">FLT</text><text x="70.5" y="180" font-size="14" fill="var(--muted)">empty</text><text x="70.5" y="197" font-size="14" fill="var(--muted)">until B3</text></svg></figure>
     </div>
 
     <article class="card" id="card" aria-live="polite">
@@ -408,15 +414,15 @@ const STEPS = [
   warn:'Leave the header strips in the bag. Every wire solders straight into a hole, so each board sits flat and low. On the robot the main fuse’s shelf is only 3 mm above board L’s pin row.',
   dur:8,cam:{p:[6,180,215],t:[-6,0,16]},size:120},
  {id:'b1',part:'B',title:'Join the inputs and fit the control tails',summary:'IN1 to AIN1 and BIN1, IN2 to AIN2 and BIN2, then SLP and FLT.',
-  body:['Strip 3 mm off both ends of each link and off one end of each tail. Twist every end tight and tin it.',
-   'AIN1: twist the IN1 tail (yellow) together with one end of a link and push both into the AIN1 hole from the top. Push the link’s other end into BIN1.',
-   'AIN2: the same with the IN2 tail (orange) and a link; the link’s other end goes into BIN2.',
-   'Green tail into SLP, blue tail into FLT. The black GND tail waits for B3.',
-   'Lay the links flat on the board beside the pins. Turn the board over, solder all six holes, and cut the ends flush.'],
-  check:['Each hole has a small shiny cone underneath; no solder runs between pins.','The links lie flat, below the top of the black terminal.'],
+  body:['A link is a short jumper piece that bridges two holes on the same board. Take one 20 mm and one 15 mm for this board. Bare the last 3 mm of wire at both ends of each link, and at the cut end of each tail (the end without the pin).',
+   '20 mm link: twist one bare end together with the yellow IN1 tail’s bare end, and tin them thinly as one tip. Push that tip into AIN1 from the top, the side with the parts. Tin the link’s other end and push it into BIN1.',
+   '15 mm link: the same with the orange IN2 tail. The shared tip goes into AIN2, the link’s other end into BIN2.',
+   'Tin the green and blue tails. Green goes into SLP, blue into FLT, each alone. The black GND tail waits for B3.',
+   'Lay the links low on the board without crossing, as in the wiring map. Turn the board over, solder all six holes, and cut the ends flush.'],
+  check:['Each hole has a small shiny cone underneath; no solder runs between pins.','The links lie flat, below the top of the screw terminal.'],
   note:'The chip holds two drivers, A and B. With AIN1 joined to BIN1 and AIN2 to BIN2, both obey the same two wires, and their outputs can share one motor at twice the current. The tails plug into the breadboard now; on the robot the controller board’s cable is joined onto them.',
   warn:'Any colours work. Write your key on the board’s tape: IN1, IN2, SLP, FLT, GND.',
-  dur:10,cam:{p:[-40,76,56],t:[-6,10,3]},size:60},
+  dur:10,cam:{p:[-38,84,4],t:[-10,10,1]},size:60},
  {id:'b2',part:'B',title:'Build the protection block',summary:'Diode across the can’s legs, band on the + leg, then the 104.',
   body:['Find the can’s − leg: it is under the stripe of minus signs, and it is the shorter leg. The diode’s band marks its + end.',
    'Bend the can’s legs apart just under the can until the gap is as long as the diode (about 5 mm), then back in so they end 2.5 mm apart, like this: ( ).',
@@ -428,7 +434,8 @@ const STEPS = [
   warn:'A diode fitted backwards shorts the supply the moment power goes on. Check the band twice before soldering.',
   dur:9,cam:{p:[-96,36,62],t:[0,17,0]},size:50},
  {id:'b3',part:'B',title:'Fit the block and the ground tail',summary:'+ leg into VM, − leg and the black tail into GND.',
-  body:['Push the block’s + leg into the VM hole and its − leg into the GND hole from the top. VM and GND are the two pins at the end of the row, next to the screw terminal.',
+  body:['First fit the 2-way screw terminal from the board’s bag, if it isn’t on yet. It goes on the parts side, in the two holes at the end beside VM, with its wire openings facing out over the board’s edge. Solder both pins underneath.',
+   'Push the block’s + leg into the VM hole and its − leg into the GND hole from the top. VM and GND are the two pins at the end of the row, next to the screw terminal.',
    'Push the black GND tail into the GND hole beside the − leg.',
    'Board L: bend the legs so the can stands upright about 1.5 mm toward the board’s terminal end; that keeps it off the main fuse’s shelf. Board R: bend the can over flat toward the middle of the board, lying about 6 mm above it, because the controller board’s power socket sits right above that corner.',
    'Turn the board over, solder VM and GND, and cut flush.'],
@@ -527,6 +534,7 @@ function renderCard(){
   const strong = document.createElement('strong'); strong.textContent = s.id.toUpperCase();
   $('#hudStep').append(strong, document.createTextNode(' · step ' + (cur + 1) + ' of ' + STEPS.length));
   $('#hudSample').hidden = !s.sample;
+  $('#mapB1').hidden = s.id !== 'b1';
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
 }
 $('#doneBox').addEventListener('change', e => { const id = STEPS[cur].id; if (e.target.checked) doneSet.add(id); else doneSet.delete(id); saveDone(); renderIndex(); });
@@ -656,7 +664,7 @@ function initGL(){
     can:std('#c2c5c8',.26,.95), gearbox:std('#b7b1a1',.38,.85), encPcb:std('#215a8e',.5,.05), conn:std('#efe9da',.55), magnet:std('#2a2b2e',.6,.2),
     dupont:std('#141516',.6), capTop:std('#c9ccd0',.3,.9), ceramic:std('#d8a02a',.55), tvs:std('#2e3036',.45), band:std('#e3e5e7',.4),
     handle:std('#4b5056',.6), brass:std('#c9a24a',.42,1), foam:std('#2a2e33',.92), shrink:std('#171819',.62,0,{side:T.DoubleSide}),
-    wRed:std('#c42b23',.45), wBlack:std('#1d1e20',.5), wYellow:std('#e2b62a',.45), wGreen:std('#2f8f4e',.45), wBlue:std('#2d63c4',.45), wWhite:std('#e8e8e4',.5), wOrange:std('#e07b2a',.45), wPurple:std('#7d4fc4',.45),
+    wRed:std('#c42b23',.45), wBlack:std('#1d1e20',.5), wYellow:std('#e0ae00',.45), wGreen:std('#2f8f4e',.45), wBlue:std('#2d63c4',.45), wWhite:std('#e8e8e4',.5), wOrange:std('#cf4a08',.45), wPurple:std('#7d4fc4',.45),
     mat:std('#2f6a4e',.88), bench:std('#8f9390',.78), supply:std('#c9ccce',.55,.3), tape:std('#e7dcc0',.85), tapeDS:std('#e7dcc0',.85,0,{side:T.DoubleSide}),
     hole:new T.MeshBasicMaterial({color:'#120d09'}), ghost:std('#9fc4ff',.5,0,{transparent:true, opacity:.28, depthWrite:false})
   };
@@ -903,8 +911,8 @@ function initGL(){
   function addLogic(G, o={}){
     const R = {tails:{}, links:{}, joints:[]};
     TAILS.forEach(tl => { if (tl.n === 'GND' && !o.gnd) return; R.tails[tl.n] = addTail(G, tl, {hole: o.holes && o.holes[tl.n]}); });
-    R.links.IN1 = addLink(G, 'AIN1', 'BIN1', 'wYellow', -5.4, BD.T + 1.3);
-    R.links.IN2 = addLink(G, 'AIN2', 'BIN2', 'wOrange', -4.2, BD.T + 0.75);
+    R.links.IN1 = addLink(G, 'AIN1', 'BIN1', 'wYellow', -2.6, BD.T + 2.2);
+    R.links.IN2 = addLink(G, 'AIN2', 'BIN2', 'wOrange', -4.9, BD.T + 0.75);
     ['AIN1','BIN1','AIN2','BIN2','SLP','FLT'].forEach(n => R.joints.push(joint(G, padTop(n))));
     return R;
   }
@@ -1212,10 +1220,10 @@ function initGL(){
     const R = addLogic(G, {});
     const order = [[R.tails.IN1, R.links.IN1], [R.tails.IN2, R.links.IN2], [R.tails.SLP], [R.tails.FLT]];
     order.forEach(list => list.forEach(o => { o.userData.base = o.position.clone(); }));
-    const L1 = callout('AIN1: yellow tail and one end of the link', W(padTop('AIN1')), V(-10, 8, 16));
-    const L2 = callout('BIN1: the link’s other end', W(padTop('BIN1')), V(14, 9, -6));
-    const L3 = callout('AIN2 and BIN2: the same in orange', W(padTop('AIN2')), V(14, 4, 14));
-    const L4 = callout('Green into SLP, blue into FLT', W(padTop('FLT')), V(-12, 10, -14));
+    const L1 = callout('AIN1: yellow tail + 20 mm link', W(padTop('AIN1')), V(-9, 4, 10));
+    const L2 = callout('BIN1: the 20 mm link’s other end', W(padTop('BIN1')), V(8, 5, -11));
+    const L3 = callout('AIN2 to BIN2: 15 mm link', W(padTop('AIN2')), V(13, 5, 10));
+    const L4 = callout('Green into SLP, blue into FLT', W(padTop('FLT')), V(-9, 4, -13));
     S.add(L1, L2, L3, L4);
     return t => {
       order.forEach((list, i) => { const k = seg(t, 0.4 + i * 1.6, 1.6 + i * 1.6); list.forEach(o => { o.visible = t >= 0.4 + i * 1.6; o.position.copy(o.userData.base).add(V(0, 18 * (1 - k), 0)); }); });
