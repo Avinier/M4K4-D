@@ -337,7 +337,19 @@ def manifest_modifiers(stl_dir: Path) -> dict:
             for r in rows if r.get("modifiers")}
 
 
+# keel-reprint (builder 2026-12-21): the first keel (P-N, on the lab's Creality) came out with its M3 x 30
+# bores too tight; the CAD bores go Ø3.4 -> Ø3.5 (final/v1/cad/export_keel_stl.py). One keel on a Bambu
+# A1, seat face down as exported, P-N's keel settings (slow walls, tree support, 5 mm brim), centre of bed.
+PARTS_KEEL = [
+    (1, "Rear keel body - CH-008 (Ø3.5 bores)", "CH-008_REAR_KEEL_FACETED_BODY.stl", 128.0, 128.0, 1,
+     {**NIGHT_SUP, **NIGHT_BRIM}),
+]
+PLATE_NAMES_KEEL = {1: "Keel reprint, Ø3.5 screw bores (PETG)"}
+
+
 PROJECTS = {  # name -> options; not lab visits
+    "keel-reprint": dict(parts=PARTS_KEEL, plates=PLATE_NAMES_KEEL, stl=STL, out=SLICER,
+                         filaments=[PETG_OAK], density=1.27),
     "body_a1_petg": dict(parts=PARTS_BODY_PETG, plates=PLATE_NAMES_BODY_PETG, stl=BODY_STL, out=BODY_SLICER,
                          filaments=[PETG_OAK], density=1.27),
     "body_a1_asa": dict(parts=PARTS_BODY_ASA, plates=PLATE_NAMES_BODY_ASA, stl=BODY_STL, out=BODY_SLICER,

@@ -1,0 +1,160 @@
+{
+ "script": "export_keel_stl",
+ "passed": 26,
+ "total": 26,
+ "rows": [
+  {
+   "check": "brep_bore_1_+1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_1_-1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_1_+0.0_+1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_1_+0.0_-1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_1_has_wall",
+   "ok": true,
+   "material": [
+    [
+     9.5,
+     34.0
+    ]
+   ]
+  },
+  {
+   "check": "brep_bore_2_+1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_2_-1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_2_+0.0_+1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_2_+0.0_-1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_2_has_wall",
+   "ok": true,
+   "material": [
+    [
+     9.5,
+     34.0
+    ]
+   ]
+  },
+  {
+   "check": "brep_bore_3_+1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_3_-1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_3_+0.0_+1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_3_+0.0_-1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_3_has_wall",
+   "ok": true,
+   "material": [
+    [
+     12.0,
+     34.0
+    ]
+   ]
+  },
+  {
+   "check": "brep_bore_4_+1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_4_-1.7_+0.0",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_4_+0.0_+1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_4_+0.0_-1.7",
+   "ok": true,
+   "material": []
+  },
+  {
+   "check": "brep_bore_4_has_wall",
+   "ok": true,
+   "material": [
+    [
+     12.0,
+     34.0
+    ]
+   ]
+  },
+  {
+   "check": "mesh_closed",
+   "ok": true,
+   "open_edges": 0,
+   "degenerate_dropped": 0,
+   "triangles": 3326
+  },
+  {
+   "check": "mesh_volume_matches_brep",
+   "ok": true,
+   "mesh_mm3": 14419.277,
+   "brep_mm3": 14417.4821
+  },
+  {
+   "check": "mesh_bore_1_open_at_seat",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "mesh_bore_2_open_at_seat",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "mesh_bore_3_open_at_seat",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "mesh_bore_4_open_at_seat",
+   "ok": true,
+   "hits": []
+  }
+ ]
+}

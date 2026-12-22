@@ -38,7 +38,7 @@ the TCRT looks down through the keel's sensor flat for cliffs and edges.
 | Feature | Where | What it is for |
 |---|---|---|
 | Seat (top face) | Z 34, X −48 to −32, the crossmember underside | J09A |
-| Screw bores, 4 | Ø3.4 at (−36.5, ±5.5) and (−44, ±5.5); Ø6.5 counterbores from below to Z 9.5 (front pair) and Z 12 (rear pair) | J09A M3 × 30 socket heads |
+| Screw bores, 4 | Ø3.5 (was Ø3.4; widened 2026-12-21 after the first print came out too tight for the M3 × 30) at (−36.5, ±5.5) and (−44, ±5.5); Ø6.5 counterbores from below to Z 9.5 (front pair) and Z 12 (rear pair) | J09A M3 × 30 socket heads |
 | Shoe belly | Z 6, X −21 to −38 | The shoe sits under it (J10A) |
 | Dovetail groove | X −32.15 to −13, open at the front where the belly rises; 4.3 → 6.3 mm wide, 3.65 deep (D-079) | J10A shoe tongue |
 | Shoe screw holes | From the +Y side at (−27, Z 7.25): Ø2.2 clearance Y 0–5.3, Ø3.8 head counterbore Y 5.3 out | J10A M2 × 6 |

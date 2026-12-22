@@ -662,6 +662,9 @@ NOSE_KEEL_FIX = dict(
 )
 
 
+KEEL_SCREW_BORE_R = 1.75                       # Ø3.5 keel clearance bores (was Ø3.4), builder 2026-12-21
+
+
 def nose_keel_edits():
     """D-079 (cuts, adds, removes, inserts) for the nose and keel."""
     M, m = _chassis_model(), NOSE_KEEL_FIX
@@ -694,6 +697,10 @@ def nose_keel_edits():
     keel = r"REAR_KEEL_FACETED_BODY"
     fx0, fx1, fz0, fz1 = m["flat_recess"]
     cuts.append((keel, _blk(fx0, fx1, -12.0, 12.0, fz0, fz1)))
+    # Builder 2026-12-21: the first keel's Ø3.4 M3 x 30 bores (Creality print) came out too tight for
+    # the screw; the reprint takes Ø3.5 clearance bores, seat to counterbore floor.
+    for x, y in M.rear_keel_screw_points():
+        cuts.append((keel, _z_cyl(KEEL_SCREW_BORE_R, 0.0, z0 + 0.5, x, y)))
     (sx, sy), (px, py) = M.REAR_TCRT_FIX_POINTS
     for (r, a, b), (x, y) in ((m["bezel_pilot"], (sx, sy)), (m["pin_hole"], (px, py))):
         cuts.append((keel, _z_cyl(r, a - 0.05, b, x, y)))
