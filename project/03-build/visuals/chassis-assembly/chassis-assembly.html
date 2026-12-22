@@ -47,7 +47,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .state span{color:var(--muted);font-size:14px;line-height:1.45}
 .pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px;justify-self:start;white-space:nowrap}
 .pill.now{background:var(--ok-soft);color:var(--ok)}
-.pill.wait{background:var(--wait-soft);color:var(--wait)}
+.pill.done{background:var(--ok);color:var(--bg)}
+.pill.wait,.pill.screws{background:var(--wait-soft);color:var(--wait)}
 .pill.later{background:var(--panel-2);color:var(--muted)}
 .workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
@@ -153,13 +154,14 @@ footer p{margin:0 0 6px}
 
 <div class="page">
   <header class="top">
-    <p class="eyebrow">Chassis build · phase by phase · 17 Dec 2026</p>
+    <p class="eyebrow">Chassis build · phase by phase · updated 21 Dec 2026</p>
     <h1>Building the chassis</h1>
-    <p class="lede">Seven phases, in order. The first five use parts you have now, apart from a few screws and the M4 inserts still to buy (listed below). Every part in the 3D view is the robot's own CAD at its real position; parts slide in from a short distance to show which way they go in. Drag to turn, scroll or pinch to zoom; the arrow keys move between phases. Click a label to zoom in on those holes or screws; they turn pink.</p>
+    <p class="lede">Eight phases, in order. Phases 1 to 5 are done (20 Dec); phase 6 waits for the OnlyScrews order, dispatched 21 Dec. Every part in the 3D view is the robot's own CAD at its real position; parts slide in from a short distance to show which way they go in. Drag to turn, scroll or pinch to zoom; the arrow keys move between phases. Click a label to zoom in on those holes or screws; they turn pink.</p>
     <ul class="state" aria-label="Where things stand">
-      <li><span class="pill now">Can start now</span><b>Phases 1 to 5</b><span>Inserts, the frame, both motors aligned, nose and keel, both wheels. The prints, Loctite, the two aluminium caps and most screws and inserts are in hand. Still to buy for these phases: 3 M4×8 inserts (phase 1), 3 M2×6 pan heads (IMU pedestal in phase 2, wear shoe in phase 4) and 4 M3×30 socket heads (keel, phase 4). Everything else in them can be done now.</span></li>
-      <li><span class="pill wait">Waits for the stubs</span><b>Phase 6: axles and wheels on</b><span>The two axle stubs are turned. Umesh CNC is drilling and tapping their holes (agreed 15 Dec). Loctite 243 for the set screws is still to buy.</span></li>
-      <li><span class="pill later">Later</span><b>Phase 7: sensors, drivers, battery</b><span>Waits for the PCB order (nose sensor board, balance fuse cards), the nose springs, the GH housings, and two soldering jobs.</span></li>
+      <li><span class="pill done">Done 20 Dec</span><b>Phases 1 to 5</b><span>Inserts, the frame, both motors aligned, the nose pod and caster, both wheels.</span></li>
+      <li><span class="pill now">Can start now</span><b>Phase 6: body-bolt inserts, IMU pedestal, keel</b><span>The screw order came on 21 Dec: 3 M4×8 inserts, 3 M2×6 pan heads and 4 M3×30 socket heads. Next up.</span></li>
+      <li><span class="pill wait">Waits for the stubs</span><b>Phase 7: axles and wheels on</b><span>The two axle stubs are turned. Umesh CNC is drilling and tapping their holes (agreed 15 Dec). The grub screws and hub-cap screws came with the screw order.</span></li>
+      <li><span class="pill later">Later</span><b>Phase 8: sensors, drivers, battery</b><span>The two driver boards are built in bench Lesson 7, now. The rest waits for the PCB order (nose sensor board, balance fuse cards), the nose springs and the GH housings.</span></li>
     </ul>
   </header>
 
@@ -195,12 +197,12 @@ footer p{margin:0 0 6px}
   </section>
 
   <section aria-labelledby="ixHead">
-    <div class="section-head"><h2 id="ixHead">All phases</h2><p id="doneCount">0 of 7 done</p></div>
+    <div class="section-head"><h2 id="ixHead">All phases</h2><p id="doneCount">0 of 8 done</p></div>
     <div class="ix-grid" id="index"></div>
   </section>
 
   <section aria-labelledby="kitHead">
-    <div class="section-head"><h2 id="kitHead">On the bench</h2><p>Everything the seven phases use.</p></div>
+    <div class="section-head"><h2 id="kitHead">On the bench</h2><p>Everything the eight phases use.</p></div>
     <div class="kit-grid">
       <div class="kit"><h3>Tools</h3><ul>
         <li>Soldering iron, used only to heat the inserts (no solder): a pointed (conical) tip, or an insert tip (M3, M2.5) if you have one</li>
@@ -210,20 +212,21 @@ footer p{margin:0 0 6px}
         <li>Small Phillips drivers for the M2 pan heads</li>
         <li>Torque screwdriver covering 0.15 to 0.6 N·m, with 1.5, 2 and 2.5 mm hex bits</li>
         <li>A 2.5 mm rod, a steel rule, a flat tile or glass, a file, the calliper</li>
-        <li>Phase 6: a bench vice or press with a tube that pushes only on a bearing's inner ring; the bench supply</li>
+        <li>Phase 7: a bench vice or press with a tube that pushes only on a bearing's inner ring; the bench supply</li>
       </ul></div>
       <div class="kit"><h3>Glue</h3><ul>
         <li><b>Loctite 222</b> (purple, in hand): motor face screws, wheel screws</li>
         <li><b>Loctite 641</b> (yellow, in hand): bearings onto the stubs</li>
-        <li><b>Loctite 243</b> (to buy): the set screw into the aluminium stub</li>
+        <li><b>Loctite 222</b> also goes on the set screw into the aluminium stub: no 243 needed</li>
       </ul><p class="small">Check the 222 and 641 packs both came; the delivery was logged as "Loctite" without saying which.</p></div>
       <div class="kit"><h3>Inserts and screws</h3><ul>
-        <li>Phase 1: 23 × M3×6 and 10 × M3×4 inserts, 4 × M2.5×4 inserts, 3 × M4×8 inserts (to buy)</li>
-        <li>Phase 2: 8 × M3×8 button, 2 × M2×6 pan (to buy), 1 zip tie; dry-fits use 6 × M3×6 and 2 × M3×8</li>
-        <li>Phase 3: 4 × M3×6 button, 8 × M3×16 button (used again in phase 6)</li>
-        <li>Phase 4: 5 × M3×8 button; to buy: 4 × M3×30 socket, 1 × M2×6 pan</li>
+        <li>Phase 1: 23 × M3×6 and 10 × M3×4 inserts, 4 × M2.5×4 inserts</li>
+        <li>Phase 2: 8 × M3×8 button; dry-fits use 6 × M3×6 and 2 × M3×8</li>
+        <li>Phase 3: 4 × M3×6 button, 8 × M3×16 button (used again in phase 7)</li>
+        <li>Phase 4: 5 × M3×8 button</li>
         <li>Phase 5: 12 × M3×4 inserts, 12 × M3×8 button</li>
-        <li>Phase 6: 6 × M3×6 button; to buy: 2 × M3×3 cup-point grub, 2 × M3×10 button</li>
+        <li>Phase 6 (to buy): 3 × M4×8 inserts, 3 × M2×6 pan, 4 × M3×30 socket, 1 zip tie</li>
+        <li>Phase 7: 6 × M3×6 button; from the screw order: 2 × M3×3 cup-point grub, 2 × M3×10 button</li>
       </ul><p class="small">In hand: 35 M3×4 inserts, 25 M3×6 inserts (15 slant-knurled, 10 of the other kind), 40 M3×8, 15 + 10 M3×6 button heads.</p></div>
     </div>
   </section>
@@ -249,13 +252,13 @@ footer p{margin:0 0 6px}
         </tbody>
       </table>
     </div>
-    <p class="tq-note">"Snug" means stop as soon as the head seats. The set screw was 0.6 N·m when the stub was to be steel; in aluminium it has about four threads, so it goes in snug with Loctite 243.</p>
+    <p class="tq-note">"Snug" means stop as soon as the head seats. The set screw was 0.6 N·m when the stub was to be steel; in aluminium it has about four threads, so it goes in snug with Loctite 222, the low-strength grade made for small set screws in soft metal.</p>
   </section>
 
   <footer>
     <p>The 3D parts come from the robot's final v1 CAD with every droid edit applied, read on 16 Dec 2026. Prints are coloured like your Sunlu PETG Oak and the tyres like the lab's blue TPU. The alignment plug is drawn orange so it stands out; yours is the same PETG as the rest.</p>
-    <p>The stubs are drawn as designed; yours are turned in aluminium. The caps are drawn 1.2 mm thick; yours are 1.5 mm, inside the accepted 1.0–1.5 mm, and the CAD leaves 1.5 mm between the cap and the stub flange, so they still clear. The regulators on the tub plate aren't drawn: the mount for the yaw step-up is still to be designed. Phase 7's parts are drawn see-through in blue because they aren't fitted yet.</p>
-    <p>Steps, counts and torques come from the chassis assembly pages (frame, axle, wheels, nose and keel) and the decisions log. Where they differ from older notes, the newer decision wins: the aluminium stub's set screw (snug, Loctite 243) and the in-hand plain-machine M2 screws in place of thread-forming ones.</p>
+    <p>The stubs are drawn as designed; yours are turned in aluminium. The caps are drawn 1.2 mm thick; yours are 1.5 mm, inside the accepted 1.0–1.5 mm, and the CAD leaves 1.5 mm between the cap and the stub flange, so they still clear. The regulators on the tub plate aren't drawn: the mount for the yaw step-up is still to be designed. Phase 8's parts are drawn see-through in blue because they aren't fitted yet.</p>
+    <p>Steps, counts and torques come from the chassis assembly pages (frame, axle, wheels, nose and keel) and the decisions log. Where they differ from older notes, the newer decision wins: the aluminium stub's set screw (snug, Loctite 222) and the in-hand plain-machine M2 screws in place of thread-forming ones.</p>
   </footer>
 </div>
 
@@ -271,10 +274,10 @@ const $ = s => document.querySelector(s);
 const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /* ------------------------------------------------------------------ phases */
-const STATUS = {now:'Can start now', wait:'Waits for the stubs', later:'Waits for parts'};
+const STATUS = {done:'Done 20 Dec', now:'Can start now', screws:'Screws on the way', wait:'Waits for the stubs', later:'Waits for parts'};
 const PHASES = [
- {id:'phase-1', status:'now', title:'Clean up and fit the inserts', dur:16, howto:true,
-  summary:'40 brass inserts into the loose prints, all flush. Practise on the scrap module first.',
+ {id:'phase-1', status:'done', title:'Clean up and fit the inserts', dur:16, howto:true,
+  summary:'37 brass inserts into the loose prints, all flush. Practise on the scrap module first.',
   body:[
    'Clean the prints: supports and brim off. Push a 2.5 mm rod through the nose cable tunnel under the front crossmember. Clear the lump out of the keel’s sensor window.',
    'Practise first on the scrapped old front module: two or three spare M3×4 inserts and one of the 10 non-slant M3×6, done as in the four pictures below. When each has cooled, drive a screw in: the insert must not spin.',
@@ -285,83 +288,97 @@ const PHASES = [
    [2,'Rail end faces, front and rear modules, along the rail','M3×6','4 + 4'],
    [3,'Driver posts, front module, from above','M2.5×4','4'],
    [4,'Regulator-plate holes, from above: rear pair in the deck strip, front pair in the front crossmember','M3×4, M3×6','2 + 2'],
-   [5,'Body-bolt holes in the deck, from above: two in the rear module, one in the front','M4×8','3'],
-   [6,'Front crossmember face, from the front (nose pod)','M3×6','2'],
-   [7,'Battery tub bosses, from below','M3×6','4'],
-   [8,'Rear crossmember, from below (keel)','M3×6','4'],
-   [9,'Caster pod seat, from below, on a flat plate','M3×6','3']],
-  insTotal:'23 × M3×6, 10 × M3×4, 4 × M2.5×4, 3 × M4×8',
+   [5,'Front crossmember face, from the front (nose pod)','M3×6','2'],
+   [6,'Battery tub bosses, from below','M3×6','4'],
+   [7,'Rear crossmember, from below (keel)','M3×6','4'],
+   [8,'Caster pod seat, from below, on a flat plate','M3×6','3']],
+  insTotal:'23 × M3×6, 10 × M3×4, 4 × M2.5×4',
   need:['Soldering iron with a pointed tip (no solder)','Tweezers, the steel rule, the scrap front module, a flat tile','2.5 mm rod, a scraper or craft knife, a file','Inserts as in the table'],
   check:['Every insert flush and square; none spins when a screw goes in.','Both carrier plate faces flat.'],
   warn:['Stop at flush. The pod seat holes go right through and the insert fills the whole 6 mm, so pressing past flush pushes it out the other side.'],
-  note:'Row 5, the M4×8 inserts for the body bolts, aren’t bought yet: the 20 Nov OnlyScrews cart they were on was never ordered. Buy them about 5.9 mm across, since the holes are 5.5 mm. Until then skip row 5: they press in later from the deck top without taking anything apart. The pin hole in the rear deck takes one of the 4 mm steel pins (in hand) that line the body up; no drill is needed. When the body goes on, push a pin in from the deck top, and if the small lip at the top stops it, shave the lip with a craft knife. The 12 rim inserts are in phase 5.'},
- {id:'phase-2', status:'now', title:'Join the frame', dur:13,
-  summary:'IMU pedestal on, the two carriers bridge the modules, deck check, fuse shelf.',
+  note:'The three M4×8 inserts for the body bolts are in phase 6: they aren’t bought yet, and they press in from the deck top later without taking anything apart. The pin hole in the rear deck takes one of the 4 mm steel pins (in hand) that line the body up; no drill is needed. When the body goes on, push a pin in from the deck top, and if the small lip at the top stops it, shave the lip with a craft knife. The 12 rim inserts are in phase 5.'},
+ {id:'phase-2', status:'done', title:'Join the frame', dur:13,
+  summary:'The two carriers bridge the modules, deck check, fuse shelf.',
   body:[
-   'IMU pedestal: thread a zip tie through the groove under its base first. Then fix it to the front deck with two M2×6 pan heads, snug. These screws are still to buy; do the rest of this phase meanwhile. The IMU board goes on later.',
-   'Carriers: seat each carrier’s cheeks on the front and rear rail ends, keys in their pockets. Drive four M3×8 per carrier from inside the motor bay with the L-key, short leg in the screw and long leg up through the bay: 0.3 N·m.',
+   'Carriers: seat each carrier’s cheeks on the front and rear rail ends, keys in their pockets. Drive four M3×8 per carrier from inside the motor bay with the L-key, short leg in the screw and long leg up through the bay: 0.3 N·m. If a screw stops hard but the carrier still moves, it is bottoming on plastic pushed into the hole by the insert: use an M3×6 button head there instead (built 21 Dec: the front joints took M3×6). Never heat a screw to force it.',
    'Lay the steel rule across both decks at each side and along the centre. No gap over 0.2 mm.',
    'Fuse shelf: drop its socket over the key on top of the fuse column. Sit your BF-013A holder on it to see whether it fits; the holder the design was drawn for isn’t sold in India.',
    'Dry-fit the battery hatch (four M3×6 from below, 0.2 N·m) and the regulator plate (two M3×6 at the rear edge, two M3×8 at the front, from above, snug). Then take both off: the pack and the regulators go on them later. These two aren’t animated.'],
-  need:['8 × M3×8 button, 1 zip tie; 2 × M2×6 pan heads (to buy)','2 mm L-key, torque screwdriver, steel rule','BF-013A fuse holder','For the dry-fits: 6 × M3×6, 2 × M3×8'],
+  need:['8 × M3×8 button (spare M3×6 button in case one bottoms)','2 mm L-key, torque screwdriver, steel rule','BF-013A fuse holder','For the dry-fits: 6 × M3×6, 2 × M3×8'],
   check:['The keys seat by hand, without force.','Deck gap 0.2 mm or less; no cracks at the rail ends.'],
   warn:['Do the carrier screws now, before the motors: a motor in the bay covers every one of them.'],
-  note:'The frame is two printed modules, and the only thing joining them is the pair of motor carriers.'},
- {id:'phase-3', status:'now', title:'Fit and align the motors', dur:14,
+  note:'The frame is two printed modules, and the only thing joining them is the pair of motor carriers. The IMU pedestal is in phase 6, with the other jobs that wait for the screw order.'},
+ {id:'phase-3', status:'done', title:'Fit and align the motors', dur:26,
   summary:'Motor in, centred by the printed plug inside the housing, face screws tightened, housing off again.',
   body:[
-   'Check the two aluminium caps first. Lay one on a bearing: it should rest on the outer ring while the inner ring still turns freely. Both lie flat on glass, bores deburred. A magnet must not stick to either: aluminium isn’t magnetic. Ask the shop why one cap is darker and what the red-ringed hole means.',
-   'Drop the motor into its bay and slide it outboard until its round front boss sits in the plate hole. Start the two M3×6 face screws with a drop of Loctite 222, finger-tight only.',
-   'Push the alignment plug into the housing’s bearing seat, small nose toward the plate. It must slide in with no rock. Put the cap over it so the plug can’t fall out.',
-   'Offer the housing to the plate. The plug’s bore slides onto the motor shaft and pulls the motor onto the housing’s axis. Drive the four M3×16, snug.',
-   'Put a straight 2 mm key through each cap key hole, housing slot and plug notch onto a face screw, and tighten both to 0.3 N·m.',
-   'Take the four M3×16 out, slide the housing off and push the plug out. Keep the plug: refitting a motor needs it. Then do the other side.'],
-  need:['The 16.3 housings and 16.26 plugs from the 2 Dec bed, both caps','4 × M3×6 button, 8 × M3×16 button, Loctite 222','Straight 2 mm key, torque screwdriver'],
+   'Check both aluminium caps. Lay each on a bearing: it rests on the outer ring and the inner ring still turns. It lies flat on glass, the bore is deburred, and a magnet doesn’t stick. Ask the shop about the darker cap and the red-ringed hole.',
+   'Drop the left motor into its bay from above, encoder end toward the middle of the robot.',
+   'Slide it outboard until the round boss on its gearbox face sits in the carrier plate’s hole.',
+   'Face screws: two M3×6 button heads, a drop of Loctite 222 on each, through the plate into the gearbox. Finger-tight only.',
+   'Push the alignment plug into the housing’s bearing seat from the outside, small nose toward the plate. It must slide in with no rock.',
+   'Put the cap on the housing’s outer face, over the plug, so the plug can’t fall out.',
+   'Offer the housing to the plate. The plug’s bore slides onto the motor shaft and pulls the motor onto the housing’s axis.',
+   'Housing screws: four M3×16 button heads through the cap and housing into the plate inserts, snug.',
+   'Put a straight 2 mm key through the cap’s key hole, the housing slot and the plug notch onto each face screw. Tighten both to 0.3 N·m.',
+   'Take the four M3×16 out, slide the housing and cap off, and push the plug out. Keep the plug and screws: phase 7 uses them. Then do the right side the same way.'],
+  need:['Both caps, both housings (16.3) and plugs (16.26) from the 2 Dec bed','4 × M3×6 button, 4 × M3×16 button (the same four do both sides), Loctite 222','Straight 2 mm key, torque screwdriver, a bearing, glass or a tile, a magnet'],
   check:['The plug went in with no rock you can feel.','Both face screws at 0.3 N·m before the housing came off.'],
   warn:['Don’t tighten the face screws before the housing and plug are on. The plug is what centres the motor.'],
-  note:'Once the bearings and stub are in, the face screws can’t be reached. So the motor is lined up now, with the printed plug standing in for the bearings. The housing is drawn see-through so you can see the plug.'},
- {id:'phase-4', status:'now', title:'Nose pod and rear keel', dur:14,
-  summary:'Caster onto the pod, pod onto the front crossmember; keel and wear shoe under the rear.',
+  note:'The numbers on the 3D labels match these steps; click one to zoom in. Once the bearings and stub are in, the face screws can’t be reached, so the motor is lined up now, with the printed plug standing in for the bearings. The housing and cap are drawn see-through so you can see the plug.'},
+ {id:'phase-4', status:'done', title:'Nose pod and caster', dur:9,
+  summary:'Caster onto the pod, pod onto the front crossmember.',
   body:[
    'Caster: put its base plate on the pod seat from below, with the ball housing and ball off. Three M3×8, 0.3 N·m. Then snap the housing, rollers and ball back on.',
    'Cut a spare 2 mm L-key short: 8 mm from the screw-head face to the bend. Hold the pod against the front crossmember and drive its two M3×8 with that key, short leg in the head and long leg up through the pocket, swinging it inward across the pocket. 0.2 N·m.',
-   'Keel: hold it up against the rear crossmember and drive four M3×30 socket heads from below with the 2.5 mm key, in diagonal order, 0.3 N·m. These screws are still to buy.',
-   'Wear shoe: slide it in from the front to the end of its groove. One M2×6 pan head from the left side, snug (also still to buy).',
-   'Leave the IR sensor, lid, touch cap, floor sensor, bezel and shims for phase 7.'],
-  need:['The caster','5 × M3×8 button','To buy: 4 × M3×30 socket head, 1 × M2×6 pan head','2 and 2.5 mm keys, the shortened L-key'],
-  check:['The ball rolls freely.','Pod and keel sit flat on their faces; the shoe is at its stop.'],
-  warn:['A straight key hits the lid boss on the pod: don’t cut the boss.','Don’t use the keel screws to pull a warped face flat.'],
-  note:'The nose and keel sensors fit later without taking these parts off again.'},
- {id:'phase-5', status:'now', title:'Wheels on the bench', dur:11,
-  summary:'Rim inserts, tyres with the V forward, clamp rings. Both wheels then wait for the stubs.',
+   'Leave the IR sensor, lid and touch cap for phase 8. The keel and wear shoe are in phase 6, once their screws come.'],
+  need:['The caster','5 × M3×8 button','2 mm key, the shortened L-key'],
+  check:['The ball rolls freely.','The pod sits flat on the crossmember face.'],
+  warn:['A straight key hits the lid boss on the pod: don’t cut the boss.'],
+  note:'The nose sensors fit later without taking the pod off again.'},
+ {id:'phase-5', status:'done', title:'Wheels on the bench', dur:14,
+  summary:'Rim inserts, tyres with the V forward, clamp rings slits-out. Both wheels then wait for the stubs.',
   body:[
-   'If a tyre is still on from the lab fit test, take it off. Stand the rim lip-down on the flat plate and melt six M3×4 inserts into the ring-seat face, vertical, until flush. Scrape off raised plastic: the ring must sit flat.',
-   'Hold the rim the way it sits on its side of the robot: hub cap outward, nose forward. Look at the chevrons at the top of the tyre: the V’s point must face forward. If it doesn’t, turn the tyre over.',
-   'Line up the 12 tyre slots with the 12 rim ribs and push the tyre on from the outer end until it stops on the lip. A firm push, no tools.',
-   'Clamp ring, flat face to the tyre, holes lined up. Six M3×8 in a star pattern, a little at a time, until the ring sits on the rim all round. Then stop.',
-   'Do the second wheel the same way. The 3D view shows the left one.'],
-  need:['12 × M3×4 inserts, 12 × M3×8 button','Iron, flat plate, 2 mm key'],
-  check:['No gap between the clamp ring and the rim anywhere round.','The tyre sits on the lip all round.'],
+   'If a tyre is still on from the lab fit test, take it off. Stand the rim lip-down on the flat plate and melt six M3×4 inserts into the ring-seat face, vertical, until flush.',
+   'Scrape off any raised plastic round each insert: the clamp ring must sit flat on this face.',
+   'Hold the rim the way it sits on its side of the robot: hub cap outward, nose forward. Turn the tyre so the V of the chevrons at the top points forward.',
+   'Line up the tyre’s 12 slots with the rim’s 12 ribs and push the tyre on from the outer end until it stops on the lip all round. A firm push, no tools.',
+   'Clamp ring: the flat face goes against the tyre, so the six slits (vent slots) face out, toward you. Slide it over the spigot and line up its six holes with the inserts.',
+   'Six M3×8 button heads in a star pattern, a little at a time, until the ring sits on the rim all round. Then stop.',
+   'Check there’s no gap between the ring and the rim anywhere round. Then do the second wheel the same way; the 3D view shows the left one.'],
+  need:['12 × M3×4 inserts, 12 × M3×8 button','Iron, flat plate, scraper, 2 mm key'],
+  check:['The slits face out on both wheels; the flat face is on the tyre.','No gap between the clamp ring and the rim anywhere round.','The tyre sits on the lip all round.'],
   warn:['The insert holes leave only 0.8 mm of PETG under the tyre seat. Press slowly and let the plastic flow.','More torque on the ring screws only strips the inserts.'],
-  note:'Don’t mark a tyre face “outer”: the same face goes outward on one wheel and inward on the other.'},
- {id:'phase-6', status:'wait', title:'Axles in, wheels on', dur:16,
+  note:'The numbers on the 3D labels match these steps. Don’t mark a tyre face “outer”: the same face goes outward on one wheel and inward on the other. The slits are 1.2 mm deep, cut into the outer face only; a ring fitted slits-in still clamps, but it’s the wrong way round, so turn it over.'},
+ {id:'phase-6', status:'now', title:'Screw-order jobs', dur:13,
+  summary:'The screw order came on 21 Dec. Four jobs: body-bolt inserts, IMU pedestal, keel and wear shoe.',
+  body:[
+   'Pick out of the screw order: 3 × M4×8 inserts (check about 5.9 mm across, for the 5.5 mm holes), 3 × M2×6 pan heads and 4 × M3×30 socket heads. Put the two M3×3 grub screws and two M3×10 button heads aside for phase 7.',
+   'Body-bolt inserts: melt the three M4×8 inserts into the deck from above, the same way as in phase 1, until flush. Two go in the rear module and one in the front. The frame is joined by now; that’s fine, they go in from the top.',
+   'IMU pedestal: thread a zip tie through the groove under its base first. Then fix it to the front deck with two M2×6 pan heads, snug. The IMU board goes on later.',
+   'Keel: lay the frame on its back on a soft cloth. Hold the keel against the rear crossmember and drive four M3×30 socket heads with the 2.5 mm key, in diagonal order, 0.3 N·m.',
+   'Wear shoe: slide it in from the front to the end of its groove. One M2×6 pan head from the left side, snug.'],
+  need:['3 × M4×8 inserts, 3 × M2×6 pan head, 4 × M3×30 socket head, 1 zip tie','Soldering iron, 2.5 mm key, small Phillips driver, torque screwdriver','A soft cloth to lay the frame on'],
+  check:['The M4 inserts sit flush with the deck top and don’t spin.','The keel sits flat on the crossmember; the shoe is at its stop.'],
+  warn:['Don’t use the keel screws to pull a warped face flat.'],
+  note:'Do this phase now, before or after the axles in phase 7. Phase 8 needs it done: the IMU board sits on the pedestal.'},
+ {id:'phase-7', status:'wait', title:'Axles in, wheels on', dur:16,
   summary:'Bearings onto the aluminium stubs, cartridge into the housing, housing settles on the shaft, wheel and hub cap on.',
   body:[
-   'Buy the M3×3 cup-point grub screws and two M3×10 button heads for the hub caps; neither is in hand. Then, before the stubs come, file two grubs down to 2.5 mm at the hex end. When the stubs arrive, try a bearing on each seat and each stub’s bore on its motor shaft.',
+   'Take the two M3×3 cup-point grub screws and two M3×10 hub-cap screws from the screw order. File two grubs down to 2.5 mm at the hex end. When the stubs arrive, try a bearing on each seat and each stub’s bore on its motor shaft.',
    'Loctite 641 on a stub’s bearing seats. Press both bearings on from the shaft end, pushing on the inner ring only, until the second meets the shoulder. Let it cure as the pack says; full strength usually takes 24 h.',
    'Push this cartridge into the housing seat from the outside until the first outer ring meets the shoulder, and put the cap over the outer rings. Turn the stub’s set-screw hole to face up, then pulse the motor from the bench supply until the shaft’s flat faces up too. The shaft is too stiff to turn by hand.',
-   'Slide the stub onto the shaft and seat the housing on the plate. Start the four M3×16 finger-tight only, so the housing can still shift. Set screw through the housing slot onto the flat, Loctite 243, snug. Paint a thin line across the screw and stub to show any slip.',
+   'Slide the stub onto the shaft and seat the housing on the plate. Start the four M3×16 finger-tight only, so the housing can still shift. Set screw through the housing slot onto the flat, Loctite 222, snug. Paint a thin line across the screw and stub to show any slip.',
    'Turn the stub a few turns by its flange, or run the motor a few seconds at about 3 V, then stop. Tighten the housing screws diagonally in two passes, snug then 0.4 N·m, turning the stub between passes.',
    'Wheel: rim bore onto the spigot until the web sits flat on the flange, three M3×6 with Loctite 222, 0.3 N·m. Hub cap over its two pegs, M3×10 into the stub’s centre, 0.2 N·m, holding the tyre while you tighten.'],
-  need:['Both stubs, 4 bearings','8 × M3×16 (from phase 3), 6 × M3×6 button','To buy: M3×3 cup-point grubs, 2 × M3×10 button','Loctite 641, 243 and 222','Vice or press with a tube on the inner ring; the bench supply'],
+  need:['Both stubs, 4 bearings','8 × M3×16 (from phase 3), 6 × M3×6 button','From the screw order: 2 × M3×3 cup-point grub, 2 × M3×10 button','Loctite 641 and 222','Vice or press with a tube on the inner ring; the bench supply'],
   check:['The stub turns as freely after the last pass as before it, and there’s no end play you can feel.','The wheel spins with no wobble at the tyre edge.','At 6.0 V with no load the motor draws 0.19 A or less: 0.14 A on its own in Lesson 4, plus the 0.05 A allowed.'],
   warn:['Never tighten the housing screws while the motor runs: the key sits 0.35 mm from the flange. If the stub got stiffer, loosen all four and settle it again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
   note:'After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
- {id:'phase-7', status:'later', title:'Then: sensors, drivers and battery', dur:12,
+ {id:'phase-8', status:'later', title:'Then: sensors, drivers and battery', dur:12,
   summary:'What finishes the chassis after the mechanics, and what each part waits for.',
   body:[
-   'Driver boards, in hand: the soldering lesson comes first. On each board, join its two channels and fit the protection diode and capacitors. Then each board goes on its two posts with M2.5×6 screws, 0.15 N·m.',
-   'IMU board, in hand: check it on the ESP32 first (its supply, pull-ups and ID). Then it sits on the pedestal on foam tape, held by the tie.',
+   'Driver boards: built in bench Lesson 7 (inputs joined, protection diode and capacitors, leads at robot length, one spin each). Each goes on its two posts with M2.5×6 screws, 0.15 N·m.',
+   'IMU board, in hand: it sits on the pedestal on foam tape, held by the tie. The tie isn’t threaded yet (pedestal screwed on 21 Dec without it): cut its tail at a slant, push it down one end slot, along the 1.3 mm channel under the pedestal and up the other slot, then close it over the board. If it won’t go, loop it round the whole pedestal instead. No bench check: the controller board gets optional pull-up resistor spots, so it works whichever way the IMU board is made.',
    'Nose: IR sensor on the pod floor, Hall sensor board, lid, two return springs, the magnet and the touch cap. Waits for the Hall board (PCB order not placed) and the springs (ordered from MISUMI on 9 Dec).',
    'Floor sensor: solder the TCRT5000 to its lead, then into the bezel with two 1.2 mm shims and one M2×10 from below, snug. Waits for that soldering, the GH housings from Mouser and the M2×10 screw (to buy; so is the nose lid’s M2×8 countersunk).',
    'Battery: two cells and the protection board, held down by two hook-and-loop straps through the hatch slots, with foam pads on the tub’s end walls. The straps and the foam sheet are in hand. Waits for the balance fuse cards (PCB order) and a way to join the cells.',
@@ -375,6 +392,7 @@ const PHASES = [
 let cur = 0;
 let doneSet = new Set();
 try { const raw = localStorage.getItem('chassis-phases-done'); if (raw) doneSet = new Set(JSON.parse(raw)); } catch(e) {}
+PHASES.forEach(p => { if (p.status === 'done') doneSet.add(p.id); });
 function saveDone(){ try { localStorage.setItem('chassis-phases-done', JSON.stringify([...doneSet])); } catch(e) {} }
 
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -484,7 +502,7 @@ function renderLegend(){
   const lg = $('#legend'); lg.innerHTML = '';
   const items = [['#c9a227','Brass insert'],['#9aa1a8','Screw'],['#ffd36b','Yellow text: what to use']];
   if (cur === 2) items.push(['#e07b2a','Alignment plug']);
-  if (cur === 6) items.push(['#4f8fd6','Not fitted yet']);
+  if (cur === 7) items.push(['#4f8fd6','Not fitted yet']);
   if ($('#dimBox').checked && cur > 0) items.push(['#8e9499','Earlier phase']);
   items.forEach(([c, t]) => { const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); lg.appendChild(s); });
 }
@@ -664,7 +682,6 @@ function initGL(){
     ins_j04: [null, null, [.16, .28]],
     ins_driver: ['front', () => [0, 0, 12], [.30, .37]],
     ins_tub: ['front', () => [0, 0, 12], [.38, .45]],
-    ins_m4: [null, () => [0, 0, 14], [.46, .52]],
     ins_pod: ['front', () => [12, 0, 0], [.53, .58]],
     ins_hatch: ['front', () => [0, 0, -12], [.66, .75]],
     ins_keel: ['rear', () => [0, 0, -12], [.76, .85]],
@@ -676,8 +693,61 @@ function initGL(){
     rim:4, tyre:4, ring:4, scr_ring:4, ins_rim:4,
     housing:5, cap:5, scr_cap:5, bearing:5, stub:5, scr_set:5, scr_wheel:5, hubcap:5, scr_hubcap:5};
 
+  // Phase 6 (index 5) holds the jobs that wait for the screw order; these parts appear only from there on.
+  const MOVED = {ins_m4:[[.04, .18], [0, 0, 14]], imutie:[[.22, .30], [0, 0, 30]], imuped:[[.22, .30], [0, 0, 30]], scr_imu:[[.31, .37], [0, 0, 10]],
+    keel:[[.54, .63], [0, 0, -30]], scr_keel:[[.64, .73], [0, 0, -14]], shoe:[[.76, .85], [20, 0, 0]], scr_shoe:[[.87, .95], [0, 10, 0]]};
+  const BENCH_WHEEL = new Set(['rim', 'tyre', 'ring', 'scr_ring', 'ins_rim']);
   // returns {vis, off, look:'n'|'m'|'g'|'see'|'fuse', glow}
   function pose(P, ph, t){
+    const k = P.k;
+    if (MOVED[k]){
+      const R = {vis:false, off:Z3, look:'n', glow:0};
+      if (ph < 5) return R;
+      R.vis = true; R.look = (dim && ph > 5) ? 'm' : 'n';
+      if (ph === 5){ const [w, from] = MOVED[k]; R.vis = t >= w[0] - 0.005; R.off = arrive(t, w[0], w[1], from); R.glow = bump(t, w[0], w[1]); }
+      return R;
+    }
+    if (ph === 5){                                   // the frame as phases 1-5 left it; the bench wheels stay off
+      if (BENCH_WHEEL.has(k)) return {vis:false, off:Z3, look:'n', glow:0};
+      const R = poseOld(P, 4, 1); if (R.vis && dim && R.look === 'n') R.look = 'm'; return R;
+    }
+    if (ph > 5) return poseOld(P, ph - 1, t);
+    if (ph === 2 && P3KEYS.has(k)) return pose3(P, t);
+    if (ph === 3) return poseOld(P, 3, t * 0.58);   // phase 4 now ends after the nose pod
+    return poseOld(P, ph, t);
+  }
+  // Phase 3, step by step (both sides move together; the labels sit on the left one).
+  const P3KEYS = new Set(['motor', 'motorenc', 'motorconn', 'shaft', 'scr_face', 'plug', 'housing', 'cap', 'scr_cap']);
+  function pose3(P, t){
+    const k = P.k, s = P.s, R = {vis:true, off:Z3, look:'n', glow:0};
+    const Y = v => [0, v * s, 0], PARK = 60;
+    if (k === 'motor' || k === 'motorenc' || k === 'motorconn' || k === 'shaft'){          // 2 drop in, 3 slide out
+      R.vis = t >= .095;
+      R.off = t < .22 ? lerp3([0, -12 * s, 60], [0, -12 * s, 0], seg(t, .10, .21)) : lerp3([0, -12 * s, 0], Z3, seg(t, .22, .30));
+      R.glow = Math.max(bump(t, .10, .21), bump(t, .22, .30)) * 0.6; return R;
+    }
+    if (k === 'scr_face'){                                                                  // 4 in, 9 tightened
+      R.vis = t >= .305; R.off = arrive(t, .31, .37, Y(14)); R.glow = Math.max(bump(t, .31, .37), bump(t, .74, .82)); return R;
+    }
+    const grp = t < .55 ? Y(PARK) : t < .90 ? lerp3(Y(PARK), Z3, seg(t, .55, .64)) : lerp3(Z3, Y(PARK), seg(t, .90, .97));
+    if (k === 'housing'){ R.vis = t >= .385; R.look = 'see'; R.off = grp; return R; }      // parked outboard, 7 on, 10 off
+    if (k === 'plug'){                                                                      // 5 into the housing, 10 out
+      R.vis = t >= .395;
+      R.off = t < .48 ? lerp3(Y(PARK + 40), Y(PARK), seg(t, .40, .47)) : t < .90 ? grp : lerp3(Z3, Y(PARK + 35), seg(t, .90, .97));
+      R.glow = bump(t, .40, .47); return R;
+    }
+    if (k === 'cap'){                                                                       // 1 checked, 6 over the plug
+      const CHECK = [0, 95 * s, 35];
+      if (t < .48){ R.off = CHECK; R.glow = bump(t, .0, .08); return R; }
+      R.look = 'see'; R.off = t < .55 ? lerp3(CHECK, Y(PARK), seg(t, .48, .54)) : grp; R.glow = bump(t, .48, .54); return R;
+    }
+    if (k === 'scr_cap'){                                                                   // 8 in snug, 10 out
+      R.vis = t >= .655 && t < .885;
+      R.off = t < .80 ? arrive(t, .66, .72, Y(14)) : mul3(Y(14), seg(t, .84, .88)); R.glow = bump(t, .66, .72); return R;
+    }
+    return R;
+  }
+  function poseOld(P, ph, t){
     const k = P.k, s = P.s;
     const R = {vis:false, off:Z3, look:'n', glow:0};
     const done = ph2 => { R.look = (dim && ph > ph2) ? 'm' : 'n'; };
@@ -890,33 +960,43 @@ function initGL(){
      ['Driver posts, from above\nM2.5×4 insert · 4', [71, 34, 64], [0, 0, 30], .30, 3, null, 'M2.5×4 insert · 4', .38],
      ['Regulator plate, rear pair\nM3×4 insert · 2', [51, 24.5, 54], [0, -30, 30], .38, 4, null, 'M3×4 insert · 2', .46],
      ['Regulator plate, front pair\nM3×6 insert · 2', [113, -20, 53], [20, -30, 30], .38, 4, null, 'M3×6 insert · 2', .46],
-     ['Body bolts, rear module, from above\nM4×8 insert · 2', [-52, 48, 56], [10, 10, 45], .46, 5, null, 'M4×8 insert · 2', .53],
-     ['Body bolt, front module, from above\nM4×8 insert · 1', [94, -48, 56], [10, -30, 30], .46, 5, null, 'M4×8 insert · 1', .53],
-     ['Pod face, from the front\nM3×6 insert · 2', [119, 10, 42], [30, 20, 14], .53, 6, null, 'M3×6 insert · 2', .66],
-     ['Battery tub bosses, from below\nM3×6 insert · 4', [58, 39.5, 33], [0, 30, -34], .66, 7, null, 'M3×6 insert · 4', .76],
-     ['Keel holes, from below\nM3×6 insert · 4', [-66.5, 5.5, 34], [0, 0, -30], .76, 8, null, 'M3×6 insert · 4', .86],
-     ['Caster pod seat, from below\nM3×6 insert · 3', [166.5, 6, 30], [-30, 10, -30], .86, 9, null, 'M3×6 insert · 3', .95]],
-    [['IMU pedestal: tie through the groove first\nM2×6 pan head · 2, snug', [21, 0, 62], [-10, -60, 40], .24, 0, .42],
-     ['Keys into the rail-end pockets', [18, 62, 44], [40, 45, 30], .42, 0, .62],
+     ['Pod face, from the front\nM3×6 insert · 2', [119, 10, 42], [30, 20, 14], .53, 5, null, 'M3×6 insert · 2', .66],
+     ['Battery tub bosses, from below\nM3×6 insert · 4', [58, 39.5, 33], [0, 30, -34], .66, 6, null, 'M3×6 insert · 4', .76],
+     ['Keel holes, from below\nM3×6 insert · 4', [-66.5, 5.5, 34], [0, 0, -30], .76, 7, null, 'M3×6 insert · 4', .86],
+     ['Caster pod seat, from below\nM3×6 insert · 3', [166.5, 6, 30], [-30, 10, -30], .86, 8, null, 'M3×6 insert · 3', .95]],
+    [['Keys into the rail-end pockets', [18, 62, 44], [40, 45, 30], .42, 0, .62],
      ['Carrier screws, from inside the bay\nM3×8 button head · 4 per carrier, 0.3 N·m', [15, 54, 43], [30, 40, 45], .62, 0, .76],
      ['Steel rule across both decks: gap ≤ 0.2 mm', [0, -55, 58], [10, -40, 45], .66, 0, 1],
      ['Fuse shelf over the column key\nno screws', [67, 44, 73], [40, 50, 30], .76, 0, 1],
      ['Does the BF-013A holder sit here?', [67, 44, 95], [40, 20, 25], .84, 0, 1]],
-    [['Motor in from above, slide outboard\nface screws: M3×6 button head · 2\n+ Loctite 222, finger-tight', [0, 40, 56], [10, -30, 30], .18, 0, .34],
-     ['Plug inside the housing (drawn see-through)\nM3×16 button head · 4, snug', [0, 82, 50], [30, 35, 40], .50, 0, .62],
-     ['Tighten both M3×6 face screws\n0.3 N·m, straight 2 mm key through the slot', [8.5, 70, 42], [40, 25, 5], .62, 0, .80],
-     ['Housing off; keep the plug\nkeep the 4 × M3×16 for phase 6', [0, 125, 50], [20, 20, 30], .92, 0, 1]],
-    [['Caster base, from below\nM3×8 button head · 3, 0.3 N·m', [150, 0, 22], [25, 40, -25], .03, 0, .32],
-     ['Pod onto the crossmember, short L-key\nM3×8 button head · 2, 0.2 N·m', [96, 10, 42], [-10, -10, 15], .46, 0, .55],
-     ['Keel, from below\nM3×30 socket head · 4, 0.3 N·m', [-40, 5, 8], [-25, 40, -25], .60, 0, .80],
-     ['Wear shoe slides in from the front\nM2×6 pan head · 1, from the left side', [-27, 5, 6], [10, 50, -28], .80, 0, 1]],
-    [['Rim, ring-seat face\nM3×4 insert · 6 per wheel', [17, 167, 71], [25, 25, 30], .04, 0, .26],
-     ['Chevron V points forward at the top', [0, 160, 84], [30, 15, 25], .30, 0, 1],
-     ['Clamp ring, star pattern\nM3×8 button head · 6 per wheel', [-17, 171, 13], [-30, 20, -15], .54, 0, 1]],
+    [['Check both caps\nflat on glass, bore deburred, a magnet doesn’t stick', [0, 182, 77], [20, 20, 30], .00, 1, .10],
+     ['Motor drops in from above\nencoder end toward the middle', [0, 32, 42], [20, -20, 45], .10, 2, .22],
+     ['Slide it outboard\nround boss into the carrier plate’s hole', [0, 71, 42], [25, 15, 40], .22, 3, .31],
+     ['Face screws\nM3×6 button head · 2 + Loctite 222, finger-tight', [8.5, 70, 42], [30, 20, 35], .31, 4, .40],
+     ['Alignment plug into the housing, from outside\nsmall nose toward the plate; no rock', [0, 140, 42], [25, 20, 35], .40, 5, .48],
+     ['Cap over the plug\nso the plug can’t fall out', [0, 147, 42], [25, 20, 35], .48, 6, .55],
+     ['Housing onto the plate\nthe plug’s bore slides onto the motor shaft', [0, 80, 50], [25, 25, 35], .55, 7, .66],
+     ['Housing screws\nM3×16 button head · 4, snug', [8.5, 88, 50.5], [25, 20, 30], .66, 8, .74],
+     ['Tighten both face screws: 0.3 N·m\nstraight 2 mm key through cap hole, housing slot, plug notch', [8.5, 70, 42], [30, 20, 35], .74, 9, .86],
+     ['Screws out, housing and cap off, plug out\nkeep them for phase 7; then the right side', [0, 140, 42], [25, 20, 35], .88, 10, 1]],
+    [['Caster base, from below\nM3×8 button head · 3, 0.3 N·m', [150, 0, 22], [25, 40, -25], .05, 0, .55],
+     ['Pod onto the crossmember, short L-key\nM3×8 button head · 2, 0.2 N·m', [96, 10, 42], [-10, -10, 15], .79, 0, .95]],
+    [['Inserts into the ring-seat face\nM3×4 insert · 6 per wheel, flush', [17, 167, 71], [25, 25, 30], .04, 1, .20],
+     ['Scrape raised plastic flat\nthe clamp ring sits on this face', [17, 167, 71], [25, 25, 30], .20, 2, .26],
+     ['Chevron V points forward at the top', [0, 160, 84], [30, 15, 25], .26, 3, .40],
+     ['Tyre on from the outer end\n12 slots onto the 12 ribs, until it stops on the lip', [-28.6, 168, 13.4], [-30, 20, -15], .40, 4, .52],
+     ['Clamp ring: flat face to the tyre\nthe six slits face out, toward you', [0, 172, 79], [25, 20, 25], .52, 5, .66],
+     ['Clamp-ring screws\nM3×8 button head · 6, star pattern', [-17, 171, 13], [-30, 20, -15], .66, 6, .84],
+     ['No gap between ring and rim all round\nthen the second wheel', [34, 171, 42], [30, 10, 0], .84, 7, 1]],
+    [['Body bolts, rear module, from above\nM4×8 insert · 2', [-22, 48, 56], [10, 10, 45], .04, 0, .42],
+     ['Body bolt, front module, from above\nM4×8 insert · 1', [64, -48, 56], [10, -30, 30], .04, 0, .42],
+     ['IMU pedestal: tie through the groove first\nM2×6 pan head · 2, snug', [21, 0, 62], [-10, -60, 40], .22, 0, .42],
+     ['Keel, from below\nM3×30 socket head · 4, 0.3 N·m', [-40, 5, 8], [-25, 40, -25], .54, 0, .76],
+     ['Wear shoe slides in from the front\nM2×6 pan head · 1, from the left side', [-27, 5, 6], [10, 50, -28], .76, 0, 1]],
     [['Bearings onto the stub\nLoctite 641, push on the inner ring only', [0, 159, 50], [25, 25, 32], .04, 0, .20],
      ['Cartridge into the housing, cap on', [0, 127, 50], [25, 25, 32], .20, 0, .38],
      ['Housing screws: finger-tight, settle, then 0.4 N·m\nM3×16 button head · 4 (from phase 3)', [8, 88, 50], [30, 30, 30], .52, 0, .74],
-     ['Set screw, through the housing slot\nM3×3 grub filed to 2.5 mm\n+ Loctite 243, snug', [0, 74.8, 46], [30, -30, 45], .60, 0, .74],
+     ['Set screw, through the housing slot\nM3×3 grub filed to 2.5 mm\n+ Loctite 222, snug', [0, 74.8, 46], [30, -30, 45], .60, 0, .74],
      ['Wheel and hub cap\nM3×6 button head · 3 + Loctite 222, 0.3 N·m\nhub cap: M3×10 button head · 1, 0.2 N·m', [0, 100, 42], [30, 30, 30], .76, 0, 1]],
     [['Driver boards: soldering lesson first\nM2.5×6 round head · 2 per board, 0.15 N·m', [47, 44, 68], [25, 40, 38], .04, 0, 1],
      ['IMU board: its ESP32 check first\nfoam tape, held by the tie', [21, 0, 64], [-10, -50, 45], .18, 0, 1],
@@ -932,12 +1012,12 @@ function initGL(){
   const FOCUS = [
     [[KL('ins_plate'), [0.25, 1, 0.5]], [P => P.k === 'ins_j04' && P.front, [-1, 0.15, 0.8]], [P => P.k === 'ins_j04' && P.rear, [1, 0.15, 0.8]],
      [K('ins_driver'), UP], [KN('ins_tub', /M3X4/), UP], [KN('ins_tub', /M3X6/), UP],
-     [P => P.k === 'ins_m4' && P.cx < 0, UP], [P => P.k === 'ins_m4' && P.cx > 0, UP],
      [K('ins_pod'), [1, 0.1, 0.9]], [K('ins_hatch'), DOWN], [K('ins_keel'), [-0.3, 0.45, -1]], [K('ins_seat'), DOWN]],
-    [[K('imuped', 'scr_imu', 'imutie'), null], [KL('carrier'), null], [KL('scr_j04'), null], [null, null], [K('fuseshelf'), null], [K('fuseholder'), null]],
-    [[KL('motor', 'scr_face'), null], [KL('plug', 'scr_cap'), null], [KL('scr_face'), null], [KL('plug'), null]],
-    [[K('casterbase', 'scr_caster'), null], [K('scr_pod'), null], [K('scr_keel'), null], [K('shoe', 'scr_shoe'), null]],
-    [[KL('ins_rim'), null], [null, null], [KL('scr_ring'), null]],
+    [[KL('carrier'), null], [KL('scr_j04'), null], [null, null], [K('fuseshelf'), null], [K('fuseholder'), null]],
+    [[KL('cap'), null], [KL('motor'), null], [KL('motor'), null], [KL('scr_face'), null], [KL('plug'), null], [KL('cap'), null], [KL('housing', 'plug'), null], [KL('scr_cap'), null], [KL('scr_face'), null], [KL('housing', 'cap', 'plug'), null]],
+    [[K('casterbase', 'scr_caster'), null], [K('scr_pod'), null]],
+    [[KL('ins_rim'), null], [KL('ins_rim'), null], [KL('tyre'), null], [KL('tyre'), null], [KL('ring'), null], [KL('scr_ring'), null], [KL('ring'), null]],
+    [[P => P.k === 'ins_m4' && P.cx < 0, UP], [P => P.k === 'ins_m4' && P.cx > 0, UP], [K('imuped', 'scr_imu', 'imutie'), null], [K('scr_keel'), null], [K('shoe', 'scr_shoe'), null]],
     [[KL('bearing'), null], [KL('stub', 'cap'), null], [KL('scr_cap'), null], [KL('scr_set'), null], [KL('scr_wheel', 'scr_hubcap'), null]],
     [[K('driver', 'scr_driver'), null], [K('imuboard'), null], [K('hall', 'spring', 'magnet', 'scr_lid'), null], [K('tcrt', 'bezel', 'shim', 'scr_bezel'), null], [K('cell', 'bms', 'scr_hatch', 'strap', 'foam'), null]]
   ];
@@ -965,9 +1045,10 @@ function initGL(){
   const CAMS = [
     [[0, [210, 300, 290], [45, 0, 40]], [.58, [210, 300, 290], [45, 0, 40]], [.65, [170, 290, -170], [40, 0, 30]], [.93, [170, 290, -170], [40, 0, 30]], [1, [210, 300, 290], [45, 0, 40]]],
     [[0, [210, 270, 230], [30, 0, 48]]],
-    [[0, [125, 235, 150], [0, 55, 44]]],
-    [[0, [270, 165, 15], [110, 0, 30]], [.52, [270, 165, 15], [110, 0, 30]], [.58, [-235, 165, 5], [-40, 0, 22]]],
+    [[0, [160, 330, 170], [0, 130, 50]], [.08, [160, 330, 170], [0, 130, 50]], [.13, [125, 235, 150], [0, 55, 44]], [.36, [125, 235, 150], [0, 55, 44]], [.41, [170, 300, 150], [0, 105, 44]], [.64, [170, 300, 150], [0, 105, 44]], [.68, [115, 225, 125], [0, 72, 42]], [.86, [115, 225, 125], [0, 72, 42]], [.90, [170, 300, 150], [0, 105, 44]]],
+    [[0, [270, 165, 15], [110, 0, 30]]],
     [[0, [215, 340, 150], [0, 150, 42]]],
+    [[0, [210, 270, 230], [30, 0, 48]], [.44, [210, 270, 230], [30, 0, 48]], [.52, [-235, 165, 5], [-40, 0, 22]]],
     [[0, [200, 320, 160], [0, 105, 42]]],
     [[0, [240, 270, 230], [35, 0, 40]]]
   ];

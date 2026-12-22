@@ -167,8 +167,9 @@ filaments, the J04 inserts pull along the layers and the J13 bolts clamp across 
   ends would touch the carriers and the body frame. A gusset under the fuse shelf would fill
   the body's front-left foot cassette, so D-130 made the shelf its own flat print instead.
 - **Bed-face holes.** The rear J13 holes (Ø4.5) and rear pin hole (Ø4.1) open on the bed, so
-  elephant's foot narrows them. Use the slicer's elephant-foot compensation, and run a Ø4.1
-  drill through the pin hole by hand.
+  elephant's foot narrows them. Use the slicer's elephant-foot compensation. When the body goes
+  on, push a Ø4 pin (CH-037) into the pin hole from the deck top. If the lip stops it, shave the
+  lip with a craft knife; a Ø4.1 drill turned by hand is only needed if the pin still won't go.
 - **Inner driver posts.** The two posts at Y ±34.04 stand half over the battery aperture
   (edge \|Y\| 34.0). Since [D-128](../../../03-build/decisions.md#d-128) each stands on a 45° corbel under the deck edge, so
   it prints without support and needs no backing when its insert goes in. (Before D-128 they printed
@@ -191,7 +192,7 @@ bolts now go into M4 inserts in the deck ([D-077](../../../03-build/decisions.md
 - Phillips driver to suit the ordered CH-081 M2.5 × 6 round heads: J15B. The CAD check used the modelled low-head screw/key; confirm the received head and actual driver envelope before assembly.
 - PH1 screwdriver: J12 (M3 countersunk). PH0 or T6, to suit the screws received: J15A.
 - Soldering iron with M2.5, M3 and M4 insert tips.
-- Ø4.1 drill (by hand) for the rear pin hole.
+- Craft knife for the rear pin hole's bed-face lip (a Ø4.1 drill by hand only if the pin still won't go, §5).
 - Torque screwdriver covering 0.15–0.6 N·m with 1.5, 2 and 2.5 mm hex and PH1 bits.
 
 **Torques** ([D-078](../../../03-build/decisions.md#d-078); J04 from [D-072](../../../03-build/decisions.md#d-072)). Most of these screws clamp printed PETG or an insert in it, so they are low and set, not "as tight as it goes":
@@ -209,8 +210,8 @@ bolts now go into M4 inserts in the deck ([D-077](../../../03-build/decisions.md
 
 ### A. The modules on the bench
 
-1. **Clean up the prints:** remove the supports (§5), and run the Ø4.1 drill through the rear
-   pin hole by hand.
+1. **Clean up the prints:** remove the supports (§5). The rear pin hole waits for the body: try
+   the pin then (§5, bed-face holes).
 2. **Inserts, each flush:**
    - J04, 8 × M3 × 6: from the rail-end faces (X ±17), along X, before the carriers.
    - J11A, 4 × M3 × 6: into the tub bosses from below.
@@ -315,7 +316,7 @@ the chassis source is unchanged. Checks: [`check_frame_print.py`](../../../03-bu
 | M3 × 6 in Ø4.0 | First on the pod seat (plate P02): flush, square, no spin at the screw's torque. If loose or tight, slicer hole compensation, then the modules | Rule 5 |
 | M2.5 × 4 (CH-080) and M4 × 8 (CH-095) inserts | Buy; measure the OD. If it isn't 3.9 / 5.9, correct the pilot (OD − 0.4) before export | D-075, D-077 |
 | J04 key fit and deck flatness | Keys seat by hand; deck tops coplanar to 0.20 mm across the bay (§6 step 6) | J04, issue 4 |
-| J13 | Pins go into their Ø4.1 holes after the rear one is drilled; body lifts off cleanly; inserts hold 0.6 N·m without turning | J13 |
+| J13 | Pins go into their Ø4.1 holes (the rear one's bed-face lip shaved if needed); body lifts off cleanly; inserts hold 0.6 N·m without turning | J13 |
 | J11B | Inversion and shock with the strapped pack; strap and foam sourcing (CH-078, CH-079) | J11B |
 | J12 | Received countersunk head against the 90° seat | J12 |
 | J15A | M2 × 5 thread-forming sample (CH-039, still a candidate) in the Ø1.6 pilot | J15A |
