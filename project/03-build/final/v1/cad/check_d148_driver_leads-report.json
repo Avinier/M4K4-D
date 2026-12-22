@@ -1,0 +1,484 @@
+{
+ "script": "check_d148_driver_leads",
+ "passed": 58,
+ "total": 58,
+ "rows": [
+  {
+   "check": "no_d031_inline_pair_left",
+   "ok": true,
+   "found": []
+  },
+  {
+   "check": "chains_end_at_the_leads",
+   "ok": true,
+   "last": {
+    "W06": "W06_WAGO_TO_TERMINAL_L",
+    "W07": "W07_INTO_TERMINAL_R",
+    "W08 left": "MOTOR_L_TO_BOARD",
+    "W09 right": "MOTOR_R_TO_BOARD"
+   }
+  },
+  {
+   "check": "ch104_blocks_present",
+   "ok": true,
+   "labels": [
+    "CH104_VM_PROTECTION_LEGS_DIODE_ZONE_L_E",
+    "CH104_VM_PROTECTION_100UF_CAN_L_E",
+    "CH104_VM_PROTECTION_LEGS_DIODE_ZONE_R_E",
+    "CH104_VM_PROTECTION_100UF_CAN_R_E"
+   ]
+  },
+  {
+   "check": "clear_CH104_VM_PROTECTION_LEGS_DIODE_ZONE_L_E",
+   "ok": true,
+   "clashes": [],
+   "nearest": "CH104_VM_PROTECTION_LEGS_DIODE_ZONE_L_E",
+   "gap_mm": 0.0,
+   "side": "L"
+  },
+  {
+   "check": "clear_CH104_VM_PROTECTION_100UF_CAN_L_E",
+   "ok": true,
+   "clashes": [],
+   "nearest": "CH104_VM_PROTECTION_LEGS_DIODE_ZONE_L_E",
+   "gap_mm": 0.0,
+   "side": "L"
+  },
+  {
+   "check": "clear_CH104_VM_PROTECTION_LEGS_DIODE_ZONE_R_E",
+   "ok": true,
+   "clashes": [],
+   "nearest": "CH104_VM_PROTECTION_LEGS_DIODE_ZONE_R_E",
+   "gap_mm": 0.0,
+   "side": "R"
+  },
+  {
+   "check": "clear_CH104_VM_PROTECTION_100UF_CAN_R_E",
+   "ok": true,
+   "clashes": [],
+   "nearest": "CH104_VM_PROTECTION_100UF_CAN_R_E",
+   "gap_mm": 0.0,
+   "side": "R"
+  },
+  {
+   "check": "CH104_VM_PROTECTION_LEGS_DIODE_ZONE_L_E_clear_of_main_fuse",
+   "ok": true,
+   "gap_mm": 0.75,
+   "need": 0.3
+  },
+  {
+   "check": "CH104_VM_PROTECTION_100UF_CAN_L_E_clear_of_main_fuse",
+   "ok": true,
+   "gap_mm": 0.77,
+   "need": 0.3
+  },
+  {
+   "check": "W06_TUB_TO_DRIVER_L_POS_ends_in_terminal",
+   "ok": true,
+   "end": [
+    48.69,
+    31.71,
+    70.4
+   ]
+  },
+  {
+   "check": "W06_TUB_TO_DRIVER_L_NEG_ends_in_terminal",
+   "ok": true,
+   "end": [
+    45.19,
+    31.71,
+    70.4
+   ]
+  },
+  {
+   "check": "W07_TUB_TO_DRIVER_R_POS_ends_in_terminal",
+   "ok": true,
+   "end": [
+    48.69,
+    -56.69,
+    70.4
+   ]
+  },
+  {
+   "check": "W07_TUB_TO_DRIVER_R_NEG_ends_in_terminal",
+   "ok": true,
+   "end": [
+    45.19,
+    -56.69,
+    70.4
+   ]
+  },
+  {
+   "check": "leg_L_AOUT1_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    50.55
+   ]
+  },
+  {
+   "check": "leg_L_BOUT1_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    42.93
+   ]
+  },
+  {
+   "check": "leg_L_AOUT2_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    48.01
+   ]
+  },
+  {
+   "check": "leg_L_BOUT2_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    45.47
+   ]
+  },
+  {
+   "check": "leg_R_AOUT1_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    -37.85
+   ]
+  },
+  {
+   "check": "leg_R_BOUT1_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    -45.47
+   ]
+  },
+  {
+   "check": "leg_R_AOUT2_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    -40.39
+   ]
+  },
+  {
+   "check": "leg_R_BOUT2_starts_in_pin",
+   "ok": true,
+   "pin": [
+    41.05,
+    -42.93
+   ]
+  },
+  {
+   "check": "d148_leads_built",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "check": "W06_TUB_TO_DRIVER_L_POS_AWG16_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W05t_TUB_TO_M3_POS_AWG18",
+     0.14
+    ]
+   ]
+  },
+  {
+   "check": "W06_TUB_TO_DRIVER_L_NEG_AWG16_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W05c_JCHASSIS_TO_TUB_POS_AWG16",
+     0.19
+    ],
+    [
+     "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
+     82.43
+    ],
+    [
+     "W05t_TUB_TO_M2_NEG_AWG18",
+     54.38
+    ],
+    [
+     "W05t_TUB_TO_M3_NEG_AWG18",
+     54.38
+    ]
+   ]
+  },
+  {
+   "check": "W07_TUB_TO_DRIVER_R_POS_AWG16_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W05t_TUB_TO_M3_POS_AWG18",
+     1.49
+    ],
+    [
+     "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
+     11.79
+    ],
+    [
+     "W05t_TUB_TO_M2_NEG_AWG18",
+     0.43
+    ],
+    [
+     "W05t_TUB_TO_M3_NEG_AWG18",
+     0.43
+    ]
+   ]
+  },
+  {
+   "check": "W07_TUB_TO_DRIVER_R_NEG_AWG16_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W08_DRIVER_L_LEG_AOUT1_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W08_DRIVER_L_LEG_BOUT1_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W08_DRIVER_L_LEG_AOUT2_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W08_DRIVER_L_LEG_BOUT2_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W08_MOTOR_L_CABLE_WHITE_POS_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W03a_JPK_TO_JBAT_NEG_AWG16",
+     3.05
+    ],
+    [
+     "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
+     1.87
+    ]
+   ]
+  },
+  {
+   "check": "W08_MOTOR_L_CABLE_BLUE_NEG_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W03a_JPK_TO_JBAT_NEG_AWG16",
+     3.05
+    ],
+    [
+     "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
+     1.87
+    ]
+   ]
+  },
+  {
+   "check": "W08_LAP_JOINT_L_RED_WHITE_E_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W08_LAP_JOINT_L_BLACK_BLUE_E_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_AOUT1_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_BOUT1_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_AOUT2_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_BOUT2_AWG22_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W09_MOTOR_R_CABLE_WHITE_POS_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W03a_JPK_TO_JBAT_NEG_AWG16",
+     1.67
+    ]
+   ]
+  },
+  {
+   "check": "W09_MOTOR_R_CABLE_BLUE_NEG_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": [
+    [
+     "W03a_JPK_TO_JBAT_NEG_AWG16",
+     1.67
+    ]
+   ]
+  },
+  {
+   "check": "W09_LAP_JOINT_R_RED_WHITE_E_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "W09_LAP_JOINT_R_BLACK_BLUE_E_clear",
+   "ok": true,
+   "parts": [],
+   "signal_overlaps": [],
+   "power_jacket_contacts": []
+  },
+  {
+   "check": "bend_W06_TUB_TO_DRIVER_L_POS",
+   "ok": true,
+   "min_bend_mm": 2.5,
+   "od_mm": 2.5
+  },
+  {
+   "check": "bend_W06_TUB_TO_DRIVER_L_NEG",
+   "ok": true,
+   "min_bend_mm": 2.6,
+   "od_mm": 2.5
+  },
+  {
+   "check": "bend_W07_TUB_TO_DRIVER_R_POS",
+   "ok": true,
+   "min_bend_mm": 4.2,
+   "od_mm": 2.5
+  },
+  {
+   "check": "bend_W07_TUB_TO_DRIVER_R_NEG",
+   "ok": true,
+   "min_bend_mm": 2.9,
+   "od_mm": 2.5
+  },
+  {
+   "check": "bend_LEG_L_AOUT1",
+   "ok": true,
+   "min_bend_mm": 3.1,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_LEG_L_BOUT1",
+   "ok": true,
+   "min_bend_mm": 2.3,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_LEG_L_AOUT2",
+   "ok": true,
+   "min_bend_mm": 2.9,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_LEG_L_BOUT2",
+   "ok": true,
+   "min_bend_mm": 2.7,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_MOTOR_L_WHITE",
+   "ok": true,
+   "min_bend_mm": 3.8,
+   "od_mm": 1.2
+  },
+  {
+   "check": "bend_MOTOR_L_BLUE",
+   "ok": true,
+   "min_bend_mm": 3.6,
+   "od_mm": 1.2
+  },
+  {
+   "check": "bend_LEG_R_AOUT1",
+   "ok": true,
+   "min_bend_mm": 2.9,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_LEG_R_BOUT1",
+   "ok": true,
+   "min_bend_mm": 2.4,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_LEG_R_AOUT2",
+   "ok": true,
+   "min_bend_mm": 2.8,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_LEG_R_BOUT2",
+   "ok": true,
+   "min_bend_mm": 2.7,
+   "od_mm": 1.6
+  },
+  {
+   "check": "bend_MOTOR_R_WHITE",
+   "ok": true,
+   "min_bend_mm": 2.3,
+   "od_mm": 1.2
+  },
+  {
+   "check": "bend_MOTOR_R_BLUE",
+   "ok": true,
+   "min_bend_mm": 3.8,
+   "od_mm": 1.2
+  }
+ ]
+}

@@ -46,6 +46,8 @@ The RP-02 SMBJ10A (breakdown 11.1–12.3 V, clamp 17.0 V at 35.3 A) was checked 
 
 ### 2.3 Power entry
 
+**Amended 2026-12-20 (bench Lesson 7):** W06/W07 go into the #3297's Vmotor screw terminal, and the 100 µF + 0.1 µF + SMBJ8.5A sit as one block in the VM/GND holes. Adafruit's board file shows the terminal's polarity device is Q1, a DMG3415U P-FET with its gate on GND: once powered its channel conducts both ways, so regeneration still returns to the bus, at about 0.1 V drop at 2 A; and the AWG18/0.5 mm² wire does not fit the 1.0 mm VM hole. The text below is the original plan.
+
 Feed `PB-DRIVE-L/R` (W06/W07, J3-2/J3-3) to the #3297 **`VM` pin**, not the terminal-block `Vmotor`:
 
 - The polarity device on `Vmotor` is unspecified (`U`). A series diode would block regeneration from returning through the bidirectional gate, and it would add drop.

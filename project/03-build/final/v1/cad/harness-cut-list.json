@@ -1,7 +1,7 @@
 {
  "note": "One cut list for the chassis, head (W47) and body harnesses, from CAD centrelines. All E.",
  "totals_mm_E": {
-  "chassis": 4783,
+  "chassis": 5353,
   "head W47": 3999,
   "head fan-out": 93,
   "body": 4018
@@ -26,7 +26,7 @@
   {
    "harness": "chassis",
    "label": "W02P_BMS_TO_CH103_BMINUS_AWG24",
-   "cad_mm": 6.9,
+   "cad_mm": 5.5,
    "allowance_mm": 30.0,
    "cut_mm_E": 110,
    "partial": true
@@ -50,7 +50,7 @@
   {
    "harness": "chassis",
    "label": "W02P_BMS_TO_CH103_BMID_AWG24",
-   "cad_mm": 13.1,
+   "cad_mm": 4.4,
    "allowance_mm": 30.0,
    "cut_mm_E": 110,
    "partial": true
@@ -74,7 +74,7 @@
   {
    "harness": "chassis",
    "label": "W02P_BMS_TO_CH103_BPLUS_AWG24",
-   "cad_mm": 11.4,
+   "cad_mm": 10.0,
    "allowance_mm": 30.0,
    "cut_mm_E": 110,
    "partial": true
@@ -145,22 +145,6 @@
   },
   {
    "harness": "chassis",
-   "label": "W06_TUB_TO_DRIVER_L_POS_AWG18",
-   "cad_mm": 31.3,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 90,
-   "partial": true
-  },
-  {
-   "harness": "chassis",
-   "label": "W07_TUB_TO_DRIVER_R_POS_AWG18",
-   "cad_mm": 120.2,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 150,
-   "partial": true
-  },
-  {
-   "harness": "chassis",
    "label": "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
    "cad_mm": 120.8,
    "allowance_mm": 30.0,
@@ -185,50 +169,162 @@
   },
   {
    "harness": "chassis",
-   "label": "W06_TUB_TO_DRIVER_L_NEG_AWG18",
-   "cad_mm": 117.8,
+   "label": "W06_TUB_TO_DRIVER_L_POS_AWG16",
+   "cad_mm": 18.7,
    "allowance_mm": 30.0,
-   "cut_mm_E": 148,
-   "partial": true
+   "cut_mm_E": 49,
+   "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W07_TUB_TO_DRIVER_R_NEG_AWG18",
-   "cad_mm": 34.4,
+   "label": "W06_TUB_TO_DRIVER_L_NEG_AWG16",
+   "cad_mm": 102.5,
    "allowance_mm": 30.0,
-   "cut_mm_E": 90,
-   "partial": true
+   "cut_mm_E": 132,
+   "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W08_DRIVER_TO_MOTOR_L_POS_AWG22",
-   "cad_mm": 67.9,
+   "label": "W07_TUB_TO_DRIVER_R_POS_AWG16",
+   "cad_mm": 148.9,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 179,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W07_TUB_TO_DRIVER_R_NEG_AWG16",
+   "cad_mm": 68.3,
    "allowance_mm": 30.0,
    "cut_mm_E": 98,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W08_DRIVER_TO_MOTOR_L_NEG_AWG22",
-   "cad_mm": 67.9,
+   "label": "W08_DRIVER_L_LEG_AOUT1_AWG22",
+   "cad_mm": 9.1,
    "allowance_mm": 30.0,
-   "cut_mm_E": 98,
+   "cut_mm_E": 39,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W09_DRIVER_TO_MOTOR_R_POS_AWG22",
-   "cad_mm": 65.6,
+   "label": "W08_DRIVER_L_LEG_BOUT1_AWG22",
+   "cad_mm": 9.8,
    "allowance_mm": 30.0,
-   "cut_mm_E": 96,
+   "cut_mm_E": 40,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W09_DRIVER_TO_MOTOR_R_NEG_AWG22",
-   "cad_mm": 65.6,
+   "label": "W08_DRIVER_L_LEG_AOUT2_AWG22",
+   "cad_mm": 15.6,
    "allowance_mm": 30.0,
-   "cut_mm_E": 96,
+   "cut_mm_E": 46,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W08_DRIVER_L_LEG_BOUT2_AWG22",
+   "cad_mm": 15.4,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 45,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W08_MOTOR_L_CABLE_WHITE_POS",
+   "cad_mm": 86.9,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 117,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W08_MOTOR_L_CABLE_BLUE_NEG",
+   "cad_mm": 82.1,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 112,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W08_LAP_JOINT_L_RED_WHITE_E",
+   "cad_mm": 14.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 44,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W08_LAP_JOINT_L_BLACK_BLUE_E",
+   "cad_mm": 14.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 44,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_DRIVER_R_LEG_AOUT1_AWG22",
+   "cad_mm": 9.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 39,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_DRIVER_R_LEG_BOUT1_AWG22",
+   "cad_mm": 9.6,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 40,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_DRIVER_R_LEG_AOUT2_AWG22",
+   "cad_mm": 11.2,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 41,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_DRIVER_R_LEG_BOUT2_AWG22",
+   "cad_mm": 10.7,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 41,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_MOTOR_R_CABLE_WHITE_POS",
+   "cad_mm": 81.7,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 112,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_MOTOR_R_CABLE_BLUE_NEG",
+   "cad_mm": 80.5,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 111,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_LAP_JOINT_R_RED_WHITE_E",
+   "cad_mm": 14.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 44,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W09_LAP_JOINT_R_BLACK_BLUE_E",
+   "cad_mm": 14.0,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 44,
    "partial": false
   },
   {
@@ -306,17 +402,17 @@
   {
    "harness": "chassis",
    "label": "W32_DRIVER_L_TO_J10_5_GH6_CABLE",
-   "cad_mm": 127.5,
+   "cad_mm": 137.3,
    "allowance_mm": 30.0,
-   "cut_mm_E": 158,
+   "cut_mm_E": 167,
    "partial": false
   },
   {
    "harness": "chassis",
    "label": "W33_DRIVER_R_TO_J10_6_GH6_CABLE",
-   "cad_mm": 34.1,
+   "cad_mm": 43.7,
    "allowance_mm": 30.0,
-   "cut_mm_E": 64,
+   "cut_mm_E": 74,
    "partial": false
   },
   {

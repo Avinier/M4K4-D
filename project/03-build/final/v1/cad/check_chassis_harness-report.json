@@ -1,12 +1,12 @@
 {
  "script": "check_chassis_harness",
- "passed": 96,
- "total": 96,
+ "passed": 120,
+ "total": 120,
  "rows": [
   {
-   "check": "39 wires and 2 rated five-wire splices",
+   "check": "51 wires and 2 rated five-wire splices",
    "ok": true,
-   "wires": 39,
+   "wires": 51,
    "splices": 2
   },
   {
@@ -110,42 +110,102 @@
    "hits": []
   },
   {
-   "check": "W06_TUB_TO_DRIVER_L_POS_AWG18 vs parts",
+   "check": "W06_TUB_TO_DRIVER_L_POS_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W07_TUB_TO_DRIVER_R_POS_AWG18 vs parts",
+   "check": "W06_TUB_TO_DRIVER_L_NEG_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W06_TUB_TO_DRIVER_L_NEG_AWG18 vs parts",
+   "check": "W07_TUB_TO_DRIVER_R_POS_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W07_TUB_TO_DRIVER_R_NEG_AWG18 vs parts",
+   "check": "W07_TUB_TO_DRIVER_R_NEG_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W08_DRIVER_TO_MOTOR_L_POS_AWG22 vs parts",
+   "check": "W08_DRIVER_L_LEG_AOUT1_AWG22 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W08_DRIVER_TO_MOTOR_L_NEG_AWG22 vs parts",
+   "check": "W08_DRIVER_L_LEG_BOUT1_AWG22 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W09_DRIVER_TO_MOTOR_R_POS_AWG22 vs parts",
+   "check": "W08_DRIVER_L_LEG_AOUT2_AWG22 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W09_DRIVER_TO_MOTOR_R_NEG_AWG22 vs parts",
+   "check": "W08_DRIVER_L_LEG_BOUT2_AWG22 vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W08_MOTOR_L_CABLE_WHITE_POS vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W08_MOTOR_L_CABLE_BLUE_NEG vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W08_LAP_JOINT_L_RED_WHITE_E vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W08_LAP_JOINT_L_BLACK_BLUE_E vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_AOUT1_AWG22 vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_BOUT1_AWG22 vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_AOUT2_AWG22 vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_BOUT2_AWG22 vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_MOTOR_R_CABLE_WHITE_POS vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_MOTOR_R_CABLE_BLUE_NEG vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_LAP_JOINT_R_RED_WHITE_E vs parts",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "W09_LAP_JOINT_R_BLACK_BLUE_E vs parts",
    "ok": true,
    "hits": []
   },
@@ -350,42 +410,102 @@
    "near": []
   },
   {
-   "check": "W06_TUB_TO_DRIVER_L_POS_AWG18 vs body wires",
+   "check": "W06_TUB_TO_DRIVER_L_POS_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W07_TUB_TO_DRIVER_R_POS_AWG18 vs body wires",
+   "check": "W06_TUB_TO_DRIVER_L_NEG_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W06_TUB_TO_DRIVER_L_NEG_AWG18 vs body wires",
+   "check": "W07_TUB_TO_DRIVER_R_POS_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W07_TUB_TO_DRIVER_R_NEG_AWG18 vs body wires",
+   "check": "W07_TUB_TO_DRIVER_R_NEG_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W08_DRIVER_TO_MOTOR_L_POS_AWG22 vs body wires",
+   "check": "W08_DRIVER_L_LEG_AOUT1_AWG22 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W08_DRIVER_TO_MOTOR_L_NEG_AWG22 vs body wires",
+   "check": "W08_DRIVER_L_LEG_BOUT1_AWG22 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W09_DRIVER_TO_MOTOR_R_POS_AWG22 vs body wires",
+   "check": "W08_DRIVER_L_LEG_AOUT2_AWG22 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W09_DRIVER_TO_MOTOR_R_NEG_AWG22 vs body wires",
+   "check": "W08_DRIVER_L_LEG_BOUT2_AWG22 vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W08_MOTOR_L_CABLE_WHITE_POS vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W08_MOTOR_L_CABLE_BLUE_NEG vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W08_LAP_JOINT_L_RED_WHITE_E vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W08_LAP_JOINT_L_BLACK_BLUE_E vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_AOUT1_AWG22 vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_BOUT1_AWG22 vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_AOUT2_AWG22 vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_DRIVER_R_LEG_BOUT2_AWG22 vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_MOTOR_R_CABLE_WHITE_POS vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_MOTOR_R_CABLE_BLUE_NEG vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_LAP_JOINT_R_RED_WHITE_E vs body wires",
+   "ok": true,
+   "near": []
+  },
+  {
+   "check": "W09_LAP_JOINT_R_BLACK_BLUE_E vs body wires",
    "ok": true,
    "near": []
   },
@@ -466,8 +586,8 @@
     "W05c_JCHASSIS_TO_TUB_POS_AWG16",
     "W05t_TUB_TO_M2_POS_AWG18",
     "W05t_TUB_TO_M3_POS_AWG18",
-    "W06_TUB_TO_DRIVER_L_POS_AWG18",
-    "W07_TUB_TO_DRIVER_R_POS_AWG18"
+    "W06_TUB_TO_DRIVER_L_POS_AWG16",
+    "W07_TUB_TO_DRIVER_R_POS_AWG16"
    ]
   },
   {
@@ -482,8 +602,8 @@
     "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
     "W05t_TUB_TO_M2_NEG_AWG18",
     "W05t_TUB_TO_M3_NEG_AWG18",
-    "W06_TUB_TO_DRIVER_L_NEG_AWG18",
-    "W07_TUB_TO_DRIVER_R_NEG_AWG18"
+    "W06_TUB_TO_DRIVER_L_NEG_AWG16",
+    "W07_TUB_TO_DRIVER_R_NEG_AWG16"
    ]
   },
   {
@@ -502,18 +622,13 @@
     ],
     [
      "W05c_JCHASSIS_TO_TUB_POS_AWG16",
-     "W06_TUB_TO_DRIVER_L_NEG_AWG18",
-     7.396
+     "W06_TUB_TO_DRIVER_L_NEG_AWG16",
+     0.192
     ],
     [
      "W05t_TUB_TO_M2_POS_AWG18",
      "W05t_TUB_TO_M2_NEG_AWG18",
      10.273
-    ],
-    [
-     "W05t_TUB_TO_M2_POS_AWG18",
-     "W06_TUB_TO_DRIVER_L_NEG_AWG18",
-     3.785
     ],
     [
      "W05t_TUB_TO_M3_POS_AWG18",
@@ -521,34 +636,29 @@
      10.273
     ],
     [
-     "W06_TUB_TO_DRIVER_L_POS_AWG18",
-     "W06_TUB_TO_DRIVER_L_NEG_AWG18",
-     15.805
-    ],
-    [
-     "W07_TUB_TO_DRIVER_R_POS_AWG18",
+     "W07_TUB_TO_DRIVER_R_POS_AWG16",
      "W05c_JCHASSIS_TO_TUB_NEG_AWG16",
-     4.425
+     11.786
     ],
     [
-     "W07_TUB_TO_DRIVER_R_POS_AWG18",
+     "W07_TUB_TO_DRIVER_R_POS_AWG16",
      "W05t_TUB_TO_M2_NEG_AWG18",
-     12.671
+     0.433
     ],
     [
-     "W07_TUB_TO_DRIVER_R_POS_AWG18",
+     "W07_TUB_TO_DRIVER_R_POS_AWG16",
      "W05t_TUB_TO_M3_NEG_AWG18",
-     10.725
+     0.433
     ],
     [
-     "W07_TUB_TO_DRIVER_R_POS_AWG18",
-     "W06_TUB_TO_DRIVER_L_NEG_AWG18",
-     3.97
+     "W07_TUB_TO_DRIVER_R_POS_AWG16",
+     "W06_TUB_TO_DRIVER_L_NEG_AWG16",
+     25.832
     ],
     [
-     "W07_TUB_TO_DRIVER_R_POS_AWG18",
-     "W07_TUB_TO_DRIVER_R_NEG_AWG18",
-     15.517
+     "W07_TUB_TO_DRIVER_R_POS_AWG16",
+     "W07_TUB_TO_DRIVER_R_NEG_AWG16",
+     2.403
     ]
    ],
    "assembly_gate": "sleeve and secure touching jackets"

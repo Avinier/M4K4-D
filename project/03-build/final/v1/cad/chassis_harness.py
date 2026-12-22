@@ -7,6 +7,8 @@ remain the routing authority; their translucent boxes are inspection reserves.
 
 from build123d import Box, Compound, Cylinder, Location, Plane, Solid, Sphere, Vector
 
+import d148_driver_leads as _d148
+
 
 def _tube(points, radius):
     """Connected cable envelope with rounded sample joints."""
@@ -44,11 +46,13 @@ SIGNAL_CABLES = (
     ("W31_ENCODER_R_TO_J10_4_GH4_CABLE", 1.1, "#709f6d",
      [(-13,-11,42),(-14.6,-11,46),(-14.6,-11,59),(-8,-11,65),(9,-13,66),(28,-27,68.5),
       (34,-35,73),(34,-38,75.5),(34,-47,75.5),(34,-47,93),(34,-50,93)]),
+    # D-148: W32 leaves over the middle of board L (clear of the chip) and rises over the motor legs at the rear edge.
     ("W32_DRIVER_L_TO_J10_5_GH6_CABLE", 1.3, "#71a4ca",
-     [(39,45.5,69.3),(34,45.5,72.5),(31,43,75.5),(28,34,75.5),(25,30,75),(19,0,75),(19,-28,77),
+     [(50,46.6,70.2),(44,46.6,70.3),(40.5,46.2,72.0),(36.5,45.6,73.6),(31,43,75.5),(28,34,75.5),(25,30,75),(19,0,75),(19,-28,77),
       (23,-33,78),(23,-43.5,78),(11.5,-43.5,78),(11.5,-43.5,86.5),(11.5,-50,86.5)]),
+    # D-148: W33 leaves over board R's inboard end and crosses above the W07 leads on its rear edge.
     ("W33_DRIVER_R_TO_J10_6_GH6_CABLE", 1.3, "#6b86b9",
-     [(40,-34,71),(36,-36,78),(30.5,-39,78),(30.5,-47,78),(30.5,-47,86.5),(30.5,-50,86.5)]),
+     [(50,-33.4,70.3),(45.5,-33.4,70.6),(43.2,-34.0,75.2),(40.0,-35.0,77.6),(36,-36,78),(30.5,-39,78),(30.5,-47,78),(30.5,-47,86.5),(30.5,-50,86.5)]),
 )
 
 
@@ -177,27 +181,8 @@ def build_chassis_harness(entry):
                 pts=[port(module),(TUB_SPLICE_PORT_X[module],-26.,z),(33.,-26.,z),
                      (33.,-26.,82.7),(33.,26.,82.7),(x,26.,82.7),(x,23.,64.)]
             wire("Fused and switched distribution",f"W05t_TUB_TO_{module}_{polarity}_AWG18",pts,.83,colour)
-        for side, key in (("LEFT","W06"),("RIGHT","W07")):
-            route=_path(entry,entry.D106_CHAINS[key]);end=route[0]
-            if polarity=="POS" and side=="LEFT":
-                pts=[port(side),(TUB_SPLICE_PORT_X[side],26.,z),(end[0],26.,70.),end]
-            elif polarity=="NEG" and side=="RIGHT":
-                pts=[port(side),(TUB_SPLICE_PORT_X[side],-26.,z),(end[0],-26.,70.),end]
-            elif polarity=="POS":
-                pts=[port(side),(TUB_SPLICE_PORT_X[side],26.,z),(33.5,26.,79.),
-                     (33.5,-26.,79.),end]
-            else:
-                pts=[port(side),(TUB_SPLICE_PORT_X[side],-26.,z),(33.,-26.,82.7),
-                     (33.,26.,82.7),end]
-            stem="W06_TUB_TO_DRIVER_L" if side=="LEFT" else "W07_TUB_TO_DRIVER_R"
-            wire("Drive and motor",f"{stem}_{polarity}_AWG18",[ *pts,*_offset(route[1:],.83 if polarity=="POS" else -.83)],.83,colour)
-    for side, stem in (("L", "W08_DRIVER_TO_MOTOR_L"), ("R", "W09_DRIVER_TO_MOTOR_R")):
-        points = _path(entry, entry.D106_CHAINS["W08 left" if side == "L" else "W09 right"])
-        for suffix, dy, colour in (("POS", .55, "#c46a39"), ("NEG", -.55, "#5d6470")):
-            routed = (_shift(points, dy=dy) if side == "L" else
-                      [(x, y + (0.55 if suffix == "POS" else -0.55), z + .15)
-                       for x, y, z in points])
-            wire("Drive and motor", f"{stem}_{suffix}_AWG22", routed, .55, colour)
+    # D-148: W06/W07 into the Vmotor terminals, W08/W09 as Y legs lap-joined to the motor cable (no MF3 pair).
+    _d148.harness(entry, wire)
     points = _path(entry, entry.D106_CHAINS["W13/W17"])
     for stem, dy, colour in (("W13_M2_TO_JS18H_HEAD_6V3", -1.5, "#d8a344"),
                              ("W17_M3_TO_JS18Y_YAW_11V1", 1.5, "#a77ac4")):

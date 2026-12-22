@@ -62,7 +62,8 @@ def main():
     groups = {g.label: list(g.children) for g in harness.children}
     wires = [w for name, ws in groups.items() for w in ws if not w.label.endswith("_INSULATED")]
     splices = [w for ws in groups.values() for w in ws if w.label.endswith("_INSULATED")]
-    r.check("39 wires and 2 rated five-wire splices", len(wires) == 39 and len(splices) == 2,
+    # D-148: W08/W09 are now 4 legs + white/blue + 2 lap joints per side (was 2 wires): 39 -> 51.
+    r.check("51 wires and 2 rated five-wire splices", len(wires) == 51 and len(splices) == 2,
             wires=len(wires), splices=len(splices))
 
     # 1. vs parts, plus the D-109 body envelopes (splices, SS34 joint, breaks), which the

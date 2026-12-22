@@ -1090,8 +1090,11 @@ BODYLIFT = dict(
 #  - W05c: J-CHASSIS's chassis end into the +Y trunk and forward to the plate's +Y strip (W05t/W06/W07
 #    leave the strip; the tub splices themselves are not placed, HN-006 open).
 #  - W13/W17: the modules' -Y strip, off the plate edge and back to the J-S18 chassis ends.
-#  - W08/W09: pigtail, tie bridge and the Micro-Fit 3.0 inline pair on each board (D-031). The right
-#    pair's D-031 place is now PCB-10 and its J10-1; it moves on top of the right board.
+#  - W08/W09: pigtail and tie bridge to two lap joints just behind each board (D-148: the D-031
+#    Micro-Fit 3.0 inline pair is dropped; the board's Y legs join the motor cable's white/blue there).
+#  - W06/W07 (D-148): into each board's Vmotor terminal. W06 flies from the +Y WAGO straight to board L's
+#    inboard terminal (W06- over the X 31.6 crossover); W07 runs along -Y above board R's rear edge and
+#    loops in over the body frame's lower bar into the outboard terminal.
 #  - J10-8 nose cable: D106_NOSE tunnel, bore and riser. J10-10 TCRT: slack loop and the tie at the lug
 #    (Z 37-42, 4.4 mm to the shell), rising just inboard of the lug; the Layout 02 riser is in the shell.
 # Pads, lead exits and connector sizes are E (S18V20 VIN/VOUT ends, holder lead height, motor pair):
@@ -1130,20 +1133,27 @@ D106_ROUTES = {
     "NY_LINK": (16.0, 30.0, -33.0, -28.0, 57.5, 64.5),
     "W13_W17_TO_JS18": (16.0, 22.0, -45.5, -28.5, 59.4, 69.0),
     "JS18_BODY_LEADS": (-12.0, -3.0, -42.0, -31.0, 57.5, 75.0),
-    "W06_RISE_L": (45.5, 56.0, 28.0, 33.0, 60.0, 66.0),
-    "W07_RISE_R": (45.5, 56.0, -33.0, -28.0, 60.0, 66.0),
+    "W06_WAGO_TO_TERMINAL_L": (43.0, 57.5, 20.1, 31.7, 68.5, 81.0),   # D-148
+    # D-148: W07+ out of the +Y WAGO, behind the WAGOs at X 31.6 (W07- straight from the -Y mouth), along -Y
+    # over board R's rear edge (above the motor legs, under J10-6 and PCB-10), a loop out over the body
+    # frame's lower bar (Y -60..-66, top Z 69) and into the outboard terminal.
+    "W07_WAGO_POS_OUT_R": (31.0, 63.0, 20.1, 30.0, 77.5, 82.4),
+    "W07_CROSSOVER_R": (30.2, 33.0, -23.0, 28.0, 77.6, 80.4),
+    "W07_TUB_REAR_R": (31.0, 59.5, -33.0, -20.0, 72.0, 80.5),        # X <= 59.5: the body frame ledge starts at X 60
+    "W07_NEG_OUT_R": (55.5, 63.5, -27.5, -20.0, 75.5, 80.0),          # W07- out of the -Y WAGO mouth (not a chain link)
+    "W07_REAR_CHANNEL_R": (35.7, 41.0, -57.0, -31.0, 72.0, 74.9),
+    "W07_LOOP_R": (35.7, 50.0, -67.2, -57.0, 69.6, 74.9),
+    "W07_INTO_TERMINAL_R": (44.3, 50.0, -58.6, -56.7, 68.6, 72.3),
     # W08/W09 motor leads
     "MOTOR_L_ALONG_X": (-1.0, 18.0, 13.5, 18.5, 56.5, 62.5),
     "MOTOR_L_UP_Y": (12.5, 18.0, 13.5, 43.0, 56.5, 62.5),
     "MOTOR_L_BRIDGE": (18.0, 24.0, 37.0, 43.0, 59.0, 63.0),
-    "MOTOR_L_TO_PAIR": (24.0, 37.5, 40.0, 50.0, 59.0, 70.0),
-    "MOTOR_L_INLINE_MF3_PAIR": (37.5, 58.0, 49.5, 59.0, 69.6, 82.0),
+    "MOTOR_L_TO_BOARD": (15.0, 38.4, 40.0, 50.5, 59.0, 70.5),        # D-148: lap joints, no MF3 pair
     "MOTOR_R_ALONG_X": (-1.0, 18.0, -18.5, -13.5, 56.5, 62.5),
     "MOTOR_R_UP_Y": (12.5, 16.0, -30.5, -13.5, 56.5, 62.5),
     "MOTOR_R_UNDER_JS18": (12.5, 18.0, -43.0, -30.5, 56.5, 59.2),
     "MOTOR_R_BRIDGE": (18.0, 24.0, -43.0, -37.0, 59.0, 63.0),
-    "MOTOR_R_TO_PAIR": (24.0, 37.0, -45.5, -38.0, 59.0, 80.0),
-    "MOTOR_R_INLINE_MF3_PAIR": (37.0, 56.0, -46.0, -39.0, 70.0, 80.0),
+    "MOTOR_R_TO_BOARD": (22.5, 38.4, -46.0, -38.0, 59.0, 70.0),       # D-148: clear of W13/W17 (X <= 22)
     # J10-8 nose cable (inside D106_NOSE, 0.2 mm in from the walls) and J10-10 TCRT lead
     "NOSE_J10_8_CHANNEL_EXIT": (89.5, 92.0, -3.0, 3.0, 32.2, 35.8),
     "NOSE_J10_8_TURN": (85.2, 89.5, -3.0, 3.0, 33.2, 35.8),
@@ -1161,11 +1171,11 @@ D106_CHAINS = {
     "W03b": ["W03B_FUSE_DROP", "W03B_RUN_FRONT", "W03B_RUN_OVER_LUG", "W03B_RUN_REAR", "W03_UNDER_DRIVER", "PY_TRUNK_JOIN",
              "PY_TRUNK", "W03_CROSSING", "J_BAT_CHASSIS_ENTRY"],
     "W05c": ["J_CHASSIS_CHASSIS_EXIT", "PY_TRUNK", "PLATE_TO_TRUNK", "PLATE_STRIP_PY_OVER_LUG", "PLATE_STRIP_PY"],
-    "W06": ["PLATE_STRIP_PY", "W06_RISE_L"],
-    "W07": ["PLATE_STRIP_NY", "W07_RISE_R"],
+    "W06": ["W06_WAGO_TO_TERMINAL_L"],
+    "W07": ["W07_WAGO_POS_OUT_R", "W07_CROSSOVER_R", "W07_TUB_REAR_R", "W07_REAR_CHANNEL_R", "W07_LOOP_R", "W07_INTO_TERMINAL_R"],
     "W13/W17": ["PLATE_STRIP_NY", "PLATE_STRIP_NY_OVER_LUG", "NY_LINK", "W13_W17_TO_JS18"],
-    "W08 left": ["MOTOR_L_ALONG_X", "MOTOR_L_UP_Y", "MOTOR_L_BRIDGE", "MOTOR_L_TO_PAIR", "MOTOR_L_INLINE_MF3_PAIR"],
-    "W09 right": ["MOTOR_R_ALONG_X", "MOTOR_R_UP_Y", "MOTOR_R_UNDER_JS18", "MOTOR_R_BRIDGE", "MOTOR_R_TO_PAIR", "MOTOR_R_INLINE_MF3_PAIR"],
+    "W08 left": ["MOTOR_L_ALONG_X", "MOTOR_L_UP_Y", "MOTOR_L_BRIDGE", "MOTOR_L_TO_BOARD"],
+    "W09 right": ["MOTOR_R_ALONG_X", "MOTOR_R_UP_Y", "MOTOR_R_UNDER_JS18", "MOTOR_R_BRIDGE", "MOTOR_R_TO_BOARD"],
     "W34 nose": ["NOSE_J10_8_CHANNEL_EXIT", "NOSE_J10_8_TURN", "NOSE_J10_8_TUNNEL"],
     "W36 TCRT": ["TCRT_J10_10_AT_LUG", "TCRT_J10_10_SERVICE_LOOP", "TCRT_J10_10_RISER"],
 }
@@ -1799,6 +1809,7 @@ import d121_trunnion_pan_heads as _d121
 import d125_pinion_dbore as _d125
 import d127_yaw_catalogue_spring as _d127
 import d131_servo_bus_hub as _d131
+import d148_driver_leads as _d148
 
 DROID_REMOVES = [
     # D-068: the generic DevKitC STEP and its header blocks; the two upper screws.
@@ -1875,6 +1886,8 @@ DROID_INSERTS = [
     *_d127.inserts(sys.modules[__name__]),
     # D-131: SCS-Y4 servo-bus hub (board with sockets, foam tape, three mated plugs) on the saddle floor.
     *_d131.inserts(sys.modules[__name__]),
+    # D-148: the CH-104 VM protection block (100 uF can, SMBJ8.5A, 0.1 uF) on each driver board.
+    *_d148.inserts(sys.modules[__name__]),
 
 ]
 

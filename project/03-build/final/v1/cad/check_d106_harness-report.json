@@ -1,12 +1,12 @@
 {
  "script": "check_d106_harness",
- "passed": 134,
- "total": 134,
+ "passed": 142,
+ "total": 142,
  "rows": [
   {
    "check": "routes_present",
    "ok": true,
-   "count": 44
+   "count": 48
   },
   {
    "check": "clear_HARNESS_D106_W03A_JPK_RISE",
@@ -124,12 +124,42 @@
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_W06_RISE_L",
+   "check": "clear_HARNESS_D106_W06_WAGO_TO_TERMINAL_L",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_W07_RISE_R",
+   "check": "clear_HARNESS_D106_W07_WAGO_POS_OUT_R",
+   "ok": true,
+   "clashes": []
+  },
+  {
+   "check": "clear_HARNESS_D106_W07_CROSSOVER_R",
+   "ok": true,
+   "clashes": []
+  },
+  {
+   "check": "clear_HARNESS_D106_W07_TUB_REAR_R",
+   "ok": true,
+   "clashes": []
+  },
+  {
+   "check": "clear_HARNESS_D106_W07_NEG_OUT_R",
+   "ok": true,
+   "clashes": []
+  },
+  {
+   "check": "clear_HARNESS_D106_W07_REAR_CHANNEL_R",
+   "ok": true,
+   "clashes": []
+  },
+  {
+   "check": "clear_HARNESS_D106_W07_LOOP_R",
+   "ok": true,
+   "clashes": []
+  },
+  {
+   "check": "clear_HARNESS_D106_W07_INTO_TERMINAL_R",
    "ok": true,
    "clashes": []
   },
@@ -149,12 +179,7 @@
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_MOTOR_L_TO_PAIR",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_HARNESS_D106_MOTOR_L_INLINE_MF3_PAIR",
+   "check": "clear_HARNESS_D106_MOTOR_L_TO_BOARD",
    "ok": true,
    "clashes": []
   },
@@ -179,12 +204,7 @@
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_MOTOR_R_TO_PAIR",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_HARNESS_D106_MOTOR_R_INLINE_MF3_PAIR",
+   "check": "clear_HARNESS_D106_MOTOR_R_TO_BOARD",
    "ok": true,
    "clashes": []
   },
@@ -409,12 +429,42 @@
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_W06_RISE_L",
+   "check": "outside_keepouts_HARNESS_D106_W06_WAGO_TO_TERMINAL_L",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_W07_RISE_R",
+   "check": "outside_keepouts_HARNESS_D106_W07_WAGO_POS_OUT_R",
+   "ok": true,
+   "reserves": []
+  },
+  {
+   "check": "outside_keepouts_HARNESS_D106_W07_CROSSOVER_R",
+   "ok": true,
+   "reserves": []
+  },
+  {
+   "check": "outside_keepouts_HARNESS_D106_W07_TUB_REAR_R",
+   "ok": true,
+   "reserves": []
+  },
+  {
+   "check": "outside_keepouts_HARNESS_D106_W07_NEG_OUT_R",
+   "ok": true,
+   "reserves": []
+  },
+  {
+   "check": "outside_keepouts_HARNESS_D106_W07_REAR_CHANNEL_R",
+   "ok": true,
+   "reserves": []
+  },
+  {
+   "check": "outside_keepouts_HARNESS_D106_W07_LOOP_R",
+   "ok": true,
+   "reserves": []
+  },
+  {
+   "check": "outside_keepouts_HARNESS_D106_W07_INTO_TERMINAL_R",
    "ok": true,
    "reserves": []
   },
@@ -434,12 +484,7 @@
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_MOTOR_L_TO_PAIR",
-   "ok": true,
-   "reserves": []
-  },
-  {
-   "check": "outside_keepouts_HARNESS_D106_MOTOR_L_INLINE_MF3_PAIR",
+   "check": "outside_keepouts_HARNESS_D106_MOTOR_L_TO_BOARD",
    "ok": true,
    "reserves": []
   },
@@ -464,12 +509,7 @@
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_MOTOR_R_TO_PAIR",
-   "ok": true,
-   "reserves": []
-  },
-  {
-   "check": "outside_keepouts_HARNESS_D106_MOTOR_R_INLINE_MF3_PAIR",
+   "check": "outside_keepouts_HARNESS_D106_MOTOR_R_TO_BOARD",
    "ok": true,
    "reserves": []
   },

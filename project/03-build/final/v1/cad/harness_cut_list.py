@@ -31,7 +31,7 @@ def main():
     CH.build_chassis_harness(entry)
     # Wires whose CAD centreline stops short (pack-side ends and the unplaced HN-006 fan-out are not
     # modelled): cut = max(CAD + terminations, 05-harness §4.1 E allowance), flagged partial.
-    PARTIAL = {"W01_": 120, "W02P_": 110, "W06_": 90, "W07_": 90, "W05t_": 110}
+    PARTIAL = {"W01_": 120, "W02P_": 110, "W05t_": 110}   # D-148: W06/W07 now end in the driver terminals
     for label, pts in CH.LAST_PATHS.items():
         cad = length(pts)
         floor = next((v for k, v in PARTIAL.items() if label.startswith(k)), 0)
