@@ -6,6 +6,8 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 
 **Already fitted** (builder, 2026-12-17): the 10 plain M3 × 6 inserts and 4 or 5 of the 15 slant-knurled M3 × 6. They are still counted in "have", against the positions they fill.
 
+**RECEIVED (builder, 2026-12-21): everything on the "To buy" list below came and all counts match.** The whole robot's fasteners are now in hand, with the spares in the Buy column. (Before: the third OnlyScrews order was placed and dispatched the same day.) Order number, date placed, price and the item list were not reported; taken to be the "To buy" list below until the invoice says otherwise. On arrival, count it against this table.
+
 ## To buy
 
 | Article | Need | Have | Buy |

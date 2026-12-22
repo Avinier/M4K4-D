@@ -4,6 +4,14 @@ This file lists parts that have physically arrived and maps each one to its row 
 
 "Delivered" means the builder confirmed the parcel arrived. It does not mean the part has been measured, fitted or tested. Those checks stay open in each BOM row's `release_check`.
 
+## 2026-12-14: yaw step-up regulator
+
+Source: the builder's chat message of 2026-12-14 ("U3V70A came from Robu, it's here").
+
+| Article | BOM row | Note |
+|---|---|---|
+| Pololu U3V70A × 1, Robu (same order as the FE-URT-1), ₹3,489 | CH-116 | Not measured. Check the bag label reads #2890 U3V70A. Not soldered until the AWG18 input (W05t) and thin AWG20 output (W17) wire is in hand; set 11.1 V on the pot before the yaw servo is connected ([D-132](decisions.md#d-132)) |
+
 ## 2026-12-13: yaw servo
 
 Source: the builder's chat message of 2026-12-13 ("yaw servo has arrived").
@@ -63,6 +71,15 @@ The first OnlyScrews order (ONLSCR63381ze, delivered 2026-11-12, above) is now a
 
 **Reported but not clear:** the builder thinks the AWG18 wire is "done", and says the AWG22 came from fioparts. The only fioparts AWG22 on record is the 2026-11-20 silicone order for the head umbilical (HD-021: 1 m red + 1 m black). Whether either wire is in hand is not stated (HN-007).
 
+## 2026-12-14: Fab.to.Lab, second order (two lines)
+
+Source: the builder reports the Fab.to.Lab parcel arrived and sent a photo of the regulator's sealed bag. The order was reported on 2026-12-08 at ₹4,691.98 including ₹236 shipping; no invoice or order number has been given.
+
+| Article | Qty | Price (cart check 2026-12-08, incl. 18 % GST) | BOM row | Note |
+|---|---:|---:|---|---|
+| Pololu #2572 Adjustable 4-12V Step-Up/Step-Down Voltage Regulator S18V20ALV (bag label, code 0J7886) | 1 | ₹3,026.70 | CH-097 | **Right part, confirmed from the bag label** (not the AHV or a fixed version). Bag also holds two blue 2-way screw terminals and a header strip, not used. Set 6.3 V before any servo is connected |
+| Pololu #2813 Big Pushbutton Power Switch with Reverse Voltage Protection, HP | 1 | ₹1,429.28 | CH-096 | Reported in the same parcel. Bag label not yet shown: it must read #2813 / HP (problem 6) |
+
 ## 2026-12-07: Fab.to.Lab, five lines
 
 Source: the builder's paste of the Fab.to.Lab invoice table and their statement that the parcel arrived. No order number or date was given. Prices are before 18 % IGST. Sub-total ₹6,236.63, Blue Dart insured shipping ₹200.00 (215 g), IGST ₹1,158.59, total **₹7,595.22**.
@@ -75,7 +92,7 @@ Source: the builder's paste of the Fab.to.Lab invoice table and their statement 
 | Arducam B0210 Pi Zero camera cable set, 1.5" / 2.87" / 5.9", pack of 3 | 1 | ₹405.26 | HD-027 | The 5.9" (150 mm) cable is the one used |
 | Adafruit 3297 DRV8833 DC/Stepper Motor Driver Breakout | 2 | ₹632.63 | CH-017 | The re-order after the failed 2026-11-08 payment |
 
-Not on this invoice: the two Pololu #2572 S18V20ALV adjustable regulators (CH-097). They were reported ordered on 2026-11-08, but no shop was ever recorded. Lesson 3's step 3 (setting 6.3 V and 11.1 V) waits for them.
+Not on this invoice: the two Pololu #2572 S18V20ALV adjustable regulators (CH-097). They were reported ordered on 2026-11-08, but no shop was ever recorded. Lesson 3's step 3 (setting 6.3 V and 11.1 V) waits for them. One was ordered from Fab.to.Lab on 2026-12-08 and received 2026-12-14 (above); the yaw rail moved to the U3V70A (D-132).
 
 ## 2026-11-17: speaker receipt
 
@@ -153,7 +170,7 @@ These items were reported ordered on 2026-11-08 but are not in this delivery: Ad
 ## Problems
 
 1. **The Jetson Nano 4020 fan was bought accidentally and is not a Makad part.** The builder will obtain the selected official Pi 5 Active Cooler (BO-035). The Jetson fan lacks the Pi-specific heatsink and mount, and its 40 × 40 × 20 mm envelope does not fit the current compute bay without redesign. It also does not replace the BO-040 3010 enclosure fan. Keep this line as a receipt record only; do not substitute it into BO-035 or the CAD.
-2. **The fuse and holder are for testing only.** CH-029 lists the 0287005.PXCN 5 A fuse only as a "chassis-test evaluation alternative". It is fine for a chassis-only bench run (two gearmotors at about 1.8 A stall each). It is not the full-system fuse, because coincident demand is about 16 A, so a 15 A ATOF is still needed. D-018 records that "BF-013A compatibility is not established". The CAD fuse shelf (X 52–82, Y 39–49, Z 73–99) is sized for the 0FHA0001ZXJ (about 30 × 10 × 26 mm), so measure a BF-013A against that envelope. If it fits, it can replace CH-028, which has no India source. Only one holder and one fuse are installed; the rest are spares. These ATO fuses are not the CH-103 cell-end balance-tap fuses, which need about 1 A very-fast fuses.
+2. **The fuse and holder are for testing only.** CH-029 lists the 0287005.PXCN 5 A fuse only as a "chassis-test evaluation alternative". It is fine for a chassis-only bench run (two gearmotors at about 1.8 A stall each). It is not the full-system fuse, because coincident demand is about 16 A, so a 15 A ATOF is still needed. D-018 records that "BF-013A compatibility is not established". The CAD fuse shelf (X 52–82, Y 39–49, Z 73–99) is sized for the 0FHA0001ZXJ (about 30 × 10 × 26 mm), so measure a BF-013A against that envelope. **Measured 2026-12-18 (builder): the BF-013A with its fuse is 25 mm long, 10 mm wide and 15 mm tall, inside the 30 × 10 × 26 mm envelope; it lies flat on the CH-114 shelf, long side along it, held by the column-tunnel tie.** If it fits, it can replace CH-028, which has no India source. Only one holder and one fuse are installed; the rest are spares. These ATO fuses are not the CH-103 cell-end balance-tap fuses, which need about 1 A very-fast fuses.
 3. **Some OnlyScrews stock falls short.** The order is short of M3 × 6 slant inserts (23), M3 × 6 button head (8), M3 × 8 button head (up to 4) and M3 × 16 button head (1). See the table above.
 4. **The M2 × 4 screws are machine screws.** They fit the joints that go into metal threads: the S13V30F5 standoffs and the PCB-12/PCB-16 inserts. PCB-12/16 were modelled with ISO 7380 button heads (Ø3.5 × 1.1). Check the pan head (about Ø3.8 × 1.3) against the PCB-16 clearance, which is 0.3 mm at the leg foot. The direct-to-PETG M2 × 4 joints still need thread-forming screws: BO-013 mics (8) and the CH-110 audio hub (2). BO-048 still needs one M2 × 4 countersunk screw.
 5. **The supplier summary has gaps.** The insert line's size is garbled, and order 389404 has no supplier name. Confirm both from the order emails.
@@ -169,4 +186,12 @@ The builder listed everything in hand on 2026-12-17. Only two fastener orders we
 - The M4 × 8 inserts were never ordered. The "M4 × 8 alloy" parts noted earlier today are most likely the M4 × 8 hard dowel pins.
 - Fitted so far: all 10 plain M3 × 6 inserts and 4 or 5 of the 15 slant ones.
 - What to buy for the whole robot, with spares: [fastener-count.md](fastener-count.md).
+
+## 2026-12-21: third OnlyScrews order placed and dispatched
+
+The builder reports the OnlyScrews order for the [fastener-count.md](fastener-count.md) buy list as placed and dispatched. Order number, date placed, price and the exact item list are not reported, so the per-row BOM statuses wait for the invoice. Chassis phase 6 (body-bolt inserts, IMU pedestal, keel and wear shoe) and the phase 7 grub and hub-cap screws wait on it.
+
+## 2026-12-21: third OnlyScrews order arrived
+
+The builder reports the third OnlyScrews order (the [fastener-count.md](fastener-count.md) buy list) as delivered the same day. Counted the same day: everything came and all counts match (builder). The 23 fastener rows that said NOT IN HAND (CH-034/036/039/055/059/062/069/070/095/110, BO-013/049/068, HD-003/006/007/010/011/012/014/016/032/033) are now RECEIVED in BOM.csv; HD-007 and BO-068 came as the OnlyScrews M3 washer substitutes. Chassis phase 6 is unblocked; phase 7 now waits only on the drilled axle stubs.
 
