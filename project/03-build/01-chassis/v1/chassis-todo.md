@@ -1,6 +1,6 @@
 # Chassis: what's left
 
-**Date:** 2026-12-23 · **Done:** assembly phases 1–6 (frame, motors, caster, wheels, body-bolt inserts, motion sensor mount, keel) · **Guide:** [chassis build phases](https://claude.ai/artifact/ACB8WQ5LGTYzqgCPDshD99)
+**Date:** 2026-12-23, axle stubs updated 2026-12-25 · **Done:** assembly phases 1–6 (frame, motors, caster, wheels, body-bolt inserts, motion sensor mount, keel) · **Guide:** [chassis build phases](https://claude.ai/artifact/ACB8WQ5LGTYzqgCPDshD99)
 
 **End goal:** the chassis drives on the floor, on command, from the bench supply and the Mac, with every sensor reading. No battery, body or controller board needed.
 
@@ -9,15 +9,15 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | # | Task | Status | Waiting for |
 |---|---|---|---|
 | 1 | Driver boards mounted | **Done 23 Dec** | – |
-| 2 | Motor speed sensors (encoders) + first run of board L | Wires in place; test later | Axle stubs: do it that day, before fitting them |
+| 2 | Motor speed sensors (encoders) + first run of board L | Ready: do it just before task 6 | – |
 | 3 | Motion sensor | Ready | – |
 | 4 | Floor sensor | Ready | – |
 | 5 | Front distance sensor | Ready | – |
-| 6 | Axles and wheels | Blocked | 2 axle stubs, Umesh CNC (no date yet) |
+| 6 | Axles and wheels | Next, after task 2 | Stubs drilled and tapped (25 Dec); check them first |
 | 7 | Nose touch sensor | Blocked | 2 MISUMI springs; sensor chips not confirmed received |
 | 8 | First drive | Blocked | Task 6 |
 
-**Order:** 3 → 4 → 5 now. When the stubs come: 2, then 6, then 8. Task 7 fits in whenever its parts arrive.
+**Order:** the stubs are done (25 Dec), so 2, then 6, then 8. Tasks 3 → 4 → 5 carry on alongside; the first drive needs them too. Task 7 fits in whenever its parts arrive.
 
 ## Rules for every sensor
 - **Test first without solder:** whole jumper wires pushed through the sensor's holes, or the sensor's own legs in the breadboard. Never solder jumper wires on just for a test.
@@ -40,7 +40,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** boards sit flat, nothing touches the deck, and a tug on the motor wires doesn't move a solder joint. No spin test here (dropped 23 Dec: breadboard trouble, and both motors have already spun on their own).
 
 ## 2. Motor speed sensors (encoders)
-**When:** the day the stubs arrive, just before the axles, so everything is wired to the ESP32 once and stays for the first drive. (The breadboard already made this test impractical on 16 Dec.)
+**When:** now that the stubs are done (25 Dec), just before the axles, so everything is wired to the ESP32 once and stays for the first drive. (The breadboard already made this test impractical on 16 Dec.)
 
 **Need:** ESP32 in its breadboard, laid on the rear deck. **No joints now:** the wires are 110 mm from the plug, about 89 mm of it above the deck, and the furthest pin is about 45 mm away.
 
@@ -100,7 +100,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 
 ## 6. Axles and wheels (guide phase 7)
 **Need:** 2 stubs, 4 bearings, 2 caps, 8 × M3×16, 6 × M3×6, 2 × M3×10, 2 × M3×3 grub screws filed to 2.5 mm, Loctite 641 and 222.
-- [ ] **Check the stubs first:** motor shaft slides in, bearings fit, a screw runs into every threaded hole. There are no spares
+- [ ] **Check the stubs first** (drilled and tapped 25 Dec, seen only in a photo): remove burrs, also inside the bore; motor shaft slides in; bearings go on with a light push (one stub has streaks on its bearing seat); a screw runs into every threaded hole by hand. There are no spares. Full list: [04-cnc README](../../../04-print/04-cnc/README.md) §8
 - [ ] Bearings on with 641 (press the inner ring only); leave 24 h
 - [ ] Bearing assembly into the housing, cap on, stub onto the shaft. Set screw onto the flat with 222, **snug only**; paint a line across it
 - [ ] Settle the housing by turning the stub, then tighten to 0.4 N·m with the motor **stopped**
@@ -143,7 +143,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Not part of this:** battery pack, final controller plugs, balance weight, painting.
 
 ## Parts to chase or check
-- [ ] Umesh CNC: date for the 2 stubs
+- [x] Umesh CNC: 2 stubs and the roll collar drilled and tapped (25 Dec, builder)
 - [ ] MISUMI: the 2 nose springs, ordered 9 Dec
 - [ ] In the box? DRV5055 chips, foam tape, resistors 100 Ω / 1 kΩ / 10 kΩ / 22 kΩ, 100 nF capacitors
 
