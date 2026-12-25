@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit the motion sensor</title>
+<meta name="claude:search" content="Step-by-step 3D build guide for testing, wiring and mounting an MPU-6050 motion sensor on a robot chassis: 9 animated steps with a turnable 3D model, wire tables, checks and tick boxes. The sensor is tested without solder first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: bench manual, same frame as Lessons 3 to 6. What the lesson builds, then a turnable 3D stage beside the step card, the step index, the kit and a short sheet to send back. */
+:root{
+  --bg:#eceeec; --panel:#f8f9f8; --panel-2:#e3e7ea; --ink:#141b22; --muted:#55606b; --line:#cfd6dc;
+  --accent:#1d5c9e; --accent-ink:#ffffff; --accent-soft:#dbe6f3;
+  --stage:#dce1e3; --bench:#8f9390; --hud:rgba(248,249,248,.88); --hud-ink:#141b22;
+  --warn:#9b3412; --warn-soft:#f6e2d8; --ok:#2b6a3d; --ok-soft:#dcebdf;
+  --copper:#b56f2a; --w-red:#c8372f; --w-black:#272b31; --w-white:#fbfbf8; --w-blue:#2f65c2; --w-yellow:#e3b622; --w-orange:#e07526; --w-green:#2e9550; --w-grey:#9ba4ad;
+  --w-edge:rgba(20,27,34,.38); --housing:#1d2024; --pin:#a9b0b7; --shrink:#2a2e33; --enc:#2a5aa6; --tape:#e8dba6; --tape-ink:#3b3418; --screen:#c9d3c0; --screen-ink:#1d2618;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+    --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+    --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+    --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    --copper:#d38c47; --w-red:#d9463d; --w-black:#0d0f12; --w-white:#e9e9e4; --w-blue:#4a80dd; --w-yellow:#e8c03a; --w-orange:#ea8a3e; --w-green:#43ad66; --w-grey:#7f8993;
+    --w-edge:rgba(226,232,238,.42); --housing:#08090b; --pin:#c3c9cf; --shrink:#0b0d10; --enc:#2f5fae; --screen:#b9c4ae; --screen-ink:#1d2618;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+  --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+  --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+  --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    --copper:#d38c47; --w-red:#d9463d; --w-black:#0d0f12; --w-white:#e9e9e4; --w-blue:#4a80dd; --w-yellow:#e8c03a; --w-orange:#ea8a3e; --w-green:#43ad66; --w-grey:#7f8993;
+    --w-edge:rgba(226,232,238,.42); --housing:#08090b; --pin:#c3c9cf; --shrink:#0b0d10; --enc:#2f5fae; --screen:#b9c4ae; --screen-ink:#1d2618;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.page{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.08;max-width:22ch}
+.lede{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.closes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.closes li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.closes b{font-weight:600;line-height:1.3}
+.closes span{color:var(--muted);font-size:14px;line-height:1.45}
+.closes code{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+.later{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:86ch}
+.later strong{color:var(--ink);font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.stage-col{display:grid;gap:10px;min-width:0;align-content:start}
+.map{margin:0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.map[hidden]{display:none}
+.map figcaption{font-weight:600;font-size:15px;margin-bottom:8px}
+.map svg{display:block;width:100%;max-width:620px;margin:auto}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/11;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+@media (max-width:600px){.stage{aspect-ratio:4/3.6}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hud{position:absolute;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-top{top:10px;left:10px;right:10px;justify-content:space-between}
+.hud-bottom{bottom:10px;left:10px;right:10px;justify-content:space-between;align-items:flex-end}
+.chip{background:var(--hud);color:var(--hud-ink);font-family:var(--f-mono);font-size:12px;padding:5px 9px;border-radius:6px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.chip strong{font-weight:600;color:var(--accent)}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ix:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.stage canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#scrub{flex:1 1 140px;min-width:0;accent-color:var(--accent);height:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;display:grid;gap:14px;min-width:0}
+.card h2{font-size:1.55rem;font-weight:700;line-height:1.15}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;max-width:62ch}
+.card ol li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:1px}
+.block{display:grid;gap:6px;padding:12px 14px;border-radius:10px}
+.block h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.block ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.block li{position:relative;padding-left:22px}
+.check{background:var(--ok-soft)}
+.check h3{color:var(--ok)}
+.check li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{background:var(--panel-2)}
+.note h3{color:var(--muted)}
+.warn{background:var(--warn-soft)}
+.warn h3{color:var(--warn)}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:1.35rem;font-weight:700}
+.section-head p{margin:0;color:var(--muted)}
+.parts{display:grid;gap:22px}
+.part h3{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ix:hover{border-color:var(--accent)}
+.ix[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.ix-n{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);grid-row:span 2;padding-top:1px}
+.ix-t{font-weight:600;line-height:1.3}
+.ix-s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.ix-d{grid-row:1;grid-column:3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.ix.is-done .ix-d{background:var(--ok);border-color:var(--ok)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kit h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.kit ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kit li::marker{color:var(--accent)}
+.cut-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 2px;overflow-x:auto;margin-top:12px}
+.cut{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+.cut th,.cut td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+.cut th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.cut tr:last-child td{border-bottom:0}
+.cut td.v{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.cut-note{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:86ch}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:18px;min-width:0}
+.table-wrap{overflow-x:auto}
+table.read{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+.read th,.read td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.read th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.read th.rowhead{text-transform:none;font-family:var(--f-body);font-size:14px;letter-spacing:0;color:var(--ink);font-weight:500}
+.read td input{width:100%;min-width:80px;font:500 14px var(--f-mono);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:grid;gap:6px;align-content:start}
+.field label{font-weight:500}
+.field input,.field select,.field textarea{font:400 14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.field textarea{min-height:72px;resize:vertical}
+.sheet-note{margin:0;color:var(--muted);font-size:14px}
+.sheet-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#copyStatus{color:var(--muted);font-size:14px}
+#copyFallback{width:100%;min-height:150px;font:13px var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{color:var(--muted);font-size:13px;max-width:80ch;border-top:1px solid var(--line);padding-top:16px}
+body{margin:0}
+.card-part{margin:0;color:var(--muted)}
+.top h1{max-width:none}
+.wires{border-collapse:collapse;width:100%;font-size:14.5px}
+.wires th,.wires td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wires th{font-weight:600;color:var(--muted);font-size:13px}
+.wires tr:last-child td{border-bottom:0}
+.wires td:last-child{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.wires i{display:inline-block;width:18px;height:7px;border-radius:4px;margin-right:8px;border:1px solid var(--w-edge);vertical-align:1px}
+.btn{min-height:44px}
+.card-part,.part h3,.block h3{letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-size:13.5px}
+.block h3{font-size:14px}
+.chip{font-size:13px}
+.order{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.order li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.order b{display:block}
+.order span{color:var(--muted);font-size:14px}
+@media (max-width:600px){.order{grid-template-columns:repeat(2,minmax(0,1fr))}#hudHint{display:none}#scrub{order:9;flex-basis:100%}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<div class="page">
+  <header class="top">
+    <h1>Fit the motion sensor</h1>
+    <p class="lede">Chassis task 3, 9 steps. This small board tells the robot when it’s tilting or turning. You test it first without any solder, then solder only the wires that stay in the robot. Drag the picture to turn it, scroll or pinch to zoom, arrow keys to change step.</p>
+    <ul class="order" aria-label="The three parts">
+      <li><b>A · Test without solder</b><span>Four whole jumpers, breadboard, USB</span></li>
+      <li><b>B · Solder the final wires</b><span>Five thin wires, 15 cm, beep test</span></li>
+      <li><b>C · On the robot</b><span>Foam tape, square, wires to the right</span></li>
+    </ul>
+    <p class="later"><strong>Your board:</strong> a GY-521, checked from your photos. The holes in the pictures are in the same order as on yours.</p>
+  </header>
+
+  <section class="workspace" aria-label="Current step">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <div class="hud hud-top"><span class="chip" id="hudStep">Step</span><button type="button" class="chip" id="viewBtn" style="pointer-events:auto;border:0;cursor:pointer" hidden>Back to the guided view</button></div>
+        <div class="hud hud-bottom"><span class="chip" id="hudHint">Drag to turn, scroll to zoom</span><span class="chip" id="hudRead" hidden style="font-weight:600"></span><span class="chip" id="hudSample" hidden>Numbers are examples</span></div>
+        <div class="fallback" id="fallback" hidden><p>The 3D view needs WebGL, which this browser didn’t start. The step text works without it.</p></div>
+      </div>
+      <div class="transport" role="group" aria-label="Step controls">
+        <button class="btn" id="prev" type="button" aria-label="Previous step">&#8592; Prev</button>
+        <button class="btn primary" id="play" type="button">Pause</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position">
+        <button class="btn" id="replay" type="button">Replay</button>
+        <button class="btn" id="next" type="button" aria-label="Next step">Next &#8594;</button>
+      </div>
+    </div>
+    <article class="card" id="card" aria-live="polite">
+      <p class="card-part" id="cardPart">Part</p>
+      <h2 id="cardTitle">Step</h2>
+      <ol id="cardBody"></ol>
+      <div id="cardWires" hidden></div>
+      <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><p id="cardWarn" style="margin:0"></p></div>
+      <div class="block check" id="cardCheckWrap"><h3>Done when</h3><ul id="cardCheck"></ul></div>
+      <div class="block note" id="cardNoteWrap"><h3>Good to know</h3><p id="cardNote" style="margin:0"></p></div>
+      <label class="done"><input type="checkbox" id="doneBox"> Mark this step done</label>
+    </article>
+  </section>
+
+  <section aria-labelledby="ixHead">
+    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount">0 of 9 done</p></div>
+    <div class="parts" id="index"></div>
+  </section>
+
+  <section aria-labelledby="kitHead">
+    <div class="section-head"><h2 id="kitHead">Get these ready</h2><p>You don’t need the bench supply for this one.</p></div>
+    <div class="kit-grid">
+      <div class="kit"><h3>Parts</h3><ul>
+        <li>The MPU-6050 board (not the Adafruit LSM6DSOX)</li>
+        <li>4 whole jumper wires, pin at both ends (only borrowed)</li>
+        <li>5 thin wires with metal contacts, 30 cm, five colours</li>
+        <li>Double-sided foam tape, about 1 mm thick</li>
+        <li>1 zip tie, 2.5 mm wide (optional)</li>
+        <li>A bit of tape for the wire ends</li></ul></div>
+      <div class="kit"><h3>Tools</h3><ul>
+        <li>Soldering iron, thin solder, wire stripper</li>
+        <li>Side cutters, tweezers</li>
+        <li>Meter in beep mode</li>
+        <li>ESP32 in the breadboard, USB cable to the Mac</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>The chassis, the mount and the place where the board sits come from the robot’s own CAD. The sensor board is drawn from your 23 December photos; small parts are placed by eye. Wire curves and the numbers in the pictures are examples.</p>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>const DATA = __DATA__;</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+// cams: [time in seconds, camera, target]; c:true means CAD millimetres (X forward, Y left, Z up)
+const STEPS = [
+ {id:'a1',part:'A',title:'Find the pins',summary:'Read the names printed on the board.',
+  body:['Take the MPU-6050 board, not the Adafruit LSM6DSOX one.',
+   'Find these five names beside the holes: VCC, GND, SCL, SDA and INT.',
+   'XDA, XCL and AD0 stay empty.',
+   'Keep the two loose pin strips aside. We don’t use them.'],
+  warn:'Don’t solder the pin strips on. Their pins are too long for the mount.',
+  check:['You can point to all five holes.'],
+  note:'Drawn from your photos: a GY-521 board. The back prints XCL and XDA the other way round from the front. It doesn’t matter, because both stay empty.',
+  dur:8,size:40,cams:[[0,[30,52,44],[2,1,0]]]},
+ {id:'a2',part:'A',title:'Pin the sensor to the breadboard',summary:'No solder. Four whole jumper wires.',
+  body:['USB out. Take four whole jumper wires with a pin at both ends.',
+   'Lay the sensor flat on a free part of the breadboard, chip up, its holes over the breadboard’s holes.',
+   'Push one end of each jumper down through VCC, GND, SCL and SDA, into the breadboard below. That holds the sensor in place.',
+   'Push the other ends into the ESP32 pins’ own holes, as in the table.'],
+  wires:{head:['Sensor hole','Jumper','ESP32 pin'],rows:[['VCC','red','3V3'],['GND','black','G'],['SCL','yellow','8'],['SDA','blue','9']]},
+  warn:'VCC goes to 3V3, never to 5V. Check it before the USB goes in.',
+  check:['Four jumpers, all on the same side of the ESP32.','INT stays empty for this test.'],
+  note:'Don’t cut these jumpers. They go back in the box afterwards.',
+  dur:9,size:130,cams:[[0,[-30,120,150],[-28,10,4]]]},
+ {id:'a3',part:'A',title:'Quick test',summary:'Does the sensor answer?',
+  body:['Push the sensor gently sideways, so its metal rings press against the pins. Hold it there.',
+   'Plug the USB in and tell me “go”. I run the test from the Mac.',
+   'When I say so, slowly lift one end of the breadboard and hold it.'],
+  warn:'No answer? It’s probably just a loose touch. Push the sensor the other way and we try again.',
+  check:['It answers at address 0x68.','Flat and still: about 1 g in total (0.9 to 1.1).','Lifting one end changes the numbers.'],
+  note:'This tells us the sensor is good before you solder anything to it.',
+  dur:10,size:130,sample:true,cams:[[0,[-30,120,165],[-24,12,4]],[5.8,[-30,120,165],[-24,12,4]],[7.2,[-20,150,235],[-8,32,4]]]},
+
+ {id:'b1',part:'B',title:'Cut the thin wires in half',summary:'30 cm becomes 15 + 15.',
+  body:['Take five of the thin wires with metal contacts on both ends, in five colours.',
+   'Cut each one in the middle.',
+   'Use one half of each colour here. Keep the other five for the next sensors.',
+   'Strip only 2 to 3 mm at the cut end, then tin it.'],
+  warn:'This wire is very thin. Strip it gently, or the strands come off with the plastic.',
+  check:['Five wires of 15 cm. One end bare and shiny, the other with its metal contact.'],
+  note:'Why 15 cm: the longest path is about 9 cm, plus 1 cm for the solder end and 4 cm so the body can lift off.',
+  dur:8,size:230,cams:[[0,[10,400,385],[0,0,0]],[4.4,[10,400,385],[0,0,0]],[6,[-14,72,66],[-10,0,0]]]},
+ {id:'b2',part:'B',title:'Solder them to the sensor',summary:'In from the chip side, solder underneath.',
+  body:['USB out. Take the sensor off the breadboard.',
+   'Push each bare end in from the side with the chip.',
+   'Turn the board over and solder all five, about 2 seconds each.',
+   'Trim what sticks out underneath to 2 mm or less.'],
+  wires:{head:['Hole','Suggested colour','What it does','Later goes to'],rows:[['VCC','red','power','3V3'],['GND','black','ground','G'],['SCL','yellow','clock','8'],['SDA','blue','data','9'],['INT','green','signal','12']]},
+  warn:'VCC, GND, SCL and SDA sit right next to each other. If solder joins two, melt it and pull the iron away between them.',
+  check:['Five shiny joints, none touching its neighbour.','No wire moves with a light tug.'],
+  dur:12,size:60,cams:[[0,[44,58,66],[14,4,0]],[4.6,[44,58,66],[14,4,0]],[6,[34,50,48],[8,8,0]]]},
+ {id:'b3',part:'B',title:'Beep test',summary:'VCC to GND must not beep.',
+  body:['Meter in beep mode. Touch VCC and GND: no steady beep.',
+   'Touch each hole and the one next to it: no beep.',
+   'Touch each hole and the metal contact at the far end of its wire: it must beep.',
+   'Wrap the five contacts in a bit of tape so they don’t bend.'],
+  warn:'Touch the outside of the contacts only. Pushing a probe inside spreads them, and then they won’t grip.',
+  check:['No beeps between neighbours. Five beeps end to end.','I know which colour is in which hole.'],
+  note:'Send me a photo of both sides here. I write the colours down for the controller plug.',
+  dur:9,size:190,cams:[[0,[60,215,205],[66,4,-22]]]},
+
+ {id:'c1',part:'C',title:'Zip tie under the mount (optional)',summary:'Skip it if you have good foam tape.',
+  body:['Have good foam tape? Skip this step and go to C2.',
+   'Find the small slot at each end of the mount, left and right.',
+   'Cut the zip tie’s tail to a slant and bend its tip slightly.',
+   'Push it down one slot, along the groove underneath and up the other slot. Tweezers help.',
+   'Leave both ends standing up and out of the way.'],
+  warn:'Don’t unscrew the mount to do this. You melted those two screws in, so they may not grip again.',
+  check:['The same length sticks out on both sides.'],
+  note:'The board weighs only a few grams, so good foam tape on clean plastic will hold it. If the tie won’t go through after a few minutes, leave it out.',
+  dur:9,size:80,cams:[[0,[-74,56,142],[17,4,62],1],[4,[-74,56,142],[17,4,62],1],[7,[-44,-62,128],[17,0,62],1]]},
+ {id:'c2',part:'C',title:'Stick the board on',summary:'Holes toward the front, edges square.',
+  body:['Wipe the raised strip on the mount clean. Stick on foam tape, 6 × 18 mm.',
+   'Hold the board chip up, wired holes toward the front of the robot.',
+   'Line its edges up square with the mount and press for 10 seconds.'],
+  warn:'Get it straight the first time. A crooked board makes the robot think it’s always turning or leaning a little.',
+  check:['Seen from above, the board’s edges run parallel to the mount’s.','The solder joints hang over the front, clear of the two screw heads.'],
+  dur:9,size:80,cams:[[0,[112,62,142],[20,0,63],1]]},
+ {id:'c3',part:'C',title:'Lay the wires to the right',summary:'The controller board will stand there.',
+  body:['Used the tie? Close it over the board until it’s just snug, and cut the tail.',
+   'Lead the five wires to the right side of the robot, over the motor wires behind board R.',
+   'Lay the taped ends on the rear deck and hold them with a bit of tape.',
+   'Send me a photo from above.'],
+  warn:'The tie crosses the small yellow part on your board. Keep it only just snug, so it doesn’t crush that part or bend the board.',
+  check:['The board doesn’t move when you nudge it.','The thin wires don’t pull on their joints or touch the thick power wires.'],
+  note:'That finishes the motion sensor for now. It gets its white plug and its test on the robot when the controller board arrives. The first drive doesn’t need it. Next is the floor sensor.',
+  dur:9,size:100,cams:[[0,[96,-78,150],[14,0,62],1],[3.6,[96,-78,150],[14,0,62],1],[5.4,[84,-150,178],[4,-26,60],1]]}
+];
+const PARTS = {A:'A · Test without solder',B:'B · Solder the final wires',C:'C · On the robot'};
+const KEY = 'motion-sensor-done-2';
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e) {}
+const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...doneSet])); } catch(e) {} };
+let cur = 0;
+
+function renderIndex(){
+  const root = $('#index'); root.innerHTML = '';
+  Object.keys(PARTS).forEach(p => {
+    const wrap = document.createElement('div'); wrap.className = 'part';
+    const h = document.createElement('h3'); h.textContent = PARTS[p]; wrap.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'ix-grid';
+    STEPS.forEach((s, i) => { if (s.part !== p) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ix' + (doneSet.has(s.id) ? ' is-done' : ''); if (i === cur) b.setAttribute('aria-current', 'step');
+      b.innerHTML = '<span class="ix-n"></span><span class="ix-t"></span><span class="ix-d" aria-hidden="true"></span><span class="ix-s"></span>';
+      b.querySelector('.ix-n').textContent = s.id.toUpperCase(); b.querySelector('.ix-t').textContent = s.title; b.querySelector('.ix-s').textContent = s.summary;
+      b.setAttribute('aria-label', s.id.toUpperCase() + ', ' + s.title + (doneSet.has(s.id) ? ', done' : ''));
+      b.addEventListener('click', () => { go(i); $('#stage').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'}); }); grid.appendChild(b); });
+    wrap.appendChild(grid); root.appendChild(wrap);
+  });
+  $('#doneCount').textContent = STEPS.filter(s => doneSet.has(s.id)).length + ' of ' + STEPS.length + ' done';
+}
+const COLS = /^(white|yellow|red|black|green|blue)\b/;
+function wireTable(w){
+  const t = document.createElement('table'); t.className = 'wires';
+  const tr = (cells, tag) => { const r = document.createElement('tr'); cells.forEach(c => { const d = document.createElement(tag), m = tag === 'td' && COLS.exec(c); if (m){ const i = document.createElement('i'); i.style.background = 'var(--w-' + m[1] + ')'; d.appendChild(i); } d.appendChild(document.createTextNode(c)); r.appendChild(d); }); return r; };
+  const h = document.createElement('thead'), b = document.createElement('tbody'); h.appendChild(tr(w.head, 'th')); w.rows.forEach(r => b.appendChild(tr(r, 'td'))); t.append(h, b); return t;
+}
+function renderCard(){
+  const s = STEPS[cur];
+  $('#cardPart').textContent = PARTS[s.part]; $('#cardTitle').textContent = s.id.toUpperCase() + ' · ' + s.title;
+  const list = (el, a) => { el.innerHTML = ''; a.forEach(t => { const li = document.createElement('li'), sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); el.appendChild(li); }); };
+  list($('#cardBody'), s.body); list($('#cardCheck'), s.check);
+  const w = $('#cardWires'); w.innerHTML = ''; w.hidden = !s.wires; if (s.wires) w.appendChild(wireTable(s.wires));
+  $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || ''; $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
+  $('#doneBox').checked = doneSet.has(s.id);
+  $('#hudStep').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length + ' · ' + s.title; $('#hudSample').hidden = !s.sample;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
+}
+$('#doneBox').addEventListener('change', e => { const id = STEPS[cur].id; if (e.target.checked) doneSet.add(id); else doneSet.delete(id); saveDone(); renderIndex(); });
+const hashIdx = () => STEPS.findIndex(s => s.id === (location.hash || '').slice(1).toLowerCase());
+if (hashIdx() >= 0) cur = hashIdx();
+const stageEl = $('#stage');
+function go(i){ cur = Math.max(0, Math.min(STEPS.length - 1, i)); renderCard(); renderIndex(); try { history.replaceState(null, '', '#' + STEPS[cur].id); } catch(e) {} if (gl) gl.load(cur); }
+$('#prev').addEventListener('click', () => go(cur - 1)); $('#next').addEventListener('click', () => go(cur + 1));
+window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
+document.addEventListener('keydown', e => { const tag = (e.target && e.target.tagName) || ''; if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight'){ go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft'){ go(cur - 1); e.preventDefault(); } });
+renderCard(); renderIndex();
+let gl = null;
+try { if (window.THREE && THREE.OrbitControls) gl = initGL(); } catch(err) { gl = null; if (window.console) console.error(err); }
+if (gl) gl.load(cur); else { $('#fallback').hidden = false; $('#hudHint').hidden = true; ['#play','#replay','#scrub'].forEach(s => { $(s).disabled = true; }); }
+
+/* ================================================================ WebGL */
+function initGL(){
+  const T = THREE;
+  const V = (x=0, y=0, z=0) => new T.Vector3(x, y, z);
+  const UP = V(0, 1, 0), ZF = V(0, 0, 1);
+  const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+  const seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  const TIN = new T.Color('#dfe3e6');
+
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('tabindex', '0');
+  stageEl.prepend(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1.45, 0.3, 9000);
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = true;
+  controls.maxPolarAngle = Math.PI * 0.495;
+
+  (function(){
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    const g = new T.SphereGeometry(50, 32, 16);
+    const cols = []; const pos = g.attributes.position;
+    const top = new T.Color('#d4d9dc'), mid = new T.Color('#646b70'), bot = new T.Color('#1b1f22');
+    for (let i = 0; i < pos.count; i++){ const y = pos.getY(i) / 50; const c = y > 0 ? mid.clone().lerp(top, y) : mid.clone().lerp(bot, -y); cols.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    es.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors:true, side:T.BackSide})));
+    const panel = (w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:0xffffff, side:T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(46, 16, 12, 40, 14); panel(22, 30, -42, 14, -10); panel(16, 16, 30, 10, -36);
+    scene.environment = pm.fromScene(es, 0.03).texture;
+    pm.dispose();
+  })();
+
+  const hemi = new T.HemisphereLight(0xf3f6f8, 0x2a2f32, 0.34); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xffffff, 1.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(sun); scene.add(sun.target);
+  const SUN_DIR = V(0.45, 1, 0.38).normalize();
+  function setShadow(target, size){
+    sun.position.copy(target).addScaledVector(SUN_DIR, size * 4); sun.target.position.copy(target);
+    const c = sun.shadow.camera; c.left = -size; c.right = size; c.top = size; c.bottom = -size; c.near = size * 0.2; c.far = size * 10; c.updateProjectionMatrix();
+    sun.shadow.bias = -0.0003; sun.shadow.normalBias = size * 0.002;
+  }
+
+  /* materials */
+  const std = (color, rough=.5, metal=0, extra={}) => new T.MeshStandardMaterial(Object.assign({color, roughness:rough, metalness:metal, envMapIntensity: metal >= .5 ? .85 : .32}, extra));
+  const M = {
+    tin:std('#dfe3e6',.16,1), chrome:std('#e7e9eb',.14,1), steel:std('#a8acb0',.35,1), rubber:std('#26292c',.82), copper:std('#c8733a',.32,1),
+    plasticBlack:std('#151617',.55), plasticRed:std('#b3261e',.45), gold:std('#d8ac45',.25,1), ic:std('#18191b',.4), smd:std('#c8b490',.6),
+    pcb:std('#1b2a45',.5,.05), pcbEdge:std('#24324a',.6,.05), pcbBlack:std('#141618',.45,.05), modBase:std('#1d2731',.5,.05), shield:std('#c7cacd',.3,.95), usb:std('#d4d7da',.22,1), btnBody:std('#e6e5df',.5),
+    tbGreen:std('#2f8a4f',.55), bboard:std('#f0efe9',.72), groove:std('#d6d5ce',.8), bbHole:new T.MeshBasicMaterial({color:'#3a3d40'}),
+    can:std('#c2c5c8',.26,.95), gearbox:std('#b7b1a1',.38,.85), encPcb:std('#215a8e',.5,.05), conn:std('#efe9da',.55), magnet:std('#2a2b2e',.6,.2),
+    dupont:std('#141516',.6), capTop:std('#c9ccd0',.3,.9), ceramic:std('#d8a02a',.55), tvs:std('#2e3036',.45), band:std('#e3e5e7',.4),
+    handle:std('#4b5056',.6), brass:std('#c9a24a',.42,1), foam:std('#2a2e33',.92), shrink:std('#171819',.62,0,{side:T.DoubleSide}),
+    wRed:std('#c42b23',.45), wBlack:std('#1d1e20',.5), wYellow:std('#e0ae00',.45), wGreen:std('#2f8f4e',.45), wBlue:std('#2d63c4',.45), wWhite:std('#e8e8e4',.5), wOrange:std('#cf4a08',.45), wPurple:std('#7d4fc4',.45),
+    mat:std('#2f6a4e',.88), bench:std('#8f9390',.78), supply:std('#c9ccce',.55,.3), tape:std('#e7dcc0',.85), tapeDS:std('#e7dcc0',.85,0,{side:T.DoubleSide}),
+    hole:new T.MeshBasicMaterial({color:'#120d09'}), ghost:std('#9fc4ff',.5,0,{transparent:true, opacity:.28, depthWrite:false})
+  };
+  Object.values(M).forEach(m => { m.userData.shared = true; });
+  const own = m => { m.userData.shared = false; return m; };
+
+  /* geometry helpers */
+  const mesh = (geo, mat, cast=true) => { const m = new T.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; };
+  const box = (w, h, d, mat) => mesh(new T.BoxGeometry(w, h, d), mat);
+  const cylX = (r, len, mat, seg=24) => { const m = mesh(new T.CylinderGeometry(r, r, len, seg), mat); m.rotation.z = Math.PI / 2; return m; };
+  const cylY = (r, len, mat, seg=24) => mesh(new T.CylinderGeometry(r, r, len, seg), mat);
+  const tube = (pts, r, mat, seg=64, rs=10) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false), mat);
+  const setTube = (m, pts, r, seg=64, rs=10) => { m.geometry.dispose(); m.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false); };
+  const aim = (obj, tip, dir) => { obj.position.copy(tip); obj.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); };
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); draw(ctx, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; t.userData = {canvas:c, ctx, draw}; return t; }
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function screenPlane(w, h, tex){ return new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshBasicMaterial({map:tex, toneMapped:false}))); }
+  const circ = (ctx, x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+
+  /* labels: screen-constant sprites */
+  const SANS = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+  function makeLabel(text, o={}){
+    const fs = 34, pad = 16, lh = fs * 1.22, dot = o.dot !== false;
+    const c = document.createElement('canvas'); let ctx = c.getContext('2d');
+    const font = '600 ' + fs + 'px ' + SANS; ctx.font = font;
+    const lines = String(text).split('\n');
+    const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width));
+    const lx = pad + (dot ? 24 : 0);
+    c.width = Math.ceil(lx + tw + pad); c.height = Math.ceil(lines.length * lh + pad * 1.1);
+    ctx = c.getContext('2d'); ctx.font = font;
+    ctx.fillStyle = o.bg || 'rgba(14,19,24,0.9)'; rr(ctx, 0, 0, c.width, c.height, 12); ctx.fill();
+    if (dot){ ctx.fillStyle = o.dotColor || '#7fb6f5'; ctx.beginPath(); ctx.arc(pad + 7, c.height / 2, 7, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = o.color || '#f2f5f7'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => ctx.fillText(l, lx, pad * 0.55 + lh * (i + 0.5)));
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.42);
+    return s;
+  }
+  function dynTag(at, o={}){
+    const c = document.createElement('canvas'); c.width = 980; c.height = 64; const ctx = c.getContext('2d');
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.position.copy(at); s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.46);
+    let last = null;
+    s.userData.set = text => {
+      if (text === last) return; last = text;
+      ctx.font = '600 32px ' + MONO; const W = Math.ceil(ctx.measureText(text).width + 34);
+      ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = 'rgba(14,19,24,0.92)'; rr(ctx, (c.width - W) / 2, 0, W, c.height, 12); ctx.fill();
+      ctx.fillStyle = '#8fe0ae'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText(text, c.width / 2, c.height / 2 + 1);
+      tex.needsUpdate = true;
+    };
+    s.userData.set(o.text || ' ');
+    const g = new T.Group(); g.add(s); g.userData.set = s.userData.set; return g;
+  }
+  function dotSprite(){
+    const c = document.createElement('canvas'); c.width = c.height = 32; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(14,19,24,0.85)'; ctx.beginPath(); ctx.arc(16, 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(16, 16, 9, 0, Math.PI * 2); ctx.fill();
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1001; s.userData.aspect = 1; s.userData.px = 10; return s;
+  }
+  const lineMat = () => new T.LineBasicMaterial({color:0xffcf4a, transparent:true, depthTest:false, depthWrite:false, toneMapped:false});
+  function callout(text, anchor, offset, o={}){
+    const g = new T.Group(); const s = makeLabel(text, o); const p = anchor.clone().add(offset); s.position.copy(p);
+    const ln = new T.Line(new T.BufferGeometry().setFromPoints([anchor, p]), lineMat()); ln.renderOrder = 999;
+    ln.frustumCulled = false; const d = dotSprite(); d.position.copy(anchor); g.add(ln, d, s); g.userData.call = {p:p.clone(), s, ln}; return g;
+  }
+  function tag(text, at, o={}){ const g = new T.Group(); const s = makeLabel(text, o); s.position.copy(at); g.add(s); return g; }
+  function fade(g, k){ g.visible = k > 0.005; g.traverse(o => { if (o.material && !o.material.userData.shared){ o.material.transparent = true; o.material.opacity = k; } }); }
+
+  /* ----------------------------------------------------- permanent bench */
+  (function(){
+    const bench = mesh(new T.PlaneGeometry(5000, 5000), M.bench, false); bench.rotation.x = -Math.PI / 2; bench.position.y = -2.02; scene.add(bench);
+    const mat = box(610, 2, 457, M.mat); mat.position.y = -1; mat.castShadow = false; scene.add(mat);
+    const minor = [], major = [];
+    for (let x = -300; x <= 300; x += 10) (x % 50 === 0 ? major : minor).push(x, .06, -226, x, .06, 226);
+    for (let z = -220; z <= 220; z += 10) (z % 50 === 0 ? major : minor).push(-302, .06, z, 302, .06, z);
+    const mk = (arr, col, op) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const l = new T.LineSegments(g, new T.LineBasicMaterial({color:col, transparent:true, opacity:op})); scene.add(l); };
+    mk(minor, 0x6fa98a, .45); mk(major, 0x9fd0b4, .75);
+  })();
+
+  const stage = new T.Group(); scene.add(stage);
+
+  /* ------------------------------------------------- the #3297 driver board
+     From Adafruit's Eagle board (Adafruit-DRV8833-Motor-Driver-Breakout-PCB @ dda79a8).
+     Local frame: x = Eagle x - 6.604, z = 11.43 - Eagle y, underside y = 0, top y = 1.6.
+     The 1x8 pin row is at local x -6.35, the outputs at +6.35, the screw terminal at -z. */
+  const BD = {x0:-2.286, x1:15.494, y0:-1.27, y1:24.13, T:1.6, cx:6.604, cy:11.43};
+  const EL = (xe, ye, y=0) => V(xe - BD.cx, y, BD.cy - ye);
+  const PADS = {VM:[0.254,20.32], GND:[0.254,17.78], FLT:[0.254,15.24], BIN1:[0.254,12.70], BIN2:[0.254,10.16], SLP:[0.254,7.62], AIN2:[0.254,5.08], AIN1:[0.254,2.54],
+    AOUT1:[12.954,5.08], AOUT2:[12.954,7.62], BOUT2:[12.954,10.16], BOUT1:[12.954,12.70], AS:[12.954,15.24], BS:[12.954,17.78]};
+  const MOUNT = [[12.954,1.27],[12.954,21.59]];
+  const TBP = {'+':[5.312,20.32], '-':[8.812,20.32]};
+  const padTop = n => EL(PADS[n][0], PADS[n][1], BD.T);
+  const padBot = n => EL(PADS[n][0], PADS[n][1], 0);
+  const SILK_TOP = [['VM',1.27,22.606,1.016,180],['GND',-1.143,16.51,1.016,90],['SLP',-0.889,6.35,1.016,90],['FLT',2.413,13.97,1.016,90],['BIN1',-0.889,11.303,1.016,90],
+    ['BIN2',2.413,8.636,1.016,90],['AIN2',2.667,3.81,1.016,90],['AIN1',-1.016,1.27,1.016,90],['VMotor',9.779,23.749,1.016,180],['BOUT',15.24,9.398,1.27,90],['AOUT',15.367,3.937,1.27,90],
+    ['1',11.811,13.335,1.016,90],['2',11.811,10.795,1.016,90],['2',11.811,8.255,1.016,90],['1',11.811,5.715,1.016,90],['AS',15.113,14.478,1.016,90],['BS',15.113,17.018,1.016,90],
+    ['DRV8833',2.667,12.065,1.27,0],['A',8.636,0,1.016,0],['B',8.636,2.413,1.016,0]];
+  const PCB_HEX = '#1b2a45', TIN_HEX = '#cfd3d6', SILK_HEX = '#f1f1ec';
+  const SPX = 40;
+  function silkText(ctx, X, Y, s, x, y, size, rot, extra=0){
+    const f = size * SPX * 1.05; ctx.font = '700 ' + f + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const len = ctx.measureText(s).width / SPX;
+    let cx, cy, ang;
+    if (rot === 90){ cx = x - size / 2; cy = y + len / 2; ang = -Math.PI / 2; }
+    else if (rot === 180){ cx = x - len / 2; cy = y - size / 2; ang = Math.PI; }
+    else { cx = x + len / 2; cy = y + size / 2; ang = 0; }
+    ctx.save(); ctx.translate(X(cx), Y(cy)); ctx.rotate(ang + extra); ctx.fillText(s, 0, 0); ctx.restore();
+  }
+  function drvTex(bottom){
+    const W = Math.round((BD.x1 - BD.x0) * SPX), H = Math.round((BD.y1 - BD.y0) * SPX);
+    return canvasTex(W, H, (ctx, w, h) => {
+      const X = x => (x - BD.x0) * SPX, Y = bottom ? (y => (y - BD.y0) * SPX) : (y => (BD.y1 - y) * SPX);
+      ctx.fillStyle = PCB_HEX; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(120,150,200,0.16)'; ctx.lineWidth = 0.35 * SPX;
+      [[[0.254,2.54],[4.2,2.54],[5.2,6.6]], [[12.954,5.08],[10.6,5.08],[9.6,7.4]], [[12.954,12.70],[10.6,12.7],[9.6,10.6]], [[0.254,20.32],[2.4,20.32],[4.0,17.0]]].forEach(path => {
+        ctx.beginPath(); path.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke(); });
+      Object.values(PADS).forEach(([x, y]) => { ctx.fillStyle = TIN_HEX; circ(ctx, X(x), Y(y), 0.89 * SPX); ctx.fillStyle = '#0c0d0e'; circ(ctx, X(x), Y(y), 0.5 * SPX); });
+      if (bottom) Object.values(TBP).forEach(([x, y]) => { ctx.fillStyle = TIN_HEX; circ(ctx, X(x), Y(y), 1.0 * SPX); ctx.fillStyle = '#0c0d0e'; circ(ctx, X(x), Y(y), 0.6 * SPX); });
+      MOUNT.forEach(([x, y]) => { ctx.fillStyle = TIN_HEX; circ(ctx, X(x), Y(y), 2.1 * SPX); ctx.save(); ctx.globalCompositeOperation = 'destination-out'; circ(ctx, X(x), Y(y), 1.25 * SPX); ctx.restore(); });
+      ctx.fillStyle = TIN_HEX; [[11.557,16.51],[0,0]].forEach(([x, y]) => circ(ctx, X(x), Y(y), 0.5 * SPX));
+      ctx.fillStyle = SILK_HEX;
+      if (!bottom){
+        SILK_TOP.forEach(([s, x, y, size, rot]) => silkText(ctx, X, Y, s, x, y, size, rot));
+        ctx.font = '700 ' + (1.6 * SPX) + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('+', X(2.413), Y(19.05)); ctx.fillText('−', X(11.43), Y(19.05));
+      } else {
+        silkText(ctx, X, Y, 'PWRIN/VMOTOR 2.8-10V', 1.9, 3.2, 1.0, 90, Math.PI);
+        silkText(ctx, X, Y, 'AOUT/BOUT 1.2A each', 11.0, 3.2, 1.0, 90, Math.PI);
+        silkText(ctx, X, Y, 'adafruit', 3.2, 21.6, 1.3, 0, Math.PI);
+      }
+    });
+  }
+  function rrShape(x0, y0, x1, y1, r){
+    const s = new T.Shape();
+    s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(x1, y1 - r); s.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false);
+    s.lineTo(x0 + r, y1); s.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(x0, y0 + r); s.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false);
+    return s;
+  }
+  function smd(G, w, h, d, at, mat, ends){
+    const b = box(w, h, d, mat); b.position.copy(at).add(V(0, h / 2, 0)); G.add(b);
+    if (ends){ const along = w >= d ? 'x' : 'z'; const L = Math.max(w, d);
+      [-1, 1].forEach(s => { const e = box(along === 'x' ? 0.45 : w + 0.02, h + 0.02, along === 'z' ? 0.45 : d + 0.02, M.tin); e.position.copy(b.position); e.position[along] += s * (L / 2 - 0.22); G.add(e); }); }
+    return b;
+  }
+  function makeDrv(o={}){
+    const G = new T.Group();
+    const sh = rrShape(BD.x0 - BD.cx, BD.y0 - BD.cy, BD.x1 - BD.cx, BD.y1 - BD.cy, 2.54);
+    MOUNT.forEach(([x, y]) => { const p = new T.Path(); p.absarc(x - BD.cx, y - BD.cy, 1.25, 0, Math.PI * 2, true); sh.holes.push(p); });
+    const pcb = mesh(new T.ExtrudeGeometry(sh, {depth:BD.T, bevelEnabled:false, curveSegments:20}), M.pcbEdge); pcb.rotation.x = -Math.PI / 2; G.add(pcb);
+    const top = new T.Mesh(new T.PlaneGeometry(BD.x1 - BD.x0, BD.y1 - BD.y0), own(new T.MeshStandardMaterial({map:drvTex(false), roughness:.45, metalness:.05, transparent:true, alphaTest:0.5})));
+    top.rotation.x = -Math.PI / 2; top.position.y = BD.T + 0.01; top.receiveShadow = true; G.add(top);
+    const bot = new T.Mesh(new T.PlaneGeometry(BD.x1 - BD.x0, BD.y1 - BD.y0), own(new T.MeshStandardMaterial({map:drvTex(true), roughness:.45, metalness:.05, transparent:true, alphaTest:0.5})));
+    bot.rotation.x = Math.PI / 2; bot.position.y = -0.01; G.add(bot);
+    /* chip and passives, nominal package sizes at the board-file positions */
+    const u1 = EL(6.858, 9.144, BD.T);
+    smd(G, 4.4, 1.2, 5.0, u1, M.ic);
+    [-1, 1].forEach(s => { for (let i = 0; i < 8; i++){ const l = box(0.9, 0.25, 0.3, M.tin); l.position.copy(u1).add(V(s * 2.65, 0.13, (i - 3.5) * 0.65)); G.add(l); } });
+    smd(G, 3.2, 0.55, 1.6, EL(6.096, 2.921, BD.T), M.ic, true); smd(G, 3.2, 0.55, 1.6, EL(6.096, 0.508, BD.T), M.ic, true);
+    smd(G, 1.25, 1.1, 2.0, EL(2.413, 21.971, BD.T), M.smd, true); smd(G, 2.0, 1.1, 1.25, EL(4.445, 5.207, BD.T), M.smd, true);
+    smd(G, 1.25, 0.85, 2.0, EL(4.064, 14.986, BD.T), M.smd, true); smd(G, 1.25, 1.1, 2.0, EL(5.969, 14.986, BD.T), M.smd, true);
+    const q1 = EL(9.144, 15.113, BD.T); smd(G, 2.9, 1.0, 1.3, q1, M.ic);
+    [[-0.95, 0.9], [0.95, 0.9], [0, -0.9]].forEach(([dx, dz]) => { const l = box(0.4, 0.2, 0.6, M.tin); l.position.copy(q1).add(V(dx, 0.1, dz)); G.add(l); });
+    /* 3.5 mm screw terminal, wire entries on the -z face */
+    const tbc = EL(7.012, 20.42, BD.T);
+    const tb = box(7.0, 8.5, 7.0, M.tbGreen); tb.position.copy(tbc).add(V(0, 4.25, 0)); G.add(tb);
+    const screws = {};
+    Object.entries(TBP).forEach(([k, [x, y]]) => {
+      const e = EL(x, y, 0);
+      const mouth = new T.Mesh(new T.PlaneGeometry(2.6, 2.6), M.hole); mouth.rotation.y = Math.PI; mouth.position.set(e.x, BD.T + 2.8, tbc.z - 3.51); G.add(mouth);
+      const well = new T.Mesh(new T.CircleGeometry(1.45, 20), M.hole); well.rotation.x = -Math.PI / 2; well.position.set(e.x, BD.T + 8.51, e.z - 0.6); G.add(well);
+      const sc = new T.Group(); sc.position.set(e.x, BD.T + 7.9, e.z - 0.6); G.add(sc);
+      const head = cylY(1.2, 0.5, M.steel, 20); sc.add(head);
+      const slot = box(2.3, 0.3, 0.4, M.hole); slot.position.y = 0.2; sc.add(slot);
+      screws[k] = sc;
+      const pin = cylY(0.5, 1.6, M.tin, 12); pin.position.set(e.x, -0.8, e.z); G.add(pin);
+      const f = makeFillet(1.0); f.rotation.x = Math.PI; f.position.set(e.x, 0, e.z); G.add(f);
+    });
+    G.userData.screws = screws;
+    G.userData.tbMouth = k => V(EL(TBP[k][0], 0, 0).x, BD.T + 2.8, tbc.z - 3.5);
+    if (o.stand){
+      [-1, 1].forEach(s => { const b = box(13, 12, 2.6, M.foam); b.position.set(0, -6, s * 11.3); G.add(b); });
+    }
+    return G;
+  }
+  function makeFillet(scale=1){
+    const p = [[1.0,0],[0.86,0.12],[0.62,0.45],[0.45,0.88],[0.37,1.2]].map(([r, y]) => new T.Vector2(r * scale, y * scale));
+    return mesh(new T.LatheGeometry(p, 20), M.tin);
+  }
+  /* a soldered through-hole joint: small fillet on top, cone and flush-cut stub underneath */
+  function joint(G, at, under=true, s=0.85){
+    const g = new T.Group(); G.add(g);
+    const ft = makeFillet(0.55 * s); ft.position.copy(at).setY(BD.T); g.add(ft);
+    if (under){ const fb = makeFillet(s); fb.rotation.x = Math.PI; fb.position.copy(at).setY(0); g.add(fb);
+      const st = cylY(0.32, 0.5, M.tin, 10); st.position.copy(at).setY(-1.15); g.add(st); }
+    return g;
+  }
+  /* bare tinned end into a hole, from just above the pad to the flush cut underneath */
+  function bareIn(G, at, r=0.32, dx=0, dz=0){
+    const b = cylY(r, 3.3, M.tin, 10); b.position.copy(at).add(V(dx, 0, dz)).setY(BD.T - 1.05); G.add(b); return b;
+  }
+
+  /* ------------------------------------------------- what goes on the board */
+  const TAILS = [{n:'IN1', pad:'AIN1', mat:'wYellow', z:16}, {n:'IN2', pad:'AIN2', mat:'wOrange', z:9}, {n:'SLP', pad:'SLP', mat:'wGreen', z:2}, {n:'FLT', pad:'FLT', mat:'wBlue', z:-5}, {n:'GND', pad:'GND', mat:'wBlack', z:-12}];
+  const RJ = 0.6;   /* jumper wire radius */
+  function maleEnd(G, E, dir){
+    const h = box(2.5, 2.5, 14, M.dupont); h.quaternion.setFromUnitVectors(ZF, dir); h.position.copy(E).addScaledVector(dir, 7); G.add(h);
+    const p = box(0.64, 0.64, 6, M.gold); p.quaternion.copy(h.quaternion); p.position.copy(E).addScaledVector(dir, 17); G.add(p);
+  }
+  /* tail from its pad off the -x edge, to a male end lying on the bench or standing in a breadboard hole */
+  function addTail(G, tl, o={}){
+    const g = new T.Group(); G.add(g);
+    const p = padTop(tl.pad), side = tl.n === 'GND' ? -0.38 : 0;
+    const start = p.clone().add(V(-0.35, 1.2, side));
+    const board = [start, p.clone().add(V(-2.2, 0.62, side)), V(-9.4, 2.2, p.z + side)];
+    let pts;
+    if (o.hole){
+      const H = o.hole, top = H.clone().add(V(0, 12, 0));
+      const hv = box(2.5, 12, 2.5, M.dupont); hv.position.copy(H).add(V(0, 6, 0)); g.add(hv);
+      const mid = board[2].clone().lerp(top, 0.5).add(V(0, 16, 0));
+      pts = board.concat([V(-16, 6, p.z), mid, top.clone().add(V(0, 9, 0)), top]);
+    } else {
+      const E = V(-46, -10.7, tl.z), dir = V(-1, 0, 0);
+      maleEnd(g, E, dir);
+      pts = board.concat([V(-15, -2, lerp(p.z, tl.z, 0.4)), V(-26, -10.5, lerp(p.z, tl.z, 0.85)), E.clone().add(V(4, 0, 0)), E]);
+    }
+    g.add(tube(pts, RJ, M[tl.mat], 70, 8));
+    g.add(bareIn(G, p, 0.3, -0.12, side));
+    return g;
+  }
+  function addLink(G, a, b, mat, x, h){
+    const pa = padTop(a), pb = padTop(b);
+    const pts = [pa.clone().add(V(0.3, 1.1, 0)), V(x, h, pa.z - 0.9), V(x, h + 0.1, (pa.z + pb.z) / 2), V(x, h, pb.z + 0.9), pb.clone().add(V(0.2, 1.1, 0))];
+    const g = new T.Group(); G.add(g);
+    g.add(tube(pts, 0.55, M[mat], 50, 8));
+    g.add(bareIn(G, pb, 0.3, 0.1, 0));
+    return g;
+  }
+  function addLogic(G, o={}){
+    const R = {tails:{}, links:{}, joints:[]};
+    TAILS.forEach(tl => { if (tl.n === 'GND' && !o.gnd) return; R.tails[tl.n] = addTail(G, tl, {hole: o.holes && o.holes[tl.n]}); });
+    R.links.IN1 = addLink(G, 'AIN1', 'BIN1', 'wYellow', -2.6, BD.T + 2.2);
+    R.links.IN2 = addLink(G, 'AIN2', 'BIN2', 'wOrange', -4.9, BD.T + 0.75);
+    ['AIN1','BIN1','AIN2','BIN2','SLP','FLT'].forEach(n => R.joints.push(joint(G, padTop(n))));
+    return R;
+  }
+
+  /* protection block: 100 uF can (6.3 x 11), SMBJ8.5A across its spread legs, 104 below.
+     + leg in VM (z -8.89), - leg in GND (z -6.35); the stripe faces the - leg */
+  const BLK = {x:-6.35, c:-7.62, capY:5.9};
+  function legPts(s, k=1){
+    const c = BLK.c, sp = lerp(1.25, 2.55, k);
+    return [V(BLK.x, BLK.capY + 0.05, c + s * 1.25), V(BLK.x, BLK.capY - 0.6, c + s * sp), V(BLK.x, 3.5, c + s * sp), V(BLK.x, 2.9, c + s * 1.27), V(BLK.x, 1.9, c + s * 1.27), V(BLK.x, -0.55, c + s * 1.27)];
+  }
+  function capTex(){
+    return canvasTex(512, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#20242b'; ctx.fillRect(0, 0, w, h);
+      const stripe = (x0, x1) => { ctx.fillStyle = '#9aa1a8'; ctx.fillRect(x0, 0, x1 - x0, h); ctx.fillStyle = '#20242b'; ctx.font = '700 46px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; for (let y = 34; y < h; y += 52) ctx.fillText('−', (x0 + x1) / 2, y); };
+      stripe(0, 46); stripe(w - 46, w);
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 2); ctx.fillStyle = '#dfe3e6'; ctx.font = '600 34px ' + SANS; ctx.textAlign = 'center'; ctx.fillText('100µF 25V', 0, -40); ctx.fillText('105°C', 0, 10); ctx.restore();
+    });
+  }
+  /* diode: length along z, band at the + end (-z, the VM leg) */
+  function makeTVS(){
+    const tvs = new T.Group();
+    tvs.add(box(3.6, 2.3, 4.3, M.tvs));
+    const band = box(3.64, 2.34, 0.7, M.band); band.position.set(0, 0, -1.5); tvs.add(band);
+    [-1, 1].forEach(s => { const t1 = box(2.2, 2.0, 0.22, M.tin); t1.position.set(0, -0.15, s * 2.26); tvs.add(t1); const t2 = box(2.2, 0.2, 1.3, M.tin); t2.position.set(0, -1.15, s * 1.6); tvs.add(t2); });
+    return tvs;
+  }
+  /* 104 ceramic, legs toward -x */
+  function makeCer(){
+    const cer = new T.Group();
+    const blob = mesh(new T.SphereGeometry(1, 20, 14), M.ceramic); blob.scale.set(0.8, 1.45, 1.75); blob.position.set(0.55, 0.6, 0); cer.add(blob);
+    [-1, 1].forEach(s => cer.add(tube([V(0.35, 0.1, s * 0.8), V(-0.5, -0.1, s * 1.15), V(-1.45, -0.05, s * 1.27)], 0.22, M.tin, 12, 6)));
+    return cer;
+  }
+  function makeBlock(o={}){
+    const g = new T.Group();
+    const cap = new T.Group(); cap.position.set(BLK.x, BLK.capY, BLK.c); g.add(cap);
+    const sleeve = new T.Mesh(new T.CylinderGeometry(3.15, 3.15, 11, 40, 1, true), own(new T.MeshStandardMaterial({map:capTex(), roughness:.45})));
+    sleeve.position.y = 5.5; sleeve.castShadow = true; cap.add(sleeve);
+    const topD = cylY(3.0, 0.4, M.capTop, 32); topD.position.y = 10.85; cap.add(topD);
+    [0, Math.PI / 2].forEach(a => { const k = box(4.2, 0.1, 0.25, M.steel); k.rotation.y = a; k.position.y = 11.08; cap.add(k); });
+    const botD = cylY(3.1, 0.6, M.rubber, 32); botD.position.y = 0.3; cap.add(botD);
+    const legs = [-1, 1].map(s => { const l = tube(legPts(s, o.k == null ? 1 : o.k), 0.3, M.tin, 40, 8); g.add(l); return l; });
+    g.userData.setSpread = k => legs.forEach((l, i) => setTube(l, legPts(i ? 1 : -1, k), 0.3, 40, 8));
+    const tvs = makeTVS(); tvs.position.set(BLK.x, 4.45, BLK.c); g.add(tvs);
+    const cer = makeCer(); cer.position.set(BLK.x + 1.75, 2.45, BLK.c); g.add(cer);
+    g.userData.cap = cap; g.userData.tvs = tvs; g.userData.cer = cer;
+    return g;
+  }
+  function addBlock(G){
+    const b = makeBlock(); G.add(b);
+    const gnd = addTail(G, TAILS[4], {});
+    const joints = [joint(G, padTop('VM'), true, 0.95), joint(G, padTop('GND'), true, 0.95)];
+    return {b, gnd, joints};
+  }
+
+  /* motor leads: red Y to the outer pins (AOUT1, BOUT1), black Y to the middle pins (AOUT2, BOUT2) */
+  const RM = 0.8;
+  const Y_RED = {pads:['AOUT1','BOUT1'], legs:[[V(6.35,2.6,6.35), V(7.6,3.8,6.3), V(11,4.4,5.6), V(16.5,4.3,4.9)], [V(6.35,2.6,-1.27), V(7.2,4.7,-1.1), V(11,5.4,2.2), V(16.5,4.4,4.3)]], sleeve:V(22,4.35,4.6), main:[V(27.5,4.35,4.6), V(40,4.1,5.0), V(54,-2,6), V(68,-10.7,6.5), V(86,-11.2,7)]};
+  const Y_BLK = {pads:['AOUT2','BOUT2'], legs:[[V(6.35,2.6,3.81), V(8,3.0,3.6), V(14,2.9,1.6), V(26.5,2.8,0.6)], [V(6.35,2.6,1.27), V(8,3.0,1.2), V(14,2.9,0.4), V(26.5,2.8,-0.1)]], sleeve:V(32,2.8,0.25), main:[V(37.5,2.8,0.25), V(48,2.6,-0.5), V(62,-6,-1), V(74,-11.2,-1.5), V(86,-11.2,-2)]};
+  function addY(G, Y, mat, o={}){
+    const g = new T.Group(); G.add(g);
+    Y.legs.forEach(l => g.add(tube(l, RM, mat, 40, 10)));
+    const sl = cylX(1.55, 11, M.shrink, 20); sl.position.copy(Y.sleeve); g.add(sl);
+    const main = o.main || Y.main;
+    g.add(tube(main, 0.62, o.mainMat || mat, 60, 10));
+    const e = main[main.length - 1], d = e.clone().sub(main[main.length - 2]).normalize();
+    const tip = cylX(0.42, 5, M.tin, 10); tip.position.copy(e).addScaledVector(d, 2.5); g.add(tip);
+    Y.pads.forEach(n => g.add(bareIn(G, padTop(n), 0.36)));
+    return g;
+  }
+  function addMotor(G, o={}){
+    const red = addY(G, Y_RED, M.wRed, {main:o.redMain, mainMat:M.wWhite}), blk = addY(G, Y_BLK, M.wBlack, {main:o.blkMain, mainMat:M.wBlue});
+    const joints = ['AOUT1','BOUT1','AOUT2','BOUT2'].map(n => joint(G, padTop(n)));
+    return {red, blk, joints};
+  }
+
+  /* power leads into the screw terminal; length is from the terminal mouth */
+  const RP = 1.05;
+  function powerPts(G, k, len, o={}){
+    const m = G.userData.tbMouth(k), xo = k === '+' ? -3.2 : 3.6;
+    if (o.to) return [m.clone().add(V(0, 0, -0.4)), m.clone().add(V(0, 0, -6)), m.clone().add(V(xo * 0.4, -1, -14)), o.via, o.to];
+    const zEnd = m.z - 36 - Math.max(10, len - 36);
+    return [m.clone().add(V(0, 0, -0.4)), m.clone().add(V(0, 0, -6)), m.clone().add(V(xo * 0.4, -1.5, -14)), V(m.x + xo, -10.2, m.z - 30), V(m.x + xo, -10.9, m.z - 36), V(m.x + xo, -10.9, zEnd)];
+  }
+  function addPower(G, lens, o={}){
+    const R = {};
+    [['+', M.wRed, lens[0], 'red'], ['-', M.wBlack, lens[1], 'black']].forEach(([k, mat, len, name]) => {
+      const g = new T.Group(); G.add(g);
+      const pts = powerPts(G, k, len, o[name] || {});
+      g.add(tube(pts, RP, mat, 80, 10));
+      const m = G.userData.tbMouth(k);
+      const inside = cylY(0.5, 6, M.copper, 10); inside.rotation.x = Math.PI / 2; inside.position.copy(m).add(V(0, 0, 2.6)); g.add(inside);
+      const e = pts[pts.length - 1], d = e.clone().sub(pts[pts.length - 2]).normalize();
+      const far = cylY(0.52, 11, M.copper, 10); far.quaternion.setFromUnitVectors(UP, d); far.position.copy(e).addScaledVector(d, 5.5); g.add(far);
+      R[name] = g; R[name + 'End'] = e.clone().addScaledVector(d, 9);
+    });
+    return R;
+  }
+  function boardFull(o={}){
+    const G = makeDrv({stand:o.stand !== false});
+    const R = {G};
+    R.logic = addLogic(G, {holes:o.holes});
+    R.block = addBlock(G);
+    if (o.flat){ const cap = R.block.b.userData.cap; cap.rotation.x = Math.PI / 2; cap.position.set(BLK.x + 0.6, 9.6, BLK.c + 3.0); }
+    if (o.holes && o.holes.GND){ R.block.gnd.parent.remove(R.block.gnd); R.block.gnd = addTail(G, TAILS[4], {hole:o.holes.GND}); }
+    R.motor = addMotor(G, o);
+    R.power = addPower(G, o.lens || [90, 150], o.powerTo || {});
+    return R;
+  }
+  /* the board turned over, to show the joints underneath */
+  function underCopy(at, which){
+    const G = makeDrv(); G.rotation.z = Math.PI; G.position.copy(at);
+    const set = {logic:['AIN1','BIN1','AIN2','BIN2','SLP','FLT'], block:['VM','GND'], motor:['AOUT1','BOUT1','AOUT2','BOUT2']};
+    which.forEach(w => set[w].forEach(n => joint(G, padTop(n), true, n === 'VM' || n === 'GND' ? 0.95 : 0.85)));
+    return G;
+  }
+  const worldOf = (G, p) => G.localToWorld(p.clone());
+
+  /* ------------------------------------------------------------ other bench parts */
+  function makeIron(){
+    const g = new T.Group();
+    const tipMat = own(M.tin.clone());
+    const tip = mesh(new T.CylinderGeometry(1.35, 0.45, 9, 20), tipMat); tip.position.y = 4.5; tip.scale.x = 0.7; g.add(tip);
+    const shaft = mesh(new T.CylinderGeometry(1.9, 1.9, 34, 20), M.chrome); shaft.position.y = 26; g.add(shaft);
+    const collar = mesh(new T.CylinderGeometry(3.6, 3.0, 7, 24), M.steel); collar.position.y = 46.5; g.add(collar);
+    const handle = mesh(new T.CylinderGeometry(6.2, 5.4, 95, 28), M.handle); handle.position.y = 97.5; g.add(handle);
+    for (let i = 0; i < 6; i++){ const r = mesh(new T.TorusGeometry(5.9, 0.7, 8, 28), M.rubber); r.rotation.x = Math.PI / 2; r.position.y = 57 + i * 5; g.add(r); }
+    const cap = mesh(new T.CylinderGeometry(4, 5.4, 10, 20), M.rubber); cap.position.y = 150; g.add(cap);
+    g.userData.tipMat = tipMat; return g;
+  }
+  function setTipLook(iron, k){ const m = iron.userData.tipMat; m.color.set('#262321').lerp(TIN, k); m.roughness = lerp(.9, .16, k); m.metalness = lerp(.3, 1, k); }
+  function makeWool(){
+    const g = new T.Group();
+    const cup = cylY(16, 14, M.steel, 32); cup.position.y = 7; g.add(cup);
+    const wool = mesh(new T.TorusKnotGeometry(8, 3.2, 120, 10, 7, 11), M.brass); wool.scale.set(1, 0.55, 1); wool.rotation.x = Math.PI / 2; wool.position.y = 15; g.add(wool);
+    return g;
+  }
+  function tapeFlag(text, w=18){
+    const g = new T.Group();
+    const tex = canvasTex(480, 220, (ctx, ww, h) => { ctx.fillStyle = '#e7dcc0'; ctx.fillRect(0, 0, ww, h); ctx.fillStyle = '#26282a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 120px ' + SANS; ctx.fillText(text, ww / 2, h / 2 + 6); });
+    const p = new T.Mesh(new T.PlaneGeometry(w, w * 0.458), own(new T.MeshStandardMaterial({map:tex, roughness:.85, side:T.DoubleSide})));
+    p.castShadow = true; g.add(p); return g;
+  }
+
+  /* ESP32-S3-DevKitC-1 v1.1 (from Lesson 4). Long axis along X, USB sockets at +X.
+     J1 (3V3 ... G) at local z = +11.43, J3 at -11.43. */
+  const PIN = 2.54;
+  const DK = {L:63, W:25.4, T:1.6, rz:11.43, px0:-25.17,
+    J1:['3V3','3V3','RST','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V','G'],
+    J3:['G','TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','G','G']};
+  const dkPinX = k => DK.px0 + (k - 1) * PIN;
+  function makeDevKit(){
+    const g = new T.Group(); const Lh = DK.L / 2, Wh = DK.W / 2, Th = DK.T / 2;
+    g.add(box(DK.L, DK.T, DK.W, M.pcbBlack));
+    const silk = canvasTex(1260, 508, (ctx, w, h) => {
+      const X = x => (x + Lh) * 20, Z = z => (z + Wh) * 20;
+      ctx.fillStyle = '#141618'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#c9a64a';
+      for (let k = 1; k <= 22; k++) [DK.rz, -DK.rz].forEach(z => { ctx.beginPath(); ctx.arc(X(dkPinX(k)), Z(z), 17, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#eef0ec'; ctx.font = '600 21px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let k = 1; k <= 22; k++){ ctx.fillText(DK.J1[k - 1], X(dkPinX(k)), Z(DK.rz - 1.75)); ctx.fillText(DK.J3[k - 1], X(dkPinX(k)), Z(-DK.rz + 1.75)); }
+      ctx.font = '600 23px ' + SANS; ctx.fillText('ESP32-S3-DevKitC-1 v1.1', X(4.5), Z(1.6));
+      ctx.font = '600 19px ' + SANS; ctx.fillText('USB', X(22.6), Z(-6)); ctx.fillText('UART', X(22.6), Z(6));
+    });
+    const sp = new T.Mesh(new T.PlaneGeometry(DK.L, DK.W), own(new T.MeshStandardMaterial({map:silk, roughness:.5, metalness:.05})));
+    sp.rotation.x = -Math.PI / 2; sp.position.y = Th + 0.01; sp.receiveShadow = true; g.add(sp);
+    const mb = box(25.5, 0.8, 18, M.modBase); mb.position.set(-21.25, Th + 0.4, 0); g.add(mb);
+    const sh = box(18.4, 2.3, 16.8, M.shield); sh.position.set(-17.7, Th + 1.95, 0); g.add(sh);
+    const ports = {};
+    [['USB', -6], ['UART', 6]].forEach(([name, z]) => { const p = box(5.5, 2.6, 7.5, M.usb); p.position.set(29.95, Th + 1.3, z); g.add(p); ports[name] = V(32.7, Th + 1.6, z); });
+    [-3.6, 3.6].forEach(z => { const b = box(3.6, 1.5, 4.2, M.btnBody); b.position.set(19, Th + 0.75, z); g.add(b); });
+    [DK.rz, -DK.rz].forEach(z => {
+      const bar = box(22 * PIN, 2.5, 2.5, M.plasticBlack); bar.position.set(DK.px0 + 10.5 * PIN, -Th - 1.25, z); g.add(bar);
+      for (let k = 1; k <= 22; k++){ const pin = box(0.64, 11.6, 0.64, M.gold); pin.position.set(dkPinX(k), -4.0, z); g.add(pin); }
+    });
+    g.userData.ports = ports;
+    return g;
+  }
+  const BBC = {a:5.5,b:4.5,c:3.5,d:2.5,e:1.5,f:-1.5,g:-2.5,h:-3.5,i:-4.5,j:-5.5};
+  function makeBreadboard(){
+    const g = new T.Group(); const L = 165, D = 55, Hb = 8.5;
+    const body = box(L, Hb, D, M.bboard); body.position.y = Hb / 2; g.add(body);
+    const groove = box(L - 6, 0.4, 2.4, M.groove); groove.position.y = Hb - 0.1; g.add(groove);
+    const pts = [];
+    for (let r = 1; r <= 63; r++) Object.values(BBC).forEach(c => pts.push([(r - 32) * PIN, c * PIN]));
+    [7.6, 8.6, -7.6, -8.6].forEach(c => { for (let r = 2; r <= 62; r++) if (r % 6 !== 1) pts.push([(r - 32) * PIN, c * PIN]); });
+    const inst = new T.InstancedMesh(new T.PlaneGeometry(1.0, 1.0), M.bbHole, pts.length);
+    const m4 = new T.Matrix4(), q = new T.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2), s1 = V(1, 1, 1);
+    pts.forEach(([x, z], i) => { m4.compose(V(x, Hb + 0.02, z), q, s1); inst.setMatrixAt(i, m4); });
+    g.add(inst);
+    const tex = canvasTex(1650, 550, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const X = x => (x + L / 2) * 10, Z = z => (z + D / 2) * 10;
+      [[-9.3, '#c62f2a'], [-6.9, '#2b5fb8'], [6.9, '#2b5fb8'], [9.3, '#c62f2a']].forEach(([c, col]) => { ctx.fillStyle = col; ctx.fillRect(X(-78), Z(c * PIN) - 3, X(78) - X(-78), 6); });
+      ctx.fillStyle = '#5a5e62'; ctx.font = '700 24px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      Object.entries(BBC).forEach(([n, c]) => { ctx.fillText(n, X(-80.9), Z(c * PIN)); ctx.fillText(n, X(80.9), Z(c * PIN)); });
+    });
+    const top = new T.Mesh(new T.PlaneGeometry(L, D), own(new T.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false})));
+    top.rotation.x = -Math.PI / 2; top.position.y = Hb + 0.03; g.add(top);
+    return g;
+  }
+  /* 25 mm encoder gearmotor along +X (from Lesson 4): encoder at -X, output shaft at +X */
+  function makeMotor(){
+    const g = new T.Group();
+    const can = cylX(12.2, 31, M.can, 36); can.position.x = -15.5; g.add(can);
+    const gb = cylX(12.5, 20, M.gearbox, 36); gb.position.x = 11; g.add(gb);
+    const face = cylX(12.6, 1.2, M.steel, 36); face.position.x = 21.6; g.add(face);
+    const boss = cylX(3.6, 2, M.steel, 24); boss.position.x = 23.2; g.add(boss);
+    const shaft = new T.Group(); shaft.position.x = 24.2; g.add(shaft);
+    const sh = cylX(2, 10, M.chrome, 20); sh.position.x = 5; shaft.add(sh);
+    const flat = box(7.5, 0.3, 3.3, M.steel); flat.position.set(5.6, 1.75, 0); shaft.add(flat);
+    const wrap = cylX(2.4, 5, M.tape, 20); wrap.position.x = 6; shaft.add(wrap); const tab = box(5, 9, 0.35, M.tapeDS); tab.position.set(6, 6.5, 0); shaft.add(tab);
+    const cap = cylX(11.8, 2.5, M.plasticBlack, 36); cap.position.x = -32.25; g.add(cap);
+    const pcb = cylX(12.8, 1.3, M.encPcb, 40); pcb.position.x = -34.15; g.add(pcb);
+    const conn = box(3.6, 4.4, 13.6, M.conn); conn.position.set(-36.6, 9, 0); g.add(conn);
+    g.userData.shaft = shaft;
+    g.userData.pin = i => V(-38.6, 9, (i - 2.5) * 2.0);
+    return g;
+  }
+  function spinArrow(r){
+    const outer = new T.Group(); const inner = new T.Group(); outer.add(inner); outer.rotation.y = Math.PI / 2;
+    const mat = own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false}));
+    const arcLen = Math.PI * 1.4;
+    inner.add(new T.Mesh(new T.TorusGeometry(r, 0.7, 8, 48, arcLen), mat));
+    const head = new T.Mesh(new T.ConeGeometry(2.1, 5.5, 14), mat); head.position.set(r * Math.cos(arcLen), r * Math.sin(arcLen), 0); head.rotation.z = arcLen; inner.add(head);
+    outer.userData.setDir = s => { inner.scale.x = s; };
+    return outer;
+  }
+  function drawSupplyFace(ctx, w, h, st){
+    ctx.fillStyle = '#2a2d30'; ctx.fillRect(0, 0, w, h);
+    const win = (x, y, ww, hh) => { ctx.fillStyle = '#0b0c0d'; rr(ctx, x, y, ww, hh, 8); ctx.fill(); };
+    win(26, 26, 266, 118); win(308, 26, 266, 118);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    ctx.font = '600 62px ' + MONO; ctx.fillStyle = '#ffb02e'; ctx.fillText(st.v, 250, 84);
+    ctx.fillStyle = '#58f08a'; ctx.fillText(st.a, 532, 84);
+    ctx.font = '600 30px ' + SANS; ctx.fillStyle = '#ffb02e'; ctx.fillText('V', 280, 112); ctx.fillStyle = '#58f08a'; ctx.fillText('A', 562, 112);
+    const lamp = (x, label, on, col) => { ctx.fillStyle = on ? col : '#3b3f43'; ctx.beginPath(); ctx.arc(x, 182, 9, 0, Math.PI * 2); ctx.fill(); ctx.textAlign = 'left'; ctx.font = '600 22px ' + SANS; ctx.fillStyle = '#c9cdd0'; ctx.fillText(label, x + 16, 183); };
+    lamp(40, 'CV', st.cv, '#58f08a'); lamp(130, 'CC', st.cc, '#ff5a4a');
+    ctx.textAlign = 'center'; ctx.font = '600 20px ' + SANS; ctx.fillStyle = '#aeb3b7';
+    ctx.fillText('VOLTAGE', 90, 380); ctx.fillText('CURRENT', 230, 380); ctx.fillText('OUTPUT', 470, 270);
+    ctx.fillStyle = st.out ? '#58f08a' : '#3b3f43'; ctx.beginPath(); ctx.arc(520, 230, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#aeb3b7'; ctx.fillText('+', 430, 384); ctx.fillText('−', 510, 384);
+  }
+  function makeSupply(){
+    const g = new T.Group();
+    const body = box(150, 110, 220, M.supply); body.position.set(0, 55, 0); g.add(body);
+    const tex = canvasTex(600, 440, (ctx, w, h) => drawSupplyFace(ctx, w, h, {v:'06.00', a:'0.500', cv:false, cc:false, out:false}));
+    const face = screenPlane(150, 110, tex); face.position.set(0, 55, 110.15); g.add(face);
+    const knob = x => { const k = mesh(new T.CylinderGeometry(11, 12, 12, 32), M.rubber); k.rotation.x = Math.PI / 2; k.position.set(x, 35, 116); g.add(k); };
+    knob(-52.5); knob(-17.5);
+    const post = (x, mat) => { const p = mesh(new T.CylinderGeometry(4.5, 5, 10, 20), mat); p.rotation.x = Math.PI / 2; p.position.set(x, 27.5, 115); g.add(p); const n = mesh(new T.CylinderGeometry(2, 2, 6, 12), M.chrome); n.rotation.x = Math.PI / 2; n.position.set(x, 27.5, 122); g.add(n); };
+    post(32.5, M.plasticRed); post(52.5, M.plasticBlack);
+    const btn = box(16, 9, 5, M.rubber); btn.position.set(42.5, 52, 112); g.add(btn);
+    let last = '';
+    g.userData.set = st => { const key = JSON.stringify(st); if (key === last) return; last = key; const d = tex.userData; drawSupplyFace(d.ctx, d.canvas.width, d.canvas.height, st); tex.needsUpdate = true; };
+    g.userData.posts = {red:V(32.5, 27.5, 125), black:V(52.5, 27.5, 125)};
+    return g;
+  }
+  function makeClip(boot){
+    const g = new T.Group();
+    const j1 = box(4, 1.2, 14, M.chrome); j1.position.set(0, 1.1, -5); j1.rotation.x = 0.06; g.add(j1);
+    const j2 = box(4, 1.2, 14, M.chrome); j2.position.set(0, -1.1, -5); j2.rotation.x = -0.06; g.add(j2);
+    const hinge = mesh(new T.CylinderGeometry(1.4, 1.4, 5, 12), M.steel); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, 0, -12); g.add(hinge);
+    if (boot){ const b = box(6.5, 6, 13, boot); b.position.set(0, 0, -15); g.add(b); }
+    return g;
+  }
+
+  /* ------------------------------------------------- the boards as built (photos of 22 Dec) */
+  const C = (x, y, z) => V(x, z, -y);                 // CAD mm (X forward, Y left, Z up) -> three
+  renderer.toneMappingExposure = 0.6; sun.intensity = 1.0;
+  M.tbGreen.color.set('#17181a');                     // both screw terminals are black
+  Object.assign(M, {
+    note:std('#c9d63a', .85), tapeC:std('#d8b43c', .5, 0, {transparent:true, opacity:.62, depthWrite:false, side:T.DoubleSide}),
+    slvPink:std('#d9707a', .5, 0, {transparent:true, opacity:.85}), slvYel:std('#d9b52a', .55), slvOr:std('#d8641e', .55), tie:std('#f1efe6', .5),
+    meterBoot:std('#d99a1c', .7), face:std('#24272a', .6), key:std('#4a4f55', .35, .9), foamB:std('#59636b', .95), ghostG:std('#4fbf7a', .5, 0, {transparent:true, opacity:.35, depthWrite:false})
+  });
+  ['note','tapeC','slvPink','slvYel','slvOr','tie','meterBoot','face','key','foamB','ghostG'].forEach(k => { M[k].userData.shared = true; });
+  const readout = v => { const e = $('#hudRead'); e.hidden = !v; if (e.textContent !== (v || '')) e.textContent = v || ''; };
+  const MIX = (a, b, k) => a.map((p, i) => p.clone().lerp(b[i], k));
+  const BUILT = {
+    L:{tails:{AIN1:'wYellow', AIN2:'wYellow', SLP:'wWhite', FLT:'wBlack', GND:'wRed'}, sleeves:['slvOr', 'slvYel'], note:'LEFT'},
+    R:{tails:{AIN1:'wRed', AIN2:'wRed', SLP:'wWhite', FLT:'wBlack', GND:'wRed'}, sleeves:['slvPink', 'slvYel'], note:'RIGHT'}
+  };
+  const TAG = {AIN1:'IN1', AIN2:'IN2', SLP:'SLP', FLT:'FLT', GND:'GND'};
+  function paper(text, w, h, bg='#c9d63a'){
+    const tex = canvasTex(Math.round(w * 40), Math.round(h * 40), (ctx, ww, hh) => { ctx.fillStyle = bg; ctx.fillRect(0, 0, ww, hh); ctx.fillStyle = '#22261a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 ' + Math.round(hh * .62) + 'px ' + SANS; ctx.fillText(text, ww / 2, hh / 2 + 3); });
+    return new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshStandardMaterial({map:tex, roughness:.85, side:T.DoubleSide})));
+  }
+  function loopLink(G, a, b, dir, x, h){             // dir 1: on top, -1: underneath
+    const y0 = dir > 0 ? BD.T : 0, pa = padTop(a).setY(y0), pb = padTop(b).setY(y0), m = pa.clone().lerp(pb, .5);
+    G.add(tube([pa.clone().add(V(0, dir * .6, 0)), pa.clone().add(V(x * .5, dir * h * .8, -.3)), V(m.x + x, y0 + dir * h, m.z), pb.clone().add(V(x * .5, dir * h * .8, .3)), pb.clone().add(V(0, dir * .6, 0))], .72, M.wYellow, 48, 8));
+  }
+  const PV = V(-6.35, -4.7, -7.62);                   // board R: where the can's legs bend, under VM and GND
+  function canMesh(){
+    const cap = new T.Group();
+    const sleeve = new T.Mesh(new T.CylinderGeometry(3.15, 3.15, 11, 40, 1, true), own(new T.MeshStandardMaterial({map:capTex(), roughness:.45}))); sleeve.position.y = 5.5; sleeve.castShadow = true; cap.add(sleeve);
+    const top = cylY(3.0, .4, M.capTop, 32); top.position.y = 10.85; cap.add(top);
+    const bot = cylY(3.1, .6, M.rubber, 32); bot.position.y = .3; cap.add(bot);
+    return cap;
+  }
+  /* board group in the Lesson 7 local frame: -x = control pins (robot front), +x = motor wires, -z = screw terminal */
+  function built(side){
+    const G = makeDrv(), B = BUILT[side], R = {G, side};
+    const nt = paper(B.note, 12, 5.4); nt.rotation.set(Math.PI / 2, 0, Math.PI / 2); nt.position.set(.6, -.08, 1.5); G.add(nt);
+    ['AIN1','AIN2','BIN1','BIN2','SLP','FLT','VM','GND','AOUT1','AOUT2','BOUT1','BOUT2'].forEach(n => joint(G, padTop(n)));
+    loopLink(G, 'AIN1', 'BIN1', 1, 3.6, 2.6);
+    loopLink(G, 'AIN2', 'BIN2', side === 'L' ? -1 : 1, side === 'L' ? 3.6 : 2.0, side === 'L' ? 3.2 : 1.9);
+    const blob = p => { const s = mesh(new T.SphereGeometry(1.15, 14, 10), M.tin); s.scale.set(1, 1.25, .9); s.position.copy(p); G.add(s); };
+    if (side === 'L'){                                // upright on two blue wires, leaning to the terminal end
+      const zc = -9.6, y = 11.2, a = V(-6.35, y, zc - 3.1), b = V(-6.35, y, zc + 3.1);
+      G.add(tube([padTop('VM'), padTop('VM').add(V(0, 3, 0)), a.clone().add(V(0, -3, 0)), a], .75, M.wBlue, 30, 8), tube([padTop('GND'), padTop('GND').add(V(0, 3, 0)), b.clone().add(V(0, -3, 0)), b], .75, M.wBlue, 30, 8));
+      blob(a); blob(b);
+      const tv = makeTVS(); tv.position.set(-6.35, y + 1.5, zc); G.add(tv);
+      const ce = makeCer(); ce.position.set(-4.7, y - 1.4, zc); G.add(ce);
+      [[a, -1.25], [b, 1.25]].forEach(([p, dz]) => G.add(tube([p, p.clone().add(V(0, 2, 0)), V(-6.35, y + 4, zc + dz)], .3, M.tin, 14, 6)));
+      const cap = canMesh(); cap.position.set(-6.35, y + 4, zc); G.add(cap); R.can = cap; R.canTop = V(-6.35, y + 15, zc); R.gnd = b; R.vm = a;
+    } else {                                          // hangs under the board; setFold(1) lays it along the pin row
+      const tv = makeTVS(); tv.position.set(-6.35, -2.9, -7.62); G.add(tv);
+      const ce = makeCer(); ce.rotation.y = Math.PI; ce.position.set(-9.2, -2.6, -7.4); G.add(ce);
+      const a = V(-6.35, -1.6, -8.89), b = V(-6.35, -1.6, -6.35);
+      blob(a.clone().add(V(0, -1.2, -1.2))); blob(b.clone().add(V(0, -1.2, 1.2)));
+      const l1 = mesh(new T.BufferGeometry(), M.tin), l2 = mesh(new T.BufferGeometry(), M.tin); G.add(l1, l2);
+      const cap = canMesh(); G.add(cap); R.can = cap;
+      const D0 = V(0, -1, 0), D1 = V(.2, -.03, 1).normalize();
+      R.setFold = k => {
+        const ang = k * Math.PI / 2, d = V(D1.x * Math.sin(ang), -Math.cos(ang) + D1.y * Math.sin(ang), D1.z * Math.sin(ang)).normalize();
+        const off = V(lerp(0, 1.6, k), 0, 0), base = PV.clone().add(off).addScaledVector(d, lerp(2.6, 4.2, k));
+        cap.position.copy(base); cap.quaternion.setFromUnitVectors(UP, d);
+        const px = V(0, 0, 1).applyQuaternion(cap.quaternion).multiplyScalar(1.25);
+        [[l1, a, -1], [l2, b, 1]].forEach(([l, p, s]) => setTube(l, [p.clone(), p.clone().add(V(0, -1.6, s * 1.2)), PV.clone().add(off.clone().multiplyScalar(.5)).add(V(0, -.2, s * 1.4)), base.clone().addScaledVector(px, s)], .3, 24, 7));
+        R.canEnd = base.clone().addScaledVector(d, 11);
+      };
+      R.setFold(1); R.gnd = b; R.vm = a;
+    }
+    return R;
+  }
+  function flagOn(S, text, p, w=9){ const f = paper(text, w, 4.6, '#efe3bd'); f.position.copy(p); f.rotation.x = -Math.PI / 2; f.castShadow = true; S.add(f); return f; }
+  /* bench view: tails, motor legs and power leads lying round a board */
+  function benchWires(S, R, o={}){
+    const G = R.G, B = BUILT[R.side], L = [], g = new T.Group(); G.add(g);
+    const zs = {AIN1:19, AIN2:11, SLP:3, FLT:-5, GND:-14}, yb = o.yb == null ? -10.6 : o.yb;
+    Object.keys(zs).forEach(n => {
+      const st = n === 'GND' ? R.gnd.clone() : padTop(n).add(V(-.3, .8, 0)), E = V(-50, yb, zs[n]);
+      g.add(tube([st, st.clone().add(V(-4, 1, 0)), V(-18, (st.y + yb) / 2 + 2, lerp(st.z, zs[n], .5)), V(-34, yb + .6, zs[n]), E], .7, M[B.tails[n]], 50, 8)); maleEnd(g, E, V(-1, 0, 0)); L.push([n, V(-39, yb + 1.4, zs[n])]);
+    });
+    const J = [[V(6.35, 2.2, 6.35), V(6.35, 2.2, -1.27), 'wRed', B.sleeves[0], 6.2, 'wWhite'], [V(6.35, 2.2, 3.81), V(6.35, 2.2, 1.27), 'wBlack', B.sleeves[1], -2.6, 'wBlue']];
+    J.forEach(([a, b, m, sl, z, w]) => {
+      [a, b].forEach(p => g.add(tube([p, p.clone().add(V(3, 2.2, 0)), V(16, 3, z + (p === a ? .6 : -.6)), V(23, 2, z)], .8, M[m], 30, 8)));
+      const s = cylX(1.9, 15, M[sl], 20); s.position.set(29, 1.6, z); g.add(s);
+      g.add(tube([V(36, 1.4, z), V(48, yb + 3, z), V(62, yb, z + 1), V(84, yb, z + 3)], .62, M[w], 40, 8));
+    });
+    [['+', 'wRed', -3], ['-', 'wBlack', 3]].forEach(([k, m, dx]) => { const p = G.userData.tbMouth(k); g.add(tube([p.clone().add(V(0, 0, 2)), p.clone().add(V(0, 0, -7)), V(p.x + dx, yb + 1, p.z - 26), V(p.x + dx * 2, yb + .6, p.z - 46)], 1.5, M[m], 40, 10)); });
+    return {g, L};
+  }
+  function makeMeter(){
+    const g = new T.Group(), body = box(82, 30, 160, M.meterBoot); body.position.y = 15; g.add(body);
+    const face = box(70, 1, 146, M.face); face.position.y = 30.5; g.add(face);
+    const draw = v => (ctx, w, h) => { ctx.fillStyle = '#a9b3a3'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#1c1f1b'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = '600 92px ' + MONO; ctx.fillText(v, w / 2, h / 2 + 10); ctx.font = '600 24px ' + SANS; ctx.textAlign = 'left'; ctx.fillText('beep mode', 16, 24); };
+    const tex = canvasTex(400, 190, draw('OL')), scr = screenPlane(60, 28.5, tex); scr.rotation.x = -Math.PI / 2; scr.position.set(0, 31.1, -52); g.add(scr);
+    const dial = mesh(new T.CylinderGeometry(22, 23, 5, 36), M.rubber); dial.position.set(0, 33, 6); g.add(dial);
+    let last = 'OL'; g.userData.set = v => { if (v === last) return; last = v; const d = tex.userData; draw(v)(d.ctx, 400, 190); tex.needsUpdate = true; };
+    return g;
+  }
+  function makeProbe(mat){
+    const g = new T.Group(), tip = mesh(new T.CylinderGeometry(.8, .25, 16, 12), M.chrome); tip.position.y = 8; g.add(tip);
+    const gd = cylY(6, 2.5, mat, 20); gd.position.y = 17; g.add(gd); const h = mesh(new T.CylinderGeometry(4.6, 4.2, 72, 20), mat); h.position.y = 54; g.add(h); return g;
+  }
+  function hexKey(len=62){ const g = new T.Group(), a = cylY(1.15, len, M.key, 6); a.position.y = len / 2; g.add(a); const h = cylY(6, 50, M.plasticRed, 20); h.position.y = len + 22; g.add(h); return g; }
+
+  /* ------------------------------------------------------------- chassis, from the robot CAD */
+  const OAK = {front:'#c39563', rear:'#c39563', keel:'#c39563', carrier:'#b68757', shoe:'#b68757', housing:'#cba274', podseat:'#cba274', imuped:'#cba274', fuseshelf:'#e0a94f', plug:'#e07b2a', cap:'#c9cdd1', motor:'#a2a8ad', shaft:'#c4c8cc', motorenc:'#215a8e', casterbase:'#2c2e31', casterhousing:'#2c2e31', casterball:'#e6e3da'};
+  const CH = new T.Group(); CH.visible = false; scene.add(CH);
+  const parts = [], AX = 42;
+  const b64 = (s, Ty) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Ty(u.buffer); };
+  const MOT = {};                                     // per side: a group that slides, drops and rolls about the motor's axis
+  ['L', 'R'].forEach(s => {
+    const roll = new T.Group(), inner = new T.Group(), spin = new T.Group(); roll.position.y = AX; inner.position.y = -AX; roll.add(inner); CH.add(roll);
+    const sIn = new T.Group(); sIn.position.y = -AX; spin.position.y = AX; spin.add(sIn); inner.add(spin);
+    const g = s === 'L' ? 1 : -1;
+    const hd = box(4.8, 13.6, 6, M.conn); hd.position.copy(C(-14.6, 11 * g, AX)); inner.add(hd); const op = box(.3, 11, 3.6, M.hole); op.position.copy(C(-17.05, 11 * g, AX)); inner.add(op); for (let i = 0; i < 6; i++){ const q = box(1, .5, .5, M.gold); q.position.copy(C(-17.1, 11 * g, AX + (i - 2.5) * 2)); inner.add(q); }
+    const flag = box(1, 9, 5, M.tapeDS); flag.position.copy(C(0, 81 * g, AX + 6.5)); sIn.add(flag);
+    const plug = new T.Group(), pb = box(5.2, 12.4, 4.8, own(M.conn.clone())); pb.position.copy(C(-18.4, 11 * g, AX)); plug.add(pb); inner.add(plug);
+    MOT[s] = {roll, inner, sIn, spin, plug, flag, g};
+  });
+  const poseMotor = (s, dy=0, dz=0, roll=0) => { const m = MOT[s]; m.roll.position.set(0, AX + dz, -(m.g * dy)); m.roll.rotation.z = roll; };
+  for (const p of DATA.parts){
+    const q = b64(p.p, Int16Array), pos = new Float32Array(q.length);
+    for (let k = 0; k < q.length; k += 3){ pos[k] = q[k] / 100; pos[k + 1] = q[k + 2] / 100; pos[k + 2] = -q[k + 1] / 100; }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(new T.BufferAttribute(p.i32 ? b64(p.i, Uint32Array) : b64(p.i, Uint16Array), 1)); geo.computeVertexNormals();
+    const metal = /^(ins_|scr_)|cap$|motor$|shaft/.test(p.k), col = p.k.startsWith('ins_') ? '#c9a227' : p.k.startsWith('scr_') ? '#9aa1a8' : (OAK[p.k] || '#8a9096');
+    const mat = new T.MeshStandardMaterial({color:col, roughness:metal ? .34 : .68, metalness:metal ? .85 : .02, envMapIntensity:metal ? .9 : .32, side:T.DoubleSide, emissive:new T.Color('#ff9a1f'), emissiveIntensity:0});
+    mat.userData.shared = true;
+    const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true;
+    const g = new T.Group(); g.add(m);
+    if (/front|rear|carrier|housing|podseat|keel|imuped|fuseshelf|cap$|plug|motor$/.test(p.k)) g.add(new T.LineSegments(new T.EdgesGeometry(geo, 28), new T.LineBasicMaterial({color:0x2a2420, transparent:true, opacity:.3, depthWrite:false})));
+    const s = /(_L_|_L$|LEFT)/.test(p.n) ? 'L' : /(_R_|_R$|RIGHT)/.test(p.n) ? 'R' : '';
+    (/^motor/.test(p.k) ? MOT[s].inner : p.k === 'shaft' ? MOT[s].sIn : CH).add(g);
+    parts.push({k:p.k, n:p.n, s, g, mat, metal});
+  }
+  const BASE = new Set(['front','rear','carrier','podseat','casterbase','casterhousing','casterball','scr_j04','keel','shoe','imuped','scr_imu','ins_driver','ins_plate','motor','motorenc','shaft','scr_face']);
+  const sel = (k, s) => parts.filter(p => p.k === k && (!s || p.s === s));
+  function chassis(extra=[]){
+    CH.visible = true; const ex = new Set(extra);
+    parts.forEach(p => { p.g.visible = BASE.has(p.k) || ex.has(p.k + (p.s ? ':' + p.s : '')) || ex.has(p.k); p.g.position.set(0, 0, 0); p.mat.emissiveIntensity = 0; p.mat.transparent = false; p.mat.opacity = 1; p.mat.depthWrite = true; });
+    ['L', 'R'].forEach(s => { poseMotor(s); MOT[s].plug.visible = false; MOT[s].plug.position.set(0, 0, 0); MOT[s].flag.visible = false; MOT[s].spin.rotation.z = 0; });
+  }
+  const glow = (ps, k) => ps.forEach(p => { p.mat.emissiveIntensity = .55 * k; });
+  const see = (ps, op) => ps.forEach(p => { p.mat.transparent = true; p.mat.opacity = op; p.mat.depthWrite = false; });
+  const pulse = (t, a, b) => t < a || t > b ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+
+  /* a board at its place on the deck, with every wire drawn in CAD coordinates */
+  const CBL = ['wRed','wBlack','wYellow','wGreen','wBlue','wWhite'];    // pin order on the plug
+  function mounted(S, side, o={}){
+    const g = side === 'L' ? 1 : -1, R = built(side), W = new T.Group(); R.G.rotation.y = Math.PI; R.G.position.copy(C(47.4, 44.2 * g, 66)); W.add(R.G); S.add(W); R.W = W; R.G.updateMatrixWorld(true);
+    const Y = ye => side === 'L' ? 55.63 - ye : -32.77 - ye, B = BUILT[side], w = p => { W.updateMatrixWorld(true); return R.G.localToWorld(p.clone()); };
+    const red = side === 'L' ? [29, 47.6, 66.6] : [30, -41, 65.4], blk = side === 'L' ? [30, 43.9, 63.2] : [30, -43.8, 62.6];
+    [[5.08, red, 'wRed'], [12.70, red, 'wRed'], [7.62, blk, 'wBlack'], [10.16, blk, 'wBlack']].forEach(([ye, j, m]) => { const y = Y(ye), d = y > j[1] ? .5 : -.5;
+      W.add(tube([C(41.05, y, 68.6), C(39.6, y, 69.6), C(38.2, (3 * y + j[1]) / 4, 69.6), C(36.4, (y + j[1]) / 2, (69.2 + j[2]) / 2 + .3), C(j[0] + 5, j[1] + d, j[2])], .8, M[m], 40, 8)); });
+    [[red, B.sleeves[0]], [blk, B.sleeves[1]]].forEach(([j, m]) => { const s = cylX(1.75, 13, M[m], 20); s.position.copy(C(...j)); W.add(s); });
+    /* power leads: left board's come out toward the middle, right board's outward */
+    [['+', 'wRed', side === 'L' ? [[48.7, 25, 70.6], [50, 12, 73], [52, 0, 76]] : [[48.7, -64, 69.4], [44, -70, 73], [37.4, -66, 76], [36.4, -46, 77.4], [40, -24, 77], [48, -10, 77]]],
+     ['-', 'wBlack', side === 'L' ? [[45.2, 23, 70.6], [43, 10, 71.6], [50, -8, 71], [66, -14, 70], [76, -4, 70]] : [[45.2, -63, 69.2], [42.6, -66.6, 71.4], [39.8, -62, 74], [41, -42, 74], [54, -26, 73]]]].forEach(([k, m, ps]) => {
+      const pts = [w(R.G.userData.tbMouth(k).add(V(0, 0, 2)))].concat(ps.map(p => C(...p))); W.add(tube(pts, 1.5, M[m], 60, 10));
+      const e = pts[pts.length - 1], d = e.clone().sub(pts[pts.length - 2]).normalize(), c = cylY(.7, 6, M.copper, 10); c.quaternion.setFromUnitVectors(UP, d); c.position.copy(e).addScaledVector(d, 3); W.add(c); (R.pend = R.pend || {})[k] = e.clone().addScaledVector(d, 3); });
+    /* control tails: over the front corner and down to the bench, or into ESP32 holes */
+    const zt = {AIN1:0, AIN2:1, SLP:2, FLT:3, GND:4}; R.tail = {};
+    Object.keys(zt).forEach(n => { const i = zt[n], st = w(n === 'GND' ? R.gnd : padTop(n).add(V(0, .8, 0))), m = M[B.tails[n]], H = o.holes && o.holes[n]; let pts;
+      if (H){ const top = H.clone().add(V(0, 12, 0)); pts = [st, st.clone().add(V(5, 2, 0)), st.clone().lerp(top, .5).add(V(6 - i * 2, 14, 0)), top.clone().add(V(0, 12, 0)), top]; const hv = box(2.5, 12, 2.5, M.dupont); hv.position.copy(H).add(V(0, 6, 0)); W.add(hv); W.add(tube(pts, .7, m, 60, 8)); }
+      else { const e = C(84 + i * 6, g * (118 - i * 3), 1.6), d = V(.25, 0, -g).normalize(); pts = [st, st.clone().add(V(5, 1.4, 0)), C(66 + i * 3, g * (60 - i * 1.5), 63), C(74 + i * 4.5, g * (78 - i * 2), 40), C(80 + i * 5.4, g * (98 - i * 2.6), 6), e.clone().addScaledVector(d, -2), e]; W.add(tube(pts, .7, m, 70, 8)); maleEnd(W, e, d); }
+      R.tail[n] = pts; });
+    /* cable: plug -> deck gap -> joints; the four sensor wires lie on the rear deck */
+    const E = {wWhite:[C(17.5, g * 40, 61.8), C(21.5, g * 41.2, 61.5), C(red[0] - 5, red[1], red[2])], wBlue:[C(17.5, g * 40.8, 61), C(21.5, g * 42.2, 60.4), C(blk[0] - 5, blk[1], blk[2])]};
+    const sens = ['wRed','wBlack','wYellow','wGreen'];
+    const ends = {}; CBL.forEach((n, i) => { if (o.noSens && !E[n]) return; const o2 = (i - 2.5) * 2;
+      const seated = [C(-21, g * 11, AX + o2), C(-22.8, g * 11.3, 45.5 + o2 * .4), C(-21.6, g * 12, 50.4), C(-15.6, g * 13, 51.4), C(-14 + i * .5, g * 13.6, 56.5), C(-6, g * (15 + i * .4), 61), C(6, g * (19 + i * .5), 61.5)];
+      const up = [C(-o2, g * 1, 63), C(o2, g * 1.6, 67), C(1 + o2 * .6, g * 5, 71), C(5, g * 9, 71), C(9, g * 13, 68), C(12, g * (18 + i * .4), 65), C(13, g * (23 + i * .5), 63)];
+      let tail; if (E[n]) tail = [C(14.5, g * (34 + i * .4), 61.6)].concat(E[n]); else { const k = sens.indexOf(n);      // cut at 110 mm from the plug: up through the gap, then back over the rear deck
+        const back = [C(-27, g * (20 + k * .8), 59.4 + k * .3), C(-32 - k * .8, g * (28 + k), 57.6), C(-32 - k * 2.4, g * 44, 57), C(-31 - k * 4, g * (60 + k), 57)];
+        seated.splice(5, 2, C(-17.5 - k * .4, g * 15, 61)); up.splice(3, 4, C(-6, g * 7.5, 71.5), C(-13, g * 11, 68), C(-20, g * 15.5, 62.5)); tail = back; ends[n] = tail; }
+      const t0 = mesh(new T.BufferGeometry(), M[n]); W.add(t0); (R.cab = R.cab || []).push({i, m:t0, seated:seated.concat(tail), up:up.concat(tail)});
+      if (!E[n]){ const p = tail[tail.length - 1], q = cylY(1.3, 7, M.tapeC, 14); q.quaternion.setFromUnitVectors(UP, p.clone().sub(tail[tail.length - 2]).normalize()); q.position.copy(p); W.add(q); }
+    });
+    R.sens = ends;
+    let lk = null; R.setCable = (k, lift=0) => {              // the first two points ride on the plug, whatever pose the motor is in
+      const m = MOT[side], q = m.roll.position, key = [k, lift, q.y, q.z, m.roll.rotation.z].map(n => n.toFixed(3)).join(); if (key === lk) return; lk = key; m.roll.updateMatrix(); const dy = q.z;
+      R.cab.forEach(c => { const i = c.i, o2 = (i - 2.5) * 2, p = MIX(c.up, c.seated, k), on = x => V(x, o2, -g * 11).applyMatrix4(m.roll.matrix);
+        p[0] = on(-20.6 - lift); p[1] = on(-22.8 - lift); for (let j = 2; j < 5; j++){ p[j].z += k * dy * (5 - j) / 3; p[j].y += (1 - k) * lift * (5 - j) / 4; }
+        setTube(c.m, p, .6, 90, 6); }); };
+    R.setCable(1);
+    return R;
+  }
+  function tie(S, side){                              // 2.5 mm zip tie through the deck bridge and over the cable
+    const g = side === 'L' ? 1 : -1, G = new T.Group(); S.add(G);
+    const pts = [[21.5, 35.6, 57.2], [21.5, 40, 56.9], [21.5, 43.6, 57.2], [21.5, 44.6, 60], [21.5, 43.6, 62.6], [21.5, 40, 63.4], [21.5, 35.6, 62.6], [21.5, 34.6, 60]].map(([x, y, z]) => C(x, y * g, z));
+    const c = new T.CatmullRomCurve3(pts, true), r = mesh(new T.TubeGeometry(c, 80, .62, 8, true), M.tie); r.scale.set(1, 1, 1); G.add(r);
+    [-.8, .8].forEach(dx => { const q = mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => p.clone().add(V(dx, 0, 0))), true), 80, .62, 8, true), M.tie); G.add(q); });
+    const hd = box(4.4, 4, 4.4, M.tie); hd.position.copy(C(21.5, 40 * g, 65.6)); G.add(hd); G.userData.tail = box(2.4, 16, .9, M.tie); G.userData.tail.position.copy(C(21.5, 40 * g, 75)); G.add(G.userData.tail); return G;
+  }
+  function handArrow(S, from, to, col='#ffcf4a'){ const g = new T.Group(), d = to.clone().sub(from), L = d.length(), m = own(new T.MeshBasicMaterial({color:col, toneMapped:false, depthTest:false, transparent:true})); d.normalize();
+    const a = new T.Mesh(new T.CylinderGeometry(.9, .9, L - 6, 12), m), h = new T.Mesh(new T.ConeGeometry(2.6, 7, 16), m); a.quaternion.setFromUnitVectors(UP, d); h.quaternion.copy(a.quaternion); a.position.copy(from).addScaledVector(d, (L - 6) / 2); h.position.copy(from).addScaledVector(d, L - 3.5); a.renderOrder = h.renderOrder = 900; g.add(a, h); S.add(g); return g; }
+  const show = (g, k) => { g.visible = k > .02; };
+  const screwIn = (ps, t, a, b, off) => { ps.forEach(p => { p.g.visible = t >= a; p.g.position.copy(off).multiplyScalar(1 - seg(t, a, b)); }); glow(ps, pulse(t, a, b + .4)); };
+
+  /* ------------------------------------------------------------- scenes */
+  const SC = {};
+  /* ------------------------------------------------- the MPU-6050 board (common GY-521 type, 16 x 21 mm)
+     Local frame: +x toward the pin row (robot front once mounted), +z = robot right, underside y = 0. */
+  const IPIN = ['VCC','GND','SCL','SDA','XDA','XCL','AD0','INT'], USE = {VCC:'wRed', GND:'wBlack', SCL:'wYellow', SDA:'wBlue', INT:'wGreen'}, FLAGS = {VCC:'3V3', GND:'G', SCL:'8', SDA:'9', INT:'INT'};
+  const pz = n => (3.5 - IPIN.indexOf(n)) * 2.54, PXI = 6.4, ipad = (n, y=1.6) => V(PXI, y, pz(n)), WN = Object.keys(USE);
+  const pcbBlue = own(std('#1d4f9c', .45, .05)); pcbBlue.userData.shared = true;
+  function makeImu(){
+    const G = new T.Group(), sh = new T.Shape(); sh.moveTo(-8, -10.5); sh.lineTo(8, -10.5); sh.lineTo(8, 10.5); sh.lineTo(-8, 10.5); sh.closePath();
+    const hole = (x, z, r) => { const p = new T.Path(); p.absarc(x, z, r, 0, Math.PI * 2, true); sh.holes.push(p); };
+    IPIN.forEach(n => hole(PXI, pz(n), .5)); hole(-5.6, 7.9, 1.5); hole(-5.6, -7.9, 1.5);
+    const geo = new T.ExtrudeGeometry(sh, {depth:1.6, bevelEnabled:false, curveSegments:20}); geo.rotateX(Math.PI / 2); geo.translate(0, 1.6, 0); G.add(mesh(geo, pcbBlue));
+    const face = top => { const tex = canvasTex(640, 840, (ctx, w, h) => { const X = x => (x + 8) * 40, Z = z => (z + 10.5) * 40; ctx.clearRect(0, 0, w, h);
+        const ring = (x, z, r, r2) => { ctx.fillStyle = '#d8b45a'; ctx.beginPath(); ctx.arc(X(x), Z(z), r * 40, 0, 7); ctx.arc(X(x), Z(z), r2 * 40, 0, 7, true); ctx.fill(); };
+        IPIN.forEach(n => ring(PXI, pz(n), .92, .5)); [7.9, -7.9].forEach(z => ring(-5.6, z, 1.85, 1.5));
+        if (top){ ctx.fillStyle = '#f2f4f2'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.font = '700 46px ' + SANS; IPIN.forEach(n => ctx.fillText(n, X(5.2), Z(pz(n))));
+          ctx.strokeStyle = '#f2f4f2'; ctx.lineWidth = 6; const ar = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(X(a), Z(b)); ctx.lineTo(X(c), Z(d)); const q = Math.atan2(d - b, c - a); ctx.moveTo(X(c), Z(d)); ctx.lineTo(X(c) - 22 * Math.cos(q - .6), Z(d) - 22 * Math.sin(q - .6)); ctx.moveTo(X(c), Z(d)); ctx.lineTo(X(c) - 22 * Math.cos(q + .6), Z(d) - 22 * Math.sin(q + .6)); ctx.stroke(); };
+          ar(-1.4, -9.2, -3.8, -9.2); ar(-3.6, -7.6, -3.6, -5.2); ctx.font = '700 44px ' + SANS; ctx.textAlign = 'center'; ctx.fillText('X', X(-4.6), Z(-9.2)); ctx.fillText('Y', X(-4.6), Z(-6)); ctx.fillText('HC', X(-6.9), Z(-4.4)); } });
+      const p = new T.Mesh(new T.PlaneGeometry(16, 21), own(new T.MeshStandardMaterial({map:tex, roughness:.45, transparent:true, polygonOffset:true, polygonOffsetFactor:-1}))); p.rotation.x = top ? -Math.PI / 2 : Math.PI / 2; p.position.y = top ? 1.62 : -.02; p.receiveShadow = true; G.add(p); return p; };
+    face(true); const bt = face(false); bt.scale.y = -1; bt.material.side = T.DoubleSide;
+    const chip = box(4, .9, 4, M.ic); chip.position.set(.1, 2.05, 0); G.add(chip);
+    const lab = canvasTex(160, 160, (ctx) => { ctx.fillStyle = '#18191b'; ctx.fillRect(0, 0, 160, 160); ctx.fillStyle = '#c9cdd0'; ctx.font = '600 30px ' + SANS; ctx.textAlign = 'center'; ctx.fillText('MPU', 80, 70); ctx.fillText('6050', 80, 108); ctx.beginPath(); ctx.arc(22, 22, 8, 0, 7); ctx.fill(); });
+    const lp = new T.Mesh(new T.PlaneGeometry(3.8, 3.8), own(new T.MeshStandardMaterial({map:lab, roughness:.5}))); lp.rotation.x = -Math.PI / 2; lp.position.set(.1, 2.51, 0); G.add(lp);
+    [[.6, 9.1, 1.6, 1, 2.8, 'ic'], [-2.4, 9.2, .8, .6, 1.6, 'smd'], [.9, 7, 1.6, .7, .8, 'smd'], [.9, 5.4, 1.6, .5, .8, 'ic'], [.9, 4.1, 1.6, .5, .8, 'ic'], [-2.2, 5.4, 1.6, .7, .8, 'smd'], [-2.2, 4.1, 1.6, .7, .8, 'smd'], [.9, -3.6, 1.6, .7, .8, 'smd'], [-1.8, -3.6, 1.6, .7, .8, 'smd'], [.9, -5, 1.6, .5, .8, 'ic'], [-1.8, -5, 1.6, .5, .8, 'ic'], [.9, -6.4, 1.6, .6, .8, 'smd']].forEach(([x, z, w, h, d, m]) => smd(G, w, h, d, V(x, 1.6, z), M[m], true));
+    smd(G, 1.8, 1.7, 3.6, V(-4.6, 1.6, 0), M.ceramic, true);
+    const J = {}; WN.forEach(n => { const g = new T.Group(), a = makeFillet(.95); a.rotation.x = Math.PI; a.position.copy(ipad(n, 0)); g.add(a); const s = cylY(.4, 1, M.tin, 10); s.position.copy(ipad(n, -1.3)); g.add(s); G.add(g); J[n] = g; });
+    G.userData.J = J; return G;
+  }
+  const strand = (S, n) => { const m = mesh(new T.BufferGeometry(), M[USE[n]]); S.add(m); return m; };
+  const stub = (G, n) => { const b = cylY(.38, 4.6, M.tin, 10); b.position.copy(ipad(n, .9)); G.add(b); return b; };
+  /* the final leads: thin silicone wire, 15 cm, a tiny crimped contact on the far end */
+  const RT = .5;
+  function contact(G, E, d){ const g = new T.Group(), a = box(1, .9, 1.7, M.tin), b = box(1.15, 1.05, 2.3, M.tin); a.position.z = .8; b.position.z = 2.9; g.add(a, b); g.quaternion.setFromUnitVectors(ZF, d); g.position.copy(E); G.add(g); return g; }
+  function fan(G, yb=1.2, o={}){
+    const R = {}; WN.forEach((n, i) => { const g = new T.Group(), z = (2 - i) * 9, E = V(150, yb, z); G.add(g); stub(g, n);
+      g.add(tube([ipad(n, 2.8), ipad(n, 4.4), V(PXI + 3, 5.8, pz(n)), V(22, o.high ? 5 : yb + 1.4, lerp(pz(n), z, .5)), V(52, yb, z + 2), V(100, yb, z - 2), E], RT, M[USE[n]], 90, 8)); contact(g, E, V(1, 0, 0)); R[n] = {g, z}; }); return R;
+  }
+  /* ESP32 in its breadboard. J1 (3V3, 8, 9, G) is on the local +z side. */
+  const KP = {VCC:1, SCL:12, SDA:15, GND:22};
+  function rig(S, pos, ry){
+    const g = new T.Group(); g.position.copy(pos); g.rotation.y = ry; S.add(g); g.add(makeBreadboard()); const dk = makeDevKit(); dk.position.set(-5.31, 11.8, 0); g.add(dk);
+    const cable = new T.Group(), c = [V(27.4, 13.4, 6), V(42, 13.4, 6), V(70, 9, 2), V(105, 1.9 - pos.y, -20), V(170, 1.9 - pos.y, -30)]; cable.add(tube(c, 1.9, M.rubber, 60, 10)); const pl = box(16, 6, 11, M.rubber); pl.position.set(35.5, 13.4, 6); cable.add(pl); g.add(cable); g.updateMatrixWorld(true);
+    const D = V(0, .5, .866), tip = n => V(-5.31 + dkPinX(KP[n]), 8.6, 12.5), P = {};
+    Object.keys(KP).forEach(n => { const q = new T.Group(), hs = box(2.5, 2.5, 14, M.dupont), pn = cylY(.32, 7, M.chrome, 8); hs.position.set(0, 0, 10); pn.rotation.x = Math.PI / 2; pn.position.z = 1.6; q.add(hs, pn); q.quaternion.setFromUnitVectors(ZF, D); q.position.copy(tip(n)); g.add(q); P[n] = q; });
+    const at = (n, d) => g.localToWorld(P[n].position.clone().addScaledVector(D, d));
+    return {g, cable, P, D, tip, at, pin:n => g.localToWorld(V(-5.31 + dkPinX(KP[n]), 13.6, 11.4))};
+  }
+  /* zip tie: a flat strap along a curve in the Y-Z plane at CAD X 16.8 */
+  function strap(S){ const m = mesh(new T.BufferGeometry(), M.tieD); S.add(m); const N = 90, W = 1.25, H = .5;
+    return (yz, k=1) => { const c = new T.CatmullRomCurve3(yz.map(([y, z]) => V(0, z, -y)), false, 'centripetal'), pos = [], ix = []; for (let i = 0; i <= N; i++){ const u = Math.max(.002, k) * i / N, p = c.getPointAt(u), d = c.getTangentAt(u), nx = V(0, -d.z, d.y); [[-W, -H], [W, -H], [W, H], [-W, H]].forEach(([a, b]) => pos.push(16.8 + a, p.y + nx.y * b, p.z + nx.z * b)); if (i) for (let q = 0; q < 4; q++){ const a = (i - 1) * 4, b = i * 4, r = (q + 1) % 4; ix.push(a + q, b + q, a + r, a + r, b + q, b + r); } }
+      m.geometry.dispose(); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); m.geometry = g; return m; }; }
+  M.tieD = own(std('#f6f4ec', .5, 0, {side:T.DoubleSide})); M.tieD.userData.shared = true;
+  const OPEN = [[34, 82], [19, 72], [12.4, 63], [11.9, 58.6], [10.6, 56.75], [0, 56.7], [-10.6, 56.75], [-11.9, 58.6], [-12.4, 63], [-19, 72], [-36, 84]];
+  const SHUT = [[-9, 65.8], [2, 65.6], [10.6, 65.4], [12, 62.6], [11.6, 57.2], [0, 56.7], [-11.6, 57.2], [-12, 62.6], [-11.4, 65.6], [-9.6, 69], [-9.6, 86]];
+  const CUT = SHUT.slice(0, 9).concat([[-10.2, 67.4], [-9.6, 69.6]]);
+  const head = S => { const h = box(4.5, 3.5, 4, M.tieD); S.add(h); return h; };
+  /* the chassis as it is now: both driver boards on, wires tied, thick wires taped toward the middle */
+  function asBuilt(S, o={}){
+    chassis(['scr_driver']); MOT.L.plug.visible = MOT.R.plug.visible = true; ['L', 'R'].forEach(s => { const R = mounted(S, s, o); tie(S, s).userData.tail.visible = false; Object.values(R.pend).forEach(p => { const b = mesh(new T.SphereGeometry(2.8, 18, 12), M.tapeC); b.position.copy(p); S.add(b); }); });
+  }
+  const onRobot = S => { const G = makeImu(); G.position.copy(C(21, 0, 63)); S.add(G); return G; };
+  const foamPad = S => { const f = box(6, 1, 18, M.padW); f.position.copy(C(16.8, 0, 62.5)); S.add(f); return f; };
+  M.padW = std('#dfe3e2', .9); M.padW.userData.shared = true;
+  /* the final wires on the robot: up, to the right behind board R, taped ends on the rear deck */
+  const parkPts = (G, n, i) => { const p = G.localToWorld(ipad(n, 2.8)), c = p.y - 66, k = (i - 2) * 1.05; return [p, p.clone().add(V(0, 3, 0)), C(26.4 + k * .3, lerp(-pz(n), -14, .45), 73 + c), C(24.6 + k, -26, 74.6 + c), C(21 + k, -46, 73), C(8 + k, -57, 63.5), C(-10, -56 + k, 60), C(-26, -46 + k, 57.2), C(-38, -32 + k, 57)]; };
+  function parkWires(S, G){ const W = WN.map(n => { stub(G, n); return strand(S, n); }), b = box(9, 1.6, 7.6, M.tapeC); b.position.copy(C(-38.5, -31.5, 57.2)); b.rotation.y = .75; S.add(b); W.forEach((w, i) => { const q = contact(S, C(-38, -32 + (i - 2) * 1.05, 57), V(-.7, 0, -.7)); w.userData.q = q; }); return {W, b, draw(){ G.updateMatrixWorld(true); W.forEach((w, i) => setTube(w, parkPts(G, WN[i], i), RT, 90, 8)); }, vis(v){ b.visible = v; W.forEach(w => { w.visible = w.userData.q.visible = v; }); }}; }
+
+  SC.a1 = S => {
+    const G = makeImu(); G.position.y = 2; S.add(G); WN.forEach(n => { G.userData.J[n].visible = false; });
+    const T1 = {VCC:'VCC: power', GND:'GND: ground', SCL:'SCL: clock', SDA:'SDA: data', INT:'INT: signal'}, L = WN.map(n => callout(T1[n], ipad(n, 3.8), V(15, 5, pz(n) * .5))); S.add(...L);
+    const X = callout('Leave these three empty', V(PXI, 3.8, pz('XCL')), V(16, 3, -1)), A = callout('Printed arrows X and Y', V(-3, 3.8, -8), V(-14, 5, -4)), Cc = callout('The sensor chip: this side is “up”', V(.1, 4.6, 0), V(-12, 13, -8)); S.add(X, A, Cc);
+    const rg = WN.map(n => { const r = mesh(new T.TorusGeometry(1.25, .16, 10, 32), own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false})), false); r.rotation.x = Math.PI / 2; r.position.copy(ipad(n, 3.75)); S.add(r); return r; });
+    return t => { fade(Cc, seg(t, .2, .6)); WN.forEach((n, i) => { const a = 1 + i * .8; rg[i].visible = t > a; fade(L[i], seg(t, a, a + .4)); }); fade(X, seg(t, 5.4, 5.8)); fade(A, seg(t, 6.4, 6.8)); };
+  };
+
+  /* test without solder: the sensor lies on the breadboard, four whole jumpers go through its holes into the board below */
+  function pinned(S){
+    const Q = rig(S, V(0, 0, 0), 0), G = makeImu(); WN.forEach(n => { G.userData.J[n].visible = false; }); G.rotation.y = -Math.PI / 2; G.position.set(-59.69, 8.55, 3.5 * PIN - PXI); Q.g.add(G); G.updateMatrixWorld(true);
+    const W = {}, H = {}; Object.keys(KP).forEach((n, i) => { const w = mesh(new T.BufferGeometry(), M[USE[n]]), h = new T.Group(), hs = box(2.45, 14, 2.45, M.dupont), pn = cylY(.32, 8, M.chrome, 8); hs.position.y = 7.6; pn.position.y = -2.6; h.add(hs, pn); Q.g.add(w, h); W[n] = w; H[n] = h; });
+    const top = n => Q.g.worldToLocal(G.localToWorld(ipad(n, 1.7))), base = {}; Object.keys(KP).forEach(n => { base[n] = top(n); });
+    const draw = (a, b) => Object.keys(KP).forEach((n, i) => { const up = a ? a(n) : 0, o = b ? b(n) : 0; H[n].position.copy(base[n]).add(V(0, up, 0)); Q.P[n].position.copy(Q.tip(n)).addScaledVector(Q.D, o); const s0 = H[n].position.clone().add(V(0, 14.4, 0)), e = Q.P[n].position.clone().addScaledVector(Q.D, 17), e2 = e.clone().addScaledVector(Q.D, 9), hi = 34 + i * 4; setTube(W[n], [s0, s0.clone().add(V(0, 8, .6)), V(lerp(s0.x, e.x, .28), hi, 22 + i * 4), V(lerp(s0.x, e.x, .72), hi - 6, 34 + i * 3), e2, e], .7, 70, 8); });
+    return {Q, G, W, H, draw, base};
+  }
+  SC.a2 = S => {
+    const B = pinned(S), ord = ['VCC', 'GND', 'SCL', 'SDA'], T1 = {VCC:'Red: 3V3', GND:'Black: G', SCL:'Yellow: 8', SDA:'Blue: 9'}, OF = {VCC:V(-6, 36, -8), GND:V(16, 26, 0), SCL:V(-4, 42, -12), SDA:V(12, 32, -4)}, L = ord.map(n => callout(T1[n], B.Q.pin(n), OF[n]));
+    const L1 = callout('Sensor flat on the breadboard, chip up', V(-60, 11, 0), V(-6, 26, -24)), L2 = callout('Pins go through its holes\ninto the breadboard below', B.base.GND.clone().add(V(0, 4, 0)), V(-8, 6, 44)); S.add(...L, L1, L2);
+    return t => { const k = seg(t, .3, 1.2); B.G.position.y = 8.55 + 24 * (1 - k); ord.forEach(n => { const a = 1.6 + ord.indexOf(n) * .55; B.H[n].visible = B.W[n].visible = B.Q.P[n].visible = t > a; }); B.draw(n => 22 * (1 - seg(t, 1.6 + ord.indexOf(n) * .55, 2.4 + ord.indexOf(n) * .55)), n => 24 * (1 - seg(t, 4.4 + ord.indexOf(n) * .8, 5.2 + ord.indexOf(n) * .8))); B.Q.cable.visible = false;
+      fade(L1, seg(t, .3, .7) * (1 - seg(t, 2.2, 2.6))); fade(L2, seg(t, 2.6, 3) * (1 - seg(t, 4.4, 4.8))); ord.forEach((n, i) => fade(L[i], seg(t, 4.6 + i * .8, 5 + i * .8))); };
+  };
+  const f2 = v => (v < -.005 ? '−' : '+') + Math.abs(v).toFixed(2);
+  const gRead = G => { const q = G.getWorldQuaternion(new T.Quaternion()).invert(), u = V(0, 1, 0).applyQuaternion(q); return 'X ' + f2(-u.x) + '  Y ' + f2(u.z) + '  Z ' + f2(u.y) + ' g'; };
+  SC.a3 = S => {
+    const P = new T.Group(); S.add(P); const B = pinned(P), ar = handArrow(P, V(-59.7, 11, -26), V(-59.7, 11, -8)); B.draw(); const piv = V(82, 0, 0);
+    const L1 = callout('Push gently sideways, so the rings touch the pins', V(-59.7, 12, -14), V(8, 24, -20)), L2 = callout('USB in', V(38, 17, 6), V(16, 22, 4)), L3 = callout('Lift this end slowly', V(-73, 52, 24), V(-6, -14, 36)); S.add(L1, L2, L3);
+    return t => { const a = -.3 * seg(t, 6.2, 7.6); P.rotation.z = a; P.position.copy(piv).sub(piv.clone().applyAxisAngle(ZF, a)); B.Q.cable.position.x = 30 * (1 - seg(t, 1.8, 2.6)); show(ar, t < 6 ? 1 : 0); P.updateMatrixWorld(true);
+      readout(t < 2.8 ? '' : t < 3.6 ? 'Looking for the sensor…' : t < 4.6 ? 'Found it at 0x68' : (a < -.02 ? 'One end up: ' : 'Flat: ') + gRead(B.G)); fade(L1, seg(t, .2, .6) * (1 - seg(t, 5.6, 6))); fade(L2, seg(t, 1.8, 2.2) * (1 - seg(t, 5.6, 6))); fade(L3, seg(t, 6.4, 6.8)); };
+  };
+
+  SC.b1 = S => {
+    const H = WN.map((n, i) => { const z = (i - 2) * 9, mk = d => { const g = new T.Group(); S.add(g); const w = mesh(new T.BufferGeometry(), M[USE[n]]); g.add(w); const e = d * 150; setTube(w, [V(0, .6, z), V(d * 40, .6, z + 1.5), V(d * 95, .6, z - 1.5), V(e, .6, z)], RT, 60, 8); contact(g, V(e, .6, z), V(d, 0, 0)); const b = cylX(.34, 3, M.tin, 10); b.position.set(-d * 1.2, .6, z); g.add(b); return {g, b}; }; return {l:mk(-1), r:mk(1)}; });
+    const cut = box(.5, .1, 56, own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false}))); cut.position.y = .12; S.add(cut);
+    const L1 = callout('Cut in the middle', V(0, 1, 18), V(6, 14, 34)), L2 = callout('30 cm, a metal contact on each end', V(150, 1, -18), V(-40, 24, -26)), L3 = callout('15 cm: use this half', V(-96, 1, 18), V(-10, 14, 34)), L4 = callout('15 cm: keep for the next sensor', V(110, 1, 18), V(10, 14, 34)), L5 = callout('Bare end: only 2 to 3 mm, tinned', V(-12, 1.2, 0), V(6, 16, -12)); S.add(L1, L2, L3, L4, L5);
+    return t => { const k = seg(t, 2, 3); H.forEach(h => { h.l.g.position.x = -13 * k; h.r.g.position.x = 13 * k; h.l.b.visible = t > 5.4; h.r.b.visible = false; }); cut.visible = t < 2.4; fade(L2, seg(t, .2, .6) * (1 - seg(t, 1.8, 2.2))); fade(L1, seg(t, .9, 1.3) * (1 - seg(t, 2.2, 2.6))); fade(L3, seg(t, 3, 3.4) * (1 - seg(t, 4.6, 5))); fade(L4, seg(t, 3, 3.4) * (1 - seg(t, 4.6, 5))); fade(L5, seg(t, 5.8, 6.2)); };
+  };
+
+  SC.b2 = S => {
+    const G = makeImu(); S.add(G); const W = fan(G, 3, {high:1}), J = G.userData.J, iron = makeIron(); S.add(iron); setTipLook(iron, 1);
+    const L1 = callout('Wires go in from the chip side', V(PXI, 16, 0), V(12, 14, -14)), L2 = callout('Underneath: solder each one\nabout 2 seconds', V(PXI, 11, -pz('VCC')), V(-20, 8, 16)), L3 = callout('Trim to 2 mm or less', V(PXI, 13, -pz('SDA')), V(16, 12, -12)); S.add(L1, L2, L3);
+    return t => { const k = seg(t, 4.4, 5.8); G.rotation.x = Math.PI * k; G.position.y = 10 + 16 * Math.sin(Math.PI * k);
+      WN.forEach((n, i) => { const a = .4 + i * .7; W[n].g.visible = t > a; W[n].g.position.y = 16 * (1 - seg(t, a, a + .6)); J[n].visible = t > 6.6 + i * .8; });
+      const i = Math.min(4, Math.max(0, Math.floor((t - 6.1) / .8))), n = WN[i], u = (t - 6.1) / .8 - i; iron.visible = t > 6 && t < 10.2; aim(iron, V(PXI + .4, 10.8 + 5 * Math.max(0, 1 - u * 4), -pz(n)), V(-.55, 1, .35));
+      fade(L1, seg(t, .6, 1) * (1 - seg(t, 4, 4.4))); fade(L2, seg(t, 6, 6.4) * (1 - seg(t, 10, 10.3))); fade(L3, seg(t, 10.4, 10.8)); };
+  };
+
+  SC.b3 = S => {
+    const G = makeImu(); G.position.y = 3; S.add(G); fan(G, -2.3);
+    const m = makeMeter(); m.scale.setScalar(.7); m.rotation.y = -.25; m.position.set(78, 0, -112); S.add(m); const pr = makeProbe(M.plasticRed), pb = makeProbe(M.plasticBlack); [pr, pb].forEach(p => p.scale.setScalar(.45)); S.add(pr, pb); const wr = mesh(new T.BufferGeometry(), M.wRed), wb = mesh(new T.BufferGeometry(), M.plasticBlack); S.add(wr, wb);
+    const p = n => ipad(n, 5.2).add(V(-1, 0, 0)), end = n => V(151, 1.4, (2 - WN.indexOf(n)) * 9), SEQ = [[.2, p('VCC'), p('GND'), 'OL'], [2.2, p('SCL'), p('SDA'), 'OL'], [4.2, p('VCC'), end('VCC'), 'beep'], [6, p('GND'), end('GND'), 'beep']];
+    const tp = box(9, 2.4, 44, M.tapeC); tp.position.set(151, .9, 0); S.add(tp);
+    const L1 = callout('VCC and GND: no steady beep', p('VCC'), V(-6, -2, 40)), L2 = callout('Neighbours: no beep', p('SDA'), V(-6, -2, 44)), L3 = callout('One wire, end to end: beep', end('VCC'), V(-20, 4, 34)), L4 = callout('Tape round the contacts', V(151, 3, 0), V(-4, 28, 34)); S.add(L1, L2, L3, L4);
+    const dr = V(-.6, 1, .1), db = V(-.2, 1, -.7), de = V(.5, 1, -.3);
+    return t => { let i = 0; while (i < SEQ.length - 1 && t >= SEQ[i + 1][0]) i++; const c = SEQ[i], q = SEQ[Math.max(0, i - 1)], k = i ? seg(t, c[0], c[0] + .8) : 1, up = i ? Math.sin(Math.PI * k) * 16 : 0, a = q[1].clone().lerp(c[1], k).add(V(0, up, 0)), b = q[2].clone().lerp(c[2], k).add(V(0, up, 0)), d2 = i > 1 ? de : db, gone = t > 7.4; aim(pr, a, dr); aim(pb, b, d2); [pr, pb, wr, wb].forEach(o => { o.visible = !gone; });
+      [[wr, a, dr, 62], [wb, b, d2, 86]].forEach(([w, s, d, x]) => { const e = s.clone().addScaledVector(d.clone().normalize(), 40); setTube(w, [e, e.clone().add(V(0, 12, -4)), V(lerp(e.x, x, .6), 52, -34), V(x, 24, -62)], 1, 50, 8); });
+      m.userData.set(k > .95 && !gone ? c[3] : 'OL'); tp.visible = gone; fade(L1, seg(t, .3, .7) * (1 - seg(t, 2, 2.3))); fade(L2, seg(t, 2.8, 3.1) * (1 - seg(t, 4, 4.3))); fade(L3, seg(t, 4.8, 5.1) * (1 - seg(t, 7.1, 7.4))); fade(L4, seg(t, 7.6, 8)); };
+  };
+
+  SC.c1 = S => {
+    asBuilt(S); const ped = sel('imuped'); see(ped, .42); const st = strap(S), hd = head(S);
+    const L1 = callout('Slot, one at each end', C(16.8, 12, 58.6), V(-14, 26, -18)), L2 = callout('Along the groove under the mount', C(16.8, 0, 57), V(-34, 10, 6)), L3 = callout('Out of the other slot', C(16.8, -12, 60), V(-10, 26, 22)), L4 = callout('Leave these two screws in', C(22, 7.5, 60), V(34, 26, -6)); S.add(L1, L2, L3, L4);
+    return t => { const k = seg(t, 1.2, 6), sl = 62 * (1 - k); st(OPEN.map(([y, z], i) => i === 0 ? [y + sl * .7, z + sl * .55] : [y, z]), lerp(.5, 1, k)); hd.position.copy(C(16.8, 34 + sl * .7 + 1.4, 82 + sl * .55 + 1)); hd.rotation.x = .7;
+      fade(L1, seg(t, .2, .6) * (1 - seg(t, 3, 3.4))); fade(L2, seg(t, 2.8, 3.2) * (1 - seg(t, 6.6, 7))); fade(L3, seg(t, 5.4, 5.8)); fade(L4, seg(t, 7, 7.4)); };
+  };
+  SC.c2 = S => {
+    asBuilt(S); const st = strap(S), hd = head(S); st(OPEN); hd.position.copy(C(16.8, 35.4, 83)); hd.rotation.x = .7; const f = foamPad(S), G = onRobot(S), W = parkWires(S, G);
+    const L1 = callout('Foam tape on the raised strip\n6 × 18 mm', C(16.8, 4, 63), V(-36, 26, -14)), L2 = callout('Wired holes toward the front', C(27.4, 4, 66), V(34, 12, -14)), L3 = callout('Chip up', C(20, 0, 66), V(-24, 30, 16)), L4 = callout('Front of the robot', C(58, -4, 62), V(8, -4, 14)), L5 = callout('Edges square with the mount', C(28.8, -10, 64), V(26, 22, 20)); S.add(L1, L2, L3, L4, L5); const ar = handArrow(S, C(38, -4, 62), C(60, -4, 62));
+    return t => { const a = seg(t, .4, 1.4), k = seg(t, 2.6, 4.4); f.position.y = 62.5 + 22 * (1 - a); G.position.y = 63 + 34 * (1 - k); G.updateMatrixWorld(true); const v = t > 2.2; G.visible = v; W.vis(v); if (v) W.draw();
+      show(ar, t > 4.6 ? 1 : 0); fade(L1, seg(t, .6, 1) * (1 - seg(t, 2.6, 3))); fade(L3, seg(t, 3, 3.4) * (1 - seg(t, 6, 6.4))); fade(L2, seg(t, 4.4, 4.8)); fade(L4, seg(t, 4.8, 5.2)); fade(L5, seg(t, 6.4, 6.8)); };
+  };
+  SC.c3 = S => {
+    asBuilt(S); const st = strap(S), hd = head(S); foamPad(S); const G = onRobot(S), W = parkWires(S, G); W.draw();
+    const gh = box(70, 41, 1.6, M.ghostG); gh.position.copy(C(21, -57.6, 97)); gh.castShadow = false; S.add(gh);
+    const L1 = callout('Used the tie? Snug, beside the chip', C(16.8, 4, 66), V(-20, 34, -16)), L2 = callout('Over the motor wires, behind board R', C(21, -46, 73), V(40, 8, 24)), L3 = callout('Taped ends rest on the rear deck', C(-38, -32, 58), V(-20, 34, 26)), L4 = callout('Later: the controller board stands here', C(24, -57.6, 116), V(10, 14, 0)); S.add(L1, L2, L3, L4);
+    return t => { const k = seg(t, .8, 2.6); if (t < 3.4) st(MIX2(OPEN, SHUT, k)); else st(CUT); hd.position.copy(C(16.8, lerp(35.4, -9.4, k), lerp(83, 67.4, k))); hd.rotation.x = .7 * (1 - k); gh.visible = t > 6.6;
+      fade(L1, seg(t, 1.4, 1.8) * (1 - seg(t, 4, 4.4))); fade(L2, seg(t, 4.8, 5.2)); fade(L3, seg(t, 5.6, 6)); fade(L4, seg(t, 6.8, 7.2)); };
+  };
+  const MIX2 = (a, b, k) => a.map(([y, z], i) => { const lift = Math.sin(Math.PI * k) * (Math.abs(i - 5) > 2 ? 9 : 0); return [lerp(y, b[i][0], k), lerp(z, b[i][1], k) + lift]; });
+  /* ------------------------------------------------------- load + loop */
+  const tmp = V();
+  let update = null, t = 0, playing = !reduced, camFree = false, tween = null;
+  const playBtn = $('#play'), scrub = $('#scrub'), viewBtn = $('#viewBtn');
+  const setPlaying = p => { playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; }; setPlaying(playing);
+  controls.addEventListener('start', () => { camFree = true; tween = null; viewBtn.hidden = false; });
+  viewBtn.addEventListener('click', () => { startTween(); });
+  function startTween(){ camFree = false; viewBtn.hidden = true; tween = {p0:camera.position.clone(), t0:controls.target.clone(), start:performance.now(), dur:reduced ? 1 : 800}; }
+  const camPt = (p, c) => c ? C(...p) : V(...p);
+  function camAt(s, u){ const K = s.cams; let i = 0; while (i < K.length - 1 && u >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], k = b === a ? 0 : seg(u, a[0], b[0]);
+    const tg = camPt(a[2], a[3]).lerp(camPt(b[2], b[3]), k), p = camPt(a[1], a[3]).lerp(camPt(b[1], b[3]), k), f = camera.aspect < 1.4 ? Math.min(1.5, 1.4 / camera.aspect) : 1; return [p.sub(tg).multiplyScalar(f).add(tg), tg]; }
+  function clearStage(){
+    stage.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m && !m.userData.shared){ if (m.map) m.map.dispose(); m.dispose(); } }); });
+    while (stage.children.length) stage.remove(stage.children[0]);
+  }
+  function load(i, keep){
+    const s = STEPS[i]; clearStage(); readout(''); CH.visible = false; CH.position.set(0, 0, 0); CH.quaternion.set(0, 0, 0, 1); update = SC[s.id](stage);
+    t = (reduced && !playing) ? s.dur : 0; setShadow(camAt(s, 0)[1], s.size);
+    renderer.domElement.setAttribute('aria-label', '3D picture: ' + s.title);
+    if (!keep) startTween(); update(t);
+  }
+  function applyTheme(){ const css = getComputedStyle(document.documentElement), c = new T.Color(css.getPropertyValue('--stage').trim() || '#dce1e3'); renderer.setClearColor(c, 1); M.bench.color.set(css.getPropertyValue('--bench').trim() || '#8f9390'); }
+  applyTheme(); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch(e) {}
+  const themeObs = new MutationObserver(applyTheme); themeObs.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  playBtn.addEventListener('click', () => { if (!playing && t >= STEPS[cur].dur) t = 0; setPlaying(!playing); });
+  $('#replay').addEventListener('click', () => { t = 0; setPlaying(true); startTween(); });
+  scrub.addEventListener('input', () => { setPlaying(false); t = scrub.value / 1000 * STEPS[cur].dur; });
+  renderer.domElement.addEventListener('keydown', e => { if (e.key === ' '){ setPlaying(!playing); e.preventDefault(); } });
+  function resize(){ const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  const sizeObs = new ResizeObserver(resize); sizeObs.observe(stageEl); resize();
+
+  /* labels keep their size, stay inside the picture and move apart */
+  const cr = V(), cu = V(), topEl = stageEl.querySelector('.hud-top'), botEl = stageEl.querySelector('.hud-bottom');
+  function layoutLabels(){
+    const H = renderer.domElement.clientHeight || 1, W = renderer.domElement.clientWidth || 1, k = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / H, ui = W < 600 ? .74 : 1, L = [];
+    camera.updateMatrixWorld(); cr.setFromMatrixColumn(camera.matrixWorld, 0); cu.setFromMatrixColumn(camera.matrixWorld, 1);
+    stage.traverse(o => { if (o.isSprite && o.userData.px){ const d = camera.position.distanceTo(o.getWorldPosition(tmp)), hh = o.userData.px * ui * d * k; o.scale.set(hh * o.userData.aspect, hh, 1); } });
+    stage.children.forEach(g => { const c = g.userData.call; if (!c || !g.visible) return; tmp.copy(c.p).project(camera); const h = c.s.userData.px * ui, w = h * c.s.userData.aspect, x = (tmp.x + 1) / 2 * W, y = (1 - tmp.y) / 2 * H; L.push({c, w, h, x, y, sx:x, sy:y}); });
+    const top = topEl.offsetHeight + 16, bot = H - botEl.offsetHeight - 16;
+    const cl = l => { l.x = Math.min(Math.max(l.x, 6 + l.w / 2), W - 6 - l.w / 2); l.y = Math.min(Math.max(l.y, top + l.h / 2), bot - l.h / 2); }; L.forEach(cl);
+    for (let n = 0; n < 5; n++){ L.sort((a, b) => a.y - b.y); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){ const a = L[i], b = L[j], ox = (a.w + b.w) / 2 + 5 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 4 - Math.abs(a.y - b.y); if (ox > 0 && oy > 0){ if (b.y + oy + b.h / 2 <= bot) b.y += oy; else a.y -= oy; cl(a); cl(b); } } }
+    L.forEach(l => { const wpp = camera.position.distanceTo(l.c.p) * k; tmp.copy(l.c.p).addScaledVector(cr, (l.x - l.sx) * wpp).addScaledVector(cu, -(l.y - l.sy) * wpp); l.c.s.position.copy(tmp); const a = l.c.ln.geometry.attributes.position; a.setXYZ(1, tmp.x, tmp.y, tmp.z); a.needsUpdate = true; });
+  }
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000), s = STEPS[cur]; last = now;
+    if (playing){ t += dt; if (t > s.dur + 2) t = 0; }
+    const u = Math.min(t, s.dur); update(u); if (document.activeElement !== scrub || playing) scrub.value = Math.round(u / s.dur * 1000);
+    if (!camFree){ const [p, g] = camAt(s, u); if (tween){ const k = ease(clamp((now - tween.start) / tween.dur)); camera.position.copy(tween.p0).lerp(p, k); controls.target.copy(tween.t0).lerp(g, k); if (k >= 1) tween = null; } else { camera.position.copy(p); controls.target.copy(g); } }
+    controls.update(); layoutLabels(); renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  { const [p, g] = camAt(STEPS[cur], 0); camera.position.copy(p); controls.target.copy(g); }
+  requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => load(cur, true));
+  return {load: i => load(i, false)};
+}
+})();
+</script>
+</body></html>
