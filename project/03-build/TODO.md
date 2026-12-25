@@ -6,6 +6,8 @@
 | Register | [BOM.csv](BOM.csv) is the parts record; this list only tracks actions. Tick a box here, then update the row's `procurement` / `received_measurements` |
 | Plan | [simplification-plan.md §7](simplification-plan.md#7-levels-of-work) |
 
+**Chassis, what's left to finish it (2026-12-23):** [01-chassis/v1/chassis-todo.md](01-chassis/v1/chassis-todo.md)
+
 ## Order
 
 - [ ] **Fasteners and inserts for the whole robot: 297 pieces, listed in [fastener-count.md](fastener-count.md) (2026-12-17).** Counted from the CAD and BOM against the builder's in-hand list (only two orders were ever placed: OnlyScrews 29 Oct and 29 Nov). The biggest lines: 55 × M2 × 3 inserts (OD 3.6, head), 34 × M2 × 6 pan heads, 22 × M3 × 6 inserts, 18 × M2 × 5 and 17 × M2 × 4 pan heads, 16 × M3 × 6 button heads. For the chassis build now: 6 × M4 × 8 inserts (phase 1), the M2 × 6 pan heads (IMU, wear shoe), 7 × M3 × 30 socket heads (keel), 9 × M3 × 3 grubs and 5 × M3 × 10 (phase 6). Check the four items flagged in that file before buying them.

@@ -1,0 +1,153 @@
+# Chassis: what's left
+
+**Date:** 2026-12-23 · **Done:** assembly phases 1–6 (frame, motors, caster, wheels, body-bolt inserts, motion sensor mount, keel) · **Guide:** [chassis build phases](https://claude.ai/artifact/ACB8WQ5LGTYzqgCPDshD99)
+
+**End goal:** the chassis drives on the floor, on command, from the bench supply and the Mac, with every sensor reading. No battery, body or controller board needed.
+
+Limits marked **(p)** are proposed today; the rest come from the design files.
+
+| # | Task | Status | Waiting for |
+|---|---|---|---|
+| 1 | Driver boards mounted | **Done 23 Dec** | – |
+| 2 | Motor speed sensors (encoders) + first run of board L | Wires in place; test later | Axle stubs: do it that day, before fitting them |
+| 3 | Motion sensor | Ready | – |
+| 4 | Floor sensor | Ready | – |
+| 5 | Front distance sensor | Ready | – |
+| 6 | Axles and wheels | Blocked | 2 axle stubs, Umesh CNC (no date yet) |
+| 7 | Nose touch sensor | Blocked | 2 MISUMI springs; sensor chips not confirmed received |
+| 8 | First drive | Blocked | Task 6 |
+
+**Order:** 3 → 4 → 5 now. When the stubs come: 2, then 6, then 8. Task 7 fits in whenever its parts arrive.
+
+## Rules for every sensor
+- **Test first without solder:** whole jumper wires pushed through the sensor's holes, or the sensor's own legs in the breadboard. Never solder jumper wires on just for a test.
+- **Solder only the final wires:** the thin wires with metal contacts (30 cm; halves are 15 cm). They plug into the controller board later, with no extra joint. Beep test, then fit.
+- ESP32 runs on USB only. All grounds joined. Signals never above 3.3 V.
+- **Keep wires short:** path on the robot + 3 cm for the ends, + 4 cm only where a plug opens when the body lifts off. Slide heat-shrink on before soldering.
+- The breadboard has been unreliable: put wires in the ESP32 pins' own holes and check the voltage at the far end first.
+
+## 1. Driver boards
+**Guide:** [3D steps](https://claude.ai/artifact/PdwByGbc3GTQENaW3ADNGC). **Need:** both boards, 4 × M2.5×6 screws, tape, 2 zip ties, meter, Loctite 222.
+
+**The left motor comes loose first:** its socket hides under the rear deck. Do it before the axles; after that its two screws can't be reached.
+- [x] A1–A3. Fold board R's can flat along the pin row, tape all bare joints, flag every loose wire, beep test VM–GND: no steady beep (done 23 Dec, builder)
+- [x] B1–B2. Fuse shelf off, left motor's 2 screws out, slide it 10 mm inward, socket up, plug pushed fully in, meter across the motor joints reads low (about 3–20 Ω)
+- [x] B3–B4. Motor back in, round boss seated in the plate hole, two screws snug with Loctite 222. No alignment plug (optional since 18 Dec); task 6's 0.19 A wheel check is the real test
+- [x] C1–C2. Boards onto the posts. Control holes face front. L's screw terminal faces the middle, R's faces outward. Right motor plugged in before board R goes down
+- [x] C3. Tape the 8 thin sensor wire ends one by one (11 cm is long enough for now). Zip-tie the white and blue motor wires to the deck bridges; tape the bare power ends
+- [x] Tidy (23 Dec): keep the thick power wires, turn all four toward the middle, tape each end. Not shorter than L red 5 cm, L black 13.5, R red 18, R black 10. Cut both FLT wires to 2 cm and tape them
+
+**Pass:** boards sit flat, nothing touches the deck, and a tug on the motor wires doesn't move a solder joint. No spin test here (dropped 23 Dec: breadboard trouble, and both motors have already spun on their own).
+
+## 2. Motor speed sensors (encoders)
+**When:** the day the stubs arrive, just before the axles, so everything is wired to the ESP32 once and stays for the first drive. (The breadboard already made this test impractical on 16 Dec.)
+
+**Need:** ESP32 in its breadboard, laid on the rear deck. **No joints now:** the wires are 110 mm from the plug, about 89 mm of it above the deck, and the furthest pin is about 45 mm away.
+
+| Motor wire | Goes to | Left pin | Right pin |
+|---|---|---|---|
+| Green | 3V3 | 3V3 | 3V3 |
+| Yellow | GND | G | G |
+| Black (A) | Signal | 15 | 6 |
+| Red (B) | Signal | 16 | 7 |
+
+- [ ] Strip and tin the thin wire ends, then push them into the ESP32 pins' own holes, one motor at a time
+- [ ] Later, with the controller board: join each wire to a 15 cm lead with the small white plug. The one permanent joint (route 123 mm left, 112 mm right, so 110 mm alone is just short)
+- [ ] Spin each motor both ways and read the counts, **before the axles go in** (task 6): after that the left plug is hard to reach. Board L hasn't run from the program yet, so this is its first time
+
+**Pass:** A and B both count, steadily. The count goes up one way and down the other. Write down the counts per wheel turn (about 1,144 expected).
+
+## 3. Motion sensor (MPU-6050)
+**Guide:** [3D steps](https://claude.ai/artifact/Jo7kscLAqafbnTqdgYwuxW). **Need:** MPU-6050 board (not the Adafruit LSM6DSOX), 4 whole jumpers (borrowed), 5 thin wires, foam tape. Program ready: `bench/mpy/mpu6050.py`.
+
+**Wires:** VCC → 3V3, GND → G, SCL → 8, SDA → 9, INT → 12.
+- [x] A1. Board identified from photos (23 Dec): GY-521, holes VCC GND SCL SDA XDA XCL AD0 INT. Its loose pin strips stay off
+- [x] A2–A3. Pinned to the breadboard, tested over USB without solder (23 Dec): found at 0x68, 584 reads in a row, turning speed near 0. **Up/down reads 1.31 g instead of 1.00**, steady: correct it in the program
+- [ ] Later, once the wires are soldered: hold it on two edges and upside down, to get the up/down correction (constant error or scale)
+- [x] B1–B2. Five 15 cm wires soldered on (23 Dec): VCC red, GND black, SCL yellow, SDA blue, INT green
+- [x] B3. Beep test all fine (23 Dec)
+- [x] C1–C3. On its mount (photo 23 Dec): holes to the front, wires to the right and held by a zip tie on the rear deck. Clear double-sided gel tape used instead of foam. Don't unscrew the mount, its screws were melted in
+- [ ] Later, with the controller board: white plug on, test again, note which arrow points forward. The first drive doesn't need this sensor
+
+**Pass:** it's found at address 0x68. Lying still it reads about 1 g in total (±0.1, after the up/down correction) and turning speed near 0 (within ±5°/s) **(p)**. Tilting the nose down changes the correct axis.
+
+## 4. Floor sensor (TCRT5000)
+**Guide:** [3D steps](https://claude.ai/artifact/QUNVWxKohpDhg2cTwrZVvw). **Need:** the blue sensor board (in hand, photo 23 Dec), 3 socket-to-pin jumpers (borrowed), 4 whole thin wires, heat-shrink, holder, 2 spacers, 1 × M2×10 screw, zip tie; for the last test 100 Ω and 3 cut-off resistor legs. Program: `bench/mpy/floor_check.py` (`module()` works, 24 Dec; `bare()` not run yet).
+
+**Test on its board:** VCC → 3V3, GND → G, AO → 5, DO empty. **Bare sensor:** A red → 100 Ω → 3V3, K yellow → 4, C blue → 5, E black → G (the ESP32's own pull-up replaces the 10 kΩ for this test).
+- [x] A1–A3. Tested on its own board, no solder: swings from 0.11 V (surface seen) to 3.16 V (nothing seen) (24 Dec). Which reading was the dark floor wasn't noted: check that in C4
+- [ ] B1–B2. Unsolder the sensor (four joints), find the legs A K C E, dot at A
+- [ ] B3–B4. Four thin wires cut to **23 cm** (path 19 + 1 to solder + 3 spare; rechecked 24 Dec), soldered and sleeved; don't trim the legs
+- [ ] B5. Meter: about 1 V red to yellow one way only, no beeps between wires
+- [ ] New keel (D-150, 25 Dec): the sensor, spacers and holder are now one puttied piece, 15 mm tall, so the keel gets a socket that takes all of it. Before printing: check the sensor still works, and measure the piece (limits: 16 mm front to back with the blob, 15.6 mm side to side, 18 mm of hard putty above the spacers)
+- [ ] Print `04-print/01-chassis/slicer/keel-sensor-socket.3mf` (1 h 10 min, 13 g PETG). Swap the keel: 4 × M3×30 screws, move the wear shoe over
+- [ ] C1–C3. Piece in from below, **blob to the back**, up to the stop; putty through both side windows; wires forward and up; 3 cm loop and zip tie at the rear bridge. No M2×10 screw (the guide's C1–C2 still show the old way)
+- [ ] C4. Test on the robot, over a real table edge, while holding the robot. First try a resistor leg in a leftover contact; never force it
+
+**Pass:** the darkest floor gives at least 3× the signal of no floor. Pulling a wire out reads as "no floor", so the robot would stop.
+
+## 5. Front distance sensor (Sharp GP2Y0A21)
+**Need:** sensor, wires, 10 kΩ and 22 kΩ resistors, fine cutter, nose lid, 1 × M2×8 countersunk screw.
+
+**Wires:** Vcc → **5V**, GND → G, Vo → 10 kΩ → pin 1, with 22 kΩ from pin 1 to G. Don't skip these resistors: they protect the ESP32.
+- [ ] Test on the desk first, before cutting or soldering anything
+- [ ] Trim both mounting ears level with the body (29.5 mm wide); solder the wires to its pins
+- [ ] Run the cable out through the nose channel, with two spare wires for the touch sensor (ends insulated)
+- [ ] Set the sensor on the nose floor, lenses forward; fit the lid
+- [ ] Test again. The lid and sensor come out once more for task 7
+
+**Pass:** sensor output falls smoothly from about 2.3 V at 10 cm to about 0.4 V at 80 cm, with no jumps when the cable moves. Closer than 10 cm it reads wrong; that's normal.
+
+## 6. Axles and wheels (guide phase 7)
+**Need:** 2 stubs, 4 bearings, 2 caps, 8 × M3×16, 6 × M3×6, 2 × M3×10, 2 × M3×3 grub screws filed to 2.5 mm, Loctite 641 and 222.
+- [ ] **Check the stubs first:** motor shaft slides in, bearings fit, a screw runs into every threaded hole. There are no spares
+- [ ] Bearings on with 641 (press the inner ring only); leave 24 h
+- [ ] Bearing assembly into the housing, cap on, stub onto the shaft. Set screw onto the flat with 222, **snug only**; paint a line across it
+- [ ] Settle the housing by turning the stub, then tighten to 0.4 N·m with the motor **stopped**
+- [ ] Wheel 0.3 N·m with 222, hub cap 0.2 N·m. Repeat on the other side
+
+**Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
+
+## 7. Nose touch sensor
+**Need:** 2 springs, magnet, touch cap, DRV5055 chip, 2 × 100 nF, 1 × 1 kΩ, epoxy.
+
+**Decide first:** wire the chip directly with no circuit board (the low-budget plan), or wait for the board. **Recommended: no board.**
+
+**Wires:** power → 3V3, GND → G, signal → 1 kΩ → pin 2.
+- [ ] Test on the desk with the magnet, chip legs in the breadboard, no solder. Then solder the thin wires
+- [ ] Take out the distance sensor, fix the chip in its slot, refit the sensor and lid
+- [ ] Fit the magnet, springs and cap
+
+**Pass:** steady near 1.65 V when the chip has no magnet near it. With the cap on, it triggers after 0.4–1.2 mm of push and releases before it is fully back. The cap springs back 20 times out of 20 **(p)**.
+
+## 8. First drive
+**Need:** tasks 1–6 passed, long supply cable and USB cable, WAGO connectors, clear floor, a second person at the supply switch.
+- [ ] Join both boards' power leads in the WAGOs: all reds in one, all blacks in the other. Check polarity with the meter
+- [ ] Tie both cables to the chassis so a pull can't reach a joint
+- [ ] Wheels off the ground, 6.0 V, 2 A limit **(p)**: each wheel both ways, then a stop command
+- [ ] On the floor, slow: forward, back, turn left, turn right, stop
+- [ ] 30 minutes of gentle driving in total, with rests
+- [ ] Take the wheels and housings off once; recheck the motor face screws at 0.3 N·m
+
+**Don't:** stall both motors, slam into reverse or start at full power. The bench supply can't handle it.
+
+## Chassis complete when
+- [ ] Both wheels obey forward, back and stop, every time
+- [ ] It drives 2 m forward and back, and turns on the spot both ways, without rubbing or snagging **(p)**. Write down the sideways drift; software corrects it later
+- [ ] Both speed sensors count while driving
+- [ ] Floor and distance sensors still read correctly with the motors running (motion sensor: with the controller board)
+- [ ] After 30 minutes: painted lines on the set screws haven't moved, no cracks, nothing loose or too hot to touch
+- [ ] Results logged in [bench/README.md](../../bench/README.md)
+
+**May finish later:** the nose touch sensor (task 7), if only its parts are late.
+**Not part of this:** battery pack, final controller plugs, balance weight, painting.
+
+## Parts to chase or check
+- [ ] Umesh CNC: date for the 2 stubs
+- [ ] MISUMI: the 2 nose springs, ordered 9 Dec
+- [ ] In the box? DRV5055 chips, foam tape, resistors 100 Ω / 1 kΩ / 10 kΩ / 22 kΩ, 100 nF capacitors
+
+## Claude's jobs
+- [ ] Test programs: floor sensor, distance sensor, touch sensor, drive. Motor + encoder: `bench/mpy/drive_check.py` written 23 Dec, not run on the ESP32 yet (first use: task 2)
+- [ ] Update the CAD for how the driver board capacitors were really built
+- [ ] Mark phase 6 done in the chassis guide
