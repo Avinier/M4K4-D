@@ -1817,6 +1817,7 @@ import d125_pinion_dbore as _d125
 import d127_yaw_catalogue_spring as _d127
 import d131_servo_bus_hub as _d131
 import d148_driver_leads as _d148
+import d150_floor_sensor_socket as _d150
 
 DROID_REMOVES = [
     # D-068: the generic DevKitC STEP and its header blocks; the two upper screws.
@@ -1829,6 +1830,7 @@ DROID_REMOVES = [
     r"BODY_CHASSIS_M4_NUT_[123]",
     # D-079: the CNC Kitchen M3 x 5.7 insert models (OnlyScrews M3 x 6 below) and the 1.0 mm TCRT shims (1.2 mm below).
     *_NOSE_KEEL_REMOVES,
+    *_d150.REMOVES,   # D-150: the bezel screw goes; putty holds the sensor piece in the keel's socket
     *_NOSE_SPRING_REMOVES,  # CH-066: RS PRO 821245 nose springs -> MISUMI C-UY3-15 below
     # D-144: the body model's Micro-Fit+ J-PK envelope; the XT30U pair goes in below.
     r"PACK_DISCONNECT_MICROFIT_PLUS_1X2_MATED_ENVELOPE",
@@ -1868,7 +1870,8 @@ DROID_INSERTS = [
     *[(r"C3_CARRIER_PCB10_WITH_DEVKITC", shape) for shape in pcb10_j10_1()],
     *_AXLE_SCREW_INSERTS,  # D-072: M3 x 16 housing screws
     *_J13_INSERTS,  # D-077: M4 x 8 deck inserts at the three top-driven J13 bolts
-    *_NOSE_KEEL_INSERTS,  # D-079: M3 x 6 inserts in the pod seat and both crossmembers; 1.2 mm TCRT shims
+    *_d150.inserts(_body),  # D-150: the builder's putty on the sensor piece
+    *_d150.turned(_NOSE_KEEL_INSERTS),  # D-079: M3 x 6 inserts in the pod seat and both crossmembers; 1.2 mm TCRT shims
     *_NOSE_SPRING_INSERTS,  # CH-066: MISUMI C-UY3-15 nose return springs
     *[(r"C0_LINK_ADAPTER_PCB09", part) for part in pcb09_mount_parts()],  # D-092: standoffs and screws
     # D-095: the tub-bay plate and the IMU adapter (chassis prints), the rear-bay plate (body print),
@@ -1930,6 +1933,7 @@ DROID_CUTS = [
     # D-079: relief over the caster insert under the GP2Y; keel pilots 7 mm deep; keel sensor flat to Z 12.4,
     # bezel pilot and pin hole deeper; shoe groove 1 mm deeper.
     *_NOSE_KEEL_CUTS,
+    *_d150.CUTS,   # D-150: the sensor pocket opens to the whole piece
     # D-095: tub-plate insert pilots and the balance-lead hole in the front deck; rear-bay insert pilots in
     # the cross rail; standoff holes in the tray; XT30 and XH openings in the rear panel; INMP441 pockets.
     *[(r"CHASSIS_FRAME_FRONT_MODULE", tool) for tool in tub_bay_deck_pilots()],
@@ -1991,6 +1995,7 @@ DROID_ADDS = [
     *_J13_ADDS,
     # D-079: the wear shoe's tongue 1 mm taller over its M2 pilot.
     *_NOSE_KEEL_ADDS,
+    *_d150.adds(_chassis_model().rear_keel_screw_points()),   # D-150: collar round the new socket
     # D-095: the PCB-13 pocket, hole, relief and pilots filled round the new ports; the INMP441 bosses
     # (built with their own voids, so the cuts above stay open); the amp bracket on the front +Y post.
     (r"REAR_SERVICE_PANEL_OCTAGONAL", rear_panel_fill()),
@@ -2028,6 +2033,7 @@ DROID_MOVES = [
     (r"BALL_NOSE_HALL_(CARRIER_PCB|DRV5055A3_SOT23)", (-0.4, 0.0, 0.0)),
     # D-092: PCB-09 and its placeholder parts rise 0.05 mm onto the 11 mm standoffs.
     (PCB09_MOVED, (0.0, 0.0, PCB09_MOUNT["lift"])),
+    *_d150.MOVES,   # D-150: bezel, shims and sensor turned 180 deg about Z, sensor 2.5 mm rearward
 
 ]
 
@@ -2092,7 +2098,7 @@ def _cut_parts(node, parent_location, hits):
         elif kind == "add":
             part = part + _tool(value).moved(parent_location.inverse())
         else:  # world-frame shift of a part placed under parent_location
-            part = _shifted(part, parent_location.inverse() * Location(value) * parent_location)
+            part = _shifted(part, parent_location.inverse() * (Location(*value) if isinstance(value[0], tuple) else Location(value)) * parent_location)
     part.label, part.color = node.label, node.color
     return part
 

@@ -133,6 +133,7 @@ The central record of every decision and change made during the build phase. New
 | [D-147](#d-147) | 2026-12-20 | PCB-12: the yaw servo on the 3.3 V bus and the received Zero both pass; no pre-order gate, R7 chosen at bring-up (CH-086, HD-031) | Bench lesson 6. The ST3215-HS on the FE-URT-1's 3.3V setting: 11,000 reads with 0 failed, a clean 20 % move, signal 3.3 V with the servo powered and 3.2 V unpowered. The Zero's labels, outline, dry fit, flatness, power pads and GPIO1–9 all match the land pattern. R7 depends on the assembled board's return current, so it is fitted by hand at bring-up. D-146 is held by the budget plan on branch `pcb-budget-mii` | ACTIVE; ready to quote |
 | [D-148](#d-148) | 2026-12-22 | Driver board leads (bench Lesson 7): power into the Vmotor terminal, CH-104 block at VM/GND, no Micro-Fit inline motor pair; W06–W09 rerouted, W32/W33 starts moved (CH-017, CH-104, HN-003, HN-007) | The 1.0 mm VM hole does not take AWG16; the CAD's motor-pair reserve sat 2 mm over each board with no way in for the board's leads; board R's terminal faces outboard into the body frame's lower bar and PCB-10's J10-1. Routed and checked on the whole droid | ACTIVE; check_d148_driver_leads 58/58, check_chassis_harness 120/120, check_d106_harness 142/142; builder to confirm dropping the plug and measure the motor cables |
 | [D-149](#d-149) | 2026-12-23 | Thinner harness wire: AWG20 / 0.5 mm² for the fused battery-side branches, AWG22 for M2/M3 outputs, 5-wire mics, AWG18 dropped; the driver boards keep their fitted AWG16 (HN-007, W04, W05t, W13, W17, W27) | Builder found the harness too thick and stiff after mounting both driver boards | ACTIVE |
+| [D-150](#d-150) | 2026-12-25 | Rear keel: one socket for the whole puttied floor sensor piece; no bezel screw or pin (CH-008, CH-010, CH-020, CH-068, CH-069; J09B) | Builder joined sensor, shims and bezel with hard putty that cannot be trimmed and does not enter the 10.8 × 7.6 pocket; asked for a new keel | ACTIVE; print waits for the builder's three measurements |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5419,3 +5420,16 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 
 **Amendment, 2026-12-23 (builder): no throwaway joints.** Sensors are bench-tested without solder (whole jumpers through the holes, or the legs in the breadboard). Only the final pre-crimped GH leads are soldered on, so nothing is spliced later. W29 is 5 × 150 mm (INT path about 90 mm + 10 + 40 mm lift slack).
 
+## D-150
+
+**2026-12-25 · Rear keel socket for the puttied floor sensor (CH-008, CH-010, CH-020, CH-068, CH-069; J09B; supersedes the pocket, screw and pin of D-014/D-079) · ACTIVE (builder asked for the redesign); print waits for measurements**
+
+- **Why:** the received sensor would not seat in the bezel, so the builder fixed sensor, two shims and bezel together with hard putty (15 mm tall). Its skirt is almost as wide as the shim, and trimming risks the joints.
+- **Socket:** 14.8 × 15.8 mm for the plate, plus a rear bay 1.8 mm deeper and 10.8 mm wide for the blob; the same outline, less four 3 mm corner ledges at Z 12.4, runs open to the top. The piece goes in turned 180° about Z: blob rearward, pin to robot-right.
+- **Held by** putty through a 5 × 2.2 mm window in each side wall (Z 10–12.2). CH-069 screw deleted. To service, cut the two plugs out from outside.
+- **Unchanged:** optical face Z 10, lips Z 7, seat, four M3 bores, shoe. The sensor moves 2.5 mm rearward (X −56.5). Height can no longer be tuned with shims.
+- **Shape:** collar 20.4 mm wide to X −67.2, underside Z 8.6; tail top is a 45° slope, seat-down print.
+
+**Checks:** `check_d150_floor_sensor_socket.py` 10/10 (thinnest wall 1.35 mm, to the rear screw counterbores, as before; shell 1.0 mm; tip-back order shoe 6.53°, lips 6.60°, keel 7.61°); `export_keel_stl.py` 26/26; sliced 1 h 10 min, 13.2 g. **Not run:** `check_nose_keel_print.py` / `check_nose_keel_assembly.py` stop on import (KeyError `makad_v1_entry`, from the D-107 insert line, not this change) and still describe the old pocket. **Not verified:** the putty envelope comes from two photos; the eyes' height and the sensor itself after soldering.
+
+**Where:** `final/v1/cad/d150_floor_sensor_socket.py`, `makad-v1.step.py` tables; `04-print/01-chassis/stl/CH-008_REAR_KEEL_FACETED_BODY.stl`, `slicer/keel-sensor-socket.3mf`.

@@ -128,13 +128,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 3326
+   "triangles": 3012
   },
   {
    "check": "mesh_volume_matches_brep",
    "ok": true,
-   "mesh_mm3": 14419.277,
-   "brep_mm3": 14417.4821
+   "mesh_mm3": 13279.3468,
+   "brep_mm3": 13277.534
   },
   {
    "check": "mesh_bore_1_open_at_seat",

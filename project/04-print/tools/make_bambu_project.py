@@ -347,7 +347,17 @@ PARTS_KEEL = [
 PLATE_NAMES_KEEL = {1: "Keel reprint, Ø3.5 screw bores (PETG)"}
 
 
+# keel-sensor-socket (builder 2026-12-25, D-150): the same keel with its sensor pocket opened to take the
+# whole puttied sensor piece (final/v1/cad/d150_floor_sensor_socket.py). Same settings as keel-reprint.
+PARTS_KEEL_SOCKET = [
+    (1, "Rear keel body - CH-008 (D-150 sensor socket)", "CH-008_REAR_KEEL_FACETED_BODY.stl", 128.0, 128.0, 1,
+     {**NIGHT_SUP, **NIGHT_BRIM}),
+]
+PLATE_NAMES_KEEL_SOCKET = {1: "Keel with floor sensor socket (PETG)"}
+
 PROJECTS = {  # name -> options; not lab visits
+    "keel-sensor-socket": dict(parts=PARTS_KEEL_SOCKET, plates=PLATE_NAMES_KEEL_SOCKET, stl=STL, out=SLICER,
+                               filaments=[PETG_OAK], density=1.27),
     "keel-reprint": dict(parts=PARTS_KEEL, plates=PLATE_NAMES_KEEL, stl=STL, out=SLICER,
                          filaments=[PETG_OAK], density=1.27),
     "body_a1_petg": dict(parts=PARTS_BODY_PETG, plates=PLATE_NAMES_BODY_PETG, stl=BODY_STL, out=BODY_SLICER,

@@ -233,11 +233,11 @@
     "material": "PETG taupe",
     "bed_down": "+Z",
     "size_mm": [
-      50.0,
-      19.0,
+      50.2,
+      20.4,
       28.0
     ],
-    "volume_mm3": 14419.277,
+    "volume_mm3": 13279.347,
     "source": "final/v1/cad/export_keel_stl.py (\u00d83.5 M3 x 30 bores, builder 2026-12-21)"
   },
   {

@@ -1,0 +1,102 @@
+{
+ "script": "check_d150_floor_sensor_socket",
+ "passed": 10,
+ "total": 10,
+ "rows": [
+  {
+   "check": "keel_one_valid_solid",
+   "ok": true,
+   "volume": 13277.5
+  },
+  {
+   "check": "piece_clear_of_keel",
+   "ok": true,
+   "mm3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "piece_slides_in_from_below",
+   "ok": true,
+   "mm3": {
+    "0.5": 0.0,
+    "2": 0.0,
+    "4": 0.0,
+    "7": 0.0,
+    "11": 0.0,
+    "16": 0.0,
+    "24": 0.0,
+    "30": 0.0
+   }
+  },
+  {
+   "check": "ledges_stop_the_piece",
+   "ok": true,
+   "overlap_if_0p3_higher": 2.9
+  },
+  {
+   "check": "heights_unchanged",
+   "ok": true,
+   "lips_z": 7.0,
+   "sensor_z": 9.9044
+  },
+  {
+   "check": "tip_order_shoe_lips_keel",
+   "ok": true,
+   "deg": {
+    "shoe": 6.53,
+    "lips": 6.6,
+    "collar": 7.61
+   }
+  },
+  {
+   "check": "clear_of_neighbours",
+   "ok": true,
+   "hits": {}
+  },
+  {
+   "check": "body_shell_gap",
+   "ok": true,
+   "mm": {
+    "keel": 1.0,
+    "putty": 2.6
+   }
+  },
+  {
+   "check": "walls_at_least_1p2",
+   "ok": true,
+   "mm": {
+    "front_y5.5": [
+     1.35
+    ],
+    "front_y-5.5": [
+     1.35
+    ],
+    "side_x-61.0": [
+     2.3,
+     2.3
+    ],
+    "side_x-52.0": [
+     2.3,
+     2.3
+    ]
+   }
+  },
+  {
+   "check": "shoe_and_screws_untouched",
+   "ok": true,
+   "shim_box": [
+    -63.0,
+    -7.5,
+    10.0,
+    -49.0,
+    7.5,
+    11.2
+   ]
+  }
+ ]
+}

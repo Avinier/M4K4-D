@@ -18,6 +18,8 @@ the same way as the [frame](../frame/README.md) (2026-10-31). The CAD review and
   four keel prints are solid colours (keel and bezel taupe, shoe and shims slate); bought parts
   and the rear module (already reviewed) are pale.
 
+> **D-150 (2026-12-25):** the pocket, bezel pilot, pin hole and cradle pockets below are replaced by one socket for the builder's puttied sensor piece; no M2 × 10 screw. See [D-150](../../../03-build/decisions.md#d-150); print `slicer/keel-sensor-socket.3mf`.
+
 Coordinates are the chassis frame: origin on the floor under the axle line, +X forward, +Y
 robot-left, +Z up. The crossmember underside, the keel's seat, is Z 34.
 
