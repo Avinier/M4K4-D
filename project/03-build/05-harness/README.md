@@ -292,6 +292,25 @@ The **XT30U figures are temperature-rise ratings** (AMASS: 20 A with 16 AWG at u
 
 **Mass:** former ~73 g harness estimate excluded pack, IMU, TCRT and audio. New working allowance: ~52 g insulated conductors plus ~35 g connectors/splices/sleeve/ties = **~87 g (`E`)**, excluding W01 pack, W02 balance, W04 charge, W26–29 audio/IMU and CH-020 TCRT. This is a provisional +14 g to the former harness row, **not** an addition to the separate balance/charge rows already counted by D-095. Weigh the built sets and reconcile the whole-robot mass register at Level 7.
 
+### 6.1 Thinner, fewer wires (2026-12-23, [D-149](../decisions.md#d-149))
+
+Builder, after mounting both driver boards: too many wires, too thick, too stiff. Recalculated from `final/v1/cad/harness-cut-list.csv` with `wire_recalc.py`. **Section 4's `E` lengths are older and often much longer (W29 220 vs 98 mm, W36 350 vs 175): cut from the cut list, and only when both ends are fitted.**
+
+| Group | Listed | Proposed | Why |
+|---|---|---|---|
+| Pack → fuse → switch → tub splices (W01, W03, W05, W05c) | AWG16 | AWG16, unchanged; silicone if found | Carries the 16 A peak screen |
+| Tub → driver boards (W06/07), 45.8 cm in all | AWG16 PVC as fitted | AWG16, unchanged: no 0.5 mm² left | AWG20 would do (2.4 A at most), so use it if these are ever remade |
+| Tub → M2, M3 (W05t); charge port (W04) | AWG18; AWG16 | **AWG20 / 0.5 mm²** | 4.9 A stall peak: about +10 °C, 43 mV; charger 1–2 A |
+| M2, M3 outputs (W13, W17) | AWG20 | **AWG22** | 2.4 A: 71 / 97 mV out and back |
+| Mics (W27) | 6 wires each | **5 each** | Strap L/R to GND or VDD on the mic board |
+| Everything else | AWG22–28 | unchanged | |
+
+**Floor: nothing thinner than AWG20 on the 15 A-fused battery side.** At 15 A held just below the fuse, AWG20 rises about 90 °C and AWG22 about 180 °C (estimates). AWG20 there is a fault margin, not a running limit.
+
+**Result:** AWG18 drops out (not bought yet). AWG16 2.2 → 1.9 m, total 28.2 → 27.1 m, 189 → 185 conductors, about 107 → 96 g (`E`). Most of the length is thin AWG28 signal wire. **Still to buy:** flexible silicone AWG20 2 m + 2 m and AWG22 3 m + 3 m, red and black, less whatever is in hand. **Cutting:** routed path + 30 mm, + 40 mm more at body-lift plugs. Re-check W13/W17 crimps (AWG22 is inside the contacts' 20–24 range). CAD tubes stay, since thinner wire only adds clearance.
+
+**W36 correction (2026-12-23):** the CAD tube starts at the tie lug, so the cut list's 175 mm (145 mm path) leaves out about 43 mm from the sensor's legs through the keel to the lug. The full path is about 182 mm: cut W36 at **230 mm** (path + 10 solder + 40 slack). **Rechecked 2026-12-24:** sensor back to keel top 17, to the tie 30, tie to J10-10 plug 145 = about 193 mm. 230 mm stands: 10 to solder, about 27 spare. The plug opens before the body lifts, so no extra lift slack is needed.
+
 ## 7. Service procedures
 
 ### 7.1 Pack out and charge

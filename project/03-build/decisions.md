@@ -132,6 +132,7 @@ The central record of every decision and change made during the build phase. New
 | [D-145](#d-145) | 2026-12-19 | PCBs / fab: Lion Circuits only (all custom boards; amends D-062) | Builder: an Indian fab. The consigned chips come from Mouser India and reach Bengaluru by courier, with no export parcel and no customs on the boards. JLCPCB and PCBWay are dropped. D-062 already targeted Lion MII, so no layout changes. Quote questions: rails or a panel for every board (50 × 100 mm assembly minimum), PCB-11's V6 LED source, four-layer stack-ups, attrition on consigned parts | ACTIVE; batch quote goes to Lion Circuits |
 | [D-147](#d-147) | 2026-12-20 | PCB-12: the yaw servo on the 3.3 V bus and the received Zero both pass; no pre-order gate, R7 chosen at bring-up (CH-086, HD-031) | Bench lesson 6. The ST3215-HS on the FE-URT-1's 3.3V setting: 11,000 reads with 0 failed, a clean 20 % move, signal 3.3 V with the servo powered and 3.2 V unpowered. The Zero's labels, outline, dry fit, flatness, power pads and GPIO1–9 all match the land pattern. R7 depends on the assembled board's return current, so it is fitted by hand at bring-up. D-146 is held by the budget plan on branch `pcb-budget-mii` | ACTIVE; ready to quote |
 | [D-148](#d-148) | 2026-12-22 | Driver board leads (bench Lesson 7): power into the Vmotor terminal, CH-104 block at VM/GND, no Micro-Fit inline motor pair; W06–W09 rerouted, W32/W33 starts moved (CH-017, CH-104, HN-003, HN-007) | The 1.0 mm VM hole does not take AWG16; the CAD's motor-pair reserve sat 2 mm over each board with no way in for the board's leads; board R's terminal faces outboard into the body frame's lower bar and PCB-10's J10-1. Routed and checked on the whole droid | ACTIVE; check_d148_driver_leads 58/58, check_chassis_harness 120/120, check_d106_harness 142/142; builder to confirm dropping the plug and measure the motor cables |
+| [D-149](#d-149) | 2026-12-23 | Thinner harness wire: AWG20 / 0.5 mm² for the fused battery-side branches, AWG22 for M2/M3 outputs, 5-wire mics, AWG18 dropped; the driver boards keep their fitted AWG16 (HN-007, W04, W05t, W13, W17, W27) | Builder found the harness too thick and stiff after mounting both driver boards | ACTIVE |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5404,4 +5405,17 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 **Checks (2026-12-22, droid tree, .venv build123d 0.11).** New `check_d148_driver_leads.py` **58/58**: no inline-pair reserve left and the four chains end at the leads; both CH-104 envelopes clear of every part, body included (board L's can 0.67 mm from the fuse-holder envelope); W06/W07 end in the terminal entries and the legs start in the pins; every D-148 lead clear of every part except its own board and motor, and of every signal cable (power jackets may touch, as in check_chassis_harness); smallest bends at least one OD (2.5–2.8 mm for the 2.5 mm AWG16). `check_chassis_harness` **120/120** (51 wires; was 96/96 before) and `check_d106_harness` **142/142** (was 134/134). `harness_cut_list.py` regenerated (W06/W07 no longer partial; its generic 2 × 15 terminations overstate the short legs and joints, so Lesson 7 cuts from `bench/lesson7_lead_lengths.py`).
 
 **Where.** final/v1/cad: new `d148_driver_leads.py` (paths, CH-104 envelopes, DROID_INSERTS) and `check_d148_driver_leads.py`; `makad-v1.step.py` (D106_ROUTES: W06_WAGO_TO_TERMINAL_L, W07_WAGO_POS_OUT_R … W07_INTO_TERMINAL_R and W07_NEG_OUT_R, MOTOR_*_TO_BOARD; the two INLINE_MF3_PAIR boxes deleted; chains; DROID_INSERTS); `chassis_harness.py` (W06–W09 from d148, W32 and W33 starts); `check_chassis_harness.py` (51 wires); `harness_cut_list.py`. 04-pcbs/power-boards.md §2.3; 05-harness/README W06/07 and W08/09 rows; bench/README.md Lesson 7; bench/lesson7_lead_lengths.py; visuals/lesson7-driver-boards.html.
+
+## D-149
+
+**2026-12-23 · Thinner harness wire (HN-007; W04, W05t, W13, W17, W27) · ACTIVE (builder approved)**
+
+- **AWG20 / 0.5 mm²:** W05t (amends D-133) and W04. **AWG22:** W13, W17. **Mics:** 5 wires each, L/R strapped on the mic board. The AWG16 trunk stays. AWG18 is no longer bought.
+- **W06/W07 keep the fitted AWG16:** the builder's 0.5 mm² is used up, and thicker wire is electrically fine.
+- **Floor:** nothing thinner than AWG20 on the 15 A-fused battery side.
+- **Lengths:** the builder cuts at their own discretion on the robot: routed path + 30 mm, + 40 mm more at body-lift plugs, once both ends are fitted. Neck, yaw and head wires follow the cut list.
+
+**Numbers:** 05-harness/README.md §6.1, `05-harness/wire_recalc.py`. CAD tubes unchanged (thinner wire only adds clearance).
+
+**Amendment, 2026-12-23 (builder): no throwaway joints.** Sensors are bench-tested without solder (whole jumpers through the holes, or the legs in the breadboard). Only the final pre-crimped GH leads are soldered on, so nothing is spliced later. W29 is 5 × 150 mm (INT path about 90 mm + 10 + 40 mm lift slack).
 
