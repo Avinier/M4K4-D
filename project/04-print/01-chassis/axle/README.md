@@ -122,15 +122,19 @@ The housing goes back on the same four screws in close-fit Ø3.2 holes, within a
 
 ### D. The cartridge in
 
-10. **Cartridge into the housing.**
+**Corrected by [D-151](../../../03-build/decisions.md#d-151) (2026-12-27).** The cap's Ø12.5 hole can't pass the stub's Ø21 flange or the Ø16 bearings, so it can't go "over the outer rings" once the bearings are on (this step used to say so). Either thread the whole cap onto the bare stub before step 3, or, as built, cut it in two and fit the halves in step 10. **Corrected again the same day:** the four M3 × 16 heads can't pass the Ø21 flange either (1.2–1.3 mm overlap), so the screws go through the halves before the stub goes into the housing ([audit T1](../../../03-build/final/v1/assembly-path-audit.md#1-traps-found)).
+
+10. **Halves and screws round the stub, then all of it into the housing.**
+    - Put two M3 × 16 through each cap half. Close the halves round the stub, between the outer bearing and the flange, screw shanks pointing at the bearings. Keep all four screws in: once the stub is in the housing they can't go in or come out.
     - Push the bearings and stub into the housing seat from the outboard side until the first outer ring meets the shoulder.
-    - Fit the cap over the outer rings.
+    - Cap cut in two (D-151): each cap is sawn once through the centre, at right angles to the line through its two small key holes, edges filed straight and deburred. Each half keeps one key hole and two screw holes.
 11. **Line up the set screw.**
     - Turn the stub so its tapped hole points at the housing's slot (+Z, up).
     - Turn the motor shaft so its D-flat also faces up. Turn it gently by hand through the gearbox, or with a short pulse of power.
 12. **Housing onto the plate, screws loose.**
     - Slide the stub onto the shaft and seat the housing on the plate.
-    - Start the four M3 × 16 screws with a straight 2 mm key, **finger-tight only**: the housing must still be able to shift sideways. Since D-071 the Ø21 flange leaves the key 0.35 mm clear.
+    - Check the two cap halves still meet round the stub and sit flat on the housing face.
+    - Start the four M3 × 16 screws, already in the cap halves, into the plate with a straight 2 mm key, **finger-tight only**: the housing must still be able to shift sideways. Since D-071 the Ø21 flange leaves the key 0.35 mm clear.
 13. **Set screw.** With Loctite 222, drive it through the housing slot onto the flat with the 1.5 mm key, and tighten it to 0.6 N·m. Then paint a thin line across the screw and the stub: the witness mark that shows if it slips (axle rig, gate 7). The key passes the plate through the D-071 notch. The housing is still loose, so the set screw's push on the shaft moves the housing, not the shaft.
 14. **Let the housing settle on the shaft.** Turn the stub by its flange through a few turns, or run the motor for a few seconds at about 3 V. Stop it.
 15. **Tighten the housing screws** diagonally, in two passes: snug, then 0.4 N·m. Turn the stub between the passes. Never tighten while the motor is running: the key sits 0.35 mm from the flange.

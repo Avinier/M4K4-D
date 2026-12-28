@@ -1,0 +1,228 @@
+<title>Fitting the Bearings to the Stubs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow column of numbered step cards, each a drawing on top and three short lines under it. */
+:root{
+  --bg:#f3f4f2; --card:#ffffff; --fg:#1d2125; --mute:#5d666e; --line:#2b3238;
+  --al:#c9cfd4; --al2:#aab2b9; --hot:#e0660f; --hotbg:#fde9d9; --no:#c62f3b; --nobg:#f9dfe1; --ok:#1f8a4c; --steel:#7c8791;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191c; --card:#1e2327; --fg:#e8ebee; --mute:#9aa4ad; --line:#d5dbe0;
+  --al:#6d7880; --al2:#58626a; --hot:#ff8a3d; --hotbg:#3d2617; --no:#ff6b75; --nobg:#3b1d21; --ok:#4cc27e; --steel:#9aa6b1; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191c; --card:#1e2327; --fg:#e8ebee; --mute:#9aa4ad; --line:#d5dbe0;
+  --al:#6d7880; --al2:#58626a; --hot:#ff8a3d; --hotbg:#3d2617; --no:#ff6b75; --nobg:#3b1d21; --ok:#4cc27e; --steel:#9aa6b1; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--mute)}
+.buy{background:var(--card);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.buy h2,.step h2{font-size:1.1rem;margin:0}
+.buy ul{margin:0;padding-left:20px}
+.buy .tag{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--hot)}
+.step{background:var(--card);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.step .hd{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hot);color:#fff;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.step ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.fig{overflow-x:auto}
+svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+svg text{font-family:var(--sans);font-size:12px;fill:var(--fg)}
+svg .m{fill:var(--mute)}
+svg .al{fill:var(--al);stroke:var(--line);stroke-width:1.2}
+svg .al2{fill:var(--al2);stroke:var(--line);stroke-width:1.2}
+svg .st{fill:var(--steel);stroke:var(--line);stroke-width:1.2}
+svg .gh{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 3}
+svg .ld{stroke:var(--mute);stroke-width:1;fill:none}
+svg .hot{stroke:var(--hot);fill:none;stroke-width:3}
+svg .hotf{fill:var(--hot)}
+svg .hotz{fill:var(--hotbg);stroke:var(--hot);stroke-width:1.5}
+svg .noz{fill:var(--nobg);stroke:var(--no);stroke-width:1.5;stroke-dasharray:5 3}
+svg .not{fill:var(--no);font-weight:600}
+svg .okt{fill:var(--ok);font-weight:600}
+svg .hott{fill:var(--hot);font-weight:600}
+svg .dark{fill:var(--line)}
+svg .arw{stroke:var(--hot);stroke-width:2.5;fill:none;marker-end:url(#ah)}
+svg .bg{fill:var(--card)}
+.warn{background:var(--nobg);border-radius:10px;padding:14px 18px}
+.warn h2{font-size:1.05rem;margin:0 0 6px;color:var(--no)}
+.warn ul{margin:0;padding-left:20px}
+.done{background:var(--card);border-radius:10px;padding:14px 18px;border-left:4px solid var(--ok)}
+.done h2{font-size:1.05rem;margin:0 0 6px}
+.done ul{margin:0;padding-left:20px}
+b{font-weight:600}
+</style>
+
+<div class="wrap">
+  <h1>Fitting the bearings to the stubs</h1>
+  <p class="lede">The stub is the right size. A raised lip round the set-screw hole is stopping the bearing. Shave it off, smooth the 8 mm section, and stop when the bearing slides on with a firm finger push. About 15 minutes per stub, hand tools only.</p>
+
+  <section class="buy">
+    <span class="tag">To get</span>
+    <h2>One thing to buy</h2>
+    <ul>
+      <li><b>Wet-and-dry sandpaper, 400 and 600 grit</b>: one sheet each, from a hardware or paint shop. About ₹20–40.</li>
+    </ul>
+    <h2>You already have</h2>
+    <ul>
+      <li>Craft knife, the small file, a toothpick, a cloth or tissue, one spare bearing for test fits.</li>
+    </ul>
+  </section>
+
+  <section class="step"><div class="hd"><span class="num">1</span><h2>Know what you're fixing</h2></div>
+    <div class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Side view of the stub with its parts named">
+      <g id="stub1"></g>
+    </svg></div>
+    <ul><li>The bearings slide on from the <b>end</b> and stop at the <b>step</b>.</li><li>On the way, they pass over the <b>set-screw hole</b>. Its raised lip (orange) catches them.</li></ul>
+  </section>
+
+  <section class="step"><div class="hd"><span class="num">2</span><h2>Shave the lip off the hole</h2></div>
+    <div class="fig"><svg viewBox="0 0 520 220" role="img" aria-label="Close-up of the hole before and after shaving the lip">
+      <g id="lip"></g>
+    </svg></div>
+    <ul><li>Put the craft-knife tip in the hole and <b>twist it round the edge</b> 4–5 times.</li><li>Then a few file strokes <b>along</b> the stub over the hole, never across.</li><li>Done when your fingernail slides over the hole without catching.</li></ul>
+  </section>
+
+  <section class="step"><div class="hd"><span class="num">3</span><h2>Take the sharp corner off the end</h2></div>
+    <div class="fig"><svg viewBox="0 0 520 200" role="img" aria-label="File held at 45 degrees on the end corner">
+      <g id="bevel"></g>
+    </svg></div>
+    <ul><li>File at about 45° on the end corner. <b>Roll the stub</b> as you stroke, once round.</li><li>Just a tiny bevel, so the bearing starts straight.</li></ul>
+  </section>
+
+  <section class="step"><div class="hd"><span class="num">4</span><h2>Shoe-shine the 8 mm section</h2></div>
+    <div class="fig"><svg viewBox="0 0 520 260" role="img" aria-label="Sandpaper strip wrapped round the 8 mm section, pulled left and right">
+      <g id="shine"></g>
+    </svg></div>
+    <ul><li>Cut a <b>1 cm strip of 400 grit</b>. Wrap it half round the stub.</li><li>Pull the ends back and forth like polishing a shoe: <b>10 strokes, then turn the stub a little</b>. Go once all the way round.</li><li>Sand only the orange zone. Keep off the red zone.</li><li>Finish with one round of 600 grit.</li></ul>
+  </section>
+
+  <section class="step"><div class="hd"><span class="num">5</span><h2>Try a bearing after every round</h2></div>
+    <div class="fig"><svg viewBox="0 0 520 220" role="img" aria-label="Bearing being pushed onto the end of the stub">
+      <g id="test"></g>
+    </svg></div>
+    <ul><li>Wipe off the dust, push a bearing on by hand.</li><li><b>Stop sanding</b> when it slides all the way to the step with a firm finger push.</li><li>It must not rock when you wiggle it. If it rocks, you went too far: stop and tell me.</li></ul>
+  </section>
+
+  <section class="step"><div class="hd"><span class="num">6</span><h2>Clean the inside lip, check the motor shaft</h2></div>
+    <div class="fig"><svg viewBox="0 0 520 160" role="img" aria-label="Cut-away of the stub bore with a toothpick and rolled sandpaper">
+      <g id="bore"></g>
+    </svg></div>
+    <ul><li>The hole also breaks through into the bore, with a lip inside.</li><li>Roll a small piece of 400 grit tight round a toothpick, push it into the bore and twist. Or scrape with the knife tip.</li><li>The motor shaft must slide in.</li></ul>
+  </section>
+
+  <section class="warn"><h2>Don't</h2>
+    <ul><li>Hammer a bearing on.</li><li>Sand the 10 mm part above the flange, or the flange.</li><li>Use coarse paper (80–240 grit).</li><li>Put Loctite on yet.</li></ul>
+  </section>
+
+  <section class="done"><h2>When both stubs pass</h2>
+    <ul><li>Two bearings on each stub dry, both sitting flat to the step. Then take them off.</li><li>Then follow phase 7 step 3 on the build page: Loctite 641 on the seats, bearings on, leave 24 h. The Loctite locks a sliding fit, so it doesn't need to be tight.</li></ul>
+  </section>
+</div>
+
+<script>
+// Stub side view, 8 px per mm. Real sizes: spigot Ø10 × 3, flange Ø21 × 2, step Ø9.5 × 4.5, 8 mm section 13.5 long, set-screw hole Ø3 at 1.8 mm from the end.
+const S = 8;
+function stub(x0, cy, o = {}){
+  const r = d => d * S / 2, L = mm => mm * S;
+  let x = x0, out = '';
+  const part = (len, d, cls) => { out += `<rect x="${x}" y="${cy - r(d)}" width="${L(len)}" height="${2 * r(d)}" class="${cls}"/>`; const a = x; x += L(len); return [a, x]; };
+  const sp = part(3, 10, 'al'), fl = part(2, 21, 'al2'), sh = part(4.5, 9.5, 'al'), se = part(13.5, 8, 'al');
+  const hx = se[1] - L(1.8);
+  if (!o.noHole){
+    if (o.lip) out += `<circle cx="${hx}" cy="${cy}" r="${L(1.5) + 5}" class="hotf" opacity=".9"/>`;
+    out += `<circle cx="${hx}" cy="${cy}" r="${L(1.5)}" class="dark"/>`;
+  }
+  return {out, sp, fl, sh, se, hx, r, L};
+}
+const lead = (x1, y1, x2, y2, t, anchor = 'start', cls = '') => `<path d="M${x1} ${y1} L${x2} ${y2}" class="ld"/><text x="${x2 + (anchor === 'start' ? 4 : anchor === 'end' ? -4 : 0)}" y="${y2 + 4}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--hot)"/></marker></defs>`;
+document.querySelectorAll('svg').forEach(s => s.insertAdjacentHTML('afterbegin', defs));
+
+// 1: parts named
+{ const cy = 125, s = stub(110, cy, {lip:true}); let g = s.out;
+  const bx1 = s.se[0], bw = s.L(5);
+  g += `<rect x="${bx1}" y="${cy - s.r(16)}" width="${bw}" height="${2 * s.r(16)}" class="gh"/><rect x="${bx1 + bw}" y="${cy - s.r(16)}" width="${bw}" height="${2 * s.r(16)}" class="gh"/>`;
+  g += lead((s.sp[0] + s.sp[1]) / 2, cy - s.r(10), 20, 40, 'wheel spigot');
+  g += lead((s.fl[0] + s.fl[1]) / 2, cy - s.r(21), 196, 22, 'flange');
+  g += lead((s.sh[0] + s.sh[1]) / 2, cy + s.r(9.5), 40, 225, 'step: the bearings stop here');
+  g += lead(bx1 + bw, cy - s.r(16), 290, 22, 'the 2 bearings end up here (dashed)');
+  g += lead(s.hx, cy + 17, 330, 215, 'set-screw hole + raised lip', 'start', 'hott');
+  g += `<text x="420" y="${cy - 12}" text-anchor="middle" class="m">bearings go on from this end</text>`;
+  g += `<path d="M500 ${cy} L${s.se[1] + 10} ${cy}" class="arw"/>`;
+  document.getElementById('stub1').innerHTML = g; }
+
+// 2: lip close-up, before and after (surface profile)
+{ let g = '';
+  const prof = (x, lip, title, cls) => {
+    let p = `<text x="${x + 100}" y="24" text-anchor="middle" class="${cls}">${title}</text>`;
+    // aluminium cut-away with the hole going down
+    p += lip ? `<path d="M${x} 80 L${x + 92} 80 L${x + 92} 190 L${x} 190 Z" class="al"/><path d="M${x + 108} 80 L${x + 200} 80 L${x + 200} 190 L${x + 108} 190 Z" class="al"/>`
+             : `<path d="M${x} 80 L${x + 86} 80 L${x + 92} 86 L${x + 92} 190 L${x} 190 Z" class="al"/><path d="M${x + 114} 80 L${x + 200} 80 L${x + 200} 190 L${x + 108} 190 L${x + 108} 86 Z" class="al"/>`;
+    if (lip){ p += `<path d="M${x + 76} 79 Q${x + 86} 56 ${x + 93} 79" class="hot"/><path d="M${x + 107} 79 Q${x + 114} 56 ${x + 124} 79" class="hot"/>`;
+      p += lead(x + 120, 66, x + 160, 46, 'lip sticks up', 'start', 'hott');
+      p += `<rect x="${x + 30}" y="58" width="50" height="16" rx="3" class="st"/><text x="${x + 55}" y="52" text-anchor="middle" class="m">bearing hits it</text>`;
+      p += `<path d="M${x + 4} 66 L${x + 28} 66" class="arw"/>`;
+    } else {
+      p += lead(x + 112, 84, x + 196, 44, 'flush + tiny bevel', 'end', 'okt');
+      p += `<rect x="${x + 120}" y="62" width="50" height="16" rx="3" class="st"/><path d="M${x + 60} 70 L${x + 112} 70" class="arw"/>`;
+    }
+    p += `<text x="${x + 100}" y="208" text-anchor="middle" class="m">hole into the stub</text>`;
+    return p; };
+  g += prof(20, true, 'Now', 'not') + prof(290, false, 'After shaving', 'okt');
+  // knife icon twisting
+  g += `<path d="M262 40 L248 132" stroke="var(--line)" stroke-width="3"/><path d="M248 132 L246 150" stroke="var(--hot)" stroke-width="3"/><path d="M228 120 A20 8 0 1 0 270 120" class="arw"/><text x="258" y="34" text-anchor="middle" class="m">knife tip, twist</text>`;
+  document.getElementById('lip').innerHTML = g; }
+
+// 3: bevel the end
+{ const cy = 110, s = stub(40, cy, {}); let g = s.out;
+  const ex = s.se[1], top = cy - s.r(8);
+  g += `<circle cx="${ex - 4}" cy="${top + 4}" r="16" class="gh"/>`;
+  g += `<g transform="rotate(-45 ${ex} ${top})"><rect x="${ex - 70}" y="${top - 14}" width="140" height="12" rx="2" class="st"/></g>`;
+  g += `<text x="${ex + 50}" y="${top - 52}" class="m">file at 45°</text>`;
+  g += `<path d="M${ex + 26} ${cy - 30} A14 34 0 1 1 ${ex + 26} ${cy + 30}" class="arw"/><text x="${ex + 50}" y="${cy + 6}" class="hott">roll the stub</text>`;
+  // zoom
+  g += `<g transform="translate(400 120)"><path d="M-60 -30 L20 -30 L34 -16 L34 50 L-60 50 Z" class="al"/><path d="M20 -30 L34 -16" class="hot"/><text x="-12" y="72" text-anchor="middle" class="m">tiny bevel, ~0.5 mm</text></g>`;
+  document.getElementById('bevel').innerHTML = g; }
+
+// 4: shoe-shine
+{ const cy = 130, s = stub(60, cy, {}); let g = '';
+  g += `<rect x="${s.sp[0] - 8}" y="${cy - s.r(21) - 8}" width="${s.sh[1] - s.sp[0] + 16}" height="${2 * s.r(21) + 16}" rx="6" class="noz"/>`;
+  g += `<rect x="${s.se[0] + 2}" y="${cy - s.r(8) - 8}" width="${s.se[1] - s.se[0] + 6}" height="${2 * s.r(8) + 16}" rx="6" class="hotz"/>`;
+  g += s.out;
+  const mx = (s.se[0] + s.se[1]) / 2;
+  // strip: over the top of the stub and down both sides to the hands
+  g += `<path d="M${mx - 4} ${cy - s.r(8) - 2} L${mx + 4} ${cy - s.r(8) - 2} L${mx + 70} 26 L${mx + 58} 22 Z" fill="#b8865a" opacity=".85"/>`;
+  g += `<path d="M${mx - 4} ${cy + s.r(8) + 2} L${mx + 4} ${cy + s.r(8) + 2} L${mx + 70} 236 L${mx + 58} 240 Z" fill="#b8865a" opacity=".85"/>`;
+  g += `<rect x="${mx - 6}" y="${cy - s.r(8) - 3}" width="12" height="${2 * s.r(8) + 6}" fill="#b8865a" opacity=".6"/>`;
+  g += `<path d="M${mx + 90} 30 L${mx + 140} 30" class="arw"/><path d="M${mx + 140} 50 L${mx + 90} 50" class="arw"/><text x="${mx + 150}" y="44" class="hott">pull ends in turn</text>`;
+  g += `<path d="M${mx + 90} 226 L${mx + 140} 226" class="arw"/><path d="M${mx + 140} 206 L${mx + 90} 206" class="arw"/>`;
+  g += `<text x="${mx + 150}" y="130" class="m">every 10 strokes,</text><text x="${mx + 150}" y="146" class="m">turn the stub a bit</text>`;
+  g += `<text x="${(s.sp[0] + s.sh[1]) / 2}" y="${cy - s.r(21) - 16}" text-anchor="middle" class="not">don't sand</text>`;
+  g += `<text x="${s.se[0] + 14}" y="${cy + s.r(8) + 28}" text-anchor="start" class="hott">sand here only</text>`;
+  document.getElementById('shine').innerHTML = g; }
+
+// 5: test fit
+{ const cy = 110, s = stub(40, cy, {}); let g = s.out;
+  const bw = s.L(5), R = s.r(16);
+  g += `<rect x="${s.se[1] + 30}" y="${cy - R}" width="${bw}" height="${2 * R}" rx="3" class="st"/><rect x="${s.se[1] + 30}" y="${cy - s.r(8) - 6}" width="${bw}" height="${2 * s.r(8) + 12}" class="dark" opacity=".35"/>`;
+  g += `<path d="M${s.se[1] + 110} ${cy} L${s.se[1] + 80} ${cy}" class="arw"/><text x="${s.se[1] + 30 + bw / 2}" y="${cy + R + 20}" text-anchor="middle" class="m" dy="${-2 * R - 28}">spare bearing</text>`;
+  g += `<rect x="${s.se[0]}" y="${cy - R}" width="${bw}" height="${2 * R}" class="gh"/>`;
+  g += `<text x="${s.se[0] + s.L(5) / 2}" y="${cy + R + 20}" text-anchor="middle" class="okt">goal: here, with a firm push</text>`;
+  g += `<text x="360" y="40" class="okt">✓ firm finger push</text><text x="360" y="60" class="okt">✓ sits flat on the step</text><text x="360" y="80" class="okt">✓ no rocking</text><text x="360" y="100" class="not">✗ rocks = too far</text>`;
+  document.getElementById('test').innerHTML = g; }
+
+// 6: bore cut-away
+{ const cy = 80, x0 = 40; let g = '';
+  const L = 8 * 13.5, R = 32, br = 16.2;
+  g += `<path d="M${x0} ${cy - R} L${x0 + L} ${cy - R} L${x0 + L} ${cy - br} L${x0 + L - 72} ${cy - br} L${x0 + L - 72} ${cy + br} L${x0 + L} ${cy + br} L${x0 + L} ${cy + R} L${x0} ${cy + R} Z" class="al"/>`;
+  const hx = x0 + L - 14;
+  g += `<rect x="${hx - 12}" y="${cy - R}" width="24" height="${R - br}" class="bg"/>`;
+  g += `<path d="M${hx - 12} ${cy - br} l-4 5 M${hx + 12} ${cy - br} l4 5" class="hot"/>`;
+  g += lead(hx + 14, cy - br + 4, 250, 30, 'lip inside, where the hole breaks through', 'start', 'hott');
+  g += `<text x="${x0 + L - 36}" y="${cy + R + 20}" text-anchor="middle" class="m">bore for the motor shaft</text>`;
+  g += `<rect x="${x0 + L - 60}" y="${cy - 3}" width="150" height="6" rx="2" fill="#c9a26b"/><rect x="${x0 + L - 60}" y="${cy - 8}" width="56" height="16" rx="3" fill="#b8865a" opacity=".85"/>`;
+  g += `<path d="M${x0 + L + 100} ${cy - 30} A12 30 0 1 1 ${x0 + L + 100} ${cy + 30}" class="arw"/><text x="${x0 + L + 120}" y="${cy + 4}" class="m">toothpick + rolled 400 grit, twist</text>`;
+  document.getElementById('bore').innerHTML = g; }
+</script>

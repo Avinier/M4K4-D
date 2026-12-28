@@ -119,12 +119,29 @@ for side, tag in ((1, 'L'), (-1, 'R')):
     parts.append(('plug', f'AXLE_ALIGNMENT_PLUG_{tag}', plug))
 log('plugs added')
 
+# The bearing cap goes in as two halves (27 Dec): its Ø12.4 hole can't pass the Ø21 flange or
+# the Ø16 bearings, and the bearings are already pressed on. Page only: the droid CAD still has a
+# whole cap. The saw cut is vertical through the centre (X 0, 1 mm kerf), so each half keeps one
+# small key hole and two screw holes.
+from build123d import Box, Pos
+split = []
+for key, lbl, sh in parts:
+    if key == 'cap':
+        for half, x0, x1 in (('FRONT', 0.5, 20.0), ('REAR', -20.0, -0.5)):
+            piece = sh & (Pos((x0 + x1) / 2, 0, 42) * Box(x1 - x0, 400, 40))
+            split.append((key, f'{lbl}_{half}_HALF', piece))
+    else:
+        split.append((key, lbl, sh))
+cap_whole = {lbl: sh for key, lbl, sh in parts if key == 'cap'}
+parts = split
+log('caps split')
+
 # Facts the page states, measured here rather than typed in.
 facts = {}
 def find(lbl):
     return next(s for k, l, s in parts if l == lbl)
 try:
-    cap = find('AXLE_BEARING_CAP_L'); stub = find('WHEEL_L_STUB_SHAFT_8MM')
+    cap = cap_whole['AXLE_BEARING_CAP_L']; stub = find('WHEEL_L_STUB_SHAFT_8MM')
     facts['cap_to_stub_gap_mm'] = round(cap.distance_to(stub), 3)
 except Exception as e:
     log(f'gap check failed: {e}')

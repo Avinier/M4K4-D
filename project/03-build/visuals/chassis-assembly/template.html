@@ -154,13 +154,12 @@ footer p{margin:0 0 6px}
 
 <div class="page">
   <header class="top">
-    <p class="eyebrow">Chassis build · phase by phase · updated 21 Dec 2026</p>
+    <p class="eyebrow">Chassis build · phase by phase · updated 28 Dec 2026</p>
     <h1>Building the chassis</h1>
-    <p class="lede">Eight phases, in order. Phases 1 to 5 are done (20 Dec); phase 6 waits for the OnlyScrews order, dispatched 21 Dec. Every part in the 3D view is the robot's own CAD at its real position; parts slide in from a short distance to show which way they go in. Drag to turn, scroll or pinch to zoom; the arrow keys move between phases. Click a label to zoom in on those holes or screws; they turn pink.</p>
+    <p class="lede">Eight phases, in order. Phases 1 to 6 are done; phase 7, the axles, is next. Every part in the 3D view is the robot's own CAD at its real position; parts slide in from a short distance to show which way they go in. Drag to turn, scroll or pinch to zoom; the arrow keys move between phases. Click a label to zoom in on those holes or screws; they turn pink.</p>
     <ul class="state" aria-label="Where things stand">
-      <li><span class="pill done">Done 20 Dec</span><b>Phases 1 to 5</b><span>Inserts, the frame, both motors aligned, the nose pod and caster, both wheels.</span></li>
-      <li><span class="pill now">Can start now</span><b>Phase 6: body-bolt inserts, IMU pedestal, keel</b><span>The screw order came on 21 Dec: 3 M4×8 inserts, 3 M2×6 pan heads and 4 M3×30 socket heads. Next up.</span></li>
-      <li><span class="pill wait">Waits for the stubs</span><b>Phase 7: axles and wheels on</b><span>The two axle stubs are turned. Umesh CNC is drilling and tapping their holes (agreed 15 Dec). The grub screws and hub-cap screws came with the screw order.</span></li>
+      <li><span class="pill done">Done</span><b>Phases 1 to 6</b><span>Inserts, the frame, both motors aligned, the nose pod and caster, both wheels, body-bolt inserts, IMU pedestal and keel.</span></li>
+      <li><span class="pill now">Now</span><b>Phase 7: axles and wheels on</b><span>Stubs drilled and tapped, bearings on. The order changed on 28 Dec: the cap screws go through the cap halves before the stub goes into the housing.</span></li>
       <li><span class="pill later">Later</span><b>Phase 8: sensors, drivers, battery</b><span>The two driver boards are built in bench Lesson 7, now. The rest waits for the PCB order (nose sensor board, balance fuse cards), the nose springs and the GH housings.</span></li>
     </ul>
   </header>
@@ -361,19 +360,31 @@ const PHASES = [
   check:['The M4 inserts sit flush with the deck top and don’t spin.','The keel sits flat on the crossmember; the shoe is at its stop.'],
   warn:['Don’t use the keel screws to pull a warped face flat.'],
   note:'Do this phase now, before or after the axles in phase 7. Phase 8 needs it done: the IMU board sits on the pedestal.'},
- {id:'phase-7', status:'wait', title:'Axles in, wheels on', dur:16,
-  summary:'Bearings onto the aluminium stubs, cartridge into the housing, housing settles on the shaft, wheel and hub cap on.',
+ {id:'phase-7', status:'now', title:'Axles in, wheels on', dur:48,
+  summary:'Cap cut in two, its halves and screws round the stub, all of it into the housing, housing onto the motor shaft, set screw. Then the wheel and hub cap.',
   body:[
-   'Take the two M3×3 cup-point grub screws and two M3×10 hub-cap screws from the screw order. File two grubs down to 2.5 mm at the hex end. When the stubs arrive, try a bearing on each seat and each stub’s bore on its motor shaft.',
-   'Loctite 641 on a stub’s bearing seats. Press both bearings on from the shaft end, pushing on the inner ring only, until the second meets the shoulder. Let it cure as the pack says; full strength usually takes 24 h.',
-   'Push this cartridge into the housing seat from the outside until the first outer ring meets the shoulder, and put the cap over the outer rings. Turn the stub’s set-screw hole to face up, then pulse the motor from the bench supply until the shaft’s flat faces up too. The shaft is too stiff to turn by hand.',
-   'Slide the stub onto the shaft and seat the housing on the plate. Start the four M3×16 finger-tight only, so the housing can still shift. Set screw through the housing slot onto the flat, Loctite 222, snug. Paint a thin line across the screw and stub to show any slip.',
-   'Turn the stub a few turns by its flange, or run the motor a few seconds at about 3 V, then stop. Tighten the housing screws diagonally in two passes, snug then 0.4 N·m, turning the stub between passes.',
-   'Wheel: rim bore onto the spigot until the web sits flat on the flange, three M3×6 with Loctite 222, 0.3 N·m. Hub cap over its two pegs, M3×10 into the stub’s centre, 0.2 N·m, holding the tyre while you tighten.'],
-  need:['Both stubs, 4 bearings','8 × M3×16 (from phase 3), 6 × M3×6 button','From the screw order: 2 × M3×3 cup-point grub, 2 × M3×10 button','Loctite 641 and 222','Vice or press with a tube on the inner ring; the bench supply'],
-  check:['The stub turns as freely after the last pass as before it, and there’s no end play you can feel.','The wheel spins with no wobble at the tyre edge.','At 6.0 V with no load the motor draws 0.19 A or less: 0.14 A on its own in Lesson 4, plus the 0.05 A allowed.'],
-  warn:['Never tighten the housing screws while the motor runs: the key sits 0.35 mm from the flange. If the stub got stiffer, loosen all four and settle it again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
-  note:'After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
+   'File two M3×3 grub screws down to 2.5 mm long, from the hex end. These are the set screws.',
+   'Mark a line across each cap, through the middle: halfway between the two big holes at the top, and halfway between the two at the bottom. Each half then has one small hole and two big ones.',
+   'Clamp the cap flat between two bits of wood and saw along the line with a hacksaw. File both cut edges straight and take off the burrs. Keep each pair together.',
+   'Put two M3×16 through each cap half. Then close the two halves round the stub, from the front and the back, in the gap between the bearings and the flange, screws pointing at the bearings. This has to be done now: once the stub is in the housing, the screw heads can’t get past its flange.',
+   'Push the stub, bearings, cap halves and screws together into the housing from the outside. Guide the four screws into their holes, and push until the first bearing stops on the step.',
+   'Turn the stub until its set-screw hole faces up.',
+   'Pulse the motor from the bench supply until the flat on its shaft faces up. The shaft is too stiff to turn by hand.',
+   'Slide the stub onto the motor shaft and seat the housing on the plate.',
+   'Start the four screws into the plate, a turn or two each in rotation, while you press the housing on: their tips stick out about 1 mm, so it only sits flat once they have all caught. Then finger-tight only, so the housing can still shift.',
+   'Set screw through the housing slot onto the shaft flat: one drop of Loctite 222, snug only. If it catches on the plate on the way down, loosen the four screws half a turn and ease the housing out a little: the plate’s groove is 0.2 mm too shallow for the screw. If it catches the end of the slot, file the slot end about 0.5 mm toward the flange.',
+   'Paint a thin line across the set screw and the stub. If the line breaks later, the stub has slipped.',
+   'Turn the stub a few turns by its flange, or run the motor a few seconds at about 3 V. Then stop the motor.',
+   'Tighten the four housing screws in diagonal order: snug, turn the stub, then 0.4 N·m.',
+   'Push the wheel on, its bore over the stub, until the web sits flat on the stub’s flange. Turn it until its three holes line up.',
+   'Three M3×6 button heads with Loctite 222 through the web into the flange: 0.3 N·m.',
+   'Hub cap on, over its two pegs.',
+   'One M3×10 button head through the hub cap into the stub’s centre: 0.2 N·m. Hold the tyre so the wheel doesn’t turn.',
+   'Spin the wheel by hand: free, no wobble, no rubbing. Then do the right side the same way.'],
+  need:['Both stubs with their bearings, both housings, both caps','A hacksaw, a flat file, two scraps of wood for the vice','8 × M3×16 button (from phase 3)','From the screw order: 2 × M3×3 cup-point grub, 6 × M3×6 button, 2 × M3×10 button','Loctite 222, a paint pen or nail polish','1.5 mm and 2 mm keys, torque screwdriver, the bench supply'],
+  check:['Both cap halves sit flat on the housing face, and neither touches the stub when it turns.','The stub turns as freely after the last pass as before it, with no end play you can feel.','The wheel spins with no wobble at the tyre edge (0.3 mm or less).','At 6.0 V with the wheel off the ground, each motor draws 0.19 A or less (0.14 A on its own in Lesson 4, plus 0.05 A allowed).'],
+  warn:['The saw line must miss all six holes: through the middle, halfway between the big holes.','Never tighten the housing screws while the motor runs. If the stub gets stiffer after tightening, loosen all four and do steps 12 and 13 again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
+  note:'Why the cap is cut: its 12.4 mm hole can’t get past the stub’s 21 mm flange or the 16 mm bearings, and the bearings are already pressed on. The halves close round the stub in the 4.5 mm gap between the bearings and the flange instead, and the four screws clamp them onto the bearings’ outer rings (decided 27 Dec). The screws go through the halves first because their heads overlap the flange by about 1.3 mm (corrected 28 Dec; each move here is checked against the CAD). The numbers on the 3D labels match these steps; click one to zoom in. The housing is drawn see-through so you can see the stub and the set screw. After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
  {id:'phase-8', status:'later', title:'Then: sensors, drivers and battery', dur:12,
   summary:'What finishes the chassis after the mechanics, and what each part waits for.',
   body:[
@@ -501,6 +512,7 @@ function renderCard(){
 function renderLegend(){
   const lg = $('#legend'); lg.innerHTML = '';
   const items = [['#c9a227','Brass insert'],['#9aa1a8','Screw'],['#ffd36b','Yellow text: what to use']];
+  if (cur > 0) items.push(['#19c37d','Screw going in']);
   if (cur === 2) items.push(['#e07b2a','Alignment plug']);
   if (cur === 7) items.push(['#4f8fd6','Not fitted yet']);
   if ($('#dimBox').checked && cur > 0) items.push(['#8e9499','Earlier phase']);
@@ -624,7 +636,7 @@ function initGL(){
   const METAL = new Set(['cap','stub','bearing','motor','shaft']);
   const EDGED = new Set(['front','rear','carrier','housing','podseat','keel','rim','ring','hubcap','tyre','shoe','imuped','fuseshelf','cap','stub','plug','casterbase','casterhousing','motor']);
   const GHOST = new Set(['strap','foam','driver','scr_driver','imuboard','gp2y','lid','scr_lid','nosecap','spring','magnet','hall','bezel','shim','tcrt','scr_bezel','cell','bms','hatch','scr_hatch','tubplate','scr_tub']);
-  const MUTED = new T.Color('#8e9499');
+  const MUTED = new T.Color('#8e9499'), SCREW_NOW = new T.Color('#19c37d');
 
   function b64(s, Type){ const bin = atob(s); const u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Type(u.buffer); }
   const sideOf = n => /(^|_)(L|LEFT)(_|$)/.test(n) ? 1 : (/(^|_)(R|RIGHT)(_|$)/.test(n) ? -1 : 0);
@@ -640,7 +652,7 @@ function initGL(){
     geo.computeVertexNormals();
     const base = new T.Color(colorOf(p.k));
     const metal = METAL.has(p.k) || p.k.startsWith('scr_') || p.k.startsWith('ins_');
-    const mat = new T.MeshStandardMaterial({color:base.clone(), roughness: metal ? 0.34 : 0.66, metalness: metal ? 0.85 : 0.02, envMapIntensity: metal ? 0.9 : 0.35, side:T.DoubleSide, emissive:new T.Color('#ffb020'), emissiveIntensity:0});
+    const mat = new T.MeshStandardMaterial({color:base.clone(), roughness: metal ? 0.34 : 0.66, metalness: metal ? 0.85 : 0.02, envMapIntensity: metal ? 0.9 : 0.35, side:T.DoubleSide, emissive:new T.Color(p.k.startsWith('scr_') ? '#19c37d' : '#ffb020'), emissiveIntensity:0});
     const mesh = new T.Mesh(geo, mat); mesh.castShadow = true; mesh.receiveShadow = true;
     const grp = new T.Group(); grp.add(mesh);
     let edges = null;
@@ -711,6 +723,7 @@ function initGL(){
       if (BENCH_WHEEL.has(k)) return {vis:false, off:Z3, look:'n', glow:0};
       const R = poseOld(P, 4, 1); if (R.vis && dim && R.look === 'n') R.look = 'm'; return R;
     }
+    if (ph === 6 && P7KEYS.has(k)) return pose7(P, t);
     if (ph > 5) return poseOld(P, ph - 1, t);
     if (ph === 2 && P3KEYS.has(k)) return pose3(P, t);
     if (ph === 3) return poseOld(P, 3, t * 0.58);   // phase 4 now ends after the nose pod
@@ -745,6 +758,43 @@ function initGL(){
       R.vis = t >= .655 && t < .885;
       R.off = t < .80 ? arrive(t, .66, .72, Y(14)) : mul3(Y(14), seg(t, .84, .88)); R.glow = bump(t, .66, .72); return R;
     }
+    return R;
+  }
+  // Phase 7, step by step (both sides move together; the labels sit on the left one). The bearings are already on the
+  // stubs, so the cap goes on as two halves (extract.py splits it at X 0). The M3x16 heads can't pass the flange, so each half
+  // carries its two screws round the stub before the stub enters the housing (final/v1/cad/check_assembly_paths.py).
+  const P7KEYS = new Set(['shaft', 'stub', 'bearing', 'scr_set', 'housing', 'cap', 'scr_cap', 'rim', 'tyre', 'ring', 'scr_ring', 'ins_rim', 'scr_wheel', 'hubcap', 'scr_hubcap']);
+  const g7 = (t, a, b) => { const k = clamp((t - a) / (b - a + .03)); return k <= 0 || k >= 1 ? 0 : Math.sqrt(Math.sin(Math.PI * k)); };
+  function pose7(P, t){
+    const k = P.k, s = P.s, R = {vis:true, off:Z3, look:'n', glow:0};
+    const Y = v => [0, v * s, 0], PARK = 60, BENCH = [0, 90 * s, 30], CAPB = [0, 55 * s, 62];
+    if (k === 'shaft'){ const r = poseOld(P, 5, 1); r.glow = g7(t, .32, .35); return r; }                       // 7 flat up
+    const home = t < .35 ? Y(PARK) : t < .68 ? lerp3(Y(PARK), Y(0.3), seg(t, .35, .42)) : lerp3(Y(0.3), Z3, seg(t, .68, .72));   // 8 onto the plate, 0.3 loose so the set screw clears it; 13 pulled up
+    const cart = t < .24 ? BENCH : t < .26 ? lerp3(BENCH, Y(90), seg(t, .24, .26)) : t < .35 ? lerp3(Y(90), Y(PARK), seg(t, .26, .29)) : home;   // 5 into the housing
+    const half = sx => {                                                                                          // 3 sawn, 4 round the stub, then with it
+      const apart = add3(CAPB, [7 * sx, 0, 0]), side = add3(BENCH, [30 * sx, 0, 0]);
+      return t < .16 ? lerp3(CAPB, apart, seg(t, .11, .15)) : t < .21 ? lerp3(apart, side, seg(t, .19, .205)) : t < .24 ? lerp3(side, BENCH, seg(t, .21, .235)) : cart;
+    };
+    if (k === 'stub' || k === 'bearing'){
+      R.off = cart;
+      R.glow = k === 'stub' ? Math.max(g7(t, .29, .32), g7(t, .63, .67)) : g7(t, .24, .29) * 0.6; return R;     // 6 hole up, 12 settle
+    }
+    if (k === 'housing'){ R.look = 'see'; R.off = home; return R; }
+    if (k === 'cap'){                                                                                             // 2 marked, 3 sawn, 4 closed round the stub
+      R.vis = t >= .045; R.off = half(P.front ? 1 : -1); R.glow = Math.max(g7(t, .05, .09), g7(t, .11, .15), g7(t, .205, .235)); return R;
+    }
+    if (k === 'scr_cap'){                                                                                         // 4 into the halves, 9 into the plate, 13 tightened
+      R.vis = t >= .155; R.off = add3(add3(half(P.cx > 0 ? 1 : -1), arrive(t, .16, .185, Y(24))), Y(1.5 * (1 - seg(t, .43, .50))));
+      R.glow = Math.max(g7(t, .16, .19), g7(t, .43, .51), g7(t, .68, .72)); return R;
+    }
+    if (k === 'scr_set'){                                                                                         // 1 filed, 10 in, 11 paint line
+      if (t < .05){ R.off = add3(BENCH, [0, 0, 16]); R.glow = g7(t, 0, .03); return R; }
+      R.vis = t >= .53; R.off = add3(home, arrive(t, .535, .58, [0, 0, 24])); R.glow = Math.max(g7(t, .535, .58), g7(t, .59, .62)); return R;
+    }
+    const W = {scr_wheel:[[.805, .845], Y(28)], hubcap:[[.855, .885], Y(24)], scr_hubcap:[[.895, .93], Y(30)]}[k];   // 15, 16, 17
+    if (W){ R.vis = t >= W[0][0] - .005; R.off = arrive(t, W[0][0], W[0][1], W[1]); R.glow = g7(t, W[0][0], W[0][1]); return R; }
+    R.vis = t >= .73; R.off = arrive(t, .735, .79, Y(90));                                                        // 14 the bench-built wheel slides on
+    R.glow = k === 'rim' ? g7(t, .735, .79) * 0.5 : k === 'tyre' ? g7(t, .94, .98) * 0.5 : 0;                   // 18 spin
     return R;
   }
   function poseOld(P, ph, t){
@@ -993,11 +1043,25 @@ function initGL(){
      ['IMU pedestal: tie through the groove first\nM2×6 pan head · 2, snug', [21, 0, 62], [-10, -60, 40], .22, 0, .42],
      ['Keel, from below\nM3×30 socket head · 4, 0.3 N·m', [-40, 5, 8], [-25, 40, -25], .54, 0, .76],
      ['Wear shoe slides in from the front\nM2×6 pan head · 1, from the left side', [-27, 5, 6], [10, 50, -28], .76, 0, 1]],
-    [['Bearings onto the stub\nLoctite 641, push on the inner ring only', [0, 159, 50], [25, 25, 32], .04, 0, .20],
-     ['Cartridge into the housing, cap on', [0, 127, 50], [25, 25, 32], .20, 0, .38],
-     ['Housing screws: finger-tight, settle, then 0.4 N·m\nM3×16 button head · 4 (from phase 3)', [8, 88, 50], [30, 30, 30], .52, 0, .74],
-     ['Set screw, through the housing slot\nM3×3 grub filed to 2.5 mm\n+ Loctite 222, snug', [0, 74.8, 46], [30, -30, 45], .60, 0, .74],
-     ['Wheel and hub cap\nM3×6 button head · 3 + Loctite 222, 0.3 N·m\nhub cap: M3×10 button head · 1, 0.2 N·m', [0, 100, 42], [30, 30, 30], .76, 0, 1]],
+    [['File two grub screws to 2.5 mm\nM3×3 cup point, from the hex end', [0, 164.8, 92], [25, 20, 25], .00, 1, .05],
+     ['Mark each cap across the middle\nhalfway between the big holes, top and bottom', [0, 142.7, 120], [20, 20, 22], .05, 2, .10],
+     ['Saw it in two, file the edges\nhacksaw; cap flat between two bits of wood', [7.5, 142.7, 104], [25, 20, 20], .10, 3, .16],
+     ['Two screws through each half first\nM3×16 button head · 4', [15.5, 145.9, 112.5], [25, 20, 20], .16, 4, .19],
+     ['Close the halves round the stub\nin the gap between bearing and flange', [10, 177.7, 82], [25, 20, 30], .19, 4, .24],
+     ['Stub, halves and screws into the housing\ntogether, until the first bearing stops', [0, 152, 52.5], [25, 20, 30], .24, 5, .29],
+     ['Turn the stub: set-screw hole up', [0, 134.8, 46], [25, 15, 35], .29, 6, .32],
+     ['Pulse the motor: shaft flat up\nbench supply; too stiff to turn by hand', [0, 80, 44], [25, 20, 35], .32, 7, .35],
+     ['Stub onto the shaft\nhousing onto the plate', [0, 80, 58], [25, 25, 30], .35, 8, .42],
+     ['Start all four a little at a time\npress the housing on; finger-tight only', [8.5, 89.4, 50.5], [25, 20, 30], .42, 9, .53],
+     ['Set screw through the slot onto the flat\nM3×3 grub (filed) + Loctite 222, snug only', [0, 74.8, 46], [20, 10, 30], .53, 10, .59],
+     ['Paint a line across set screw and stub\nshows any slip later', [0, 74.8, 46], [20, 10, 30], .59, 11, .63],
+     ['Settle: turn the stub a few turns\nor run the motor 3 s at 3 V, then stop', [0, 94, 52.5], [25, 20, 30], .63, 12, .68],
+     ['Tighten diagonally: snug, then 0.4 N·m\nmotor stopped; turn the stub between passes', [-8.5, 89.4, 33.5], [25, 25, -20], .68, 13, .73],
+     ['Wheel on, web flat on the stub flange\nline up the three holes', [34, 97, 42], [30, 20, 10], .73, 14, .80],
+     ['Wheel screws into the flange\nM3×6 button head · 3 + Loctite 222, 0.3 N·m', [7, 98.6, 46], [30, 25, 30], .80, 15, .85],
+     ['Hub cap over its two pegs', [0, 101, 50], [25, 20, 30], .85, 16, .89],
+     ['Hub-cap screw into the stub centre\nM3×10 button head · 1, 0.2 N·m; hold the tyre', [0, 101, 42], [30, 25, 42], .89, 17, .94],
+     ['Spin it: free, no wobble, no rubbing\nthen the right side', [0, 84, 84], [25, 15, 20], .94, 18, 1]],
     [['Driver boards: soldering lesson first\nM2.5×6 round head · 2 per board, 0.15 N·m', [47, 44, 68], [25, 40, 38], .04, 0, 1],
      ['IMU board: its ESP32 check first\nfoam tape, held by the tie', [21, 0, 64], [-10, -50, 45], .18, 0, 1],
      ['Nose sensor: Hall board (PCB) + springs\nlid: M2×8 countersunk · 1', [127, 10, 33], [-3, -40, 57], .30, 0, 1],
@@ -1018,7 +1082,8 @@ function initGL(){
     [[K('casterbase', 'scr_caster'), null], [K('scr_pod'), null]],
     [[KL('ins_rim'), null], [KL('ins_rim'), null], [KL('tyre'), null], [KL('tyre'), null], [KL('ring'), null], [KL('scr_ring'), null], [KL('ring'), null]],
     [[P => P.k === 'ins_m4' && P.cx < 0, UP], [P => P.k === 'ins_m4' && P.cx > 0, UP], [K('imuped', 'scr_imu', 'imutie'), null], [K('scr_keel'), null], [K('shoe', 'scr_shoe'), null]],
-    [[KL('bearing'), null], [KL('stub', 'cap'), null], [KL('scr_cap'), null], [KL('scr_set'), null], [KL('scr_wheel', 'scr_hubcap'), null]],
+    [[KL('scr_set'), null], [KL('cap'), null], [KL('cap'), null], [KL('scr_cap'), null], [KL('cap'), null], [KL('stub', 'bearing', 'cap', 'scr_cap'), null], [KL('stub'), null], [KL('shaft'), null], [KL('housing', 'stub'), null], [KL('scr_cap'), null],
+     [KL('scr_set'), null], [KL('scr_set'), null], [KL('stub'), null], [KL('scr_cap'), null], [KL('rim'), null], [KL('scr_wheel'), null], [KL('hubcap'), null], [KL('scr_hubcap'), null], [KL('tyre'), null]],
     [[K('driver', 'scr_driver'), null], [K('imuboard'), null], [K('hall', 'spring', 'magnet', 'scr_lid'), null], [K('tcrt', 'bezel', 'shim', 'scr_bezel'), null], [K('cell', 'bms', 'scr_hatch', 'strap', 'foam'), null]]
   ];
   const VIEW_NUM = {2: [0.2, 1, 0.9]};   // table row 2 covers both modules' rail ends
@@ -1049,7 +1114,7 @@ function initGL(){
     [[0, [270, 165, 15], [110, 0, 30]]],
     [[0, [215, 340, 150], [0, 150, 42]]],
     [[0, [210, 270, 230], [30, 0, 48]], [.44, [210, 270, 230], [30, 0, 48]], [.52, [-235, 165, 5], [-40, 0, 22]]],
-    [[0, [200, 320, 160], [0, 105, 42]]],
+    [[0, [65, 255, 140], [0, 165, 86]], [0.04, [65, 255, 140], [0, 165, 86]], [0.07, [125, 325, 180], [0, 152, 85]], [0.185, [125, 325, 180], [0, 152, 85]], [0.205, [115, 335, 170], [0, 165, 70]], [0.238, [115, 335, 170], [0, 165, 70]], [0.255, [130, 320, 150], [0, 152, 52]], [0.316, [130, 320, 150], [0, 152, 52]], [0.33, [115, 240, 135], [0, 80, 44]], [0.348, [115, 240, 135], [0, 80, 44]], [0.37, [125, 265, 140], [0, 95, 44]], [0.415, [125, 265, 140], [0, 95, 44]], [0.44, [62, 195, 98], [0, 88, 42]], [0.525, [62, 195, 98], [0, 88, 42]], [0.55, [30, 125, 150], [0, 76, 46]], [0.625, [30, 125, 150], [0, 76, 46]], [0.645, [120, 250, 135], [0, 88, 44]], [0.67, [120, 250, 135], [0, 88, 44]], [0.69, [62, 195, 98], [0, 88, 42]], [0.725, [62, 195, 98], [0, 88, 42]], [0.75, [200, 330, 160], [0, 120, 42]], [0.8, [200, 330, 160], [0, 120, 42]], [0.815, [78, 222, 112], [0, 98, 44]], [0.845, [78, 222, 112], [0, 98, 44]], [0.86, [120, 270, 125], [0, 100, 44]], [0.885, [120, 270, 125], [0, 100, 44]], [0.9, [78, 222, 112], [0, 98, 44]], [0.93, [78, 222, 112], [0, 98, 44]], [0.96, [200, 330, 160], [0, 105, 42]]],
     [[0, [240, 270, 230], [35, 0, 40]]]
   ];
   function camAt(ph, t){
@@ -1081,7 +1146,9 @@ function initGL(){
         m = P.mat;
         if (r.look === 'm'){ m.color.copy(P.base).lerp(MUTED, 0.62); m.metalness = 0.05; }
         else { m.color.copy(P.base); m.metalness = P.metal ? 0.85 : 0.02; }
-        m.emissiveIntensity = r.glow * 0.55;
+        const scr = P.k.startsWith('scr_');
+        if (scr && r.glow > 0){ m.color.lerp(SCREW_NOW, Math.min(1, r.glow * 1.3)); m.metalness = 0.85 - 0.65 * r.glow; }
+        m.emissiveIntensity = r.glow * (scr ? 0.8 : 0.55);
       }
       const hi = !!(focus && focus.set.has(P));
       if (hi) m = hiMat;
@@ -1271,6 +1338,8 @@ function initGL(){
     // Test hook (?debug): screen position of each visible label, and the focus state.
     labelXY: () => { const r = renderer.domElement.getBoundingClientRect(); return labelObjs.map((o, i) => { if (!o.g.visible) return null; const s = (o.sp2 && o.sp2.visible) ? o.sp2 : o.sp; const v = s.position.clone().project(camera); return {i, text:o.text, x:r.left + (v.x + 1) / 2 * r.width, y:r.top + (1 - v.y) / 2 * r.height}; }).filter(Boolean); },
     focusState: () => focus ? {labels:[...focus.labels], parts:[...focus.set].map(P => P.n)} : null,
+    // Test hook (?debug): every part's offset from its fitted place at time u of phase q (feeds the CAD collision check).
+    poses: (q, u) => parts.map(P => { const r = pose(P, q, u); return [P.n, r.vis ? r.off.map(v => +v.toFixed(3)) : null]; }),
     // Test hook (?debug): for each label, the parts it lights up and how far its dot sits from the nearest of them.
     debugLabels: () => {
       const out = [];
