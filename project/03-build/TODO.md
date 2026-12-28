@@ -8,6 +8,8 @@
 
 **Chassis, what's left to finish it (2026-12-23):** [01-chassis/v1/chassis-todo.md](01-chassis/v1/chassis-todo.md)
 
+**Assembly audit (2026-12-27):** [final/v1/assembly-path-audit.md](final/v1/assembly-path-audit.md): build order, seven traps, metal parts to test now. The builder's answers (28 Dec): hub redrawn ([D-152](decisions.md#d-152)), head fit test ready to print ([04-print/03-head](../04-print/03-head/README.md)), balance bar left for later, phase 7 page corrected.
+
 ## Order
 
 - [ ] **Fasteners and inserts for the whole robot: 297 pieces, listed in [fastener-count.md](fastener-count.md) (2026-12-17).** Counted from the CAD and BOM against the builder's in-hand list (only two orders were ever placed: OnlyScrews 29 Oct and 29 Nov). The biggest lines: 55 × M2 × 3 inserts (OD 3.6, head), 34 × M2 × 6 pan heads, 22 × M3 × 6 inserts, 18 × M2 × 5 and 17 × M2 × 4 pan heads, 16 × M3 × 6 button heads. For the chassis build now: 6 × M4 × 8 inserts (phase 1), the M2 × 6 pan heads (IMU, wear shoe), 7 × M3 × 30 socket heads (keel), 9 × M3 × 3 grubs and 5 × M3 × 10 (phase 6). Check the four items flagged in that file before buying them.

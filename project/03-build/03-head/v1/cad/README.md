@@ -212,6 +212,7 @@ is the order they now imply.
 
 1. **Frame, on the bench.**
    - Fit the bearing cartridge to the pitch frame (four M2 × 25 from above).
+   - **Corrected 2026-12-27 for D-120's horn and collar:** put the horn + collar in the gap behind the block first, then the roll servo from behind; with the servo bolted in they can't reach the spline. The pitch servo slides into its open bracket from the front and below, before the cradle ([audit §2](../../../final/v1/assembly-path-audit.md#2-build-order)).
    - Fit the roll servo and coupler, and the pitch servo on its collar. Press its horn onto the spline, without the centre screw.
    - Press the Ø2 pitch-stop dowel into the frame lug.
    - Push the Ø6 roll spindle through the bearings into the coupler. Slide the cradle onto the spindle's D-flat and drive the M3 × 5 set screw (HD-012) from above, then clamp the coupler.

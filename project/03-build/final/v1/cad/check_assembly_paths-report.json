@@ -1,0 +1,711 @@
+{
+ "script": "check_assembly_paths",
+ "passed": 44,
+ "total": 44,
+ "rows": [
+  {
+   "phase": "axle",
+   "part": "whole cap",
+   "state": "stub + bearings in",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.5,
+    "+X": 1.5,
+    "-Y": 0.0,
+    "+Y": 3.2,
+    "-Z": 1.5,
+    "+Z": 1.5
+   }
+  },
+  {
+   "phase": "axle",
+   "part": "one M3x16 cap screw",
+   "state": "stub already in the housing",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 1.6,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "axle",
+   "part": "front cap half with its 2 screws",
+   "state": "sideways onto stub + bearings, housing off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.6,
+    "+X": "out",
+    "-Y": 0.0,
+    "+Y": 1.6,
+    "-Z": 1.8,
+    "+Z": 1.8
+   }
+  },
+  {
+   "phase": "axle",
+   "part": "rear cap half with its 2 screws",
+   "state": "same, front half on",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": "out",
+    "+X": 0.8,
+    "-Y": 0.0,
+    "+Y": 1.6,
+    "-Z": 1.8,
+    "+Z": 1.8
+   }
+  },
+  {
+   "phase": "axle",
+   "part": "stub + bearings + halves + 4 screws",
+   "state": "together into the housing on the plate",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": "out",
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "axle",
+   "part": "wheel",
+   "state": "cap and housing on",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": "out",
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "body",
+   "part": "front-left foot",
+   "state": "body frame already on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.6,
+    "+X": 0.8,
+    "-Y": 1.2,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "body",
+   "part": "front-left foot",
+   "state": "before the body frame, from the left",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.6,
+    "+X": 0.8,
+    "-Y": 1.2,
+    "+Y": "out",
+    "-Z": 0.0,
+    "+Z": 0.8
+   }
+  },
+  {
+   "phase": "body",
+   "part": "body frame",
+   "state": "over the foot already in place",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "body",
+   "part": "M4 bolt 1",
+   "state": "frame on, from above",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 39.6
+   }
+  },
+  {
+   "phase": "body",
+   "part": "M4 bolt 2",
+   "state": "frame on, from above",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "body",
+   "part": "M4 bolt 3",
+   "state": "frame on, from above",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "body",
+   "part": "M4 bolt 4",
+   "state": "from below",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.3,
+    "+X": 0.3,
+    "-Y": 0.3,
+    "+Y": 0.3,
+    "-Z": "out",
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "servo + drive hub + shaft",
+   "state": "bench, tray and Pi in",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 1.0,
+    "-Y": 1.0,
+    "+Y": 1.0,
+    "-Z": 20.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "servo + drive hub + shaft",
+   "state": "body on the chassis",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 1.0,
+    "-Y": 1.0,
+    "+Y": 1.0,
+    "-Z": 20.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "big bearing",
+   "state": "into its housing",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "neck gear",
+   "state": "clamp ring on",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "rotor",
+   "state": "from below",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": "out",
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "whole bearing cartridge",
+   "state": "servo and shaft in, no pinion",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "whole bearing cartridge",
+   "state": "pinion already on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "pinion unit",
+   "state": "cartridge in, disc off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "pinion unit",
+   "state": "head disc on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.4
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "neck liner",
+   "state": "head disc off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "neck liner",
+   "state": "head disc on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "head disc + legs",
+   "state": "pinion on",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "body shell + arches",
+   "state": "pinion on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.0,
+    "+X": 1.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 6.0
+   }
+  },
+  {
+   "phase": "yaw",
+   "part": "body shell + arches",
+   "state": "pinion off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.0,
+    "+X": 1.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "head",
+   "part": "roll horn + collar",
+   "state": "bearing block on, servo out",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 5.6,
+    "+X": 2.4,
+    "-Y": "out",
+    "+Y": 8.8,
+    "-Z": 2.4,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "head",
+   "part": "roll horn + collar",
+   "state": "bearing block on, servo bolted in",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.2,
+    "+X": 2.5,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "roll servo",
+   "state": "from behind, collar waiting in the gap",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": "out",
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "roll spindle",
+   "state": "from the front, cradle off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.6,
+    "+X": "out",
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "roll spindle",
+   "state": "cradle on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.6,
+    "+X": 0.3,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "pitch servo + horn",
+   "state": "cradle off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.2,
+    "+X": 0.5,
+    "-Y": 0.0,
+    "+Y": 8.8,
+    "-Z": 0.2,
+    "+Z": 0.2
+   }
+  },
+  {
+   "phase": "head",
+   "part": "pitch servo + horn",
+   "state": "cradle on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.4,
+    "-Y": 0.0,
+    "+Y": 8.8,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "cradle",
+   "state": "onto the spindle",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": "out",
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "display frame",
+   "state": "lower skin on, upper off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": "out",
+    "-Y": 7.0,
+    "+Y": 2.0,
+    "-Z": 1.5,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "head",
+   "part": "display frame",
+   "state": "both skins on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 4.0,
+    "+Y": 2.0,
+    "-Z": 1.5,
+    "+Z": 3.5
+   }
+  },
+  {
+   "phase": "head",
+   "part": "upper skin",
+   "state": "last",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": "out"
+   }
+  },
+  {
+   "phase": "head",
+   "part": "head, skins on, ears off",
+   "state": "into the yoke",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 1.2,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.6
+   }
+  },
+  {
+   "phase": "head",
+   "part": "pivot pin",
+   "state": "ears off",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": "out",
+    "+Y": 0.2,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "head",
+   "part": "pivot pin",
+   "state": "ears on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 11.0,
+    "+Y": 0.2,
+    "-Z": 0.0,
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "chassis",
+   "part": "battery pack",
+   "state": "hatch and straps off, from below",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.2,
+    "+X": 1.8,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": "out",
+    "+Z": 1.8
+   }
+  },
+  {
+   "phase": "chassis",
+   "part": "balance bar",
+   "state": "hatch off, from below",
+   "want": "free",
+   "got": "free",
+   "ok": true,
+   "straight_mm": {
+    "-X": 1.2,
+    "+X": 1.6,
+    "-Y": 0.8,
+    "+Y": 0.8,
+    "-Z": "out",
+    "+Z": 0.0
+   }
+  },
+  {
+   "phase": "chassis",
+   "part": "balance-bar screw",
+   "state": "regulator plate on",
+   "want": "trapped",
+   "got": "trapped",
+   "ok": true,
+   "straight_mm": {
+    "-X": 0.0,
+    "+X": 0.0,
+    "-Y": 0.0,
+    "+Y": 0.0,
+    "-Z": 0.0,
+    "+Z": 0.4
+   }
+  }
+ ]
+}

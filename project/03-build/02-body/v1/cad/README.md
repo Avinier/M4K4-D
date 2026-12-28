@@ -52,7 +52,7 @@ The view includes the body frame, shell, service panels and their internal frame
 Assembly order in the CAD design:
 
 1. Lower the main print onto the chassis rear locating pin and its three feet. Fasten those feet with three M4 × 12 button-head bolts from above, into M4 heat-set inserts in the chassis deck in the final CAD ([D-077](../../../decisions.md#d-077); this source still models plain nuts from below).
-2. Press the two M3 inserts into the cassette from its +Y face and place an M4 plain nut in its hexagonal pocket. Slide the cassette outward along +Y, under the fuse shelf, until its face meets the main frame's front-left side rail. Fit the two M3 × 16 side screws from the outboard face of the rail into those inserts before fitting the body shell.
+2. Press the two M3 inserts into the cassette from its +Y face and place an M4 plain nut in its hexagonal pocket. **Superseded 2026-12-27:** a D-106 deck lug now blocks this slide; put the cassette on the deck from the +Y side before lowering the main print ([audit T2](../../../final/v1/assembly-path-audit.md#1-traps-found)). Originally: slide the cassette outward along +Y, under the fuse shelf, until its face meets the main frame's front-left side rail. Fit the two M3 × 16 side screws from the outboard face of the rail into those inserts before fitting the body shell.
 3. Insert the front-left Ø4 × 8 locating pin from below. Insert the fourth M4 × 12 bolt upward through the existing chassis hole into the trapped nut. The chassis rail has the existing Ø10.4 relief around this bolt axis for underside access.
 4. Remove the front-left bolt and pin, undo the two M3 side screws, slide the cassette toward −Y, then lift the main frame off the rear pin.
 
@@ -200,9 +200,9 @@ The head turns on a **61810-2Z** bearing (50 × 65 × 7, shielded) in a printed 
 
 **Assembly (shell on).**
 1. **Bench:** press the bearing into the housing and screw down the clamp ring. Drop the hub in from the top. On the rotor, drop the three PCB-14 joiner boards into the post slots, thread the FFCs in through the drum slit from below, fold each one and plug it into its board's lower ZIF (D-052). Raise the rotor into the hub from below and screw it on; the hub shoulder now captures the boards. Wind the FFCs into the stator and screw the stator's posts into the housing.
-2. Fit the ST3215-HS before PCB-09 and before the cartridge (D-048). Put its drive hub, shaft and spring collar on the horn first. Offer it up into the frame clamp ring from below, then drive its four M2 × 8 screws from above through the driver holes in the pad and plate. Two of them sit under the cartridge flange, so replacing the servo means taking the cartridge out.
+2. Fit the ST3215-HS before PCB-09 and before the cartridge (D-048). Put its drive hub, shaft and spring collar on the horn first. Offer it up into the frame clamp ring from below, on the bench: start about 7 mm forward (+X) and slide back for the last 20 mm; there is no way in once the body is on the chassis ([audit T4](../../../final/v1/assembly-path-audit.md#1-traps-found)). Then drive its four M2 × 8 screws from above through the driver holes in the pad and plate. Two of them sit under the cartridge flange, so replacing the servo means taking the cartridge out.
 3. Hold the cartridge above the plate. Reach through the R28 bore to plug the power and sideband FFCs into PCB-08 `J8-6`/`J8-7` and the CSI into the Pi. Lower the cartridge; the posts pass the notches. Screw the flange down.
-4. Drop the pre-wound pinion onto the shaft. The chamfers take it into mesh. Fit the fixed-half screw.
+4. Fit the body shell first: it can't pass the pinion ([audit T5](../../../final/v1/assembly-path-audit.md#1-traps-found)). Drop the pre-wound pinion onto the shaft. The chamfers take it into mesh. Fit the fixed-half screw.
 5. Screw the head disc and yoke to the hub (3 × M3, from above). Plug the head FFCs into the three upper ZIFs through the disc's Ø21 bore and lay them in the disc channel (D-052). Then fit the head's tilting assembly.
 
 To remove the head, reverse these steps. Removing the cartridge needs the disc off first, then the pinion.
