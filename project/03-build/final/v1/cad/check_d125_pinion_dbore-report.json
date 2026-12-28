@@ -6,8 +6,8 @@
   {
    "check": "shaft_flat_full_length",
    "ok": true,
-   "volume": 323.8675,
-   "expected": 323.8675,
+   "volume": 493.2464,
+   "expected": 493.2464,
    "across_flat": 4.5
   },
   {

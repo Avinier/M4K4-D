@@ -229,12 +229,12 @@
     "material": "PETG, Sunlu Oak (structure spool, hidden: no paint)",
     "bed_down": "Horn face (-Z), as installed",
     "size_mm": [
-      17.6,
-      17.6,
+      19.0,
+      19.0,
       16.35
     ],
-    "volume_mm3": 2827.68,
-    "source": "final/v1/cad/export_body_prints_stl.py"
+    "volume_mm3": 2106.85,
+    "source": "final/v1/cad/export_head_fit_test.py"
   },
   {
     "file": "BO-046_YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF.stl",

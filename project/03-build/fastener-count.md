@@ -45,7 +45,7 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 
 **Check before buying these:**
 
-- **M2 × 16 socket head (yaw drive hub to the servo horn):** the CAD draws M2 × 16, but the ST3215-HS horn holes are Ø2.5. Check the received servo: if its horn takes M2.5, buy M2.5 × 16 instead.
+- **Yaw drive hub to the servo horn: M3 × 6, not M2 × 16 (D-152, 2026-12-28).** The horn is tapped M3. Use the four M3 × 6 from the servo's box, or the M3 × 6 button heads (31 in hand, 26 used elsewhere, so 1 spare left). Never longer than 6 mm. The seven M2 × 16 bought for this are spares.
 - **M2 × 5 for the yaw 11.1 V board:** 4 are an allowance. Its U3V70A mount isn't designed yet (D-132).
 - **M4 × 8 inserts:** must be about 5.9 mm across for the 5.5 mm deck holes.
 - **M3 × 6 inserts:** slant-knurled (OnlyScrews SKU 3DPBIM3-6) hold better than the plain ones.
@@ -109,7 +109,7 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M2×10 pan head | chassis | floor sensor bezel | 1 |
 | M2×20 pan head | head | cut to 18.5: display frame (HD-014) | 4 |
 | M2×25 socket head | head | roll bearing cartridge | 4 |
-| M2×16 socket head (check thread first) | body | yaw drive hub to servo horn (BO-061) | 4 |
+| M3×6 button head or the servo's own (D-152; was M2×16) | body | yaw drive hub to servo horn (BO-061) | 4 |
 
 ### M2.5 screws
 

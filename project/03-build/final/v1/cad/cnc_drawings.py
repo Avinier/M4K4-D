@@ -69,23 +69,24 @@ def pinion_shaft_drawing():
     part = cadgen.read_step(FAB / "BO-047_pinion_shaft.step")
     r, l, f = PIN5["r"], PIN5["l"], PIN5["flat"]
     sheet = _shaft_sheet(
-        scale=4.0, title="YAW PINION SHAFT", part_number="BO-047",
+        scale=3.0, title="YAW PINION SHAFT", part_number="BO-047",
         material="5 mm D-SHAFT STOCK (SUPPLIED) OR EN8/C45 / SS303 h6",
-        revision="C",
+        revision="D",
         revisions=[("A", DATE, "FIRST ISSUE (D-044, D-125): NO TAPPED HOLE"),
                    ("B", "2026-11-25", "LENGTH TOLERANCE ON VIEW; Z 0 END MARKED"),
-                   ("C", "2026-12-12", "BO-046 BAND Z 15.4-16.9 (D-136, 1.5 HALF); PART UNCHANGED")],
+                   ("C", "2026-12-12", "BO-046 BAND Z 15.4-16.9 (D-136, 1.5 HALF); PART UNCHANGED"),
+                   ("D", "2026-12-28", "26.5 LONG, WAS 17.4 (D-152, DEEPER HUB SOCKET)")],
         notes=[
             "QTY 2 (1 + SPARE). CUT FROM THE SUPPLIED 5 mm GROUND D-SHAFT (FLAT 4.45-4.55 ACROSS, FULL LENGTH).",
-            "DIA 5 h6 = 4.992/5.000 AS SUPPLIED. LENGTH 17.4 +/-0.1, ENDS SQUARE TO THE AXIS 0.05. NO HOLES.",
+            "DIA 5 h6 = 4.992/5.000 AS SUPPLIED. LENGTH 26.0 TO 26.5, ENDS SQUARE TO THE AXIS 0.1. NO HOLES.",
             f"CHAMFER BOTTOM END {PIN5['cham_bottom']:g} x 45, TOP END {PIN5['cham_top']:g} x 45. DEBURR THE FLAT EDGES. MASS ABOUT {mass('BO-047_pinion_shaft'):.1f} g.",
-            f"Z 0-{PIN5['bond'][1]:g}: BONDED IN THE PRINTED HUB. Z {PIN5['fixed_half'][0]:g}-{PIN5['fixed_half'][1]:g}: BO-046 ALUMINIUM HALF ON LOCTITE 641.",
+            f"Z 0-{PIN5['bond'][1]:g}: D-SOCKET OF THE PRINTED HUB, EPOXY. Z {PIN5['fixed_half'][0]:g}-{PIN5['fixed_half'][1]:g}: BO-046 ALUMINIUM HALF ON THE FLAT.",
             "LEAVE BOTH ENDS CLEAN AND OIL-FREE (ADHESIVE JOINTS).",
         ],
     )
     top, front, right, iso = sheet.three_views(part, iso=True, gap=44)
-    front.dim((-r, 0, 0.0), (-r, 0, l), orientation="v", tol=0.1, offset=-14)
-    front.dim((-r, 0, l / 2), (r, 0, l / 2), orientation="h", fit="h6", text="⌀<>", offset=-(l / 2 * 4 + 14))
+    front.dim((-r, 0, 0.0), (-r, 0, l), orientation="v", tol=(0, -0.5), offset=-14)
+    front.dim((-r, 0, l / 2), (r, 0, l / 2), orientation="h", fit="h6", text="⌀<>", offset=-(l / 2 * 3 + 14))
     right.dim((0, -(r - f), l / 2), (0, r, l / 2), orientation="h", tol=0.05)
     front.note("Z 0 END (0.3 CHAMFER)", (-r, 0, 0.0), offset=(-30, -6))
     return sheet

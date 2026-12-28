@@ -37,6 +37,7 @@ The two overlay names and parameters above are implementation candidates, **not 
 | FW-S4 | No `ARM_REQ`, no READY pair, no watchdog on PCB-12; motion starts on command | D-093 | — |
 | FW-S5 | Read each servo's load, temperature and status regularly; stop and report a servo in overload | D-093 | N2(b) |
 | FW-S6 | The yaw rail is 11.1 V: no firmware step may assume 12 V (speed and torque tables) | D-093 Q8 | N3 |
+| FW-S7 | **Yaw torque with the pinion fitted:** start at a 20 % torque limit or less (the Lesson 6 setting) and don't raise it to FW-S1's 1.5 A candidate, about 1.2 N·m, until the gears are proven. The printed teeth and the aluminium half are sized for 0.30 N·m. The register limits PWM, so it also slows the servo: calibrate it | D-048, D-152 | B4, N3 |
 
 ## 3. Base (C3)
 
@@ -46,6 +47,7 @@ The two overlay names and parameters above are implementation candidates, **not 
 | FW-B2 | **`MOTOR_PRESENT` (`J10-12` pin 3, GPIO17) always reads low**: PCB-03 is gone and the 100 kΩ pull-down holds it. Do not treat it as a fault | D-093, PCB-10 README | — |
 | FW-B3 | Keep the D-038 speed clamp (`6.0 V / V_bus` duty limit) and the latching fault on `FLT`; `V_bus` now comes from C0's INA226 reading | power-boards §2.4 | N4 |
 | FW-B4 | Read the LSM6DSOX on `J10-7` (SPI); check WHO_AM_I | D-094 M7 | N10 |
+| FW-B5 | **No balance bar fitted (CH-013 left out, builder 2026-12-28):** cap acceleration and braking at about 1.2 m/s² until the whole robot passes a tip test. Estimated tipping limit without the bar about 1.45 m/s² (`E`) | D-152, BOM CH-013 | Tip test |
 
 ## 4. Audio (C0)
 

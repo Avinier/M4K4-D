@@ -46,7 +46,8 @@ import body_v1_model as B
 
 PX = B.BODY_AXIS_X + B.YAW_PINION_CENTER[0]
 PY = B.YAW_PINION_CENTER[1]
-R, Z0, Z1 = B.YAW_SHAFT
+R, _, Z1 = B.YAW_SHAFT
+Z0 = 124.1                                          # D-152: 9.1 mm deeper into the new drive hub (was 133.2)
 SHAFT_FLAT = 2.0                                    # from the axis; stock 4.45-4.55 across -> 1.95-2.05
 BORE_FLAT = 2.05
 FIXED_T = 1.5                                       # D-136: 1.5 mm sheet (was B.YAW_SCISSOR_HALF_FACE, 2.0)

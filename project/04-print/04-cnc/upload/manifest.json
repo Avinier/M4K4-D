@@ -26,8 +26,8 @@
   "BO-047_pinion_shaft": {
    "process": "Cut to length (from 5 mm D-shaft stock)",
    "files": {
-    "BO-047_pinion_shaft.step": "9cf34ee7bfcadbf4fbeb1b9f660d0480473e2bfde913d0711d58ca1c4a166c6e",
-    "BO-047_pinion_shaft_drawing.pdf": "55cd9a8ec2b9939be5c15153b39e7b97ebc501a5426426e0158c17477e935863"
+    "BO-047_pinion_shaft.step": "9a032a7ad91a10a305369978ceabfc9f9ef406dbfd5fcc5250d522fec08ff994",
+    "BO-047_pinion_shaft_drawing.pdf": "48cfc7d0efa63b457ba7fe59f1208e7ba703fc46f6b82effaf3a089432cfab22"
    }
   },
   "BO-046_fixed_pinion_half": {

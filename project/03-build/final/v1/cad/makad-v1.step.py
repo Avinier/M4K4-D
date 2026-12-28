@@ -1815,6 +1815,7 @@ import d120_roll_horn_hub as _d120
 import d121_trunnion_pan_heads as _d121
 import d125_pinion_dbore as _d125
 import d127_yaw_catalogue_spring as _d127
+import d152_yaw_drive_hub as _d152
 import d131_servo_bus_hub as _d131
 import d148_driver_leads as _d148
 import d150_floor_sensor_socket as _d150
@@ -1863,6 +1864,7 @@ DROID_REMOVES = [
     *_d120.REMOVES,
     *_d121.REMOVES,   # D-121: HD-010 button heads -> M2 x 3 pan heads
     *_d127.REMOVES,   # D-127: the D-044 custom spring envelope -> MISUMI C-UA90R6-4-1 below
+    *_d152.REMOVES,   # D-152: the M2 horn screws -> 4 x M3 x 6 on the horn's real holes
 
 ]
 DROID_INSERTS = [
@@ -1894,6 +1896,7 @@ DROID_INSERTS = [
     *_d121.inserts(sys.modules[__name__]),
     # D-127: right-hand catalogue spring (sideways arms) and its printed seat on BO-047's flat.
     *_d127.inserts(sys.modules[__name__]),
+    *_d152.inserts(sys.modules[__name__]),
     # D-131: SCS-Y4 servo-bus hub (board with sockets, foam tape, three mated plugs) on the saddle floor.
     *_d131.inserts(sys.modules[__name__]),
     # D-148: the CH-104 VM protection block (100 uF can, SMBJ8.5A, 0.1 uF) on each driver board.
@@ -1961,6 +1964,7 @@ DROID_CUTS = [
     *_d125.CUTS,   # D-125: BO-047 D-flat (the ordered D-shaft stock), full length
     # D-127: hub collar down to Z 138.2; sprung-half counterbore and upper-arm groove; housing flange notch.
     *_d127.CUTS,
+    *_d152.CUTS,   # D-152: the old drive hub cut back to the new outline
 ]
 DROID_ADDS = [
     # D-074: PCB-09's strip must carry both rows of socket copper plus edge margin.
@@ -2018,6 +2022,7 @@ DROID_ADDS = [
     # D-125: the fixed pinion half's bore gets the D-flat that keys it to BO-047 (D-044).
     *_d125.ADDS,
     *_d127.ADDS,   # D-127: the lip under the sprung half that catches the upper arm
+    *_d152.ADDS,   # D-152: the new drive hub and the 9.1 mm longer pinion shaft
     *_d131.adds(sys.modules[__name__]),   # D-131: locating pocket for the servo-bus hub on the saddle floor
 ]
 DROID_MOVES = [

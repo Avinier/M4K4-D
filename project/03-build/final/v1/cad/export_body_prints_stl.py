@@ -54,7 +54,7 @@ PARTS = (
     ("BO-058", "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG", PETG, FLIP, "Top (+Z) on the bed: upside down",
      "Inner-ring clamp, stop dog, liner seat at the top, M2.5 screw holes"),
     ("BO-056", "YAW_DRIVE_HUB_ON_ST3215_HS_HORN", PETG, (), "Horn face (-Z), as installed",
-     "Four horn screw holes on R7.11, pinion seat, cut collar top (D-127)"),
+     "Four M3 holes on the horn's 14 mm circle, 14 mm D-socket, collar top (D-152)"),
     ("BO-046", "YAW_DRIVE_SCISSOR_PINION_SPRUNG_HALF", PETG, FLIP, "Top (+Z) on the bed: upside down",
      "m1 teeth, spring counterbore and groove (D-127)"),
     ("BO-073", "D127_YAW_SPRING_SEAT", PETG, (), "Bottom (-Z), as installed", "D-bore on the pinion-shaft flat, spring-arm lug and post"),

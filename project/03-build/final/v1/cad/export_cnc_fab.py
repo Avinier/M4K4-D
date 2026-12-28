@@ -4,9 +4,9 @@ source constants the droid geometry uses. Writes to ../fab/:
 - CH-013_ballast_bar.step: C110 copper bar 9 x 60 x 19 (D-026 envelope, D-109
   copper), two M3 tapped holes from the deck face. Frame: length along X (droid
   Y, centred), thickness along Y (droid X, centred), the deck (top) face at z 19.
-- BO-047_pinion_shaft.step: Ø5 h6 x 17.4 yaw pinion shaft (D-044), the stock's
+- BO-047_pinion_shaft.step: Ø5 h6 x 26.5 yaw pinion shaft (D-044, D-152), the stock's
   0.5 mm D-flat full length; no tapped hole since D-125 (the fixed half is held by
-  Loctite 641). Frame: axis Z, hub (bottom) end at z 0, top at z 17.4, flat on -Y.
+  Loctite 641). Frame: axis Z, hub (bottom) end at z 0, top at z 26.5, flat on -Y.
 - BO-046_fixed_pinion_half.step + .dxf: the D-125 aluminium fixed pinion half,
   1.5 mm since D-136 (was 2 mm; the DXF profile is unchanged), m1 z37 thinned involute, Ø5 bore with the D-flat at 2.05, Ø2 peg hole at
   r 10 on +Y (d125_pinion_dbore.metal_half_local). Frame: the world shifted to the
@@ -57,11 +57,11 @@ M2_DRILL, M3_DRILL = 1.6, 2.5             # ISO coarse tap drills
 BAL = dict(t=B.BALLAST_X[1] - B.BALLAST_X[0], l=2 * B.BALLAST_HALF_Y, h=B.BALLAST_Z[1] - B.BALLAST_Z[0],
            hole_y=tuple(B.BALLAST_SCREW_Y), hole_x=B.BALLAST_SCREW_X - sum(B.BALLAST_X) / 2,
            thread=B.BALLAST_SCREW_THREAD_DEPTH, drill=B.BALLAST_SCREW_HOLE_DEPTH, edge=0.3)
-PIN5 = dict(r=B.YAW_SHAFT[0], l=B.YAW_SHAFT[2] - B.YAW_SHAFT[1], flat=0.5,
+PIN5 = dict(r=B.YAW_SHAFT[0], l=round(P125.Z1 - P125.Z0, 3), flat=0.5,                  # D-152: 26.5 (was 17.4)
             cham_bottom=0.3, cham_top=0.2,
-            bond=(0.0, B.YAW_DRIVE_COLLAR[2] - B.YAW_SHAFT[1]),                    # hub + collar, z 0..7
-            fixed_half=(P125.FIXED_Z[0] - B.YAW_SHAFT[1],
-                        P125.FIXED_Z[1] - B.YAW_SHAFT[1]))                         # D-keyed half, z 15.4..16.9 (D-136)
+            bond=(0.0, round(138.2 - P125.Z0, 3)),                                 # D-socket of the hub, z 0..14.1
+            fixed_half=(round(P125.FIXED_Z[0] - P125.Z0, 3),
+                        round(P125.FIXED_Z[1] - P125.Z0, 3)))                      # D-keyed half, z 24.5..26.0
 _t = fe.TRUNNION
 PIN6 = dict(r=_t["pin_r"], l=_t["pin_y"][1] - _t["pin_y"][0], flat=_t["pin_r"] - _t["pin_flat"],
             cham_inner=0.3, cham_outer=0.1,

@@ -19,7 +19,7 @@
    "check": "BO-047_pinion_shaft_step_is_current",
    "ok": true,
    "symdiff_mm3": 0.0,
-   "volume": 323.0682
+   "volume": 492.4471
   },
   {
    "check": "BO-046_fixed_pinion_half_step_is_current",
@@ -48,8 +48,8 @@
   {
    "check": "BO-047_matches_droid_shaft_with_d125_flat",
    "ok": true,
-   "symdiff_mm3": 0.0,
-   "droid_volume": 323.8675
+   "symdiff_mm3": -0.0,
+   "droid_volume": 493.2464
   },
   {
    "check": "CH-012_stub_step_matches_droid",

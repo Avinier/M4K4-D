@@ -135,6 +135,7 @@ The central record of every decision and change made during the build phase. New
 | [D-149](#d-149) | 2026-12-23 | Thinner harness wire: AWG20 / 0.5 mm² for the fused battery-side branches, AWG22 for M2/M3 outputs, 5-wire mics, AWG18 dropped; the driver boards keep their fitted AWG16 (HN-007, W04, W05t, W13, W17, W27) | Builder found the harness too thick and stiff after mounting both driver boards | ACTIVE |
 | [D-150](#d-150) | 2026-12-25 | Rear keel: one socket for the whole puttied floor sensor piece; no bezel screw or pin (CH-008, CH-010, CH-020, CH-068, CH-069; J09B) | Builder joined sensor, shims and bezel with hard putty that cannot be trimmed and does not enter the 10.8 × 7.6 pocket; asked for a new keel | ACTIVE; print waits for the builder's three measurements |
 | [D-151](#d-151) | 2026-12-27 | Bearing cap CH-052 cut in two; the halves slide into the gap above the stub flange (axle assembly order corrected) | The cap's Ø12.4 hole cannot pass the Ø21 flange or the Ø16 bearings, so the documented order (bearings on, then the cap) could not be done; the bearings are already pressed on dry and won't come off | ACTIVE; builder to cut the caps; droid CAD still shows a whole cap |
+| [D-152](#d-152) | 2026-12-28 | Yaw drive hub redrawn: four M3 × 6 on the horn's real holes, 14 mm D-socket, pinion shaft 26.0–26.5 mm (BO-056, BO-047, BO-061); no Loctite 641 on the pinion | The old hub had the wrong screws on the wrong circle, held the shaft 3 mm deep in a round bore, and would break at servo stall (`E`) | ACTIVE; CAD and checks done; hub to print (head-fit-test F1), shaft to cut |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5447,3 +5448,18 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 - **Open:** split the cap in the droid CAD (DROID_CUTS kerf at X 0) and add the missing assembly-path check to `check_axle_stack.py`: each half's insertion path and the whole cap's blocked path. Until then the CAD shows a whole cap; the chassis build page splits it in its own extract.
 
 **Where:** `04-print/01-chassis/axle/README.md` §4; `01-chassis/v1/research/axle-stack.md` §5; `01-chassis/v1/chassis-todo.md` task 6; `visuals/chassis-assembly` phase 7.
+
+## D-152
+
+**2026-12-28 · Yaw drive hub redrawn (BO-056), longer pinion shaft (BO-047), M3 horn screws (BO-061); amends D-048, D-125, D-127 · ACTIVE (builder accepted the redesign); CAD and checks done; hub to print, shaft to cut**
+
+- **Why** ([audit](final/v1/assembly-path-audit.md)): the hub's horn screws were drawn M2 on a 7.11 mm radius, but the ST3215-HS horn has four M3 holes on a 14 mm circle (STEP; Waveshare supplies M3 × 6). Their Ø3.6 pockets fitted no head and broke through the wall. The shaft sat 3 mm deep in solid plastic plus 2 mm in a 0.5 mm-wall collar, in a round bore, so only the CH-112 epoxy carried the torque.
+- **Hub:** Ø19 × 3.8 mm base; four Ø6.4 channels so each M3 × 6 and its 2 mm key go straight down; core with four ribs; D-socket Ø5.2 (flat at 2.1) 14.1 mm deep; collar Ø8.2 to Z 138.2, so the spring seat (BO-073) stands on it as before.
+- **Screws:** 4 × M3 × 6, 2.2 mm into the 2.2 mm horn. Never longer: Waveshare warns that a screw pressing on the servo body can burn it out.
+- **Shaft:** 26.0–26.5 mm (was 17.4), cut from a spare 60 mm D-shaft; its top stays at Z 150.6. The two 17.4 mm shafts are too short. CH-112 epoxy in the hub, both surfaces scuffed.
+- **Aluminium half (amends D-125):** no Loctite 641. Henkel advises against it near thermoplastics, and with the pinion fixed on, the shell, bearing cartridge and servo can't come out. The flat drives it, and the head disc, 0.4 mm above the peg, keeps it on.
+- **Strength (`E`, bonded FE, worst 0.1 mm³ of plastic):** 4 MPa at 0.30 N·m and 27 at the 1.96 N·m stall (old hub 10 and 64). The gear teeth and the aluminium half are still sized for 0.30 N·m, so FW-S7 limits the servo.
+- **Checks:** `check_d152_drive_hub.py` 12/12; `check_d125_pinion_dbore.py` 12/12; `check_d127_yaw_spring.py` 13/13; `check_cnc_fab.py` 14/14; `check_assembly_paths.py` 44/44; `MAKAD_D109_MASS=1 check_d107_mass.py` 2/3 as before (steel margin 2.48 %, was 2.44). The droid STEPs weren't rebuilt.
+- **Rejected:** keeping the 17.4 mm shaft in the new hub (41 MPa at stall, and only 5 mm of key).
+- **Where:** `final/v1/cad/d152_yaw_drive_hub.py`; `d125_pinion_dbore.py` `Z0`; fab BO-047 rev D; `04-print/03-head/slicer/head-fit-test.3mf` plate F1.
+- **Balance bar (CH-013), same day:** the builder leaves it out until the robot has been tip-tested. Adding it later means taking off the body and the regulator plate. Until then FW-B5 caps the acceleration.

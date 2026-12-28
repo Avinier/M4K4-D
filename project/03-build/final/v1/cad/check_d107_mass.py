@@ -91,6 +91,10 @@ def main():
     d127=json.loads((HERE/'check_d127_yaw_spring-report.json').read_text())
     for n,g,c in next(x for x in d127['rows'] if x['check']=='mass rows')['rows']:
         add(f'D-127 {n}',g,tuple(c),'E CAD volume × density (check_d127_yaw_spring)')
+    # D-152: the redrawn drive hub, longer pinion shaft and M3 horn screws (check_d152_drive_hub).
+    d152=json.loads((HERE/'check_d152_drive_hub-report.json').read_text())
+    for n,g,c in next(x for x in d152['rows'] if x['check']=='mass rows')['rows']:
+        add(f'D-152 {n}',g,tuple(c),'E CAD volume × density (check_d152_drive_hub)')
     # D-131: servo-bus hub on the pitch-frame saddle (check_d131_servo_hub); head-local rows, frame P.
     pitch_rows=set()
     d131=json.loads((HERE/'check_d131_servo_hub-report.json').read_text())

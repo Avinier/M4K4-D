@@ -1,0 +1,192 @@
+{
+ "script": "check_d152_drive_hub",
+ "passed": 12,
+ "total": 12,
+ "rows": [
+  {
+   "check": "edits_applied",
+   "ok": true,
+   "hub_symdiff_mm3": 0.0,
+   "shaft_symdiff_mm3": -0.0,
+   "old_screws_left": [],
+   "hub_solids": 1
+  },
+  {
+   "check": "screws_on_the_horns_holes",
+   "ok": true,
+   "step_holes": [
+    [
+     7.0,
+     0,
+     2.5,
+     119.65,
+     121.85
+    ],
+    [
+     7.0,
+     90,
+     2.5,
+     119.65,
+     121.85
+    ],
+    [
+     7.0,
+     180,
+     2.5,
+     119.65,
+     121.85
+    ],
+    [
+     7.0,
+     270,
+     2.5,
+     119.65,
+     121.85
+    ]
+   ],
+   "worst_offset_mm": 0.0
+  },
+  {
+   "check": "screw_depth_in_horn",
+   "ok": true,
+   "into_horn_mm": 2.2,
+   "horn_thickness_mm": 2.2
+  },
+  {
+   "check": "walls_mm",
+   "ok": true,
+   "base_edge_to_screw_hole": 0.8,
+   "socket_to_channel": 1.2,
+   "socket_floor": 1.25,
+   "collar": 1.5,
+   "rib_between_channels": 3.4995
+  },
+  {
+   "check": "straight_path_for_screws_and_key",
+   "ok": true,
+   "blocked_mm3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "head_plus_mm": 0.15
+  },
+  {
+   "check": "shaft_fits_and_keys",
+   "ok": true,
+   "overlap_mm3_by_turn_deg": {
+    "-12": 1.3195,
+    "-6": 0.1651,
+    "0": 0.0,
+    "6": 0.1651,
+    "12": 1.3195
+   },
+   "socket_depth_mm": 14.1
+  },
+  {
+   "check": "shaft_length_window",
+   "ok": true,
+   "shortest_mm": 26.0,
+   "longest_mm": 26.5,
+   "below_disc_mm": 0.4
+  },
+  {
+   "check": "spring_seat_on_collar",
+   "ok": true,
+   "gap_mm": 0.0,
+   "collar_r": 4.1,
+   "seat_r": 4.1
+  },
+  {
+   "check": "no_interference_at_neutral",
+   "ok": true,
+   "clashes": {},
+   "hub_vs_screws": {
+    "hub x screw1": 0.0,
+    "hub x screw2": 0.0,
+    "hub x screw3": 0.0,
+    "hub x screw4": 0.0
+   },
+   "still_parts": 7
+  },
+  {
+   "check": "yaw_sweep_clearance",
+   "ok": true,
+   "nearest": {
+    "hub / YAW_BEARING_61810_2Z": [
+     0.4,
+     62
+    ],
+    "hub / YAW_CARTRIDGE_HOUSING": [
+     0.5,
+     62
+    ],
+    "hub / BODY_FRAME_MAIN_PRINT": [
+     0.6,
+     62
+    ],
+    "screw2 / BODY_FRAME_MAIN_PRINT": [
+     0.75,
+     -30
+    ],
+    "screw3 / BODY_FRAME_MAIN_PRINT": [
+     0.75,
+     58
+    ]
+   },
+   "too_close": {}
+  },
+  {
+   "check": "strength",
+   "ok": true,
+   "note": "E: bonded linear FE, PETG 1.9 GPa, tooth load 18 N + torque; worst 0.1 mm3",
+   "max_principal_MPa": {
+    "at_0p30Nm": 4.1,
+    "at_stall_1p96Nm": 27
+   },
+   "across_layers_MPa": {
+    "at_0p30Nm": 3.1,
+    "at_stall_1p96Nm": 20
+   },
+   "old_hub_max_principal_MPa": {
+    "at_0p30Nm": 9.8,
+    "at_stall_1p96Nm": 64
+   }
+  },
+  {
+   "check": "mass rows",
+   "ok": true,
+   "rows": [
+    [
+     "drive hub redrawn, PETG",
+     -0.865,
+     [
+      16.0,
+      37.0,
+      129.5
+     ]
+    ],
+    [
+     "pinion shaft 9.1 mm longer",
+     1.331,
+     [
+      16.0,
+      37.12,
+      128.65
+     ]
+    ],
+    [
+     "horn screws M2 -> M3 x 6",
+     1.151,
+     [
+      16.0,
+      37.0,
+      125.65
+     ]
+    ]
+   ],
+   "net_g": 1.617
+  }
+ ]
+}

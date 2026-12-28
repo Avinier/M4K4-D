@@ -56,8 +56,8 @@ Copper is gummy: sharp spiral-point or forming tap with cutting oil. Nominal mas
 ## BO-047 — Yaw pinion shaft (Super Cut cuts it with HD-009/HD-034, 2026-11-25)
 
 ```
-BO-047 YAW PINION SHAFT, rev B. Qty 2. From the supplied 5 mm ground D-shaft (flat 4.45-4.55 across, used as is, full length).
-Cut to 17.4 ±0.1, ends square within 0.05. Chamfer bottom end 0.3x45, top end 0.2x45; deburr the flat edges. No holes.
+BO-047 YAW PINION SHAFT, rev D. Qty 1. From the supplied 5 mm ground D-shaft (flat 4.45-4.55 across, used as is, full length).
+Cut to 26.0-26.5, ends square within 0.1. Chamfer bottom end 0.3x45, top end 0.2x45; deburr the flat edges. No holes.
 Keep both ends clean and oil-free (adhesive joints).
 ```
 

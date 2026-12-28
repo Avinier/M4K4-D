@@ -299,11 +299,11 @@
     ],
     [
      "D-109 W05c_STARS_TO_JCHASSIS_2XAWG16",
-     2.62,
+     2.61,
      [
       -22.8,
       21.1,
-      69.2
+      69.3
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -313,7 +313,7 @@
      [
       -18.5,
       10.6,
-      72.4
+      72.1
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -323,7 +323,7 @@
      [
       -18.5,
       -3.2,
-      72.4
+      72.1
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -333,17 +333,17 @@
      [
       1.9,
       -16.4,
-      80.0
+      79.9
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
      "D-109 W05s_M5_TO_SHARED_5V_2XAWG18",
-     0.88,
+     0.89,
      [
       -6.4,
       -32.0,
-      74.0
+      73.7
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -409,9 +409,9 @@
     ],
     [
      "D-109 W24_J9_1_TO_J8_4_GH6_CABLE",
-     1.0,
+     0.99,
      [
-      19.2,
+      18.5,
       8.4,
       116.3
      ],
@@ -419,11 +419,11 @@
     ],
     [
      "D-109 W25_J10_2_TO_J9_2_GH6_CABLE",
-     1.48,
+     1.49,
      [
-      41.6,
-      -28.6,
-      108.0
+      44.8,
+      -18.6,
+      109.0
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -431,29 +431,29 @@
      "D-109 W41_FAN_TO_J9_4_GH2_CABLE",
      0.19,
      [
-      36.2,
-      48.3,
-      118.2
+      39.6,
+      48.6,
+      116.6
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
      "D-109 J6_PCB09_TO_REAR_BREAK_GH6_CABLE",
-     1.45,
+     1.41,
      [
-      15.7,
-      22.4,
-      111.6
+      15.0,
+      22.7,
+      113.5
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
      "D-109 W44_REAR_BREAK_TO_M6_4XAWG28",
-     0.22,
+     0.24,
      [
-      -41.0,
-      13.9,
-      91.1
+      -41.9,
+      14.7,
+      92.1
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -461,9 +461,9 @@
      "D-109 W40_REAR_BREAK_TO_BUTTON_BUFFER_2XAWG28",
      0.23,
      [
-      -32.8,
-      -0.2,
-      100.0
+      -33.8,
+      0.3,
+      100.8
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -489,11 +489,11 @@
     ],
     [
      "D-109 W26_J9_3_TO_HUB_GH10_CABLE",
-     0.68,
+     0.7,
      [
-      58.3,
-      38.4,
-      120.6
+      58.5,
+      34.4,
+      119.4
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -551,8 +551,8 @@
      "D-109 ties and sleeve",
      3.0,
      [
-      5.3,
-      -6.0,
+      5.4,
+      -5.7,
       92.5
      ],
      "E routed body harness (check_d109_mass)"
@@ -598,12 +598,12 @@
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 D109_J6_REAR_BREAK_MICROFIT3_1X6_MATED_ENVELOPE",
-     1.6,
+     "D-109 D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE",
+     1.2,
      [
-      -40.5,
+      -42.2,
       24.5,
-      97.8
+      101.5
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -639,7 +639,7 @@
     ],
     [
      "D-109 share of HARNESS_AND_FASTENERS allowance",
-     -53.81,
+     -53.41,
      [
       20.0,
       0.0,
@@ -738,6 +738,36 @@
      "E CAD volume \u00d7 density (check_d127_yaw_spring)"
     ],
     [
+     "D-152 drive hub redrawn, PETG",
+     -0.865,
+     [
+      16.0,
+      37.0,
+      129.5
+     ],
+     "E CAD volume \u00d7 density (check_d152_drive_hub)"
+    ],
+    [
+     "D-152 pinion shaft 9.1 mm longer",
+     1.331,
+     [
+      16.0,
+      37.12,
+      128.65
+     ],
+     "E CAD volume \u00d7 density (check_d152_drive_hub)"
+    ],
+    [
+     "D-152 horn screws M2 -> M3 x 6",
+     1.151,
+     [
+      16.0,
+      37.0,
+      125.65
+     ],
+     "E CAD volume \u00d7 density (check_d152_drive_hub)"
+    ],
+    [
      "D-131 SCS-Y4 board with sockets",
      1.6,
      [
@@ -788,7 +818,7 @@
      "E (check_d131_servo_hub)"
     ]
    ],
-   "net_delta_g": 32.7594,
+   "net_delta_g": 34.3764,
    "retained_allowances": "M008 C2 20 g; M020 wires and fanout 15 g; neither double counted",
    "note": "D/E estimates only; D-095 baseline before D-104/105; full 360\u00b0 yaw and actual 1\u00b0 pitch/roll centroid sweep"
   },
@@ -796,36 +826,36 @@
    "check": "mass_and_tipping",
    "ok": true,
    "steel": {
-    "mass_g": 2675.5801,
+    "mass_g": 2677.1971,
     "com_mm": [
-     18.3295,
-     0.6046,
-     110.4742
+     18.3378,
+     0.6278,
+     110.4847
     ],
-    "worst_yaw_a_tip": 1.6209,
+    "worst_yaw_a_tip": 1.6215,
     "pose_yaw_pitch_roll": [
      31,
      -12,
      -21
     ],
-    "margin_pct": 2.4438,
+    "margin_pct": 2.481,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "copper": {
-    "mass_g": 2686.6248,
+    "mass_g": 2688.2418,
     "com_mm": [
-     18.5584,
-     0.6021,
-     110.1948
+     18.5665,
+     0.6252,
+     110.2054
     ],
-    "worst_yaw_a_tip": 1.6454,
+    "worst_yaw_a_tip": 1.646,
     "pose_yaw_pitch_roll": [
      31,
      -12,
      -21
     ],
-    "margin_pct": 3.993,
+    "margin_pct": 4.029,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
@@ -838,45 +868,45 @@
    "check": "original_register_bound_and_camera_mass_sensitivity",
    "ok": false,
    "original_register_bound": {
-    "mass_g": 2675.5801,
+    "mass_g": 2677.1971,
     "com_mm": [
-     18.3295,
-     0.6046,
-     110.4742
+     18.3378,
+     0.6278,
+     110.4847
     ],
-    "a_tip": 1.6276,
-    "worst_pose_a_tip": 1.604,
-    "margin_pct": 1.3766,
+    "a_tip": 1.6282,
+    "worst_pose_a_tip": 1.6046,
+    "margin_pct": 1.4145,
     "extra_camera_g": 0.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "original_register_extra10g": {
-    "mass_g": 2685.5801,
+    "mass_g": 2687.1971,
     "com_mm": [
-     18.2293,
-     0.5278,
-     111.0254
+     18.2376,
+     0.551,
+     111.0355
     ],
-    "a_tip": 1.6107,
-    "worst_pose_a_tip": 1.5873,
-    "margin_pct": 0.3198,
+    "a_tip": 1.6113,
+    "worst_pose_a_tip": 1.5879,
+    "margin_pct": 0.3581,
     "extra_camera_g": 10.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "actual_moving_frame_extra10g": {
-    "mass_g": 2685.5801,
+    "mass_g": 2687.1971,
     "com_mm": [
-     18.2293,
-     0.5278,
-     111.0254
+     18.2376,
+     0.551,
+     111.0355
     ],
-    "worst_yaw_a_tip": 1.6042,
+    "worst_yaw_a_tip": 1.6048,
     "pose_yaw_pitch_roll": [
      20,
      -24,
      -21
     ],
-    "margin_pct": 1.3882,
+    "margin_pct": 1.4257,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
