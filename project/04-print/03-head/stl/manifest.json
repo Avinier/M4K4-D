@@ -1,0 +1,47 @@
+[
+ {
+  "file": "HEAD_FIT_PLA.stl",
+  "bom": "fit test",
+  "cad_label": "HEAD_FIT_PLA",
+  "quantity": 1,
+  "material": "PLA, eSUN ePLA-Matte dark grey",
+  "bed_down": "Flat face down, numbers up",
+  "size_mm": [
+   84.0,
+   54.0,
+   10.0
+  ],
+  "volume_mm3": 25725.45,
+  "source": "final/v1/cad/export_head_fit_test.py"
+ },
+ {
+  "file": "HEAD_FIT_PLACF.stl",
+  "bom": "fit test",
+  "cad_label": "HEAD_FIT_PLACF",
+  "quantity": 1,
+  "material": "PLA-CF, 3Idea black",
+  "bed_down": "Flat face down, numbers up",
+  "size_mm": [
+   81.2,
+   24.4,
+   6.0
+  ],
+  "volume_mm3": 7700.02,
+  "source": "final/v1/cad/export_head_fit_test.py"
+ },
+ {
+  "file": "LEG_BAR_PLACF.stl",
+  "bom": "fit test",
+  "cad_label": "LEG_BAR_PLACF",
+  "quantity": 1,
+  "material": "PLA-CF, 3Idea black",
+  "bed_down": "Flat, as the legs' layers run",
+  "size_mm": [
+   120.0,
+   10.0,
+   4.0
+  ],
+  "volume_mm3": 4800.0,
+  "source": "final/v1/cad/export_head_fit_test.py"
+ }
+]

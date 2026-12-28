@@ -1,0 +1,55 @@
+{
+ "script": "export_head_fit_test",
+ "passed": 4,
+ "total": 4,
+ "rows": [
+  {
+   "check": "HEAD_FIT_PLA",
+   "ok": true,
+   "size_mm": [
+    84.0,
+    54.0,
+    10.0
+   ],
+   "volume_mm3": 25723.7,
+   "open_edges": 0,
+   "solids": 1
+  },
+  {
+   "check": "HEAD_FIT_PLACF",
+   "ok": true,
+   "size_mm": [
+    81.2,
+    24.4,
+    6.0
+   ],
+   "volume_mm3": 7700.0,
+   "open_edges": 0,
+   "solids": 1
+  },
+  {
+   "check": "LEG_BAR_PLACF",
+   "ok": true,
+   "size_mm": [
+    120.0,
+    10.0,
+    4.0
+   ],
+   "volume_mm3": 4800.0,
+   "open_edges": 0,
+   "solids": 1
+  },
+  {
+   "check": "BO-056_YAW_DRIVE_HUB_ON_ST3215_HS_HORN",
+   "ok": true,
+   "size_mm": [
+    19.0,
+    19.0,
+    16.35
+   ],
+   "volume_mm3": 2107.2,
+   "open_edges": 0,
+   "solids": 1
+  }
+ ]
+}

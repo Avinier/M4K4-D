@@ -1,0 +1,2 @@
+# Sliced files: rebuild with python3 ../../tools/make_bambu_project.py --visit head-fit-test --check DIR
+*.gcode.3mf
