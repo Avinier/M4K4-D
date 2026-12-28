@@ -170,5 +170,7 @@ for key, name, sh in parts:
                 'i': base64.b64encode((I if i32 else I.astype(np.uint16)).tobytes()).decode(),
                 'i32': i32})
 log(f'tessellated {len(out)} parts, {sum(len(o["p"]) + len(o["i"]) for o in out) / 1e6:.2f} MB base64')
-(HERE / 'chassis.json').write_text(json.dumps({'facts': facts, 'parts': out}))
+sys.path.insert(0, str(HERE))
+from grub_sections import sections   # the grub-screw section's two CAD cuts, from the same meshes
+(HERE / 'chassis.json').write_text(json.dumps({'facts': facts, 'parts': out, 'grub': sections(out)}))
 log('written chassis.json')

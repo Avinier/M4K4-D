@@ -149,6 +149,57 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .tq-note{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:80ch}
 footer{color:var(--muted);font-size:13px;max-width:82ch;border-top:1px solid var(--line);padding-top:16px}
 footer p{margin:0 0 6px}
+/* Grub-screw close-up: two CAD cuts at the screw hole, stepped beside a list. */
+:root{--gv-bg:#fbfbfa;--gv-edge:#3a424a;--gv-motor:#b9bec3;--gv-plate:#b68757;--gv-housing:#cba274;--gv-alu:#dfe2e5;--gv-brg:#a7aeb5;--gv-shaft:#6c747c;--gv-key:#2f353b;--gv-lab:#4a535c;--gv-screw:#19c37d;--gv-screw-edge:#0b6a41;--gv-paint:#e8590c;--gv-222:#7d3c98}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gv-bg:#101519;--gv-edge:#05080a;--gv-motor:#4d545b;--gv-plate:#8d6841;--gv-housing:#a8845a;--gv-alu:#b3b9bf;--gv-brg:#7a838b;--gv-shaft:#59616a;--gv-key:#d4d9de;--gv-lab:#aeb8c2;--gv-screw:#2fd08a;--gv-screw-edge:#0a4d30;--gv-paint:#ff8a4c;--gv-222:#c18ae0}}
+:root[data-theme="dark"]{--gv-bg:#101519;--gv-edge:#05080a;--gv-motor:#4d545b;--gv-plate:#8d6841;--gv-housing:#a8845a;--gv-alu:#b3b9bf;--gv-brg:#7a838b;--gv-shaft:#59616a;--gv-key:#d4d9de;--gv-lab:#aeb8c2;--gv-screw:#2fd08a;--gv-screw-edge:#0a4d30;--gv-paint:#ff8a4c;--gv-222:#c18ae0}
+.gv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.gv{grid-template-columns:minmax(0,1fr)}}
+.gv-figs{display:grid;gap:10px;min-width:0}
+.gv-views{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+@media (max-width:640px){.gv-views{grid-template-columns:minmax(0,1fr)} .gv-end{width:min(100%,260px);justify-self:center}}
+.gv-fig{margin:0;display:grid;gap:6px;min-width:0;align-content:start}
+.gv-fig figcaption{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.gv-fig figcaption b{font-weight:600;color:var(--ink)}
+.gv-fig svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--gv-bg);overflow:hidden}
+.gv-count{font-family:var(--f-mono);font-size:13px;color:var(--muted);min-width:9ch;text-align:center}
+.gp{stroke:var(--gv-edge);stroke-width:1px;vector-effect:non-scaling-stroke;fill-rule:evenodd;stroke-linejoin:round}
+.gp-motor{fill:var(--gv-motor)} .gp-plate{fill:var(--gv-plate)} .gp-housing{fill:var(--gv-housing)} .gp-stub{fill:var(--gv-alu)} .gp-cap{fill:var(--gv-alu);opacity:.5} .gp-brg{fill:var(--gv-brg)} .gp-shaft{fill:var(--gv-shaft)} .gp-key{fill:var(--gv-key)}
+.gp-hole{fill:var(--gv-bg);stroke:none} .gp-thread{stroke:var(--gv-edge);stroke-width:.8px;vector-effect:non-scaling-stroke;opacity:.7}
+.gp-dash{fill:none;stroke:var(--gv-shaft);stroke-width:1.6px;stroke-dasharray:4 3}
+.gp-screw{fill:var(--gv-screw);stroke:var(--gv-screw-edge)} .gp-screw.bad{fill:var(--warn)}
+.gp-ghost{fill:none;stroke:var(--accent);stroke-width:1.6px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.ga{transition:opacity .25s ease}
+.ga text{font-family:var(--f-mono);font-weight:600;fill:var(--accent);paint-order:stroke;stroke:var(--gv-bg);stroke-linejoin:round}
+.ga text.lab{fill:var(--gv-lab);font-weight:500}
+.ga text.bad,.ga .bad text{fill:var(--warn)}
+.ga .ln{fill:none;stroke:var(--accent);stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.ga .ln.bad{stroke:var(--warn)} .ga .ln.dash{stroke-dasharray:4 3} .ga .ln.thick{stroke-width:3px}
+.ga .ln.paint{stroke:var(--gv-paint);stroke-width:4px;stroke-linecap:round}
+.ga .dot{fill:var(--accent)} .ga .ln.lab{stroke:var(--gv-lab)} .ga .dot.lab{fill:var(--gv-lab)} .ga .dot.bad{fill:var(--warn)} .ga .drop{fill:var(--gv-222)}
+.ga .hl{fill:none;stroke:var(--accent);stroke-width:2px;vector-effect:non-scaling-stroke}
+.ga .band{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.2px;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+.gv-now{display:none}
+@media (max-width:980px){.gv-now{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px} .gv-now h3{font-size:1.05rem} .gv-now .gs-body{padding:0} .gv-now.bad h3{color:var(--warn)} .gv-steps li .gs-body{display:none!important}}
+.gv-steps{list-style:none;margin:0;padding:10px;display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.gv-steps .grp{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 10px 2px}
+.gs{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:8px 10px;border-radius:8px}
+.gs:hover{background:var(--panel-2)}
+.gs:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.gs-n{font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.gs-t{font-weight:600;line-height:1.3}
+.gs-ref{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.gv-steps li.on .gs{background:var(--accent-soft)}
+.gv-steps li.on .gs-n{background:var(--accent);color:var(--accent-ink)}
+.gv-steps li.bad.on .gs{background:var(--warn-soft)} .gv-steps li.bad .gs-n{background:var(--warn-soft);color:var(--warn)} .gv-steps li.bad.on .gs-n{background:var(--warn);color:var(--bg)}
+.gs-body{padding:2px 10px 10px 44px;display:grid;gap:8px}
+.gv-steps li:not(.on) .gs-body{display:none}
+.gs-body p{margin:0;max-width:62ch}
+.gs-body .why{color:var(--muted);font-size:14px}
+.gs-body .chk{font-size:14px;background:var(--ok-soft);color:var(--ink);border-radius:8px;padding:8px 10px}
+.gs-body .chk b{color:var(--ok)}
+.gs-body .wrn{font-size:14px;background:var(--warn-soft);border-radius:8px;padding:8px 10px}
+.gs-body .wrn b{color:var(--warn)}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
 </style>
 
@@ -195,6 +246,26 @@ footer p{margin:0 0 6px}
     </article>
   </section>
 
+  <section class="grub" id="grub" aria-labelledby="grubHead">
+    <div class="section-head"><h2 id="grubHead">Grub screw, close up</h2><p>Phase 7 steps 6 to 11. Both drawings are cuts through the robot&rsquo;s CAD at the screw hole, left side.</p></div>
+    <div class="gv">
+      <div class="gv-figs">
+        <div class="gv-views">
+          <figure class="gv-fig gv-side"><figcaption><b>Side cut, through the axle</b><span>motor &larr; &rarr; wheel</span></figcaption><svg id="gvSide" viewBox="66.5 -66 31.5 31" role="img" aria-label="Side cut through the axle"></svg></figure>
+          <figure class="gv-fig gv-end"><figcaption><b>End cut, at the hole</b><span>from the wheel side</span></figcaption><svg id="gvEnd" viewBox="-10 -66 20 32" role="img" aria-label="End cut at the screw hole"></svg></figure>
+        </div>
+        <div class="transport">
+          <button class="btn" id="gPrev" type="button" aria-label="Previous step">&#8592; Prev</button>
+          <span class="gv-count" id="gCount" aria-live="polite">Step 1 of 11</span>
+          <button class="btn primary" id="gNext" type="button" aria-label="Next step">Next &#8594;</button>
+          <button class="btn" id="gReplay" type="button">Replay</button>
+        </div>
+        <div class="gv-now" id="gNow" aria-hidden="true"></div>
+      </div>
+      <ol class="gv-steps" id="gSteps"></ol>
+    </div>
+  </section>
+
   <section aria-labelledby="ixHead">
     <div class="section-head"><h2 id="ixHead">All phases</h2><p id="doneCount">0 of 8 done</p></div>
     <div class="ix-grid" id="index"></div>
@@ -239,15 +310,15 @@ footer p{margin:0 0 6px}
           <tr><td>Motor carrier to the frame rails</td><td>M3×8 button</td><td class="v">0.3 N·m</td><td>2</td></tr>
           <tr><td>Battery hatch</td><td>M3×6 button</td><td class="v">0.2 N·m</td><td>2</td></tr>
           <tr><td>Motor face screws</td><td>M3×6 button</td><td class="v">0.3 N·m</td><td>3</td></tr>
-          <tr><td>Bearing housing and cap</td><td>M3×16 button</td><td class="v">0.4 N·m</td><td>3, 6</td></tr>
+          <tr><td>Bearing housing and cap</td><td>M3×16 button</td><td class="v">0.4 N·m</td><td>3, 7</td></tr>
           <tr><td>Caster base to the pod</td><td>M3×8 button</td><td class="v">0.3 N·m</td><td>4</td></tr>
           <tr><td>Pod to the front crossmember</td><td>M3×8 button</td><td class="v">0.2 N·m</td><td>4</td></tr>
           <tr><td>Keel to the rear crossmember</td><td>M3×30 socket</td><td class="v">0.3 N·m</td><td>4</td></tr>
-          <tr><td>Set screw into the aluminium stub</td><td>M3×3 grub, filed to 2.5</td><td class="v">snug</td><td>6</td></tr>
-          <tr><td>Wheel to the stub flange</td><td>M3×6 button</td><td class="v">0.3 N·m</td><td>6</td></tr>
-          <tr><td>Hub cap</td><td>M3×10 button</td><td class="v">0.2 N·m</td><td>6</td></tr>
+          <tr><td>Set screw into the aluminium stub</td><td>M3×3 grub, as bought</td><td class="v">snug</td><td>7</td></tr>
+          <tr><td>Wheel to the stub flange</td><td>M3×6 button</td><td class="v">0.3 N·m</td><td>7</td></tr>
+          <tr><td>Hub cap</td><td>M3×10 button</td><td class="v">0.2 N·m</td><td>7</td></tr>
           <tr><td>M2 screws into plastic (pedestal, shoe, lid, bezel)</td><td>M2 pan or countersunk</td><td class="v">snug</td><td>2, 4, 7</td></tr>
-          <tr><td>Driver boards</td><td>M2.5×6</td><td class="v">0.15 N·m</td><td>7</td></tr>
+          <tr><td>Driver boards</td><td>M2.5×6</td><td class="v">0.15 N·m</td><td>8</td></tr>
         </tbody>
       </table>
     </div>
@@ -363,16 +434,16 @@ const PHASES = [
  {id:'phase-7', status:'now', title:'Axles in, wheels on', dur:48,
   summary:'Cap cut in two, its halves and screws round the stub, all of it into the housing, housing onto the motor shaft, set screw. Then the wheel and hub cap.',
   body:[
-   'File two M3×3 grub screws down to 2.5 mm long, from the hex end. These are the set screws.',
+   'Take out two M3×3 cup-point grub screws: these are the set screws. They go in as bought, no filing. Push the 1.5 mm key into one: it should sit firmly.',
    'Mark a line across each cap, through the middle: halfway between the two big holes at the top, and halfway between the two at the bottom. Each half then has one small hole and two big ones.',
    'Clamp the cap flat between two bits of wood and saw along the line with a hacksaw. File both cut edges straight and take off the burrs. Keep each pair together.',
    'Put two M3×16 through each cap half. Then close the two halves round the stub, from the front and the back, in the gap between the bearings and the flange, screws pointing at the bearings. This has to be done now: once the stub is in the housing, the screw heads can’t get past its flange.',
    'Push the stub, bearings, cap halves and screws together into the housing from the outside. Guide the four screws into their holes, and push until the first bearing stops on the step.',
-   'Turn the stub until its set-screw hole faces up.',
+   'Turn the stub until its set-screw hole faces up, into the housing’s groove. Dry run: turn a grub screw in by hand, no Loctite, counting turns until its top is flush with the stub (about six). Then take it out.',
    'Pulse the motor from the bench supply until the flat on its shaft faces up. The shaft is too stiff to turn by hand.',
    'Slide the stub onto the motor shaft and seat the housing on the plate.',
    'Start the four screws into the plate, a turn or two each in rotation, while you press the housing on: their tips stick out about 1 mm, so it only sits flat once they have all caught. Then finger-tight only, so the housing can still shift.',
-   'Set screw through the housing slot onto the shaft flat: one drop of Loctite 222, snug only. If it catches on the plate on the way down, loosen the four screws half a turn and ease the housing out a little: the plate’s groove is 0.2 mm too shallow for the screw. If it catches the end of the slot, file the slot end about 0.5 mm toward the flange.',
+   'Set screw through the housing slot onto the shaft flat: one drop of Loctite 222, snug only. It goes tight about one turn before your dry-run count, its top 0.5 mm proud of the stub: that’s the flat. Two turns short and 1 mm proud means it’s on the round part of the shaft: back it out, pulse the motor, try again (close-up below the 3D view). If it catches on the plate on the way down, loosen the four screws half a turn and ease the housing out a little: the plate’s groove is 0.2 mm too shallow for the screw. If it catches the end of the slot, file the slot end about 0.5 mm toward the flange.',
    'Paint a thin line across the set screw and the stub. If the line breaks later, the stub has slipped.',
    'Turn the stub a few turns by its flange, or run the motor a few seconds at about 3 V. Then stop the motor.',
    'Tighten the four housing screws in diagonal order: snug, turn the stub, then 0.4 N·m.',
@@ -541,7 +612,7 @@ $('#dimBox').addEventListener('change', () => { renderLegend(); if (gl) gl.refre
 window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
 document.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) || '';
-  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('#grub'))) return;
   if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
 });
@@ -787,7 +858,7 @@ function initGL(){
       R.vis = t >= .155; R.off = add3(add3(half(P.cx > 0 ? 1 : -1), arrive(t, .16, .185, Y(24))), Y(1.5 * (1 - seg(t, .43, .50))));
       R.glow = Math.max(g7(t, .16, .19), g7(t, .43, .51), g7(t, .68, .72)); return R;
     }
-    if (k === 'scr_set'){                                                                                         // 1 filed, 10 in, 11 paint line
+    if (k === 'scr_set'){                                                                                         // 1 on the bench, 10 in, 11 paint line
       if (t < .05){ R.off = add3(BENCH, [0, 0, 16]); R.glow = g7(t, 0, .03); return R; }
       R.vis = t >= .53; R.off = add3(home, arrive(t, .535, .58, [0, 0, 24])); R.glow = Math.max(g7(t, .535, .58), g7(t, .59, .62)); return R;
     }
@@ -1043,17 +1114,17 @@ function initGL(){
      ['IMU pedestal: tie through the groove first\nM2×6 pan head · 2, snug', [21, 0, 62], [-10, -60, 40], .22, 0, .42],
      ['Keel, from below\nM3×30 socket head · 4, 0.3 N·m', [-40, 5, 8], [-25, 40, -25], .54, 0, .76],
      ['Wear shoe slides in from the front\nM2×6 pan head · 1, from the left side', [-27, 5, 6], [10, 50, -28], .76, 0, 1]],
-    [['File two grub screws to 2.5 mm\nM3×3 cup point, from the hex end', [0, 164.8, 92], [25, 20, 25], .00, 1, .05],
+    [['Two grub screws, used as bought\nM3×3 cup point · no filing', [0, 164.8, 92], [25, 20, 25], .00, 1, .05],
      ['Mark each cap across the middle\nhalfway between the big holes, top and bottom', [0, 142.7, 120], [20, 20, 22], .05, 2, .10],
      ['Saw it in two, file the edges\nhacksaw; cap flat between two bits of wood', [7.5, 142.7, 104], [25, 20, 20], .10, 3, .16],
      ['Two screws through each half first\nM3×16 button head · 4', [15.5, 145.9, 112.5], [25, 20, 20], .16, 4, .19],
      ['Close the halves round the stub\nin the gap between bearing and flange', [10, 177.7, 82], [25, 20, 30], .19, 4, .24],
      ['Stub, halves and screws into the housing\ntogether, until the first bearing stops', [0, 152, 52.5], [25, 20, 30], .24, 5, .29],
-     ['Turn the stub: set-screw hole up', [0, 134.8, 46], [25, 15, 35], .29, 6, .32],
+     ['Turn the stub: set-screw hole up\ndry-run the grub, count the turns', [0, 134.8, 46], [25, 15, 35], .29, 6, .32],
      ['Pulse the motor: shaft flat up\nbench supply; too stiff to turn by hand', [0, 80, 44], [25, 20, 35], .32, 7, .35],
      ['Stub onto the shaft\nhousing onto the plate', [0, 80, 58], [25, 25, 30], .35, 8, .42],
      ['Start all four a little at a time\npress the housing on; finger-tight only', [8.5, 89.4, 50.5], [25, 20, 30], .42, 9, .53],
-     ['Set screw through the slot onto the flat\nM3×3 grub (filed) + Loctite 222, snug only', [0, 74.8, 46], [20, 10, 30], .53, 10, .59],
+     ['Set screw through the slot onto the flat\nM3×3 grub + Loctite 222, snug only', [0, 74.8, 46], [20, 10, 30], .53, 10, .59],
      ['Paint a line across set screw and stub\nshows any slip later', [0, 74.8, 46], [20, 10, 30], .59, 11, .63],
      ['Settle: turn the stub a few turns\nor run the motor 3 s at 3 V, then stop', [0, 94, 52.5], [25, 20, 30], .63, 12, .68],
      ['Tighten diagonally: snug, then 0.4 N·m\nmotor stopped; turn the stub between passes', [-8.5, 89.4, 33.5], [25, 25, -20], .68, 13, .73],
@@ -1359,5 +1430,309 @@ function initGL(){
       return out;
     }};
 }
+})();
+</script>
+<script>
+/* Grub-screw close-up. The housing, plate, motor, stub, bearings and cap are cuts of the CAD
+   (grub_sections.py, left side); the shaft, screw, key and the stub's tapped hole are drawn here
+   from their sizes, because the CAD stub has no tapped hole and the shaft and screw have to move.
+   Side cut: x = Y, y = -Z. End cut at Y 74.8: x = -X, y = -Z (seen from the wheel side). */
+(() => {
+  const root = document.getElementById('grub');
+  const G = (typeof DATA !== 'undefined' && DATA.grub) || null;
+  if (!root) return;
+  if (!G) { root.hidden = true; return; }
+  const NS = 'http://www.w3.org/2000/svg';
+  const Z0 = 42, HY = 74.8, RS = 4, RB = 2.025, FL = 1.5, RSH = 2, SL = 3, TOP = FL + SL;   // SL: M3×3 as bought; TOP: its top on the flat
+  const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+  const n = v => (Math.round(v * 1000) / 1000).toString();
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+  // Shapes in local coordinates. Screw: tip at 0, hex end at -SL. Hole: radial from the bore (r 2.025) to the surface.
+  const screwD = (() => {
+    const R = [[1.2, 0], [1.5, -0.3]];
+    for (let y = -0.3, i = 0; y > -(SL - 0.2); i++) { y -= 0.25; R.push([i % 2 ? 1.5 : 1.25, y]); }
+    R.push([1.5, -SL], [0.75, -SL], [0.75, -SL + 1.0]);
+    const L = R.slice().reverse().map(([x, y]) => [-x, y]);
+    const P = [[-0.75, 0], [0, -0.35], [0.75, 0], ...R, ...L.slice(0)];
+    return 'M' + P.map(([x, y]) => n(x) + ' ' + n(y)).join('L') + 'Z';
+  })();
+  const holeD = `M-1.25 ${-RB + 0.035}H1.25V${-RS - 0.08}H-1.25Z`;
+  const threadD = `M-1.5 ${-RB}V${-RS}M1.5 ${-RB}V${-RS}`;
+  const keyD = `M-0.75 ${-(SL - 1)}H0.75V-40H-0.75Z`;
+  const dShape = `M-1.3229 ${-FL}L1.3229 ${-FL}A2 2 0 1 1 -1.3229 ${-FL}Z`;   // shaft end-on, flat up, centred on 0
+  const shaftSide = th => {
+    const r = phi => { const d = Math.abs(((phi - th) % 360 + 540) % 360 - 180); return d < 41.41 ? FL / Math.cos(d * Math.PI / 180) : RSH; };
+    const up = r(0), dn = r(180);
+    return `M69 ${-(Z0 + RSH)}H73V${n(-(Z0 + up))}H81V${n(-(Z0 - dn))}H73V${-(Z0 - RSH)}H69Z`;
+  };
+
+  // Build both drawings once; frame() only moves things.
+  const V = {};
+  function build(svg, view){
+    const v = V[view] = {svg};
+    const cad = (k, cls, parent) => (G[view][k] || []).forEach(d => mk('path', {d, class: 'gp ' + cls}, parent));
+    if (view === 'side'){
+      cad('motor', 'gp-motor', svg); cad('carrier', 'gp-plate', svg);
+      v.move = mk('g', {}, svg);
+      cad('stub', 'gp-stub', v.move);
+      v.hole = mk('g', {transform: `translate(${HY} ${-Z0})`}, v.move);
+      cad('bearing', 'gp-brg', v.move); cad('housing', 'gp-housing', v.move); cad('cap', 'gp-cap', v.move);
+      v.shaft = mk('path', {class: 'gp gp-shaft'}, svg);
+    } else {
+      cad('housing', 'gp-housing', svg);
+      v.move = mk('g', {}, svg);
+      cad('stub', 'gp-stub', v.move);
+      v.hole = mk('g', {transform: `translate(0 ${-Z0})`}, v.move);
+      v.shaftG = mk('g', {}, svg);
+      v.shaft = mk('path', {class: 'gp gp-shaft', d: dShape, transform: `translate(0 ${-Z0})`}, v.shaftG);
+      v.shaftDash = mk('path', {class: 'gp-dash', d: dShape, transform: `translate(0 ${-Z0})`, 'vector-effect': 'non-scaling-stroke'}, v.shaftG);
+    }
+    v.holeIn = mk('g', {}, v.hole);
+    mk('path', {class: 'gp-hole', d: holeD}, v.holeIn);
+    mk('path', {class: 'gp-thread', d: threadD}, v.holeIn);
+    if (view === 'side'){   // the CAD stub has its hole cut; when the stub is turned, the hole leaves this cut
+      v.plug = mk('g', {}, v.hole);
+      mk('path', {class: 'gp-stub', d: `M-1.56 ${-RB}H1.56V${-RS}H-1.56Z`}, v.plug);
+      mk('path', {class: 'gp-thread', d: `M-1.56 ${-RB}H1.56M-1.56 ${-RS}H1.56`, style: 'opacity:1'}, v.plug);
+    }
+    v.screwG = mk('g', {}, svg);
+    v.key = mk('path', {class: 'gp gp-key', d: keyD}, v.screwG);
+    v.screw = mk('path', {class: 'gp gp-screw', d: screwD}, v.screwG);
+    v.ghost = mk('path', {class: 'gp-ghost', d: screwD}, svg);
+    v.ann = mk('g', {class: 'ga'}, svg);
+  }
+  build(document.getElementById('gvSide'), 'side');
+  build(document.getElementById('gvEnd'), 'end');
+
+  // off: how far the housing (with stub and bearings) sits outboard of its place (mm); stub: hole angle from up;
+  // flat: shaft flat angle from up (both clockwise seen from the wheel); sh: shaft 0 hidden, 1 not in yet, 2 in;
+  // r: screw tip's distance from the axle; sv/key/ghost: opacities; bad: screw on the round.
+  const BASE = {off: 9, stub: 70, flat: 140, sh: 0, r: 18.5, sv: 1, key: 0, ghost: 0, bad: 0};
+  const STEPS = [
+    {grp: 'On the bench', t: 'Turn the hole to the groove', ref: 'step 6', s: {stub: 0, sv: 0},
+     d: 'Turn the stub in its bearings until its tapped hole faces the groove in the housing. This is the hole you circled in your photo.',
+     why: 'The hole goes straight through the stub’s wall into the bore. Nothing in the stub stops the screw: on its own it would come out inside the bore.'},
+    {t: 'Dry run: count the turns', ref: 'step 6', s: {stub: 0, r: 1.0, key: 1},
+     d: 'Use the M3×3 grub screw as it comes, no filing, no Loctite yet. Through the open groove, run it in by hand with the 1.5 mm key. Count full turns from when the thread bites until its top is flush with the stub: about six. Then unscrew it.',
+     why: 'That count is your reference for later. With nothing in the bore, the tip now pokes 1 mm into it. On the robot the shaft’s flat stops it one turn sooner.'},
+    {grp: 'On the robot', t: 'Flat on the shaft up', ref: 'step 7', s: {stub: 0, flat: 0, sh: 1, sv: 0},
+     d: 'Pulse the motor from the bench supply until the flat on its shaft faces straight up. The gearbox is too stiff to turn by hand, and it holds the shaft there afterwards.'},
+    {t: 'Slide it onto the shaft', ref: 'steps 8–9', s: {off: 0, stub: 0, flat: 0, sh: 2, sv: 0},
+     d: 'Slide the stub onto the shaft and seat the housing on the plate. Start the four housing screws, finger-tight only. Don’t turn the shaft. The stub still turns freely on it, so line the hole up with the groove again if it moved.'},
+    {t: 'What stops the screw', ref: 'why', s: {off: 0, stub: 0, flat: 0, sh: 2, sv: 0, ghost: 1},
+     d: 'The flat now sits right under the hole, 2.5 mm below the stub’s surface. The screw is 3 mm long, so it stops on the flat with its top 0.5 mm proud of the stub: about one thread showing. That’s fine: as it turns with the stub it clears the plate, the housing and the motor screws by at least 1.2 mm.',
+     why: 'The screw pressing on that flat is the only thing that turns the wheel. The bore is round, so without the screw the shaft just spins inside the stub.'},
+    {t: 'Screw onto the key', ref: 'step 10', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 18.5, key: 1},
+     d: 'One small drop of Loctite 222 on the thread. Push the screw onto the short end of the 1.5 mm key, cup point down. The Loctite helps it stay on the key.'},
+    {t: 'Down the groove', ref: 'step 10', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 4.25, key: 1},
+     d: 'Lower it straight down the groove until it sits on the hole.',
+     wrn: 'If it catches on the plate on the way down, loosen the four housing screws half a turn and ease the housing out a little. The plate’s notch is 0.2 mm too shallow for the screw.'},
+    {t: 'Turn it in, snug', ref: 'step 10', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 1.5, key: 1},
+     d: 'Turn it clockwise. Snug only: about four threads hold it in the aluminium.',
+     chk: 'It goes tight about one turn before your dry-run count (about five), with its top 0.5 mm proud of the stub. It’s on the flat.'},
+    {t: 'If it stops early', ref: 'step 10', bad: true, s: {off: 0, stub: 0, flat: 60, sh: 2, r: 2.0, key: 1, bad: 1},
+     d: 'Tight two turns before your count (about four), with the top sticking out about 1 mm, two threads showing: it has landed on the round part of the shaft, not the flat.',
+     wrn: 'Back it out, pulse the motor a little so the flat comes up, and run it in again.'},
+    {t: 'Paint the witness line', ref: 'step 11', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 1.5, key: 0},
+     d: 'Take the key out. With a toothpick, paint a thin line over the screw’s top and down onto the stub at both sides of it. If the line ever breaks, the screw has turned.',
+     why: 'Next: phase 7 step 12, settle the housing and tighten its four screws.'}
+  ];
+  const stateOf = i => Object.assign({}, BASE, STEPS[i].s);
+
+  // Labels and callouts, in mm: x along the view, z = height (CAD Z). fs is the font size in mm.
+  function helpers(view, fs){
+    const o = [];
+    const T = (x, z, txt, anchor = 'start', cls = '') => {
+      const lines = String(txt).split('\n');
+      const y0 = -z - (lines.length - 1) * fs * 0.6;
+      o.push(`<text class="${cls}" x="${n(x)}" y="${n(y0)}" font-size="${n(fs)}" stroke-width="${n(fs * 0.32)}" text-anchor="${anchor}" dominant-baseline="middle">` +
+        lines.map((l, i) => `<tspan x="${n(x)}" dy="${i ? n(fs * 1.2) : 0}">${l}</tspan>`).join('') + '</text>');
+    };
+    const L = (x1, z1, x2, z2, txt, anchor, cls = '') => {
+      const g = fs * 0.35;
+      const xe = anchor === 'end' ? x2 + g : anchor === 'start' ? x2 - g : x2;
+      o.push(`<path class="ln ${cls}" d="M${n(x1)} ${n(-z1)}L${n(xe)} ${n(-z2)}"/><circle class="dot ${cls}" cx="${n(x1)}" cy="${n(-z1)}" r="${n(fs * 0.17)}"/>`);
+      T(x2, z2, txt, anchor, cls);
+    };
+    const A = (x1, z1, x2, z2, cls = '') => {
+      const a = Math.atan2(-z2 + z1, x2 - x1), h = fs * 0.55, w = fs * 0.32;
+      const bx = x2 - h * Math.cos(a), by = -z2 - h * Math.sin(a);
+      o.push(`<path class="ln ${cls}" d="M${n(x1)} ${n(-z1)}L${n(bx)} ${n(by)}"/>` +
+        `<path class="dot ${cls}" d="M${n(x2)} ${n(-z2)}L${n(bx - w * Math.sin(a))} ${n(by + w * Math.cos(a))}L${n(bx + w * Math.sin(a))} ${n(by - w * Math.cos(a))}Z"/>`);
+    };
+    const DV = (x, z1, z2, txt, cls = '') => {   // vertical dimension with end ticks, label to the right
+      const t = fs * 0.3;
+      o.push(`<path class="ln ${cls}" d="M${n(x)} ${n(-z1)}V${n(-z2)}M${n(x - t)} ${n(-z1)}H${n(x + t)}M${n(x - t)} ${n(-z2)}H${n(x + t)}"/>`);
+      T(x + fs * 0.45, (z1 + z2) / 2, txt, 'start', cls);
+    };
+    const DH = (x1, x2, z, txt, cls = '') => {
+      const t = fs * 0.3;
+      o.push(`<path class="ln ${cls}" d="M${n(x1)} ${n(-z)}H${n(x2)}M${n(x1)} ${n(-z - t)}V${n(-z + t)}M${n(x2)} ${n(-z - t)}V${n(-z + t)}"/>`);
+      T((x1 + x2) / 2, z + fs * 0.85, txt, 'middle', cls);
+    };
+    const R = s => o.push(s);
+    return {T, L, A, DV, DH, R, out: () => o.join('')};
+  }
+
+  // Part names (muted) and each step's callouts.
+  const ANN = {
+    side(h, st, i){
+      const f = st.off;
+      h.R(`<text class="lab" x="0" y="0" font-size="${n(h.fs)}" stroke-width="${n(h.fs * .32)}" text-anchor="middle" dominant-baseline="middle" transform="translate(67.75 -49) rotate(-90)">motor</text>`);
+      h.R(`<text class="lab" x="0" y="0" font-size="${n(h.fs)}" stroke-width="${n(h.fs * .32)}" text-anchor="middle" dominant-baseline="middle" transform="translate(70.25 -52) rotate(-90)">plate</text>`);
+      h.T(81.4 + f, 54.2, 'housing', 'middle', 'lab');
+      h.T(81.5 + f, 48.05, 'bearings', 'middle', 'lab');
+      h.T(84.3 + f, 41.9, 'stub', 'middle', 'lab');
+      h.T(87.25 + f, 59.4, 'cap', 'middle', 'lab');
+      h.T(76.6, 41.75, 'shaft', 'middle', 'lab');
+      const hy = HY + f;
+      if (i === 0){
+        h.R(`<path class="hl" transform="translate(${n(hy)} ${-Z0})" d="${holeD}"/>`);
+        h.A(hy, 61, hy, 43.2, 'dash');
+        h.DH(73 + f, hy, 47.3, '1.8');
+      }
+      if (i === 1) h.T(hy + 1.4, 60.6, '≈ 6 turns to flush', 'start');
+      if (i === 2) h.L(78.5, 43.5, 79.6, 37.3, 'flat', 'start');
+      if (i === 3){ h.A(93, 62.4, 84.5, 62.4); h.T(88.75, 63.7, 'slide on', 'middle'); }
+      if (i === 4) h.DV(77.1, 43.5, 46, '2.5');
+      if (i === 5){ h.R(`<circle class="drop" cx="${n(hy + 1.62)}" cy="${n(-(Z0 + 18.5 + 1.0))}" r="0.38"/>`); h.L(hy + 1.95, 61.6, hy + 3.4, 63.6, '1 drop of 222', 'start'); }
+      if (i === 6){
+        h.R(`<path class="ln bad thick" d="M73.5 -48V-58.5"/>`);
+        h.L(73.5, 55.5, 70.9, 62.6, 'may catch\nhere: 0.2 mm', 'middle', 'bad');
+      }
+      if (i === 7) h.T(hy + 1.4, 60.6, 'snug only', 'start');
+      if (i === 8) h.L(hy + 0.9, 44.0, 79.8, 38.9, 'on the round', 'start', 'bad');
+      if (i === 9) h.R(`<path class="ln paint" d="M74.3 ${-(Z0 + TOP + 0.05)}H75.3"/>`);
+    },
+    end(h, st, i){
+      h.T(-6.9, 55.6, 'housing', 'middle', 'lab');
+      h.T(0, 38.95, 'stub', 'middle', 'lab');
+      if (st.sh) h.T(0, 41.4, 'shaft', 'middle', 'lab');
+      h.L(1.7, 56.2, 4.6, 59.1, 'groove', 'start', 'lab');
+      if (i === 0){
+        h.R(`<path class="hl" transform="translate(0 ${-Z0})" d="${holeD}"/>`);
+        h.A(0, 61.5, 0, 42.6, 'dash');
+        h.L(-1.25, 45.2, -4.0, 61.4, 'hole', 'end');
+        h.L(-0.3, 42.9, -4.2, 36.8, 'bore', 'end');
+      }
+      if (i === 1){
+        h.L(1.5, 46, 4.4, 50.6, 'flush', 'start');
+        h.L(-1.0, 43.05, -4.2, 37.2, '1 mm into\nthe bore', 'end');
+      }
+      if (i === 2){ h.L(0.6, 43.5, 4.2, 37.2, 'flat up', 'start'); h.T(0, 35.5, 'not in yet', 'middle', 'lab'); }
+      if (i === 3) h.L(-1.0, 41, -4.2, 36.8, 'shaft in', 'end');
+      if (i === 4){ h.DV(2.4, 43.5, 46, '2.5'); h.L(-1.5, 46.5, -4.0, 51.6, '0.5 proud', 'end'); h.L(-0.7, 43.5, -4.2, 37.2, 'flat', 'end'); }
+      if (i === 5){ h.R(`<circle class="drop" cx="1.62" cy="${n(-(Z0 + 18.5 + 1.0))}" r="0.38"/>`); h.L(1.95, 61.6, 2.9, 64.3, '1 drop of 222', 'start'); }
+      if (i === 6){ h.A(-2.9, 60.2, -2.9, 50.6); h.T(-3.3, 61.6, 'straight\ndown', 'end'); }
+      if (i === 7){ h.L(1.5, 46.5, 4.4, 50.6, '0.5 proud', 'start'); h.L(-1.0, 43.5, -4.2, 37.2, 'on the flat', 'end'); }
+      if (i === 8){ h.L(-1.5, 47, -4.0, 51.6, 'sticks out\n1 mm', 'end', 'bad'); h.L(-1.0, 44.0, -4.2, 37.2, 'on the round', 'end', 'bad'); }
+      if (i === 9){
+        h.R(`<path class="ln paint" d="M-2.3 -45.32L-1.55 -45.69V${-(Z0 + TOP + 0.05)}H1.55V-45.69L2.3 -45.32"/>`);
+        h.L(2.0, 45.5, 4.4, 50.6, 'paint line', 'start');
+      }
+    }
+  };
+
+  // Draw one moment.
+  function frame(st){
+    for (const view of ['side', 'end']){
+      const v = V[view];
+      const off = view === 'side' ? st.off : 0;
+      if (view === 'side'){
+        v.move.setAttribute('transform', `translate(${n(off)} 0)`);
+        const ho = clamp(1 - Math.abs(st.stub) / 25);
+        v.holeIn.style.opacity = n(ho); v.plug.style.opacity = n(1 - ho);
+        v.shaft.setAttribute('d', shaftSide(st.flat));
+      } else {
+        v.move.setAttribute('transform', `rotate(${n(st.stub)} 0 ${-Z0})`);
+        v.shaftG.setAttribute('transform', `rotate(${n(st.flat)} 0 ${-Z0})`);
+        v.shaft.style.opacity = n(clamp(st.sh - 1));
+        v.shaftDash.style.opacity = n(clamp(1 - Math.abs(st.sh - 1)));
+      }
+      const x = view === 'side' ? HY + off : 0;
+      v.screwG.setAttribute('transform', `translate(${n(x)} ${n(-(Z0 + st.r))})`);
+      v.screwG.style.opacity = n(clamp(Math.max(st.sv, st.key)));
+      v.screw.style.opacity = n(clamp(st.sv));
+      v.key.style.opacity = n(clamp(st.key));
+      v.screw.classList.toggle('bad', st.bad > 0.5);
+      v.ghost.setAttribute('transform', `translate(${n(x)} ${n(-(Z0 + FL))})`);
+      v.ghost.style.opacity = n(clamp(st.ghost));
+    }
+  }
+
+  let cur = 0, anim = 0, busy = false, shown = stateOf(0);
+  function annotate(){
+    for (const view of ['side', 'end']){
+      const v = V[view];
+      const vb = v.svg.viewBox.baseVal, w = v.svg.getBoundingClientRect().width || 400;
+      const px = w < 330 ? 11 : 12.5;
+      const h = helpers(view, px * vb.width / w);
+      h.fs = px * vb.width / w;
+      ANN[view](h, stateOf(cur), cur);
+      v.ann.innerHTML = h.out();
+      v.ann.style.opacity = 1;
+    }
+  }
+  const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  function animate(from, to){
+    cancelAnimationFrame(anim);
+    for (const view of ['side', 'end']) V[view].ann.style.opacity = 0;
+    if (reduced){ shown = to; frame(to); annotate(); return; }
+    busy = true;
+    const t0 = performance.now(), D = 950;
+    const tick = now => {
+      const u = ease(clamp((now - t0) / D));
+      const s = {};
+      for (const k in to) s[k] = from[k] + (to[k] - from[k]) * u;
+      s.bad = u < .5 ? from.bad : to.bad;
+      shown = s; frame(s);
+      if (u < 1) anim = requestAnimationFrame(tick); else { busy = false; annotate(); }
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  // Step list.
+  const list = document.getElementById('gSteps');
+  STEPS.forEach((S, i) => {
+    if (S.grp){ const g = document.createElement('li'); g.className = 'grp'; g.setAttribute('aria-hidden', 'true'); g.textContent = S.grp; list.appendChild(g); }
+    const li = document.createElement('li'); li.className = 'gst' + (S.bad ? ' bad' : '');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gs';
+    b.innerHTML = `<span class="gs-n">${i + 1}</span><span class="gs-t"></span><span class="gs-ref"></span>`;
+    b.querySelector('.gs-t').textContent = S.t; b.querySelector('.gs-ref').textContent = S.ref;
+    b.addEventListener('click', () => go(i));
+    const body = document.createElement('div'); body.className = 'gs-body';
+    const p = (cls, txt, lead) => { if (!txt) return; const e = document.createElement('p'); if (cls) e.className = cls; if (lead){ const s = document.createElement('b'); s.textContent = lead + ' '; e.appendChild(s); } e.appendChild(document.createTextNode(txt)); body.appendChild(e); };
+    p('', S.d); p('wrn', S.wrn, 'Watch out:'); p('chk', S.chk, 'Check:'); p('why', S.why);
+    li.append(b, body); list.appendChild(li); S.body = body;
+  });
+  const items = [...list.querySelectorAll('li.gst')];
+  const count = document.getElementById('gCount'), prev = document.getElementById('gPrev'), next = document.getElementById('gNext');
+  function go(i, replay){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    const from = replay ? stateOf(Math.max(0, i - 1)) : Object.assign({}, shown);
+    cur = i;
+    items.forEach((li, j) => { li.classList.toggle('on', j === i); li.querySelector('.gs').setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
+    count.textContent = `Step ${i + 1} of ${STEPS.length}`;
+    const now = document.getElementById('gNow'); now.innerHTML = ''; now.className = 'gv-now' + (STEPS[i].bad ? ' bad' : '');
+    const h3 = document.createElement('h3'); h3.textContent = `${i + 1} · ${STEPS[i].t}`; now.append(h3, STEPS[i].body.cloneNode(true));
+    prev.disabled = i === 0; next.disabled = i === STEPS.length - 1;
+    const label = `Step ${i + 1}: ${STEPS[i].t}. ${STEPS[i].d}`;
+    V.side.svg.setAttribute('aria-label', 'Side cut through the axle. ' + label);
+    V.end.svg.setAttribute('aria-label', 'End cut at the screw hole. ' + label);
+    animate(from, stateOf(i));
+  }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  document.getElementById('gReplay').addEventListener('click', () => go(cur, true));
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight'){ go(cur + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft'){ go(cur - 1); e.preventDefault(); }
+  });
+  frame(shown);
+  go(0);
+  if (window.ResizeObserver){ let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (!busy) annotate(); }, 60); }).observe(V.side.svg); }
+  window.__grub = {go, steps: STEPS.length};
 })();
 </script>

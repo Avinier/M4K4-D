@@ -26,7 +26,7 @@ For one side. The robot has two, so double every quantity.
 | Motor face screw, ISO 7380 M3 × 6 | CH-030 | Buy | Steel | 2 |
 | Housing screw, ISO 7380 M3 × 16 (D-072; was M3 × 18), through cap and housing into the plate | CH-053 | Buy | SS304 | 4 |
 | Heat-set insert, M3 × 4 slant knurled, OD 4.4 (ordered; the same as the rims), in the plate's Ø4.0 holes | CH-054 | Buy | Brass | 4 |
-| Set screw, ISO 4029 M3 × 3 cup point, ground to 2.5 mm at the hex end | CH-055 | Buy, then grind | SS304 | 1 |
+| Set screw, ISO 4029 M3 × 3 cup point, used as bought (D-153: its top sits 0.5 mm proud on the flat) | CH-055 | Buy | SS304 | 1 |
 | Loctite 641 (bearings on the stub) and 222 (set screw, face screws) | CH-057 | Buy | — | — |
 | **Alignment plug**: a printed tool, kept for every motor refit (D-071). Ø15.96 body, a close sliding fit in the tuned bearing seat (D-072) | CH-089 | Print | PETG, any colour | 1 for the robot |
 
@@ -72,7 +72,6 @@ For one side. The robot has two, so double every quantity.
 - Torque screwdriver, adjustable over at least 0.2–0.6 N·m, with 1.5 mm and 2 mm hex bits (torques below).
 - Soldering iron with an M3 insert tip.
 - A bench vice or arbor press with a tube that pushes on a bearing's inner ring only.
-- A file or grinder for the set screw.
 
 **Consumables:** Loctite 641 and 222.
 
@@ -82,7 +81,7 @@ For one side. The robot has two, so double every quantity.
 |---|---|---|---|
 | Motor face screws, M3 × 6 (CH-030) | The motor's tapped face; head on the 2.8 mm plate | **0.3 N·m** | About 500 N per screw, 33 MPa under the Ø5.7 head, below PETG's ~50 MPa compressive yield. Relaxed to half, the clamp still holds about 3× the 0.4 N·m reaction torque |
 | Housing screws, M3 × 16 (CH-053) | Brass inserts in the plate; head on the aluminium cap | **0.4 N·m** | The head sits on aluminium; the limit is an insert turning in the plate. Stop if one turns |
-| Set screw, M3 × 2.5 (CH-055) | The stub; cup point on the shaft flat | **0.6 N·m** | About 1 kN on the flat, 3× the 300 N it carries at the design torque, and well under the ~3 kN that strips its 2 mm of steel thread |
+| Set screw, M3 × 3 (CH-055) | The stub; cup point on the shaft flat | **0.6 N·m** | About 1 kN on the flat, 3× the 300 N it carries at the design torque, and well under the ~3 kN that strips its 2 mm of steel thread |
 | Wheel screws, M3 × 6 (CH-056) | The stub flange; head on the PETG web | **0.3 N·m** | As the face screws. Friction carries about 4× the 17 N each needs, even relaxed to half |
 | Hub-cap screw, M3 × 10 (CH-059) | The stub's spigot end; head on the PETG cap | **0.2 N·m** | It holds only the cap |
 | J04 carrier screws, M3 × 8 (CH-060) | Rail inserts; head in the PETG cheek recess | **0.3 N·m** | As the face screws |
@@ -90,7 +89,7 @@ For one side. The robot has two, so double every quantity.
 ### A. On the bench
 
 1. **Plate inserts.** Melt the four M3 × 4 inserts into the motor plate's outboard face, flush. Scrape off any raised plastic: the housing must sit flat on this face.
-2. **Set screw.** Grind the M3 × 3 down to 2.5 mm at the hex end. Check it sits flush with the stub's Ø8 when screwed in.
+2. **Set screw.** Use the M3 × 3 as bought (D-153). Dry run in the stub, no Loctite: count the turns from first bite to flush (about six). On the shaft it goes tight about one turn sooner, its top 0.5 mm proud of the Ø8. Two turns sooner and 1 mm proud means it is on the round, not the flat.
 3. **Bearings onto the stub.**
    - Put Loctite 641 on the stub's bearing seats.
    - Press both 688 ZZ bearings on from the stub's inboard (shaft) end, pushing on the **inner ring only**, until the second one sits against the Ø9.5 shoulder.
@@ -211,7 +210,7 @@ and print orientation. Keys are modelled across their corners: 2 mm hex r 1.155,
 | Gearmotors, CH-014 | 2 | ThinkRobotics MOT3001-6V230RPM | Measure the face holes, pilot, shaft flat and the encoder header's direction from the face holes on arrival (axle-stack.md §7) |
 | M3 × 16 button heads, CH-053 | 8 | [OnlyScrews](https://onlyscrews.in/products/hex-allen-button-head-m3-x-16-screw-pack-of-20), SS304 | Not M3 × 18: it can bottom out in the plate (D-072) |
 | M3 × 6 button heads, CH-030 | 4 | OnlyScrews (the same as the wheel screws) | |
-| M3 × 3 cup-point set screws, CH-055 | 2 (+2 spare) | OnlyScrews | Ground to 2.5 mm |
+| M3 × 3 cup-point set screws, CH-055 | 2 (+2 spare) | OnlyScrews | Used as bought (D-153) |
 | M3 × 4 slant-knurled inserts, CH-054 | 8 | OnlyScrews, in hand 2026-10-30, enough for the build | The same article as the rims (CH-049) |
 | M3 × 8 button heads, CH-060 (J04, carrier to rails) | 8 | OnlyScrews (the same listing as the clamp-ring screws CH-048) | Needed to fit the carrier |
 | M3 × 6 slant-knurled inserts, CH-061 (J04 rail ends) | 8 | OnlyScrews, in hand 2026-10-30, enough for the build | Rail pilots Ø4.0 × 7 since [D-075](../../../03-build/decisions.md#d-075) (were Ø4.3) |
