@@ -247,7 +247,7 @@ footer p{margin:0 0 6px}
   </section>
 
   <section class="grub" id="grub" aria-labelledby="grubHead">
-    <div class="section-head"><h2 id="grubHead">Grub screw, close up</h2><p>Phase 7 steps 6 to 11. Both drawings are cuts through the robot&rsquo;s CAD at the screw hole, left side.</p></div>
+    <div class="section-head"><h2 id="grubHead">Grub screw, close up</h2><p>Phase 7 steps 3 to 11. Both drawings are cuts through the robot&rsquo;s CAD at the screw hole, left side.</p></div>
     <div class="gv">
       <div class="gv-figs">
         <div class="gv-views">
@@ -432,18 +432,18 @@ const PHASES = [
   warn:['Don’t use the keel screws to pull a warped face flat.'],
   note:'Do this phase now, before or after the axles in phase 7. Phase 8 needs it done: the IMU board sits on the pedestal.'},
  {id:'phase-7', status:'now', title:'Axles in, wheels on', dur:48,
-  summary:'Cap cut in two, its halves and screws round the stub, all of it into the housing, housing onto the motor shaft, set screw. Then the wheel and hub cap.',
+  summary:'Cap cut in two, set screw started in the stub, cap halves and screws round the stub, all of it into the housing, housing onto the motor shaft, set screw finished. Then the wheel and hub cap.',
   body:[
-   'Take out two M3×3 cup-point grub screws: these are the set screws. They go in as bought, no filing. Push the 1.5 mm key into one: it should sit firmly.',
    'Mark a line across each cap, through the middle: halfway between the two big holes at the top, and halfway between the two at the bottom. Each half then has one small hole and two big ones.',
-   'Clamp the cap flat between two bits of wood and saw along the line with a hacksaw. File both cut edges straight and take off the burrs. Keep each pair together.',
+   'Clamp the cap flat between two bits of wood and saw along the line with a hacksaw. Rub both cut edges flat on the sandpaper laid on a tile, and take off the burrs. Keep each pair together.',
+   'Start the set screw in one stub, held in your hand: one drop of Loctite 222 on an M3×3 grub screw (as bought, no filing), then turn it into the set-screw hole with the 1.5 mm key until its tip just shows inside the bore. Look in from the open end; it takes about four turns. Back it out half a turn and leave it there. Do steps 3 to 11 on this side, then on the other, so the Loctite is still wet when you finish the screw.',
    'Put two M3×16 through each cap half. Then close the two halves round the stub, from the front and the back, in the gap between the bearings and the flange, screws pointing at the bearings. This has to be done now: once the stub is in the housing, the screw heads can’t get past its flange.',
    'Push the stub, bearings, cap halves and screws together into the housing from the outside. Guide the four screws into their holes, and push until the first bearing stops on the step.',
-   'Turn the stub until its set-screw hole faces up, into the housing’s groove. Dry run: turn a grub screw in by hand, no Loctite, counting turns until its top is flush with the stub (about six). Then take it out.',
+   'Turn the stub until the set screw sits at the bottom of the housing’s groove. Look down the groove: you should see its hex socket.',
    'Pulse the motor from the bench supply until the flat on its shaft faces up. The shaft is too stiff to turn by hand.',
    'Slide the stub onto the motor shaft and seat the housing on the plate.',
    'Start the four screws into the plate, a turn or two each in rotation, while you press the housing on: their tips stick out about 1 mm, so it only sits flat once they have all caught. Then finger-tight only, so the housing can still shift.',
-   'Set screw through the housing slot onto the shaft flat: one drop of Loctite 222, snug only. It goes tight about one turn before your dry-run count, its top 0.5 mm proud of the stub: that’s the flat. Two turns short and 1 mm proud means it’s on the round part of the shaft: back it out, pulse the motor, try again (close-up below the 3D view). If it catches on the plate on the way down, loosen the four screws half a turn and ease the housing out a little: the plate’s groove is 0.2 mm too shallow for the screw. If it catches the end of the slot, file the slot end about 0.5 mm toward the flange.',
+   'Finish the set screw: the 1.5 mm key straight down the groove into its socket, then turn it in, snug only. It goes tight after about one and a half turns, its top 0.5 mm proud of the stub: that’s the flat. Tight in under half a turn, about 1 mm proud, means it’s on the round part of the shaft: back it out one turn, pulse the motor, turn it in again (close-up below the 3D view).',
    'Paint a thin line across the set screw and the stub. If the line breaks later, the stub has slipped.',
    'Turn the stub a few turns by its flange, or run the motor a few seconds at about 3 V. Then stop the motor.',
    'Tighten the four housing screws in diagonal order: snug, turn the stub, then 0.4 N·m.',
@@ -452,7 +452,7 @@ const PHASES = [
    'Hub cap on, over its two pegs.',
    'One M3×10 button head through the hub cap into the stub’s centre: 0.2 N·m. Hold the tyre so the wheel doesn’t turn.',
    'Spin the wheel by hand: free, no wobble, no rubbing. Then do the right side the same way.'],
-  need:['Both stubs with their bearings, both housings, both caps','A hacksaw, a flat file, two scraps of wood for the vice','8 × M3×16 button (from phase 3)','From the screw order: 2 × M3×3 cup-point grub, 6 × M3×6 button, 2 × M3×10 button','Loctite 222, a paint pen or nail polish','1.5 mm and 2 mm keys, torque screwdriver, the bench supply'],
+  need:['Both stubs with their bearings, both housings, both caps','A hacksaw, 320 sandpaper and a flat tile, two scraps of wood for the vice','8 × M3×16 button (from phase 3)','From the screw order: 2 × M3×3 cup-point grub, 6 × M3×6 button, 2 × M3×10 button','Loctite 222, a paint pen or nail polish','1.5 mm and 2 mm keys, torque screwdriver, the bench supply'],
   check:['Both cap halves sit flat on the housing face, and neither touches the stub when it turns.','The stub turns as freely after the last pass as before it, with no end play you can feel.','The wheel spins with no wobble at the tyre edge (0.3 mm or less).','At 6.0 V with the wheel off the ground, each motor draws 0.19 A or less (0.14 A on its own in Lesson 4, plus 0.05 A allowed).'],
   warn:['The saw line must miss all six holes: through the middle, halfway between the big holes.','Never tighten the housing screws while the motor runs. If the stub gets stiffer after tightening, loosen all four and do steps 12 and 13 again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
   note:'Why the cap is cut: its 12.4 mm hole can’t get past the stub’s 21 mm flange or the 16 mm bearings, and the bearings are already pressed on. The halves close round the stub in the 4.5 mm gap between the bearings and the flange instead, and the four screws clamp them onto the bearings’ outer rings (decided 27 Dec). The screws go through the halves first because their heads overlap the flange by about 1.3 mm (corrected 28 Dec; each move here is checked against the CAD). The numbers on the 3D labels match these steps; click one to zoom in. The housing is drawn see-through so you can see the stub and the set screw. After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
@@ -844,23 +844,23 @@ function initGL(){
     const cart = t < .24 ? BENCH : t < .26 ? lerp3(BENCH, Y(90), seg(t, .24, .26)) : t < .35 ? lerp3(Y(90), Y(PARK), seg(t, .26, .29)) : home;   // 5 into the housing
     const half = sx => {                                                                                          // 3 sawn, 4 round the stub, then with it
       const apart = add3(CAPB, [7 * sx, 0, 0]), side = add3(BENCH, [30 * sx, 0, 0]);
-      return t < .16 ? lerp3(CAPB, apart, seg(t, .11, .15)) : t < .21 ? lerp3(apart, side, seg(t, .19, .205)) : t < .24 ? lerp3(side, BENCH, seg(t, .21, .235)) : cart;
+      return t < .16 ? lerp3(CAPB, apart, seg(t, .055, .095)) : t < .21 ? lerp3(apart, side, seg(t, .19, .205)) : t < .24 ? lerp3(side, BENCH, seg(t, .21, .235)) : cart;
     };
     if (k === 'stub' || k === 'bearing'){
       R.off = cart;
       R.glow = k === 'stub' ? Math.max(g7(t, .29, .32), g7(t, .63, .67)) : g7(t, .24, .29) * 0.6; return R;     // 6 hole up, 12 settle
     }
     if (k === 'housing'){ R.look = 'see'; R.off = home; return R; }
-    if (k === 'cap'){                                                                                             // 2 marked, 3 sawn, 4 closed round the stub
-      R.vis = t >= .045; R.off = half(P.front ? 1 : -1); R.glow = Math.max(g7(t, .05, .09), g7(t, .11, .15), g7(t, .205, .235)); return R;
+    if (k === 'cap'){                                                                                             // 1 marked, 2 sawn, 4 closed round the stub
+      R.off = half(P.front ? 1 : -1); R.glow = Math.max(g7(t, .005, .04), g7(t, .055, .095), g7(t, .205, .235)); return R;
     }
     if (k === 'scr_cap'){                                                                                         // 4 into the halves, 9 into the plate, 13 tightened
       R.vis = t >= .155; R.off = add3(add3(half(P.cx > 0 ? 1 : -1), arrive(t, .16, .185, Y(24))), Y(1.5 * (1 - seg(t, .43, .50))));
       R.glow = Math.max(g7(t, .16, .19), g7(t, .43, .51), g7(t, .68, .72)); return R;
     }
-    if (k === 'scr_set'){                                                                                         // 1 on the bench, 10 in, 11 paint line
-      if (t < .05){ R.off = add3(BENCH, [0, 0, 16]); R.glow = g7(t, 0, .03); return R; }
-      R.vis = t >= .53; R.off = add3(home, arrive(t, .535, .58, [0, 0, 24])); R.glow = Math.max(g7(t, .535, .58), g7(t, .59, .62)); return R;
+    if (k === 'scr_set'){                                                                                         // 3 started in the stub, rides with it, 10 finished, 11 paint line
+      R.vis = t >= .10; R.off = add3(add3(cart, [0, 0, 0.7 * (1 - seg(t, .535, .58))]), arrive(t, .105, .15, [0, 0, 16]));
+      R.glow = Math.max(g7(t, .105, .15), g7(t, .535, .58), g7(t, .59, .62)); return R;
     }
     const W = {scr_wheel:[[.805, .845], Y(28)], hubcap:[[.855, .885], Y(24)], scr_hubcap:[[.895, .93], Y(30)]}[k];   // 15, 16, 17
     if (W){ R.vis = t >= W[0][0] - .005; R.off = arrive(t, W[0][0], W[0][1], W[1]); R.glow = g7(t, W[0][0], W[0][1]); return R; }
@@ -1114,17 +1114,17 @@ function initGL(){
      ['IMU pedestal: tie through the groove first\nM2×6 pan head · 2, snug', [21, 0, 62], [-10, -60, 40], .22, 0, .42],
      ['Keel, from below\nM3×30 socket head · 4, 0.3 N·m', [-40, 5, 8], [-25, 40, -25], .54, 0, .76],
      ['Wear shoe slides in from the front\nM2×6 pan head · 1, from the left side', [-27, 5, 6], [10, 50, -28], .76, 0, 1]],
-    [['Two grub screws, used as bought\nM3×3 cup point · no filing', [0, 164.8, 92], [25, 20, 25], .00, 1, .05],
-     ['Mark each cap across the middle\nhalfway between the big holes, top and bottom', [0, 142.7, 120], [20, 20, 22], .05, 2, .10],
-     ['Saw it in two, file the edges\nhacksaw; cap flat between two bits of wood', [7.5, 142.7, 104], [25, 20, 20], .10, 3, .16],
+    [['Mark each cap across the middle\nhalfway between the big holes, top and bottom', [0, 142.7, 120], [20, 20, 22], .00, 1, .05],
+     ['Saw it in two, sand the edges\nhacksaw; cap flat between two bits of wood', [7.5, 142.7, 104], [25, 20, 20], .05, 2, .10],
+     ['Start the set screw in the stub\n222 · tip just into the bore, back ½ turn', [0, 164.8, 78], [25, 20, 25], .10, 3, .16],
      ['Two screws through each half first\nM3×16 button head · 4', [15.5, 145.9, 112.5], [25, 20, 20], .16, 4, .19],
      ['Close the halves round the stub\nin the gap between bearing and flange', [10, 177.7, 82], [25, 20, 30], .19, 4, .24],
      ['Stub, halves and screws into the housing\ntogether, until the first bearing stops', [0, 152, 52.5], [25, 20, 30], .24, 5, .29],
-     ['Turn the stub: set-screw hole up\ndry-run the grub, count the turns', [0, 134.8, 46], [25, 15, 35], .29, 6, .32],
+     ['Turn the stub: set screw up\nits socket at the bottom of the groove', [0, 134.8, 46], [25, 15, 35], .29, 6, .32],
      ['Pulse the motor: shaft flat up\nbench supply; too stiff to turn by hand', [0, 80, 44], [25, 20, 35], .32, 7, .35],
      ['Stub onto the shaft\nhousing onto the plate', [0, 80, 58], [25, 25, 30], .35, 8, .42],
      ['Start all four a little at a time\npress the housing on; finger-tight only', [8.5, 89.4, 50.5], [25, 20, 30], .42, 9, .53],
-     ['Set screw through the slot onto the flat\nM3×3 grub + Loctite 222, snug only', [0, 74.8, 46], [20, 10, 30], .53, 10, .59],
+     ['Finish the set screw onto the flat\nkey down the groove · about 1½ turns, snug', [0, 74.8, 46], [20, 10, 30], .53, 10, .59],
      ['Paint a line across set screw and stub\nshows any slip later', [0, 74.8, 46], [20, 10, 30], .59, 11, .63],
      ['Settle: turn the stub a few turns\nor run the motor 3 s at 3 V, then stop', [0, 94, 52.5], [25, 20, 30], .63, 12, .68],
      ['Tighten diagonally: snug, then 0.4 N·m\nmotor stopped; turn the stub between passes', [-8.5, 89.4, 33.5], [25, 25, -20], .68, 13, .73],
@@ -1478,10 +1478,10 @@ function initGL(){
       v.move = mk('g', {}, svg);
       cad('stub', 'gp-stub', v.move);
       v.hole = mk('g', {transform: `translate(${HY} ${-Z0})`}, v.move);
-      cad('bearing', 'gp-brg', v.move); cad('housing', 'gp-housing', v.move); cad('cap', 'gp-cap', v.move);
+      cad('bearing', 'gp-brg', v.move); v.hous = mk('g', {}, v.move); cad('housing', 'gp-housing', v.hous); cad('cap', 'gp-cap', v.hous);
       v.shaft = mk('path', {class: 'gp gp-shaft'}, svg);
     } else {
-      cad('housing', 'gp-housing', svg);
+      v.hous = mk('g', {}, svg); cad('housing', 'gp-housing', v.hous);
       v.move = mk('g', {}, svg);
       cad('stub', 'gp-stub', v.move);
       v.hole = mk('g', {transform: `translate(0 ${-Z0})`}, v.move);
@@ -1508,34 +1508,32 @@ function initGL(){
 
   // off: how far the housing (with stub and bearings) sits outboard of its place (mm); stub: hole angle from up;
   // flat: shaft flat angle from up (both clockwise seen from the wheel); sh: shaft 0 hidden, 1 not in yet, 2 in;
-  // r: screw tip's distance from the axle; sv/key/ghost: opacities; bad: screw on the round.
-  const BASE = {off: 9, stub: 70, flat: 140, sh: 0, r: 18.5, sv: 1, key: 0, ghost: 0, bad: 0};
+  // r: screw tip's distance from the axle (it turns with the stub); sv/key/ghost/hs: opacities (hs: housing and cap); bad: screw on the round.
+  const BASE = {off: 9, stub: 0, flat: 140, sh: 0, r: 2.0, sv: 1, key: 1, ghost: 0, bad: 0, hs: 0};
   const STEPS = [
-    {grp: 'On the bench', t: 'Turn the hole to the groove', ref: 'step 6', s: {stub: 0, sv: 0},
-     d: 'Turn the stub in its bearings until its tapped hole faces the groove in the housing. This is the hole you circled in your photo.',
-     why: 'The hole goes straight through the stub’s wall into the bore. Nothing in the stub stops the screw: on its own it would come out inside the bore.'},
-    {t: 'Dry run: count the turns', ref: 'step 6', s: {stub: 0, r: 1.0, key: 1},
-     d: 'Use the M3×3 grub screw as it comes, no filing, no Loctite yet. Through the open groove, run it in by hand with the 1.5 mm key. Count full turns from when the thread bites until its top is flush with the stub: about six. Then unscrew it.',
-     why: 'That count is your reference for later. With nothing in the bore, the tip now pokes 1 mm into it. On the robot the shaft’s flat stops it one turn sooner.'},
-    {grp: 'On the robot', t: 'Flat on the shaft up', ref: 'step 7', s: {stub: 0, flat: 0, sh: 1, sv: 0},
+    {grp: 'On the bench', t: 'Start it in the bare stub', ref: 'step 3', s: {}, from: {r: 6.5},
+     d: 'One small drop of Loctite 222 on the thread. Hold the stub in your hand, hole up, and turn the screw in with the 1.5 mm key. Stop when its tip just shows inside the bore: look in from the stub’s open end. About four turns.',
+     why: 'Out on the bench the hole is right in front of you, so this is the easy place to start the thread.'},
+    {t: 'Back it out half a turn', ref: 'step 3', s: {r: 2.25},
+     d: 'Back it out half a turn and leave it there. Its tip is now just clear of the bore, so the stub can still slide over the shaft.',
+     why: 'Its top sticks out about 1.2 mm. That still passes through the housing with 0.8 mm to spare, and past the plate with 0.6.',
+     wrn: 'Do steps 3 to 11 on this side in one go, then the other side, so the Loctite is still wet when you finish the screw.'},
+    {t: 'Into the housing', ref: 'steps 4–5', s: {r: 2.25, hs: 1, stub: -70, key: 0},
+     d: 'Cap halves and their screws round the stub, then push the lot into the housing as usual. The screw rides in with the stub.'},
+    {t: 'Screw to the groove', ref: 'step 6', s: {r: 2.25, hs: 1, key: 0},
+     d: 'Turn the stub in its bearings until the screw sits at the bottom of the housing’s groove. Look down the groove: you should see its hex socket.'},
+    {grp: 'On the robot', t: 'Flat on the shaft up', ref: 'step 7', s: {r: 2.25, hs: 1, flat: 0, sh: 1, key: 0},
      d: 'Pulse the motor from the bench supply until the flat on its shaft faces straight up. The gearbox is too stiff to turn by hand, and it holds the shaft there afterwards.'},
-    {t: 'Slide it onto the shaft', ref: 'steps 8–9', s: {off: 0, stub: 0, flat: 0, sh: 2, sv: 0},
-     d: 'Slide the stub onto the shaft and seat the housing on the plate. Start the four housing screws, finger-tight only. Don’t turn the shaft. The stub still turns freely on it, so line the hole up with the groove again if it moved.'},
-    {t: 'What stops the screw', ref: 'why', s: {off: 0, stub: 0, flat: 0, sh: 2, sv: 0, ghost: 1},
-     d: 'The flat now sits right under the hole, 2.5 mm below the stub’s surface. The screw is 3 mm long, so it stops on the flat with its top 0.5 mm proud of the stub: about one thread showing. That’s fine: as it turns with the stub it clears the plate, the housing and the motor screws by at least 1.2 mm.',
-     why: 'The screw pressing on that flat is the only thing that turns the wheel. The bore is round, so without the screw the shaft just spins inside the stub.'},
-    {t: 'Screw onto the key', ref: 'step 10', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 18.5, key: 1},
-     d: 'One small drop of Loctite 222 on the thread. Push the screw onto the short end of the 1.5 mm key, cup point down. The Loctite helps it stay on the key.'},
-    {t: 'Down the groove', ref: 'step 10', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 4.25, key: 1},
-     d: 'Lower it straight down the groove until it sits on the hole.',
-     wrn: 'If it catches on the plate on the way down, loosen the four housing screws half a turn and ease the housing out a little. The plate’s notch is 0.2 mm too shallow for the screw.'},
-    {t: 'Turn it in, snug', ref: 'step 10', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 1.5, key: 1},
-     d: 'Turn it clockwise. Snug only: about four threads hold it in the aluminium.',
-     chk: 'It goes tight about one turn before your dry-run count (about five), with its top 0.5 mm proud of the stub. It’s on the flat.'},
-    {t: 'If it stops early', ref: 'step 10', bad: true, s: {off: 0, stub: 0, flat: 60, sh: 2, r: 2.0, key: 1, bad: 1},
-     d: 'Tight two turns before your count (about four), with the top sticking out about 1 mm, two threads showing: it has landed on the round part of the shaft, not the flat.',
-     wrn: 'Back it out, pulse the motor a little so the flat comes up, and run it in again.'},
-    {t: 'Paint the witness line', ref: 'step 11', s: {off: 0, stub: 0, flat: 0, sh: 2, r: 1.5, key: 0},
+    {t: 'Slide it onto the shaft', ref: 'steps 8–9', s: {off: 0, r: 2.25, hs: 1, flat: 0, sh: 2, key: 0},
+     d: 'Slide the stub onto the shaft and seat the housing on the plate. Start the four housing screws, finger-tight only. Don’t turn the shaft. The screw’s tip passes over the flat with 0.7 mm to spare. If the stub turned, bring the screw back to the groove.'},
+    {t: 'Finish it: about 1½ turns', ref: 'step 10', s: {off: 0, r: 1.5, hs: 1, flat: 0, sh: 2, key: 1},
+     d: 'Put the 1.5 mm key straight down the groove into the socket. Turn it in, snug only: about four threads hold it in the aluminium.',
+     chk: 'It goes tight after about one and a half turns, with its top 0.5 mm proud of the stub. It’s on the flat.',
+     why: 'The flat is 2.5 mm below the stub’s surface and the screw is 3 mm long, so 0.5 mm stays proud. The screw pressing on that flat is the only thing that turns the wheel: the bore is round.'},
+    {t: 'If it goes tight at once', ref: 'step 10', bad: true, s: {off: 0, r: 2.0, hs: 1, flat: 60, sh: 2, key: 1, bad: 1},
+     d: 'Tight in under half a turn, with the top about 1 mm proud: it has landed on the round part of the shaft, not the flat.',
+     wrn: 'Back it out one turn, pulse the motor a little so the flat comes up, and turn it in again.'},
+    {t: 'Paint the witness line', ref: 'step 11', s: {off: 0, r: 1.5, hs: 1, flat: 0, sh: 2, key: 0},
      d: 'Take the key out. With a toothpick, paint a thin line over the screw’s top and down onto the stub at both sides of it. If the line ever breaks, the screw has turned.',
      why: 'Next: phase 7 step 12, settle the housing and tighten its four screws.'}
   ];
@@ -1579,56 +1577,37 @@ function initGL(){
   // Part names (muted) and each step's callouts.
   const ANN = {
     side(h, st, i){
-      const f = st.off;
+      const f = st.off, hs = st.hs > .5;
       h.R(`<text class="lab" x="0" y="0" font-size="${n(h.fs)}" stroke-width="${n(h.fs * .32)}" text-anchor="middle" dominant-baseline="middle" transform="translate(67.75 -49) rotate(-90)">motor</text>`);
       h.R(`<text class="lab" x="0" y="0" font-size="${n(h.fs)}" stroke-width="${n(h.fs * .32)}" text-anchor="middle" dominant-baseline="middle" transform="translate(70.25 -52) rotate(-90)">plate</text>`);
-      h.T(81.4 + f, 54.2, 'housing', 'middle', 'lab');
+      if (hs) h.T(81.4 + f, 54.2, 'housing', 'middle', 'lab');
       h.T(81.5 + f, 48.05, 'bearings', 'middle', 'lab');
       h.T(84.3 + f, 41.9, 'stub', 'middle', 'lab');
-      h.T(87.25 + f, 59.4, 'cap', 'middle', 'lab');
+      if (hs) h.T(87.25 + f, 59.4, 'cap', 'middle', 'lab');
       h.T(76.6, 41.75, 'shaft', 'middle', 'lab');
       const hy = HY + f;
-      if (i === 0){
-        h.R(`<path class="hl" transform="translate(${n(hy)} ${-Z0})" d="${holeD}"/>`);
-        h.A(hy, 61, hy, 43.2, 'dash');
-        h.DH(73 + f, hy, 47.3, '1.8');
-      }
-      if (i === 1) h.T(hy + 1.4, 60.6, '≈ 6 turns to flush', 'start');
-      if (i === 2) h.L(78.5, 43.5, 79.6, 37.3, 'flat', 'start');
-      if (i === 3){ h.A(93, 62.4, 84.5, 62.4); h.T(88.75, 63.7, 'slide on', 'middle'); }
-      if (i === 4) h.DV(77.1, 43.5, 46, '2.5');
-      if (i === 5){ h.R(`<circle class="drop" cx="${n(hy + 1.62)}" cy="${n(-(Z0 + 18.5 + 1.0))}" r="0.38"/>`); h.L(hy + 1.95, 61.6, hy + 3.4, 63.6, '1 drop of 222', 'start'); }
-      if (i === 6){
-        h.R(`<path class="ln bad thick" d="M73.5 -48V-58.5"/>`);
-        h.L(73.5, 55.5, 70.9, 62.6, 'may catch\nhere: 0.2 mm', 'middle', 'bad');
-      }
-      if (i === 7) h.T(hy + 1.4, 60.6, 'snug only', 'start');
-      if (i === 8) h.L(hy + 0.9, 44.0, 79.8, 38.9, 'on the round', 'start', 'bad');
-      if (i === 9) h.R(`<path class="ln paint" d="M74.3 ${-(Z0 + TOP + 0.05)}H75.3"/>`);
+      if (i === 0) h.T(hy + 1.4, 60.6, '≈ 4 turns', 'start');
+      if (i === 1) h.T(hy + 1.4, 60.6, 'back ½ turn', 'start');
+      if (i === 4) h.L(78.5, 43.5, 79.6, 37.3, 'flat', 'start');
+      if (i === 5){ h.A(93, 62.4, 84.5, 62.4); h.T(88.75, 63.7, 'slide on', 'middle'); }
+      if (i === 6){ h.DV(77.1, 43.5, 46, '2.5'); h.T(hy + 1.4, 60.6, 'snug only', 'start'); }
+      if (i === 7) h.L(hy + 0.9, 44.0, 79.8, 38.9, 'on the round', 'start', 'bad');
+      if (i === 8) h.R(`<path class="ln paint" d="M74.3 ${-(Z0 + TOP + 0.05)}H75.3"/>`);
     },
     end(h, st, i){
-      h.T(-6.9, 55.6, 'housing', 'middle', 'lab');
+      const hs = st.hs > .5;
+      if (hs) h.T(-6.9, 55.6, 'housing', 'middle', 'lab');
       h.T(0, 38.95, 'stub', 'middle', 'lab');
       if (st.sh) h.T(0, 41.4, 'shaft', 'middle', 'lab');
-      h.L(1.7, 56.2, 4.6, 59.1, 'groove', 'start', 'lab');
-      if (i === 0){
-        h.R(`<path class="hl" transform="translate(0 ${-Z0})" d="${holeD}"/>`);
-        h.A(0, 61.5, 0, 42.6, 'dash');
-        h.L(-1.25, 45.2, -4.0, 61.4, 'hole', 'end');
-        h.L(-0.3, 42.9, -4.2, 36.8, 'bore', 'end');
-      }
-      if (i === 1){
-        h.L(1.5, 46, 4.4, 50.6, 'flush', 'start');
-        h.L(-1.0, 43.05, -4.2, 37.2, '1 mm into\nthe bore', 'end');
-      }
-      if (i === 2){ h.L(0.6, 43.5, 4.2, 37.2, 'flat up', 'start'); h.T(0, 35.5, 'not in yet', 'middle', 'lab'); }
-      if (i === 3) h.L(-1.0, 41, -4.2, 36.8, 'shaft in', 'end');
-      if (i === 4){ h.DV(2.4, 43.5, 46, '2.5'); h.L(-1.5, 46.5, -4.0, 51.6, '0.5 proud', 'end'); h.L(-0.7, 43.5, -4.2, 37.2, 'flat', 'end'); }
-      if (i === 5){ h.R(`<circle class="drop" cx="1.62" cy="${n(-(Z0 + 18.5 + 1.0))}" r="0.38"/>`); h.L(1.95, 61.6, 2.9, 64.3, '1 drop of 222', 'start'); }
-      if (i === 6){ h.A(-2.9, 60.2, -2.9, 50.6); h.T(-3.3, 61.6, 'straight\ndown', 'end'); }
-      if (i === 7){ h.L(1.5, 46.5, 4.4, 50.6, '0.5 proud', 'start'); h.L(-1.0, 43.5, -4.2, 37.2, 'on the flat', 'end'); }
-      if (i === 8){ h.L(-1.5, 47, -4.0, 51.6, 'sticks out\n1 mm', 'end', 'bad'); h.L(-1.0, 44.0, -4.2, 37.2, 'on the round', 'end', 'bad'); }
-      if (i === 9){
+      if (hs) h.L(1.7, 56.2, 4.6, 59.1, 'groove', 'start', 'lab');
+      if (i === 0) h.L(-0.5, 43.95, -4.2, 37.2, 'tip just\nin the bore', 'end');
+      if (i === 1){ h.L(1.5, 47.25, 4.4, 50.6, '1.2 proud', 'start'); h.L(-0.5, 44.25, -4.2, 37.2, 'tip clear\nof the bore', 'end'); }
+      if (i === 3) h.L(0.6, 46.9, 4.4, 50.6, 'socket up', 'start');
+      if (i === 4){ h.L(0.6, 43.5, 4.2, 37.2, 'flat up', 'start'); h.T(0, 35.5, 'not in yet', 'middle', 'lab'); }
+      if (i === 5){ h.L(-1.0, 41, -4.2, 36.8, 'shaft in', 'end'); h.DV(2.4, 43.5, 44.25, '0.7'); }
+      if (i === 6){ h.DV(2.4, 43.5, 46, '2.5'); h.L(-1.5, 46.5, -4.0, 51.6, '0.5 proud', 'end'); h.L(-1.0, 43.5, -4.2, 37.2, 'on the flat', 'end'); }
+      if (i === 7){ h.L(-1.5, 47, -4.0, 51.6, 'sticks out\n1 mm', 'end', 'bad'); h.L(-1.0, 44.0, -4.2, 37.2, 'on the round', 'end', 'bad'); }
+      if (i === 8){
         h.R(`<path class="ln paint" d="M-2.3 -45.32L-1.55 -45.69V${-(Z0 + TOP + 0.05)}H1.55V-45.69L2.3 -45.32"/>`);
         h.L(2.0, 45.5, 4.4, 50.6, 'paint line', 'start');
       }
@@ -1640,9 +1619,10 @@ function initGL(){
     for (const view of ['side', 'end']){
       const v = V[view];
       const off = view === 'side' ? st.off : 0;
+      const ho = clamp(1 - Math.abs(st.stub) / 25);
+      v.hous.style.opacity = n(clamp(st.hs));
       if (view === 'side'){
         v.move.setAttribute('transform', `translate(${n(off)} 0)`);
-        const ho = clamp(1 - Math.abs(st.stub) / 25);
         v.holeIn.style.opacity = n(ho); v.plug.style.opacity = n(1 - ho);
         v.shaft.setAttribute('d', shaftSide(st.flat));
       } else {
@@ -1652,8 +1632,9 @@ function initGL(){
         v.shaftDash.style.opacity = n(clamp(1 - Math.abs(st.sh - 1)));
       }
       const x = view === 'side' ? HY + off : 0;
-      v.screwG.setAttribute('transform', `translate(${n(x)} ${n(-(Z0 + st.r))})`);
-      v.screwG.style.opacity = n(clamp(Math.max(st.sv, st.key)));
+      const rot = view === 'end' ? `rotate(${n(st.stub)} 0 ${-Z0}) ` : '';        // the screw turns with the stub
+      v.screwG.setAttribute('transform', rot + `translate(${n(x)} ${n(-(Z0 + st.r))})`);
+      v.screwG.style.opacity = n(clamp(Math.max(st.sv, st.key)) * (view === 'side' ? ho : 1));   // turned away, it leaves the side cut
       v.screw.style.opacity = n(clamp(st.sv));
       v.key.style.opacity = n(clamp(st.key));
       v.screw.classList.toggle('bad', st.bad > 0.5);
@@ -1711,7 +1692,7 @@ function initGL(){
   const count = document.getElementById('gCount'), prev = document.getElementById('gPrev'), next = document.getElementById('gNext');
   function go(i, replay){
     i = Math.max(0, Math.min(STEPS.length - 1, i));
-    const from = replay ? stateOf(Math.max(0, i - 1)) : Object.assign({}, shown);
+    const from = replay ? (i ? stateOf(i - 1) : Object.assign(stateOf(0), STEPS[0].from || {})) : Object.assign({}, shown);
     cur = i;
     items.forEach((li, j) => { li.classList.toggle('on', j === i); li.querySelector('.gs').setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
     count.textContent = `Step ${i + 1} of ${STEPS.length}`;
