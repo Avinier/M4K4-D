@@ -211,7 +211,7 @@ footer p{margin:0 0 6px}
     <ul class="state" aria-label="Where things stand">
       <li><span class="pill done">Done</span><b>Phases 1 to 6</b><span>Inserts, the frame, both motors aligned, the nose pod and caster, both wheels, body-bolt inserts, IMU pedestal and keel.</span></li>
       <li><span class="pill now">Now</span><b>Phase 7: axles and wheels on</b><span>Stubs drilled and tapped, bearings on. The order changed on 28 Dec: the cap screws go through the cap halves before the stub goes into the housing.</span></li>
-      <li><span class="pill later">Later</span><b>Phase 8: sensors, drivers, battery</b><span>The two driver boards are built in bench Lesson 7, now. The rest waits for the PCB order (nose sensor board, balance fuse cards), the nose springs and the GH housings.</span></li>
+      <li><span class="pill later">Later</span><b>Phase 8: sensors, drivers, battery</b><span>The two driver boards are built in bench Lesson 7, now. The nose has its own guide and can start now. The rest waits for the balance fuse cards and the GH housings.</span></li>
     </ul>
   </header>
 
@@ -461,8 +461,8 @@ const PHASES = [
   body:[
    'Driver boards: built in bench Lesson 7 (inputs joined, protection diode and capacitors, leads at robot length, one spin each). Each goes on its two posts with M2.5×6 screws, 0.15 N·m.',
    'IMU board, in hand: it sits on the pedestal on foam tape, held by the tie. The tie isn’t threaded yet (pedestal screwed on 21 Dec without it): cut its tail at a slant, push it down one end slot, along the 1.3 mm channel under the pedestal and up the other slot, then close it over the board. If it won’t go, loop it round the whole pedestal instead. No bench check: the controller board gets optional pull-up resistor spots, so it works whichever way the IMU board is made.',
-   'Nose: IR sensor on the pod floor, Hall sensor board, lid, two return springs, the magnet and the touch cap. Waits for the Hall board (PCB order not placed) and the springs (ordered from MISUMI on 9 Dec).',
-   'Floor sensor: solder the TCRT5000 to its lead, then into the bezel with two 1.2 mm shims and one M2×10 from below, snug. Waits for that soldering, the GH housings from Mouser and the M2×10 screw (to buy; so is the nose lid’s M2×8 countersunk).',
+   'Nose: follow the Nose sensor guide (claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke), 17 steps from the desk test to go, slow, stop. No circuit board any more: the touch chip gets its wires directly. The springs (ordered from MISUMI on 9 Dec) are only needed for the cap, the last part to go on.',
+   'Floor sensor: solder the TCRT5000 to its lead, then into the bezel with two 1.2 mm shims and one M2×10 from below, snug. Waits for that soldering, the GH housings from Mouser and the M2×10 screw (to buy).',
    'Battery: two cells and the protection board, held down by two hook-and-loop straps through the hatch slots, with foam pads on the tub’s end walls. The straps and the foam sheet are in hand. Waits for the balance fuse cards (PCB order) and a way to join the cells.',
    'The controller board, power switch and 5 V regulators live in the body. So the first drive runs on a bench tether: the bench supply feeds the drivers and the ESP32 runs on USB.'],
   need:['Soldering kit','Parts as each line says'],

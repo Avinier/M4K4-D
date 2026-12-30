@@ -311,6 +311,8 @@ Builder, after mounting both driver boards: too many wires, too thick, too stiff
 
 **W36 correction (2026-12-23):** the CAD tube starts at the tie lug, so the cut list's 175 mm (145 mm path) leaves out about 43 mm from the sensor's legs through the keel to the lug. The full path is about 182 mm: cut W36 at **230 mm** (path + 10 solder + 40 slack). **Rechecked 2026-12-24:** sensor back to keel top 17, to the tie 30, tie to J10-10 plug 145 = about 193 mm. 230 mm stands: 10 to solder, about 27 spare. The plug opens before the body lifts, so no extra lift slack is needed.
 
+**W34 correction (2026-12-30, [D-154](../decisions.md#d-154)):** the CAD tube starts at the back of the nose, so the cut list's 160 mm (130 mm path) leaves out about 38 mm from the sensors to there. The full path is about 169 mm from the distance sensor and 176 mm from the touch chip: cut all five wires at **210 mm** (path + 5 to 10 solder + about 30 spare). One black wire serves both sensors, with a 6 cm link to the distance sensor.
+
 ## 7. Service procedures
 
 ### 7.1 Pack out and charge

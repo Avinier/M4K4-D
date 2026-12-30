@@ -87,14 +87,16 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** the darkest floor gives at least 3× the signal of no floor. Pulling a wire out reads as "no floor", so the robot would stop.
 
 ## 5. Front distance sensor (Sharp GP2Y0A21)
-**Need:** sensor, wires, 10 kΩ and 22 kΩ resistors, fine cutter, nose lid, 1 × M2×8 countersunk screw.
+**Guide, with task 7:** [Get the nose working, 17 3D steps](https://claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke). Do both tasks from it: the touch chip sits under this sensor, so both go in together (D-154). Program: `bench/mpy/nose.py` (not run on the ESP32 yet).
 
-**Wires:** Vcc → **5V**, GND → G, Vo → 10 kΩ → pin 1, with 22 kΩ from pin 1 to G. Don't skip these resistors: they protect the ESP32.
+**Need:** sensor, wires, 3 × 10 kΩ resistors, 3-pin white plug (test only), fine cutter, nose lid, 1 × M2×8 countersunk screw.
+
+**Wires:** Vcc → **5V**, GND → G, Vo → 10 kΩ → pin 1, with 2 × 10 kΩ in a row from pin 1 to G. Don't skip these resistors: they protect the ESP32. Five wires for both nose sensors, **21 cm** each (path 17 + 1 + 3), soldered on the sensor's back, behind the socket.
 - [ ] Test on the desk first, before cutting or soldering anything
 - [ ] Trim both mounting ears level with the body (29.5 mm wide); solder the wires to its pins
-- [ ] Run the cable out through the nose channel, with two spare wires for the touch sensor (ends insulated)
+- [ ] Run all five wires (both sensors) out through the nose channel, the small hole under the crossmember and up onto the front deck
 - [ ] Set the sensor on the nose floor, lenses forward; fit the lid
-- [ ] Test again. The lid and sensor come out once more for task 7
+- [ ] Test again
 
 **Pass:** sensor output falls smoothly from about 2.3 V at 10 cm to about 0.4 V at 80 cm, with no jumps when the cable moves. Closer than 10 cm it reads wrong; that's normal.
 
@@ -110,13 +112,13 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
 
 ## 7. Nose touch sensor
-**Need:** 2 springs, magnet, touch cap, DRV5055 chip, 2 × 100 nF, 1 × 1 kΩ, epoxy.
+**Need:** 2 springs, magnet, touch cap, DRV5055 chip, 1 × 100 nF (marked 104), epoxy.
 
-**Decide first:** wire the chip directly with no circuit board (the low-budget plan), or wait for the board. **Recommended: no board.**
+**Decided 30 Dec (D-154): no circuit board**, the wires go straight on the chip. Steps B3 to D3 of the guide in task 5.
 
-**Wires:** power → 3V3, GND → G, signal → 1 kΩ → pin 2.
-- [ ] Test on the desk with the magnet, chip legs in the breadboard, no solder. Then solder the thin wires
-- [ ] Take out the distance sensor, fix the chip in its slot, refit the sensor and lid
+**Wires:** power → 3V3, GND → G, signal → pin 2.
+- [ ] Solder the thin wires, then test with the magnet (the chip is too small for the breadboard). Mark the magnet side that makes the reading go up: it faces the chip
+- [ ] Glue the chip in its slot, before the distance sensor goes in
 - [ ] Fit the magnet, springs and cap
 
 **Pass:** steady near 1.65 V when the chip has no magnet near it. With the cap on, it triggers after 0.4–1.2 mm of push and releases before it is fully back. The cap springs back 20 times out of 20 **(p)**.
@@ -146,9 +148,9 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 ## Parts to chase or check
 - [x] Umesh CNC: 2 stubs and the roll collar drilled and tapped (25 Dec, builder)
 - [ ] MISUMI: the 2 nose springs, ordered 9 Dec
-- [ ] In the box? DRV5055 chips, foam tape, resistors 100 Ω / 1 kΩ / 10 kΩ / 22 kΩ, 100 nF capacitors
+- [ ] In the box? DRV5055 chips, 3-pin white plug with wires, 3 × 10 kΩ, a capacitor marked 104, foam tape, 100 Ω
 
 ## Claude's jobs
-- [ ] Test programs: floor sensor, distance sensor, touch sensor, drive. Motor + encoder: `bench/mpy/drive_check.py` written 23 Dec, not run on the ESP32 yet (first use: task 2)
+- [ ] Test programs: drive. Nose: `bench/mpy/nose.py` written 30 Dec, logic checked on the Mac with a fake sensor, not run on the ESP32 yet. Motor + encoder: `bench/mpy/drive_check.py` written 23 Dec, not run on the ESP32 yet (first use: task 2)
 - [ ] Update the CAD for how the driver board capacitors were really built
 - [ ] Mark phase 6 done in the chassis guide

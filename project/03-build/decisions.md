@@ -137,6 +137,7 @@ The central record of every decision and change made during the build phase. New
 | [D-151](#d-151) | 2026-12-27 | Bearing cap CH-052 cut in two; the halves slide into the gap above the stub flange (axle assembly order corrected) | The cap's Ø12.4 hole cannot pass the Ø21 flange or the Ø16 bearings, so the documented order (bearings on, then the cap) could not be done; the bearings are already pressed on dry and won't come off | ACTIVE; builder to cut the caps; droid CAD still shows a whole cap |
 | [D-152](#d-152) | 2026-12-28 | Yaw drive hub redrawn: four M3 × 6 on the horn's real holes, 14 mm D-socket, pinion shaft 26.0–26.5 mm (BO-056, BO-047, BO-061); no Loctite 641 on the pinion | The old hub had the wrong screws on the wrong circle, held the shaft 3 mm deep in a round bore, and would break at servo stall (`E`) | ACTIVE; CAD and checks done; hub to print (head-fit-test F1), shaft to cut |
 | [D-153](#d-153) | 2026-12-28 | Stub set screw CH-055 used as bought, M3 × 3 (amends D-030), started in the bare stub and finished on the shaft: its top sits 0.5 mm proud on the flat | The builder has no time or tools to face it to 2.5; the D-030 reason (1.07 mm to the old face-screw heads) no longer holds in the current layout | ACTIVE; droid CAD still draws 2.5 |
+| [D-154](#d-154) | 2026-12-30 | Nose sensors wired without a board: touch chip straight on its wires, one 100 nF behind the distance sensor, distance sensor wired on its back; W34 cut 210 mm (CH-018, CH-019, CH-064, W34) | PCB-15 was never ordered and the budget plan drops it; the socket's pin tails come out at the sensor's back, so nothing is soldered inside the socket | ACTIVE; nothing built yet |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -5476,3 +5477,17 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 - **Open, assembly path:** `check_assembly_paths.py` doesn't model the pre-set screw; the clearances above are from the page meshes.
 - **Open:** the droid CAD (`WHEEL_[LR]_SET_SCREW_M3X2_5`) and `check_axle_stack.py` still use the 2.5 mm screw; the clearances above are from the chassis page's tessellated meshes, not a STEP rebuild.
 - **Where:** `04-print/01-chassis/axle/README.md` §1, §4 step 2, torque table, order list; `01-chassis/v1/research/axle-stack.md`; `01-chassis/v1/chassis-todo.md` task 6; `BOM.csv` CH-055; `visuals/chassis-assembly` phase 7 and the grub-screw section.
+
+## D-154
+
+**2026-12-30 · Nose sensors wired without a circuit board (CH-018, CH-019, CH-064, CH-065; W34; J08A, J08B; amends D-013 and D-027) · ACTIVE (builder accepted the no-board recommendation); nothing built yet**
+
+- **Touch chip:** the DRV5055Z3 gets its three wires soldered on directly and is glued into the PCB-15 slot with Araldite, printed side forward, two legs up. PCB-15 is not ordered. The marked face must sit about 0.5 mm behind the pod face (X 128.5), as in the CAD; a 0.5 mm card behind tape sets it.
+- **One capacitor, not three parts:** 100 nF across 3.3 V and ground, about 3 cm from the chip, in the pocket behind the distance sensor. A through-hole part doesn't fit beside the chip. PCB-15's 1 kΩ and second 100 nF are dropped: PCB-10 already has R41 (1 kΩ) and C12 on that line. TI asks for the capacitor close to the chip, so 3 cm is a compromise (`E`); a steady 1.65 V in step B5 is the check.
+- **Distance sensor:** wires go on the three pin tails at the back of the socket's board (Sharp E4-A00201EN), not on the pins inside the socket as D-027 had it. From behind, socket up: 5 V, ground, signal. Not yet seen on the received unit.
+- **Magnet polarity:** the side that makes the output rise (south) faces the chip. Falling would end near 0 V at full press, which is also what PCB-10's pull-down makes of a cut wire.
+- **Wires:** five at 210 mm (05-harness §6.1). J10-8 order unchanged: 1 +5V, 2 GND, 3 distance, 4 +3V3, 5 touch.
+- **Groove under the sensor:** 3.0 × 1.5 mm for the three chip wires. At Ø1.0 they lie flat; thicker ones lift the sensor by about 0.5 mm, and the lid leaves 1 mm.
+- **Bench divider:** 10 kΩ over 2 × 10 kΩ, two thirds (PCB-10 has 10/22 kΩ).
+- **Proposed limits in `bench/mpy/nose.py`:** stop below 20 cm, go again past 30, slow below 40; a press counts from 0.18 V over rest. A pulled distance wire reads 0 V; whether an open room can read that low too is checked in step D3.
+- **Where:** `visuals/nose-sensor`, `01-chassis/v1/chassis-todo.md` tasks 5 and 7, `05-harness/README.md` §6.1.
