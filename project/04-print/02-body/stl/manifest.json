@@ -293,7 +293,7 @@
       182.2,
       110.0
     ],
-    "volume_mm3": 142562.99,
+    "volume_mm3": 142501.37,
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {
@@ -323,7 +323,7 @@
       126.0,
       92.0
     ],
-    "volume_mm3": 26959.11,
+    "volume_mm3": 25259.14,
     "source": "final/v1/cad/export_body_prints_stl.py"
   },
   {

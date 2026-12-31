@@ -4,6 +4,8 @@ The printed parts of [body v1](../../03-build/02-body/v1/BOM.md): 22 STLs in [`s
 
 **2026-12-14: B1–B3 printed by Gaurav Bohra Designs from `body_a1_petg.3mf` as sent, and received (₹1,442).** All 14 PETG parts arrived and match the current CAD; the ASA plates S1–S2 aren't printed yet. Findings, expected weights and the fit tests to do now are in [receipt-2026-12-14.md](receipt-2026-12-14.md); the print log is [log.md](log.md). Before assembly, clear the neck shelf's slot (drawn for PCB-08; a plastic card goes there now, [D-157](../../03-build/decisions.md#d-157)) and the camera-ribbon passage on the frame, and sand the gear's tooth-root ring flat. The drive hub has the known counterbore fault and will likely be reprinted.
 
+**2026-12-31: shell and rear panel exported again ([D-158](../../03-build/decisions.md#d-158)), before the ASA plates print.** The rear panel has no charge ports and no pad behind its skin. The shell's four microphone notches are 3.8 mm wide, for jumper wires. `body_a1_asa` is rebuilt with both; send this version to Gaurav, not an older copy.
+
 **2026-12-05: body print-release review ([03-build/02-body/v1/print-release-review.md](../../03-build/02-body/v1/print-release-review.md)).** The 2026-12-04 export came before the release steps, so they were run afterwards:
 - [D-129](../../03-build/decisions.md#d-129) fixes two body-frame defects found there. The rear-right J13 bolt couldn't be keyed with the frame on, so a Ø3.5 key slot goes through the neck shelf's corner. The keeper's M2 pilot had 0.2 mm of wall, so the boss and keeper grow 1.4 mm.
 - The uprights get their own BOM row (BO-074).
@@ -127,7 +129,7 @@ Each row is the part card ([workflow](../workflow.md#part-card)). For the first-
 | BO-073 | `D127_YAW_SPRING_SEAT` | 1 | PETG, Sunlu Oak | A1, B3 | As installed, no supports | D-bore on the shaft flat, spring-arm lug and post | Yaw stage | PRINTED (B3, received 2026-12-14; printed before the spring arrived, D-127) |
 | BO-019 | `BODY_SHELL` (with both internal panel frames, D-045) | 1 | ASA, white; ivory paint | A1 (enclosed Bambu better), S1 | Roof down; tree supports | Shell lowering, mic bosses, arch seats, panel openings | Skins, 8 mm brim | Exception: printed before the clip mock-up and mic test |
 | BO-020 | `FRONT_SERVICE_PANEL_EXPOSED_SPEAKER` | 1 | ASA, white; taupe paint | A1, S2 | Standing on its bottom edge; tree supports | Speaker cup, gasket land, panel fasteners | Skins, 8 mm brim | SLICED |
-| BO-021 | `REAR_SERVICE_PANEL_OCTAGONAL` | 1 | ASA, white; taupe paint | A1, S2 | Standing on its bottom edge; tree supports | XT30/XH port fit, button well, removal | Skins, 8 mm brim | SLICED |
+| BO-021 | `REAR_SERVICE_PANEL_OCTAGONAL` | 1 | ASA, white; taupe paint | A1, S2 | Standing on its bottom edge; tree supports | Button well, removal; plain since [D-158](../../03-build/decisions.md#d-158), no charge ports | Skins, 8 mm brim | SLICED |
 | BO-024 | `REAR_PANEL_BUTTON_AMBER_BEZEL` (separate trim, glued on) | 1 | ASA, white; signal-amber paint | A1, S2 | Glue face down | Fit round the button well, flat glue face | Skins | SLICED |
 | BO-008 | `WHEEL_ARCH_POD_L`, `_R` | 2 | ASA, white; ivory paint | A1, S2 | Outer face down, no supports | Top Ø4.10 pilot, inserts, tyre running gap | Skins | SLICED |
 | BO-009 | `WHEEL_ARCH_UPPER_TRIM_L`, `_R` | 2 | ASA, white; amber paint | A1, S2 | Outer face down, no supports | Glue land, tyre radial gap | Skins | SLICED |
