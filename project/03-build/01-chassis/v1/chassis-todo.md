@@ -115,7 +115,8 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [ ] Look at the right motor's **rear bracket** where it meets the frame: the photo shows a lump of melted plastic there. A crack must be fixed before driving
 - [ ] Fit the battery hatch once: the front foam must not touch its edge
 - [ ] Right side, full power for a few seconds at 6.0 V: 0.19 A or less, foam in. Then the wheel, then the hold test
-- [ ] Left side: check the two motor screws are tight **before** any glue, then the same
+- [x] **Left motor, first run from the program (31 Dec), axle not on:** 0.07–0.08 A at half power, 6.0 V, the same as the right one (0.07 A); motor screws checked (builder). It first looked slower and less smooth than the right; the builder now calls it fine. Wired with yellow AIN1 on 42, yellow AIN2 on 41, white SLP on 21, red GND on G. Speed not counted (task 2)
+- [ ] Left side: motor screws checked (31 Dec, builder). Axle on with glue, 24 h, then the same as the right side
 - [ ] Wheel 0.3 N·m with 222, hub cap 0.2 N·m. Repeat on the other side
 
 **Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
