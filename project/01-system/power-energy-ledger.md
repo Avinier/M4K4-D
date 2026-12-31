@@ -47,7 +47,7 @@ Load-group codes are defined here once; `state-register.md`, `rig.md` and run-re
 
 | Branch/source | Parent source | Domain | Notes |
 |---|---|---|---|
-| `PB-MAIN` | 2S1P Samsung 25R pack → TIFPS0629 → 15 A fuse → J-PK | Source | D-026/D-019; ~18 Wh nominal, 6.0–8.4 V operating screen. External 2S balance charging through rear XT30 and XH ports only with robot OFF. |
+| `PB-MAIN` | 2S1P Samsung 25R pack → TIFPS0629 → 15 A fuse → J-PK | Source | D-026/D-019; ~18 Wh nominal, 6.0–8.4 V operating screen. External 2S balance charging at the pack's own XT30 and XH plugs, only with robot OFF; no rear ports ([D-158](../03-build/decisions.md#d-158)). |
 | `PB-CHARGE-IN` | **Retired by D-093** | Historical charge | No onboard charger input branch. |
 | `PB-CHARGE-LOGIC` | **Retired by D-093** | Historical charge | No load-sharing or charge-powered branch. |
 | `PB-SWITCHED` | `PB-MAIN` → M1 #2813 HP pushbutton switch → positive/negative stars | Switched source | [D-096 harness](../03-build/05-harness/README.md); N1 open. |

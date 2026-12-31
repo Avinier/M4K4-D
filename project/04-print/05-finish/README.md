@@ -66,7 +66,7 @@ and if either fails the shell is reprinted.
 | Wheel-arch pod L, R | BO-008 | 2 | ivory | Top Ø4.10 pilot, insert holes, seat face on the shell. Check the tyre running gap after painting | Sliced |
 | Wheel-arch upper trim ring L, R | BO-009 | 2 | amber | Glue land (paint stops the glue holding). Check the tyre radial gap after painting | Sliced |
 | Front service panel (speaker) | BO-020 | 1 | taupe | Mating edges, screw seats, speaker cup and gasket land, the speaker opening | Sliced |
-| Rear service panel | BO-021 | 1 | taupe | Mating edges, screw seats, the button well, XT30 and XH port openings | Sliced |
+| Rear service panel | BO-021 | 1 | taupe | Mating edges, screw seats, the button well (no port openings since [D-158](../../03-build/decisions.md#d-158)) | Sliced |
 | Rear power-button bezel | BO-024 | 1 | signal amber | The flat glue face on the back | Sliced. Paint it before gluing it to the panel |
 
 **Panels:** paint thickness can stop a removable panel from seating, so mask every edge it seats on and

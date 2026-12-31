@@ -1,5 +1,7 @@
 # Body harness plan: the last harness segment, from wire list to checked CAD
 
+> **2026-12-31 ([D-158](decisions.md#d-158)):** no charge port, no rear splices or star joints, no 2 × 3 mic plugs and no balance bar. Each rear wire goes to its own hole on the power switch board or the shared 5 V regulator, and the mics use jumper wires. What is built now: [04-hand-wired §4a and §5a](04-hand-wired/README.md#5a-rear-power-no-joints).
+
 > **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
 
 | Field | Value |

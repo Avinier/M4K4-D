@@ -1,5 +1,7 @@
 # Primary frame — parts, joints and the review layout
 
+> **D-158 (2026-12-31).** No ballast bar any more: skip every J12 step below (bar, two M3 × 12 screws, torque). Its two deck holes stay empty; the printed frame is unchanged. If the finished robot tips, stick-on wheel weights go in from below with the hatch off. See [D-158](../../../03-build/decisions.md#d-158).
+>
 > **D-128 (2026-12-03).** The +Y inner driver post snapped off the P-F print at the deck. Both inner posts now stand on a 45° corbel under the deck edge (X 36–46, from the deck's edge face at Z 53.4 to the deck top at |Y| 31.4), so they no longer hang half over the battery opening and print without support. The backing dowel in §5 and §6 is no longer needed. The front-module STL is re-exported; reprint from `chassis-frame-reprint`. See [D-128](../../../03-build/decisions.md#d-128).
 >
 > **D-106 (2026-11-13).** The harness features below marked D-106 (nose tunnel, W03a slot, column tie tunnel, two tie lugs) are in the re-exported front-module STL; orientation unchanged, supports 1109 mm². See [D-106](../../../03-build/decisions.md#d-106).
@@ -88,7 +90,7 @@ body shell's floor with 0.5 mm all round.
 | **J04** (rail side) | Each carrier's two cheeks to the front and rear rail ends; the key locates Y/Z, the screws clamp the faces at X ±17 | 8 × ISO 7380 M3 × 8 (CH-060) into 8 × M3 × 6 inserts (CH-061) | Inside the motor bay, motor and housing off | [J04](../../../03-build/01-chassis/v1/joint-register.md#j04-lr--carrier-to-frontrear-rail-ends) |
 | **J11A** | Hatch to the 4 tub bosses | 4 × ISO 7380 M3 × 6 (CH-076) into 4 × M3 × 6 inserts (CH-077) | Below, robot on its back or raised | [J11A](../../../03-build/01-chassis/v1/joint-register.md#j11a--battery-hatch-to-tub) |
 | **J11B** | Pack strapped to the hatch; both drop out together | 2 hook-and-loop straps (CH-078), 2 foam pads (CH-079) | Below | [J11B](../../../03-build/01-chassis/v1/joint-register.md#j11b--battery-pack-to-tub) |
-| **J12** | Steel ballast bar (9 × 60 × 19, about 80 g) to the deck underside, between the tub's front wall and the crossmember | 2 × M3 × 12 CSK (CH-038) from the deck top into tapped holes in the bar | Above | [J12](../../../03-build/01-chassis/v1/joint-register.md#j12--ballast-bar-to-front-deck) |
+| **J12** | **Not fitted since [D-158](../../../03-build/decisions.md#d-158).** Was: steel ballast bar (9 × 60 × 19, about 80 g) to the deck underside, between the tub's front wall and the crossmember | 2 × M3 × 12 CSK (CH-038) from the deck top into tapped holes in the bar | Above | [J12](../../../03-build/01-chassis/v1/joint-register.md#j12--balance-weight) |
 | **J13** | Body frame feet to both decks; 2 diagonal pins locate, 4 bolts clamp | 4 × M4 × 12 button (CH-035): three into M4 × 8 deck inserts (CH-095), one into the cassette nut (CH-036); 2 × Ø4 × 8 pins (CH-037); Loctite 222 | Three bolts from above into the deck inserts ([D-077](../../../03-build/decisions.md#d-077)). The front-left one (64, 48) is reversed: head in the rail socket, nut in the body cassette (body v1) | [J13](../../../03-build/01-chassis/v1/joint-register.md#j13--body-frame-to-chassis-deck) |
 | **J15A** | M7 LSM6DSOX IMU on the CH-107 printed adapter, using the existing deck holes (D-093 Q9, D-095) | 2 × M2 × 5 thread-forming (CH-039), adapter fit to verify on receipt | Above | [J15A](../../../03-build/01-chassis/v1/joint-register.md#j15a--imu-board-to-deck) |
 | **J15B** | Two Adafruit #3297 driver boards on 4 posts; motor leads tied to the deck | 4 × M2.5 × 6 (CH-081) into 4 × M2.5 × 4 inserts (CH-080); 2 zip ties (CH-082) | Above | [J15B](../../../03-build/01-chassis/v1/joint-register.md#j15b--driver-boards-and-motor-lead-restraint) |
@@ -222,7 +224,7 @@ bolts now go into M4 inserts in the deck ([D-077](../../../03-build/decisions.md
 
 ### B. Before the modules are joined
 
-3. **Ballast (J12).** Push the bar up from below into the pocket between the tub's front wall
+3. **Ballast (J12): skip, no bar since [D-158](../../../03-build/decisions.md#d-158).** As it was: push the bar up from below into the pocket between the tub's front wall
    and the crossmember, its flat face against the deck underside. Drive the two M3 × 12
    countersunk screws from the deck top with the PH1. The hatch must be off: the bar drops
    past its front edge.

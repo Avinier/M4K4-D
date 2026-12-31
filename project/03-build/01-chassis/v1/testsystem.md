@@ -75,7 +75,7 @@ The instrument table in [rig.md § 5](../../../02-prototypes/RP-03-locomotion/ri
 | **Frame modules and carriers** | J04; J05, J06, J16 integrated (D-033) | Keys seat without force; deck coplanarity across the carriers; wheel-axis alignment; J04 screw engagement; tool access; module junctions free of cracks | Load and twist the frame with representative body ballast. Measure deflection **under load** and residual set afterwards. Repeat after a warm dwell to expose print creep. |
 | **Caster pod and nose** | J07A/B, J08A/B/C | Caster rolls freely; pod and lid come off with the intended tools; cap travels 3 mm and returns from partial presses | Representative front-support loads, threshold crossings, repeated cap presses and removals. Check snap fingers, spring seating, insert retention, and whether the caster or the housing strikes first. |
 | **Rear keel** | J09A/B, J10A/B | Shoe and bezel retention; TCRT shim fit; protected lead route; removal sequence | Scrape and threshold passes, controlled rear skid contact, abrasion, repeated shoe replacement. Confirm the sensor and lead stay protected and serviceable. |
-| **Body mount, ballast, hatch** | J11A/B, J12, J13 | Pin fit, foot contact, bolt and nut access, ballast bar seating, pack removal path | Shake and load with representative body/head mass. Check for loosening, print crushing, hatch retention and pack restraint. |
+| **Body mount, ballast, hatch** | J11A/B, J12, J13 | Pin fit, foot contact, bolt and nut access, pack removal path (no ballast bar since [D-158](../../decisions.md#d-158)) | Shake and load with representative body/head mass. Check for loosening, print crushing, hatch retention and pack restraint. |
 
 ## 5. Rolling chassis, in this order
 

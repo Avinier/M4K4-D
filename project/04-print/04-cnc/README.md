@@ -157,7 +157,7 @@ turning included.)" Do not clamp the stub on the Ø8 seats or the Ø10 spigot.
 Plan if the local route is taken: one tool-room trip with the HD-009, HD-034 and BO-047
 PDFs, the Ø6 rod and one D-shaft; CH-012 and HD-004 to OM Engineering on WhatsApp with
 the fit question (they are the only parts where a weak shop costs you bearings); CH-052
-fibre-laser cut locally. The copper ballast bar is deferred (§1). No refund guarantee
+fibre-laser cut locally. The copper ballast bar is not made (§1). No refund guarantee
 locally: measure everything per §5.
 
 ## 5. Receiving checks

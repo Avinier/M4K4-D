@@ -1,5 +1,7 @@
 # Simplification plan: minimal safety, off-board charging, bought modules
 
+> **2026-12-31 ([D-158](decisions.md#d-158)):** no rear charge or balance port (Q7 below): the pack is charged at its own plugs with the tray let down ([D-156](decisions.md#d-156)). No rear splices either.
+
 > **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
 
 | Field | Value |

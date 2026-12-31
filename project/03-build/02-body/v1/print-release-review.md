@@ -1,5 +1,7 @@
 # Body v1 print-release review — 2026-12-05
 
+> **2026-12-31 ([D-158](../../decisions.md#d-158)):** the rear panel is plain (no XT30 or balance opening), the shell's microphone notches are 3.8 mm wide, and there is no ballast bar. Print the shell and panel only from the current `body_a1_asa.3mf`.
+
 > **Since 2026-12-31 there are no custom circuit boards ([D-157](../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../04-hand-wired/README.md) for what is built now.
 
 The body STLs were exported and sliced for an A1 on 2026-12-04 ([04-print/02-body](../../../04-print/02-body/README.md)) **before** the body had been taken through the builder's release steps. This page takes it through them, in the builder's order:

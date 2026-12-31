@@ -81,7 +81,7 @@ The skid is a separate lower protrusion, not flush with the main shell. Its floo
 | Required wheel speed | **~160 RPM at 0.70 m/s; design around 160–200 RPM unloaded** | Derived from the Ø84 mm wheel circumference |
 | Normal / fast yaw rate | **~120–220°/s** | Convincing snap turns and expressive body motion |
 | Maximum theoretical spin capability | **300°/s+ possible, drivetrain-dependent** | Headroom; not a normal commanded rate |
-| Longitudinal whole-robot CoM | **Current body-v1 register `x_CoM = +18.20 mm` (`E`); measured value TBD** | Includes the 81.6 g `RP03-CAD-08` ballast bar. The earlier +25 mm target is superseded by `RP03-CAD-09` for this layout |
+| Longitudinal whole-robot CoM | **Current body-v1 register `x_CoM = +18.20 mm` (`E`); measured value TBD** | Includes the 81.6 g `RP03-CAD-08` ballast bar, which is no longer fitted ([D-158](../03-build/decisions.md#d-158)); current tipping figures are in that entry. The earlier +25 mm target is superseded by `RP03-CAD-09` for this layout |
 | Whole-robot CoM height | **Current body-v1 register `h_CoM = 105.88 mm` (`E`); measured value TBD** | The earlier 124 mm planning height is historical, not an accepted measurement |
 | Forward-launch front-support lift screen | **`a_tip = g·x_CoM/h_CoM ≥ 1.582 m/s²` (`E` until weighed)** | `RP03-CAD-09` retains the physics margin encoded by the former +20 mm line at 124 mm. Current neutral estimate is 1.686 m/s² and the conservative current-head pose bound is 1.682 m/s²; physical lift onset remains open |
 | CoM sensitivity | **Each +10 mm forward raises `a_tip` by ~0.93 m/s² at the current register height** | `Δa_tip = g·10/105.88 ≈ 0.93 m/s²`; recompute at measured height |

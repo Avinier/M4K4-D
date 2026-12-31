@@ -82,7 +82,7 @@ thread in the Ø1.6 PETG pilot without splitting or stripping the boss.
 
 | Part | Quantity | Shop capability / existing handoff |
 |---|---:|---|
-| CH-013 ballast | 1 | Mild-steel bar 9 × 60 × 19 mm, cut/machined flat and deburred, two M3 tapped holes matching J12. Basic machining/drill-and-tap work; source still open |
+| CH-013 ballast | 0 | **Don't buy ([D-158](../../03-build/decisions.md#d-158)): no bar; stick-on wheel weights, only if the robot tips.** Was: mild-steel bar 9 × 60 × 19 mm, cut/machined flat and deburred, two M3 tapped holes matching J12. Basic machining/drill-and-tap work; source still open |
 | CH-012 stub shaft | 2 installed; axle page suggests 1 spare | EN8/C45 precision turning, boring and tapping; bearing-seat/spigot tolerances and concentricity per [existing shop drawing](../../03-build/final/v1/fab/CH-012_stub_drawing.pdf) and [STEP](../../03-build/final/v1/fab/CH-012_stub.step). A steel stockist alone is insufficient |
 | CH-052 bearing cap | 2 installed; optional spares | Flat 1.2 mm 5052-H32 or 6061-T6 aluminium, accurately cut/drilled and deburred per [DXF](../../03-build/final/v1/fab/CH-052_cap.dxf) / [STEP](../../03-build/final/v1/fab/CH-052_cap.step). Fibre laser, waterjet or suitable machining; preserve flatness |
 | CH-055 set-screw finishing | 2 | Shorten the purchased M3 × 3 cup-point screw to 2.5 mm per axle instructions; retain the functional cup point and usable hex socket |

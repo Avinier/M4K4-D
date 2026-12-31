@@ -44,7 +44,7 @@ OD 32, ID 12.5, 4x Ø3.4 on R12 at 45°, 2x Ø2.6 at R8.5. Flat within 0.1; debu
 
 ## CH-013 — Ballast bar (route A with shop copper, or route B with the builder's offcut)
 
-**DEFERRED (builder, 2026-11-25): not made until the whole robot is built and tip-tested; add it only if the front lifts too early.** Keep the block below for then.
+**DON'T SEND ([D-158](../../03-build/decisions.md#d-158), 2026-12-31): the bar is not made at all. If the robot tips, stick-on wheel weights take its place.** The block below is history.
 
 ```
 CH-013 BALLAST BAR, rev A. Qty 1. C110 / ETP copper (Cu >= 99.9 %). Do not substitute brass or steel: the part is ballast and its mass matters.
