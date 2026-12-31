@@ -57,50 +57,50 @@
    "reserves": []
   },
   {
-   "check": "clear_J_S18_H_MICROFIT3_1X2_BODY_HALF",
+   "check": "clear_J_S18_H_XH_3WAY_BODY_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_H_MICROFIT3_1X2_BODY_HALF",
+   "check": "outside_reserves_J_S18_H_XH_3WAY_BODY_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_H_MICROFIT3_1X2_CHASSIS_HALF",
+   "check": "clear_J_S18_H_XH_3WAY_CHASSIS_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_H_MICROFIT3_1X2_CHASSIS_HALF",
+   "check": "outside_reserves_J_S18_H_XH_3WAY_CHASSIS_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_Y_MICROFIT3_1X2_BODY_HALF",
+   "check": "clear_J_S18_Y_XH_3WAY_BODY_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_Y_MICROFIT3_1X2_BODY_HALF",
+   "check": "outside_reserves_J_S18_Y_XH_3WAY_BODY_HALF",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "clear_J_S18_Y_MICROFIT3_1X2_CHASSIS_HALF",
+   "check": "clear_J_S18_Y_XH_3WAY_CHASSIS_HALF",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "outside_reserves_J_S18_Y_MICROFIT3_1X2_CHASSIS_HALF",
+   "check": "outside_reserves_J_S18_Y_XH_3WAY_CHASSIS_HALF",
    "ok": true,
    "reserves": []
   },
@@ -166,7 +166,7 @@
    "route": "unmate in place",
    "clear_draw_mm": {
     "-Y": 14.0,
-    "+Y": 16.0,
+    "+Y": 18.0,
     "-X": 8.0,
     "+X": 22.0,
     "+Z": 32.0

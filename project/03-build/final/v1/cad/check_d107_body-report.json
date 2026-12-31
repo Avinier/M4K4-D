@@ -1,188 +1,97 @@
 {
  "script": "check_d107_body",
- "passed": 33,
- "total": 33,
+ "passed": 25,
+ "total": 25,
  "rows": [
   {
-   "check": "PCB08_MAIN_00__J3_clear",
+   "check": "D157_NECK_SHELF_PLASTIC_CARD_clear",
    "ok": true,
    "clashes": [],
    "pi_face_bbox_hits": 0,
    "bounds": [
-    0.75,
-    -42.325,
-    110.47,
-    14.42,
-    -29.675,
-    121.05
+    -21.8,
+    -45.8,
+    112.05,
+    11.8,
+    -21.3,
+    113.55
    ]
   },
   {
-   "check": "PCB08_MAIN_01__J1_clear",
+   "check": "D157_YAW_SERVO_THREE_SPLICES_E_clear",
    "ok": true,
    "clashes": [],
    "pi_face_bbox_hits": 0,
    "bounds": [
-    -24.42,
-    -41.825,
-    110.47,
-    -10.75,
-    -29.175,
-    121.05
+    8.0,
+    -46.4,
+    115.0,
+    26.0,
+    -41.9,
+    119.5
    ]
   },
   {
-   "check": "PCB08_MAIN_02__J2_clear",
+   "check": "D157_NECK_SERVO_XH_3WAY_BODY_HALF_E_clear",
    "ok": true,
    "clashes": [],
    "pi_face_bbox_hits": 0,
    "bounds": [
-    -9.675,
-    -27.275,
-    113.65,
-    1.075,
-    -22.3246,
-    117.85
-   ]
-  },
-  {
-   "check": "PCB08_MAIN_03__J5_clear",
-   "ok": true,
-   "clashes": [],
-   "pi_face_bbox_hits": 0,
-   "bounds": [
-    -20.95,
-    -26.31,
-    110.15,
-    -11.05,
-    -20.4,
-    119.55
-   ]
-  },
-  {
-   "check": "PCB08_MAIN_04__R1_clear",
-   "ok": true,
-   "clashes": [],
-   "pi_face_bbox_hits": 0,
-   "bounds": [
-    3.0,
-    -24.6,
-    113.65,
-    5.0,
-    -23.4,
-    114.1
-   ]
-  },
-  {
-   "check": "PCB08_MAIN_05__J4_clear",
-   "ok": true,
-   "clashes": [],
-   "pi_face_bbox_hits": 0,
-   "bounds": [
-    -8.475,
-    -40.375,
-    113.65,
-    -3.5246,
-    -29.625,
-    117.85
-   ]
-  },
-  {
-   "check": "PCB08_MAIN_06__pcb-08-yaw-junction_PCB_clear",
-   "ok": true,
-   "clashes": [],
-   "pi_face_bbox_hits": 0,
-   "bounds": [
-    -22.0,
-    -46.0,
-    112.035,
-    12.0,
-    -21.0,
-    113.565
-   ]
-  },
-  {
-   "check": "D107_PCB08_J8_9_MATED_PLUG_E_clear",
-   "ok": true,
-   "clashes": [],
-   "pi_face_bbox_hits": 0,
-   "bounds": [
-    14.42,
-    -42.6,
-    114.0,
-    22.42,
-    -29.4,
-    121.0
-   ]
-  },
-  {
-   "check": "D107_PCB08_J8_1_MATED_PLUG_E_clear",
-   "ok": true,
-   "clashes": [],
-   "pi_face_bbox_hits": 0,
-   "bounds": [
-    -32.42,
+    -18.0,
     -42.1,
-    114.0,
-    -24.42,
-    -28.9,
-    121.0
+    113.6,
+    -8.0,
+    -32.3,
+    119.6
    ]
   },
   {
-   "check": "D107_PCB08_J8_4_MATED_PLUG_E_clear",
+   "check": "D157_NECK_SERVO_XH_3WAY_HEAD_HALF_E_clear",
    "ok": true,
    "clashes": [],
    "pi_face_bbox_hits": 0,
    "bounds": [
-    -8.675,
-    -26.8748,
-    117.85,
-    0.075,
-    -22.7248,
-    124.85
+    -8.0,
+    -42.1,
+    113.6,
+    2.0,
+    -32.3,
+    119.6
    ]
   },
   {
-   "check": "D107_PCB08_J8_8_MATED_PLUG_E_clear",
+   "check": "D157_NECK_DISPLAY_RMC_4WAY_BODY_HALF_E_clear",
    "ok": true,
    "clashes": [],
    "pi_face_bbox_hits": 0,
    "bounds": [
     -20.0,
-    -25.855,
-    119.55,
-    -12.0,
-    -20.855,
-    126.55
+    -31.9,
+    113.9,
+    -8.0,
+    -19.7,
+    120.4
    ]
   },
   {
-   "check": "D107_PCB08_J8_10_MATED_PLUG_E_clear",
+   "check": "D157_NECK_DISPLAY_RMC_4WAY_HEAD_HALF_E_clear",
    "ok": true,
    "clashes": [],
    "pi_face_bbox_hits": 0,
    "bounds": [
-    -8.0748,
-    -39.375,
-    117.85,
-    -3.9248,
-    -30.625,
-    124.85
+    -8.0,
+    -31.9,
+    113.9,
+    4.0,
+    -19.7,
+    120.4
    ]
   },
   {
-   "check": "W17_solder_fillets_clear_cradle",
+   "check": "neck_plugs_rest_on_the_card",
    "ok": true,
    "overlap_mm3": 0.0,
-   "stub_depth_mm": 1.5,
-   "fillet_radius_mm": 1.4
-  },
-  {
-   "check": "pcb10_insertion_clear_of_cradle",
-   "ok": true,
-   "minimum_mm": 0.313,
-   "pose": "2 mm down; 2.5 mm toward interior; full carrier sweep checked separately"
+   "note": "tied down through the cradle, E"
   },
   {
    "check": "frame_with_mounts_is_one_valid_solid",
@@ -216,7 +125,7 @@
    "pi_face_hits": []
   },
   {
-   "check": "PCB08_CRADLE_external_clearance",
+   "check": "NECK_SHELF_external_clearance",
    "ok": true,
    "clashes": [],
    "pi_face_hits": []
@@ -279,80 +188,45 @@
      ]
     ],
     [
-     "W47_+5V_C2_AWG26",
-     [
-      1.4648,
-      "BODY_FRAME_MAIN_PRINT"
-     ]
-    ],
-    [
-     "W47_+5V_DISPLAY_AWG26",
-     [
-      2.3,
-      "BODY_FRAME_MAIN_PRINT"
-     ]
-    ],
-    [
      "W47_GND_HEAD_AWG22",
      [
-      2.05,
-      "BODY_FRAME_MAIN_PRINT"
-     ]
-    ],
-    [
-     "W47_GND_C2_AWG26",
-     [
-      2.3,
-      "BODY_FRAME_MAIN_PRINT"
-     ]
-    ],
-    [
-     "W47_GND_DISPLAY_AWG26",
-     [
-      1.7047,
-      "BODY_FRAME_MAIN_PRINT"
-     ]
-    ],
-    [
-     "W47_GND_SIG_AWG28",
-     [
-      1.3471,
-      "D107_PCB08_J8_9_MATED_PLUG_E"
-     ]
-    ],
-    [
-     "W47_C0TX_P_AWG28",
-     [
-      1.3471,
-      "D107_PCB08_J8_9_MATED_PLUG_E"
-     ]
-    ],
-    [
-     "W47_C0TX_N_AWG28",
-     [
-      1.3471,
-      "D107_PCB08_J8_9_MATED_PLUG_E"
-     ]
-    ],
-    [
-     "W47_C2TX_N_AWG28",
-     [
-      1.3002,
-      "BODY_FRAME_MAIN_PRINT"
-     ]
-    ],
-    [
-     "W47_C2TX_P_AWG28",
-     [
-      0.5984,
+      1.7848,
       "BODY_FRAME_MAIN_PRINT"
      ]
     ],
     [
      "W47_SERVO_DATA_AWG28",
      [
-      0.4097,
+      2.4,
       "BODY_FRAME_MAIN_PRINT"
+     ]
+    ],
+    [
+     "W47_+5V_DISPLAY_AWG26",
+     [
+      1.6318,
+      "BODY_FRAME_MAIN_PRINT"
+     ]
+    ],
+    [
+     "W47_GND_DISPLAY_AWG26",
+     [
+      1.6318,
+      "BODY_FRAME_MAIN_PRINT"
+     ]
+    ],
+    [
+     "W47_DISPLAY_A_AWG28",
+     [
+      2.6147,
+      "BODY_FRAME_MAIN_PRINT"
+     ]
+    ],
+    [
+     "W47_DISPLAY_B_AWG28",
+     [
+      1.1925,
+      "D107_PCB08_REMOVABLE_KEEPER"
      ]
     ],
     [
@@ -384,21 +258,56 @@
    "note": "mouth from imported Pi STEP; received FFC latch/contact dress remains U"
   },
   {
-   "check": "microfit_straight_pull_6mm",
+   "check": "neck_plugs_pull_apart_12mm",
    "ok": true,
-   "clashes": [],
-   "note": "shell removed and neck harness slack released"
-  },
-  {
-   "check": "pcb08_service_removal",
-   "ok": true,
-   "clashes": [],
-   "sequence": "shell and rear panel off; unplug all five; remove M2\u00d74 and keeper; tilt front15\u00b0; slide +Y6mm; withdraw -X60mm"
+   "halves": {
+    "SERVO": [
+     [
+      "D157_NECK_SERVO_XH_3WAY_BODY_HALF_E",
+      []
+     ],
+     [
+      "D157_NECK_SERVO_XH_3WAY_HEAD_HALF_E",
+      []
+     ]
+    ],
+    "DISPLAY": [
+     [
+      "D157_NECK_DISPLAY_RMC_4WAY_BODY_HALF_E",
+      []
+     ],
+     [
+      "D157_NECK_DISPLAY_RMC_4WAY_HEAD_HALF_E",
+      [
+       [
+        6,
+        [
+         [
+          "BODY_FRAME_MAIN_PRINT",
+          3.069
+         ]
+        ]
+       ],
+       [
+        7,
+        [
+         [
+          "BODY_FRAME_MAIN_PRINT",
+          6.479
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   "note": "one half of each slides 12 mm clear; shell removed, ties cut"
   },
   {
    "check": "assumed_plug_sections_only",
    "ok": true,
-   "microfit_diagonal_mm": 14.9412,
+   "servo_plug_diagonal_mm": 11.4909,
+   "display_plug_diagonal_mm": 13.8235,
    "hdmi_diagonal_mm": 17.4642,
    "clear_bore_mm": 18,
    "physical_passage_qualified": false,

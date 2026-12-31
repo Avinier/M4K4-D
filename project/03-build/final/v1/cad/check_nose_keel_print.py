@@ -33,6 +33,7 @@ import body_v1_model as B
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("makad_v1_entry", HERE / "makad-v1.step.py")
 entry = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = entry
 spec.loader.exec_module(entry)
 
 BRIDGE = 15.0       # mm a printer bridges between two supported ends
@@ -408,11 +409,12 @@ def main():
     check("planted: unedited trimmed GP2Y has invalid topology",
           not BRepCheck_Analyzer(gp2y_raw.wrapped).IsValid(), "unchanged subsystem ear-trim boolean")
 
-    # 7. PCB-15 slot edits (D-059, D-063) still in the seat.
-    board = parts["BALL_NOSE_HALL_CARRIER_PCB"]
+    # 7. Touch-chip slot edits (D-059, D-063) still in the seat; D-157: the glued chip stands where the board did.
+    import d157_no_custom_boards as D157
+    board = D157.blk(*D157.NOSE_GLUE)
     overlap = sum(s.volume for s in (seat & board).solids())
     walls = solid_at(seat, (127.3, 7.5, 33.0)) and not solid_at(seat, (126.3, 10.0, 33.0)) and not solid_at(seat, (125.9, 10.0, 34.5))
-    check("PCB-15 slot (D-059, D-063) still in the seat", overlap < 1e-3 and walls, f"board overlap {overlap:.4f} mm3; slot and relief {walls}")
+    check("touch-chip slot (D-059, D-063) still in the seat", overlap < 1e-3 and walls, f"glue overlap {overlap:.4f} mm3; slot and relief {walls}")
 
     # 8. Every print is one closed, valid, positive-volume solid (both installed shims).
     for label in (*PRINTS, "REAR_TCRT_HEIGHT_SHIM_2"):

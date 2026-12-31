@@ -1,5 +1,7 @@
 # Makad V1 Candidate Sourcing Matrix
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../03-build/decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../03-build/04-hand-wired/README.md) for what is built now.
+
 | Field | Value |
 |---|---|
 | Status | **Living. Face display, head camera, C2, Raspberry Pi 5 2 GB, official Pi Active Cooler and C3 prototype controller are selected; remaining rows are candidates unless explicitly marked otherwise.** |

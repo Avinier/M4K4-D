@@ -1,15 +1,15 @@
-"""D-095: the rear bay (was PCB-02): power switch, INA226 and charge splice on the rear-bay plate.
+"""D-095: the rear bay: power switch and charge splice on the rear-bay plate (D-157: no INA226; its cradle is empty).
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 2 min.
 Measures: the arms seated on the cross rail, the insert pilots and walls, screw engagement, the
-counterbore and driver path from the rear, both boards in their cradles (rim gap, on the pads),
+counterbore and driver path from the rear, the switch in its cradle (rim gap, on the pads),
 every part clear of the robot, the splice reserve, the plate sliding in from the rear with the
 panel off, and the body lowering onto the chassis.
 """
 
 import module_checks as C
 
-OWN = ("REAR_BAY_", "M1 power switch", "M6 INA226", "CHARGE_SPLICE")
+OWN = ("REAR_BAY_", "M1 power switch", "CHARGE_SPLICE")
 PANEL = ("REAR_SERVICE_PANEL", "REAR_PANEL_", "POWER_BUTTON_MUSHROOM", "M12_XT30", "M12_JST_XHP")
 
 
@@ -47,7 +47,7 @@ def main():
 
     # 3. Boards in their cradles: on the pads, 0.2 mm off the rim.
     pad_top = m["plate"][1] + cr["pad"]
-    for label in ("M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", "M6_INA226_R010_BOARD_UNMEASURED"):
+    for label in ("M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP",):
         lf = C.find(leaves, label)
         gap = C.distance(lf.shape, plate)
         on_pads = abs(lf.box[0] - pad_top) < 0.02

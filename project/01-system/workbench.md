@@ -33,7 +33,7 @@ These are candidate-feature experiments, not purchase triggers or V1 commitments
 | Calipers, helping hands, ESD mat | — | ~1,500 | Now |
 | Solder, breadboards, jumpers, wire, connectors, component stock | — | 1,500–3,000 | Now |
 | Oscilloscope | Budget 2-ch DSO (Fnirsi 1014D / Hantek) | 4,500–9,000 | **Defer** until an analog problem appears (motor noise on a rail, brownout) |
-| LiPo bag + balance charger | — | 500–1,500 | **Defer** until a battery pack exists |
+| LiPo bag + balance charger | — | 500–1,500 | Charger in hand (ISDT PD60); **no bag** (builder, 2026-12-30, see Battery below) |
 
 Realistic total to start: **₹10,000–18,000** (scope pushes it to ~25,000). Sources: Robu.in, Zbotic, and Lamington Road — walk it once; local availability beats 3-day shipping for iteration latency.
 
@@ -133,6 +133,8 @@ Exploratory bench poking is outside this gate. The dominant solo-builder failure
 ## Battery (deferred, then respected)
 
 Battery-pack fabrication or charging does not begin without a **written, dated procedure produced before first use and not edited during the session**, plus the LiPo bag and balance charger. Rules when there: charge in the bag, never unattended, correct cell count and rate, non-flammable surface (tile/metal/concrete, not a wooden desk or carpet), store at 40–60% (3.7–3.85 V/cell).
+
+**Amended 2026-12-31 (builder, [03-build D-156](../03-build/decisions.md#d-156)):** no LiPo bag for the two-cell Li-ion battery. Charge on bare tile or a metal tray, nothing flammable within arm's reach, 1 A, someone in the room the whole time. The written procedure is the [Battery guide](https://claude.ai/artifact/S5SxjYwu9TENKFtit7YoHK) (source `03-build/visuals/battery`), written before first use.
 
 ADR-06 evaluates candidate batteries as complete retained pack assemblies: cells, interconnect, protection, charging/balancing, enclosure, connector, fault current, regeneration acceptance and service method. A loose-cell holder is only a historical planning case, not the preferred construction. That is a system decision, not a shopping decision.
 

@@ -61,17 +61,17 @@ The central record of every decision and change made during the build phase. New
 | [D-055](#d-055) | 2026-10-10 | Body / shell review fixes (BO-019, BO-024; body v1 CAD) | Remove the Layout 02 front badge land that sat inside the speaker cup; raise the enclosure fan, web opening and +Y grille 3 mm (Z 110) so the grille clears the wheel-arch pod; teardrop fan collar for the roof-down print; drill the Ø2 mic ports after printing | ACTIVE; CAD and targeted checks complete; HOLD on a printed grille/collar coupon |
 | [D-056](#d-056) | 2026-10-11 | Head / camera fin front section (M019a; head v1 CAD) | The D-054 fin becomes trapezoidal from the front: sides slope in from 44 mm at Z 85 to a 34 mm flat top at Z 104, replacing 40 mm vertical sides with 3 mm top chamfers; the rake, depth and hood are unchanged | ACTIVE; CAD and checks complete |
 | [D-057](#d-057) | 2026-10-13 | PCBs / register numbering (CH-064; final v1 CAD) | The custom nose Hall carrier, listed in the board register only by its BOM ID CH-064, becomes **PCB-15**; the BOM line stays CH-064 | ACTIVE; numbering only, no design change |
-| [D-058](#d-058) | 2026-10-14 | PCBs / design toolchain (all custom boards; 04-pcbs workflow) | Design every custom board in **KiCad 10**, with `kicad-cli` running the electrical and layout checks and the fab and STEP exports, **Freerouting** for autorouting, and **JLCPCB** as the default fab and assembler | PARTLY SUPERSEDED by [D-060](#d-060) (KiCad version, no autorouter); `kicad-cli` and JLCPCB stay ACTIVE |
+| [D-058](#d-058) | 2026-10-14 | PCBs / design toolchain (all custom boards; 04-pcbs workflow) | Design every custom board in **KiCad 10**, with `kicad-cli` running the electrical and layout checks and the fab and STEP exports, **Freerouting** for autorouting, and **JLCPCB** as the default fab and assembler | PARTLY SUPERSEDED by [D-060](#d-060) (KiCad version, no autorouter); `kicad-cli` and JLCPCB stay ACTIVE **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-059](#d-059) | 2026-10-14 | PCBs / PCB-15 seat relief (CH-064; final v1 CAD) | Cut a 0.9 mm relief pocket into the nose seat behind the Hall board, so C1, R1 and C2 all go on the board's back face; the cut is made in `final/v1/cad`, not in the chassis source | ACTIVE; cut measured; schematic and layout not started |
-| [D-060](#d-060) | 2026-10-14 | PCBs / layout method (all custom boards; 04-pcbs workflow) | LLM-driven layout uses **KiCad 10.99 nightly** through KiPy and computer-use tools, places parts one at a time or in small functional groups, and routes by hand-planned octolinear buses with current-sized tracks; **no autorouter**. Replaces D-058's KiCad version and Freerouting | ACTIVE; nightly and KiPy installed 2026-10-25; no board laid out |
+| [D-060](#d-060) | 2026-10-14 | PCBs / layout method (all custom boards; 04-pcbs workflow) | LLM-driven layout uses **KiCad 10.99 nightly** through KiPy and computer-use tools, places parts one at a time or in small functional groups, and routes by hand-planned octolinear buses with current-sized tracks; **no autorouter**. Replaces D-058's KiCad version and Freerouting | ACTIVE; nightly and KiPy installed 2026-10-25; no board laid out **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-061](#d-061) | 2026-10-25 | PCBs / fab-neutral design rules (all custom boards; 04-pcbs workflow) | Design every board to the **strictest of JLCPCB, Lion Circuits and PCB Power** standard 2-layer limits, so either the Chinese default or an Indian fab can make it; choose the fab by quote at procure. Replaces D-058's "layout follows JLCPCB's limits"; JLCPCB stays the default | SUPERSEDED by D-062 |
-| [D-062](#d-062) | 2026-10-25 | PCBs / fab shortlist and design rules (all custom boards; 04-pcbs workflow) | Only **JLCPCB, PCBWay and Lion Circuits** make Makad boards. Every layout meets the strictest standard 2-layer limits of the three, with Lion Circuits' **MII (Make in India)** service as the target, which sets the vias at 0.35/0.67 mm and 0.31 mm via spacing. PCB Power is dropped. Replaces D-061 | ACTIVE; PCB-15 re-laid to it, DRC clean; fabs narrowed to Lion Circuits only by [D-145](#d-145) |
+| [D-062](#d-062) | 2026-10-25 | PCBs / fab shortlist and design rules (all custom boards; 04-pcbs workflow) | Only **JLCPCB, PCBWay and Lion Circuits** make Makad boards. Every layout meets the strictest standard 2-layer limits of the three, with Lion Circuits' **MII (Make in India)** service as the target, which sets the vias at 0.35/0.67 mm and 0.31 mm via spacing. PCB Power is dropped. Replaces D-061 | ACTIVE; PCB-15 re-laid to it, DRC clean; fabs narrowed to Lion Circuits only by [D-145](#d-145) **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-063](#d-063) | 2026-10-25 | Chassis / nose: PCB-15 moved 0.4 mm back (CH-064, CH-065; final v1 CAD) | The nose Hall board and its 1.0 mm slot move **0.4 mm back** (board X 126.2–127.0). The relief pocket deepens to 1.3 mm. U1 then clears the cap magnet at the 3 mm stop by 0.195 mm in the worst case, where D-013 had assumed 0.1 mm and the real part could hit it by 0.205 mm | ACTIVE; fit and relief checks pass; trip point to re-measure on the bench |
-| [D-064](#d-064) | 2026-10-25 | PCBs / workflow order (all custom boards; 04-pcbs workflow) | **Design every board first**, one at a time, then procure them together in shared orders, then integrate. Replaces the one-board-at-a-time path through all three stages | ACTIVE; PCB-15 rev A designed, its procurement waits for the batch |
-| [D-065](#d-065) | 2026-10-26 | Head / crown: PCB-11 status LED socket, part and circuit (CH-085; final v1 CAD) | A printed **socket fused inside the crown** holds the PCB-11 board and the light pipe, which nothing held. The LED is the **WS2812B-2020-V6** (LCSC C52917434), not the pre-V6 C965555 the BOM named. PCB-11 gains **C1 100 nF** and **R1 330 Ω** in DIN, and its wire pads move to the back's right half | ACTIVE; socket check passes; India V6 stock to confirm at procure |
+| [D-064](#d-064) | 2026-10-25 | PCBs / workflow order (all custom boards; 04-pcbs workflow) | **Design every board first**, one at a time, then procure them together in shared orders, then integrate. Replaces the one-board-at-a-time path through all three stages | ACTIVE; PCB-15 rev A designed, its procurement waits for the batch **Superseded by [D-157](#d-157): no custom boards.** |
+| [D-065](#d-065) | 2026-10-26 | Head / crown: PCB-11 status LED socket, part and circuit (CH-085; final v1 CAD) | A printed **socket fused inside the crown** holds the PCB-11 board and the light pipe, which nothing held. The LED is the **WS2812B-2020-V6** (LCSC C52917434), not the pre-V6 C965555 the BOM named. PCB-11 gains **C1 100 nF** and **R1 330 Ω** in DIN, and its wire pads move to the back's right half | ACTIVE; socket check passes; India V6 stock to confirm at procure **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-066](#d-066) | 2026-10-26 | Body / audio: PCB-06 L/R strap and mic source (BO-005, BO-012) | One PCB-06 design serves all four positions; the LR strap is an **assembly variant**: two 0402 1 kΩ footprints, R_L (LR to GND) and R_R (LR to 3V3), and the fab fits exactly one. The mic is **bought by the builder from element14 India** (4125831, UK stock) and supplied to the fab, not bought by the fab from its own stock. Amended: MK1's sound-hole seal ring pulled back to R 0.63 (0.23 mm from the hole), with a scoped 0.2 mm rule | ACTIVE; PCB-06 board set up, placement next |
 | [D-067](#d-067) | 2026-10-27 | Body / audio: PCB-05 inputs, mounting and CR-01 (BO-002, BO-006, BO-064; final v1 CAD) | PCB-05 takes **5 V on W12 only**; `CA-06` **CR-01 is accepted** (GPIO22 SDI1, GPIO23 `AMP_SD`); **no power-good path**: `AMP_SD` drives SD_MODE through 2.2 kΩ; mics map `J5-2` REAR_L, `J5-3` FRONT_L, `J5-4` REAR_R, `J5-5` FRONT_R; ferrite + 2.2 Ω + 10 µF mic rail; two layers. The board **hangs from the frame** on three 8 mm M2 SMT spacers and ISO 7380 M2 screws from above, and goes in after the compute tray. Amended at board set-up (J7 tails clipped, spacer holes plated) and at placement (one rear and two front spacers; `J5-1` 2 mm toward −Y) | ACTIVE; PCB-05 rev A designed, 4 layers (amended at routing), fit check passes |
-| [D-068](#d-068) | 2026-10-27 | Body / electronics: PCB-10 C3 carrier inputs, mounting, DevKitC and parts (CH-044, CH-045; final v1 CAD) | The C3 module is held by the **two lower M2.5 screws and two printed hooks** over the board's top edge (the upper screws sat under the DevKitC); the uprights get **pin-tail reliefs**. The DevKitC is **genuine Espressif ESP32-S3-DevKitC-1-N8 v1.1** only, modelled from Espressif's drawing (rows 22.86 mm, not the CAD clone's 25.4). Watchdog: **TPS3436CCCBGDDFRQ1** (the BD-10 fallback; the CFDBE has no stock anywhere reachable) from **Mouser India**; link transceiver on a SOIC-8 footprint (THVD1451DR or MAX3490EESA+); Schottky in the `J10-1` feed against USB back-feed; GPIO map v0.2; `J10-2` named by direction. Amended at board set-up: the board grows 6 mm down (70 × 49.5, notched over a DRV8833 terminal block) for a third connector row; at placement: **four layers** (In1 GND, In2 +3V3), `J10-2` reordered, GPIO map v0.3 | ACTIVE; `check_pcb10_mount.py` 9/9; PCB-10 placed, routing |
+| [D-068](#d-068) | 2026-10-27 | Body / electronics: PCB-10 C3 carrier inputs, mounting, DevKitC and parts (CH-044, CH-045; final v1 CAD) | The C3 module is held by the **two lower M2.5 screws and two printed hooks** over the board's top edge (the upper screws sat under the DevKitC); the uprights get **pin-tail reliefs**. The DevKitC is **genuine Espressif ESP32-S3-DevKitC-1-N8 v1.1** only, modelled from Espressif's drawing (rows 22.86 mm, not the CAD clone's 25.4). Watchdog: **TPS3436CCCBGDDFRQ1** (the BD-10 fallback; the CFDBE has no stock anywhere reachable) from **Mouser India**; link transceiver on a SOIC-8 footprint (THVD1451DR or MAX3490EESA+); Schottky in the `J10-1` feed against USB back-feed; GPIO map v0.2; `J10-2` named by direction. Amended at board set-up: the board grows 6 mm down (70 × 49.5, notched over a DRV8833 terminal block) for a third connector row; at placement: **four layers** (In1 GND, In2 +3V3), `J10-2` reordered, GPIO map v0.3 | ACTIVE; `check_pcb10_mount.py` 9/9; PCB-10 placed, routing **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-069](#d-069) | 2026-10-29 | Body / electronics: PCB-13 charge inlet inputs (BO-015; final v1 CAD) | The rear-panel pin relief widens **9.60 → 10.60 mm** so GCT's USB4140 stake copper clears the seat (`DROID_CUTS`); J1 **hand-soldered** by the builder, the fab assembles the +X face only; **1 oz, two layers, 1.6 mm**; NVM test pads on a **2.54 mm grid** for P75 pogos; actives from **element14 India** (USB4140, STUSB4500, STL6P3LLH6, ESDA25W) and **Mouser India** (TVS2200DRVR); `W16`/`J2-8` interface and PCB-02 back-face keep-out fixed | ACTIVE; `check_pcb13_relief.py` 13/13; PCB-13 inputs frozen, schematic next |
 | [D-070](#d-070) | 2026-10-29 | Chassis / wheels: print fixes (CH-004, CH-005, CH-056, CH-058; J03, J14; final v1 CAD) | The hub-cap clocking **pegs move onto the hub** and the holes into the cap (each in a Ø3.7 boss), and the cap column is trimmed flush, so the cap prints underside down with no supports; the **tyre is printed in its free state** (Ø73.6 bore, 19.3 wide; `PRINT_STATES`), the assembly keeps the fitted state; the **rim prints lip side down**; **Loctite 222** on the wheel screws; left and right tyres are **one part** (amends D-009's "not interchangeable") | ACTIVE; `check_wheel_print.py` 29/29; physical fits open |
 | [D-071](#d-071) | 2026-10-30 | Chassis / axle stack: assembly fixes (CH-001, CH-012, CH-051, CH-089; J01, J02, J03; final v1 CAD) | The stub flange shrinks **Ø24 → Ø21** so a straight key reaches the housing screws with the stub in; the motor is aligned with a printed **alignment plug** (CH-089, a tool) in the bearing seat, because the face screws cannot be reached once the bearings and stub are in; the housing's screw holes close **Ø3.4 → Ø3.2** so it refits where the motor was aligned; a **notch** in the carrier hub clears the set-screw key; print orientations recorded (housing inboard face down, carrier outboard face down); the housings are the fit test, no bore coupons | ACTIVE; `check_axle_stack.py` 21/21; stub drawing and physical proof open |
@@ -83,11 +83,11 @@ The central record of every decision and change made during the build phase. New
 | [D-095](#d-095) | 2026-11-07 | Final v1 CAD for D-093/D-094 (plan level 4) | Bought modules group; tub/tray/rear bays; XT30 + XH rear-panel ports; JST PA balance break in the 13.5 mm channel; INMP441 bosses; amp bracket; IMU adapter; PCB-08 servo plug; a_tip 1.670 neutral / 1.646 worst pose | ACTIVE; M6/M8/M9 outlines unmeasured |
 | [D-096](#d-096) | 2026-11-07 | D-093 harness power stars and body-lift breaks (plan level 5) | Rear insulated switched star after M6; one fused chassis→body feed and one switched body→chassis feeder; two S18 output breaks; seven chassis signal breaks, 11 body-lift plugs after pack removal | TOPOLOGY ONLY; electrical HOLD lifted by [D-108](#d-108) with three conditions; physical fit open |
 | [D-097](#d-097) | 2026-11-07 | BOM and firmware for D-093 | BOM reconciled (14 superseded, 12 rescoped, 18 new rows); firmware requirements in 04-software; PCB-09 rev A GPIO access gap found | ACTIVE; gap disposition in D-098; D-096 HOLD stands |
-| [D-098](#d-098) | 2026-11-07; amended 2026-11-08 | PCB-09 rev B service access for D-096 | Keep button sense and M1 OFF under Pi control; expose GPIO12/13 and an INA226 `i2c-gpio`/3V3/GND termination; preserve I²C1 only on TP1/TP2 | SELECTED design input; rev B layout and fit unproved |
+| [D-098](#d-098) | 2026-11-07; amended 2026-11-08 | PCB-09 rev B service access for D-096 | Keep button sense and M1 OFF under Pi control; expose GPIO12/13 and an INA226 `i2c-gpio`/3V3/GND termination; preserve I²C1 only on TP1/TP2 | SELECTED design input; rev B layout and fit unproved **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-099](#d-099) | 2026-11-07 | Body-lift CAD and chassis front export | D-096's four body-lift plugs and star splices placed (check 26/26); front frame STL re-exported with the D-095 hole and pilots (13/13) | ACTIVE; D-096 HOLD stands |
 | [D-100](#d-100) | 2026-11-09; amended 2026-11-09 | PCB-08 inputs: head rail 6.3 V, 7/7 power map, signal-only sideband, generic cassette FFC, stepped ZIF stack | M2 set to 6.3 V; J8-6 7/7 head power; J8-7 carries no power; three cassette FFCs are one generic 0.3 mm 22-way FFC; FH34SRJ pair stepped on the top face (probe 14/14) | SELECTED design input; received FFC resistance, M2 current and N2 decide; head-cable path superseded by D-107 |
 | [D-101](#d-101) | 2026-11-10 | PCB-14 rev A: straight-through joiner map and a 4.5 mm board pitch | J1 contact n joins J2 contact 23−n (one conductor keeps one X); boards at a 4.5 mm pitch so FH34SRJ actuators open in place; rotor posts rebuilt in final CAD; fit 22/22 | SELECTED design input; FH34SRJ sample (open actuator), FFC fold mock-up and CSI bench test decide; head-cable path superseded by D-107 |
-| [D-102](#d-102) | 2026-11-10 | PCB-12 rev A: signals-only C2 carrier replacing the C2 tray | PCB-12 carries the ESP32-S3-Zero, RS-422 head link, servo-bus buffers and display RS-485 on three GH headers; head FFCs end at a separate head-harness break; the board replaces the tray's front wall (22 → 30 × 43.5 mm); fit 7/7 through the roll/pitch envelope | SELECTED design input; Zero pad check, ST3215-HS bus levels (B5), head-harness break and bench decide; head-cable path superseded by D-107 |
+| [D-102](#d-102) | 2026-11-10 | PCB-12 rev A: signals-only C2 carrier replacing the C2 tray | PCB-12 carries the ESP32-S3-Zero, RS-422 head link, servo-bus buffers and display RS-485 on three GH headers; head FFCs end at a separate head-harness break; the board replaces the tray's front wall (22 → 30 × 43.5 mm); fit 7/7 through the roll/pitch envelope | SELECTED design input; Zero pad check, ST3215-HS bus levels (B5), head-harness break and bench decide; head-cable path superseded by D-107 **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-103](#d-103) | 2026-11-10 | PCB-16 head junction: the head FFCs end on a passive board on the yaw disc | W42/W43 head FFCs plug into two FH34SRJ on a board lying on the disc top beside the +Y leg foot, under the sweep floor; wires from per-net pads to the servos, PCB-12 and D1; pitch/roll wire crossings and the CSI path stay open; fit 7/7 | SELECTED design input; bundle crossings, CSI path and FFC strip mock-up decide; SUPERSEDED by D-107 (CAD removal pending, D-107 Level 4) |
 | [D-104](#d-104) | 2026-11-10 | Head wire bundle across the pitch joint through a hollow −Y trunnion, inside the −Y leg | Fixed Ø10 × 1 tube in the −Y leg pad, 6700-2Z in a grown pitch boss (D-051 pin, MR106ZZ, retainer out); closed 6.4 × 2.6 mm channel inside the leg from a plinth tunnel to a side window in the tube; flat two-row bundle; branch routes to the pitch servo and across the roll axis to PCB-12; check 7/7 over 30 poses | SELECTED design input; wire torsion cycle test, leg-channel coupon and pull-through mock-up decide; SUPERSEDED by D-107 (CAD removal pending, D-107 Level 4) |
 | [D-105](#d-105) | 2026-11-11 | Camera ribbon across pitch and roll in a free loop behind the head | Yaw crossing stays in the cassette; 140 mm C-loop from a yaw-carried bracket (printed, two CF tubes, a fourth PCB-14) to a clamp on the rear cover on the roll axis (roll only twists it); static generic FFC to the bracket (W45), Pi standard-mini 300 mm loop cable (W46); check 10/10, R min 15.4 mm; amended 2026-11-12: copper ballast (+11.1 g), worst-yaw a_tip 1.6152 (2.1 %), fourth PCB-14 integrated, bench tests in 05-harness | SELECTED design input; loop flex-cycle test, full-chain CSI stream test and a printed bracket decide; route SUPERSEDED by D-107 (CAD removal pending); the 2026-11-12 copper-ballast amendment stays |
@@ -106,7 +106,7 @@ The central record of every decision and change made during the build phase. New
 | [D-118](#d-118) | 2026-11-19 | Head camera | Camera Module 3 Standard SC0872 replaces the sold-out SC0874 Wide; "come here" stops once the face is 50° above level (0.6–1.2 m); CAD unchanged | SELECTED; supplier to confirm |
 | [D-120](#d-120) | 2026-11-19 | Head roll output (HD-004) | Probots 25T disc horn + turned 6061 hub collar replace the goBILDA 4001-0025-0006 coupler (not sold in India); 4 × M2 × 6 from the servo side, 2 × M3 × 3 set screws on a new +Y spindle flat; droid edit in final/v1 | ACTIVE; CAD and check 19/19; HOLD on received horn (hub Ø, PCD) and spline fit |
 | [D-121](#d-121) | 2026-11-20 | Head M2 screw heads (HD-006/010/011/032) | M2 hex button heads not available: Phillips pan heads (≤ Ø4.0 × 1.6) replace ISO 7380 at all four rows; HD-010 becomes M2 × 3 in 0.4 mm counterbores in the retainer lugs; droid edit in final/v1 | ACTIVE; check 15/15; HOLD on received screw heads and the HD-032 horn hub (≤ Ø9.6) |
-| [D-122](#d-122) | 2026-11-20 | RS-422 link transceiver (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2; CH-084/CH-044/CH-086) | THVD1451DR out of stock (TI 0, Mouser out): TI SN65HVD31DR fitted on the unchanged SOIC-8 footprint; same full-duplex pinout, always enabled, idle/open/short fail-safe, 3.0–3.6 V, 5 Mbps for the 921.6 kbaud links; ordered from Mouser India | ACTIVE; ordered; HOLD on receipt marking and bench link test |
+| [D-122](#d-122) | 2026-11-20 | RS-422 link transceiver (PCB-09 U1/U2, PCB-10 U2, PCB-12 U2; CH-084/CH-044/CH-086) | THVD1451DR out of stock (TI 0, Mouser out): TI SN65HVD31DR fitted on the unchanged SOIC-8 footprint; same full-duplex pinout, always enabled, idle/open/short fail-safe, 3.0–3.6 V, 5 Mbps for the 921.6 kbaud links; ordered from Mouser India | ACTIVE; ordered; HOLD on receipt marking and bench link test **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-123](#d-123) | 2026-11-21 | Harness connectors (HN-002, HN-003, CH-027, CH-102) | Micro-Fit+ and Micro-Fit 3.0 part numbers fixed and ordered, receptacle on the live side (J-BAT/J-CHASSIS genders opposite so they cannot cross-mate); JST PA balance break (MOQ 100) replaced by a hobby JST-PH 3-pin set | ACTIVE; ordered; CAD still models PA until the PH pair is measured |
 | [D-124](#d-124) | 2026-11-21 | Rear and under-tray power splices (HN-006) | Six rear splices (charge ±, switched star ±, shared 5 V ±) are soldered inline splices under 3:1 adhesive-lined heat-shrink; WAGO 221-415 stays only at the tub (D-113, ordered). Amended 2026-12-08: plain 2:1 in two layers with collars and ties, no adhesive | ACTIVE; practice-splice OD check open |
 | [D-125](#d-125) | 2026-11-21 | CNC fab pack; yaw pinion fixed half (CH-013, BO-046, BO-047, BO-072, HD-009, HD-034) | STEPs + drawings for every machined part from the droid constants (check_cnc_fab 14/14). A PETG fixed half would see 49–73 MPa on its D-key under the preload alone, so (builder) the fixed half is 7075-T6 aluminium on BO-047's full-length flat with Loctite 641; the useless M2 screw and BO-047's tap go; Ø2 pre-wind peg (BO-072) in a sprung-half arc slot (final/v1 droid edit, check_d125 10/10); copper margin 4.35 → 4.27 %. HD-009 has no thread (hardened stock); HD-034 flats 9.8 and 8.6 mm | ACTIVE; CAD and checks complete; bench B4 lash open; sprung-half slot mirrored by [D-127](#d-127) |
@@ -122,22 +122,25 @@ The central record of every decision and change made during the build phase. New
 | [D-135](#d-135) | 2026-12-11 | Axle stub CH-012 in 6061-T6/6082-T6 aluminium; off-axis holes drilled on a CNC mill | Builder decision. Strength is ample (about 10 MPa in the Ø8 tube at the 459 N·mm design moment); the set-screw and flange M3 threads sit in about 2 mm of aluminium, so 6061-T6 or better and modest torque. The turning shop cannot drill the M2/M3 holes accurately, so a CNC mill drills them after turning | ACTIVE; stub and collar turned 2026-12-12 (Munna Diemaker); holes to Umesh CNC, Saki Naka, ₹3,000 (agreed 2026-12-15, not yet done); mass register not yet updated (−20.8 g, tipping bound ≈ 2.5 %) |
 | [D-136](#d-136) | 2026-12-12 | Fixed pinion half BO-046 is 1.5 mm aluminium (was 2.0); the BO-072 peg is pressed 0.5 mm proud | Builder: no 2 mm sheet to be had; S.S. Wirecut cut the half from the 1.5 mm bought for the caps. The half stays on the sprung half's land (Z 148.6–150.1); the peg's top stays at Z 150.6, so it still runs 1.8 mm into the slot. Printed-gear tooth stress with the D-127 spring stays under D-044's accepted values; key stress 231 MPa worst case (old 0.22 N·m preload) against 240 for 6061-T6 | ACTIVE; CAD and checks done (check_d125 12/12); half received 2026-12-16, not yet measured |
 | [D-137](#d-137) | 2026-12-13 | PCB-17 fuse interrupt rating accepted at 8.4 V (CH-103) | Builder accepted the Littelfuse 0466001.NRHF (50 A at 63 V) without a fault-clearing qualification. Worst prospective currents reach about 230 A, beyond the rated test, but an 8.4 V pack cannot sustain an arc (about 12 V needed) and melting takes about 3 mJ. The likeliest fault, adjacent pins at the rear port, is about 43 A, inside the rating. Condition: W02P sleeved apart from W01 where they run together. Reopen at 3S or above | ACTIVE; accepted risk; N5 and fit checks unchanged |
-| [D-138](#d-138) | 2026-12-13 | PCB-08 hold narrowed to one pre-order check (CH-083) | Builder: the only order gate left is the received ST3215-HS plug type and wire order against J5, the one item that could change copper. Supplier DFM/stack-up review is part of the quote. Bench (N2b, ground current, bus edges), cradle/mating fit, harness contacts and camera wear checks move to acceptance after arrival. PCB-12's K2/K3/R7 don't change PCB-08 | ACTIVE; J5 check passed 2026-12-13 (received servo plug matches), hold lifted |
+| [D-138](#d-138) | 2026-12-13 | PCB-08 hold narrowed to one pre-order check (CH-083) | Builder: the only order gate left is the received ST3215-HS plug type and wire order against J5, the one item that could change copper. Supplier DFM/stack-up review is part of the quote. Bench (N2b, ground current, bus edges), cradle/mating fit, harness contacts and camera wear checks move to acceptance after arrival. PCB-12's K2/K3/R7 don't change PCB-08 | ACTIVE; J5 check passed 2026-12-13 (received servo plug matches), hold lifted **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-139](#d-139) | 2026-12-13 | Body harness ends at the PCB-09 rev B plugs (CAD correction; W24, W25, W26, W41) | The D-109 cable model still ended W24/W25/W26/W41 at PCB-09's rev A placeholder plugs, 3.3–11.8 mm from the rev B plugs (J9-2 and J9-3 had swapped rows). The harness checks now swap rev B PCB-09 into the droid tree; four route boxes moved or added. Cuts change by 1–2 mm | ACTIVE; CAD and checks done |
-| [D-140](#d-140) | 2026-12-13 | PCB-09 rev B: no pre-order gate; real-Pi pin-map checks move to bring-up (CH-084) | Builder: order on the paper pin-map check (RP1 datasheet and official overlays). The I²S overlay, boot-silent links, GPIO13 OFF state and GPIO16/26 INA226 bus are confirmed on a real Pi after arrival; #2813, socket, fan and harness checks are acceptance. Consignment confirmed: 3 sockets, 12 SN65HVD31DR | ACTIVE; ready to quote |
+| [D-140](#d-140) | 2026-12-13 | PCB-09 rev B: no pre-order gate; real-Pi pin-map checks move to bring-up (CH-084) | Builder: order on the paper pin-map check (RP1 datasheet and official overlays). The I²S overlay, boot-silent links, GPIO13 OFF state and GPIO16/26 INA226 bus are confirmed on a real Pi after arrival; #2813, socket, fan and harness checks are acceptance. Consignment confirmed: 3 sockets, 12 SN65HVD31DR | ACTIVE; ready to quote **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-141](#d-141) | 2026-12-14 | PCB-10: motion-sensor check moves to acceptance; the received DevKitC is N8R8, which blocks GPIO36/37 (CH-044, CH-045, CH-021) | N10 can't change PCB-10 copper (missing pull-ups go at the module end, an unusable breakout is replaced), so it is acceptance after arrival. The builder's DevKitC module reads `MCN8R8`: octal PSRAM, and Espressif reserves GPIO35–37 on it, where rev A has IN1_L (GPIO37) and IN2_L (GPIO36). README circuit and netlist tables corrected from the layout (no copper change) | ACTIVE (N10 to acceptance); the module-choice HOLD was resolved the same day by [D-142](#d-142): rev B |
-| [D-142](#d-142) | 2026-12-14 | PCB-10 rev B: left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) | Builder: no second ESP32; use the N8R8 in hand. IN1_L moves GPIO37 → 40 and IN2_L GPIO36 → 39; R11/R13 move under their new pins; the lines take the next two J1-row gaps on B.Cu, two +3V3 vias move out of them, and MOTOR_PRESENT (retired) crosses on In2. GPIO39's reset pull-up is covered by the U4 sleep gate. ERC 0/0, DRC 0/0/0, audit PASS, fit 7/7 | ACTIVE; rev A superseded; its pre-order check passed the same day ([D-143](#d-143)) |
-| [D-143](#d-143) | 2026-12-14 | PCB-10 rev B: the DevKitC in hand passes its layout check; no pre-order gate (CH-044, CH-045) | Builder: silkscreen v1.1, header rows 22.86 mm apart, J3 labels in the README order. The last check that could change PCB-10 copper passed, so rev B goes in the D-064 quote like PCB-08 (D-138) and PCB-09 (D-140). Underside, N10 and the rev B boot check stay acceptance; the U3 (TPS3436) quantity is still to report | ACTIVE; ready to quote |
+| [D-142](#d-142) | 2026-12-14 | PCB-10 rev B: left motor lines to GPIO40/39 so the builder's N8R8 DevKitC fits (CH-044, CH-045) | Builder: no second ESP32; use the N8R8 in hand. IN1_L moves GPIO37 → 40 and IN2_L GPIO36 → 39; R11/R13 move under their new pins; the lines take the next two J1-row gaps on B.Cu, two +3V3 vias move out of them, and MOTOR_PRESENT (retired) crosses on In2. GPIO39's reset pull-up is covered by the U4 sleep gate. ERC 0/0, DRC 0/0/0, audit PASS, fit 7/7 | ACTIVE; rev A superseded; its pre-order check passed the same day ([D-143](#d-143)) **Superseded by [D-157](#d-157): no custom boards.** |
+| [D-143](#d-143) | 2026-12-14 | PCB-10 rev B: the DevKitC in hand passes its layout check; no pre-order gate (CH-044, CH-045) | Builder: silkscreen v1.1, header rows 22.86 mm apart, J3 labels in the README order. The last check that could change PCB-10 copper passed, so rev B goes in the D-064 quote like PCB-08 (D-138) and PCB-09 (D-140). Underside, N10 and the rev B boot check stay acceptance; the U3 (TPS3436) quantity is still to report | ACTIVE; ready to quote **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-144](#d-144) | 2026-12-15 | Harness power plugs J-PK, J-BAT and J-CHASSIS become AMASS XT30U pairs; the J6 rear break becomes a JST-XH 6-pin pair (CH-027, HN-002, HN-003, HN-008, HN-012) | element14 India deleted the Micro-Fit+ 223794-0201 plug housings and the Micro-Fit 3.0 43640-0601 1x6 plug for stock; the Micro-Fit+ male terminal was already out. The only small-lot terminal source (Microplacer, ~₹1,300 with RS plug housings) and 5-packs at RS India were rejected on cost. XT30U: 20 A with 16 AWG (15 A rated) against Micro-Fit+'s 13 A, solder cups for the PVC 16 AWG in hand, no crimping, no thin-wall wire; mostly already bought (CH-101 spares). Live side female. CAD envelopes swapped in final/v1; checks below | ACTIVE; parts ordered by the builder; HOLD on receipt |
-| [D-145](#d-145) | 2026-12-19 | PCBs / fab: Lion Circuits only (all custom boards; amends D-062) | Builder: an Indian fab. The consigned chips come from Mouser India and reach Bengaluru by courier, with no export parcel and no customs on the boards. JLCPCB and PCBWay are dropped. D-062 already targeted Lion MII, so no layout changes. Quote questions: rails or a panel for every board (50 × 100 mm assembly minimum), PCB-11's V6 LED source, four-layer stack-ups, attrition on consigned parts | ACTIVE; batch quote goes to Lion Circuits |
-| [D-147](#d-147) | 2026-12-20 | PCB-12: the yaw servo on the 3.3 V bus and the received Zero both pass; no pre-order gate, R7 chosen at bring-up (CH-086, HD-031) | Bench lesson 6. The ST3215-HS on the FE-URT-1's 3.3V setting: 11,000 reads with 0 failed, a clean 20 % move, signal 3.3 V with the servo powered and 3.2 V unpowered. The Zero's labels, outline, dry fit, flatness, power pads and GPIO1–9 all match the land pattern. R7 depends on the assembled board's return current, so it is fitted by hand at bring-up. D-146 is held by the budget plan on branch `pcb-budget-mii` | ACTIVE; ready to quote |
+| [D-145](#d-145) | 2026-12-19 | PCBs / fab: Lion Circuits only (all custom boards; amends D-062) | Builder: an Indian fab. The consigned chips come from Mouser India and reach Bengaluru by courier, with no export parcel and no customs on the boards. JLCPCB and PCBWay are dropped. D-062 already targeted Lion MII, so no layout changes. Quote questions: rails or a panel for every board (50 × 100 mm assembly minimum), PCB-11's V6 LED source, four-layer stack-ups, attrition on consigned parts | ACTIVE; batch quote goes to Lion Circuits **Superseded by [D-157](#d-157): no custom boards.** |
+| [D-147](#d-147) | 2026-12-20 | PCB-12: the yaw servo on the 3.3 V bus and the received Zero both pass; no pre-order gate, R7 chosen at bring-up (CH-086, HD-031) | Bench lesson 6. The ST3215-HS on the FE-URT-1's 3.3V setting: 11,000 reads with 0 failed, a clean 20 % move, signal 3.3 V with the servo powered and 3.2 V unpowered. The Zero's labels, outline, dry fit, flatness, power pads and GPIO1–9 all match the land pattern. R7 depends on the assembled board's return current, so it is fitted by hand at bring-up. D-146 is held by the budget plan on branch `pcb-budget-mii` | ACTIVE; ready to quote **Superseded by [D-157](#d-157): no custom boards.** |
 | [D-148](#d-148) | 2026-12-22 | Driver board leads (bench Lesson 7): power into the Vmotor terminal, CH-104 block at VM/GND, no Micro-Fit inline motor pair; W06–W09 rerouted, W32/W33 starts moved (CH-017, CH-104, HN-003, HN-007) | The 1.0 mm VM hole does not take AWG16; the CAD's motor-pair reserve sat 2 mm over each board with no way in for the board's leads; board R's terminal faces outboard into the body frame's lower bar and PCB-10's J10-1. Routed and checked on the whole droid | ACTIVE; check_d148_driver_leads 58/58, check_chassis_harness 120/120, check_d106_harness 142/142; builder to confirm dropping the plug and measure the motor cables |
 | [D-149](#d-149) | 2026-12-23 | Thinner harness wire: AWG20 / 0.5 mm² for the fused battery-side branches, AWG22 for M2/M3 outputs, 5-wire mics, AWG18 dropped; the driver boards keep their fitted AWG16 (HN-007, W04, W05t, W13, W17, W27) | Builder found the harness too thick and stiff after mounting both driver boards | ACTIVE |
-| [D-150](#d-150) | 2026-12-25 | Rear keel: one socket for the whole puttied floor sensor piece; no bezel screw or pin (CH-008, CH-010, CH-020, CH-068, CH-069; J09B) | Builder joined sensor, shims and bezel with hard putty that cannot be trimmed and does not enter the 10.8 × 7.6 pocket; asked for a new keel | ACTIVE; print waits for the builder's three measurements |
+| [D-150](#d-150) | 2026-12-25 | Rear keel: one socket for the whole puttied floor sensor piece; no bezel screw or pin (CH-008, CH-010, CH-020, CH-068, CH-069; J09B) | Builder joined sensor, shims and bezel with hard putty that cannot be trimmed and does not enter the 10.8 × 7.6 pocket; asked for a new keel | ACTIVE; ready to print (builder confirmed the measurements 2026-12-25) |
 | [D-151](#d-151) | 2026-12-27 | Bearing cap CH-052 cut in two; the halves slide into the gap above the stub flange (axle assembly order corrected) | The cap's Ø12.4 hole cannot pass the Ø21 flange or the Ø16 bearings, so the documented order (bearings on, then the cap) could not be done; the bearings are already pressed on dry and won't come off | ACTIVE; builder to cut the caps; droid CAD still shows a whole cap |
 | [D-152](#d-152) | 2026-12-28 | Yaw drive hub redrawn: four M3 × 6 on the horn's real holes, 14 mm D-socket, pinion shaft 26.0–26.5 mm (BO-056, BO-047, BO-061); no Loctite 641 on the pinion | The old hub had the wrong screws on the wrong circle, held the shaft 3 mm deep in a round bore, and would break at servo stall (`E`) | ACTIVE; CAD and checks done; hub to print (head-fit-test F1), shaft to cut |
 | [D-153](#d-153) | 2026-12-28 | Stub set screw CH-055 used as bought, M3 × 3 (amends D-030), started in the bare stub and finished on the shaft: its top sits 0.5 mm proud on the flat | The builder has no time or tools to face it to 2.5; the D-030 reason (1.07 mm to the old face-screw heads) no longer holds in the current layout | ACTIVE; droid CAD still draws 2.5 |
 | [D-154](#d-154) | 2026-12-30 | Nose sensors wired without a board: touch chip straight on its wires, one 100 nF behind the distance sensor, distance sensor wired on its back; W34 cut 210 mm (CH-018, CH-019, CH-064, W34) | PCB-15 was never ordered and the budget plan drops it; the socket's pin tails come out at the sensor's back, so nothing is soldered inside the socket | ACTIVE; nothing built yet |
+| [D-155](#d-155) | 2026-12-30 | Battery: the two 25R cells in hand, unwelded, in a bought two-cell holder on the chassis top (CH-117); no welded pack, balance fuse cards or cell breaker (CH-022, CH-023, CH-024, CH-026, CH-102, CH-103) | Builder cannot get cells welded and does not want to pay for a ready-made pack; nobody had settled how the cells would be joined | ACTIVE; holder and 5 A fuses ordered 2026-12-30 |
+| [D-156](#d-156) | 2026-12-31 | Battery build, test and fit plan (18-step guide); one block on the chassis, and a printed tray in the tub for the finished robot, using the holder's own contacts (new CH-118); no charging bag; long balance lead dropped (CH-102, W02B) | The cells need a place once the body is on, and phase 8 had no battery steps | ACTIVE (builder asked for plan, design and CAD); tray on HOLD until the holder's contacts are measured |
+| [D-157](#d-157) | 2026-12-31 | **No custom circuit boards.** PCB-08, 09, 10, 11, 12 and 15 are cancelled; hand-wired replacements in [04-hand-wired](04-hand-wired/README.md) (CH-044, 047, 064, 083 to 086, 099; HN-003, 004, 009, 012; HD-031; BO-065; new CH-119, CH-120, BO-075, HD-039, HN-013) | Builder: "cancelling all custom pcb plans". The four left cost ₹8,200 to 8,800 and about 500 hand-soldered joints; everything they do can be done with a dot board, jumper wires and ready-wired plugs | ACTIVE; design and CAD done, nothing built. Supersedes the board work of D-038 to D-147 (list in the entry) |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -791,7 +794,7 @@ The canonical [BOM](BOM.csv) and [chassis snapshot](01-chassis/v1/BOM.md) contai
 
 **Release audit:** nose/rear joint architecture is defined under D-011/D-013/D-014/D-016, while physical proof is open. Remaining detail gaps include J05/J06/J16, J11A/B, J12/J13 and J15A/B; purchased interfaces/stub drawing and print/process release are also pending. The saved full-layout baseline predates current source/checker changes. Stage gates are summarized in the chassis BOM; #4804 is superseded, not a current variant blocker.
 
-**Custom PCB work:** a separate [04-custom-pcb folder](04-pcbs/README.md) (renamed `04-pcbs/` in D-038) now records the unreleased board work packages. No schematic, Gerbers or fabricated-board result is implied. Pre-existing edits to the chassis checker and engineering checklist were preserved. A malformed comma-delimited CH-012 release-check field was repaired while updating the BOM; installed quantities are unchanged.
+**Custom PCB work:** a separate [04-custom-pcb folder](../../archive/custom-pcbs/04-pcbs/README.md) (renamed `04-pcbs/` in D-038) now records the unreleased board work packages. No schematic, Gerbers or fabricated-board result is implied. Pre-existing edits to the chassis checker and engineering checklist were preserved. A malformed comma-delimited CH-012 release-check field was repaired while updating the BOM; installed quantities are unchanged.
 
 **Verification:** thirteen review reports produced; supplier observations and documentation audited. No hardware purchase, receipt, CAD regeneration or physical PASS was performed in this review. Final CAD checks require the compatible pinned runtime and the release revision.
 
@@ -914,7 +917,7 @@ The full `check_layout.py` was not rerun. `chassis-v1.step` was rebuilt from the
 - The package is 13.5 mm deep along the optical axis, and 18.9 mm tall because the connector sits on one edge.
 - The ears span 44.5 mm, but the pod is 35 mm wide.
 
-**Builder decisions (2026-09-30):** trim both ears to the 29.5 mm body and clamp the body between seat and lid. Solder the J10-8 wires to the S3B-PH pins, with no plug.
+**Builder decisions (2026-09-30):** (the ear trim is dropped by [D-154](#d-154): the ears fit) trim both ears to the 29.5 mm body and clamp the body between seat and lid. Solder the J10-8 wires to the S3B-PH pins, with no plug.
 
 **Changed in CAD (`body_chassis_model.py`):**
 - **Sensor:** the STEP (ears trimmed in the model) sits lenses +X, connector up, face at X 128, on the Z 35 seat. The optical axis moves from Z 40.3 to Z 41.5 (lens 6.5 above the body bottom), and the window follows.
@@ -1348,7 +1351,7 @@ This replaces "screwed to the body frame" in BO-005 and RP-06 [peripheral select
 
 **2026-10-03 · Power boards (PCB-01, PCB-03, PCB-10; CH-017, CH-023, CH-041–CH-043; CH-083–CH-086 new) · PARTLY SUPERSEDED by [D-093](#d-093): only the DRV8833 facts, the `VM` TVS/bulk and the TIFPS0629 acceptance stand**
 
-**Why:** the whole-system power review found that the RP-02 power-board spec still assumes the custom PCB-01, Pololu DRV8874 carriers and the Pololu #4804 motor. The build uses the bought TIFPS0629 (D-019), Adafruit #3297 DRV8833 boards (D-019) and the MOT3001-6V230RPM (D-003). RP-02 is read-only, so the build deltas now live in [04-pcbs/power-boards.md](04-pcbs/power-boards.md).
+**Why:** the whole-system power review found that the RP-02 power-board spec still assumes the custom PCB-01, Pololu DRV8874 carriers and the Pololu #4804 motor. The build uses the bought TIFPS0629 (D-019), Adafruit #3297 DRV8833 boards (D-019) and the MOT3001-6V230RPM (D-003). RP-02 is read-only, so the build deltas now live in [04-pcbs/power-boards.md](../../archive/custom-pcbs/04-pcbs/power-boards.md).
 
 **Decisions:**
 
@@ -1369,7 +1372,7 @@ This replaces "screwed to the body frame" in BO-005 and RP-06 [peripheral select
   - short-circuit trip ≤ 1 ms, ≤ 30 mΩ series resistance, ≤ 16 µA quiescent, ≤ 4.5 mm height.
 
   The AC72ABD and 103AT-2 stay separate from the module.
-- **Folder:** `04-custom-pcb/` is replaced by [04-pcbs/](04-pcbs/README.md), with a register of every board.
+- **Folder:** `04-custom-pcb/` is replaced by [04-pcbs/](../../archive/custom-pcbs/04-pcbs/README.md), with a register of every board.
 - **New BOM rows:** PCB-08 (CH-083), PCB-09 (CH-084), PCB-11 (CH-085) and **PCB-12**, a new ID for the C2 head carrier (RP-02 `CCD-HDL-02`, CH-086).
 
 **Recomputed (`E`):**
@@ -1397,7 +1400,7 @@ This replaces "screwed to the body frame" in BO-005 and RP-06 [peripheral select
 - SMBJ8.5A leakage is at most 20 µA at 8.5 V (Littelfuse).
 - The drive-feed monitors are one INA2181A2 (dual, separate `REF` pins) with a REF3312 1.25 V reference, fed from a local 3.3 V LDO so the output cannot exceed 3.3 V.
 - The `J10-5`/`J10-6` labels in `body_v1_model.py` and `body_chassis_model.py` carry the mapping (strings only, no geometry).
-- The temporary `power-review-todo.md` is deleted. Its remaining bench items are tracked in [power-boards.md §5](04-pcbs/power-boards.md#5-open) and CH-023.
+- The temporary `power-review-todo.md` is deleted. Its remaining bench items are tracked in [power-boards.md §5](../../archive/custom-pcbs/04-pcbs/power-boards.md#5-open) and CH-023.
 
 ## D-039
 
@@ -1455,7 +1458,7 @@ The document also holds the full wire list with estimated lengths, every pinout,
 
 **2026-10-04 · Charge path: inlet board PCB-13 and the PCB-02 charger block (CH-041, HN-003; BO-015–BO-017 registered) · SUPERSEDED by [D-093](#d-093)**
 
-**Decision:** the charge path is specified in [04-pcbs/charge-path.md](04-pcbs/charge-path.md). It replaces RP-02 board-specs §4.1 "Charge inlet" and "Input switch" and corrects §4.5.1. Builder request (2026-10-04): design the inlet properly and close the recharging circuit.
+**Decision:** the charge path is specified in [04-pcbs/charge-path.md](../../archive/custom-pcbs/04-pcbs/charge-path.md). It replaces RP-02 board-specs §4.1 "Charge inlet" and "Input switch" and corrects §4.5.1. Builder request (2026-10-04): design the inlet properly and close the recharging circuit.
 
 **Why the inlet moved:**
 - The vertical receptacle on PCB-02's back face had its mouth 3.3 mm behind the sloped panel's inner face, not the 1.05 mm its CAD comment said. A plug had to push its overmold 5.7 mm into a 13.2 × 7.2 mm cut-out, with 0.35–0.43 mm a side against an untoleranced panel-to-board stack.
@@ -1543,7 +1546,7 @@ What this loses against the XA1E:
 - the second, independent contact;
 - the universally recognised E-stop meaning, although the button is still red.
 
-**Circuit** ([power-boards.md §6](04-pcbs/power-boards.md#6-pcb-02-power-button-input-d-041)):
+**Circuit** ([power-boards.md §6](../../archive/custom-pcbs/04-pcbs/power-boards.md#6-pcb-02-power-button-input-d-041)):
 - `J2-9` is a side-entry GH2 on PCB-02's +Y edge at Z 88.6, above `J2-8`. Pin 1 is `PB_SW`, pin 2 is GND.
 - `R_WET`: 10 kΩ from the latch `VIN` to `PB_SW`. A press passes 0.84 mA instead of 19 µA, and a released button draws nothing (`D`, LTC2954; `PB` accepts up to 26.4 V).
 - `INT` resets `SYSTEM_ARM`.
@@ -1586,11 +1589,11 @@ What this loses against the XA1E:
 - HN-001 and HN-004: `W40` GH2, `W22` deleted, `W38` not fitted.
 
 **Docs changed:**
-- [power-boards.md §6](04-pcbs/power-boards.md#6-pcb-02-power-button-input-d-041) and the [04-pcbs board register](04-pcbs/README.md) (PCB-02, PCB-03).
+- [power-boards.md §6](../../archive/custom-pcbs/04-pcbs/power-boards.md#6-pcb-02-power-button-input-d-041) and the [04-pcbs board register](../../archive/custom-pcbs/04-pcbs/README.md) (PCB-02, PCB-03).
 - [05-harness](05-harness/README.md): wire list, buy list, pinouts and the panel-removal step.
 - The [02-body BOM](02-body/v1/BOM.md) and [CAD README](02-body/v1/cad/README.md#power-button-d-041).
 - The [chassis BOM](01-chassis/v1/BOM.md) (CH-046) and the [chassis CAD README](01-chassis/v1/cad/README.md).
-- The [charge-path](04-pcbs/charge-path.md) service note.
+- The [charge-path](../../archive/custom-pcbs/04-pcbs/charge-path.md) service note.
 - `01-system/power-energy-ledger.md` (`PB-MOTOR`) and `01-system/workbench.md`: the robot has no E-stop, but the bench motion rigs keep theirs.
 - Not edited: `02-prototypes/` (read-only, D-001) and the `01-system` option and sourcing studies (dated analyses).
 
@@ -1689,7 +1692,7 @@ This entry changed:
 **Docs changed:**
 - [CAD README](02-body/v1/cad/README.md#compute-tray-and-pi-5-retention-d-042): the compute-tray and cooling-path sections, the assembly order and the mass refresh.
 - [05-harness](05-harness/README.md): `W41` and the `J9-4` pinout.
-- [04-pcbs](04-pcbs/README.md): the PCB-09 register row.
+- [04-pcbs](../../archive/custom-pcbs/04-pcbs/README.md): the PCB-09 register row.
 - [02-body BOM](02-body/v1/BOM.md): the fan-choice note, BO-042 and the cooling open item.
 
 **Open:**
@@ -1982,7 +1985,7 @@ The yaw-carried mass tree does not include the hub, rotor, inner ring or PCB-14.
 - **Rail:** a second `LTC3119` on PCB-03 boosting to 12 V for yaw only (about 2 A from a low pack, `E`); set the servo's protection current below it. Nothing new crosses the FFC cassette.
 - **CAD:** the case is about twice the XC330's volume. The frame pad, the BO-056 drive hub (made for the XC330 horn's 12 mm PCD) and the BO-061 case screws are re-designed after the fit check. Neighbours: the D-043 fan web (1.1 mm), the PCB-09 strip, the +Y mic ports (BO-005 noise check) and the Pi cooler.
 - **Yaw-bay correction and trial route (2026-10-07):** the first fit screen omitted PCB-09's over-header strip. At the existing pinion centre the 0° case overlaps that strip by 156.892 mm³, its GPIO socket by 342.194 mm³ and the Pi STEP by 310.502 mm³ with the original compute layout. The [corrected check](02-body/v1/cad/feetech-yaw-fit.md) found no usable case clocking with that layout. An exact-solid follow-up found a provisional packaging route at the **same R37 pinion centre and height**: delete the XC330 pad, move Pi/cooler/PCB-09 −Y 6 mm, reshape PCB-09's outer bay +X 6 mm, and join a new U-cradle to the frame. The HS STEP has zero solid overlap with the trial frame, tray, Pi, cooler, PCB-09, housing, cassette and shell. The candidate cradle/frame is one valid solid. This is not a released mounting or drive design; prove the retainer, shaft datum/BO-056 coupling, altered Pi/PCB-09 hardware, harness, assembly and yaw sweep before switching the live body source. The HS STEP's main-case topology is invalid, so confirm on received hardware.
-- **Yaw-rail alternative:** 11.1 V nominal gives more braking-clamp headroom than 12 V but reduces the current provisional torque margin to about 2.53× nominal, about 2.28× at the assumed low terminal corner. [PCB-03 power delta](04-pcbs/power-boards.md) records the calculation; retain 12 V as the selected paper target until the B1/B2 curve and braking measurements choose the setpoint.
+- **Yaw-rail alternative:** 11.1 V nominal gives more braking-clamp headroom than 12 V but reduces the current provisional torque margin to about 2.53× nominal, about 2.28× at the assumed low terminal corner. [PCB-03 power delta](../../archive/custom-pcbs/04-pcbs/power-boards.md) records the calculation; retain 12 V as the selected paper target until the B1/B2 curve and braking measurements choose the setpoint.
 - **Mass:** +45 g in the body near the yaw plate. Re-run `BODY_YAW_STAGE` and a_tip after the CAD re-fit.
 - **Firmware:** the yaw servo moves to the Feetech driver with HD-001.
 
@@ -2486,12 +2489,12 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 
 **2026-10-13 · PCBs / register numbering: nose Hall carrier becomes PCB-15 (CH-064; final v1 CAD) · ACTIVE; numbering only, no design change**
 
-**Why.** The nose Hall carrier came out of the chassis nose work ([D-013](#d-013)) before the [04-pcbs board register](04-pcbs/README.md#board-register) existed, and the register took it in under its BOM ID. It was the only custom board without a `PCB-xx` number, which made it read as something other than a custom PCB in the board list and in the whole-robot CAD's `Custom PCBs` group.
+**Why.** The nose Hall carrier came out of the chassis nose work ([D-013](#d-013)) before the [04-pcbs board register](../../archive/custom-pcbs/04-pcbs/README.md#board-register) existed, and the register took it in under its BOM ID. It was the only custom board without a `PCB-xx` number, which made it read as something other than a custom PCB in the board list and in the whole-robot CAD's `Custom PCBs` group.
 
 **Decision.** The 6.0 × 4.6 × 0.8 mm DRV5055A3 nose Hall carrier is **PCB-15**. PCB-15 is the board ID and CH-064 stays its BOM line, the same pairing as PCB-12/CH-086 and PCB-14/BO-062. The board, its design and its open work are unchanged.
 
 **Changed.**
-- [04-pcbs/README.md](04-pcbs/README.md): the register row is PCB-15.
+- [04-pcbs/README.md](../../archive/custom-pcbs/04-pcbs/README.md): the register row is PCB-15.
 - [BOM.csv](BOM.csv): CH-064 is named "Nose Hall board PCB-15"; its spec path is corrected to `01-chassis/v1/research/nose-hall-board.md` (the note moved to `research/` earlier and the BOM path was stale).
 - [01-chassis/v1/BOM.md](01-chassis/v1/BOM.md) and [nose-hall-board.md](01-chassis/v1/research/nose-hall-board.md): PCB-15 added next to CH-064.
 - `final/v1/cad/makad-v1.step.py`: the `Custom PCBs` subgroup is `PCB-15 nose Hall carrier`. The CAD part labels (`BALL_NOSE_HALL_CARRIER_PCB`, `BALL_NOSE_HALL_DRV5055A3_SOT23`) are unchanged, so no chassis or body check is affected.
@@ -2502,9 +2505,9 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 
 ## D-058
 
-**2026-10-14 · PCBs / design toolchain: KiCad 10, Freerouting, JLCPCB (all custom boards; [04-pcbs workflow](04-pcbs/workflow.md)) · PARTLY SUPERSEDED by [D-060](#d-060): KiCad version and autorouting. `kicad-cli` checks and outputs and JLCPCB stay ACTIVE**
+**2026-10-14 · PCBs / design toolchain: KiCad 10, Freerouting, JLCPCB (all custom boards; [04-pcbs workflow](../../archive/custom-pcbs/04-pcbs/workflow.md)) · PARTLY SUPERSEDED by [D-060](#d-060): KiCad version and autorouting. `kicad-cli` checks and outputs and JLCPCB stay ACTIVE**
 
-**Why.** The [PCB workflow](04-pcbs/workflow.md) takes each custom board through design, procurement and integration into the final CAD, and stage 1 needed a design tool. Three options were checked:
+**Why.** The [PCB workflow](../../archive/custom-pcbs/04-pcbs/workflow.md) takes each custom board through design, procurement and integration into the final CAD, and stage 1 needed a design tool. Three options were checked:
 
 - **Fusion Electronics** cannot be driven by the agent. The Fusion MCP's electronics tool only reads designs, and the Fusion Python API's `adsk.electron` module is a read-only preview: nothing in it places a part, draws a net or routes a track. Its designs also live in Autodesk's cloud, not in the repo.
 - **text-to-cad (cadgen)** models solids only. Its KiCad support ([PR #518](https://github.com/earthtojake/text-to-cad/pull/518), `cadgen.pcb`) was open and unreleased on 2026-10-14; the latest release was 0.7.21.
@@ -2525,8 +2528,8 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 - The default Gerber export writes every layer, including user layers; fab exports must name JLCPCB's layer set.
 
 **Changed.**
-- [04-pcbs/README.md](04-pcbs/README.md): a Tools section.
-- [04-pcbs/workflow.md](04-pcbs/workflow.md): the tools replace "choose the EDA tool and fab house by decision", and `design/` is the KiCad project.
+- [04-pcbs/README.md](../../archive/custom-pcbs/04-pcbs/README.md): a Tools section.
+- [04-pcbs/workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md): the tools replace "choose the EDA tool and fab house by decision", and `design/` is the KiCad project.
 
 **Not changed.** No board is drawn. Each board folder still holds only its README.
 
@@ -2552,7 +2555,7 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 - **Support:** the board's ends, local Y 0–0.8 and 5.2–6.0, still rest on the slot's back wall. The front slot wall still holds the board on either side of the notch.
 - **Unchanged:** board outline, U1 position, notch and trip-point model.
 
-**Where the cut lives.** The builder ruled on 2026-10-14 that droid CAD changes are made only in `final/v1/cad`. `DROID_CUTS` in [makad-v1.step.py](final/v1/cad/makad-v1.step.py) cuts the box from the seat when the droid is built. `body_chassis_model.py` and `body_v1_model.py` are unchanged, so the chassis checks (`check_layout.py`, `check_nose_joints.py`) do not see the pocket. Its own check is [check_pcb15_relief.py](final/v1/cad/check_pcb15_relief.py).
+**Where the cut lives.** The builder ruled on 2026-10-14 that droid CAD changes are made only in `final/v1/cad`. `DROID_CUTS` in [makad-v1.step.py](final/v1/cad/makad-v1.step.py) cuts the box from the seat when the droid is built. `body_chassis_model.py` and `body_v1_model.py` are unchanged, so the chassis checks (`check_layout.py`, `check_nose_joints.py`) do not see the pocket. Its own check is [check_pcb15_relief.py](../../archive/custom-pcbs/final-cad/check_pcb15_relief.py).
 
 **Evidence (2026-10-14).** `check_pcb15_relief.py` run on the chassis tree, PASS:
 - 13.304 mm³ removed. That equals the box less the slot strip and lead groove it overlaps, so the pocket opens into no other cavity.
@@ -2563,10 +2566,10 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 
 **Changed.**
 - [makad-v1.step.py](final/v1/cad/makad-v1.step.py): `DROID_CUTS` and `_apply_droid_cuts()`.
-- [check_pcb15_relief.py](final/v1/cad/check_pcb15_relief.py): new.
+- [check_pcb15_relief.py](../../archive/custom-pcbs/final-cad/check_pcb15_relief.py): new.
 - [nose-hall-board.md](01-chassis/v1/research/nose-hall-board.md): C1, R1 and C2 placement.
-- [pcb-15-nose-hall/README.md](04-pcbs/pcb-15-nose-hall/README.md): envelope, gap 1 closed.
-- [04-pcbs/README.md](04-pcbs/README.md) and [workflow.md](04-pcbs/workflow.md): the rule that droid CAD changes go in `final/v1/cad`.
+- [pcb-15-nose-hall/README.md](../../archive/custom-pcbs/04-pcbs/pcb-15-nose-hall/README.md): envelope, gap 1 closed.
+- [04-pcbs/README.md](../../archive/custom-pcbs/04-pcbs/README.md) and [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md): the rule that droid CAD changes go in `final/v1/cad`.
 - [final/v1/README.md](final/v1/README.md): the folder now holds droid-level changes.
 
 **Not checked.** Printability of the 0.9 mm open-top pocket. It has the same form as the existing 1.0 mm board slot.
@@ -2575,7 +2578,7 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 
 ## D-060
 
-**2026-10-14 · PCBs / layout method: KiCad 10.99 nightly, no autorouter (all custom boards; [04-pcbs workflow](04-pcbs/workflow.md)) · ACTIVE; nightly and KiPy installed 2026-10-25; no board laid out**
+**2026-10-14 · PCBs / layout method: KiCad 10.99 nightly, no autorouter (all custom boards; [04-pcbs workflow](../../archive/custom-pcbs/04-pcbs/workflow.md)) · ACTIVE; nightly and KiPy installed 2026-10-25; no board laid out**
 
 **Why.** The builder supplied layout tips from someone else's experience of LLM-driven KiCad layout and ruled that they take priority over D-058 (2026-10-14).
 
@@ -2592,8 +2595,8 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 **Unchanged from D-058.** `kicad-cli` ERC, DRC with `--schematic-parity`, fab and STEP outputs; JLCPCB as the default fab and assembler; each board's project in its folder's `design/`; the stage-3 STEP integration notes.
 
 **Changed.**
-- [04-pcbs/README.md](04-pcbs/README.md): Tools table and the *Layout rules* section.
-- [04-pcbs/workflow.md](04-pcbs/workflow.md): tools line and stage 1 layout step.
+- [04-pcbs/README.md](../../archive/custom-pcbs/04-pcbs/README.md): Tools table and the *Layout rules* section.
+- [04-pcbs/workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md): tools line and stage 1 layout step.
 
 **Installed (2026-10-25).** KiCad 10.99.0 nightly (build 20261024, `de08734017`) in `/Applications/KiCad-nightly`, beside 10.0.6 in `/Applications/KiCad`. Its `kicad-cli` ran ERC on a scratch copy of the PCB-15 schematic: 0 violations. The bundle has no Python framework, so the SWIG `pcbnew` module D-058's flow used is gone and boards are scripted only through KiPy against the running GUI. KiPy (`kicad-python` 0.8.0, Python 3.13) is in `~/.local/share/kipy/venv`, the API server is on in the 10.99 preferences, and KiPy connects (`GetVersion` returns 10.99.0-5923-gde08734017).
 
@@ -2603,30 +2606,30 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 
 ## D-061
 
-**2026-10-25 · PCBs / fab-neutral design rules (all custom boards; [04-pcbs workflow](04-pcbs/workflow.md)) · SUPERSEDED by D-062**
+**2026-10-25 · PCBs / fab-neutral design rules (all custom boards; [04-pcbs workflow](../../archive/custom-pcbs/04-pcbs/workflow.md)) · SUPERSEDED by D-062**
 
 **Why.** D-058 set JLCPCB as the fab and said layouts follow its limits. Importing from China adds courier duty: about 31% under heading 9804 since IGST fell to 18% in September 2025. A 30% anti-dumping duty on Chinese PCBs, in force since March 2024, may also apply. Brokerage is ₹500–3,000 on top. Indian fabs avoid all of that, and the builder ruled that every board should be makeable by either kind of fab.
 
 **Decision.**
-- Each board's layout meets the **strictest standard limit** of JLCPCB, Lion Circuits (Bengaluru) and PCB Power (Gujarat), 2-layer, 1 oz copper. The values and their sources are in the [04-pcbs README](04-pcbs/README.md#fab-neutral-design-rules).
+- Each board's layout meets the **strictest standard limit** of JLCPCB, Lion Circuits (Bengaluru) and PCB Power (Gujarat), 2-layer, 1 oz copper. The values and their sources are in the [04-pcbs README](../../archive/custom-pcbs/04-pcbs/README.md#fab-neutral-design-rules).
 - Each board carries them as a KiCad custom rules file, `design/<board>.kicad_dru`. KiCad applies it on top of the board's own settings, and the open PCB editor does not overwrite it.
 - The fab is chosen **by quote at procure**: JLCPCB with duty, Lion Circuits and PCB Power, for the same revision. JLCPCB stays the default. A board goes elsewhere by decision, as D-058 says.
 - Each board's order states the thickness tolerance its mounting needs. PCB Power's standard ±0.20 mm on 0.8 mm would not fit PCB-15's 1.0 mm slot.
 
 **Not decided.** Assembly. Lion Circuits' PCBA minimum board size is 50 × 100 mm, and JLCPCB's is 10 × 10 mm, so small boards need panels either way. Whether a fab will assemble 0402 parts in prototype quantities is settled by quote.
 
-**PCB-15 change.** Vias grow from 0.5/0.3 to 0.62/0.3 mm. The HALL_RAW via moves to (102.93, 103.95), wire pads P1–P3 move 0.05 mm down to keep 0.3 mm from the top edge, and R1 moves 0.19 mm right. DRC against the custom rules: 0 errors, 0 unconnected, schematic parity clean ([PCB-15 README](04-pcbs/pcb-15-nose-hall/README.md#layout)).
+**PCB-15 change.** Vias grow from 0.5/0.3 to 0.62/0.3 mm. The HALL_RAW via moves to (102.93, 103.95), wire pads P1–P3 move 0.05 mm down to keep 0.3 mm from the top edge, and R1 moves 0.19 mm right. DRC against the custom rules: 0 errors, 0 unconnected, schematic parity clean ([PCB-15 README](../../archive/custom-pcbs/04-pcbs/pcb-15-nose-hall/README.md#layout)).
 
 **Unverified.** Lion Circuits' minimum drill: its capabilities page gave 0.25–6.3 mm on 2026-10-25, while an earlier search snippet of the same page said 0.35 mm. The rule uses 0.3 mm (the spec's via). Confirm at quote. The limits were read from the fabs' web pages and none has been confirmed with a fab.
 
 **Changed.**
-- [04-pcbs/README.md](04-pcbs/README.md): new *Fab-neutral design rules* section; Tools row for JLCPCB.
-- [04-pcbs/workflow.md](04-pcbs/workflow.md): stage 1 checks and stage 2 sourcing.
-- [pcb-15-nose-hall](04-pcbs/pcb-15-nose-hall/README.md): `design/pcb-15-nose-hall.kicad_dru` and the re-routed layout.
+- [04-pcbs/README.md](../../archive/custom-pcbs/04-pcbs/README.md): new *Fab-neutral design rules* section; Tools row for JLCPCB.
+- [04-pcbs/workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md): stage 1 checks and stage 2 sourcing.
+- [pcb-15-nose-hall](../../archive/custom-pcbs/04-pcbs/pcb-15-nose-hall/README.md): `design/pcb-15-nose-hall.kicad_dru` and the re-routed layout.
 
 ## D-062
 
-**2026-10-25 · PCBs / fab shortlist and design rules: JLCPCB, PCBWay, Lion Circuits MII (all custom boards; [04-pcbs workflow](04-pcbs/workflow.md)) · ACTIVE; PCB-15 re-laid to it, DRC clean**
+**2026-10-25 · PCBs / fab shortlist and design rules: JLCPCB, PCBWay, Lion Circuits MII (all custom boards; [04-pcbs workflow](../../archive/custom-pcbs/04-pcbs/workflow.md)) · ACTIVE; PCB-15 re-laid to it, DRC clean**
 
 **Amended 2026-12-19 by [D-145](#d-145):** Lion Circuits only; JLCPCB and PCBWay are dropped. The design rules below are unchanged.
 
@@ -2634,7 +2637,7 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 
 **Decision.**
 - **Fabs:** JLCPCB (China, the default), PCBWay (China) and Lion Circuits (Bengaluru). No other fab is used. PCB Power is dropped.
-- **Rules:** each layout meets the strictest standard 2-layer, 1 oz limit of JLCPCB, PCBWay and **Lion Circuits MII**, as the [04-pcbs README table](04-pcbs/README.md#fab-neutral-design-rules) lists them. Lion MII sets every via rule: hole ≥ 0.35 mm, annular ring ≥ 0.16 (pad ≥ 0.67), and via copper and hole ≥ 0.31 mm from other-net copper. Lion's "12 mil, via to trace" is read as via copper to trace, the stricter of the two readings, and the hole is kept 0.31 mm away as well. Hole to hole is also ≥ 0.31 mm.
+- **Rules:** each layout meets the strictest standard 2-layer, 1 oz limit of JLCPCB, PCBWay and **Lion Circuits MII**, as the [04-pcbs README table](../../archive/custom-pcbs/04-pcbs/README.md#fab-neutral-design-rules) lists them. Lion MII sets every via rule: hole ≥ 0.35 mm, annular ring ≥ 0.16 (pad ≥ 0.67), and via copper and hole ≥ 0.31 mm from other-net copper. Lion's "12 mil, via to trace" is read as via copper to trace, the stricter of the two readings, and the hole is kept 0.31 mm away as well. Hole to hole is also ≥ 0.31 mm.
 - **Lion Rush is not a target.** Its 0.4 mm minimum drill and 8 mil tracks would grow every board. A board that needs Rush is checked against it first.
 - Each board still carries the rules as `design/<board>.kicad_dru`. The fab is still chosen by quote at procure, from these three only, and a fab other than JLCPCB still needs a decision. D-061's *Not decided* (assembly) stands.
 
@@ -2643,16 +2646,16 @@ The ports sit inside the ear web's R20.3 and the inner mount's R28 seat.
 **Unverified.** The limits come from the three fabs' web pages, read 2026-10-25, and none has been confirmed with a fab. PCBWay's page gives no solder-mask web and states thickness tolerance only for boards 1.0 mm and thicker. PCB-15 is 0.8 mm in a 1.0 mm slot, so confirm the tolerance at quote.
 
 **Changed.**
-- [04-pcbs/README.md](04-pcbs/README.md): Tools row and *Fab-neutral design rules* table.
-- [04-pcbs/workflow.md](04-pcbs/workflow.md): tools line and stage 2 quoting.
-- [pcb-15-nose-hall](04-pcbs/pcb-15-nose-hall/README.md): `design/pcb-15-nose-hall.kicad_dru`, the re-laid board, Layout section and log.
+- [04-pcbs/README.md](../../archive/custom-pcbs/04-pcbs/README.md): Tools row and *Fab-neutral design rules* table.
+- [04-pcbs/workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md): tools line and stage 2 quoting.
+- [pcb-15-nose-hall](../../archive/custom-pcbs/04-pcbs/pcb-15-nose-hall/README.md): `design/pcb-15-nose-hall.kicad_dru`, the re-laid board, Layout section and log.
 
 
 ## D-063
 
 **2026-10-25 · Chassis / nose: PCB-15 and its slot move 0.4 mm back, so U1 clears the magnet at the cap stop (CH-064, CH-065; final v1 CAD) · ACTIVE; fit and relief checks pass; trip point to re-measure on the bench**
 
-**Why.** PCB-15's stage-1 fit check ([check_pcb15_fit.py](final/v1/cad/check_pcb15_fit.py)) placed the KiCad board STEP in the nose seat. At the cap's 3 mm stop, the magnet face reaches the pod face, X 128.5. D-013 kept 0.1 mm of air there, but only for a 1.0 mm sensor block on a board that never moves in its slot. The real stack-up:
+**Why.** PCB-15's stage-1 fit check ([check_pcb15_fit.py](../../archive/custom-pcbs/final-cad/check_pcb15_fit.py)) placed the KiCad board STEP in the nose seat. At the cap's 3 mm stop, the magnet face reaches the pod face, X 128.5. D-013 kept 0.1 mm of air there, but only for a 1.0 mm sensor block on a board that never moves in its slot. The real stack-up:
 
 | Case | U1 top, world X | Air at the stop |
 |---|---|---|
@@ -2686,9 +2689,9 @@ So a full press could drive the magnet into U1.
 
 **Changed.**
 - [makad-v1.step.py](final/v1/cad/makad-v1.step.py): `DROID_CUTS`, new `DROID_ADDS` and `DROID_MOVES`, and `_apply_droid_cuts()`.
-- [check_pcb15_relief.py](final/v1/cad/check_pcb15_relief.py) and [check_pcb15_fit.py](final/v1/cad/check_pcb15_fit.py).
+- [check_pcb15_relief.py](../../archive/custom-pcbs/final-cad/check_pcb15_relief.py) and [check_pcb15_fit.py](../../archive/custom-pcbs/final-cad/check_pcb15_fit.py).
 - [nose-hall-board.md](01-chassis/v1/research/nose-hall-board.md): board position, retention and trip point.
-- [pcb-15-nose-hall/README.md](04-pcbs/pcb-15-nose-hall/README.md): envelope and fit.
+- [pcb-15-nose-hall/README.md](../../archive/custom-pcbs/04-pcbs/pcb-15-nose-hall/README.md): envelope and fit.
 - [final/v1/README.md](final/v1/README.md).
 
 **Next.** Bench item 19 measures the trip with the moved board. Stage 3 places the PCB-15 STEP at X 126.2–127.0.
@@ -2696,7 +2699,7 @@ So a full press could drive the magnet into U1.
 
 ## D-064
 
-**2026-10-25 · PCBs / workflow order: design all boards first, then procure together (all custom boards; [04-pcbs workflow](04-pcbs/workflow.md)) · ACTIVE; PCB-15 rev A designed, its procurement waits for the batch**
+**2026-10-25 · PCBs / workflow order: design all boards first, then procure together (all custom boards; [04-pcbs workflow](../../archive/custom-pcbs/04-pcbs/workflow.md)) · ACTIVE; PCB-15 rev A designed, its procurement waits for the batch**
 
 **Why.** The workflow took each board through design, procurement and integration before starting the next. PCB-15 finished design on 2026-10-25, and the builder asked to design the other boards before buying any.
 - **Cost.** Each import order from China pays shipping, about 31 % courier duty and brokerage ([D-061](#d-061)). PCB-15 is below every fab's assembly minimum and needs a panel anyway, so it can share a panel and an order with other boards.
@@ -2711,16 +2714,16 @@ So a full press could drive the magnet into U1.
 **Risk accepted.** No board is bench-checked until the batch is ordered, so a mistake common to several boards would surface late. Datasheet pinout checks, ERC and DRC with schematic parity, and the 3D fit check in each board's subsystem stay mandatory in stage 1.
 
 **Changed.**
-- [04-pcbs/workflow.md](04-pcbs/workflow.md): intro, stage 2 start and the PCB-15 row.
-- [04-pcbs/design-playbook.md](04-pcbs/design-playbook.md): new. The per-board design steps proven on PCB-15.
-- [04-pcbs/tools/kp.py](04-pcbs/tools/kp.py): new. The KiPy layout helpers, which restore models after a flip.
-- [pcb-15-nose-hall/README.md](04-pcbs/pcb-15-nose-hall/README.md): stage 2 status.
+- [04-pcbs/workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md): intro, stage 2 start and the PCB-15 row.
+- [04-pcbs/design-playbook.md](../../archive/custom-pcbs/04-pcbs/design-playbook.md): new. The per-board design steps proven on PCB-15.
+- [04-pcbs/tools/kp.py](../../archive/custom-pcbs/04-pcbs/tools/kp.py): new. The KiPy layout helpers, which restore models after a flip.
+- [pcb-15-nose-hall/README.md](../../archive/custom-pcbs/04-pcbs/pcb-15-nose-hall/README.md): stage 2 status.
 
 ## D-065
 
 **2026-10-26 · Head / crown: PCB-11 status LED socket, LED part and circuit (CH-085; final v1 CAD) · ACTIVE; socket check passes; India V6 stock to confirm at procure**
 
-**Why.** Freezing PCB-11's stage-1 inputs ([PCB-11 README](04-pcbs/pcb-11-status-led/README.md#inputs)) turned up five problems with the RP-06 selection (`HEAD-CAD-12`):
+**Why.** Freezing PCB-11's stage-1 inputs ([PCB-11 README](../../archive/custom-pcbs/04-pcbs/pcb-11-status-led/README.md#inputs)) turned up five problems with the RP-06 selection (`HEAD-CAD-12`):
 
 1. **Nothing holds the board or the light pipe.** The 5 × 5 × 0.8 mm board is a free block in the crown cavity, 0.49 mm from the crown's sloped wall. The Ø3.4 × 2.9 pipe sits at X −5.0…−2.1, entirely behind the 2 mm crown front wall (X −2…0) that carries its Ø3.6 bore, and touches nothing.
 2. **The camera bracket's front lip** (`removable_camera_edge_bracket_trial`, X −8.6) sits 0.6 mm behind the left half of the board's back (Y 12.7–15.0). The spec's three back-face wire joints don't fit there.
@@ -2760,7 +2763,7 @@ So a full press could drive the magnet into U1.
 - `layout_model.py` and the head checks are unchanged, so they still see the free block.
 
 **Evidence (2026-10-26).**
-- [check_pcb11_socket.py](final/v1/cad/check_pcb11_socket.py), all 8 checks PASS:
+- [check_pcb11_socket.py](../../archive/custom-pcbs/final-cad/check_pcb11_socket.py), all 8 checks PASS:
   - **Fused:** the bezel gains 189.85 mm³, the socket less what the bezel already had, and stays one solid. Nothing pokes out of the crown skin.
   - **Board:** no overlap with the bezel. The shoulder is under all 8 ring points, all four walls are present, and the edge-to-wall gap is 0.100 mm.
   - **Front parts:** a 0.99 mm (maximum) LED leaves 0.81 mm to the lip, and 0.55 mm 0402s fit anywhere in u, v 0.5–4.5.
@@ -2781,10 +2784,10 @@ So a full press could drive the magnet into U1.
 
 **Changed.**
 - [makad-v1.step.py](final/v1/cad/makad-v1.step.py): `PCB11_SOCKET`, `pcb11_socket_local()`, a `DROID_ADDS` entry, `_tool()`, and `_apply_droid_cuts(strict=)`.
-- [check_pcb11_socket.py](final/v1/cad/check_pcb11_socket.py): new. [check_pcb15_relief.py](final/v1/cad/check_pcb15_relief.py) and [check_pcb15_fit.py](final/v1/cad/check_pcb15_fit.py): `strict=False`.
-- [BOM.csv](BOM.csv) CH-085, [03-head/v1/BOM.md](03-head/v1/BOM.md) CH-085, the [04-pcbs register](04-pcbs/README.md#board-register), [workflow.md](04-pcbs/workflow.md), the [PCB-11 README](04-pcbs/pcb-11-status-led/README.md), [final/v1/README.md](final/v1/README.md) and the [sourcing matrix](../01-system/candidate-sourcing-matrix.md) status-light row.
+- [check_pcb11_socket.py](../../archive/custom-pcbs/final-cad/check_pcb11_socket.py): new. [check_pcb15_relief.py](../../archive/custom-pcbs/final-cad/check_pcb15_relief.py) and [check_pcb15_fit.py](../../archive/custom-pcbs/final-cad/check_pcb15_fit.py): `strict=False`.
+- [BOM.csv](BOM.csv) CH-085, [03-head/v1/BOM.md](03-head/v1/BOM.md) CH-085, the [04-pcbs register](../../archive/custom-pcbs/04-pcbs/README.md#board-register), [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md), the [PCB-11 README](../../archive/custom-pcbs/04-pcbs/pcb-11-status-led/README.md), [final/v1/README.md](final/v1/README.md) and the [sourcing matrix](../01-system/candidate-sourcing-matrix.md) status-light row.
 
-**Amended 2026-10-26, at layout (builder's choice).** C1 and R1 move to the back's right half, beside the wire pads. Inside the 4.0 × 4.0 mm ring, the centred LED's courtyard (3.04 × 2.50 mm) leaves strips only 0.75 mm tall above and below it, but an 0402's courtyard needs 0.92–0.94 mm. The evidence above checked part heights against the cavity, not footprint areas. Other options were narrowing the shoulder to 0.3 mm (a socket change) or waiving courtyard overlaps. The socket and its check are unchanged, and the front now carries only the LED. C1 reaches the LED's VDD and GND through one via each, a loop of a few millimetres, which is fine for a 2 kHz, 36 mA load. Placement, routing and DRC are in the [PCB-11 README](04-pcbs/pcb-11-status-led/README.md#layout).
+**Amended 2026-10-26, at layout (builder's choice).** C1 and R1 move to the back's right half, beside the wire pads. Inside the 4.0 × 4.0 mm ring, the centred LED's courtyard (3.04 × 2.50 mm) leaves strips only 0.75 mm tall above and below it, but an 0402's courtyard needs 0.92–0.94 mm. The evidence above checked part heights against the cavity, not footprint areas. Other options were narrowing the shoulder to 0.3 mm (a socket change) or waiving courtyard overlaps. The socket and its check are unchanged, and the front now carries only the LED. C1 reaches the LED's VDD and GND through one via each, a loop of a few millimetres, which is fine for a 2 kHz, 36 mA load. Placement, routing and DRC are in the [PCB-11 README](../../archive/custom-pcbs/04-pcbs/pcb-11-status-led/README.md#layout).
 
 **Next.** Lesson 5: checks and outputs. At procure, RFQ Hubtronics for the V6, or have the fab supply C52917434. Run the G03 brightness, colour and stray-light bench with the socket printed.
 
@@ -2792,7 +2795,7 @@ So a full press could drive the magnet into U1.
 
 **2026-10-26 · Body / audio: PCB-06 L/R strap, mic source and sound-hole ring (BO-005, BO-012) · SUPERSEDED by [D-093](#d-093)**
 
-**Why.** Freezing PCB-06's stage-1 inputs ([PCB-06 README](04-pcbs/pcb-06-pdm-mic/README.md#inputs)) left two choices open:
+**Why.** Freezing PCB-06's stage-1 inputs ([PCB-06 README](../../archive/custom-pcbs/04-pcbs/pcb-06-pdm-mic/README.md#inputs)) left two choices open:
 
 1. **The LR strap.** The four boards are one design. Two mics on each ADAU7002 lane share a PDM data line, and each mic's LR pin picks the clock edge it drives on. FRONT_L and REAR_L strap LR to GND; FRONT_R and REAR_R strap it to 3V3 ([audiosystem.md §2.2](02-body/v1/research/audiosystem.md#22-how-the-four-mics-share-two-converters)). If both mics on a lane carry the same strap, they drive the line on the same edge.
 2. **The mic's source.** BO-012 names element14 India 4125831. On 2026-10-26 its 19,310 parts are listed as **UK stock** (delivery 4–6 business days), and no stock held in India was found (Evelta, Hubtronics). JLCPCB, meanwhile, now stocks the part itself (C5563886, 4,561 in stock), where the BOM had recorded 0.
@@ -2824,7 +2827,7 @@ So a full press could drive the magnet into U1.
 
 **2026-10-27 · Body / audio: PCB-05 inputs, mounting and CR-01 (BO-002, BO-006, BO-064 new; final v1 CAD) · PARTLY SUPERSEDED by [D-093](#d-093): PCB-05 is replaced by bought breakouts; CR-01 (GPIO22 SDI1, GPIO23 `AMP_SD`) stands**
 
-**Why.** Freezing PCB-05's stage-1 inputs ([PCB-05 README](04-pcbs/pcb-05-audio-front-end/README.md#inputs)) left the open items of [audiosystem.md §6](02-body/v1/research/audiosystem.md#6-open-items-for-the-pcbs), two new ones from the datasheets, and one from the CAD:
+**Why.** Freezing PCB-05's stage-1 inputs ([PCB-05 README](../../archive/custom-pcbs/04-pcbs/pcb-05-audio-front-end/README.md#inputs)) left the open items of [audiosystem.md §6](02-body/v1/research/audiosystem.md#6-open-items-for-the-pcbs), two new ones from the datasheets, and one from the CAD:
 
 - **Datasheets.** The MAX98357A (ADI Rev 16) rates DIN, BCLK and LRCLK to 6 V whatever VDD is, so the Pi can stream into an unpowered amp. SD_MODE is rated only to VDD + 0.3 V; the datasheet's remedy is about 2 kΩ in series. ADAU7002 Fig. 12 latches L on the rising edge, which matches the PCB-06 straps (IM73D122 Table 8: LR = GND is L).
 - **CAD.** `COMPUTE_SHIFT_X` moved the Pi and cooler 10 mm forward after PCB-05 was placed. The Pi's USB jacks are now 2.10 mm under the board, and the compute tray, which slides in from the front 2 mm high (D-042), passes 0.10 mm under it. PCB-05 had no fixing.
@@ -2853,7 +2856,7 @@ So a full press could drive the magnet into U1.
 
 **Next.** PCB-05 lesson 2: the schematic, with the `J5-1` pin order.
 
-**Amended 2026-10-27, at board set-up (builder's choices H1 and I1).** Setting up the PCB-05 board ([README](04-pcbs/pcb-05-audio-front-end/README.md#layout)) found two parts that broke the envelope or the fab rules:
+**Amended 2026-10-27, at board set-up (builder's choices H1 and I1).** Setting up the PCB-05 board ([README](../../archive/custom-pcbs/04-pcbs/pcb-05-audio-front-end/README.md#layout)) found two parts that broke the envelope or the fab rules:
 
 - **H1: `J5-7` stays the through-hole Molex 43650-0200, with its tails clipped.** Its pins sit 9.9 mm in from the −Y edge, over the Pi's USB stack (2.10 mm below the board). Molex's 3.18 mm tails come about 1.6 mm out of a 1.57 mm board, about 0.5 mm from the jack, and the Ø3 snap-in peg about 0.4 mm. After soldering, both tails are clipped to ≤ 0.5 mm below the board and the peg is cut flush, leaving about 1.2 mm: an assembly note on J7 and the fab order, or the builder solders J7 by hand. The board's `USB_JACKS_NO_THT_1` rule area is notched round J7's position only. Not taken: H2, the surface-mount 43650-0212 (15.2 mm wide with its tabs; about 11 mm is free beside `J5-5`); H3, swapping `J5-7` with `J5-4` (spacer H2 is there).
 - **I1: the spacer holes are plated.** KiCad's stock Würth land pattern has its solder ring at the Ø3 non-plated hole's edge (0 mm; anchor pads 0.254 mm), against JLCPCB's 0.2 mm and the fab-neutral 0.31. The project footprint `pcb05:Wurth_WA-SMSI-M2_H8mm_9774080243_PTH` plates the hole as pad 1, so the ring is its annular ring: ordinary for every fab, and more solder area. Nothing passes through the hole. Spacer H3 sits over the USB stack; its ring is flush, so the rule area is notched round it too. Not taken: I2, the ring pulled back to R 1.81 (59 % of the solder area; about 22 MPa shear at the rated 0.2 N·m against about 14); I3, a DRC exception.
@@ -2881,7 +2884,7 @@ The amplifier corner routed on two layers carries over unchanged. **BOM changed:
 
 **2026-10-27 · Body / electronics: PCB-10 C3 carrier inputs, mounting, DevKitC and parts (CH-044, CH-045; final v1 CAD) · ACTIVE; `check_pcb10_mount.py` passes; PCB-10 inputs frozen, schematic next**
 
-**Why.** Freezing PCB-10's stage-1 inputs ([PCB-10 README](04-pcbs/pcb-10-c3-carrier/README.md#inputs)) in the built body CAD found:
+**Why.** Freezing PCB-10's stage-1 inputs ([PCB-10 README](../../archive/custom-pcbs/04-pcbs/pcb-10-c3-carrier/README.md#inputs)) in the built body CAD found:
 
 - **The two upper M2.5 screws (Z 116) sit under the DevKitC.** Once it is soldered on, no driver reaches them, so the carrier and DevKitC could not go in as one module (`CN-06`).
 - **The DevKitC's pin tails land on the printed uprights.** Neither CAD model has header pins; 14 joints stand 4 mm or more proud of the back face, where the uprights bear on it.
@@ -2904,7 +2907,7 @@ The amplifier corner routed on two layers carries over unchanged. **BOM changed:
 
 **Amended 2026-10-28 (PCB-10 board set-up): the board grows 6 mm down for a third connector row.** The real connector footprints, placed at the CAD positions on a scratch board, gave 23 courtyard overlaps in KiCad DRC. The CAD's GH rows are 6 mm apart against a 6.6 mm courtyard, and the real Micro-Fit `J10-1` (9.65 × 9.9 mm, Molex SD-43650-001) is larger than its 7.26 mm placeholder and lands on three GH headers.
 - **Board 70 × 49.5 mm (Z 76–125.5), notched** over the right DRV8833's terminal block (chassis; X 43.5–50.5, top Z 76.1, 0.11 mm in front of the board plane): the bottom edge steps up to Z 79 over X 42.5–51.
-- **Three rows:** A `J10-7`, `J10-3`, `J10-4`, `J10-10`; B `J10-2`, `J10-5`, `J10-6` (with the screws); C `J10-12`, `J10-8`. `J10-1` keeps its right-angle Micro-Fit mating +X and spans B and C, housing Z 78.6–88.26. Positions in the [PCB-10 README](04-pcbs/pcb-10-c3-carrier/README.md#board-set-up), proved by KiCad DRC.
+- **Three rows:** A `J10-7`, `J10-3`, `J10-4`, `J10-10`; B `J10-2`, `J10-5`, `J10-6` (with the screws); C `J10-12`, `J10-8`. `J10-1` keeps its right-angle Micro-Fit mating +X and spans B and C, housing Z 78.6–88.26. Positions in the [PCB-10 README](../../archive/custom-pcbs/04-pcbs/pcb-10-c3-carrier/README.md#board-set-up), proved by KiCad DRC.
 - **CAD:** `PCB10_GH`, `PCB10_J10_1`, `PCB10_BOARD_GROWTH` in `makad-v1.step.py`: the board and the plug-layer reserve grow (`DROID_ADDS`), the headers, plugs and `J10-1` reserve move (`DROID_MOVES`), and the `J10-1` blocks are replaced by the real housing (`DROID_REMOVES`/`INSERTS`). **`check_pcb10_mount.py`: 9/9 pass**, with the grown board 0.52 mm from the terminal block and `J10-1` 0.7 mm above it.
 - **Harness (stage 3):** `J10-8`, `J10-12` and `J10-10` moved, so the `HARNESS_NOSE_J10_8_*` and `HARNESS_REAR_TCRT_J10_10_*` drops need re-routing with the head riser. Mass: about +0.9 g of board, inside the 20 g `C3_CARRIER_PCB10` row's estimate.
 - **Lesson:** a CAD connector row is not a footprint check. Place the real footprints at the CAD positions on a scratch board before trusting a placeholder layout, and survey the chassis as well as the body below a board (playbook PCB-10 traps).
@@ -2924,7 +2927,7 @@ Replacing PCB-10's placeholder with its released KiCad STEP exposed JP1's two pi
 
 **2026-10-29 · Body / electronics: PCB-13 charge inlet inputs (BO-015; final v1 CAD) · SUPERSEDED by [D-093](#d-093)**
 
-**Why.** Freezing PCB-13's stage-1 inputs ([PCB-13 README](04-pcbs/pcb-13-charge-inlet/README.md#inputs)) against the makers' datasheets and the built droid CAD found:
+**Why.** Freezing PCB-13's stage-1 inputs ([PCB-13 README](../../archive/custom-pcbs/04-pcbs/pcb-13-charge-inlet/README.md#inputs)) against the makers' datasheets and the built droid CAD found:
 
 - **The pin relief is narrower than GCT's land pattern.** D-040 cut the relief in the rear-panel inlet pad 9.60 mm wide (`CHARGE_INLET_PIN_RELIEF`, Y ±4.80). GCT's recommended layout (USB4140 drawing A3, 29/08/24) puts the outer shell-stake copper at Y **±4.87**. Probing the real land pattern against the built panel gave 0.005 mm³ of overlap for the copper alone and 0.032 mm³ with a 0.3 mm fillet. So PCB-13 would sit on two solder fillets, not flat on its seat. The inner stakes and the SMT pad row clear in either orientation.
 - **J1 is the only part on the −X face**, so a fab-assembled board would be two-sided.
@@ -2979,7 +2982,7 @@ Replacing PCB-10's placeholder with its released KiCad STEP exposed JP1's two pi
 - The BQ25798 and Würth inductor sourcing for PCB-02 (CP-OI-04 stays open for them).
 - Full `makad-v1.step` rebuild after the next droid change.
 
-**Amended 2026-10-29 (PCB-13 schematic): R1 is a 1 kΩ 0805 anti-surge resistor (Panasonic ERJ-P06J102V, 0.5 W), not a 0603.** It drops the whole `VBUS_VS_DISCH` discharge: 20 mA at 20 V is 0.4 W, four times a standard 0603's rating. charge-path §3 checked only the pin's 50 mA limit. Schematic: ERC 0/0, and all 18 nets match §3 ([PCB-13 README](04-pcbs/pcb-13-charge-inlet/README.md#schematic)).
+**Amended 2026-10-29 (PCB-13 schematic): R1 is a 1 kΩ 0805 anti-surge resistor (Panasonic ERJ-P06J102V, 0.5 W), not a 0603.** It drops the whole `VBUS_VS_DISCH` discharge: 20 mA at 20 V is 0.4 W, four times a standard 0603's rating. charge-path §3 checked only the pin's 50 mA limit. Schematic: ERC 0/0, and all 18 nets match §3 ([PCB-13 README](../../archive/custom-pcbs/04-pcbs/pcb-13-charge-inlet/README.md#schematic)).
 
 **Amended 2026-10-29 (PCB-13 `W16` strain relief, builder: the recommended option).** `W16` is lap-soldered to two SMD pads (J2) and held by a bead of neutral-cure silicone over the joints and 5 mm of insulation. D-040's tie through two slots is dropped: its strap would cross PCB-13's −X face, which sits flat on the printed pad, and the slots would leave thin webs at the board's +Y edge. No CAD change: the bead stays inside the `W16` reserve, 0.4 mm short of PCB-02.
 
@@ -2989,7 +2992,7 @@ Replacing PCB-10's placeholder with its released KiCad STEP exposed JP1's two pi
 - **TP5 (RESET), TP6 (`VSNK`), TP7 and TP8 (CC) are deleted.** `VSNK` is probed on J2's lap pad, and CC on D2's leads or with an inline PD tester. The programming block is TP1–TP4 (`VBUS`, `GND`, SCL, SDA) on the 2.54 mm grid.
 - **D2's two identical inputs are swapped** (1 CC2, 2 CC1), and **J2 is turned 180°**. Neither changes the circuit or the `J2-8` pin order.
 
-Layout: DRC 0 errors, 0 unconnected, parity clean ([PCB-13 README](04-pcbs/pcb-13-charge-inlet/README.md#layout)).
+Layout: DRC 0 errors, 0 unconnected, parity clean ([PCB-13 README](../../archive/custom-pcbs/04-pcbs/pcb-13-charge-inlet/README.md#layout)).
 
 ## D-070
 
@@ -3173,14 +3176,14 @@ Option B2, locating the motor by a close-fit plate pilot and tightening the face
   - Any other angle would need the face holes turned, which puts a face-screw key slot on the set-screw slot at +Z: a new decision.
 - The 27 mm gearbox (the drawing gives 19–27) was checked in the same pass: both rears end at |Y| 2, 4 mm apart, 6.9 mm from the IMU board, the plug still 3.0 mm from the rear module. Nothing to change; §7's row said "adjust the carrier", but the carrier holds only the face.
 - **PCB-04 underside keep-out.** The cable reserves (`MOTOR_[LR]_PIGTAIL_RESERVE`, Z 56.5–62.5) sit 0.5 mm under PCB-04 (underside Z 63.0). PCB-04 isn't designed yet; its README now carries the keep-out: no THT tails or bottom-side parts over those areas, or raise the board.
-- Docs: axle-stack.md §7 (two rows), the motor sheet's B6, the axle page §6 and order list, and the [PCB-04 README](04-pcbs/pcb-04-branch-converters/README.md).
+- Docs: axle-stack.md §7 (two rows), the motor sheet's B6, the axle page §6 and order list, and the [PCB-04 README](../../archive/custom-pcbs/04-pcbs/pcb-04-branch-converters/README.md).
 
 
 ## D-073
 
 **2026-10-31 · Body / electronics: PCB-09 header-audit dispositions (CH-084; CA-06; D-042 / D-067) · ACTIVE for design inputs; CR-02 OPEN pending boot/overlay and fan-current checks**
 
-**Decision.** The builder selected “Use all three recommendations” after reviewing the [PCB-09 header audit](04-pcbs/pcb-09-c0-link-adapter/README.md#pi-5-header-audit--2026-10-31):
+**Decision.** The builder selected “Use all three recommendations” after reviewing the [PCB-09 header audit](../../archive/custom-pcbs/04-pcbs/pcb-09-c0-link-adapter/README.md#pi-5-header-audit--2026-10-31):
 
 1. **Preserve I²C1 access** on PCB-09 with labelled **SDA, SCL and GND service pads**. Header pin 3 / GPIO2 goes to SDA, pin 5 / GPIO3 to SCL. Add no pull-ups: the Pi already has fixed ones. CA-06's housekeeping reservation remains; no attached v1 consumer, connector or bus harness is selected by this decision.
 2. **Fit 4.7 kΩ pull-ups on both UART TX lines**, GPIO14 / header pin 8 (head) and GPIO4 / header pin 7 (base), to the same Pi 3V3 rail powering the two transceivers. The head TX defaults pulled down, which an always-enabled THVD1451 forwards as a UART break; the base TX otherwise relies on a weak internal pull-up. Verify worst-case Pi-specific bias and startup waveform before release. Pull-ups do not suppress actively transmitted console text.
@@ -3195,7 +3198,7 @@ Option B2, locating the motor by a close-fit plate pilot and tightening the face
 **Open / next:** measure the CAD envelope and check socket orientation/physical numbering, then carry these inputs into the schematic. Before audit/release closure, compile and inspect the audio overlay on the exact target device tree; verify console/getty configuration and pin ownership; scope TX, AMP_SD and FAN_EN through cold boot, reboot and halt; measure the selected fan's running/start/stall current and compute-rail margin; verify bias, switch ratings and rail sequencing. D-042/D-043's thermal and noise bench gates remain open.
 
 
-**2026-10-31 follow-up evidence (no new envelope decision):** the [PCB-09 mechanical input survey](04-pcbs/pcb-09-c0-link-adapter/README.md#mechanical-inputs-and-socket-orientation--2026-10-31) found that 16 stock socket pads extend past the 4.6 mm strip, the head IC overlaps socket copper, the GH rows' courtyards overlap by 0.1 mm, and the base-IC placeholder occupies the fan-header reserve. A proposed strip edge at world Y 22.4 (was 20.9) passes the 0.3 mm pad-edge screen and has no static body/chassis clash; builder decision is pending. The selected socket/installed height, real-footprint packing, support and assembly checks remain open. The survey changed no robot geometry and does not close CR-02.
+**2026-10-31 follow-up evidence (no new envelope decision):** the [PCB-09 mechanical input survey](../../archive/custom-pcbs/04-pcbs/pcb-09-c0-link-adapter/README.md#mechanical-inputs-and-socket-orientation--2026-10-31) found that 16 stock socket pads extend past the 4.6 mm strip, the head IC overlaps socket copper, the GH rows' courtyards overlap by 0.1 mm, and the base-IC placeholder occupies the fan-header reserve. A proposed strip edge at world Y 22.4 (was 20.9) passes the 0.3 mm pad-edge screen and has no static body/chassis clash; builder decision is pending. The selected socket/installed height, real-footprint packing, support and assembly checks remain open. The survey changed no robot geometry and does not close CR-02.
 
 
 ## D-074
@@ -3208,14 +3211,14 @@ Option B2, locating the motor by a close-fit plate pilot and tightening the face
 
 **CAD.** A `DROID_ADDS` entry unions X −4.7…36.0, Y 20.9…22.4, Z 106.4…108.0 into `C0_LINK_ADAPTER_PCB09_BOARD` in `final/v1/cad/makad-v1.step.py`. No subsystem or historical RP source changes. Added core volume **97.68 mm³**, final core **1,299.344 mm³**, one solid; unchanged thickness 1.6 mm and overall bounding box.
 
-**Checks.** `check_pcb09_inputs.py` applies the current droid edits to body/chassis and verifies all 40 numbered socket positions, full pad envelopes with 0.3 mm edge margin, added volume and one-solid core, and zero static core intersections with external body/chassis solids or reserves. The original outline is planted as a failing case (the same 16 pads); a wrong row reflection fails on 20 pins. Measurements are in [mechanical-audit.json](04-pcbs/pcb-09-c0-link-adapter/mechanical-audit.json). The focused `pcb09-inputs.step.py` review model shows the updated core, the vendor Pi header, numbered land markers and an orange highlight over the addition; it is not a KiCad layout or drilled PCB.
+**Checks.** `check_pcb09_inputs.py` applies the current droid edits to body/chassis and verifies all 40 numbered socket positions, full pad envelopes with 0.3 mm edge margin, added volume and one-solid core, and zero static core intersections with external body/chassis solids or reserves. The original outline is planted as a failing case (the same 16 pads); a wrong row reflection fails on 20 pins. Measurements are in [mechanical-audit.json](../../archive/custom-pcbs/04-pcbs/pcb-09-c0-link-adapter/mechanical-audit.json). The focused `pcb09-inputs.step.py` review model shows the updated core, the vendor Pi header, numbered land markers and an orange highlight over the addition; it is not a KiCad layout or drilled PCB.
 
-**Open.** This fixes ME-01 only. The head SOIC/socket copper conflict, GH courtyard overlap, base-IC/fan-header conflict, exact socket MPN/mating height, retention and populated-board/harness/assembly checks remain ME-02…07 in the [PCB-09 README](04-pcbs/pcb-09-c0-link-adapter/README.md#mechanical-inputs-and-socket-orientation--2026-10-31). CR-02 remains OPEN. Recheck final copper and courtyards using the selected parts' real footprints; no schematic, fabrication release, purchase or commit is implied.
+**Open.** This fixes ME-01 only. The head SOIC/socket copper conflict, GH courtyard overlap, base-IC/fan-header conflict, exact socket MPN/mating height, retention and populated-board/harness/assembly checks remain ME-02…07 in the [PCB-09 README](../../archive/custom-pcbs/04-pcbs/pcb-09-c0-link-adapter/README.md#mechanical-inputs-and-socket-orientation--2026-10-31). CR-02 remains OPEN. Recheck final copper and courtyards using the selected parts' real footprints; no schematic, fabrication release, purchase or commit is implied.
 
-**Focused artifact verification:** CAD inspection reports 43 occurrences and zero validity failures; the core face area is 812.09 mm² and the measured distance between its Z faces is 1.600 mm. The [top snapshot](final/v1/cad/snapshots/pcb09-strip-d074-top.png) was rendered and visually checked: both pad rows sit inside the extended strip; the orange overlay identifies the addition and red marks pin 1. The whole-robot STEP was not regenerated.
+**Focused artifact verification:** CAD inspection reports 43 occurrences and zero validity failures; the core face area is 812.09 mm² and the measured distance between its Z faces is 1.600 mm. The [top snapshot](../../archive/custom-pcbs/final-cad/snapshots/pcb09-strip-d074-top.png) was rendered and visually checked: both pad rows sit inside the extended strip; the orange overlay identifies the addition and red marks pin 1. The whole-robot STEP was not regenerated.
 
 
-**KiCad implementation follow-up (2026-10-31 session):** the actual [PCB-09 Nightly project](04-pcbs/pcb-09-c0-link-adapter/README.md#schematic) now contains the D-073 review circuit and D-074 outline. Created through the Nightly project manager, circuit transferred with GUI F8, footprints/outline placed through KiPy, socket-only B-side rule proved with a planted scratch component, and native library refresh used to clear post-flip warnings. ERC 0 errors / 0 warnings; placement DRC 0 violations and 0 schematic-parity issues, **67 unrouted**. Numbered socket positions and 111 exported circuit pins checked. D1 candidate is package-matched 1N5819HW/SOD-123. This records implementation work, not a release: socket installed height, retention, populated fit, component sourcing/ratings, head far-end contract and CR-02 evidence remain open.
+**KiCad implementation follow-up (2026-10-31 session):** the actual [PCB-09 Nightly project](../../archive/custom-pcbs/04-pcbs/pcb-09-c0-link-adapter/README.md#schematic) now contains the D-073 review circuit and D-074 outline. Created through the Nightly project manager, circuit transferred with GUI F8, footprints/outline placed through KiPy, socket-only B-side rule proved with a planted scratch component, and native library refresh used to clear post-flip warnings. ERC 0 errors / 0 warnings; placement DRC 0 violations and 0 schematic-parity issues, **67 unrouted**. Numbered socket positions and 111 exported circuit pins checked. D1 candidate is package-matched 1N5819HW/SOD-123. This records implementation work, not a release: socket installed height, retention, populated fit, component sourcing/ratings, head far-end contract and CR-02 evidence remain open.
 
 ## D-075
 
@@ -3774,7 +3777,7 @@ The 1.763 quoted for this step is the chassis-only D-026 figure. Body v1's whole
   - `purchased/`.
 - [final/v1/README.md](final/v1/README.md).
 - [module-selection.md](module-selection.md) §3: STEPs, M12, outlines.
-- [PCB-08 README](04-pcbs/pcb-08-yaw-junction/README.md).
+- [PCB-08 README](../../archive/custom-pcbs/04-pcbs/pcb-08-yaw-junction/README.md).
 - [simplification-plan.md](simplification-plan.md): level 4 done.
 - Both whole-robot STEPs rebuilt (`--force`, 2026-11-07; the build needed `makad-v1.step.py` to put its own folder on `sys.path` for `pcb_integration`).
 
@@ -3965,7 +3968,7 @@ CH-108's cradles are drawn around the UNMEASURED switch and INA226 outlines; re-
 - Both bodies, the inner stiffener, the S-bend, the raised inner cable, the outer cable and both opened actuators (1.8 mm deep, 3.4 mm high, `E`) clear the robot's parts. The column up to Z 117.2 over the stack is free, so the yaw adapter plate does not limit actuator access.
 - The Hirose copper land pattern and recommended 0.1 mm-stencil signal apertures are drafted in `04-pcbs/lib/fh34.pretty`; the assembler must review the stencil. Not covered: the D-052-style 45° fold from the cassette's −Y window (X 26–31, Z 119.8–133, cables on edge) down to the ZIF mouths, and the existing `HARNESS_YAW_FFC_TO_PCB08` reserve (Y −27.5..−24), which no longer matches the ZIF Y span (−40..−27). An 11.5 mm-wide physical mock-up must establish the two-cable fold order before the reserve is revised.
 
-**Changed.** [module-selection.md](module-selection.md) M2; [BOM.csv](BOM.csv) CH-083, CH-097, BO-050; the [PCB-08](04-pcbs/pcb-08-yaw-junction/README.md) and [PCB-14](04-pcbs/pcb-14-yaw-rotor-joiner/README.md) inputs; [simplification-plan.md](simplification-plan.md) power tree.
+**Changed.** [module-selection.md](module-selection.md) M2; [BOM.csv](BOM.csv) CH-083, CH-097, BO-050; the [PCB-08](../../archive/custom-pcbs/04-pcbs/pcb-08-yaw-junction/README.md) and [PCB-14](../../archive/custom-pcbs/04-pcbs/pcb-14-yaw-rotor-joiner/README.md) inputs; [simplification-plan.md](simplification-plan.md) power tree.
 
 **Unverified.**
 - FFC copper thickness and conductor resistance: measure the received generic FFC four-wire.
@@ -4012,7 +4015,7 @@ CH-108's cradles are drawn around the UNMEASURED switch and INA226 outlines; re-
 
 **Service order (head off).** Lift board 1's head FFC first: it lies on top of the channel stack. Then do board 2, then board 3.
 
-**Changed.** [PCB-14](04-pcbs/pcb-14-yaw-rotor-joiner/README.md) design, `cad/` and `fab/revA`; `final/v1/cad/makad-v1.step.py` (`PCB14_*`, rotor posts, placeholder moves) and `check_pcb14_fit.py`; [workflow.md](04-pcbs/workflow.md); [board register](04-pcbs/README.md#board-register); [BOM.csv](BOM.csv) BO-062; [PCB-12](04-pcbs/pcb-12-c2-head-carrier/README.md) input.
+**Changed.** [PCB-14](../../archive/custom-pcbs/04-pcbs/pcb-14-yaw-rotor-joiner/README.md) design, `cad/` and `fab/revA`; `final/v1/cad/makad-v1.step.py` (`PCB14_*`, rotor posts, placeholder moves) and `check_pcb14_fit.py`; [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md); [board register](../../archive/custom-pcbs/04-pcbs/README.md#board-register); [BOM.csv](BOM.csv) BO-062; [PCB-12](../../archive/custom-pcbs/04-pcbs/pcb-12-c2-head-carrier/README.md) input.
 
 ## D-102
 
@@ -4057,7 +4060,7 @@ CH-108's cradles are drawn around the UNMEASURED switch and INA226 outlines; re-
 - The Zero's antenna sits over the carrier. Wi-Fi/BLE isn't needed for the wired links, so this is accepted.
 - The head harness: the FFC-to-wire break, the routes across the pitch and roll joints, and the head-side reserves `yaw_FFC_x3_*` (still at D-052's planes, not D-101's).
 
-**Changed.** [PCB-12](04-pcbs/pcb-12-c2-head-carrier/README.md) design, `cad/` and `fab/revA`; `04-pcbs/lib/pcb12.pretty`; `final/v1/cad/makad-v1.step.py` (`PCB12`, tray removal, bosses, screws) and `check_pcb12_fit.py`; [workflow.md](04-pcbs/workflow.md); [board register](04-pcbs/README.md#board-register); [BOM.csv](BOM.csv) CH-086; [05-harness](05-harness/README.md) pinouts.
+**Changed.** [PCB-12](../../archive/custom-pcbs/04-pcbs/pcb-12-c2-head-carrier/README.md) design, `cad/` and `fab/revA`; `04-pcbs/lib/pcb12.pretty`; `final/v1/cad/makad-v1.step.py` (`PCB12`, tray removal, bosses, screws) and `check_pcb12_fit.py`; [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md); [board register](../../archive/custom-pcbs/04-pcbs/README.md#board-register); [BOM.csv](BOM.csv) CH-086; [05-harness](05-harness/README.md) pinouts.
 
 ## D-103
 
@@ -4096,7 +4099,7 @@ CH-108's cradles are drawn around the UNMEASURED switch and INA226 outlines; re-
 - Pad sizes against the received wire.
 - Mass: +1.34 g (`check_batch_mass.py`).
 
-**Changed.** [PCB-16](04-pcbs/pcb-16-head-junction/README.md) (new); `04-pcbs/lib/pcb16.pretty`; `final/v1/cad/makad-v1.step.py` (`PCB16`, `PCB16_RESERVES`, disc pockets, screws) and `check_pcb16_fit.py`; [board register](04-pcbs/README.md#board-register); [workflow.md](04-pcbs/workflow.md); [BOM.csv](BOM.csv) CH-111; [05-harness](05-harness/README.md) pad map; [PCB-12](04-pcbs/pcb-12-c2-head-carrier/README.md) input.
+**Changed.** [PCB-16](../../archive/custom-pcbs/04-pcbs/pcb-16-head-junction/README.md) (new); `04-pcbs/lib/pcb16.pretty`; `final/v1/cad/makad-v1.step.py` (`PCB16`, `PCB16_RESERVES`, disc pockets, screws) and `check_pcb16_fit.py`; [board register](../../archive/custom-pcbs/04-pcbs/README.md#board-register); [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md); [BOM.csv](BOM.csv) CH-111; [05-harness](05-harness/README.md) pad map; [PCB-12](../../archive/custom-pcbs/04-pcbs/pcb-12-c2-head-carrier/README.md) input.
 
 ## D-104
 
@@ -4508,7 +4511,7 @@ CH-106 gets a mirrored 0.6 mm underside relief over each card (2.0 mm roof, clea
 
 Any continued charge fails N5. W02P stays unbuilt until N5 passes.
 
-**2026-11-21 review clarification to N5:** A 1 A-limited source cannot qualify opening of the selected 1 A fuse (manufacturer minimum hold time at rated current: four hours). N5 charger-response tests require the charger to stop; fuse clearing is a separate qualification with fault-current, interrupt-rating and wire/contact coordination evidence. No live-cell fault injection. A simulator must be rated to absorb charger current. D-123's PH break supersedes PA in the current harness. See [PCB-17 review](04-pcbs/pcb-17-balance-fuse-cards/review.md); all hardware tests remain NOT RUN.
+**2026-11-21 review clarification to N5:** A 1 A-limited source cannot qualify opening of the selected 1 A fuse (manufacturer minimum hold time at rated current: four hours). N5 charger-response tests require the charger to stop; fuse clearing is a separate qualification with fault-current, interrupt-rating and wire/contact coordination evidence. No live-cell fault injection. A simulator must be rated to absorb charger current. D-123's PH break supersedes PA in the current harness. See [PCB-17 review](../../archive/custom-pcbs/04-pcbs/pcb-17-balance-fuse-cards/review.md); all hardware tests remain NOT RUN.
 
 ## D-117
 
@@ -4516,7 +4519,7 @@ Any continued charge fails N5. W02P stays unbuilt until N5 passes.
 
 **Why.** D-116's cards were two small custom boards that weren't in the register. Hand-cutting copper-clad to 0.6 mm risks the pad geometry and the insulation between taps. Panelling them with PCB-11 and PCB-15 costs almost nothing and gives real lands, a polarity silk and a known thickness.
 
-**Decision.** PCB-17 rev A ([board folder](04-pcbs/pcb-17-balance-fuse-cards/README.md)): two cards in one design, **0.8 mm** to match the PCB-11/15 panel.
+**Decision.** PCB-17 rev A ([board folder](../../archive/custom-pcbs/04-pcbs/pcb-17-balance-fuse-cards/README.md)): two cards in one design, **0.8 mm** to match the PCB-11/15 panel.
 - Card A: 6 × 9 mm, F1 (BM).
 - Card B: 9.5 × 10 mm, F2 (B−) and F3 (B+), 4 mm pitch.
 - Littelfuse 0466001.NRHF 1206 fuses, 2.5 × 1.5 mm bare wire pads, 0.8 mm tracks, silk `BM`/`B-`/`B+`.
@@ -4560,7 +4563,7 @@ When the board arrives, still measure its height at each card end and its pad co
 
 ## D-119
 
-**2026-11-19 · PCB review corrections · IMPLEMENTED IN PART; physical release gates remain open.** The builder delegated the PCB-08 A/B choice. Retain option B, the fixed Micro-Fit service sockets and existing harness/cradle interfaces. See the [execution record](04-pcbs/fable5p2-execution.md) for evidence and unfinished items.
+**2026-11-19 · PCB review corrections · IMPLEMENTED IN PART; physical release gates remain open.** The builder delegated the PCB-08 A/B choice. Retain option B, the fixed Micro-Fit service sockets and existing harness/cradle interfaces. See the [execution record](../../archive/custom-pcbs/04-pcbs/fable5p2-execution.md) for evidence and unfinished items.
 
 PCB-08 gains clip keepouts, corrected yaw/servo routes, functional labels, outer RS-422 lanes, a W17 tie slot and cradle solder relief. Nominal 1 oz inner foil is preferred; the impossible ≥35 µm finished-copper gate is removed. C2/display crossings are provisionally widened to 1 mm; the review's full outer-layer reroute remains open and is not released by this decision.
 
@@ -4570,9 +4573,9 @@ D1 J6/GPIO6 is the documented status-LED source candidate and Type_C1 is the dis
 
 **D-119 verification finding:** the fresh PCB-10 fit check is 6/7. Its static checks pass, but the populated carrier installation approach meets BODY_FRAME_MAIN_PRINT after 0.5 mm (required 2.5 mm). Mechanical release remains HOLD until the path is corrected or a validated alternate procedure is documented. D-106 motor connector/harness check passes 134/134.
 
-**PCB-08 routing update, 2026-11-21:** option B is implemented with 1.5 mm outer power trunks and four explicitly audited 1.0 mm connector-gap necks (3.5/2.8/6.5/6.0 mm), rather than uniform 1.5 mm copper. Both inner layers contain only their named head-rail fills. Eight RS-422 vias are retained to achieve this crossing. Production-rule DRC, ERC, netlist/W47/pad/power audits pass. C2/display loop estimates including a 20 µm via-plating scenario are 25.7/35.8 mΩ at 24.9 µm outer copper and 60 °C; K3 and physical checks remain open. See [execution record](04-pcbs/fable5p2-execution.md).
+**PCB-08 routing update, 2026-11-21:** option B is implemented with 1.5 mm outer power trunks and four explicitly audited 1.0 mm connector-gap necks (3.5/2.8/6.5/6.0 mm), rather than uniform 1.5 mm copper. Both inner layers contain only their named head-rail fills. Eight RS-422 vias are retained to achieve this crossing. Production-rule DRC, ERC, netlist/W47/pad/power audits pass. C2/display loop estimates including a 20 µm via-plating scenario are 25.7/35.8 mΩ at 24.9 µm outer copper and 60 °C; K3 and physical checks remain open. See [execution record](../../archive/custom-pcbs/04-pcbs/fable5p2-execution.md).
 
-**Final review dispositions, 2026-11-21:** PCB-08 R1 now 100 Ω ERJP06J101V (0805, nominal 0.5 W) rather than the D-100 0 Ω default, limiting the W24 reference loop; PCB-12 R1/R7/R10 unchanged. PCB-08 probe pads enlarged to Ø1.5 mm; PCB-09 two unconstrained HEAD_TX sections widened. Hardware-I²C remapping and the optional yaw bulk-cap footprint are not selected, with rationale recorded in the [complete disposition matrix](04-pcbs/fable5p2-closeout.md). The builder has no hardware yet; [acceptance tests](04-pcbs/fable5p2-hardware-acceptance.md) are prepared, not passed.
+**Final review dispositions, 2026-11-21:** PCB-08 R1 now 100 Ω ERJP06J101V (0805, nominal 0.5 W) rather than the D-100 0 Ω default, limiting the W24 reference loop; PCB-12 R1/R7/R10 unchanged. PCB-08 probe pads enlarged to Ø1.5 mm; PCB-09 two unconstrained HEAD_TX sections widened. Hardware-I²C remapping and the optional yaw bulk-cap footprint are not selected, with rationale recorded in the [complete disposition matrix](../../archive/custom-pcbs/04-pcbs/fable5p2-closeout.md). The builder has no hardware yet; [acceptance tests](../../archive/custom-pcbs/04-pcbs/fable5p2-hardware-acceptance.md) are prepared, not passed.
 
 ## D-120
 
@@ -4628,7 +4631,7 @@ From [SLLS665M](https://www.ti.com/lit/ds/symlink/sn65hvd31.pdf):
 
 **Where.** Recorded in BOM.csv (CH-044, CH-084, CH-086), the three boards' READMEs and fab READMEs, and the current fab BOM/position CSVs (PCB-09 rev B, PCB-10 rev A, PCB-12 rev A). The pin mapping is identical and the `Interface_UART:THVD1451D` symbol is retained.
 
-Design sources updated and PCB-09/10/12 regenerated on 2026-11-20: SN65HVD31DR values/MPNs, unchanged copper/placement/netlists/revisions, 3.3 V VCC and PCB-10 R18/R19 DNP verified; ERC/DRC and existing audits unchanged ([D-122 audit](04-pcbs/d122-regeneration-audit.json)).
+Design sources updated and PCB-09/10/12 regenerated on 2026-11-20: SN65HVD31DR values/MPNs, unchanged copper/placement/netlists/revisions, 3.3 V VCC and PCB-10 R18/R19 DNP verified; ERC/DRC and existing audits unchanged ([D-122 audit](../../archive/custom-pcbs/04-pcbs/d122-regeneration-audit.json)).
 
 **Holds.** On receipt, confirm the marking (HVD31, not HVD30/32) and the D (SOIC-8) package. Bench each link at 921.6 kbaud through its real harness before release, with the Pi TX pull-ups fitted (D-073), and confirm the receiver idles high with the far end unpowered.
 
@@ -4784,9 +4787,9 @@ The key load settled the choice. The spring sits on the hub collar under the spr
 - Nothing else touches the SCL/SDA nets, so **PCB-10 has no I2C pull-ups**. They come from the breakout or are added at the module end, to a verified 3.3 V rail only.
 - Firmware: I2C open-drain on SDA GPIO9 and SCL GPIO8, initially 100 kHz; GPIO10/11 stay benign inputs. Address 0x68 with AD0 low at the module. GPIO8/9 are not ESP32-S3 strapping pins.
 - The SPI net names stay as copper identifiers; this table supersedes their function for W29.
-- Full wiring and test conditions: [imu-mpu6050-decision.md](04-pcbs/fab-handoff/imu-mpu6050-decision.md).
+- Full wiring and test conditions: [imu-mpu6050-decision.md](../../archive/custom-pcbs/04-pcbs/fab-handoff/imu-mpu6050-decision.md).
 
-**Where.** BOM.csv CH-021 and CH-107; [PCB-10 README](04-pcbs/pcb-10-c3-carrier/README.md) amendment; [04-pcbs README](04-pcbs/README.md) PCB-10 row; 05-harness README W29; the [fab handoff](04-pcbs/fab-handoff/README.md) `release-status.csv` and PCB-10 `QUOTE-ONLY.txt`.
+**Where.** BOM.csv CH-021 and CH-107; [PCB-10 README](../../archive/custom-pcbs/04-pcbs/pcb-10-c3-carrier/README.md) amendment; [04-pcbs README](../../archive/custom-pcbs/04-pcbs/README.md) PCB-10 row; 05-harness README W29; the [fab handoff](../../archive/custom-pcbs/04-pcbs/fab-handoff/README.md) `release-status.csv` and PCB-10 `QUOTE-ONLY.txt`.
 
 **Holds.**
 - Identify the module. Record VDD and VLOGIC at the chip (VDD 2.375–3.46 V, VLOGIC ≤ VDD) and where its pull-ups go. No pull-ups to 5 V. Fit 4.7 kΩ pull-ups at the module only if it has none.
@@ -5157,7 +5160,7 @@ Fallback if no milling shop: the builder drills on a good drill press using the 
 
 **2026-12-13 · PCB-17 fuse interrupt rating accepted at 8.4 V (CH-103) · ACTIVE; accepted risk**
 
-**Why.** The [PCB-17 review](04-pcbs/pcb-17-balance-fuse-cards/review.md) left one high finding open: no fault-current bound for the balance taps against the fuse's 50 A interrupt rating. The desk bound (2026-12-06) gives the numbers below. Several credible faults exceed 50 A on the strict, prospective-current basis the rating uses. Builder (2026-12-13): "can't we assume the obvious and move on?"
+**Why.** The [PCB-17 review](../../archive/custom-pcbs/04-pcbs/pcb-17-balance-fuse-cards/review.md) left one high finding open: no fault-current bound for the balance taps against the fuse's 50 A interrupt rating. The desk bound (2026-12-06) gives the numbers below. Several credible faults exceed 50 A on the strict, prospective-current basis the rating uses. Builder (2026-12-13): "can't we assume the obvious and move on?"
 
 **Fault-current bound** (`E`, desk calculation). Inputs: Samsung 25R 13.2 mΩ AC / 22 mΩ DC per cell (Samsung 2013 data; 13 mΩ used as worst case); fuse 0.075 Ω cold, 50 A at 63 VAC/VDC, 0.0423 A²s melting I²t (Littelfuse 466 datasheet); AWG24 84 mΩ/m; W02P 110 + W02B 390 mm per tap; contacts and nickel links taken as zero.
 
@@ -5335,10 +5338,10 @@ The check that could change copper was the DevKitC itself, which was received on
 
 **Decision.**
 - Lion Circuits, MII service, makes and assembles every custom board. JLCPCB and PCBWay are dropped, and the [D-064](#d-064) batch quote goes to Lion only. Another fab needs a decision.
-- D-062's fab-neutral rules stand. The [lab handoff](04-pcbs/fab-handoff/README.md) names no fab and needs no change; send `lab-pos.csv` as the position file (the JLCPCB-format CPL stays in the package as an alternative).
+- D-062's fab-neutral rules stand. The [lab handoff](../../archive/custom-pcbs/04-pcbs/fab-handoff/README.md) names no fab and needs no change; send `lab-pos.csv` as the position file (the JLCPCB-format CPL stays in the package as an alternative).
 
 **Ask in the quote** (items the records leave to the fab):
-- Lion's published assembly minimum is 50 × 100 mm and no Makad board reaches it, so every board needs rails or a panel. The handoff already asks for panel tooling and reannotated files ([panel brief](04-pcbs/fab-handoff/panel-brief.md)).
+- Lion's published assembly minimum is 50 × 100 mm and no Makad board reaches it, so every board needs rails or a panel. The handoff already asks for panel tooling and reannotated files ([panel brief](../../archive/custom-pcbs/04-pcbs/fab-handoff/panel-brief.md)).
 - PCB-11's LED, WS2812B-2020-V6: the handoff gives LCSC C52917434, which is JLCPCB's stock. Ask Lion to source V6, or consign it (Hubtronics RFQ).
 - Four-layer stack-ups for PCB-08/09/10 (1 oz outer; 1 oz inner on PCB-08, 0.5 oz on PCB-09/10), the 0.8 mm boards, ENIG, black mask on the small-board panel, the 0.35 mm minimum drill D-062 left unconfirmed, and PCB-10 U3's 0.65 mm pitch.
 - Attrition on the consigned parts, which have no spares.
@@ -5426,7 +5429,7 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 
 ## D-150
 
-**2026-12-25 · Rear keel socket for the puttied floor sensor (CH-008, CH-010, CH-020, CH-068, CH-069; J09B; supersedes the pocket, screw and pin of D-014/D-079) · ACTIVE (builder asked for the redesign); print waits for measurements**
+**2026-12-25 · Rear keel socket for the puttied floor sensor (CH-008, CH-010, CH-020, CH-068, CH-069; J09B; supersedes the pocket, screw and pin of D-014/D-079) · ACTIVE (builder asked for the redesign); ready to print**
 
 - **Why:** the received sensor would not seat in the bezel, so the builder fixed sensor, two shims and bezel together with hard putty (15 mm tall). Its skirt is almost as wide as the shim, and trimming risks the joints.
 - **Socket:** 14.8 × 15.8 mm for the plate, plus a rear bay 1.8 mm deeper and 10.8 mm wide for the blob; the same outline, less four 3 mm corner ledges at Z 12.4, runs open to the top. The piece goes in turned 180° about Z: blob rearward, pin to robot-right.
@@ -5434,7 +5437,7 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 - **Unchanged:** optical face Z 10, lips Z 7, seat, four M3 bores, shoe. The sensor moves 2.5 mm rearward (X −56.5). Height can no longer be tuned with shims.
 - **Shape:** collar 20.4 mm wide to X −67.2, underside Z 8.6; tail top is a 45° slope, seat-down print.
 
-**Checks:** `check_d150_floor_sensor_socket.py` 10/10 (thinnest wall 1.35 mm, to the rear screw counterbores, as before; shell 1.0 mm; tip-back order shoe 6.53°, lips 6.60°, keel 7.61°); `export_keel_stl.py` 26/26; sliced 1 h 10 min, 13.2 g. **Not run:** `check_nose_keel_print.py` / `check_nose_keel_assembly.py` stop on import (KeyError `makad_v1_entry`, from the D-107 insert line, not this change) and still describe the old pocket. **Not verified:** the putty envelope comes from two photos; the eyes' height and the sensor itself after soldering.
+**Checks:** `check_d150_floor_sensor_socket.py` 10/10 (thinnest wall 1.35 mm, to the rear screw counterbores, as before; shell 1.0 mm; tip-back order shoe 6.53°, lips 6.60°, keel 7.61°); `export_keel_stl.py` 26/26; sliced 1 h 10 min, 13.2 g. **Not run:** `check_nose_keel_print.py` / `check_nose_keel_assembly.py` stop on import (KeyError `makad_v1_entry`, from the D-107 insert line, not this change) and still describe the old pocket. **Not verified:** the putty envelope comes from two photos; the builder then reported the piece inside the limits (16 / 15.5 / 10.4 mm, no numbers given) and the meter checks passed. The eyes are clear but sit deep in the holder's window; floor against no-floor signal at that height is still to be tested.
 
 **Where:** `final/v1/cad/d150_floor_sensor_socket.py`, `makad-v1.step.py` tables; `04-print/01-chassis/stl/CH-008_REAR_KEEL_FACETED_BODY.stl`, `slicer/keel-sensor-socket.3mf`.
 
@@ -5487,7 +5490,100 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 - **Distance sensor:** wires go on the three pin tails at the back of the socket's board (Sharp E4-A00201EN), not on the pins inside the socket as D-027 had it. From behind, socket up: 5 V, ground, signal. Not yet seen on the received unit.
 - **Magnet polarity:** the side that makes the output rise (south) faces the chip. Falling would end near 0 V at full press, which is also what PCB-10's pull-down makes of a cut wire.
 - **Wires:** five at 210 mm (05-harness §6.1). J10-8 order unchanged: 1 +5V, 2 GND, 3 distance, 4 +3V3, 5 touch.
+- **Ears stay on (2026-12-31, replaces D-027's trim):** the builder found that the uncut sensor fits the printed nose. The pod still has D-011's ear slots (X 111.4–119.8, |Y| up to 22.9), kept when D-027 cut the ears. The vendor STEP with ears, against the pod, lid and cap: no overlap seated, dropping in, with the lid sliding, or with the cap at its 3 mm stop. Smallest gaps: pod 0.11 mm, lid 4.0, cap 3.9. The CAD still draws the sensor trimmed.
 - **Groove under the sensor:** 3.0 × 1.5 mm for the three chip wires. At Ø1.0 they lie flat; thicker ones lift the sensor by about 0.5 mm, and the lid leaves 1 mm.
 - **Bench divider:** 10 kΩ over 2 × 10 kΩ, two thirds (PCB-10 has 10/22 kΩ).
 - **Proposed limits in `bench/mpy/nose.py`:** stop below 20 cm, go again past 30, slow below 40; a press counts from 0.18 V over rest. A pulled distance wire reads 0 V; whether an open room can read that low too is checked in step D3.
 - **Where:** `visuals/nose-sensor`, `01-chassis/v1/chassis-todo.md` tasks 5 and 7, `05-harness/README.md` §6.1.
+
+## D-155
+
+**2026-12-30 · The two cells in hand go unwelded into a bought two-cell holder on top of the chassis (new CH-117; supersedes CH-024, CH-026, CH-103 and D-115 to D-117; amends D-030, D-123) · ACTIVE (builder); holder and 5 A fuses ordered 2026-12-30**
+
+- **Why:** the self-built pack needed spot-welded cells, and the builder can't get to a shop. CH-026 had stayed "unspecified, HOLD" since September. A ready-made pack (Robu, ₹1,199) was chosen first the same day; the builder then preferred to use the cells already paid for.
+- **Holder:** SMD/SMT dual 18650 holder with leaf contacts, 78 × 40 × 15 mm, two separate slots, ₹82 at Robocraze. The usual spring box has 26 AWG wires and is good for about 3 A. Published tests of leaf holders (kirich.blog) show about 5 A is fine and more is possible with the wire soldered close to the cell contact.
+- **Place:** lengthwise on the regulator plate (CH-106, screwed on), about X 33 to 119 over the solder tabs (body 78 mm, about 86 mm with the tabs; same-type listing at universal-solder.ca). From the chassis meshes: 11 mm to each driver board, 3 mm behind it to the motion sensor's pedestal, 3 mm or more over the nose lid; an 86 × 40 × 20 mm box is clear anywhere from X 30 to 42 at its rear end. Wires and terminals as built not checked; try it on the robot. Cells fit: 25R is 18.33 × 64.85 mm, flat top (Samsung datasheet), and that listing says flat-top cells fit. Not in the tub: 78 mm against 70 mm.
+- **Limit:** chassis only, 5 A fuse. With the body on this spot is taken, so the full robot needs a printed insert in the tub (possibly with these contacts) or a welded pack. Open.
+- **Wiring:** one cell's + to the other's − is the middle, to the board's 4.2V pad; free − to 0V, free + to 8.4V; board ⊕/⊖ to an XT30U female with the fuse in +. Half of a spare XH lead on the same three pads for the charger. All soldering with the cells out.
+- **Fuse:** 5 A slow-blow, 5 × 20 mm (Littelfuse 0215005.HXP), in a BF-013A already in hand. Slow-blow so the motors' starting surge doesn't blow it. Chassis only.
+- **Not needed for the first drive:** that runs from the bench supply. Note the highest current it shows.
+- **Charging:** ISDT PD60 from the 45 W supply, LiPo setting (4.20 V per cell), 1 A, main and balance leads both on. Never unattended, on tile or concrete with nothing flammable near. No LiPo bag (builder, 2026-12-30): this waives the bag in `01-system/workbench.md` for these two steel-can cells; the rest of that rule stands.
+- **Dropped:** PCB-17 cards, PH balance break, W02P and N5; the short XH lead is unfused, like a hobby pack's. A long balance lead to the rear port would need a 1 A fuse per wire at the cell end; 9 are in hand.
+- **Accepted:** no separate heat cut-off (AC72ABD); a hard bump may break contact for a moment and reset the robot.
+- **Correction:** the BF-013A holders take 5 × 20 mm glass fuses and are rated 6 A. Earlier notes treated them as blade holders.
+- **CAD:** unchanged; it still shows the welded pack in the tub.
+
+## D-156
+
+**2026-12-31 · Battery: how it is built, tested and fitted, and its place in the finished robot (new CH-118; amends D-030, D-095, D-155) · ACTIVE; tray on HOLD until the holder's contacts are measured**
+
+The builder asked for the steps, the test, integration and installation plan, the new design, updated context and the final CAD (2026-12-30).
+
+**1. On the chassis alone**
+- **One block:** the holder carries everything. Protection board on slot 1's side (robot left) with gel tape, fuse in the ⊕ wire, XT30U female and a short XH lead. Built and tested on the desk, then set down as one piece.
+- **Place:** body X 36.5 to 114.5, tabs X 32.5 to 118.5, on the regulator plate's bosses with 1 mm tape. 3.5 mm to the motion sensor board. One strap (the 20 cm × 20 mm LiPo strap in hand, loop about 161 mm) at X 46 to 66: down the 6 mm gap beside the plate, through the empty tub, up the other side. Hatch off while threading it.
+- **One plug for both supplies:** the robot side gets the J-CHASSIS chassis half now (XT30 male; red 92, black 151 mm to the WAGOs, the final cut list). The bench supply gets a lead with an XT30 female. Both sources fit the same plug and only one can be in; the plug is also the off switch.
+
+**2. Test order** (guide: [Battery guide](https://claude.ai/artifact/S5SxjYwu9TENKFtit7YoHK), `visuals/battery`)
+- Cells within 0.05 V of each other; holder steady when wiggled; the two slots joined and metered **before** the board goes on, so a reversed cell can't reach it.
+- This board gives 0 V out until its first charge (seller manuals for the HW-391). Wake it with the bench supply: 8.40 V, 0.10 A, two seconds.
+- First charge: ISDT PD60, LiPo 4.20 V, 1 A, both plugs in. The charger only balances lithium packs through the balance plug.
+- **Contact test:** each slot's volts at 1 A charging against 10 s stopped: under 0.10 V drop, both slots alike (`P`). It uses the charger as a known current and never touches the cell ends.
+- On the robot: first drive on the bench supply (record the highest amps; over 3.5 A sustained, rethink the 5 A fuse, `P`), then battery with wheels up, pull-the-plug test, floor, five 1 cm nose drops, ten minutes.
+- Daily: charge at 7.0 V resting, unplug after use, cells out and 7.4 to 7.7 V for more than a week.
+- **No charging bag (builder).** Instead: bare tile or metal tray, nothing flammable within arm's reach, someone in the room, USB-C power pulled first if a cell gets hot. This replaces the bag in `01-system/workbench.md`.
+
+**3. In the finished robot**
+- The holder can't stay on top: with the body on, the speaker, front panel and both regulators are in that space (CAD, `planted_whole_robot_blocks_holder`).
+- **Tray CH-118** (`final/v1/cad/d156_battery_tray.py`): printed, 40.7 × 69.2 × 19.2 mm, about 8.5 g PETG, prints roof down without supports. Cells push in from below and rest on the hatch; the board sits on the roof with 0.2 mm tape, 4.2V end toward the window.
+- **Contacts:** the four from the holder. Flat ones on the − ends against a 1.0 mm tray wall, springs on the + ends in open windows, so they bear on the tub's own wall. A flat-top cell's + face is ringed by its − can, so a flat plate must not go there.
+- **The number that decides it: 3.1 mm** for one squeezed contact, metal included (tub 70.0 − cell 65.0 − tray wall 1.0 − flat contact 0.5 − half the clearance 0.4). Guide step A3 measures it. Thicker: welded tabs, arranged before the body goes on.
+- **Wires:** AWG16 out over the + ends and through the tub's window to J-PK, both plugs unchanged. The XH plug parks where the PH break was.
+- **Charging:** hatch screws out (4), tray down, both plugs to the charger. W02B and the PH break are dropped. The rear XT30 and XH ports have no use then; they stay in the CAD until the rear panel is redone (home-build audit 2.6).
+- **Dropped from the CAD:** welded pack, CH-078 straps, CH-079 foam, PCB-17 cards, PH break, W02P, W02B. The pockets in the regulator plate stay (they clear the wires at the board's ends).
+- **Still open:** the full-robot fuse and holder (after the current is measured); the BF-013A stops at 6 A.
+
+**Checks (2026-12-30/31):** `check_d156_battery` 43/43 (fit, wires, straight drop of 30 mm, holder block on the chassis), `check_chassis_harness` 116/116, `check_d106_harness` 133/133, `check_bay_tub` 37/37. `check_assembly_paths` 44/44, `check_rear_panel_ports` 15/15, `check_d095_mass` 5/5 (tipping limit 1.676 neutral, 1.652 worst head pose, minimum 1.582), `check_pcb_integration` pass with six boards. These prove space, not that the contacts work: every contact size is `E`. `check_ch103_protection.py`, `check_balance_channel.py` and `study_ch103_fuse_fit.py` test parts that are gone; retired.
+
+## D-157
+
+**2026-12-31 · No custom circuit boards: PCB-08, 09, 10, 11, 12 and 15 cancelled, hand-wired replacements designed and put in the CAD · ACTIVE (builder: "we are going ahead with cancelling all custom pcb plans"); nothing built**
+
+How each part is wired and tested: [04-hand-wired/README.md](04-hand-wired/README.md). The board designs, their checks and pages moved to [archive/custom-pcbs](../../archive/custom-pcbs/README.md).
+
+**Why:** four boards were left. Built by hand they cost ₹8,200 to 8,800 and about 500 joints, 44 of them on parts 1 × 0.5 mm. Rechecked twice against the builder's own list of reasons to keep them (30 and 31 Dec): each reason was either met without a board or small.
+
+**What replaces them**
+- **Controller (PCB-10):** the received ESP32 on a 5 × 7 cm dot board, one hole row snapped off. It goes on the two uprights printed in December as they are, tied with wire. The ESP32's own watchdog replaces the separate chip.
+- **Five signal plugs, 3 to 8 ways, all different sizes,** so the body still lifts off and none can be swapped. 26 wires instead of 34.
+- **Pi (PCB-09):** jumper wires on its pins. Pins 2 and 4 (5 V) covered. Fan always on. The Pi gets its own four screws back.
+- **Neck (PCB-08):** two plugs of different sizes and three yaw splices on a plastic card in the printed cradle. 100 Ω stays in the servo ground reference. W47 drops from twelve wires to seven.
+- **Head controller (PCB-12):** none. The base ESP32 pulls the servo line itself through an open-drain pin with a 1 kΩ pull-up. The display gets RS-485 from a MAX485 chip on the dot board.
+- **Status light (PCB-11):** a yellow 3 mm LED in the crown's window hole, optional.
+- **Nose (PCB-15):** the bare chip, already decided in D-154.
+
+**Goes with them**
+- **INA226 monitor (CH-099) and its shunt:** its plug was on PCB-09, and the shunt swap had failed the home-build audit. Battery voltage goes to the ESP32 through four 10 kΩ resistors. The switched bus current is no longer measured.
+- **The button buffer:** the red button goes straight to the power switch. A press cuts power at once.
+- **All Micro-Fit plugs:** J-S18-H and J-S18-Y become halves of 2S balance leads. No crimping is left on the robot.
+
+**Corrections to what I told the builder earlier**
+- **The uprights are printed** (received 2026-12-14, with the body frame). The audit said they weren't and that they needed a redraw. The dot board is drawn to fit them; no reprint.
+- **The servo adapter does not fit in the robot.** The 30 Dec check skipped the two WAGO connectors under the tray, because their labels count as wiring. So the ESP32 drives the servos directly; the adapter stays the desk tool.
+- **A whole 5 × 7 cm board would sit 0.1 mm behind the right motor driver's terminal** when the body comes down, hence the snapped row (2.8 mm clear).
+
+**CAD:** `final/v1/cad/d157_no_custom_boards.py` (new group `Hand-wired electronics (D-157)`), `makad-v1.step.py` tables, `d107_umbilical.py`, `head_harness.py`, `body_harness.py`, `chassis_harness.py`, `d109_routes.py`, `body_harness_endpoints.py`, `module_checks.py`; wire paths in `d157-routes.json` (`route_d157.py`). `pcb_integration.py` and the `check_pcb*` scripts are archived. Printed parts keep their old names (`D107_PCB08_REMOVABLE_KEEPER`, `BODY_FRAME_C3_CARRIER_UPRIGHT_*`), and so do two sensor leads (`GP2Y_J10_8_SOLDERED_LEAD_RESERVE`, `TCRT_REAR_J10_10_PIGTAIL`).
+
+**Checks:** run 2026-12-31 on the final geometry. They prove room, not that a circuit works.
+- **Boards:** `check_d157_no_boards` 31/31 (nothing of the six boards left, each replacement clear, pin map, arithmetic), `check_d157_head` 7/7.
+- **Wires:** `check_body_harness` 68/68, `check_body_endpoints` 39/39, `check_d109_placements` 6/6, `check_d109_routes` 62/62 (two old failures went with the boards), `check_chassis_harness` 116/116, `check_d106_harness` 133/133, `check_d107_body` 25/25, `check_d107_neck` 13/13, `check_d107_functional` 10/10, `check_body_vs_head` 32/32, `check_d131_servo_hub` 14/14, `check_d148_driver_leads` 58/58.
+- **Building and service:** `check_assembly_paths` 44/44, `check_d109_service` 15/15, `check_d096_bodylift` 26/26, `check_bay_tub` 37/37, `check_bay_tray` 24/24, `check_bay_rear` 20/20, `check_d129_body_print` 11/11, `check_d156_battery` 43/43, `check_imu_adapter` 28/28, `check_amp_mount` 10/10, `check_rear_panel_ports` 15/15.
+- **Mass:** `check_d095_mass` 5/5, `check_d107_mass` 3/3, `check_d109_mass` 3/3.
+- **`check_nose_keel_print` 40/42:** it had stopped on an import error for weeks; repaired. The two failing rows want the floor sensor on its shims, which D-150 replaced with putty. Not part of this decision.
+- **Found by these runs and fixed:** ten wire paths too close to other parts, a display wire through the camera cable's clamp, and the two body-lift plugs still drawn as Micro-Fit.
+
+**Tipping (steel ballast, worst head pose, full turn):** 4.6 % above the limit, from 4.2 % before; the robot is about 32 g lighter. With the body wires at their routed places it is 3.2 %. One stricter row in that run (it adds 10 g to the camera cable) wants 3 % and gets 2.3 to 2.5 %; it failed before D-157 too, at 1.4 %. Weigh and tip-test the real robot.
+
+**Not proven:** every size of the dot board and plugs (typical, not received); the servo line over about 1 m from the ESP32; the Pi link and sound with the motors running; the freeze test. Order of tests in 04-hand-wired §7. If the servo line fails on both routes, PCB-12 is the one board to look at again.
+
+**Superseded, for the custom boards only:** D-038, D-058, D-060, D-062, D-064, D-065, D-068, D-092, D-098, D-102, D-119, D-122, D-138, D-140, D-142, D-143, D-145, D-147. Amended: D-095 (M6 and the button buffer go), D-107 (twelve wires to seven), D-109 (W24, W40 sense, W44 and the J6 lead go), D-112, D-144 (J6 break goes), D-154 (its plug).

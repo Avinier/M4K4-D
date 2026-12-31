@@ -12,7 +12,7 @@ Plug in ONE servo at a time. Run from project/03-build/bench:
 
 Make the venv once:  uv venv .venv && uv pip install --python .venv feetech-servo-sdk pyserial
 
-Register addresses: project/03-build/04-pcbs/feetech-link-contract.md and the Feetech
+Register addresses: archive/custom-pcbs/04-pcbs/feetech-link-contract.md and the Feetech
 STS memory table. IDs for Makad: yaw 1, pitch 2, roll 3, at 1 Mbps (baud code 0).
 """
 import argparse

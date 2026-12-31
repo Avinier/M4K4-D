@@ -139,17 +139,6 @@
    "ok": true,
    "minima": [
     [
-     "PCB12_J1",
-     [
-      1.0,
-      "GHR_J1",
-      [
-       43.0,
-       21.0
-      ]
-     ]
-    ],
-    [
      "HEAD_CAMERA_HDMI",
      [
       0.2,
@@ -183,9 +172,9 @@
      ]
     ],
     [
-     "PCB12_J2_BRANCH",
+     "DISPLAY_DATA",
      [
-      0.2037,
+      1.9421,
       "CLAMP_JAW",
       [
        43.0,

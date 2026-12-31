@@ -2,10 +2,10 @@
 
 The printed parts of [body v1](../../03-build/02-body/v1/BOM.md): 22 STLs in [`stl/`](stl/), one [part card](cards/) each, and two Bambu Studio projects for an A1 in [`slicer/`](slicer/).
 
-**2026-12-14: B1–B3 printed by Gaurav Bohra Designs from `body_a1_petg.3mf` as sent, and received (₹1,442).** All 14 PETG parts arrived and match the current CAD; the ASA plates S1–S2 aren't printed yet. Findings, expected weights and the fit tests to do now are in [receipt-2026-12-14.md](receipt-2026-12-14.md); the print log is [log.md](log.md). Before assembly, clear the PCB-08 board slot and the camera-ribbon passage on the frame, and sand the gear's tooth-root ring flat. The drive hub has the known counterbore fault and will likely be reprinted.
+**2026-12-14: B1–B3 printed by Gaurav Bohra Designs from `body_a1_petg.3mf` as sent, and received (₹1,442).** All 14 PETG parts arrived and match the current CAD; the ASA plates S1–S2 aren't printed yet. Findings, expected weights and the fit tests to do now are in [receipt-2026-12-14.md](receipt-2026-12-14.md); the print log is [log.md](log.md). Before assembly, clear the neck shelf's slot (drawn for PCB-08; a plastic card goes there now, [D-157](../../03-build/decisions.md#d-157)) and the camera-ribbon passage on the frame, and sand the gear's tooth-root ring flat. The drive hub has the known counterbore fault and will likely be reprinted.
 
 **2026-12-05: body print-release review ([03-build/02-body/v1/print-release-review.md](../../03-build/02-body/v1/print-release-review.md)).** The 2026-12-04 export came before the release steps, so they were run afterwards:
-- [D-129](../../03-build/decisions.md#d-129) fixes two body-frame defects found there. The rear-right J13 bolt couldn't be keyed with the frame on, so a Ø3.5 key slot goes through the PCB-08 cradle corner. The keeper's M2 pilot had 0.2 mm of wall, so the boss and keeper grow 1.4 mm.
+- [D-129](../../03-build/decisions.md#d-129) fixes two body-frame defects found there. The rear-right J13 bolt couldn't be keyed with the frame on, so a Ø3.5 key slot goes through the neck shelf's corner. The keeper's M2 pilot had 0.2 mm of wall, so the boss and keeper grow 1.4 mm.
 - The uprights get their own BOM row (BO-074).
 - BO-025 and BO-054 are re-exported and the projects re-sliced; nothing else changed.
 - **Print-ready, strictly:** only the foot, arch pods and trims. Every other print fits a bought part that hasn't been measured yet; the review lists what each one waits for.
@@ -13,11 +13,11 @@ The printed parts of [body v1](../../03-build/02-body/v1/BOM.md): 22 STLs in [`s
 
 **2026-12-04: exported again and sliced for a Bambu A1.**
 - **Exported again.** The body frame had picked up the D-119 rear-beam change on 2026-11-20, after the 2026-11-18 export.
-- **New exports:** the yaw stage, the PCB-08 keeper, the amber button bezel and the two C3 carrier uprights (BO-074 since 2026-12-05).
+- **New exports:** the yaw stage, the neck shelf keeper, the amber button bezel and the two C3 carrier uprights (BO-074 since 2026-12-05).
 - **Changed orientations.** The orientations were chosen by slicing each candidate (see [orientation](#orientation)).
 - **Checks.** `final/v1/cad/export_body_prints_stl.py` passes 90/90 checks: closed mesh, CAD volume, on the bed, fits the A1, and the solid zones land on the frame. CH-108 comes from `export_d095_prints_stl.py` and is unchanged since 2026-11-07.
 
-The PCB-08 cradle, the W47 saddle (BO-069) and the B0091 cradle (BO-070) are part of the body-frame print, not separate parts. The audio hub cradle no longer exists in the CAD.
+The neck shelf, the W47 saddle (BO-069) and the B0091 cradle (BO-070) are part of the body-frame print, not separate parts. The audio hub cradle no longer exists in the CAD.
 
 Materials and colours are from the [print guide](../../03-build/final/v1/printguide.md#4-colour-scheme) and the [filament log](../filament-log.md):
 - **ASA:** 3Idea white, painted after printing.
@@ -31,7 +31,7 @@ The sliced files are git-ignored and rebuilt by the tool, as shown under "Rebuil
 
 | File | Plate | Parts | Time | Filament | Of which support |
 |---|---|---|---|---|---|
-| [`body_a1_petg.3mf`](slicer/body_a1_petg.3mf) | **B1** | Body frame (upside down), rear-bay plate, C3 uprights ×2, front-left foot, PCB-08 keeper | 10 h 03 m | 174.9 g | 41.1 g |
+| [`body_a1_petg.3mf`](slicer/body_a1_petg.3mf) | **B1** | Body frame (upside down), rear-bay plate, C3 uprights ×2, front-left foot, neck shelf keeper | 10 h 03 m | 174.9 g | 41.1 g |
 | | **B2** | Compute tray; yaw cartridge housing, clamp ring, hub gear, rotor, servo drive hub | 3 h 53 m | 64.0 g | 3.9 g |
 | | **B3** | Pinion sprung half, yaw spring seat | 18 m | 2.6 g | 0 |
 | [`body_a1_asa.3mf`](slicer/body_a1_asa.3mf) | **S1** | Body shell (roof down) | 6 h 58 m | 153.5 g | 17.2 g |
@@ -44,7 +44,7 @@ Times, weights and support are from the Bambu Studio 2.9.2 CLI (re-sliced 2026-1
 - **B3:** drawn round the MISUMI spring's catalogue free angle and coil height ([D-127](../../03-build/decisions.md#d-127)), and the spring hasn't arrived. If the received spring differs, reprint both parts (18 m, 2.6 g).
 - **S1:** printed before the adhesive-clip/W27 shell mock-up and the four-mic overlay bench test ([TODO](../../03-build/TODO.md)). Do both on the first shell. If either fails, the shell is reprinted (7 h, 153.5 g of ASA), the costliest reprint in the set.
 
-**CH-108 (B1):** its cradle rims are drawn round unmeasured board outlines. Under the exception it prints as drawn; check it against the power switch and INA226 when they arrive.
+**CH-108 (B1):** its cradle rims are drawn round unmeasured board outlines. Under the exception it prints as drawn; check it against the power switch when it arrives. The INA226 cradle stays empty (D-157).
 
 ### Settings
 
@@ -56,7 +56,7 @@ All presets are Bambu Lab A1 0.4 nozzle, 0.20 mm Standard, on the textured PEI p
 | Yaw stage | Housing, clamp ring, hub gear, rotor, drive hub, pinion half, spring seat | 0.16 mm | 4 | 35 % gyroid | Tree (auto) on housing, gear, rotor, hub | — | Slower walls (outer 60, inner 120 mm/s) for the gear teeth and bearing seats; no hole compensation (these first prints are the fit test, [rule 5](../README.md#rules)) |
 | Skins | Shell, panels, pods, trims, bezel | 0.20 mm | 4 | 35 % gyroid | Tree (auto) on the shell and panels | 5 mm outer; 8 mm on the shell and the standing panels | ASA slot: part fan max 40 % (preset 80 %), min 10 %, overhang fan 60 %; nozzle 260 °C, bed 100 °C (preset) |
 
-**D-107 solid zones.** [d107-corrections.md](../../03-build/final/v1/d107-corrections.md) asks for solid infill at the PCB-08 hanger web, its plate root, the rear and front beams, the upper tie and its rear-crossrail root, and the W47 saddle gusset. The 35 % sparse infill must not be used there.
+**D-107 solid zones.** [d107-corrections.md](../../03-build/final/v1/d107-corrections.md) asks for solid infill at the neck shelf's hanger web, its plate root, the rear and front beams, the upper tie and its rear-crossrail root, and the W47 saddle gusset. The 35 % sparse infill must not be used there.
 - **Where they come from.** The export writes the five zones into the body-frame row of `stl/manifest.json` as boxes in STL coordinates. The project tool adds them to the frame as modifier parts at 100 % infill.
 - **Checked in the G-code.** Infill inside the zones is 1.3 to 2.2 times heavier than without them, and the plate gains 1.4 g. The rear beam is 3.2 mm thick, so it is almost all walls anyway.
 - **Bambu labels this infill "Sparse infill" even at 100 %**, so the feature name in the preview doesn't show the zones.
@@ -112,11 +112,11 @@ Each row is the part card ([workflow](../workflow.md#part-card)). For the first-
 
 | ID | Label in the CAD | Qty | Material, colour | Printer | Orientation | Critical | Settings | Status |
 |---|---|---|---|---|---|---|---|---|
-| BO-025 | `BODY_FRAME_MAIN_PRINT` (with the PCB-08 cradle, BO-069 saddle and BO-070 B0091 cradle; D-129 J13 key slot and keeper boss) | 1 | PETG, Sunlu Oak | A1, B1 | Upside down: yaw plate on the bed; tree supports | Feet, yaw plate and its inserts, shell joints; D-107 cradle and saddle 100 N proof | Structure + 5 solid zones, 5 mm brim | PRINTED (B1, received 2026-12-14; clear the PCB-08 channel and camera-ribbon passage, [receipt](receipt-2026-12-14.md)) |
+| BO-025 | `BODY_FRAME_MAIN_PRINT` (with the neck shelf, BO-069 saddle and BO-070 B0091 cradle; D-129 J13 key slot and keeper boss) | 1 | PETG, Sunlu Oak | A1, B1 | Upside down: yaw plate on the bed; tree supports | Feet, yaw plate and its inserts, shell joints; D-107 cradle and saddle 100 N proof | Structure + 5 solid zones, 5 mm brim | PRINTED (B1, received 2026-12-14; clear the neck shelf's slot and the camera-ribbon passage, [receipt](receipt-2026-12-14.md)) |
 | BO-026 | `BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE` | 1 | PETG, Sunlu Oak | A1, B1 | As installed; tree supports | Captive M4 nut, slide, side screws | Structure | PRINTED (B1, received 2026-12-14) |
-| BO-074 (row added by D-129; CH-047 is their screws and inserts) | `BODY_FRAME_C3_CARRIER_UPRIGHT_1`, `_2` | 2 | PETG, Sunlu Oak | A1, B1 | Lying on the +X side, no supports | Hook over the DevKitC top edge, M2.5 insert hole, pin-tail reliefs | Structure | PRINTED (B1, received 2026-12-14) |
-| CH-108 | `REAR_BAY_MODULE_PLATE` (D-095: power switch and INA226 behind the rear panel) | 1 | PETG, Sunlu Oak | A1, B1 | On its back (−X) face: counterbores on the bed; no supports | Two Ø3.4 M3 holes with Ø6.4 counterbores; cradle rims 0.25 mm round the boards (UNMEASURED outlines: check on the received switch and INA226) | Structure | PRINTED (B1, received 2026-12-14; export 2026-11-07, [D-099](../../03-build/decisions.md#d-099)) |
-| BO-054 | `D107_PCB08_REMOVABLE_KEEPER` (1.4 mm wider, D-129) | 1 | PETG, Sunlu Oak | A1, B1 | As installed, no supports | Fit on the PCB-08 edge cradle, M2 hole | Structure | PRINTED (B1, received 2026-12-14) |
+| BO-074 (row added by D-129; CH-047 is their screws and inserts) | `BODY_FRAME_C3_CARRIER_UPRIGHT_1`, `_2` | 2 | PETG, Sunlu Oak | A1, B1 | Lying on the +X side, no supports | Hook over the dot board's top edge, pin-tail reliefs; the insert holes are not used (D-157) | Structure | PRINTED (B1, received 2026-12-14) |
+| CH-108 | `REAR_BAY_MODULE_PLATE` (D-095: power switch behind the rear panel) | 1 | PETG, Sunlu Oak | A1, B1 | On its back (−X) face: counterbores on the bed; no supports | Two Ø3.4 M3 holes with Ø6.4 counterbores; cradle rims 0.25 mm round the boards (UNMEASURED outlines: check on the received switch) | Structure | PRINTED (B1, received 2026-12-14; export 2026-11-07, [D-099](../../03-build/decisions.md#d-099)) |
+| BO-054 | `D107_PCB08_REMOVABLE_KEEPER` (1.4 mm wider, D-129) | 1 | PETG, Sunlu Oak | A1, B1 | As installed, no supports | Holds the plastic card in the neck shelf; M2 hole | Structure | PRINTED (B1, received 2026-12-14) |
 | BO-033 | `COMPUTE_TRAY` | 1 | PETG, Sunlu Oak | A1, B2 | As installed, no supports | Pi and cooler clearance, three tray supports | Structure | PRINTED (B2, received 2026-12-14) |
 | BO-057 | `YAW_CARTRIDGE_HOUSING` | 1 | PETG, Sunlu Oak | A1, B2 | As installed; tree supports | Bearing seat, hard-stop bumps, M3 insert holes, spring-seat notch | Yaw stage | PRINTED (B2, received 2026-12-14) |
 | BO-049 | `YAW_BEARING_CLAMP_RING` | 1 | PETG, Sunlu Oak | A1, B2 | Flat, no supports | Flat clamp face, three M2 holes | Yaw stage | PRINTED (B2, received 2026-12-14) |

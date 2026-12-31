@@ -1,7 +1,7 @@
 {
  "script": "check_bay_rear",
- "passed": 23,
- "total": 23,
+ "passed": 20,
+ "total": 20,
  "rows": [
   {
    "check": "arms_on_rail_no_overlap",
@@ -69,14 +69,6 @@
    "distance_to_plate": 0.0
   },
   {
-   "check": "in_cradle_M6_INA226_R010_BOARD_UNMEASURED",
-   "ok": true,
-   "board_back_x": -46.1,
-   "pad_top_x": -46.1,
-   "overlap_mm3": 0.0,
-   "distance_to_plate": 0.0
-  },
-  {
    "check": "switch_terminal_edge_open",
    "ok": true,
    "switch_y_max": -1.5991,
@@ -123,20 +115,6 @@
    "clashes": [],
    "min_gap": 3.0,
    "nearest": "POWER_BUTTON_MUSHROOM_HEX_LOCKNUT_20_AF_ESTIMATED"
-  },
-  {
-   "check": "clear_M6_INA226_R010_BOARD_UNMEASURED",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 3.0,
-   "nearest": "POWER_BUTTON_MUSHROOM_HEX_LOCKNUT_20_AF_ESTIMATED"
-  },
-  {
-   "check": "clear_M6_INA226_PARTS_ENVELOPE_UNMEASURED",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 3.0,
-   "nearest": null
   },
   {
    "check": "clear_CHARGE_SPLICE_HEATSHRUNK_AWG16",

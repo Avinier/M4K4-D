@@ -1,5 +1,7 @@
 # Simplification plan: minimal safety, off-board charging, bought modules
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
+
 | Field | Value |
 |---|---|
 | Status | **Applying; levels 0–4, 6–8 done (2026-11-07).** Builder decisions D1–D6 and sub-decisions Q1–Q9 taken (§6); §7 tracks implementation and the Level 5 electrical HOLD |
@@ -124,15 +126,15 @@ These are system records, outside `03-build`. The [03-build rule](README.md) say
 | [D-083](decisions.md#d-083) to [D-091](decisions.md#d-091) PCB-02 | Superseded |
 | [D-068](decisions.md#d-068) PCB-10 | Kept; amend the note that `J10-12` mates PCB-03 |
 
-### 4.3 PCB work area ([04-pcbs](04-pcbs/README.md))
+### 4.3 PCB work area ([04-pcbs](../../archive/custom-pcbs/04-pcbs/README.md))
 
 | Item | Change |
 |---|---|
-| [README](04-pcbs/README.md) board register | Rows 02, 03, 04, 05, 06, 07 and 13 → "Bought / superseded by D-093"; rows 08 and 12 rescoped |
-| [workflow.md](04-pcbs/workflow.md) tracker | 7 rows remain; the design batch is PCB-08, 12, 14 |
-| [power-boards.md](04-pcbs/power-boards.md) | Banner: superseded except §2.1–2.2 and §3 |
-| [charge-path.md](04-pcbs/charge-path.md) | Banner: superseded |
-| [open-items.md](04-pcbs/open-items.md) | CP-OI-01 to -15 closed as "superseded by D-093", not deleted |
+| [README](../../archive/custom-pcbs/04-pcbs/README.md) board register | Rows 02, 03, 04, 05, 06, 07 and 13 → "Bought / superseded by D-093"; rows 08 and 12 rescoped |
+| [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md) tracker | 7 rows remain; the design batch is PCB-08, 12, 14 |
+| [power-boards.md](../../archive/custom-pcbs/04-pcbs/power-boards.md) | Banner: superseded except §2.1–2.2 and §3 |
+| [charge-path.md](../../archive/custom-pcbs/04-pcbs/charge-path.md) | Banner: superseded |
+| [open-items.md](../../archive/custom-pcbs/04-pcbs/open-items.md) | CP-OI-01 to -15 closed as "superseded by D-093", not deleted |
 | `pcb-02`, `03`, `04`, `05`, `06`, `07`, `13` folders | README banner "Superseded by D-093". **Keep the KiCad files**: they are reference for a v2 with in-robot charging or custom audio |
 | `pcb-08` README | New inputs: yaw servo plug (`+11V1_YAW`, GND, `SERVO_DATA`); remove the `W23a`/`W23b` sideband and `ARM_REQ` |
 | `pcb-12` README | Remove the TPS3436 watchdog and the D-082 `ARM_REQ` section |
@@ -320,8 +322,8 @@ The changes are applied in these levels. Q1–Q9 are decided (§6).
 | Level | What | Kind | Depends on | Status |
 |---|---|---|---|---|
 | 0 | **Decisions:** [D-093](decisions.md#d-093) in the ledger; PCB-09 branch merged to `main` | Record | — | **Done 2026-11-06** |
-| 1 | **Architecture docs:** superseded banners on [power-boards.md](04-pcbs/power-boards.md) and [charge-path.md](04-pcbs/charge-path.md); CP-OI-01 to -15 closed as superseded in [open-items.md](04-pcbs/open-items.md) | Doc cleanup | — | **Done 2026-11-06** |
-| 2 | **Board docs:** [04-pcbs](04-pcbs/README.md) register and [workflow](04-pcbs/workflow.md) tracker; superseded banners on PCB-02, 03, 04, 05, 06, 07, 13; new inputs in the PCB-08, 10, 12 READMEs (§4.3) | Doc cleanup | — | **Done 2026-11-06** |
+| 1 | **Architecture docs:** superseded banners on [power-boards.md](../../archive/custom-pcbs/04-pcbs/power-boards.md) and [charge-path.md](../../archive/custom-pcbs/04-pcbs/charge-path.md); CP-OI-01 to -15 closed as superseded in [open-items.md](../../archive/custom-pcbs/04-pcbs/open-items.md) | Doc cleanup | — | **Done 2026-11-06** |
+| 2 | **Board docs:** [04-pcbs](../../archive/custom-pcbs/04-pcbs/README.md) register and [workflow](../../archive/custom-pcbs/04-pcbs/workflow.md) tracker; superseded banners on PCB-02, 03, 04, 05, 06, 07, 13; new inputs in the PCB-08, 10, 12 READMEs (§4.3) | Doc cleanup | — | **Done 2026-11-06** |
 | 3 | **Modules:** pick each part, check India stock, get dimensions and STEPs (§2, risks R1, R2, R7) | New design | — | **Done 2026-11-07**: [D-094](decisions.md#d-094), [module-selection.md](module-selection.md) |
 | 4 | **CAD** in `final/v1/cad`: module bays, rear-panel ports, balance-lead channel, mic and amp mounts, IMU adapter; targeted checks; mass/CoM (§4.5–4.8) | New design | 3 | **Done 2026-11-07**: [D-095](decisions.md#d-095); outlines of M6, M8, M9 unmeasured |
 | 5 | **Harness:** rewrite [05-harness](05-harness/README.md) power tree, wire list, pinouts, service procedures and buy list (§4.4) | New design | 3, 4 | **Topology documented; electrical HOLD 2026-11-07**: [D-096](decisions.md#d-096). ~16 A coincident low-pack demand exceeds the assumed 13 A connector rating and R010 shunt minimum; cut lengths, PNs and break/star CAD fit also open; CAD reserves for the four body-lift plugs and star splices placed in [D-099](decisions.md#d-099) |

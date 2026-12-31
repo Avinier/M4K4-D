@@ -11,7 +11,7 @@ from build123d import Compound
 import module_checks as C
 import d107_umbilical as U
 import check_d095_mass as D
-import pcb_integration as P
+import d157_no_custom_boards as D157
 
 HERE=Path(__file__).resolve().parent
 
@@ -43,16 +43,18 @@ def main():
     add('source PCB14 rotor posts removed',dv*D.PETG_BODY/1000,cc,'E exact edited-minus-source volume')
     add('cassette screws removed',-.6,(16,0,135),'E three M2×6')
     # No PCB-16, D-104 or D-105 rows exist in the D-095 baseline.
-    core=next(sh for label,sh in P.raw_parts(8) if label.endswith('_PCB'))
-    v08=C.volume(core);m08=v08*1.85/1000
-    j88=sum(g for n,g,c,w in rep['added_rows']['rows'] if n=='YAW_JUNCTION_J8_8_FEETECH_5264_3P_HEADER')
-    add('PCB08 rev B replaces existing allowance',m08+3.+.5+.4+.02+.42-3.-j88,(-5,-33.5,116),
-        'E measured FR4 core + two 1.5 g Micro-Fits + two .25 g GH + .4 g SPOX + .02 g R1 + .42 g isolated inner fills; replaces 3 g plus D-095 header')
+    # D-157: every custom board out, the hand-wired replacements in (E).
+    reg={n:c for n,g,c,_ in M.MASS_ROWS}
+    row={'PCB-10 with its connectors out':'C3_CARRIER_PCB10','PCB-09 out':'C0_LINK_ADAPTER_PCB09','PCB-08 out':'YAW_JUNCTION_PCB08'}
+    for n,(g,c,why) in D157.MASS.items(): add('D-157 '+n,g,tuple(c) if c else tuple(reg[row[n]]),why)
+    hw=lambda x,y,z:(origin[0]+x,y,origin[2]+z)
+    add('D-157 head controller allowance out',-20.,hw(-29.5,-29.,39.75),'E mass-placement.json C2 installed allowance (the ESP32-S3-Zero and PCB-12)',True)
+    add('D-157 status LED: 3 mm LED for the board allowance',-4.,hw(-6.,15.2,91.8),'E 5 g allowance to 1 g',True)
     printed('body camera cradle',U.body_camera_mount())
     printed('body strain relief',U.body_clamp())
-    printed('PCB08 edge cradle',U.pcb08_cradle())
-    printed('PCB08 removable keeper',U.pcb08_keeper())
-    add('PCB08 keeper screw',.15,(6.5,-19,114),'E M2×4')
+    printed('neck shelf cradle',U.neck_shelf())
+    printed('neck shelf keeper',U.neck_keeper())
+    add('neck shelf keeper screw',.15,(6.5,-19,114),'E M2×4')
     add('B0091 body board and static HDMI share',10.8,U.BODY_BOARD,'E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g of the HDMI lead')
     # M006 already owns 8 g of CSI cable/relief. Replace this allowance with
     # the adapter, 150mm ribbon and a conservative half-cable share.
@@ -157,7 +159,7 @@ def main():
         return out
     steel=sweep([]);cu=sweep([copper])
     r.check('mass_rows',True,rows=delta,net_delta_g=sum(g for n,g,c,w in delta),
-            retained_allowances='M008 C2 20 g; M020 wires and fanout 15 g; neither double counted',
+            retained_allowances='M020 wires and fanout 15 g; M008 C2 20 g is taken out by D-157',
             note='D/E estimates only; D-095 baseline before D-104/105; full 360° yaw and actual 1° pitch/roll centroid sweep')
     r.check('mass_and_tipping',steel['margin_pct']>=1.5,steel=steel,copper=cu,minimum=D.A_TIP_MIN,
             ballast_choice='steel restored' if steel['margin_pct']>=3 else 'retain copper',

@@ -34,15 +34,15 @@ States follow the [BOM](project/03-build/BOM.csv): selected parts are settled bu
 |---|---|---|
 | Face display | Waveshare ESP32-S3-LCD-4.3, **no-touch, SKU 30493**: 800×480 IPS with on-board ESP32-S3/LVGL renderer | [display study](project/01-system/display-candidate-study.md) |
 | Head camera | Raspberry Pi Camera Module 3 **Wide**, **SC0874**; ribbon crosses pitch and roll in a free loop behind the head | [D-105](project/03-build/decisions.md#d-105) |
-| Main compute (C0) | **Raspberry Pi 5, 2 GB** with the official Active Cooler, on PCB-09 (2 × RS-422 link adapter) | [D-048](project/03-build/decisions.md#d-048), [04-pcbs](project/03-build/04-pcbs/README.md) |
-| Head motion controller (C2) | Waveshare **ESP32-S3-Zero** on the custom PCB-12 carrier | [D-102](project/03-build/decisions.md#d-102) |
-| Base controller (C3) | Espressif **ESP32-S3-DevKitC-1 v1.1** on the custom PCB-10 carrier | [04-pcbs](project/03-build/04-pcbs/README.md) |
+| Main compute (C0) | **Raspberry Pi 5, 2 GB** with the official Active Cooler; jumper wires on its pins | [D-048](project/03-build/decisions.md#d-048), [D-157](project/03-build/decisions.md#d-157) |
+| Head motion controller | None: the base controller drives the head servos too | [D-157](project/03-build/decisions.md#d-157) |
+| Controller (C3) | Espressif **ESP32-S3-DevKitC-1 v1.1** on a plain dot board: wheels, sensors and head servos | [04-hand-wired](project/03-build/04-hand-wired/README.md) |
 | Head actuators | Yaw: **Waveshare ST3215-HS** at 11.1 V. Pitch and roll: **Feetech STS3045M** at 6.3 V. Candidates until bench tests B1–B6 | [D-046](project/03-build/decisions.md#d-046)–[D-049](project/03-build/decisions.md#d-049) |
 | Drive | **ThinkRobotics MOT3001-6V230RPM** encoder gearmotors (received), two DRV8833 carriers, printed PETG/TPU wheels, Pololu #2691 ball caster | [D-003](project/03-build/decisions.md#d-003) |
 | Battery | **2S1P Samsung INR18650-25R** (7.2 V, 18 Wh) with a bought TIFPS0629 protection board and copper ballast; charged off-board (ISDT PD60) | [D-093](project/03-build/decisions.md#d-093) |
-| Power | Pololu #2813 pushbutton switch, two S18V20ALV servo rails, two S13V30F5 5 V rails, INA226 monitor | [D-094](project/03-build/decisions.md#d-094), [module selection](project/03-build/module-selection.md) |
+| Power | Pololu #2813 pushbutton switch, two S18V20ALV servo rails, two S13V30F5 5 V rails | [D-094](project/03-build/decisions.md#d-094), [module selection](project/03-build/module-selection.md) |
 | Audio and IMU | Visaton K 50 WP speaker, MAX98357A amp, 4 × INMP441 mics, Adafruit LSM6DSOX base IMU | [D-094](project/03-build/decisions.md#d-094) |
-| Control split | C0 owns semantic behaviour; D1 renders eyes; C2 owns head trajectory and local safety; C3 owns base loops and local hazards. Links are differential UART; C2 relays face/light state locally | [control topology](project/01-system/control-topology-options.md) |
+| Control split | C0 owns semantic behaviour; D1 renders eyes; C3 owns wheels, head servos and local hazards (no C2 since [D-157](project/03-build/decisions.md#d-157)). The Pi link is plain serial with a CRC on every message; the display gets RS-485 from C3 | [control topology](project/01-system/control-topology-options.md) |
 
 ## Current build state
 
@@ -51,7 +51,7 @@ The design is ahead of the physical robot. The whole-robot CAD is integrated and
 | Area | State (2026-11-12) |
 |---|---|
 | CAD | Chassis, body and head v1 are integrated in `final/v1` with targeted checks. Tipping margin a_tip 1.670 neutral / 1.646 worst pose against 1.582 ([D-095](project/03-build/decisions.md#d-095)); camera-loop ballast keeps the worst-yaw margin above 1.5% ([D-105](project/03-build/decisions.md#d-105)). Not yet a fabrication release for body and head. |
-| Electrical | D-093 replaced the custom power boards with bought modules. The [harness](project/03-build/05-harness/README.md) topology is drawn but on **electrical HOLD** ([D-096](project/03-build/decisions.md#d-096)). Custom boards: PCB-09 rev B routed; PCB-10/11/15 rev A; PCB-08/12/14/16 rev A drafts, not ordered. |
+| Electrical | Bought power modules ([D-093](project/03-build/decisions.md#d-093)) and **no custom circuit boards** since 2026-12-31 ([D-157](project/03-build/decisions.md#d-157)): a dot board, ready-wired plugs and jumper wires instead. The [harness](project/03-build/05-harness/README.md) is released for build with conditions. |
 | Procurement | Modules and small parts ordered 2026-11-08; deliveries logged in [BOM-deliveries.md](project/03-build/BOM-deliveries.md). Open actions in [TODO.md](project/03-build/TODO.md). |
 | Printing | Chassis print package exported to [04-print](project/04-print/README.md); body and head prints not started. |
 | Software / firmware | [Firmware requirements](project/03-build/04-software/firmware-requirements.md) recorded; timebase, link contract and behaviour are specified more than implemented. |
@@ -64,9 +64,9 @@ The design is ahead of the physical robot. The whole-robot CAD is integrated and
 - **Receive and measure** the ordered parts; record them in the BOM and correct dependent CAD.
 - **Run the bench tests**: power switch, servo and 5 V rails (N1–N12), Feetech actuators (B1–B6), pack protection acceptance.
 - **Clear the harness HOLD** from measured peaks, then build and test the harness.
-- **Finish the custom boards** (PCB-08, 12, 14, 16) and order all of them together.
+- **Test the servo line** from the Mac, then from the ESP32 ([04-hand-wired §7](project/03-build/04-hand-wired/README.md#7-tests-in-this-order)), and order the plugs and dot board.
 - **Print and assemble the chassis**, then body and head, through [04-print](project/04-print/README.md).
-- **Implement firmware and software** on the same timeline: C2/C3, C0 behaviour and perception, the serial link and face rendering.
+- **Implement firmware and software** on the same timeline: C3, C0 behaviour and perception, the serial link and face rendering.
 
 ## Documents
 
@@ -83,7 +83,7 @@ The design is ahead of the physical robot. The whole-robot CAD is integrated and
 - [03-build overview](project/03-build/README.md): status, file map and build rules
 - [Decisions ledger](project/03-build/decisions.md), [BOM](project/03-build/BOM.csv), [simplification plan](project/03-build/simplification-plan.md)
 - [Whole robot (final v1)](project/03-build/final/v1/README.md) and its [print guide](project/03-build/final/v1/printguide.md)
-- [Custom PCBs](project/03-build/04-pcbs/README.md), [harness](project/03-build/05-harness/README.md)
+- [Hand-wired electronics](project/03-build/04-hand-wired/README.md), [harness](project/03-build/05-harness/README.md)
 - [Printing](project/04-print/README.md)
 
 ### Engineering reference (read-only)
@@ -101,7 +101,7 @@ The design is ahead of the physical robot. The whole-robot CAD is integrated and
 project/00-foundation/   product intent and constraints      authoritative
 project/01-system/       system studies and ledgers          reference
 project/02-prototypes/   risk prototypes and early CAD       reference
-project/03-build/        decisions, BOM, CAD, PCBs, harness  governs
+project/03-build/        decisions, BOM, CAD, wiring         governs
 project/04-print/        print lab, workflow, STL exports
 visuals/                 provisional renders
 archive/                 earlier memory logs

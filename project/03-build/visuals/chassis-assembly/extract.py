@@ -43,8 +43,6 @@ RULES = [
     (r'TUB_BAY_PLATE_M3X[68]_SCREW_\d', 'scr_tub'),
     (r'TUB_BAY_MODULE_PLATE', 'tubplate'),
     (r'J13_DECK_INSERT_M4X8_\d', 'ins_m4'),
-    (r'PACK_STRAP_HOOK_LOOP_[LR]', 'strap'),
-    (r'PACK_FOAM_PAD_[LR]', 'foam'),
     (r'IMU_ADAPTER_MPU6050_CRADLE', 'imuped'),
     (r'M7_J15A_M2X6_THREAD_FORMING_SCREW_\d', 'scr_imu'),
     (r'M7_CABLE_TIE_2P5', 'imutie'),
@@ -96,8 +94,6 @@ RULES = [
     (r'REAR_TCRT_BEZEL_M2X10_SCREW', 'scr_bezel'),
     (r'TCRT5000_REAR_STEP', 'tcrt'),
     (r'DRV8833_(LEFT|RIGHT)_.*', 'driver'),
-    (r'BATTERY_CELL_[AB]_SAMSUNG_25R_ENVELOPE', 'cell'),
-    (r'BATTERY_BMS_PCB01_PACK_PROTECTION', 'bms'),
 ]
 RULES = [(re.compile(p), k) for p, k in RULES]
 
@@ -118,6 +114,16 @@ for side, tag in ((1, 'L'), (-1, 'R')):
     plug = entry.axle_alignment_plug(side)
     parts.append(('plug', f'AXLE_ALIGNMENT_PLUG_{tag}', plug))
 log('plugs added')
+
+# D-156: on the chassis alone the battery is the bought holder on the regulator plate, not the tub tray
+# that the droid tree carries for the finished robot.
+import d156_battery_tray as D156
+HOLDER_KEYS = {'HOLDER_CELL': 'cell', 'HOLDER_BOARD': 'bms', 'HOLDER_STRAP': 'strap', 'HOLDER_CONTACT': 'hcontact', 'HOLDER_CH117': 'holder'}
+for name, v in D156.holder_block().items():
+    key = next((k for p, k in HOLDER_KEYS.items() if name.startswith(p)), None)
+    if key:
+        parts.append((key, name, v[0]))
+log('battery holder added')
 
 # The bearing cap goes in as two halves (27 Dec): its Ø12.4 hole can't pass the Ø21 flange or
 # the Ø16 bearings, and the bearings are already pressed on. Page only: the droid CAD still has a

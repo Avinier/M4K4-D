@@ -1,5 +1,7 @@
 # Body harness design review — 2026-11-15/16 (updated after the open items)
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../04-hand-wired/README.md) for what is built now.
+
 CAD disposition of the body harness after [D-109](../decisions.md#d-109), following [body-harness-plan.md](../body-harness-plan.md) Levels 0–6. `E` means an assumed envelope, length or mass; nothing here is a measured part, a crimp, or a physical fit.
 
 ## Completed

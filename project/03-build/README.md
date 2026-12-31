@@ -2,15 +2,15 @@
 
 Turn the [prototype decisions](../02-prototypes/) into parts that can be printed, assembled, measured, and revised. This phase is complete when the built robot passes its integration tests, not when the CAD looks finished.
 
-## Status (2026-11-12)
+## Status (2026-12-31)
 
 The build follows the [D-093](decisions.md#d-093) simplification: bought power modules replace the charger, motor-gate, converter, audio, mic and IMU boards. Progress by level is in the [simplification plan §7](simplification-plan.md#7-levels-of-work).
 
 - **Modules** selected ([D-094](decisions.md#d-094), [module-selection.md](module-selection.md)) and **ordered 2026-11-08**; each still has a bench gate (N1–N12).
 - **Droid CAD** for the modules, ports and mounts is done ([D-095](decisions.md#d-095)); the chassis front module and the D-095 mount prints are re-exported to [04-print](../04-print/01-chassis/README.md) ([D-099](decisions.md#d-099)).
-- **Harness**: [05-harness](05-harness/README.md) is **released for build with conditions** ([D-108](decisions.md#d-108), lifting the [D-096](decisions.md#d-096) electrical HOLD): W02P balance taps stay unbuilt until CH-103 protection, no R010 in the switched-bus path, and one closed-body M1 heat check at first power-up.
-- **Custom boards** ([04-pcbs](04-pcbs/README.md)): Seven custom designs: PCB-08/09 rev B, PCB-10/11/12/15 rev A and PCB-17 rev A (CH-103 balance-tap fuse cards, D-117). PCB-14/16 are superseded. [D-107](head-umbilical-plan.md) uses twelve loose wires and stripped HDMI pairs through the yaw axis, two B0091 adapters, and the restored D-051 pivot. Draft fabrication and physical acceptance remain HOLD. See the [execution evidence](final/v1/d107-execution.md).
-- **BOM**: [BOM.csv](BOM.csv) is reconciled to D-093–D-097; the subsystem BOM snapshots still predate D-093.
+- **Harness**: [05-harness](05-harness/README.md) is **released for build with conditions** ([D-108](decisions.md#d-108)): one closed-body heat check of the power switch at first power-up. Nothing on the robot needs a crimping tool.
+- **No custom circuit boards** since 2026-12-31 ([D-157](decisions.md#d-157)). A dot board, jumper wires and ready-wired plugs do their jobs: [04-hand-wired](04-hand-wired/README.md). The board designs are in the [archive](../../archive/custom-pcbs/README.md).
+- **BOM**: [BOM.csv](BOM.csv) is reconciled to D-157; the subsystem BOM snapshots still predate D-093.
 
 ## Where things are
 
@@ -20,10 +20,11 @@ The build follows the [D-093](decisions.md#d-093) simplification: bought power m
 | [BOM.csv](BOM.csv) | The single parts register |
 | [BOM-deliveries.md](BOM-deliveries.md) | What has physically arrived, mapped to BOM rows, with problems found |
 | [TODO.md](TODO.md) | Open ordering, receiving and release actions |
+| [home-build-audit.md](home-build-audit.md) | Can each part be made or joined at home? What fails, and the simpler plan (2026-12-30) |
 | [simplification-plan.md](simplification-plan.md) | The D-093 change map, levels of work and bench register (N-tests) |
 | [module-selection.md](module-selection.md) | Bought modules (M1–M13) and their acceptance gates |
 | [01-chassis](01-chassis/), [02-body](02-body/), [03-head](03-head/) | Subsystem specs, BOM snapshots and subsystem-only CAD |
-| [04-pcbs](04-pcbs/README.md) | Custom board register, design workflow and playbook |
+| [04-hand-wired](04-hand-wired/README.md) | The electronics that replaced the custom boards: pin map, plugs, Pi pins, neck, tests, shopping list |
 | [04-software](04-software/firmware-requirements.md) | Firmware requirements (low-battery stop, button-off, servo limits, mics) |
 | [05-harness](05-harness/README.md) | Connectors, cables, pinouts and service breaks |
 | [final/v1](final/v1/README.md) | The whole-robot CAD and its checks, plus the [print guide](final/v1/printguide.md) |
@@ -51,7 +52,7 @@ In the register, `DESIGN` means custom geometry exists, `CANDIDATE` means a part
 3. [Head](03-head/): build and test the mechanism on its real body support. Part selection and isolated joint tests can start earlier.
 4. [Full droid](final/v1/README.md): assemble the subsystems and rerun whole-robot motion, power, thermal, fault and interaction tests.
 
-Work can overlap. Freeze only the interfaces needed for the next release, and record changes that affect another subsystem. Unreleased custom boards do not block isolated chassis fit or controlled external-supply tests.
+Work can overlap. Freeze only the interfaces needed for the next release, and record changes that affect another subsystem. Chassis fit and drive tests run from a bench supply.
 
 ## What a version means
 

@@ -1,7 +1,7 @@
 {
  "script": "check_d106_harness",
- "passed": 142,
- "total": 142,
+ "passed": 133,
+ "total": 133,
  "rows": [
   {
    "check": "routes_present",
@@ -209,42 +209,42 @@
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_NOSE_J10_8_CHANNEL_EXIT",
+   "check": "clear_HARNESS_D106_NOSE_CHANNEL_EXIT",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_NOSE_J10_8_TURN",
+   "check": "clear_HARNESS_D106_NOSE_TURN",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_NOSE_J10_8_TUNNEL",
+   "check": "clear_HARNESS_D106_NOSE_TUNNEL",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_NOSE_J10_8_RISER",
+   "check": "clear_HARNESS_D106_NOSE_RISER",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_TCRT_J10_10_SERVICE_LOOP",
+   "check": "clear_HARNESS_D106_TCRT_SERVICE_LOOP",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_TCRT_J10_10_AT_LUG",
+   "check": "clear_HARNESS_D106_TCRT_AT_LUG",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_TCRT_J10_10_RISER",
+   "check": "clear_HARNESS_D106_TCRT_RISER",
    "ok": true,
    "clashes": []
   },
   {
-   "check": "clear_HARNESS_D106_NOSE_J10_8_BORE",
+   "check": "clear_HARNESS_D106_NOSE_BORE",
    "ok": true,
    "clashes": []
   },
@@ -260,51 +260,6 @@
   },
   {
    "check": "clear_GP2Y_J10_8_SOLDERED_LEAD_RESERVE",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_PACK_LEAD_RESERVE_1",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_PACK_LEAD_RESERVE_2",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_1",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_2",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_3",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_4",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_5",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_6",
-   "ok": true,
-   "clashes": []
-  },
-  {
-   "check": "clear_M12_BALANCE_BODY_LEAD_RESERVE_7",
    "ok": true,
    "clashes": []
   },
@@ -514,42 +469,42 @@
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_NOSE_J10_8_CHANNEL_EXIT",
+   "check": "outside_keepouts_HARNESS_D106_NOSE_CHANNEL_EXIT",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_NOSE_J10_8_TURN",
+   "check": "outside_keepouts_HARNESS_D106_NOSE_TURN",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_NOSE_J10_8_TUNNEL",
+   "check": "outside_keepouts_HARNESS_D106_NOSE_TUNNEL",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_NOSE_J10_8_RISER",
+   "check": "outside_keepouts_HARNESS_D106_NOSE_RISER",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_TCRT_J10_10_SERVICE_LOOP",
+   "check": "outside_keepouts_HARNESS_D106_TCRT_SERVICE_LOOP",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_TCRT_J10_10_AT_LUG",
+   "check": "outside_keepouts_HARNESS_D106_TCRT_AT_LUG",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_TCRT_J10_10_RISER",
+   "check": "outside_keepouts_HARNESS_D106_TCRT_RISER",
    "ok": true,
    "reserves": []
   },
   {
-   "check": "outside_keepouts_HARNESS_D106_NOSE_J10_8_BORE",
+   "check": "outside_keepouts_HARNESS_D106_NOSE_BORE",
    "ok": true,
    "reserves": []
   },

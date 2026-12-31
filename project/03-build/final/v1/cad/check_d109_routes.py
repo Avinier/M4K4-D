@@ -4,8 +4,7 @@ import module_checks as C
 import d109_routes as R
 from body_harness_endpoints import resolve
 
-IGNORE = ("HARNESS_", "M12_BALANCE_", "C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE", "CHARGE_SPLICE_AND_LEADS_RESERVE",
-          "YAW_JUNCTION_", "C0_LINK_ADAPTER_TOP_ENTRY_PLUG_RESERVE", "C0_LINK_ADAPTER_J91_PLUG_RESERVE")  # plug lead reserves  # rev A PCB-08 parts; rev B comes from pcb_integration (FIXED obstacles below)
+IGNORE = ("HARNESS_", "M12_BALANCE_", "CHARGE_SPLICE_AND_LEADS_RESERVE")
 
 
 def touches(a, b, pad=0.5):
@@ -17,7 +16,7 @@ def as_bb(b):  # (x0,x1,y0,y1,z0,z1) -> (x0,y0,z0,x1,y1,z1)
 
 
 def main():
-    entry, _, leaves = C.droid_tree(revb_pcb09=True)
+    entry, _, leaves = C.droid_tree()
     ends = resolve(leaves)
     r = C.Report("check_d109_routes")
     # labels a box may touch: the endpoints of every chain that uses it
@@ -29,7 +28,7 @@ def main():
     for name, b in R.ROUTES.items():
         hits = [h for h in C.clashes(C.blk(b), leaves, min_vol=0.05, parts_only=False)
                 if not h[0].startswith(IGNORE) and h[0] not in allowed.get(name, ())
-                and not any(h[0].startswith(p) for p in ("D109_", "M9_INMP441", "J_S18", "J_BAT", "J_CHASSIS"))
+                and not any(h[0].startswith(p) for p in ("D109_", "D157_NECK_", "D157_YAW_", "M9_INMP441", "J_S18", "J_BAT", "J_CHASSIS"))
                 and R.KEEPOUT_ENTRY.get(name) != h[0]]
         where = []
         for lab, _ in hits[:4]:
@@ -47,7 +46,7 @@ def main():
                 continue
             ov = [max(b[2*i], fb[i]) < min(b[2*i+1], fb[i+3]) for i in range(3)]
             if all(ov):
-                hits.append((f"PCB08_REVB_{fname}", None)); where.append((fname, list(fb)))
+                hits.append((f"FIXED_{fname}", None)); where.append((fname, list(fb)))
         r.check(f"box {name} clear", not hits, hits=hits[:6], where=where)
     for name, (a, boxes, b) in R.CHAINS.items():
         bbs = [as_bb(R.box(entry, n)) for n in boxes]

@@ -52,8 +52,8 @@ motor bay: the motors sit in it, and the deck has no plate there.
 | J13 deck holes | Ø4.5 at (64, +48); pin hole Ø4.1 at (59, 42), through | Front-left bolt and the front locating pin |
 | Front crossmember | X 80–92, Y ±62, Z 35–52; Z 32 up to X 90.5 (D-076) | Nose pod seat (J07B); takes caster loads into the rails |
 | Pod insert pilots | Ø4.0 axial, X 85–93, at (Y ±10, Z 42) | J07B inserts (nose review) |
-| J10-8 cable bore | Ø5 vertical at (86, −31), through crossmember and deck | Nose sensor cable riser |
-| J10-8 tunnel (D-106) | 4.5 × 3 mm along Y under the crossmember, X 85–89.5, Y −33 to 3, Z 33–36 (1 mm floor on the bed, roof bridged); a notch at X 89.5–92, Y ±3.5 joins the pod channel mouth | Nose cable from the pod channel to the bore (the D-076 fill had closed it) |
+| Nose wire bore | Ø5 vertical at (86, −31), through crossmember and deck | Nose sensor cable riser |
+| Nose wire tunnel (D-106) | 4.5 × 3 mm along Y under the crossmember, X 85–89.5, Y −33 to 3, Z 33–36 (1 mm floor on the bed, roof bridged); a notch at X 89.5–92, Y ±3.5 joins the pod channel mouth | Nose cable from the pod channel to the bore (the D-076 fill had closed it) |
 | W03a deck slot (D-106) | 4.5 × 4.5 mm through the deck at X 49.5–54, Y 37.5–42, past J-PK's +X end | J-PK body half's +/− leads up to the fuse and J-BAT |
 | Harness tie lugs (D-106), 2 | X 64–69, Y 33.5–37.5 and X 24–29, Y 29–33; Z 56–59, tie tunnel 3 × 1.5 along Y | W03b run; +Y power trunk (CH-082) |
 | Ballast screw holes | Ø3.4 with a 90° countersink Ø6.5 at (74, ±20) | J12 |
@@ -73,7 +73,7 @@ motor bay: the motors sit in it, and the deck has no plate there.
 | J13 inserts | M4 × 8 insert pilots Ø5.5 × 9 at (−22, ±48), from the deck top, walled by 45° bosses; the old sockets filled, so the J04 keys are walled again ([D-077](../../../03-build/decisions.md#d-077)) | Body bolts |
 | Skid crossmember | X −48 to −32, Y ±66, Z 34–48, rising to the deck (Z 52) at X −41 to −32; the strip X −48 to −41 up to the deck top, Z 56 (D-076) | Keel seat (J09A) |
 | Keel insert pilots, 4 | Ø4.0 from below at (−36.5, ±5.5) and (−44, ±5.5) | J09A inserts (keel review) |
-| Cable-tie lug | X −51 to −48, Y −33 to −27, Z 36–44 | Holds the J10-10 TCRT cable |
+| Cable-tie lug | X −51 to −48, Y −33 to −27, Z 36–44 | Holds the floor-sensor wires |
 
 ### 1.3 Hatch
 
@@ -151,7 +151,7 @@ filaments, the J04 inserts pull along the layers and the J13 bolts clamp across 
   3 mm above the tub, so the module stood on the 1.5 mm tub walls (469 mm²) with 2588 mm²
   floating. They now run down to Z 32. The rear crossmember strip behind the deck stopped 8 mm
   short of the deck top and now reaches it. Every fill keeps 1.5 mm from the shell, the
-  ballast, the pod seat and the body frame; the J13 sockets and J10-8 bore stay open.
+  ballast, the pod seat and the body frame; the J13 sockets and the nose wire bore stay open.
   The old PCB-02 exclusion is retired. CH-108 is the D-095 rear-bay plate;
   [`check_bay_rear.py`](../../../03-build/final/v1/cad/check_bay_rear.py) passes
   non-interference and its 0.2 mm minimum check. A direct final-tree CAD distance

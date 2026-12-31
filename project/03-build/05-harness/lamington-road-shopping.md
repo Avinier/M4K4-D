@@ -1,5 +1,7 @@
 # Lamington Road shopping list: harness
 
+> **2026-12-31 ([D-157](../decisions.md#d-157)): nothing on the robot is crimped any more.** Ignore every line about Micro-Fit, Micro-Fit+ or GH contacts and their insulation limits; the power wires are soldered. New small parts to look for here: [04-hand-wired §10](../04-hand-wired/README.md#10-to-buy).
+
 | Field | Value |
 |---|---|
 | Purpose | Harness items still open on 2026-11-21 that are easier to buy in person, plus small parts stuck elsewhere |

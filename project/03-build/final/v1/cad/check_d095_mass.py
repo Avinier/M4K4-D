@@ -35,7 +35,6 @@ MODULE_MASS = {
     "M3_POLOLU_2572": (7.5, "D Pololu #2572 specs"),
     "M4_POLOLU_4082": (3.5, "D Pololu #4082 specs"),
     "M5_POLOLU_4082": (3.5, "D Pololu #4082 specs"),
-    "M6_INA226_R010_BOARD": (3.0, "E INA226 board with 2512 shunt, unweighed"),
     "M7_MPU6050_BREAKOUT_BOARD_UNMEASURED": (2.0, "E GY-521 class MPU-6050 breakout"),
     "M8_MAX98357A_BOARD": (3.0, "E #3006-class breakout with screw terminal"),
     "M9_INMP441_FRONT_L_BOARD": (1.0, "E INMP441 module"),
@@ -44,12 +43,12 @@ MODULE_MASS = {
     "M9_INMP441_REAR_R_BOARD": (1.0, "E INMP441 module"),
     "M12_XT30U_FEMALE_CHARGE_PORT": (1.5, "E AMASS XT30U-F with solder cups"),
     "M12_JST_XHP_3_BALANCE_PORT_PLUG": (0.5, "E XHP-3 with three SXH contacts"),
-    "M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR": (0.5, "E PAP-03V-S + PALR-03VF with contacts"),
+    "M12_JST_XHP_3_PACK_BALANCE_PLUG_PARKED": (0.5, "E XHP-3 with contacts, on the pack's short charge lead (D-156)"),
     "CHARGE_SPLICE_HEATSHRUNK_AWG16": (4.4, "E butt splice 1.5 g + 2 x AWG16 x 150 mm XT30 leads 2.9 g"),
     "D109_AUDIO_HUB_V2_PERFBOARD": (5.0, "E D-109 hub v2: 18.5 x 23 perfboard, four 2x3 latching headers, SMD resistors, wire ends (was M13 3.0 g)"),
 }
 # Leads with no solid: (mass g, centroid, evidence)
-EXTRA = {"BALANCE_LEAD_3XAWG24": (4.3, None, "E 3 x AWG24 x 0.55 m at 2.6 g/m, at the lead reserves' centroid")}
+EXTRA = {"CHARGE_LEAD_SHORT": (1.0, (47.0, 10.0, 48.0), "E half a 2S XH extension lead, about 0.13 m (D-156)")}
 PRINTS = ("TUB_BAY_MODULE_PLATE", "REAR_BAY_MODULE_PLATE", "IMU_ADAPTER_MPU6050_CRADLE")
 # The last commit before D-095. Pinned: HEAD stopped being "before" once D-095 was committed.
 BASELINE = "a6affd42"
@@ -127,17 +126,14 @@ def main():
         elif lab in PRINTS:
             v, c = centroid(lf.shape)
             delta.append((lab, v * PETG_BODY / 1000.0, c, f"measured {v / 1000:.2f} cm3 x {PETG_BODY}"))
-        elif ("Bought modules" in "/".join(lf.path) or lab.startswith(("TUB_BAY_", "REAR_BAY_", "YAW_JUNCTION_J8_8"))) and C.is_part(lf.path) \
+        elif ("Bought modules" in "/".join(lf.path) or lab.startswith(("TUB_BAY_", "REAR_BAY_"))) and C.is_part(lf.path) \
                 and any(k in lab for k in ("SCREW", "INSERT", "STANDOFF", "WASHER", "HEADER", "MATED_PLUG")) and "TERMINAL" not in lab:
             v, c = centroid(lf.shape)
             rho = BRASS if ("INSERT" in lab or "STANDOFF" in lab) else (1.3 if ("HEADER" in lab or "PLUG" in lab) else STEEL)
             delta.append((lab, v * rho / 1000.0, c, f"measured {v:.1f} mm3 x {rho}"))
-    lead = [lf for lf in leaves if "M12_BALANCE_" in lf.label and "RESERVE" in lf.label]
-    vols = [centroid(lf.shape) for lf in lead]
-    vt = sum(v for v, _ in vols)
-    lead_c = tuple(sum(v * c[i] for v, c in vols) / vt for i in range(3))
-    g, _, why = EXTRA["BALANCE_LEAD_3XAWG24"]
-    delta.append(("BALANCE_LEAD_3XAWG24", g, lead_c, why))
+    # D-156: the long balance lead is gone; its short replacement counts with the pack.
+    g, lead_c, why = EXTRA["CHARGE_LEAD_SHORT"]
+    delta.append(("CHARGE_LEAD_SHORT", g, lead_c, why))
     # Old PCB-08 sideband headers and plugs (J8-3, J8-5): about 1 g out of the PCB-08 row.
     delta.append(("YAW_JUNCTION_PCB08: J8-3/J8-5 removed", -1.0, (-3.4, -36.5, 117.0), "E two GH8 headers and plugs"))
 

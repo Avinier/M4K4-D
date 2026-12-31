@@ -20,7 +20,7 @@
 | J08B | Nose cap/snap fingers/Hall sensing to pod | Defined in CAD (D-011, D-013) | Bench trip point, spring return, finger fatigue, removal cycles |
 | J08C | Sensor lid to pod | Defined in CAD (D-011) | Dry-fit, removal cycles, screw strip torque |
 | J09A | Rear keel to rear crossmember | CAD defined (D-014) | First-part insert fit; skid load and impact test |
-| J09B | Rear TCRT cartridge to keel | CAD defined (D-014, D-016); soldered lead, no board | PCB-10 J10-10 change; optical height on real floors |
+| J09B | Rear TCRT cartridge to keel | CAD defined (D-014, D-016); soldered lead, no board | Optical height on real floors |
 | J10A | Wear shoe to keel | CAD defined (D-014); PETG recommended (D-017) | Retention and abrasion test |
 | J10B | TCRT guards to keel | CAD defined in the J09B bezel (D-014) | Floor-strike and sensor-protection test |
 | J11A | Battery hatch to tub | CAD defined (D-028, D-030) | First-part boss insert fit; retention test with the strapped pack |
@@ -105,14 +105,14 @@
 
 ### J08A — front range sensor to pod
 
-- **Parts/load path:** the GP2Y0A21YK0F (CH-018), modeled from its vendor STEP ([D-027](../../decisions.md#d-027)), sits directly on the pod floor (Z 35) with its lenses forward and its connector up. Both mounting ears are trimmed off at the 29.5 mm body at assembly. The side slots that used to take the ears are now vestigial.
-- **Location/joint:** the pocket walls locate the body in Y. It has 0.25 mm per side ahead of X 122.1 (±15.0) and 0.7 mm per side behind (±15.5). The lid underside (Z 49) is 1 mm over the body top (Z 48) and 0.5 mm over the connector, with its hump, so the lid retains the sensor as well. No separate clip. The J10-8 wires are soldered to the S3B-PH pins with no plug. They run rearward inside the lid hump, then down behind the sensor (X 109–114.5) to the floor channel.
-- **Access/service:** J08B cap off, then J08C lid off. Lift the sensor straight up with its soldered lead. The Hall board (J08B) can only come out after the sensor, whose body stands over its slot. The lead and the Hall pair leave as one J10-8 cable:
+- **Parts/load path:** the GP2Y0A21YK0F (CH-018), modeled from its vendor STEP ([D-027](../../decisions.md#d-027)), sits directly on the pod floor (Z 35) with its lenses forward and its connector up. Both mounting ears stay on and sit in the pod's side slots (D-154, 2026-12-31; D-027 had them trimmed). The CAD still shows the sensor without them.
+- **Location/joint:** the pocket walls locate the body in Y. It has 0.25 mm per side ahead of X 122.1 (±15.0) and 0.7 mm per side behind (±15.5). The lid underside (Z 49) is 1 mm over the body top (Z 48) and 0.5 mm over the connector, with its hump, so the lid retains the sensor as well. No separate clip. The nose wires are soldered to the sensor with no plug. They run rearward inside the lid hump, then down behind the sensor (X 109–114.5) to the floor channel.
+- **Access/service:** J08B cap off, then J08C lid off. Lift the sensor straight up with its soldered lead. The Hall board (J08B) can only come out after the sensor, whose body stands over its slot. The lead and the Hall pair leave as one cable to the NOSE plug:
   - through a round-cornered slot in the pod's back wall (Z 32–35, 1 mm flared mouth);
   - under the crossmember;
   - up a Ø5 bore through the crossmember and deck at (86, −31);
-  - into the sensor trunk, and on to C3 J10-8.
-- **Proof/state:** CAD defined; the removal path is swept in `nose-service.md` (subset C, D-027). **Open:** fit of the received unit against the vendor STEP; ear trim quality and lead strain relief; vibration retention; lens alignment on the print.
+  - into the sensor trunk, and on to the 5-way NOSE plug (D-157).
+- **Proof/state:** CAD defined; the removal path is swept in `nose-service.md` (subset C, D-027). **Open:** lead strain relief; vibration retention; lens alignment on the print.
 
 ### J08B — nose touch cap and contact sensing to pod
 
@@ -121,7 +121,7 @@
 - **Removal:** spread the finger tips and slide the cap forward.
 - **Sensing ([D-013](../../decisions.md#d-013)):** contactless, so nothing bottoms out.
   - A selected Ø3 × 1.5 N35 magnet (CH-065) sits in the cap wall.
-  - A DRV5055 linear Hall sensor (CH-019; Z3 fitted since 2026-11-19, designed for A3) sits on a 6.0 × 4.6 mm board (CH-064) in a slot in the seat's front face. The final slot/relief retain D-059 and D-063; use the PCB-15 final-fit checks for the moved board and magnet clearances.
+  - A DRV5055 linear Hall sensor (CH-019; Z3 fitted since 2026-11-19, designed for A3) is glued bare (D-154) in a slot in the seat's front face. The final slot/relief retain D-059 and D-063; `check_d157_no_boards.py` checks the chip and magnet clearances.
   - The current source treats +12 mT as a bench starting threshold only; measure the selected magnet/board/spring assembly before choosing the released trip point. See [nose-hall-board.md](research/nose-hall-board.md).
 - **Print:** top down (+Z): 145 mm² bed and 33 mm² support at the visor underside; keep finger slits free. Nose face down leaves the fingers starting over their slits (D-080).
 - **Proof/state:** CAD defined; `check_nose_joints.py` → `touch_cap_sweeps_3mm_rearward` (includes the magnet clearance at the stop), `touch_cap_running_clearance`. **Open:**
@@ -129,7 +129,6 @@
   - spring rate and return;
   - snap-finger fatigue;
   - removal cycles;
-  - PCB-10 J10-8 pin change (+3V3 and HALL_OUT replace the switch pair).
 
 ### J08C — sensor lid to pod
 
@@ -155,8 +154,8 @@
 
 - **Parts/load path:** the TCRT5000 sits in a pocket open below the keel belly, face down in contoured end cradles of a printed bezel (D-079) (CH-010). A 4-wire GH lead is soldered to its legs under heat-shrink (CH-020, [spec](research/rear-tcrt-lead.md), D-016) and leaves straight up through the pocket, which runs out through the keel top.
 - **Location/joint:** nominal sensor datum = recessed keel flat Z 12.4 minus 1.2 mm shims (CH-068, D-079): two retain Z 10; zero to four give Z 12.4 to 7.6. Keep two for normal use: three/four lower the guards enough to lose shoe-first tip contact. Z 10 is the existing lowest-STEP-feature datum; actual optical standoff needs a received-sensor check. The original flat ledges allowed about 4 mm of drop before supporting the rounded case; the cradles contact within 0.05 mm without moving the sensor. The shim windows are widened to 11.8 × 7.6 for the cradles; the bezel keeps its 9 × 7.6 optical window. The shims have a window, so nothing bears on the leads; the flexible lead and its slack loop take up the travel.
-- **Hardware/access/service:** one candidate M2 × 10 thread-forming screw (CH-069), snug only, and a moulded Ø1.8 pin fix bezel and shims (D-081). The Ø1.6 pilot ends at Z 21.9 and the pin hole at Z 19.4 (D-079), 1 mm beyond their zero-shim tips. Sensor swap from below with the keel on: screw out, bezel and shims off, unplug J10-10 at PCB-10 (rear panel off), cut the zip tie, and pull the sensor and lead down through the pocket. The keel comes off only after that; there is no disconnect at the keel. The lead rises behind the crossmember, with a 30 mm slack loop, a zip tie (CH-072) at a lug on the crossmember's rear face, and a route beside PCB-02 and over PCB-04 to C3 J10-10.
-- **Proof/state:** CAD defined (D-014). **Open:** PCB-10 J10-10 circuit, optical height on real floors, joint sleeve and lead bend in hardware.
+- **Hardware/access/service:** one candidate M2 × 10 thread-forming screw (CH-069), snug only, and a moulded Ø1.8 pin fix bezel and shims (D-081). The Ø1.6 pilot ends at Z 21.9 and the pin hole at Z 19.4 (D-079), 1 mm beyond their zero-shim tips. Sensor swap from below with the keel on: screw out, bezel and shims off, open the FLOOR plug, cut the zip tie, and pull the sensor and lead down through the pocket. The keel comes off only after that; there is no disconnect at the keel. The lead rises behind the crossmember, with a 30 mm slack loop, a zip tie (CH-072) at a lug on the crossmember's rear face, and a route beside PCB-02 and over PCB-04 to C3 J10-10.
+- **Proof/state:** CAD defined (D-014). **Open:** optical height on real floors, joint sleeve and lead bend in hardware.
 
 ### J10A — wear shoe to keel
 

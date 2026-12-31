@@ -184,8 +184,8 @@ def body_clamp():
     return base-block(24,32,-23,-11,114.,121.)
 
 
-def pcb08_cradle():
-    """Edge retention without changing the routed board's land patterns.
+def neck_shelf():
+    """The neck shelf, printed 2026-12-14 as PCB-08's edge cradle. D-157: a plastic card sits in the board slot.
 
     The rear channel captures X and Z; a removable front keeper closes Y.
     A rib hangs from the stationary plate outside both the bore and rotor.
@@ -226,34 +226,13 @@ def pcb08_cradle():
     return rail
 
 
-def pcb08_w17_fillets():
-    """Conservative solder/stub envelopes, not received-wire certification.
-
-    World mm; 1.4 mm radius, 1.5 mm below the board at Z112.
-    J6 pads are KiCad (91.5,144) and (96.1,144).
-    """
-    return zc(1.4,110.5,112.,-8.5,-44.)+zc(1.4,110.5,112.,-3.9,-44.)
-
-
-def pcb08_keeper():
+def neck_keeper():
     # D-129: +Y face -18 -> -16.6, so the Ø2.2 hole keeps 1.3 mm of wall and the M2 head sits wholly on it.
     return block(4.5,9.,-21.9,-16.6,113.8,115.4)-zc(1.1,113.,116.,6.5,-19.)
 
 
-def pcb08_keeper_screw():
+def neck_keeper_screw():
     return zc(1.,111.4,115.4,6.5,-19.)+zc(1.9,115.4,116.7,6.5,-19.)
-
-
-def pcb12_plugs():
-    """GHR bodies, separate from the now-explicit cable bend geometry.
-
-    JST eGH assembly layout gives 7.3 mm top-entry mated stack. Allow 7.4;
-    the KiCad header rises 4.2 beyond its mounting face, leaving 3.2 proud.
-    Housing width B=1.25*n+1.25 and thickness4.15 are documented. Received
-    wire dress remains U; the former 9 mm box included an unspecified bend.
-    """
-    return {name:block(-32.485,-29.285,y-w/2,y+w/2,z-2.075,z+2.075)
-            for name,y,z,w in [('J1',-29.4,11.75,10.),('J2',-38.8,19.55,3.75),('J3',-18.6,11.75,5.)]}
 
 
 def body_path():
@@ -266,10 +245,8 @@ def inserts(entry):
     out=[('Yaw mount',paint(bushing(origin).moved(loc),'D107_DISC_BORE_BUSHING','\x23536b78')),
          ('Yaw mount',paint(rotor_liner(origin).moved(loc),'D107_ROTOR_SMOOTH_LINER','\x23536b78')),
          ('Shell and covers',paint(clamp_bar().moved(loc),'D107_HEAD_CLAMP_BAR','\x23536b78'))]
-    out.extend([('BODY_PRIMARY_FRAME',paint(pcb08_keeper(),'D107_PCB08_REMOVABLE_KEEPER','#536b78')),
-                ('BODY_PRIMARY_FRAME',paint(pcb08_keeper_screw(),'D107_PCB08_KEEPER_M2X4','#777777'))])
-    out.extend(('Head controller and light',paint(sh.moved(loc),f'D107_PCB12_{name}_MATED_GHR_PLUG','#eee9dd'))
-               for name,sh in pcb12_plugs().items())
+    out.extend([('BODY_PRIMARY_FRAME',paint(neck_keeper(),'D107_PCB08_REMOVABLE_KEEPER','#536b78')),
+                ('BODY_PRIMARY_FRAME',paint(neck_keeper_screw(),'D107_PCB08_KEEPER_M2X4','#777777'))])
     out.extend(('Fasteners',paint(sh.moved(loc),f'D107_HEAD_CLAMP_M2X8_{i}','#777777'))
                for i,sh in enumerate(clamp_screws(),1))
     out.extend(('Fasteners',paint(sh.moved(loc),f'D107_HEAD_CLAMP_M2_INSERT_{i}','#bd9462'))

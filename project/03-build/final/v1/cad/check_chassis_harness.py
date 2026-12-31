@@ -24,9 +24,9 @@ import module_checks as C
 
 # Endpoint parts a wire may enter (label regex), keyed by wire stem.
 ENDPOINT_PARTS = {
-    "W01": r"PACK_DISCONNECT_XT30U_1X2_MATED_ENVELOPE",
-    "W02P": r"M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR|M12_CH103_\w+|PACK_STRAP_HOOK_LOOP_L|BATTERY_BMS_\w+",  # D-115: tails dressed under the pack strap
-    "W02B": r"M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR|M12_JST_XHP\w*",
+    "W01": r"PACK_DISCONNECT_XT30U_1X2_MATED_ENVELOPE|BATTERY_BMS_\w+",
+    "W02": r"BATTERY_BMS_\w+|BATTERY_CONTACT_\w+",                                   # D-156: cell links on the tray
+    "W02X": r"BATTERY_BMS_\w+|M12_JST_XHP_3_PACK_BALANCE_PLUG_PARKED",               # D-156: charge lead
     "W03a": r"PACK_DISCONNECT\w*|PACK_ATOF_FUSE_HOLDER_ENVELOPE|J_BAT_\w*",
     "W03b": r"PACK_ATOF_FUSE_HOLDER_ENVELOPE|J_BAT_\w*",
     "W05c": r"J_CHASSIS_\w*",
@@ -34,13 +34,13 @@ ENDPOINT_PARTS = {
     "W06": r"DRV8833_LEFT\w*", "W07": r"DRV8833_RIGHT\w*",
     "W08": r"DRV8833_LEFT\w*|MOTOR_L_\w*", "W09": r"DRV8833_RIGHT\w*|MOTOR_R_\w*",
     "W13": r"J_S18_H_\w*|M2_\w*", "W17": r"J_S18_Y_\w*|M3_\w*",
-    "W29": r"C3_J10_7_GHR08_MATED_PLUG|M7_\w*|IMU_\w*",
-    "W30": r"C3_J10_3_GHR04_MATED_PLUG|MOTOR_L_ENCODER_6PIN_CONNECTOR",
-    "W31": r"C3_J10_4_GHR04_MATED_PLUG|MOTOR_R_ENCODER_6PIN_CONNECTOR",
-    "W32": r"C3_J10_5_GHR06_MATED_PLUG|DRV8833_LEFT\w*",
-    "W33": r"C3_J10_6_GHR06_MATED_PLUG|DRV8833_RIGHT\w*",
-    "W34": r"C3_J10_8_GHR05_MATED_PLUG|BALL_NOSE_\w*|GP2Y\w*",
-    "W36": r"C3_J10_10_GHR04_MATED_PLUG|REAR_SKID_TCRT\w*|TCRT_\w*",
+    "W29": r"D157_PLUG_MOTION_\w+|M7_\w*|IMU_\w*",
+    "W30": r"D157_PLUG_SPEED_\w+|MOTOR_L_ENCODER_6PIN_CONNECTOR",
+    "W31": r"D157_PLUG_SPEED_\w+|MOTOR_R_ENCODER_6PIN_CONNECTOR",
+    "W32": r"D157_PLUG_MOTORS_\w+|DRV8833_LEFT\w*",
+    "W33": r"D157_PLUG_MOTORS_\w+|DRV8833_RIGHT\w*",
+    "W34": r"D157_PLUG_NOSE_\w+|D157_NOSE_\w+|BALL_NOSE_\w*|GP2Y\w*",
+    "W36": r"D157_PLUG_FLOOR_\w+|REAR_SKID_TCRT\w*|TCRT_\w*",
 }
 SIGNALS = ("W29", "W30", "W31", "W32", "W33", "W34", "W36")
 PWM = ("W08", "W09")
@@ -63,12 +63,13 @@ def main():
     wires = [w for name, ws in groups.items() for w in ws if not w.label.endswith("_INSULATED")]
     splices = [w for ws in groups.values() for w in ws if w.label.endswith("_INSULATED")]
     # D-148: W08/W09 are now 4 legs + white/blue + 2 lap joints per side (was 2 wires): 39 -> 51.
-    r.check("51 wires and 2 rated five-wire splices", len(wires) == 51 and len(splices) == 2,
+    # D-156: 6 x W02P and 3 x W02B out, 4 cell links and 3 charge-lead wires in: 51 -> 49.
+    r.check("49 wires and 2 rated five-wire splices", len(wires) == 49 and len(splices) == 2,
             wires=len(wires), splices=len(splices))
 
     # 1. vs parts, plus the D-109 body envelopes (splices, SS34 joint, breaks), which the
     #    droid tree files as reserves but are real potted/crimped parts.
-    obstacle = {lf.label for lf in leaves if C.is_part(lf.path) or lf.label.startswith("D109_")}
+    obstacle = {lf.label for lf in leaves if C.is_part(lf.path) or lf.label.startswith(("D109_", "D157_"))}
     for w in [*wires, *splices]:
         allowed = ENDPOINT_PARTS.get(stem(w.label))
         hits = [h for h in C.piece_clashes(w, leaves, min_vol=0.05, parts_only=False)

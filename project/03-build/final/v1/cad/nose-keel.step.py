@@ -65,7 +65,7 @@ GROUPS = [
      ("BALL_TRANSFER_PURCHASED_HOUSING", "BALL_TRANSFER_POM_BALL", "BALL_TRANSFER_ROLLER_"), _at(POD, dz=-70.0), True),
     ("J08A range sensor GP2Y0A21YK0F (CH-018) and its soldered J10-8 lead", ("GP2Y0A21YK0F_STEP", "GP2Y_J10_8_SOLDERED_LEAD"),
      _at(POD, dz=40.0), True),
-    ("J08B Hall board PCB-15 (CH-064, CH-019): lifts out of its slot after the sensor", ("BALL_NOSE_HALL_",), _at(POD, dz=25.0), True),
+    ("J08B touch chip (CH-019), glued in its slot under the sensor", ("BALL_NOSE_HALL_",), _at(POD, dz=25.0), True),
     ("J08B return springs (CH-066)", ("BALL_NOSE_RETURN_SPRING_",), _at(POD, 12.0), True),
     ("J08B touch cap (CH-007), slides forward off the nose", ("BALL_NOSE_TOUCH_CAP",), _at(POD, 30.0), False),
     ("J08B cap magnet (CH-065), in the cap wall", ("BALL_NOSE_MAGNET_",), _at(POD, 30.0), True),

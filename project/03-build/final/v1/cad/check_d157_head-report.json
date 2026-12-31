@@ -1,0 +1,54 @@
+{
+ "script": "check_d157_head",
+ "passed": 7,
+ "total": 7,
+ "rows": [
+  {
+   "check": "PCB-12 no head controller, tray or screws left",
+   "ok": true,
+   "left": []
+  },
+  {
+   "check": "PCB-12 rolling cradle has no board bosses or pockets",
+   "ok": true,
+   "edits": 0
+  },
+  {
+   "check": "PCB-12 display data wires reach the display's own socket",
+   "ok": true,
+   "hits": [],
+   "end": [
+    -23.5,
+    -47.0,
+    42.5
+   ],
+   "note": "ends 9 mm behind the -Y connector strip; the socket's exact place is to confirm on the display"
+  },
+  {
+   "check": "PCB-11 LED block fuses into the crown as one solid",
+   "ok": true,
+   "solids": 1,
+   "added_mm3": 216.6399
+  },
+  {
+   "check": "PCB-11 amber 3 mm LED pushes in from behind and fills the window hole",
+   "ok": true,
+   "overlaps_mm3": [
+    0.0,
+    0.0
+   ],
+   "radial_clearance_mm": 0.1,
+   "tip_x": -2.1
+  },
+  {
+   "check": "PCB-11 LED block walls",
+   "ok": true,
+   "thinnest_mm": 1.3
+  },
+  {
+   "check": "PCB-11 LED clear of the camera and skins",
+   "ok": true,
+   "near": []
+  }
+ ]
+}

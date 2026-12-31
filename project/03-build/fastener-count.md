@@ -8,6 +8,8 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 
 **RECEIVED (builder, 2026-12-21): everything on the "To buy" list below came and all counts match.** The whole robot's fasteners are now in hand, with the spares in the Buy column. (Before: the third OnlyScrews order was placed and dispatched the same day.) Order number, date placed, price and the item list were not reported; taken to be the "To buy" list below until the invoice says otherwise. On arrival, count it against this table.
 
+**2026-12-31 ([D-157](decisions.md#d-157), no custom boards):** the lists by place below lose 2 × M2×4, 2 × M2.5×5, 2 × M2×3 inserts and 2 × M2.5×4 inserts. All were bought, so they are spares. The "To buy" table is the order as placed.
+
 ## To buy
 
 | Article | Need | Have | Buy |
@@ -84,11 +86,10 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M2×4 pan head | head | cut to M2×3: pitch pivot retainer (HD-010) | 2 |
 | M2×4 pan head | head | front bearing retainers | 4 |
 | M2×4 pan head | head | ear hidden mounts | 4 |
-| M2×4 pan head | head | PCB-12 head controller board | 2 |
 | M2×4 pan head | body | mic boards (BO-013) | 8 |
 | M2×4 pan head | body | 5 V boards on standoffs (CH-110) | 4 |
 | M2×4 pan head | body | audio hub (CH-110) | 2 |
-| M2×4 pan head | body | PCB-08 keeper (D-107) | 1 |
+| M2×4 pan head | body | neck shelf keeper (D-107) | 1 |
 | M2×5 pan head | chassis | head 5.5 V board (S18V20ALV) | 4 |
 | M2×5 pan head | chassis | yaw 11.1 V board (U3V70A; mount not designed, allowance) | 4 |
 | M2×5 pan head | body | 5 V boards into the tray (CH-110) | 4 |
@@ -115,11 +116,9 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 
 | Article | Part of robot | Where | Qty |
 |---|---|---|---:|
-| M2.5×5 socket head | body | PCB-09 on its standoffs | 2 |
 | M2.5×8 pan/socket head | body | yaw rotor to hub (BO-058) | 3 |
 | M2.5×6 round head (laptop) | chassis | motor driver boards | 4 |
-| M2.5×6 round head (laptop) | body | PCB-10 controller carrier | 2 |
-| M2.5×6 round head (laptop) | body | Raspberry Pi 5 (2 holes; the other 2 take PCB-09 standoffs) | 2 |
+| M2.5×6 round head (laptop) | body | Raspberry Pi 5 | 4 |
 
 ### M3 screws
 
@@ -163,10 +162,9 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 
 | Article | Part of robot | Where | Qty |
 |---|---|---|---:|
-| M2×3 insert (OD 3.6) | head | head: servo ears 8, rear 4, ears 4 + hidden 4 + trim 2, front 4 + 2, bearing retainers 4, cartridge 4, yoke legs 4, pivot retainer 2, camera 2, PCB-12 2, cable clamp 2 | 48 |
+| M2×3 insert (OD 3.6) | head | head: servo ears 8, rear 4, ears 4 + hidden 4 + trim 2, front 4 + 2, bearing retainers 4, cartridge 4, yoke legs 4, pivot retainer 2, camera 2, cable clamp 2 | 46 |
 | M2.5×4 insert (OD 3.9) | chassis | driver posts | 4 |
 | M2.5×4 insert (OD 3.9) | body | Pi tray (BO-037) | 4 |
-| M2.5×4 insert (OD 3.9) | body | PCB-10 carrier uprights | 2 |
 | M3×4 insert (OD 4.4) | chassis | motor carrier plates | 8 |
 | M3×4 insert (OD 4.4) | chassis | wheel rims | 12 |
 | M3×4 insert (OD 4.4) | chassis | regulator plate, rear pair | 2 |
@@ -199,6 +197,6 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 ## Method
 
 - Chassis and body: every leaf of `module_checks.droid_tree(with_modules=True)` whose label is a screw, insert, standoff, washer, nut or pin (692 leaves surveyed). The page check in `visuals/chassis-assembly` confirms the chassis insert lengths from the CAD (M3 × 4 = 4 mm, M3 × 6 = 6 mm).
-- Head: `layout_model.build_parts(catalog=False)` (127 parts) less the C2 tray screws removed by D-102, plus the droid head edits: PCB-12's 2 × M2 × 4 (D-102), the head cable clamp's 2 × M2 × 8 and 2 inserts (D-107), the roll horn's 4 × M2 × 6 and 2 × M3 × 3 (D-120), the M2 × 3 pivot retainers (D-121). Every head M2 screw ends in an M2 × 3 insert (head fastener audit, `03-head/v1/cad/generated/fastener-stack.json`).
+- Head: `layout_model.build_parts(catalog=False)` (127 parts) less the C2 tray screws removed by D-102, plus the droid head edits: the head cable clamp's 2 × M2 × 8 and 2 inserts (D-107), the roll horn's 4 × M2 × 6 and 2 × M3 × 3 (D-120), the M2 × 3 pivot retainers (D-121). Every head M2 screw ends in an M2 × 3 insert (head fastener audit, `03-head/v1/cad/generated/fastener-stack.json`).
 - From BOM rows where the CAD has no part: the audio hub's 2 × M2 × 4 (CH-110), the yaw rotor screws (BO-058), the pre-wind peg (BO-072). The enclosure fan's 2 self-tapping screws come with the fan (BO-041) and are not counted.
 - Not counted: the mass-trim washers and tungsten ear slugs (bought when the head is weighed), screws that come with bought parts (power switch nut, terminal screws).

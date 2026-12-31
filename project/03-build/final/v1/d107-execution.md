@@ -1,5 +1,7 @@
 # D107 execution record — corrected2026-11-14
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../04-hand-wired/README.md) for what is built now.
+
 The [plan](../../head-umbilical-plan.md) Levels3–6 and the builder’s four functional corrections are implemented in final-assembly CAD and PCB08 rev B. The [correction record](d107-corrections.md) gives load assumptions, proof procedure, sources and receipt gates. Hardware remains **HOLD**. No procurement, print qualification, powered thermal/camera test or measured mass is claimed.
 
 ## Current implementation
@@ -27,7 +29,7 @@ Rev B is34×25×1.6mm, four layers with **>=35µm finished copper including inne
 | Filled copper audit |PASS; positive/return664.78/670.85mm²; separate nets, solid connections,35µm inner stack,1.5mm yaw paths |
 | Resistance/loss screen |At35µm/60°C,2.013/2.708mΩ positive/return;11.33mV and0.0272W total at2.4A, excluding barrels/contacts/solder |
 
-The resistor-sheet result is not a temperature prediction. N2(b) must measure actual closed-body PCB temperature and terminal voltage. The17.5µm adverse scenario doubles loss and remains unapproved. Gerbers, drill, placements, BOM, schematic/netlist and STEP were regenerated in [fab/revB](../../04-pcbs/pcb-08-yaw-junction/fab/revB/README.md); rev A is historical. Reproduce using `layout_pcb08.py`, `export_revB.py`, `audit_netlist.py`, `audit_w47.py`, `audit_pads.py` and `audit_power_copper.py` in the design directory.
+The resistor-sheet result is not a temperature prediction. N2(b) must measure actual closed-body PCB temperature and terminal voltage. The17.5µm adverse scenario doubles loss and remains unapproved. Gerbers, drill, placements, BOM, schematic/netlist and STEP were regenerated in [fab/revB](../../../../archive/custom-pcbs/04-pcbs/pcb-08-yaw-junction/fab/revB/README.md); rev A is historical. Reproduce using `layout_pcb08.py`, `export_revB.py`, `audit_netlist.py`, `audit_w47.py`, `audit_pads.py` and `audit_power_copper.py` in the design directory.
 
 ## Targeted CAD evidence
 
@@ -36,10 +38,10 @@ The resistor-sheet result is not a temperature prediction. N2(b) must measure ac
 | [Neck](cad/check_d107_neck-report.json) |13/13;45 poses, full paths, internal leads and static head ribbon |
 | [Body](cad/check_d107_body-report.json) |31/31; populated rev B, five plugs, frame/mounts, wires, Pi FPC and service |
 | [Seating](cad/check_d107_seating-report.json) |7/7; includes liner flange downward capture and continuousØ18 bore |
-| [Controller hardware](cad/check_d107_controller_mount-report.json) |2/2;85 roll positions;1.5418mm screw minimum, no position below1mm |
+| [Controller hardware](../../../../archive/custom-pcbs/final-cad/check_d107_controller_mount-report.json) |2/2;85 roll positions;1.5418mm screw minimum, no position below1mm |
 | [Functional](cad/check_d107_functional-report.json) |9/9; actual frame roots/sections, load screens, board capture and bought ribbon reach |
 | [Mass](cad/check_d107_mass-report.json) |3/3 numerical criteria; sensitivity below3% in the original register is explicitly OPEN, not a release pass |
-| [PCB12](cad/check_pcb12_fit-report.json) |7/7; existing land/interface/service/motion checks |
+| [PCB12](../../../../archive/custom-pcbs/final-cad/check_pcb12_fit-report.json) |7/7; existing land/interface/service/motion checks |
 
 Neck bundle Y/P/R gaps are6.0652/4.2553/3.6833mm; opening margin4.6101mm;95mm span versus70.6785mm longest chord; minimum candidate bend9.5234mm. Solver residual8.9697 is recorded: force/torque estimates are not an equilibrium certificate. Head camera/clamp to pitch/yaw minimum2.1397mm. The hard jaw is intentionally near the bundle; silicone grip is physical acceptance. These nominal/discrete checks do not certify tolerance, flex equilibrium, fatigue or actual cable life.
 
@@ -63,7 +65,7 @@ The separate chassis-harness source commit on2026-11-15 advanced `makad-v1.step.
 
 Reviewed close-up support views: [above](cad/snapshots/d107-supports.png), [below](cad/snapshots/d107-supports-under.png). The reinforced roots, deeper board beams and retained populated board are present in the rebuilt inspection STEP.
 
-Review snapshots: [iso](cad/snapshots/d107-iso.png), [opposite](cad/snapshots/d107-opposite.png), [top](cad/snapshots/d107-top.png), [front](cad/snapshots/d107-front.png), [umbilical](cad/snapshots/d107-umbilical.png), [PCB08](cad/snapshots/d107-pcb08-revB.png). The full-scene section renderer previously exceeded its JavaScript stack limit; a focused view plus exact geometric checks supplies the internal evidence.
+Review snapshots: [iso](cad/snapshots/d107-iso.png), [opposite](cad/snapshots/d107-opposite.png), [top](cad/snapshots/d107-top.png), [front](cad/snapshots/d107-front.png), [umbilical](cad/snapshots/d107-umbilical.png), [PCB08](../../../../archive/custom-pcbs/final-cad/snapshots/d107-pcb08-revB.png). The full-scene section renderer previously exceeded its JavaScript stack limit; a focused view plus exact geometric checks supplies the internal evidence.
 
 Live CAD Viewer: [inspection](http://127.0.0.1:3247/?file=final/v1/cad/makad-v1.step), [presentation](http://127.0.0.1:3247/?file=final/v1/cad/makad-v1-presentation.step), [PCB08 rev B](http://127.0.0.1:3247/?file=04-pcbs/pcb-08-yaw-junction/cad/pcb-08-yaw-junction-revB.step).
 

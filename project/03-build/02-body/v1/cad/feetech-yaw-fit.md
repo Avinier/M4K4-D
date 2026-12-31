@@ -1,5 +1,7 @@
 # ST3215-HS yaw-bay fit screen
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../../04-hand-wired/README.md) for what is built now.
+
 > **Superseded by [D-048](../../../decisions.md#d-048) (2026-10-07).** The screens below put the STEP
 > origin on the pinion; the horn axis is 25.5 mm from it (Waveshare 2D drawing: 10.11 mm from the
 > case end), and the "case screw" holes are the horn's. The live model now installs the servo on the

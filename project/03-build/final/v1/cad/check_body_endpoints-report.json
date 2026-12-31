@@ -1,156 +1,131 @@
 {
  "script": "check_body_endpoints",
- "passed": 51,
- "total": 51,
+ "passed": 39,
+ "total": 39,
  "rows": [
   {
-   "check": "endpoint J8_1",
+   "check": "endpoint NECK_SERVO",
    "ok": true,
-   "label": "D107_PCB08_J8_1_MATED_PLUG_E",
+   "label": "D157_NECK_SERVO_XH_3WAY_BODY_HALF_E",
    "matches": 1,
    "mouth": [
-    -32.42,
-    -35.5,
-    117.5
+    -18.0,
+    -37.2,
+    116.6
    ],
    "direction": [
     -1,
     0,
     0
    ],
-   "wires": "W13 W14",
+   "wires": "W13 W49",
    "box": [
-    -32.42,
+    -18.0,
     -42.1,
-    114.0,
-    -24.42,
-    -28.9,
-    121.0
+    113.6,
+    -8.0,
+    -32.3,
+    119.6
    ]
   },
   {
-   "check": "endpoint J8_4",
+   "check": "endpoint NECK_DISPLAY",
    "ok": true,
-   "label": "D107_PCB08_J8_4_MATED_PLUG_E",
+   "label": "D157_NECK_DISPLAY_RMC_4WAY_BODY_HALF_E",
    "matches": 1,
    "mouth": [
-    -4.3,
-    -24.8,
-    124.85
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W24",
-   "box": [
-    -8.68,
-    -26.87,
-    117.85,
-    0.08,
-    -22.72,
-    124.85
-   ]
-  },
-  {
-   "check": "endpoint J8_8",
-   "ok": true,
-   "label": "D107_PCB08_J8_8_MATED_PLUG_E",
-   "matches": 1,
-   "mouth": [
-    -16.0,
-    -23.355,
-    126.55
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W15",
-   "box": [
     -20.0,
-    -25.86,
-    119.55,
-    -12.0,
-    -20.85,
-    126.55
-   ]
-  },
-  {
-   "check": "endpoint J8_9",
-   "ok": true,
-   "label": "D107_PCB08_J8_9_MATED_PLUG_E",
-   "matches": 1,
-   "mouth": [
-    22.42,
-    -36.0,
-    117.5
+    -25.8,
+    117.15
    ],
    "direction": [
-    1,
+    -1,
     0,
     0
    ],
-   "wires": "W47",
+   "wires": "W14 W49",
    "box": [
-    14.42,
-    -42.6,
-    114.0,
-    22.42,
-    -29.4,
-    121.0
+    -20.0,
+    -31.9,
+    113.9,
+    -8.0,
+    -19.7,
+    120.4
    ]
   },
   {
-   "check": "endpoint J8_10",
+   "check": "endpoint YAW_SPLICES",
    "ok": true,
-   "label": "D107_PCB08_J8_10_MATED_PLUG_E",
+   "label": "D157_YAW_SERVO_THREE_SPLICES_E",
    "matches": 1,
    "mouth": [
-    -6.0,
-    -35.0,
-    124.85
+    8.0,
+    -44.15,
+    117.25
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "wires": "W17",
+   "box": [
+    8.0,
+    -46.4,
+    115.0,
+    26.0,
+    -41.9,
+    119.5
+   ]
+  },
+  {
+   "check": "endpoint DOT_BOARD",
+   "ok": true,
+   "label": "D157_CONTROLLER_DOT_BOARD_5X7",
+   "matches": 1,
+   "mouth": [
+    21.0,
+    -56.8,
+    102.205
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "wires": "W11 W25 W48 W49",
+   "box": [
+    -14.0,
+    -58.4,
+    78.91,
+    56.0,
+    -56.8,
+    125.5
+   ]
+  },
+  {
+   "check": "endpoint PI_PINS",
+   "ok": true,
+   "label": "D157_PI_JUMPER_SOCKETS_E",
+   "matches": 1,
+   "mouth": [
+    21.2,
+    19.3,
+    112.5
    ],
    "direction": [
     0,
     0,
     1
    ],
-   "wires": "W47",
+   "wires": "W25 W26 W40",
    "box": [
-    -8.07,
-    -39.38,
-    117.85,
-    -3.92,
-    -30.62,
-    124.85
-   ]
-  },
-  {
-   "check": "endpoint PCB08_BOARD",
-   "ok": true,
-   "label": "PCB08_MAIN_06__pcb-08-yaw-junction_PCB",
-   "matches": 1,
-   "mouth": [
-    -5.0,
-    -33.5,
-    113.565
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "-",
-   "box": [
-    -22.0,
-    -46.0,
-    112.03,
-    12.0,
-    -21.0,
-    113.57
+    -4.2,
+    16.76,
+    98.0,
+    46.6,
+    21.84,
+    112.5
    ]
   },
   {
@@ -206,7 +181,7 @@
   {
    "check": "endpoint J_S18_H_BODY",
    "ok": true,
-   "label": "J_S18_H_MICROFIT3_1X2_BODY_HALF",
+   "label": "J_S18_H_XH_3WAY_BODY_HALF",
    "matches": 1,
    "mouth": [
     -3.0,
@@ -221,17 +196,17 @@
    "wires": "W13",
    "box": [
     -3.0,
-    -45.5,
-    59.4,
+    -45.0,
+    59.5,
     6.5,
-    -38.5,
-    69.4
+    -39.0,
+    69.3
    ]
   },
   {
    "check": "endpoint J_S18_Y_BODY",
    "ok": true,
-   "label": "J_S18_Y_MICROFIT3_1X2_BODY_HALF",
+   "label": "J_S18_Y_XH_3WAY_BODY_HALF",
    "matches": 1,
    "mouth": [
     -3.0,
@@ -246,11 +221,11 @@
    "wires": "W17",
    "box": [
     -3.0,
-    -38.0,
-    59.4,
+    -37.5,
+    59.5,
     6.5,
-    -31.0,
-    69.4
+    -31.5,
+    69.3
    ]
   },
   {
@@ -351,56 +326,6 @@
     -42.13,
     -1.6,
     92.5
-   ]
-  },
-  {
-   "check": "endpoint M6",
-   "ok": true,
-   "label": "M6_INA226_PARTS_ENVELOPE_UNMEASURED",
-   "matches": 1,
-   "mouth": [
-    -41.5,
-    13.75,
-    82.25
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W05 W44",
-   "box": [
-    -44.5,
-    3.0,
-    74.0,
-    -41.5,
-    24.5,
-    90.5
-   ]
-  },
-  {
-   "check": "endpoint BUTTON_BUFFER",
-   "ok": true,
-   "label": "M1_REAR_BUTTON_BUFFER_CAD_RESERVE",
-   "matches": 1,
-   "mouth": [
-    -36.5,
-    -15.0,
-    97.0
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W40 J6",
-   "box": [
-    -43.5,
-    -18.5,
-    94.0,
-    -36.5,
-    -11.5,
-    100.0
    ]
   },
   {
@@ -529,156 +454,6 @@
    ]
   },
   {
-   "check": "endpoint J10_1",
-   "ok": true,
-   "label": "C3_J10_1_MICROFIT3_2P_MATED_PLUG",
-   "matches": 2,
-   "mouth": [
-    74.0,
-    -51.65,
-    83.43
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W11",
-   "box": [
-    56.0,
-    -56.8,
-    77.93,
-    74.0,
-    -46.5,
-    88.93
-   ]
-  },
-  {
-   "check": "endpoint J10_2",
-   "ok": true,
-   "label": "C3_J10_2_GHR06_MATED_PLUG",
-   "matches": 1,
-   "mouth": [
-    1.03,
-    -51.0,
-    88.525
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W25",
-   "box": [
-    -3.35,
-    -52.6,
-    84.37,
-    5.41,
-    -49.4,
-    88.53
-   ]
-  },
-  {
-   "check": "endpoint J9_1",
-   "ok": true,
-   "label": "C0_J9_1_GHR06_MATED_PLUG",
-   "matches": 1,
-   "mouth": [
-    38.3,
-    42.2,
-    110.163
-   ],
-   "direction": [
-    0,
-    1,
-    0
-   ],
-   "wires": "W24",
-   "box": [
-    33.92,
-    39.0,
-    108.09,
-    42.68,
-    42.2,
-    112.24
-   ]
-  },
-  {
-   "check": "endpoint J9_2",
-   "ok": true,
-   "label": "C0_J9_2_GHR06_MATED_PLUG",
-   "matches": 1,
-   "mouth": [
-    59.8,
-    35.7,
-    115.493
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W25",
-   "box": [
-    55.42,
-    33.62,
-    112.29,
-    64.18,
-    37.77,
-    115.49
-   ]
-  },
-  {
-   "check": "endpoint J9_3",
-   "ok": true,
-   "label": "C0_J9_3_GHR10_MATED_PLUG",
-   "matches": 1,
-   "mouth": [
-    56.8,
-    27.7,
-    115.493
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W26",
-   "box": [
-    49.92,
-    25.62,
-    112.29,
-    63.68,
-    29.77,
-    115.49
-   ]
-  },
-  {
-   "check": "endpoint J9_4",
-   "ok": true,
-   "label": "C0_J9_4_GHR02_MATED_PLUG",
-   "matches": 1,
-   "mouth": [
-    49.0,
-    35.0,
-    115.493
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W41",
-   "box": [
-    47.12,
-    32.92,
-    112.29,
-    50.88,
-    37.07,
-    115.49
-   ]
-  },
-  {
    "check": "endpoint FAN",
    "ok": true,
    "label": "ENCLOSURE_FAN_3010_BLACK_30MM_FRAME_FOUR_MOUNTING_HOLES",
@@ -751,31 +526,6 @@
     64.8,
     58.5,
     122.5
-   ]
-  },
-  {
-   "check": "endpoint SPEAKER_BREAK",
-   "ok": true,
-   "label": "D109_W28_SPEAKER_INLINE_BREAK_ENVELOPE",
-   "matches": 1,
-   "mouth": [
-    82.0,
-    33.0,
-    102.5
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W28",
-   "box": [
-    74.0,
-    30.0,
-    100.0,
-    82.0,
-    36.0,
-    105.0
    ]
   },
   {
@@ -876,31 +626,6 @@
     21.0,
     -35.5,
     78.5
-   ]
-  },
-  {
-   "check": "endpoint REAR_BREAK",
-   "ok": true,
-   "label": "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE",
-   "matches": 1,
-   "mouth": [
-    -42.25,
-    15.5,
-    101.5
-   ],
-   "direction": [
-    0,
-    -1,
-    0
-   ],
-   "wires": "J6 W40 W44",
-   "box": [
-    -45.5,
-    15.5,
-    94.0,
-    -39.0,
-    33.5,
-    109.0
    ]
   },
   {
@@ -1076,31 +801,6 @@
     -5.0,
     -70.3,
     115.0
-   ]
-  },
-  {
-   "check": "endpoint PCB08_J6_PADS",
-   "ok": true,
-   "label": "FIXED:PCB08_J6_PADS",
-   "matches": 1,
-   "mouth": [
-    -6.0,
-    -43.5,
-    113.565
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W17",
-   "box": [
-    -8.5,
-    -45.0,
-    112.03,
-    -3.5,
-    -42.0,
-    113.56
    ]
   },
   {

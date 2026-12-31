@@ -1,5 +1,7 @@
 # Chassis harness design review — 2026-11-15
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../04-hand-wired/README.md) for what is built now.
+
 This is the static planning and CAD disposition for the open chassis-harness items. `E` means an assumed envelope or cut allowance; nothing here releases a live-cell build.
 
 ## Completed now

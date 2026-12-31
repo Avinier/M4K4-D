@@ -58,14 +58,94 @@
      "E three M2\u00d76"
     ],
     [
-     "PCB08 rev B replaces existing allowance",
-     3.6423,
+     "D-157 PCB-10 with its connectors out",
+     -20.0,
      [
-      -5,
-      -33.5,
-      116
+      21.0,
+      -59.4,
+      103.75
      ],
-     "E measured FR4 core + two 1.5 g Micro-Fits + two .25 g GH + .4 g SPOX + .02 g R1 + .42 g isolated inner fills; replaces 3 g plus D-095 header"
+     "register row C3_CARRIER_PCB10"
+    ],
+    [
+     "D-157 dot board, header strips, chip, resistors",
+     14.5,
+     [
+      21.0,
+      -57.0,
+      100.0
+     ],
+     "E 70 x 46.6 x 1.6 FR4 9.7 g + strips 3 + chip 1 + resistors 0.8"
+    ],
+    [
+     "D-157 five signal plug pairs",
+     9.0,
+     [
+      25.0,
+      -50.5,
+      86.0
+     ],
+     "E 26 ways at 0.35 g"
+    ],
+    [
+     "D-157 PCB-09 out",
+     -7.0,
+     [
+      40.0,
+      26.0,
+      107.5
+     ],
+     "register row C0_LINK_ADAPTER_PCB09"
+    ],
+    [
+     "D-157 Pi jumper sockets",
+     2.5,
+     [
+      16.0,
+      20.0,
+      105.0
+     ],
+     "E 14 single sockets"
+    ],
+    [
+     "D-157 PCB-08 out",
+     -3.0,
+     [
+      -6.0,
+      -33.5,
+      116.0
+     ],
+     "register row YAW_JUNCTION_PCB08, 4 g, less the 1 g D-095 already took"
+    ],
+    [
+     "D-157 neck shelf card, two plug pairs, yaw splices",
+     6.0,
+     [
+      -5.0,
+      -33.0,
+      115.5
+     ],
+     "E card 1.8 + XH pair 1.6 + RMC pair 1.6 + splices 1"
+    ],
+    [
+     "D-157 head controller allowance out",
+     -20.0,
+     [
+      28.9187,
+      -29.0,
+      229.25
+     ],
+     "E mass-placement.json C2 installed allowance (the ESP32-S3-Zero and PCB-12)"
+    ],
+    [
+     "D-157 status LED: 3 mm LED for the board allowance",
+     -4.0,
+     [
+      52.4187,
+      15.2,
+      281.3
+     ],
+     "E 5 g allowance to 1 g"
     ],
     [
      "body camera cradle",
@@ -88,7 +168,7 @@
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
     [
-     "PCB08 edge cradle",
+     "neck shelf cradle",
      10.09,
      [
       18.9061,
@@ -98,7 +178,7 @@
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
     [
-     "PCB08 removable keeper",
+     "neck shelf keeper",
      0.0385,
      [
       6.7974,
@@ -108,7 +188,7 @@
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
     [
-     "PCB08 keeper screw",
+     "neck shelf keeper screw",
      0.15,
      [
       6.5,
@@ -248,12 +328,12 @@
      "E CAD volume \u00d7 density (check_d125_pinion_dbore)"
     ],
     [
-     "D-125 fixed pinion half 7075-T6",
-     5.822,
+     "D-125 fixed pinion half aluminium 1.5 mm",
+     4.367,
      [
       16.0,
       37.0,
-      149.6
+      149.35
      ],
      "E CAD volume \u00d7 density (check_d125_pinion_dbore)"
     ],
@@ -328,6 +408,36 @@
      "E CAD volume \u00d7 density (check_d127_yaw_spring)"
     ],
     [
+     "D-152 drive hub redrawn, PETG",
+     -0.865,
+     [
+      16.0,
+      37.0,
+      129.5
+     ],
+     "E CAD volume \u00d7 density (check_d152_drive_hub)"
+    ],
+    [
+     "D-152 pinion shaft 9.1 mm longer",
+     1.331,
+     [
+      16.0,
+      37.12,
+      128.65
+     ],
+     "E CAD volume \u00d7 density (check_d152_drive_hub)"
+    ],
+    [
+     "D-152 horn screws M2 -> M3 x 6",
+     1.151,
+     [
+      16.0,
+      37.0,
+      125.65
+     ],
+     "E CAD volume \u00d7 density (check_d152_drive_hub)"
+    ],
+    [
      "D-131 SCS-Y4 board with sockets",
      1.6,
      [
@@ -378,44 +488,44 @@
      "E (check_d131_servo_hub)"
     ]
    ],
-   "net_delta_g": 34.2144,
-   "retained_allowances": "M008 C2 20 g; M020 wires and fanout 15 g; neither double counted",
+   "net_delta_g": 8.7341,
+   "retained_allowances": "M020 wires and fanout 15 g; M008 C2 20 g is taken out by D-157",
    "note": "D/E estimates only; D-095 baseline before D-104/105; full 360\u00b0 yaw and actual 1\u00b0 pitch/roll centroid sweep"
   },
   {
    "check": "mass_and_tipping",
    "ok": true,
    "steel": {
-    "mass_g": 2677.0351,
+    "mass_g": 2644.9747,
     "com_mm": [
-     18.6319,
-     0.7275,
-     110.4118
+     18.5857,
+     0.7894,
+     109.2517
     ],
-    "worst_yaw_a_tip": 1.6487,
+    "worst_yaw_a_tip": 1.6557,
     "pose_yaw_pitch_roll": [
-     31,
-     -12,
+     39,
+     13,
      -21
     ],
-    "margin_pct": 4.2,
+    "margin_pct": 4.6422,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "copper": {
-    "mass_g": 2688.0798,
+    "mass_g": 2656.0194,
     "com_mm": [
-     18.8594,
-     0.7245,
-     110.1327
+     18.8162,
+     0.7862,
+     108.9741
     ],
-    "worst_yaw_a_tip": 1.6732,
+    "worst_yaw_a_tip": 1.6807,
     "pose_yaw_pitch_roll": [
-     31,
-     -12,
+     39,
+     13,
      -21
     ],
-    "margin_pct": 5.7464,
+    "margin_pct": 6.2224,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
@@ -428,45 +538,45 @@
    "check": "original_register_bound_and_camera_mass_sensitivity",
    "ok": true,
    "original_register_bound": {
-    "mass_g": 2677.0351,
+    "mass_g": 2644.9747,
     "com_mm": [
-     18.6319,
-     0.7275,
-     110.4118
+     18.5857,
+     0.7894,
+     109.2517
     ],
-    "a_tip": 1.6554,
-    "worst_pose_a_tip": 1.6318,
-    "margin_pct": 3.1319,
+    "a_tip": 1.6689,
+    "worst_pose_a_tip": 1.6447,
+    "margin_pct": 3.9463,
     "extra_camera_g": 0.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "original_register_extra10g": {
-    "mass_g": 2687.0351,
+    "mass_g": 2654.9747,
     "com_mm": [
-     18.5306,
-     0.6503,
-     110.9629
+     18.4834,
+     0.7111,
+     109.8138
     ],
-    "a_tip": 1.6383,
-    "worst_pose_a_tip": 1.6149,
-    "margin_pct": 2.0599,
+    "a_tip": 1.6512,
+    "worst_pose_a_tip": 1.6272,
+    "margin_pct": 2.8428,
     "extra_camera_g": 10.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "actual_moving_frame_extra10g": {
-    "mass_g": 2687.0351,
+    "mass_g": 2654.9747,
     "com_mm": [
-     18.5306,
-     0.6503,
-     110.9629
+     18.4834,
+     0.7111,
+     109.8138
     ],
-    "worst_yaw_a_tip": 1.6318,
+    "worst_yaw_a_tip": 1.6421,
     "pose_yaw_pitch_roll": [
-     20,
-     -24,
+     31,
+     -2,
      -21
     ],
-    "margin_pct": 3.1302,
+    "margin_pct": 3.783,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },

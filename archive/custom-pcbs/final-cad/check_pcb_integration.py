@@ -107,7 +107,7 @@ def check(robot,body,head_origin):
                 assert abs(bb[2]-54.2)<0.01
             boards.append((n,instance,board))
             records.append(dict(board=n,instance=instance,components=len(board.children)-1,dnp_omitted=sorted(P.dnp_refs(n)),core_bbox=bbox(cores[0]),transform_bbox_error_mm=err))
-    assert len(boards)==8  # seven designs; PCB-17 has two cards
+    assert len(boards)==6  # six designs; D-156 dropped PCB-17
     # All completed boards against each other, not against their old envelopes.
     pairs=[];collisions=[]
     for i,(n,inst,a) in enumerate(boards):

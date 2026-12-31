@@ -6,21 +6,21 @@
   {
    "check": "routed body harness within the 95 g allowance",
    "ok": true,
-   "routed_g": 53.4,
-   "allowance_left_for_fasteners_g": 41.6
+   "routed_g": 47.6,
+   "allowance_left_for_fasteners_g": 47.4
   },
   {
    "check": "tipping bound with routed body harness (informational)",
    "ok": true,
    "d_com_mm": [
-    -0.294,
-    -0.102,
-    0.085
+    -0.247,
+    -0.11,
+    0.048
    ],
-   "d_equiv_mm": 18.56,
-   "a_tip_worst_bound": 1.6198,
-   "margin_pct_bound": 2.369,
-   "baseline_margin_pct": 4.2,
+   "d_equiv_mm": 18.44,
+   "a_tip_worst_bound": 1.6307,
+   "margin_pct_bound": 3.058,
+   "baseline_margin_pct": 4.6422,
    "note": "stationary bound, worst direction; not a re-run of the 1068120-pose sweep"
   },
   {
@@ -64,21 +64,12 @@
      ]
     ],
     [
-     "W05_M1_VOUT_TO_M6_INPLUS_AWG16",
-     0.69,
+     "W05_M1_VOUT_TO_POS_STAR_AWG16",
+     0.78,
      [
-      -41.8,
-      2.9,
-      82.4
-     ]
-    ],
-    [
-     "W05_M6_INMINUS_TO_POS_STAR_AWG16",
-     0.87,
-     [
-      -36.8,
-      8.3,
-      79.2
+      -37.8,
+      3.7,
+      79.9
      ]
     ],
     [
@@ -112,7 +103,7 @@
      "W10_M4_TO_PI5_USBC_2XAWG18",
      2.18,
      [
-      1.9,
+      2.0,
       -16.4,
       79.9
      ]
@@ -122,7 +113,7 @@
      0.89,
      [
       -6.4,
-      -32.0,
+      -32.1,
       73.7
      ]
     ],
@@ -136,39 +127,30 @@
      ]
     ],
     [
-     "W11_SS34_TO_C3_J10_1_2XAWG22",
-     0.88,
+     "W14_SHARED_5V_TO_NECK_DISPLAY_PLUG_2XAWG22",
+     1.07,
      [
-      50.9,
-      -45.9,
-      79.5
+      -24.6,
+      -35.6,
+      97.0
      ]
     ],
     [
-     "W14_SHARED_5V_TO_J8_1_4XAWG22",
-     1.9,
+     "W13_JS18H_TO_NECK_SERVO_PLUG_6V3_2XAWG20",
+     2.17,
      [
-      -28.0,
-      -39.4,
-      93.1
+      -23.6,
+      -40.1,
+      88.3
      ]
     ],
     [
-     "W13_JS18H_TO_J8_1_HEAD_6V3_2XAWG20",
-     2.01,
+     "W17_JS18Y_TO_YAW_SPLICES_11V1_2XAWG20",
+     2.5,
      [
-      -26.5,
-      -39.8,
-      88.5
-     ]
-    ],
-    [
-     "W17_JS18Y_TO_PCB08_J6_YAW_11V1_2XAWG20",
-     3.08,
-     [
-      -16.9,
-      -41.7,
-      95.6
+      -18.4,
+      -41.0,
+      88.6
      ]
     ],
     [
@@ -178,87 +160,6 @@
       43.0,
       21.1,
       92.1
-     ]
-    ],
-    [
-     "W24_J9_1_TO_J8_4_GH6_CABLE",
-     0.99,
-     [
-      18.5,
-      8.4,
-      116.3
-     ]
-    ],
-    [
-     "W25_J10_2_TO_J9_2_GH6_CABLE",
-     1.49,
-     [
-      44.8,
-      -18.6,
-      109.0
-     ]
-    ],
-    [
-     "W41_FAN_TO_J9_4_GH2_CABLE",
-     0.19,
-     [
-      39.6,
-      48.6,
-      116.6
-     ]
-    ],
-    [
-     "J6_PCB09_TO_REAR_BREAK_GH6_CABLE",
-     1.41,
-     [
-      15.0,
-      22.7,
-      113.5
-     ]
-    ],
-    [
-     "W44_REAR_BREAK_TO_M6_4XAWG28",
-     0.24,
-     [
-      -41.9,
-      14.7,
-      92.1
-     ]
-    ],
-    [
-     "W40_REAR_BREAK_TO_BUTTON_BUFFER_2XAWG28",
-     0.23,
-     [
-      -33.8,
-      0.3,
-      100.8
-     ]
-    ],
-    [
-     "W40_MUSHROOM_TO_BUTTON_BUFFER_2XAWG24",
-     0.23,
-     [
-      -31.0,
-      -8.8,
-      103.2
-     ]
-    ],
-    [
-     "W40_BUFFER_TO_M1_ON_OFF_3XAWG24",
-     0.27,
-     [
-      -39.8,
-      -10.8,
-      91.3
-     ]
-    ],
-    [
-     "W26_J9_3_TO_HUB_GH10_CABLE",
-     0.7,
-     [
-      58.5,
-      34.4,
-      119.4
      ]
     ],
     [
@@ -307,12 +208,84 @@
      ]
     ],
     [
+     "W11_SS34_TO_DOT_BOARD_5V_2XAWG22",
+     0.52,
+     [
+      30.3,
+      -43.1,
+      80.3
+     ]
+    ],
+    [
+     "W25_PI_PINS_TO_DOT_BOARD_3XAWG28",
+     0.83,
+     [
+      43.6,
+      -20.4,
+      102.4
+     ]
+    ],
+    [
+     "W26_PI_PINS_TO_SOUND_HUB_9XAWG28",
+     1.29,
+     [
+      39.8,
+      30.1,
+      116.9
+     ]
+    ],
+    [
+     "W41_FAN_TO_AMP_5V_PINS_2XAWG28",
+     0.15,
+     [
+      36.2,
+      50.7,
+      99.2
+     ]
+    ],
+    [
+     "W40_PI_PIN33_TO_POWER_SWITCH_OFF_2XAWG28",
+     0.4,
+     [
+      1.9,
+      1.1,
+      108.8
+     ]
+    ],
+    [
+     "W40_RED_BUTTON_TO_POWER_SWITCH_2XAWG24",
+     0.48,
+     [
+      -34.2,
+      -7.1,
+      98.8
+     ]
+    ],
+    [
+     "W48_PLUS_STAR_30K_TO_DOT_BOARD_BATTERY_AWG28",
+     0.22,
+     [
+      9.8,
+      -14.1,
+      78.4
+     ]
+    ],
+    [
+     "W49_DOT_BOARD_TO_NECK_SERVO_DATA_AND_RS485_4XAWG28",
+     0.59,
+     [
+      -1.3,
+      -38.2,
+      103.0
+     ]
+    ],
+    [
      "ties and sleeve",
      3.0,
      [
-      5.4,
+      5.9,
       -5.7,
-      92.5
+      91.1
      ]
     ],
     [
@@ -352,15 +325,6 @@
      ]
     ],
     [
-     "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE",
-     1.2,
-     [
-      -42.2,
-      24.5,
-      101.5
-     ]
-    ],
-    [
      "D109_AUDIO_HUB_V2_PERFBOARD",
      0.0,
      [
@@ -376,15 +340,6 @@
       56.1,
       49.2,
       111.0
-     ]
-    ],
-    [
-     "D109_W28_SPEAKER_INLINE_BREAK_ENVELOPE",
-     0.4,
-     [
-      78.0,
-      33.0,
-      102.5
      ]
     ]
    ]

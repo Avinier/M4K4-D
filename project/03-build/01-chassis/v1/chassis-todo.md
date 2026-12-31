@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-23, axle stubs updated 2026-12-25 · **Done:** assembly phases 1–6 (frame, motors, caster, wheels, body-bolt inserts, motion sensor mount, keel) · **Guide:** [chassis build phases](https://claude.ai/artifact/ACB8WQ5LGTYzqgCPDshD99)
 
-**End goal:** the chassis drives on the floor, on command, from the bench supply and the Mac, with every sensor reading. No battery, body or controller board needed.
+**End goal:** the chassis drives on the floor, on command, from the bench supply and the Mac, with every sensor reading. No battery or body needed.
 
 Limits marked **(p)** are proposed today; the rest come from the design files.
 
@@ -16,12 +16,13 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | 6 | Axles and wheels | Next, after task 2 | Stubs drilled and tapped (25 Dec); check them first |
 | 7 | Nose touch sensor | Blocked | 2 MISUMI springs; sensor chips not confirmed received |
 | 8 | First drive | Blocked | Task 6 |
+| 9 | Battery | Parts of it can start now (guide A2, B4, D1) | Holder and fuses, ordered 30 Dec |
 
 **Order:** the stubs are done (25 Dec), so 2, then 6, then 8. Tasks 3 → 4 → 5 carry on alongside; the first drive needs them too. Task 7 fits in whenever its parts arrive.
 
 ## Rules for every sensor
 - **Test first without solder:** whole jumper wires pushed through the sensor's holes, or the sensor's own legs in the breadboard. Never solder jumper wires on just for a test.
-- **Solder only the final wires:** the thin wires with metal contacts (30 cm; halves are 15 cm). They plug into the controller board later, with no extra joint. Beep test, then fit.
+- **Solder only the final wires.** There is no controller board any more ([D-157](../../decisions.md#d-157)): each sensor ends in its own ready-wired plug, five plugs of five sizes ([04-hand-wired §3](../../04-hand-wired/README.md#3-five-signal-plugs-were-pcb-10s)). Use the thin wires as the guides say; when the plug arrives, cut the metal contact off and join each wire to it. For the first drive, wires go to the breadboard; plugs come when they arrive.
 - ESP32 runs on USB only. All grounds joined. Signals never above 3.3 V.
 - **Keep wires short:** path on the robot + 3 cm for the ends, + 4 cm only where a plug opens when the body lifts off. Slide heat-shrink on before soldering.
 - The breadboard has been unreliable: put wires in the ESP32 pins' own holes and check the voltage at the far end first.
@@ -52,7 +53,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | Red (B) | Signal | 16 | 7 |
 
 - [ ] Strip and tin the thin wire ends, then push them into the ESP32 pins' own holes, one motor at a time
-- [ ] Later, with the controller board: join each wire to a 15 cm lead with the small white plug. The one permanent joint (route 123 mm left, 112 mm right, so 110 mm alone is just short)
+- [ ] When the plugs arrive: join both motors' wires to the 6-way plug: both greens to 3.3 V, both yellows to ground, then black left, red left, black right, red right. The one permanent joint (110 mm alone is just short)
 - [ ] Spin each motor both ways and read the counts, **before the axles go in** (task 6): after that the left plug is hard to reach. Board L hasn't run from the program yet, so this is its first time
 
 **Pass:** A and B both count, steadily. The count goes up one way and down the other. Write down the counts per wheel turn (about 1,144 expected).
@@ -67,7 +68,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [x] B1–B2. Five 15 cm wires soldered on (23 Dec): VCC red, GND black, SCL yellow, SDA blue, INT green
 - [x] B3. Beep test all fine (23 Dec)
 - [x] C1–C3. On its mount (photo 23 Dec): holes to the front, wires to the right and held by a zip tie on the rear deck. Clear double-sided gel tape used instead of foam. Don't unscrew the mount, its screws were melted in
-- [ ] Later, with the controller board: white plug on, test again, note which arrow points forward. The first drive doesn't need this sensor
+- [ ] When the plugs arrive: join red, black, yellow and blue to the 4-way plug (3.3 V, ground, SCL, SDA); sleeve the green end, it isn't used. Test again, note which arrow points forward. The first drive doesn't need this sensor
 
 **Pass:** it's found at address 0x68. Lying still it reads about 1 g in total (±0.1, after the up/down correction) and turning speed near 0 (within ±5°/s) **(p)**. Tilting the nose down changes the correct axis.
 
@@ -76,24 +77,27 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 
 **Test on its board:** VCC → 3V3, GND → G, AO → 5, DO empty. **Bare sensor:** A red → 100 Ω → 3V3, K yellow → 4, C blue → 5, E black → G (the ESP32's own pull-up replaces the 10 kΩ for this test).
 - [x] A1–A3. Tested on its own board, no solder: swings from 0.11 V (surface seen) to 3.16 V (nothing seen) (24 Dec). Which reading was the dark floor wasn't noted: check that in C4
-- [ ] B1–B2. Unsolder the sensor (four joints), find the legs A K C E, dot at A
-- [ ] B3–B4. Four thin wires cut to **23 cm** (path 19 + 1 to solder + 3 spare; rechecked 24 Dec), soldered and sleeved; don't trim the legs
-- [ ] B5. Meter: about 1 V red to yellow one way only, no beeps between wires
-- [ ] New keel (D-150, 25 Dec): the sensor, spacers and holder are now one puttied piece, 15 mm tall, so the keel gets a socket that takes all of it. Before printing: check the sensor still works, and measure the piece (limits: 16 mm front to back with the blob, 15.6 mm side to side, 18 mm of hard putty above the spacers)
+- [x] B1–B2. Unsolder the sensor (four joints), find the legs A K C E, dot at A
+- [x] B3–B4. Four thin wires cut to **23 cm** (path 19 + 1 to solder + 3 spare; rechecked 24 Dec), soldered and sleeved; don't trim the legs
+- [x] B5. Meter: about 1 V red to yellow one way only, no beeps between wires
+- [x] New keel designed (D-150, 25 Dec): the sensor, spacers and holder are one puttied piece, 15 mm tall, so the keel gets a socket for all of it. Builder: meter checks pass, the piece is inside the limits; photos show both eyes clear
+- [ ] While it prints: sensor test in the hand with the ESP32 (`floor_check.bare()`), holder 7 mm above white, dark and nothing. The eyes sit deep in the holder, so this is the real proof
 - [ ] Print `04-print/01-chassis/slicer/keel-sensor-socket.3mf` (1 h 10 min, 13 g PETG). Swap the keel: 4 × M3×30 screws, move the wear shoe over
-- [ ] C1–C3. Piece in from below, **blob to the back**, up to the stop; putty through both side windows; wires forward and up; 3 cm loop and zip tie at the rear bridge. No M2×10 screw (the guide's C1–C2 still show the old way)
+- [ ] C1–C3. Piece in from below, **blob to the back**, up to the stop; putty through both side windows; wires forward and up; 3 cm loop and zip tie at the rear bridge. No M2×10 screw
 - [ ] C4. Test on the robot, over a real table edge, while holding the robot. First try a resistor leg in a leftover contact; never force it
+
+- [ ] When the plugs arrive: 3-way plug. Red alone (GPIO4 through 100 Ω), **yellow and black together to ground**, blue alone. The light is then on when GPIO4 is high; in the bench test it is on when low
 
 **Pass:** the darkest floor gives at least 3× the signal of no floor. Pulling a wire out reads as "no floor", so the robot would stop.
 
 ## 5. Front distance sensor (Sharp GP2Y0A21)
 **Guide, with task 7:** [Get the nose working, 17 3D steps](https://claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke). Do both tasks from it: the touch chip sits under this sensor, so both go in together (D-154). Program: `bench/mpy/nose.py` (not run on the ESP32 yet).
 
-**Need:** sensor, wires, 3 × 10 kΩ resistors, 3-pin white plug (test only), fine cutter, nose lid, 1 × M2×8 countersunk screw.
+**Need:** sensor, wires, 3 × 10 kΩ resistors, 3-pin white plug (test only), nose lid, 1 × M2×8 countersunk screw.
 
 **Wires:** Vcc → **5V**, GND → G, Vo → 10 kΩ → pin 1, with 2 × 10 kΩ in a row from pin 1 to G. Don't skip these resistors: they protect the ESP32. Five wires for both nose sensors, **21 cm** each (path 17 + 1 + 3), soldered on the sensor's back, behind the socket.
-- [ ] Test on the desk first, before cutting or soldering anything
-- [ ] Trim both mounting ears level with the body (29.5 mm wide); solder the wires to its pins
+- [ ] Test on the desk first, before soldering anything
+- [ ] **Leave both mounting ears on** (31 Dec: the printed nose has a pocket for each, and they fit); solder the wires to its pins
 - [ ] Run all five wires (both sensors) out through the nose channel, the small hole under the crossmember and up onto the front deck
 - [ ] Set the sensor on the nose floor, lenses forward; fit the lid
 - [ ] Test again
@@ -125,25 +129,34 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 
 ## 8. First drive
 **Need:** tasks 1–6 passed, long supply cable and USB cable, WAGO connectors, clear floor, a second person at the supply switch.
-- [ ] Join both boards' power leads in the WAGOs: all reds in one, all blacks in the other. Check polarity with the meter
+- [ ] Join both boards' power leads in the WAGOs: all reds in one, all blacks in the other, plus a male XT30 on red 9 cm and black 15 cm. The bench supply gets a lead with a female XT30, so the battery fits the same plug later ([Battery guide](https://claude.ai/artifact/S5SxjYwu9TENKFtit7YoHK#d1), step D1). Check polarity with the meter
 - [ ] Tie both cables to the chassis so a pull can't reach a joint
 - [ ] Wheels off the ground, 6.0 V, 2 A limit **(p)**: each wheel both ways, then a stop command
 - [ ] On the floor, slow: forward, back, turn left, turn right, stop
-- [ ] 30 minutes of gentle driving in total, with rests
+- [ ] 30 minutes of gentle driving in total, with rests. Write down the highest amps the supply shows: it decides the battery's fuse
 - [ ] Take the wheels and housings off once; recheck the motor face screws at 0.3 N·m
 
 **Don't:** stall both motors, slam into reverse or start at full power. The bench supply can't handle it.
+
+## 9. Battery
+**Guide:** [3D steps](https://claude.ai/artifact/S5SxjYwu9TENKFtit7YoHK), 18 of them ([D-156](../../decisions.md#d-156)). **Need:** holder and 5 A glass fuses (ordered 30 Dec); everything else is in hand.
+- [ ] A. Two cells within 0.05 V; holder steady when wiggled; five measurements for the later tray
+- [ ] B. Slots joined and metered before the board goes on; board, charge lead, fuse, plug, all with the cells out
+- [ ] C. Beep test, cells in, wake the board if it reads 0 V, first charge at 1 A on bare tile, contact test under 0.10 V per slot **(p)**
+- [ ] D. After the first drive on the bench supply: strap it on, wheels up, floor, five small bumps, ten minutes
+
+**Pass:** no reset in the five bumps; cells, fuse and plug at most hand-warm; pulling the plug stops everything.
 
 ## Chassis complete when
 - [ ] Both wheels obey forward, back and stop, every time
 - [ ] It drives 2 m forward and back, and turns on the spot both ways, without rubbing or snagging **(p)**. Write down the sideways drift; software corrects it later
 - [ ] Both speed sensors count while driving
-- [ ] Floor and distance sensors still read correctly with the motors running (motion sensor: with the controller board)
+- [ ] Floor and distance sensors still read correctly with the motors running (motion sensor: once its plug is on)
 - [ ] After 30 minutes: painted lines on the set screws haven't moved, no cracks, nothing loose or too hot to touch
 - [ ] Results logged in [bench/README.md](../../bench/README.md)
 
 **May finish later:** the nose touch sensor (task 7), if only its parts are late.
-**Not part of this:** battery pack, final controller plugs, balance weight, painting.
+**Not part of this:** the battery (task 9, its own pass list), the five signal plugs, balance weight, painting.
 
 ## Parts to chase or check
 - [x] Umesh CNC: 2 stubs and the roll collar drilled and tapped (25 Dec, builder)

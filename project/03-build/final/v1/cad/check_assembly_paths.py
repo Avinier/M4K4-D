@@ -56,7 +56,7 @@ def build(which):
     out = CACHE / which
     out.mkdir(parents=True, exist_ok=True)
     if which == "body":
-        _, _, leaves = C.droid_tree(revb_pcb09=True)
+        _, _, leaves = C.droid_tree()
     else:
         entry = C.load_entry()
         if which == "yaw":

@@ -70,7 +70,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
 <header>
   <h1>Makad Yaw Stage</h1>
-  <p class="sub">There is no solid shaft. The head turns on a large ring bearing, and every part that turns has a hole through its middle, lined with a smooth Ø18 mm tube. The wires from PCB-08 rise up through that hole into the head. The view starts cut in half so you can see inside.</p>
+  <p class="sub">There is no solid shaft. The head turns on a large ring bearing, and every part that turns has a hole through its middle, lined with a smooth Ø18 mm tube. The wires from the neck plugs rise up through that hole into the head. The view starts cut in half so you can see inside.</p>
 </header>
 
 <div class="wrap">
@@ -100,7 +100,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     <div class="list" id="list"></div>
   </aside>
 </div>
-<p class="note">Geometry is the robot's own CAD (final/v1, droid edits applied, read 2026-12-13): the yaw stage, the body frame cut to a ring around the yaw plate, PCB-08 rev B, and the W47 wires along their CAD route at the straight-ahead pose. Left out: the preload spring and everything above the head disc. The wires don't move with the slider; in the robot they twist slightly in the bore. "Pull apart" spreads the parts along the axis for viewing; the distances are only for display.</p>
+<p class="note">Geometry is the robot's own CAD (final/v1, droid edits applied, read 2026-12-31): the yaw stage, the body frame cut to a ring around the yaw plate, the neck plugs on their plastic card, and the W47 wires along their CAD route at the straight-ahead pose. Left out: the preload spring and everything above the head disc. The wires don't move with the slider; in the robot they twist slightly in the bore. "Pull apart" spreads the parts along the axis for viewing; the distances are only for display.</p>
 
 <script type="application/json" id="data">__DATA__</script>
 <script type="importmap">
@@ -119,7 +119,7 @@ const DATA = JSON.parse(document.getElementById('data').textContent);
 const V = (x, y, z) => new THREE.Vector3(x, z, -y);
 
 const GROUPS = [
-  { id: 'wires', name: 'W47 wires', state: 'loose', color: '#c0392b', what: 'Twelve loose wires plus the camera cable\'s inner pairs. They leave PCB-08\'s J8-9 and J8-10 and go up the middle into the head.', explode: 0, turns: false, clip: false, key: true },
+  { id: 'wires', name: 'W47 wires', state: 'loose', color: '#c0392b', what: 'Seven loose wires plus the camera cable\'s inner pairs. They leave the two neck plugs and go up the middle into the head.', explode: 0, turns: false, clip: false, key: true },
   { id: 'liner', name: 'Liner + bushing', state: 'turns', color: '#14a594', what: 'The hollow centre: a smooth tube with an Ø18 mm bore. The liner sits in the rotor and the bushing in the head disc, with flared ends so the wires don\'t chafe.', explode: 0.95, turns: true, clip: true, key: true },
   { id: 'disc', name: 'Head disc', state: 'turns', color: '#6f8598', opacity: 0.45, what: 'The head\'s base plate. Three M3 screws fix it to the hub, so the whole head turns with it.', explode: 1.25, turns: true, clip: true },
   { id: 'hub', name: 'Hub + 37-tooth gear', state: 'turns', color: '#3e4c5a', what: 'BO-045. The turning centre piece. It carries the large gear the servo drives, sits on the bearing\'s inner ring, and is hollow in the middle.', explode: 0.8, turns: true, clip: true },
@@ -130,7 +130,7 @@ const GROUPS = [
   { id: 'frame', name: 'Body frame, yaw plate', state: 'fixed', color: '#c8a978', opacity: 0.4, what: 'The printed body frame (oak PETG), shown only as a ring around the yaw opening.', explode: 0, turns: false, clip: true },
   { id: 'pinion', name: 'Pinion + drive hub', state: 'turns the hub', color: '#d9902f', what: 'The scissor pinion (two halves sprung against each other to remove gear slack), its shaft, and the hub on the servo horn. Same tooth count as the big gear, so 1° of servo = 1° of head.', explode: 0.25, turns: false, clip: false },
   { id: 'servo', name: 'Yaw servo ST3215-HS', state: 'fixed', color: '#2c3136', what: 'BO-043. The motor. It sits under the frame plate, off to one side, and drives the pinion.', explode: 0, turns: false, clip: false },
-  { id: 'pcb08', name: 'PCB-08 yaw junction', state: 'fixed', color: '#1f6b45', what: 'Where W47 starts: J8-9 (power) and J8-10 (signals). It sits beside the stage, under the frame plate.', explode: 0, turns: false, clip: false },
+  { id: 'neck', name: 'Neck plugs on a card', state: 'fixed', color: '#c9b98a', what: 'Where the neck wires start: a 3-way plug for the servos and a 4-way plug for the display, on a plastic card in the printed shelf. The yaw servo\'s three joints lie beside them.', explode: 0, turns: false, clip: false, key: true },
 ];
 const G = Object.fromEntries(GROUPS.map(g => [g.id, g]));
 const PINION_PREFIX = ['YAW_DRIVE_SCISSOR', 'YAW_PINION_SHAFT', 'YAW_DRIVE_HUB', 'D127_'];
@@ -184,10 +184,10 @@ function makeMat(g, color) {
   m.userData.base = op; mats[g.id].push(m); return m;
 }
 const partColor = (g, n) => {
-  if (g.id === 'pcb08') {
-    if (/_PCB$|pcb-08-yaw-junction_PCB/.test(n)) return '#1f6b45';
-    if (/MATED_PLUG|KEEPER|housing|=>\[/i.test(n)) return '#55595c';
-    return '#c9b36a';
+  if (g.id === 'neck') {
+    if (/CARD/.test(n)) return '#7fa7c4';
+    if (/KEEPER|SPLICES/.test(n)) return '#55595c';
+    return '#e9e2cf';
   }
   if (g.id === 'servo' && /SCREW/.test(n)) return '#9aa2a8';
   if (g.id === 'disc' && /M3x6/.test(n)) return '#b7bfc0';
@@ -240,7 +240,7 @@ tag('housing', 'Housing', [-43, -10, 2]);
 tag('frame', 'Body frame plate', [-52, -40, -2]);
 tag('pinion', 'Pinion', [-10, 46, 16]);
 tag('servo', 'Yaw servo ST3215-HS', [-26, 38, -36]);
-tag('pcb08', 'PCB-08', [-36, -32, -16]);
+tag('neck', 'Neck plugs', [-36, -32, -16]);
 
 // ---------- list + selection ----------
 let current = null;

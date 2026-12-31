@@ -1,7 +1,7 @@
 {
  "script": "check_d109_placements",
- "passed": 8,
- "total": 8,
+ "passed": 6,
+ "total": 6,
  "rows": [
   {
    "check": "D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE clear",
@@ -26,8 +26,8 @@
    "ok": true,
    "hits": [],
    "gap": [
-    0.1,
-    "C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE"
+    0.453,
+    "HARNESS_D106_JS18_BODY_LEADS"
    ]
   },
   {
@@ -37,15 +37,6 @@
    "gap": [
     0.6314,
     "M5_POLOLU_4082_S13V30F5_SHARED_5V_STEP"
-   ]
-  },
-  {
-   "check": "D109_J6_REAR_BREAK_JST_XH_6P_MATED_ENVELOPE clear",
-   "ok": true,
-   "hits": [],
-   "gap": [
-    0.05,
-    "REAR_BAY_MODULE_PLATE"
    ]
   },
   {
@@ -64,15 +55,6 @@
    "gap": [
     1.0,
     "BODY_FRAME_MAIN_PRINT"
-   ]
-  },
-  {
-   "check": "D109_W28_SPEAKER_INLINE_BREAK_ENVELOPE clear",
-   "ok": true,
-   "hits": [],
-   "gap": [
-    1.45,
-    "C0_LINK_ADAPTER_PCB09_BOARD"
    ]
   }
  ]

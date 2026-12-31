@@ -1,4 +1,6 @@
-"""D-095 (D-093 R3): the balance lead and its break in the +Y pack channel.
+"""RETIRED by D-156 (2026-12-31): the parts it measures left the droid; it fails on purpose. Kept as the record.
+
+D-095 (D-093 R3): the balance lead and its break in the +Y pack channel.
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 3 min.
 Measures: the JST PA 3P mated pair clear of the channel walls, J-PK and the pack with the body-side

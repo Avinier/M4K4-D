@@ -1,6 +1,6 @@
 # Makad V1 Power / Energy / Thermal Ledger
 
-> **Peak budget HOLD (D-096, 2026-11-07).** The [harness](../03-build/05-harness/README.md#6-electrical-and-mass-estimates) screens about **16 A coincident demand** at low pack. This is not an accepted peak budget. N1–N3 and servo current limits must be measured; M6 shunt full-scale remains CH-099 OPEN. The load-energy estimate below remains a planning screen.
+> **Peak budget HOLD (D-096, 2026-11-07).** The [harness](../03-build/05-harness/README.md#6-electrical-and-mass-estimates) screens about **16 A coincident demand** at low pack. This is not an accepted peak budget. N1–N3 and servo current limits must be measured; The M6 current monitor was dropped on 2026-12-31 ([D-157](../03-build/decisions.md#d-157)); peaks are read on the bench supply. The load-energy estimate below remains a planning screen.
 
 | Field | Value |
 |---|---|
@@ -43,24 +43,24 @@ Load-group codes are defined here once; `state-register.md`, `rig.md` and run-re
 | `LG-07` | Four I²S microphones + audio hub | Application / `EC-N` | `PB-AUDIO-IN` from Pi 3V3 | 4 × INMP441 breakouts (M9), front pair SDI0 and rear pair SDI1 through audio hub |
 | `LG-08` | Speaker + amplifier | Application / `EC-N` | `PB-AUDIO-OUT` from M5 | MAX98357A breakout (M8, BO-007 promoted) |
 | `LG-09` | Conversion and distribution losses | — | All `PB-*` paths | Derived: `i_in · v_in − Σ loads` |
-| `LG-10` | Base MCU + safety sensing (obstacle/edge) | Safety supervision / `EC-S` | `PB-SAFE-BASE` | C3 ESP32-S3-DevKitC-1-N8 on PCB-10, fed by M5 through W11 Schottky; sensors and measured load remain open |
+| `LG-10` | Base MCU + safety sensing (obstacle/edge) | Safety supervision / `EC-S` | `PB-SAFE-BASE` | C3 ESP32-S3-DevKitC-1 (N8R8) on a dot board (D-157), fed by M5 through W11 Schottky; sensors and measured load remain open |
 
 | Branch/source | Parent source | Domain | Notes |
 |---|---|---|---|
 | `PB-MAIN` | 2S1P Samsung 25R pack → TIFPS0629 → 15 A fuse → J-PK | Source | D-026/D-019; ~18 Wh nominal, 6.0–8.4 V operating screen. External 2S balance charging through rear XT30 and XH ports only with robot OFF. |
 | `PB-CHARGE-IN` | **Retired by D-093** | Historical charge | No onboard charger input branch. |
 | `PB-CHARGE-LOGIC` | **Retired by D-093** | Historical charge | No load-sharing or charge-powered branch. |
-| `PB-SWITCHED` | `PB-MAIN` → M1 #2813 HP pushbutton switch → M6 INA226 shunt → positive/negative stars | Switched source | [D-096 harness](../03-build/05-harness/README.md); N1 and CH-099 open. |
+| `PB-SWITCHED` | `PB-MAIN` → M1 #2813 HP pushbutton switch → positive/negative stars | Switched source | [D-096 harness](../03-build/05-harness/README.md); N1 open. |
 | `PB-SAFE-C2` | `PB-SWITCHED` → shared M5 S13V30F5 5 V | Safety supervision | Same M5 source as C3, display and amp; no independent protection. |
-| `PB-SAFE-BASE` | `PB-SWITCHED` → shared M5 → W11 Schottky → C3 on PCB-10 | Safety supervision | N8 checks voltage and USB back-feed. |
+| `PB-SAFE-BASE` | `PB-SWITCHED` → shared M5 → W11 Schottky → ESP32 on the dot board | Safety supervision | N8 checks voltage and USB back-feed. |
 | `PB-COMPUTE` | `PB-SWITCHED` → M4 S13V30F5 | Application | **5.0 V** Pi rail; N12 gates acceptance at the Pi. Pi under-voltage flag spans about 4.63–4.86 V. |
 | `PB-DISPLAY` | `PB-SWITCHED` → shared M5 | Application | No independent converter/protection. |
 | `PB-AUDIO-OUT` | `PB-SWITCHED` → shared M5 | Application | MAX98357A breakout; crest and shared-rail startup tested at N2. |
 | `PB-CAMERA` | Selected SBC camera interface | Application | Downstream load remains separately attributable. |
 | `PB-AUDIO-IN` | Pi 3V3 through audio hub | Application | Four M9 I²S breakouts on SDI0/SDI1. |
-| `PB-MOTOR` | `PB-SWITCHED` | Hazardous motor | No arm latch or E-stop. PCB-10 watchdog + AND gate controls DRV8833 `nSLEEP`; D-041 mushroom drives M1. |
+| `PB-MOTOR` | `PB-SWITCHED` | Hazardous motor | No arm latch or E-stop. the ESP32's own watchdog and a pull-down on DRV8833 `nSLEEP` (D-157); D-041 mushroom drives M1. |
 | `PB-HEAD-P/R` | `PB-SWITCHED` → M2 S18V20ALV 5.5 V | Hazardous motor | Pitch/roll STS3045M; current limit and N2 capacity open. |
-| `PB-HEAD-Y` | `PB-SWITCHED` → M3 S18V20ALV 11.1 V → PCB-08 → W15 | Hazardous motor | ST3215-HS; current set below measured module capability and N3 requires <12.6 V at servo terminals on hard stop. |
+| `PB-HEAD-Y` | `PB-SWITCHED` → M3 S18V20ALV 11.1 V → yaw servo cable (spliced) | Hazardous motor | ST3215-HS; current set below measured module capability and N3 requires <12.6 V at servo terminals on hard stop. |
 | `PB-DRIVE-L/R` | Directly from `PB-SWITCHED` | Hazardous motor | Each #3297 `VM` has SMBJ8.5A + 100 µF + 0.1 µF; N4 screens regen. |
 
 ## 3. Load-group ledger
@@ -77,12 +77,12 @@ Currents at the rail stated; power in W where the rail is open. "Transient" is t
 | `LG-06` camera | 0.1–0.3 W (streaming idle) | 0.3–1.0 W | ≤ 1.5 W (autofocus actuator + full-rate capture) | AF motor steps; small | `U`; `E` range | No official power figure; community CM3 measurements 200–300 mA at 3.3 V | RP-02 Phase B on selected Raspberry Pi 5 2 GB |
 | `LG-07` four INMP441 I²S breakouts + hub | <0.05 W | <0.1 W | <0.2 W (`E` screen) | Clock and capture activity | `E/U` | Pi 3V3 supplies M9 ×4; actual board draw and audio-hub loss unmeasured | N9/N11 |
 | `LG-08` speaker + MAX98357A breakout | 0.1–0.3 W | 0.5–1.5 W | 3–5 W electrical at registered peak level | `LP-08-MUSIC` RMS plus separate `LP-08-CREST` transients | `E` range | M8 on shared M5 5 V; measure with actual speaker/duty | N2/N9 |
-| `LG-09` conversion and distribution losses | Rail-specific | Rail-specific | **Peak HOLD** | Follows each rail and current through M1/M6 | `D/E/U` | See efficiency and I²R method below; no generic buck percentage | N1–N3 and input/output power logs |
+| `LG-09` conversion and distribution losses | Rail-specific | Rail-specific | **Peak HOLD** | Follows each rail and current through M1 | `D/E/U` | See efficiency and I²R method below; no generic buck percentage | N1–N3 and input/output power logs |
 | `LG-10` base MCU + safety sensing | 0.25–0.50 W | 0.4–0.8 W | ≤ 1.0 W if emitters pulsed; ≤ 1.2 W if ToF+IR continuous (flag) | Sensor emitter pulses | `U` | RP-03 `physics.md` / `sensing-screen-01.md`: C3 N8 + GPIO cliff + analog IR + SPI IMU. No `W`. Sensing SKU unselected | RP-03 |
 
 ### OFF draw and shelf screen
 
-With M1 OFF, only the TIFPS0629 pack-protection electronics and M1 receive pack power. Pololu publishes **<0.2 µA** OFF for the #2813 HP ([manufacturer comparison](https://www.pololu.com/product/2813)); the TIFPS0629 seller publishes no quiescent-current specification, so its draw is `U`, **not a datasheet value**. The existing [PCB-01 acceptance](../03-build/04-pcbs/power-boards.md#3-pcb-01--tifps0629-acceptance-before-cells-are-connected) requires ≤16 µA from the cells. N1(d) measures the assembled OFF current, including the protection board.
+With M1 OFF, only the TIFPS0629 pack-protection electronics and M1 receive pack power. Pololu publishes **<0.2 µA** OFF for the #2813 HP ([manufacturer comparison](https://www.pololu.com/product/2813)); the TIFPS0629 seller publishes no quiescent-current specification, so its draw is `U`, **not a datasheet value**. The existing [PCB-01 acceptance](../../archive/custom-pcbs/04-pcbs/power-boards.md#3-pcb-01--tifps0629-acceptance-before-cells-are-connected) requires ≤16 µA from the cells. N1(d) measures the assembled OFF current, including the protection board.
 
 At the **16 µA acceptance ceiling plus 0.2 µA M1**, a nominal full 2.5 Ah 25R pack has 2.5 Ah / 0.0162 mA ≈ **6,430 days** of *electronics-only* drain. At a measured 50 µA protection-board draw, the same arithmetic gives ≈2,075 days. Neither is a storage-life claim: cell self-discharge, imbalance, temperature and protection trip dominate long before then. Record measured OFF current and set a practical storage/recharge interval from pack tests.
 
@@ -114,7 +114,7 @@ The state model now separates modes (`OM`), behaviours (`BS`), events (`EV`), qu
 Consequences already visible from the envelope, all `E`:
 
 - Historical `ST-01` could exceed the **Korad KA3005D's 5 A** at 2S. Phase B records the largest safe vector; full alignment waits on a protected suitable source.
-- **D-093/D-096 runtime recheck:** `MD-01` remains ~2.6–5.3 Wh **at loads** for 20 min. Conservatively putting all loads through the published Pololu efficiency envelope (80–95%; actual drive bypasses converters) gives **~2.74–6.63 Wh from the pack**, before M1/M6/wire losses. At 2S1P 25R ~18 Wh nominal and the earlier illustrative 80% usable-depth assumption, **14.4 Wh** is available. The high case uses ~46% of that energy. Retaining the earlier 25% additive reserve gives a **~8.28 Wh** high-case planning requirement, leaving ~6.12 Wh margin against 14.4 Wh. The 20-minute verdict therefore remains positive **on paper**, conditional on measured duty, low-voltage cutoff, converter points and pack energy; the reserve itself is not an approved target. The prior 85–95% sensitivity omitted the S18V20's 80–90% range and the Pi now runs from M4 at 5.0 V.
+- **D-093/D-096 runtime recheck:** `MD-01` remains ~2.6–5.3 Wh **at loads** for 20 min. Conservatively putting all loads through the published Pololu efficiency envelope (80–95%; actual drive bypasses converters) gives **~2.74–6.63 Wh from the pack**, before M1/wire losses. At 2S1P 25R ~18 Wh nominal and the earlier illustrative 80% usable-depth assumption, **14.4 Wh** is available. The high case uses ~46% of that energy. Retaining the earlier 25% additive reserve gives a **~8.28 Wh** high-case planning requirement, leaving ~6.12 Wh margin against 14.4 Wh. The 20-minute verdict therefore remains positive **on paper**, conditional on measured duty, low-voltage cutoff, converter points and pack energy; the reserve itself is not an approved target. The prior 85–95% sensitivity omitted the S18V20's 80–90% range and the Pi now runs from M4 at 5.0 V.
 - Servo and drive transients remain the largest unknowns. The [D-096](../03-build/decisions.md#d-096) ~16 A low-pack screen is a HOLD, not an accepted peak. Do not enter a coincident-current total until N1/N2/N3, servo protection limits and CH-099 shunt full-scale are measured.
 
 ## 5. Coexistence invariant (the reshaped RP02-G02)
@@ -155,7 +155,7 @@ Evaluated at every ledger revision; a trip forces a **mandatory design review** 
 - [ ] Register per-component undervoltage limits so the invariant's "rail excursion" term is testable.
 - [ ] Drive `W` profiles from RP-03; until then `CC-09/09C/09R/10A/10B/10C/11/PEAK`, `CC-12C`, and the drive portion of `ST-01` use an explicit substitute record.
 - [ ] Measure each rail's average input/output power at 6.0, 7.4 and 8.4 V; replace the `U` efficiency points and attribute `LG-09` per branch.
-- [ ] Close D-096 electrical HOLD: N1–N3 coincident demand, servo limits, CH-099 M6 shunt full-scale and body-lift harness ratings before accepting a peak budget.
+- [ ] Close D-096 electrical HOLD: N1–N3 coincident demand, servo limits and body-lift harness ratings before accepting a peak budget.
 
 ## Change log
 

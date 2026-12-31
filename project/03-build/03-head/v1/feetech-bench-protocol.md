@@ -5,7 +5,7 @@ adapter, a current-limited 12 V source, the 5.5 V head source and the actual
 horns. Use independent terminal-voltage and current measurements; log the
 servo's reported position, speed, voltage, temperature and error bits with
 time stamps. Record model/firmware IDs and the memory-table revision before
-writing EEPROM. The [bus contract](../../04-pcbs/feetech-link-contract.md)
+writing EEPROM. The [bus contract](../../../../archive/custom-pcbs/04-pcbs/feetech-link-contract.md)
 defines the intended IDs and fault handling.
 
 | Gate | Setup and run | Acceptance evidence |

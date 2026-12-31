@@ -15,18 +15,17 @@ import d109_routes as R
 from body_harness_endpoints import ENDPOINTS, resolve
 
 SEGREGATION = 5.0
-# B-09 named crossings: logic wires that pass power by design (not audio/RS-422).
-NAMED_CROSSINGS = {("W40 M1", "W05 stars")}   # M1 control tail beside the M6-to-star lead at the M1 face
-IGNORE = ("HARNESS_", "M12_BALANCE_", "YAW_JUNCTION_", "C0_LINK_ADAPTER_TOP_ENTRY_PLUG_RESERVE",
-          "C0_LINK_ADAPTER_J91_PLUG_RESERVE", "C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE",
-          "CHARGE_SPLICE_AND_LEADS_RESERVE")
+# B-09 named crossings: logic wires that pass power by design (not audio or the Pi link).
+# W48 is the battery-voltage wire: a slow DC level behind 30 k, averaged over a second, so the 5 V leads may pass it.
+NAMED_CROSSINGS = {("W48", "W10"), ("W48", "W12")}
+IGNORE = ("HARNESS_", "M12_BALANCE_", "CHARGE_SPLICE_AND_LEADS_RESERVE")
 
 
 # Parts that belong to an endpoint but are not matched by its label regex.
 EXTRA_ENDPOINT_PARTS = {
-    "PCB08_J6_PADS": r"PCB08_MAIN_06__pcb-08-yaw-junction_PCB",   # W17 is soldered to J6 pads on this board
-    "J9_1": r"C0_LINK_ADAPTER_PCB09_RESERVE", "J9_2": r"C0_LINK_ADAPTER_PCB09_RESERVE",
-    "J9_3": r"C0_LINK_ADAPTER_PCB09_RESERVE", "J9_4": r"C0_LINK_ADAPTER_PCB09_RESERVE",   # the endpoint board's own reserve
+    "DOT_BOARD": r"D157_(RESISTORS_FLAT_E|MAX485_\w+|74HC125_\w+)",   # parts on the board the wire is soldered to
+    "PI_PINS": r"C0_RASPBERRY_PI5_EXACT_STEP",                       # its pins stand in the sockets
+    "NECK_SERVO": r"D157_NECK_DISPLAY_RMC_4WAY_BODY_HALF_E",         # W49's four wires split between the two neck plugs
 }
 # Keep-outs a lead may enter only within TERMINAL_ZONE of that endpoint's mouth, to reach
 # terminals that sit inside them; the rest of the wire must stay out.
@@ -58,7 +57,7 @@ def turn_deg(a, b, c):
 
 
 def main():
-    entry, _, leaves = C.droid_tree(revb_pcb09=True)
+    entry, _, leaves = C.droid_tree()
     ends = resolve(leaves)
     r = C.Report("check_body_harness")
     paths = H.paths(entry, ends)
@@ -66,7 +65,7 @@ def main():
     for chain, pts in paths.items():
         label, rad, _, cls, _, _ = H.WIRES[chain]
         tubes[chain] = H._tube(pts, rad)
-        a, names, z = R.CHAINS[chain]
+        a, z = H.chain_ends(chain)
         allowed = {lf.label for e in (a, z) if e in ENDPOINTS for lf in leaves
                    if re.fullmatch(ENDPOINTS[e][0], lf.label)}
         allowed |= {lf.label for e in (a, z) if e in EXTRA_ENDPOINT_PARTS for lf in leaves
@@ -90,10 +89,10 @@ def main():
 
     def shared(p, q):
         """Same route box, or both end on the same module (e.g. M6 I2C and M6 power)."""
-        ep = {module(e) for e in (R.CHAINS[p][0], R.CHAINS[p][2])}
-        eq = {module(e) for e in (R.CHAINS[q][0], R.CHAINS[q][2])}
-        return bool(set(R.CHAINS[p][1]) & set(R.CHAINS[q][1])) or bool((ep & eq) - {None}) \
-            or (p, q) in NAMED_CROSSINGS
+        ep = {module(e) for e in H.chain_ends(p)}
+        eq = {module(e) for e in H.chain_ends(q)}
+        boxes = lambda c: set(R.CHAINS[c][1]) if c in R.CHAINS else set()
+        return bool(boxes(p) & boxes(q)) or bool((ep & eq) - {None}) or (p, q) in NAMED_CROSSINGS
     for p in paths:
         if H.WIRES[p][3] == "power":
             continue

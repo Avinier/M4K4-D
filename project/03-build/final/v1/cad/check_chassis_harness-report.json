@@ -1,66 +1,56 @@
 {
  "script": "check_chassis_harness",
- "passed": 120,
- "total": 120,
+ "passed": 116,
+ "total": 116,
  "rows": [
   {
-   "check": "51 wires and 2 rated five-wire splices",
+   "check": "49 wires and 2 rated five-wire splices",
    "ok": true,
-   "wires": 51,
+   "wires": 49,
    "splices": 2
   },
   {
-   "check": "W01_PACK_TO_JPK_POS_AWG16 vs parts",
+   "check": "W01_PLUS_TO_JPK_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W01_PACK_TO_JPK_NEG_AWG16 vs parts",
+   "check": "W01_MINUS_TO_JPK_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02P_BMS_TO_CH103_BMINUS_AWG24 vs parts",
+   "check": "W02_LINK_A_MINUS_TO_B_PLUS_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02P_CH103_TO_PA_BMINUS_AWG24 vs parts",
+   "check": "W02_8V4_CELL_A_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02B_PA_TO_XHP3_BMINUS_AWG24 vs parts",
+   "check": "W02_0V_CELL_B_AWG16 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02P_BMS_TO_CH103_BMID_AWG24 vs parts",
+   "check": "W02_4V2_LINK_TO_BOARD vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02P_CH103_TO_PA_BMID_AWG24 vs parts",
+   "check": "W02X_8V4_TO_XH_AWG22 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02B_PA_TO_XHP3_BMID_AWG24 vs parts",
+   "check": "W02X_0V_TO_XH_AWG22 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W02P_BMS_TO_CH103_BPLUS_AWG24 vs parts",
-   "ok": true,
-   "hits": []
-  },
-  {
-   "check": "W02P_CH103_TO_PA_BPLUS_AWG24 vs parts",
-   "ok": true,
-   "hits": []
-  },
-  {
-   "check": "W02B_PA_TO_XHP3_BPLUS_AWG24 vs parts",
+   "check": "W02X_4V2_TO_XH_AWG22 vs parts",
    "ok": true,
    "hits": []
   },
@@ -230,37 +220,37 @@
    "hits": []
   },
   {
-   "check": "W29_IMU_TO_J10_7_GH8_CABLE vs parts",
+   "check": "W29_MOTION_SENSOR_TO_MOTION_PLUG_4XAWG28 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W30_ENCODER_L_TO_J10_3_GH4_CABLE vs parts",
+   "check": "W30_SPEED_L_TO_SPEED_PLUG_4XAWG26 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W31_ENCODER_R_TO_J10_4_GH4_CABLE vs parts",
+   "check": "W31_SPEED_R_TO_SPEED_PLUG_4XAWG26 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W32_DRIVER_L_TO_J10_5_GH6_CABLE vs parts",
+   "check": "W32_DRIVER_L_TO_MOTORS_PLUG_5XAWG26 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W33_DRIVER_R_TO_J10_6_GH6_CABLE vs parts",
+   "check": "W33_DRIVER_R_TO_MOTORS_PLUG_5XAWG26 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W34_NOSE_HALL_TOUCH_TO_J10_8_GH5_CABLE vs parts",
+   "check": "W34_NOSE_SENSORS_TO_NOSE_PLUG_5XAWG28 vs parts",
    "ok": true,
    "hits": []
   },
   {
-   "check": "W36_REAR_TCRT_TO_J10_10_GH4_CABLE vs parts",
+   "check": "W36_FLOOR_SENSOR_TO_FLOOR_PLUG_4XAWG28 vs parts",
    "ok": true,
    "hits": []
   },
@@ -310,57 +300,47 @@
    "near": []
   },
   {
-   "check": "W01_PACK_TO_JPK_POS_AWG16 vs body wires",
+   "check": "W01_PLUS_TO_JPK_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W01_PACK_TO_JPK_NEG_AWG16 vs body wires",
+   "check": "W01_MINUS_TO_JPK_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02P_BMS_TO_CH103_BMINUS_AWG24 vs body wires",
+   "check": "W02_LINK_A_MINUS_TO_B_PLUS_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02P_CH103_TO_PA_BMINUS_AWG24 vs body wires",
+   "check": "W02_8V4_CELL_A_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02B_PA_TO_XHP3_BMINUS_AWG24 vs body wires",
+   "check": "W02_0V_CELL_B_AWG16 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02P_BMS_TO_CH103_BMID_AWG24 vs body wires",
+   "check": "W02_4V2_LINK_TO_BOARD vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02P_CH103_TO_PA_BMID_AWG24 vs body wires",
+   "check": "W02X_8V4_TO_XH_AWG22 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02B_PA_TO_XHP3_BMID_AWG24 vs body wires",
+   "check": "W02X_0V_TO_XH_AWG22 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W02P_BMS_TO_CH103_BPLUS_AWG24 vs body wires",
-   "ok": true,
-   "near": []
-  },
-  {
-   "check": "W02P_CH103_TO_PA_BPLUS_AWG24 vs body wires",
-   "ok": true,
-   "near": []
-  },
-  {
-   "check": "W02B_PA_TO_XHP3_BPLUS_AWG24 vs body wires",
+   "check": "W02X_4V2_TO_XH_AWG22 vs body wires",
    "ok": true,
    "near": []
   },
@@ -530,37 +510,37 @@
    "near": []
   },
   {
-   "check": "W29_IMU_TO_J10_7_GH8_CABLE vs body wires",
+   "check": "W29_MOTION_SENSOR_TO_MOTION_PLUG_4XAWG28 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W30_ENCODER_L_TO_J10_3_GH4_CABLE vs body wires",
+   "check": "W30_SPEED_L_TO_SPEED_PLUG_4XAWG26 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W31_ENCODER_R_TO_J10_4_GH4_CABLE vs body wires",
+   "check": "W31_SPEED_R_TO_SPEED_PLUG_4XAWG26 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W32_DRIVER_L_TO_J10_5_GH6_CABLE vs body wires",
+   "check": "W32_DRIVER_L_TO_MOTORS_PLUG_5XAWG26 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W33_DRIVER_R_TO_J10_6_GH6_CABLE vs body wires",
+   "check": "W33_DRIVER_R_TO_MOTORS_PLUG_5XAWG26 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W34_NOSE_HALL_TOUCH_TO_J10_8_GH5_CABLE vs body wires",
+   "check": "W34_NOSE_SENSORS_TO_NOSE_PLUG_5XAWG28 vs body wires",
    "ok": true,
    "near": []
   },
   {
-   "check": "W36_REAR_TCRT_TO_J10_10_GH4_CABLE vs body wires",
+   "check": "W36_FLOOR_SENSOR_TO_FLOOR_PLUG_4XAWG28 vs body wires",
    "ok": true,
    "near": []
   },

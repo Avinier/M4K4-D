@@ -1,5 +1,7 @@
 # D107 functional corrections — 2026-11-14
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../04-hand-wired/README.md) for what is built now.
+
 Brief: address the builder review without changing subsystem CAD, interfaces, or measured motion envelope. Keep the established electrical pin maps and steel ballast. Rebuild final inspection/presentation and PCB08 outputs once corrected sources pass checks. Do not print or order.
 
 Plan before edits:
@@ -35,7 +37,7 @@ The servo roll-frame anchor moves from(−25.8,−9.5,46) to(−28,−12,46). At
 
 ## Copper and fabrication
 
-PCB08 now has a solid isolated +6V3_HEAD_PR fill on In1 and GND_HEAD fill on In2, solid pad connections, and1.5mm outer yaw supply/return tracks. Other returns remain separate. DRC has0 errors,0 unconnected and0 parity differences, with the same six library warnings. The [filled-copper audit](../../04-pcbs/pcb-08-yaw-junction/design/power-copper-audit.json) checks actual filled polygons, net separation, copper thickness and widths. Filled areas are664.78/670.85mm².
+PCB08 now has a solid isolated +6V3_HEAD_PR fill on In1 and GND_HEAD fill on In2, solid pad connections, and1.5mm outer yaw supply/return tracks. Other returns remain separate. DRC has0 errors,0 unconnected and0 parity differences, with the same six library warnings. The [filled-copper audit](../../../../archive/custom-pcbs/04-pcbs/pcb-08-yaw-junction/design/power-copper-audit.json) checks actual filled polygons, net separation, copper thickness and widths. Filled areas are664.78/670.85mm².
 
 At35µm copper and60°C, the0.1mm resistor-sheet screen predicts positive/return resistance2.013/2.708mΩ:11.33mV total drop and0.0272W copper loss at2.4A. It excludes barrels, solder and contacts and predicts no temperature. A17.5µm adverse calculation doubles resistance/loss; it is **not an accepted fab substitution**. Require written>=35µm finished inner copper and verify closed-body PCB temperature and terminal voltage under N2(b).
 

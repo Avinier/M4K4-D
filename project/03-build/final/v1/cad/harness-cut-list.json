@@ -1,98 +1,81 @@
 {
  "note": "One cut list for the chassis, head (W47) and body harnesses, from CAD centrelines. All E.",
  "totals_mm_E": {
-  "chassis": 5353,
-  "head W47": 3999,
-  "head fan-out": 93,
-  "body": 4018
+  "chassis": 4511,
+  "head W47": 2673,
+  "body": 3968
  },
  "rows": [
   {
    "harness": "chassis",
-   "label": "W01_PACK_TO_JPK_POS_AWG16",
-   "cad_mm": 10.7,
+   "label": "W01_PLUS_TO_JPK_AWG16",
+   "cad_mm": 56.5,
    "allowance_mm": 30.0,
    "cut_mm_E": 120,
    "partial": true
   },
   {
    "harness": "chassis",
-   "label": "W01_PACK_TO_JPK_NEG_AWG16",
-   "cad_mm": 10.7,
+   "label": "W01_MINUS_TO_JPK_AWG16",
+   "cad_mm": 60.3,
    "allowance_mm": 30.0,
    "cut_mm_E": 120,
    "partial": true
   },
   {
    "harness": "chassis",
-   "label": "W02P_BMS_TO_CH103_BMINUS_AWG24",
-   "cad_mm": 5.5,
+   "label": "W02_LINK_A_MINUS_TO_B_PLUS_AWG16",
+   "cad_mm": 11.5,
    "allowance_mm": 30.0,
-   "cut_mm_E": 110,
-   "partial": true
-  },
-  {
-   "harness": "chassis",
-   "label": "W02P_CH103_TO_PA_BMINUS_AWG24",
-   "cad_mm": 95.1,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 125,
-   "partial": true
-  },
-  {
-   "harness": "chassis",
-   "label": "W02B_PA_TO_XHP3_BMINUS_AWG24",
-   "cad_mm": 165.9,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 196,
+   "cut_mm_E": 42,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W02P_BMS_TO_CH103_BMID_AWG24",
-   "cad_mm": 4.4,
+   "label": "W02_8V4_CELL_A_AWG16",
+   "cad_mm": 8.2,
    "allowance_mm": 30.0,
-   "cut_mm_E": 110,
-   "partial": true
-  },
-  {
-   "harness": "chassis",
-   "label": "W02P_CH103_TO_PA_BMID_AWG24",
-   "cad_mm": 57.0,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 110,
-   "partial": true
-  },
-  {
-   "harness": "chassis",
-   "label": "W02B_PA_TO_XHP3_BMID_AWG24",
-   "cad_mm": 165.9,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 196,
+   "cut_mm_E": 38,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W02P_BMS_TO_CH103_BPLUS_AWG24",
-   "cad_mm": 10.0,
+   "label": "W02_0V_CELL_B_AWG16",
+   "cad_mm": 8.2,
    "allowance_mm": 30.0,
-   "cut_mm_E": 110,
-   "partial": true
+   "cut_mm_E": 38,
+   "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W02P_CH103_TO_PA_BPLUS_AWG24",
-   "cad_mm": 96.5,
+   "label": "W02_4V2_LINK_TO_BOARD",
+   "cad_mm": 8.3,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 38,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W02X_8V4_TO_XH_AWG22",
+   "cad_mm": 98.1,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 128,
+   "partial": false
+  },
+  {
+   "harness": "chassis",
+   "label": "W02X_0V_TO_XH_AWG22",
+   "cad_mm": 96.4,
    "allowance_mm": 30.0,
    "cut_mm_E": 126,
-   "partial": true
+   "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W02B_PA_TO_XHP3_BPLUS_AWG24",
-   "cad_mm": 165.9,
+   "label": "W02X_4V2_TO_XH_AWG22",
+   "cad_mm": 37.3,
    "allowance_mm": 30.0,
-   "cut_mm_E": 196,
+   "cut_mm_E": 67,
    "partial": false
   },
   {
@@ -361,154 +344,114 @@
   },
   {
    "harness": "chassis",
-   "label": "W34_NOSE_HALL_TOUCH_TO_J10_8_GH5_CABLE",
-   "cad_mm": 130.5,
+   "label": "W34_NOSE_SENSORS_TO_NOSE_PLUG_5XAWG28",
+   "cad_mm": 96.1,
    "allowance_mm": 30.0,
-   "cut_mm_E": 160,
+   "cut_mm_E": 126,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W36_REAR_TCRT_TO_J10_10_GH4_CABLE",
-   "cad_mm": 145.4,
+   "label": "W36_FLOOR_SENSOR_TO_FLOOR_PLUG_4XAWG28",
+   "cad_mm": 156.1,
    "allowance_mm": 30.0,
-   "cut_mm_E": 175,
+   "cut_mm_E": 186,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W29_IMU_TO_J10_7_GH8_CABLE",
-   "cad_mm": 67.8,
+   "label": "W29_MOTION_SENSOR_TO_MOTION_PLUG_4XAWG28",
+   "cad_mm": 45.3,
    "allowance_mm": 30.0,
-   "cut_mm_E": 98,
+   "cut_mm_E": 75,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W30_ENCODER_L_TO_J10_3_GH4_CABLE",
-   "cad_mm": 122.6,
+   "label": "W30_SPEED_L_TO_SPEED_PLUG_4XAWG26",
+   "cad_mm": 116.0,
    "allowance_mm": 30.0,
-   "cut_mm_E": 153,
+   "cut_mm_E": 146,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W31_ENCODER_R_TO_J10_4_GH4_CABLE",
-   "cad_mm": 111.5,
+   "label": "W31_SPEED_R_TO_SPEED_PLUG_4XAWG26",
+   "cad_mm": 103.0,
    "allowance_mm": 30.0,
-   "cut_mm_E": 141,
+   "cut_mm_E": 133,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W32_DRIVER_L_TO_J10_5_GH6_CABLE",
-   "cad_mm": 137.3,
+   "label": "W32_DRIVER_L_TO_MOTORS_PLUG_5XAWG26",
+   "cad_mm": 131.3,
    "allowance_mm": 30.0,
-   "cut_mm_E": 167,
+   "cut_mm_E": 161,
    "partial": false
   },
   {
    "harness": "chassis",
-   "label": "W33_DRIVER_R_TO_J10_6_GH6_CABLE",
-   "cad_mm": 43.7,
+   "label": "W33_DRIVER_R_TO_MOTORS_PLUG_5XAWG26",
+   "cad_mm": 70.7,
    "allowance_mm": 30.0,
-   "cut_mm_E": 74,
+   "cut_mm_E": 101,
    "partial": false
   },
   {
    "harness": "head W47",
    "label": "W47_+6V3_HEAD_PR_AWG22",
-   "cad_mm": 335.2,
+   "cad_mm": 356.8,
    "allowance_mm": 30.0,
-   "cut_mm_E": 365,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_+5V_C2_AWG26",
-   "cad_mm": 230.3,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 260,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_+5V_DISPLAY_AWG26",
-   "cad_mm": 231.0,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 261,
+   "cut_mm_E": 387,
    "partial": false
   },
   {
    "harness": "head W47",
    "label": "W47_GND_HEAD_AWG22",
-   "cad_mm": 335.1,
+   "cad_mm": 356.4,
    "allowance_mm": 30.0,
-   "cut_mm_E": 365,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_GND_C2_AWG26",
-   "cad_mm": 229.3,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 259,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_GND_DISPLAY_AWG26",
-   "cad_mm": 229.0,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 259,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_GND_SIG_AWG28",
-   "cad_mm": 261.3,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 291,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_C0TX_P_AWG28",
-   "cad_mm": 258.9,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 289,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_C0TX_N_AWG28",
-   "cad_mm": 257.2,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 287,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_C2TX_N_AWG28",
-   "cad_mm": 258.0,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 288,
-   "partial": false
-  },
-  {
-   "harness": "head W47",
-   "label": "W47_C2TX_P_AWG28",
-   "cad_mm": 260.4,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 290,
+   "cut_mm_E": 386,
    "partial": false
   },
   {
    "harness": "head W47",
    "label": "W47_SERVO_DATA_AWG28",
-   "cad_mm": 369.6,
+   "cad_mm": 356.1,
    "allowance_mm": 30.0,
-   "cut_mm_E": 400,
+   "cut_mm_E": 386,
+   "partial": false
+  },
+  {
+   "harness": "head W47",
+   "label": "W47_+5V_DISPLAY_AWG26",
+   "cad_mm": 239.3,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 269,
+   "partial": false
+  },
+  {
+   "harness": "head W47",
+   "label": "W47_GND_DISPLAY_AWG26",
+   "cad_mm": 236.9,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 267,
+   "partial": false
+  },
+  {
+   "harness": "head W47",
+   "label": "W47_DISPLAY_A_AWG28",
+   "cad_mm": 264.7,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 295,
+   "partial": false
+  },
+  {
+   "harness": "head W47",
+   "label": "W47_DISPLAY_B_AWG28",
+   "cad_mm": 268.3,
+   "allowance_mm": 30.0,
+   "cut_mm_E": 298,
    "partial": false
   },
   {
@@ -517,14 +460,6 @@
    "cad_mm": 354.7,
    "allowance_mm": 30.0,
    "cut_mm_E": 385,
-   "partial": false
-  },
-  {
-   "harness": "head fan-out",
-   "label": "W47_LEAD_PCB12_J2_BRANCH",
-   "cad_mm": 63.3,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 93,
    "partial": false
   },
   {
@@ -561,18 +496,10 @@
   },
   {
    "harness": "body",
-   "label": "W05_M1_VOUT_TO_M6_INPLUS_AWG16",
-   "cad_mm": 19.1,
-   "allowance_mm": 29.9,
-   "cut_mm_E": 49,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W05_M6_INMINUS_TO_POS_STAR_AWG16",
-   "cad_mm": 32.1,
-   "allowance_mm": 29.9,
-   "cut_mm_E": 62,
+   "label": "W05_M1_VOUT_TO_POS_STAR_AWG16",
+   "cad_mm": 25.5,
+   "allowance_mm": 29.5,
+   "cut_mm_E": 55,
    "partial": false
   },
   {
@@ -602,16 +529,16 @@
   {
    "harness": "body",
    "label": "W10_M4_TO_PI5_USBC_2XAWG18",
-   "cad_mm": 91.1,
-   "allowance_mm": 29.9,
+   "cad_mm": 91.3,
+   "allowance_mm": 29.7,
    "cut_mm_E": 121,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W05s_M5_TO_SHARED_5V_2XAWG18",
-   "cad_mm": 19.3,
-   "allowance_mm": 29.7,
+   "cad_mm": 19.4,
+   "allowance_mm": 29.6,
    "cut_mm_E": 49,
    "partial": false
   },
@@ -625,114 +552,34 @@
   },
   {
    "harness": "body",
-   "label": "W11_SS34_TO_C3_J10_1_2XAWG22",
-   "cad_mm": 80.4,
-   "allowance_mm": 29.6,
-   "cut_mm_E": 110,
+   "label": "W14_SHARED_5V_TO_NECK_DISPLAY_PLUG_2XAWG22",
+   "cad_mm": 104.1,
+   "allowance_mm": 29.9,
+   "cut_mm_E": 134,
    "partial": false
   },
   {
    "harness": "body",
-   "label": "W14_SHARED_5V_TO_J8_1_4XAWG22",
-   "cad_mm": 88.6,
-   "allowance_mm": 30.4,
-   "cut_mm_E": 119,
+   "label": "W13_JS18H_TO_NECK_SERVO_PLUG_6V3_2XAWG20",
+   "cad_mm": 110.8,
+   "allowance_mm": 70.2,
+   "cut_mm_E": 181,
    "partial": false
   },
   {
    "harness": "body",
-   "label": "W13_JS18H_TO_J8_1_HEAD_6V3_2XAWG20",
-   "cad_mm": 97.1,
-   "allowance_mm": 69.9,
-   "cut_mm_E": 167,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W17_JS18Y_TO_PCB08_J6_YAW_11V1_2XAWG20",
-   "cad_mm": 126.9,
-   "allowance_mm": 130.1,
-   "cut_mm_E": 257,
+   "label": "W17_JS18Y_TO_YAW_SPLICES_11V1_2XAWG20",
+   "cad_mm": 138.2,
+   "allowance_mm": 69.8,
+   "cut_mm_E": 208,
    "partial": false
   },
   {
    "harness": "body",
    "label": "W12_SHARED_5V_TO_AMP_2XAWG22",
-   "cad_mm": 181.7,
-   "allowance_mm": 30.3,
-   "cut_mm_E": 212,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W24_J9_1_TO_J8_4_GH6_CABLE",
-   "cad_mm": 110.9,
-   "allowance_mm": 30.1,
-   "cut_mm_E": 141,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W25_J10_2_TO_J9_2_GH6_CABLE",
-   "cad_mm": 182.6,
-   "allowance_mm": 30.4,
-   "cut_mm_E": 213,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W41_FAN_TO_J9_4_GH2_CABLE",
-   "cad_mm": 50.2,
-   "allowance_mm": 29.8,
-   "cut_mm_E": 80,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "J6_PCB09_TO_REAR_BREAK_GH6_CABLE",
-   "cad_mm": 142.0,
-   "allowance_mm": 60.0,
-   "cut_mm_E": 202,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W44_REAR_BREAK_TO_M6_4XAWG28",
-   "cad_mm": 19.6,
-   "allowance_mm": 30.4,
-   "cut_mm_E": 50,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W40_REAR_BREAK_TO_BUTTON_BUFFER_2XAWG28",
-   "cad_mm": 65.0,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 95,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W40_MUSHROOM_TO_BUTTON_BUFFER_2XAWG24",
-   "cad_mm": 37.1,
-   "allowance_mm": 29.9,
-   "cut_mm_E": 67,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W40_BUFFER_TO_M1_ON_OFF_3XAWG24",
-   "cad_mm": 23.8,
+   "cad_mm": 181.8,
    "allowance_mm": 30.2,
-   "cut_mm_E": 54,
-   "partial": false
-  },
-  {
-   "harness": "body",
-   "label": "W26_J9_3_TO_HUB_GH10_CABLE",
-   "cad_mm": 28.0,
-   "allowance_mm": 30.0,
-   "cut_mm_E": 58,
+   "cut_mm_E": 212,
    "partial": false
   },
   {
@@ -773,6 +620,70 @@
    "cad_mm": 55.9,
    "allowance_mm": 30.1,
    "cut_mm_E": 86,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W11_SS34_TO_DOT_BOARD_5V_2XAWG22",
+   "cad_mm": 35.6,
+   "allowance_mm": 30.4,
+   "cut_mm_E": 66,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W25_PI_PINS_TO_DOT_BOARD_3XAWG28",
+   "cad_mm": 159.3,
+   "allowance_mm": 69.7,
+   "cut_mm_E": 229,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W26_PI_PINS_TO_SOUND_HUB_9XAWG28",
+   "cad_mm": 49.5,
+   "allowance_mm": 70.5,
+   "cut_mm_E": 120,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W41_FAN_TO_AMP_5V_PINS_2XAWG28",
+   "cad_mm": 34.6,
+   "allowance_mm": 30.4,
+   "cut_mm_E": 65,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W40_PI_PIN33_TO_POWER_SWITCH_OFF_2XAWG28",
+   "cad_mm": 98.0,
+   "allowance_mm": 70.0,
+   "cut_mm_E": 168,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W40_RED_BUTTON_TO_POWER_SWITCH_2XAWG24",
+   "cad_mm": 60.2,
+   "allowance_mm": 79.8,
+   "cut_mm_E": 140,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W48_PLUS_STAR_30K_TO_DOT_BOARD_BATTERY_AWG28",
+   "cad_mm": 154.5,
+   "allowance_mm": 30.5,
+   "cut_mm_E": 185,
+   "partial": false
+  },
+  {
+   "harness": "body",
+   "label": "W49_DOT_BOARD_TO_NECK_SERVO_DATA_AND_RS485_4XAWG28",
+   "cad_mm": 92.9,
+   "allowance_mm": 30.1,
+   "cut_mm_E": 123,
    "partial": false
   }
  ]

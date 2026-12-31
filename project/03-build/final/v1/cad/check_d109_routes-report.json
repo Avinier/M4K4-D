@@ -1,7 +1,7 @@
 {
  "script": "check_d109_routes",
- "passed": 99,
- "total": 101,
+ "passed": 62,
+ "total": 62,
  "rows": [
   {
    "check": "box T1_JBAT_AFT clear",
@@ -65,64 +65,15 @@
   },
   {
    "check": "box T2_M5_TO_S5 clear",
-   "ok": false,
-   "hits": [
-    [
-     "M5_M2X6_FF_HEX_STANDOFF_1",
-     0.1557
-    ],
-    [
-     "M5_M2X6_FF_HEX_STANDOFF_2",
-     0.1557
-    ]
-   ],
-   "where": [
-    [
-     "M5_M2X6_FF_HEX_STANDOFF_1",
-     [
-      1.0,
-      -35.3,
-      78.5,
-      2.4,
-      -35.2,
-      80.0
-     ]
-    ],
-    [
-     "M5_M2X6_FF_HEX_STANDOFF_2",
-     [
-      -17.5,
-      -35.3,
-      78.5,
-      -16.1,
-      -35.2,
-      80.0
-     ]
-    ]
-   ]
+   "ok": true,
+   "hits": [],
+   "where": []
   },
   {
    "check": "box T2_W10_FROM_M4 clear",
-   "ok": false,
-   "hits": [
-    [
-     "M4_M2X6_FF_HEX_STANDOFF_2",
-     0.9727
-    ]
-   ],
-   "where": [
-    [
-     "M4_M2X6_FF_HEX_STANDOFF_2",
-     [
-      3.9,
-      18.7,
-      78.5,
-      4.0,
-      20.3,
-      84.4
-     ]
-    ]
-   ]
+   "ok": true,
+   "hits": [],
+   "where": []
   },
   {
    "check": "box T2_W10_TO_DROP clear",
@@ -132,36 +83,6 @@
   },
   {
    "check": "box T2_W10_TRAY_DROP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T2_W11_UP_FROM_SS34 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T2_W11_FWD clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T2_W11_DROP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T2_W11_UNDER_J10_1 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T2_W11_REAR_UP clear",
    "ok": true,
    "hits": [],
    "where": []
@@ -185,133 +106,13 @@
    "where": []
   },
   {
-   "check": "box T3_TO_J8_1 clear",
+   "check": "box T3_TO_NECK_PLUGS clear",
    "ok": true,
    "hits": [],
    "where": []
   },
   {
-   "check": "box T3_TO_PCB08_J6 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T3_J6_PAD_DROP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W24_UP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W24_MINUS_Y clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W24_ACROSS_X clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W24_TO_J8_4 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W25_J10_2_UP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W25_CHANNEL clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W25_RISE clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W25_TO_FRONT clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T45_FRONT_RIGHT_CORRIDOR clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W25_TO_J9_2 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W41_A clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W41_B clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_W41_TO_J9_4 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_J6_RISE clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_J6_SHIFT clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_J6_AFT clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T4_J6_DROP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T5_W26_UP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T5_W26_OVER clear",
+   "check": "box T3_TO_YAW_SPLICES clear",
    "ok": true,
    "hits": [],
    "where": []
@@ -419,30 +220,6 @@
    "where": []
   },
   {
-   "check": "box T6_BREAK_TO_M6 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T6_BREAK_FWD clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T6_PASS_KEEPOUT clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T6_TO_BUFFER clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
    "check": "box T6_SW_EXIT clear",
    "ok": true,
    "hits": [],
@@ -467,7 +244,7 @@
    "where": []
   },
   {
-   "check": "box T6_BUFFER_TO_M1 clear",
+   "check": "box T6_SW_TO_M1 clear",
    "ok": true,
    "hits": [],
    "where": []
@@ -495,13 +272,6 @@
   },
   {
    "check": "chain W05 M1",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05 M6",
    "ok": true,
    "gaps": [],
    "start": true,
@@ -557,13 +327,6 @@
    "end": true
   },
   {
-   "check": "chain W11 J10-1",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
    "check": "chain W14",
    "ok": true,
    "gaps": [],
@@ -585,63 +348,7 @@
    "end": true
   },
   {
-   "check": "chain W24",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W25",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W41",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain J6 lead",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W44",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W40 sense",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
    "check": "chain W40 switch",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W40 M1",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W26",
    "ok": true,
    "gaps": [],
    "start": true,

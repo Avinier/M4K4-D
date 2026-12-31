@@ -70,7 +70,7 @@ The yaw servo sits in the body and is counted in the [body BOM](../../02-body/v1
 
 | ID | Part | Qty | State |
 |---|---|---:|---|
-| BO-043 | **Waveshare ST3215-HS** yaw servo: 6–12.6 V, 20 kg·cm (about 2.0 N·m) stall and 0.094 s/60° (106 rpm) no-load at 12 V, 2.4 A stall, 240 mA no-load, 68 g, about 45 × 25 × 35 mm (`E`, STS3215-class case), metal gears, 360° magnetic encoder, Feetech serial bus; on the **11.1 V M3 rail via PCB-08** ([D-047](../../decisions.md#d-047) as amended by D-093) | 1 | CANDIDATE, first choice; integrated in the body CAD (D-048) |
+| BO-043 | **Waveshare ST3215-HS** yaw servo: 6–12.6 V, 20 kg·cm (about 2.0 N·m) stall and 0.094 s/60° (106 rpm) no-load at 12 V, 2.4 A stall, 240 mA no-load, 68 g, about 45 × 25 × 35 mm (`E`, STS3215-class case), metal gears, 360° magnetic encoder, Feetech serial bus; on the **11.1 V M3 rail, spliced to the servo's own cable** ([D-047](../../decisions.md#d-047) as amended by D-093) | 1 | CANDIDATE, first choice; integrated in the body CAD (D-048) |
 
 **Why the ST3215-HS ([D-047](../../decisions.md#d-047)).** Yaw's first priority is speed while accelerating the head's 0.0013 kg·m², and it is the tightest axis on paper. The HS has roughly 40% or more margin at 63 rpm, against about 16–27% for the XC330-M181 on the 5.5 V rail. It speaks the same Feetech protocol as HD-001, so the robot runs one servo protocol. It costs ₹2,050 at [ThinkRobotics](https://thinkrobotics.com/products/st3215-hs) (pre-order on 2026-10-07; regular ₹3,000), or $21.99 at [Waveshare](https://www.waveshare.com/product/robotics/motors-servos/motors/st3215-hs-servo-motor.htm).
 
@@ -83,7 +83,7 @@ The yaw servo sits in the body and is counted in the [body BOM](../../02-body/v1
 
 **What the ST3215-HS changes**
 
-- **Rail.** M3 is a Pololu S18V20ALV adjustable buck-boost set to **11.1 V** (D-093 Q8, D-094), feeding yaw through PCB-08 and W15. Set the servo protection current below the module's measured capability (2 A is a typical rating, not a verified low-pack limit). N3 gates hard-stop voltage **<12.6 V at the servo terminals**. Nothing new crosses the cable cassette.
+- **Rail.** M3 is a Pololu S18V20ALV adjustable buck-boost set to **11.1 V** (D-093 Q8, D-094), feeding yaw through W17, spliced to the servo's cable. Set the servo protection current below the module's measured capability (2 A is a typical rating, not a verified low-pack limit). N3 gates hard-stop voltage **<12.6 V at the servo terminals**. Nothing new crosses the cable cassette.
 - **Yaw bay ([D-048](../../decisions.md#d-048)).** Done in the body CAD: the servo hangs horn-up on the pinion axis, 7.6 mm lower, on a frame clamp ring; the Pi, cooler and PCB-09 moved +10 mm X and −6 mm Y to make room and to recover the tip margin (a_tip 1.621 with the STS3045M head). The longer lever puts about 0.36 N·m of side load on the servo output (bench check).
 - **Lash.** Unmeasured for the HS; the STS3215 family measured 0.6–1.3°. The scissor pinion removes only the mesh lash, so bench B4 decides between the HS and the STS3250.
 
@@ -93,10 +93,10 @@ The yaw servo sits in the body and is counted in the [body BOM](../../02-body/v1
 
 | ID | Part | Qty | State |
 |---|---|---:|---|
-| CH-085 | Status LED carrier PCB-11 (WS2812B-2020-V6 with C1 and R1, in a socket fused inside the crown behind the light pipe, [D-065](../../decisions.md#d-065)) | 1 | Design |
-| CH-086 | C2 head carrier PCB-12: simpler custom carrier for ESP32-S3-Zero, head link/display transceivers and Feetech servo-bus interface; no watchdog, `ARM_REQ` or READY pair. The Waveshare board does not fit (D-094) | 1 | HOLD |
+| HD-039 | Optional yellow 3 mm LED in the crown's window hole, 220 Ω in line, on the display's Sensor AD pin ([D-157](../../decisions.md#d-157); replaces CH-085 / PCB-11) | 1 | Design |
+| — | No head controller ([D-157](../../decisions.md#d-157)): CH-086 / PCB-12 is cancelled, the base ESP32 drives the servos | 0 | — |
 
-PCB-12's servo-bus interface must carry the Feetech protocol for HD-001 (D-046).
+The base ESP32 speaks the Feetech protocol for HD-001 (D-046) on one line ([04-hand-wired §2](../../04-hand-wired/README.md#2-controller-dot-board-was-pcb-10)).
 
 ## Registered display, camera and controller
 
@@ -104,7 +104,7 @@ PCB-12's servo-bus interface must carry the Feetech protocol for HD-001 (D-046).
 |---|---|---:|---|
 | HD-029 | Waveshare ESP32-S3-LCD-4.3 non-touch, SKU 30493; M002 133 g display and retention allowance | 1 | SELECTED; measure received board and connector |
 | HD-030 | Raspberry Pi Camera Module 3 (Standard), SC0872 ([D-118](../../decisions.md#d-118); replaces the SC0874 Wide); M005/M006 10 g camera plus 8 g bracket/ribbon allowance | 1 | SELECTED; C0–C4 camera verification open |
-| HD-031 | Waveshare ESP32-S3-Zero on CH-086 PCB-12; M008 20 g installed allowance | 1 | SELECTED; received fit and firmware open |
+| HD-031 | Waveshare ESP32-S3-Zero | 0 | Spare since [D-157](../../decisions.md#d-157) |
 
 ## Not yet registered
 

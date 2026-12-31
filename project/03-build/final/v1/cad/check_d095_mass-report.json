@@ -45,7 +45,7 @@
   {
    "check": "added_rows",
    "ok": true,
-   "total_g": 88.9635,
+   "total_g": 82.3872,
    "rows": [
     [
      "BODY_AUDIO: PCB-05 share",
@@ -468,16 +468,6 @@
      "measured 22.8 mm3 x 7.85"
     ],
     [
-     "M6_INA226_R010_BOARD_UNMEASURED",
-     3.0,
-     [
-      -45.3,
-      13.8,
-      82.2
-     ],
-     "E INA226 board with 2512 shunt, unweighed"
-    ],
-    [
      "M7_MPU6050_BREAKOUT_BOARD_UNMEASURED",
      2.0,
      [
@@ -738,14 +728,14 @@
      "E XHP-3 with three SXH contacts"
     ],
     [
-     "M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR",
+     "M12_JST_XHP_3_PACK_BALANCE_PLUG_PARKED",
      0.5,
      [
-      64.0,
+      61.9,
       44.1,
-      45.0
+      44.6
      ],
-     "E PAP-03V-S + PALR-03VF with contacts"
+     "E XHP-3 with contacts, on the pack's short charge lead (D-156)"
     ],
     [
      "CHARGE_SPLICE_HEATSHRUNK_AWG16",
@@ -768,14 +758,14 @@
      "E D-109 hub v2: 18.5 x 23 perfboard, four 2x3 latching headers, SMD resistors, wire ends (was M13 3.0 g)"
     ],
     [
-     "BALANCE_LEAD_3XAWG24",
-     4.3,
+     "CHARGE_LEAD_SHORT",
+     1.0,
      [
-      -6.5,
-      32.6,
-      57.0
+      47.0,
+      10.0,
+      48.0
      ],
-     "E 3 x AWG24 x 0.55 m at 2.6 g/m, at the lead reserves' centroid"
+     "E half a 2S XH extension lead, about 0.13 m (D-156)"
     ],
     [
      "YAW_JUNCTION_PCB08: J8-3/J8-5 removed",
@@ -792,10 +782,10 @@
      12.07,
      [
       35.7,
-      -29.7,
+      -29.6,
       122.4
      ],
-     "measured +10057 mm3 x 1.2"
+     "measured +10058 mm3 x 1.2"
     ],
     [
      "BODY_SHELL change",
@@ -829,28 +819,28 @@
     ],
     [
      "CHASSIS_FRAME_FRONT_MODULE change",
-     -0.49,
+     -0.77,
      [
-      75.9,
-      -0.2,
-      43.1
+      73.6,
+      17.9,
+      54.3
      ],
-     "measured -864 mm3 x 0.571"
+     "measured -1348 mm3 x 0.571"
     ]
    ]
   },
   {
    "check": "neutral_a_tip_above_minimum",
    "ok": true,
-   "a_tip": 1.6733,
+   "a_tip": 1.6825,
    "before": 1.62,
    "minimum": 1.5823,
-   "mass_g": 2642.7741,
+   "mass_g": 2636.1978,
    "mass_before_g": 2647.8106,
    "com_mm": [
-    18.7183,
-    1.1487,
-    109.7396
+    18.8375,
+    1.0816,
+    109.8371
    ],
    "com_before_mm": [
     18.0749,
@@ -861,7 +851,7 @@
   {
    "check": "worst_head_pose_a_tip_above_minimum",
    "ok": true,
-   "worst_pose_a_tip": 1.6492,
+   "worst_pose_a_tip": 1.6583,
    "before": 1.596,
    "minimum": 1.5823
   }

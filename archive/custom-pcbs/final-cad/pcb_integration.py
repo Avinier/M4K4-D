@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parents[3]
 # the superseded cassette, PCB14 and PCB16 installation.
 # D-142: PCB-10 is rev B (left motor lines on GPIO40/39, for the N8R8 DevKitC).
 BOARDS = {8:"pcb-08-yaw-junction", 9:"pcb-09-c0-link-adapter", 10:"pcb-10-c3-carrier", 11:"pcb-11-status-led",
-          12:"pcb-12-c2-head-carrier", 15:"pcb-15-nose-hall", 17:"pcb-17-balance-fuse-cards"}
+          12:"pcb-12-c2-head-carrier", 15:"pcb-15-nose-hall"}   # D-156: PCB-17 dropped
 GROUPS = {8:"PCB-08 yaw junction", 9:"PCB-09 C0 link adapter", 10:"PCB-10 C3 controller carrier",
           11:"PCB-11 status LED carrier", 12:"PCB-12 C2 head controller",
-          15:"PCB-15 nose Hall carrier", 17:"PCB-17 balance-tap fuse cards"}
+          15:"PCB-15 nose Hall carrier"}
 def source_path(number):
     name = BOARDS[number]
     revision = "revB" if number in (8,9,10) else "revA"
@@ -45,11 +45,6 @@ def core_bounds(number):
 
 def placements(number, body, head_origin):
     """(instance, STEP-to-world Location), shared with integration verification."""
-    if number == 17:
-        # KiCad STEP has two disconnected board cores. X follows KiCad x,
-        # Y follows -KiCad y; each card is placed at the D-117 world datum.
-        return [("BM", Location((-59.0,124.0,54.2))),
-                ("BMINUS_BPLUS", Location((-70.7,86.0,54.2)))]
     bb = core_bounds(number)
     core = bb.max.Z - bb.min.Z
     if number == 8:

@@ -151,7 +151,7 @@ A pass here establishes signal and margin only. **It supports no obstacle, cliff
 - **Rear TCRT:** sweep 8/10/12 mm heights (4/2/0 shims) over real dark and light floors and over a simulated edge. Proposed pass: the darkest floor gives ≥3× the cliff signal once R2 is set. Then:
   - repeat with the motors running;
   - check ambient light (phone torch and daylight: V_off stays above 2.5 V or the fault trips);
-  - unplug J10-10 and confirm the stop.
+  - open the FLOOR plug and confirm the stop.
 
   See [rear-tcrt-lead](research/rear-tcrt-lead.md).
 - **Front range (A21):** blind zone below 100 mm, range on each surface, and sample timing on the logic analyzer.

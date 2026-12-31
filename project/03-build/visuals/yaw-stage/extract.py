@@ -20,7 +20,7 @@ import d107_umbilical as U
 T0=time.time()
 def log(m): print(f'[{time.time()-T0:.0f}s] {m}', flush=True)
 
-entry, tree, leaves = C.droid_tree(with_modules=False)
+entry, tree, leaves = C.droid_tree()
 log('tree')
 AX=(16.0,0.0,135.0)
 removes=[re.compile(p) for p in entry.DROID_REMOVES]
@@ -46,8 +46,8 @@ for lf in leaves:
             add('housing', lbl, lf.solid)
         else:
             add('other', lbl, lf.solid)
-    elif 'PCB-08 yaw junction rev B' in path or lbl.startswith('D107_PCB08'):
-        add('pcb08', lbl, lf.solid)
+    elif lbl.startswith(('D157_NECK_','D157_YAW_','D107_PCB08')):
+        add('neck', lbl, lf.solid)
     elif 'BODY_PRIMARY_FRAME' in path:
         b=lf.box
         if b[0]<AX[0]<b[3] and b[1]<AX[1]<b[4] and b[2]<136<b[5]:

@@ -90,7 +90,7 @@
    "ok": true,
    "clashes": [],
    "min_gap": 0.5,
-   "nearest": "IMU_ADAPTER_LSM6DSOX"
+   "nearest": "IMU_ADAPTER_MPU6050_CRADLE"
   },
   {
    "check": "clear_TUB_BAY_PLATE_M3X6_SCREW_1",
@@ -103,8 +103,8 @@
    "check": "clear_TUB_BAY_DECK_INSERT_M3X4_1",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.6019,
-   "nearest": "PACK_STRAP_HOOK_LOOP_L"
+   "min_gap": 2.7659,
+   "nearest": "BATTERY_TRAY_CH118"
   },
   {
    "check": "clear_TUB_BAY_PLATE_M3X6_SCREW_2",
@@ -117,8 +117,8 @@
    "check": "clear_TUB_BAY_DECK_INSERT_M3X4_2",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.6019,
-   "nearest": "PACK_STRAP_HOOK_LOOP_R"
+   "min_gap": 2.7659,
+   "nearest": "BATTERY_TRAY_CH118"
   },
   {
    "check": "clear_TUB_BAY_PLATE_M3X8_SCREW_3",
@@ -152,8 +152,8 @@
    "check": "clear_M2_POLOLU_2572_S18V20ALV_5V5_HEAD_STEP",
    "ok": true,
    "clashes": [],
-   "min_gap": 1.725,
-   "nearest": "M7_ADAFRUIT_4438_LSM6DSOX_BOARD"
+   "min_gap": 2.5408,
+   "nearest": "M7_MPU6050_BREAKOUT_BOARD_UNMEASURED"
   },
   {
    "check": "clear_M2_M2X5_THREAD_FORMING_SCREW_1",

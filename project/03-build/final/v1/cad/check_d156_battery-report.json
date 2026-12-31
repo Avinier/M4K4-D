@@ -1,0 +1,275 @@
+{
+ "script": "check_d156_battery",
+ "passed": 43,
+ "total": 43,
+ "rows": [
+  {
+   "check": "pack_parts_present",
+   "ok": true,
+   "parts": [
+    "BATTERY_TRAY_CH118",
+    "BATTERY_CELL_A_SAMSUNG_25R_ENVELOPE",
+    "BATTERY_CELL_B_SAMSUNG_25R_ENVELOPE",
+    "BATTERY_CONTACT_A_MINUS_FLAT_UNMEASURED",
+    "BATTERY_CONTACT_A_PLUS_SPRING_UNMEASURED",
+    "BATTERY_CONTACT_B_MINUS_FLAT_UNMEASURED",
+    "BATTERY_CONTACT_B_PLUS_SPRING_UNMEASURED",
+    "BATTERY_BMS_PCB01_PACK_PROTECTION"
+   ]
+  },
+  {
+   "check": "old_pack_parts_gone",
+   "ok": true,
+   "left": []
+  },
+  {
+   "check": "tray_is_one_valid_solid",
+   "ok": true,
+   "volume_cm3": 6.67
+  },
+  {
+   "check": "clear_BATTERY_TRAY_CH118",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_CELL_A_SAMSUNG_25R_ENVELOPE",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_CELL_B_SAMSUNG_25R_ENVELOPE",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_CONTACT_A_MINUS_FLAT_UNMEASURED",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_CONTACT_A_PLUS_SPRING_UNMEASURED",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_CONTACT_B_MINUS_FLAT_UNMEASURED",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_CONTACT_B_PLUS_SPRING_UNMEASURED",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "clear_BATTERY_BMS_PCB01_PACK_PROTECTION",
+   "ok": true,
+   "robot": [],
+   "pack": []
+  },
+  {
+   "check": "parked_charge_plug_clear",
+   "ok": true
+  },
+  {
+   "check": "spring_room_cell_A",
+   "ok": true,
+   "mm": 3.1,
+   "note": "one squeezed contact, metal included; measure on receipt"
+  },
+  {
+   "check": "spring_room_cell_B",
+   "ok": true,
+   "mm": 3.1,
+   "note": "one squeezed contact, metal included; measure on receipt"
+  },
+  {
+   "check": "tub_wall_behind_spring_A",
+   "ok": true,
+   "solid": 1.0
+  },
+  {
+   "check": "tub_wall_behind_spring_B",
+   "ok": true,
+   "solid": 1.0
+  },
+  {
+   "check": "tray_wall_behind_flat_A_at_the_window",
+   "ok": true
+  },
+  {
+   "check": "board_to_plate",
+   "ok": true,
+   "mm": 0.6
+  },
+  {
+   "check": "tray_side_clearance",
+   "ok": true,
+   "mm": 0.4
+  },
+  {
+   "check": "tray_sits_on_hatch",
+   "ok": true,
+   "mm": 0.2
+  },
+  {
+   "check": "cells_kept_apart",
+   "ok": true,
+   "gap": 1.1,
+   "fin": 0.8
+  },
+  {
+   "check": "wire_W01_PLUS_TO_JPK_AWG16",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W01_MINUS_TO_JPK_AWG16",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02_LINK_A_MINUS_TO_B_PLUS_AWG16",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02_8V4_CELL_A_AWG16",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02_0V_CELL_B_AWG16",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02_4V2_LINK_TO_BOARD",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02X_8V4_TO_XH_AWG22",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02X_0V_TO_XH_AWG22",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "wire_W02X_4V2_TO_XH_AWG22",
+   "ok": true,
+   "parts": [],
+   "wires": []
+  },
+  {
+   "check": "pack_drops_straight_out",
+   "ok": true,
+   "first_hit": null,
+   "travel_mm": 30
+  },
+  {
+   "check": "planted_hatch_holds_it",
+   "ok": true,
+   "by": [
+    2.0,
+    "BATTERY_TRAY_CH118",
+    "BATTERY_TUB_BOTTOM_HATCH",
+    284.28
+   ]
+  },
+  {
+   "check": "chassis_alone_HOLDER_CELL_A",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 4.0,
+   "to": "TUB_BAY_MODULE_PLATE"
+  },
+  {
+   "check": "chassis_alone_HOLDER_CONTACT_A_REAR",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 3.5,
+   "to": "TUB_BAY_MODULE_PLATE"
+  },
+  {
+   "check": "chassis_alone_HOLDER_CONTACT_A_FRONT",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 4.4,
+   "to": "BALL_POD_SENSOR_LID"
+  },
+  {
+   "check": "chassis_alone_HOLDER_CELL_B",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 4.0,
+   "to": "TUB_BAY_MODULE_PLATE"
+  },
+  {
+   "check": "chassis_alone_HOLDER_CONTACT_B_REAR",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 3.5,
+   "to": "TUB_BAY_MODULE_PLATE"
+  },
+  {
+   "check": "chassis_alone_HOLDER_CONTACT_B_FRONT",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 4.4,
+   "to": "BALL_POD_SENSOR_LID"
+  },
+  {
+   "check": "chassis_alone_HOLDER_CH117",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 1.0,
+   "to": "TUB_BAY_MODULE_PLATE"
+  },
+  {
+   "check": "chassis_alone_HOLDER_BOARD_HW391",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 0.8,
+   "to": "TUB_BAY_MODULE_PLATE"
+  },
+  {
+   "check": "chassis_alone_HOLDER_STRAP_20MM",
+   "ok": true,
+   "clashes": [],
+   "nearest_mm": 0.0,
+   "to": "CHASSIS_FRAME_FRONT_MODULE"
+  },
+  {
+   "check": "chassis_alone_strap_closes",
+   "ok": true,
+   "loop_mm": 161,
+   "strap_mm": 200,
+   "overlap_mm": 39
+  },
+  {
+   "check": "planted_whole_robot_blocks_holder",
+   "ok": true,
+   "note": "why the tray is needed at all"
+  }
+ ]
+}

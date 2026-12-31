@@ -1,5 +1,7 @@
 # Body harness plan: the last harness segment, from wire list to checked CAD
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
+
 | Field | Value |
 |---|---|
 | Status | **CAD complete 2026-11-16** ([design review](05-harness/body-design-review.md)): endpoints 51/51, placements 8/8, routes 96/96, wires 77/77, vs head 35/35, mic leads 16/16, service 13/13, mass 3/3; W27 shell-dressed, PCB-08 rev B in the check tree, combined cut list, inspection and presentation STEPs. Remaining gates are physical (shell mock-up, weighing, received parts) |

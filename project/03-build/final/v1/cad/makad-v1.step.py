@@ -42,13 +42,9 @@ def build_robot(label="Makad v1"):
     robot = Compound(label=label, children=[
         chassis_v1_reference(), build_body_assembly(), head,
     ])
-    # Apply legacy mount edits before replacing their board placeholders. Existing
-    # subsystem fit checks intentionally still exercise _apply_droid_cuts alone.
     if str(Path(__file__).resolve().parent) not in sys.path:   # cadgen restores sys.path after loading
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from pcb_integration import replace_completed_boards
-    robot = replace_completed_boards(_group_custom_pcbs(_apply_droid_cuts(robot)),
-                                     _body, HEAD_ORIGIN_IN_CHASSIS)
+    robot = _apply_droid_cuts(robot)
     # D-095/D-106: bought modules; visible cable bodies in a separate,
     # switchable Harness group with head and chassis subgroups. Reserves stay in their
     # engineering groups so the installed-cable view can be shown on its own.
@@ -59,72 +55,20 @@ def build_robot(label="Makad v1"):
     visible_harness = Compound(label="Harness", children=[
         head_wires, build_chassis_harness(sys.modules[__name__]),
         build_body_harness(sys.modules[__name__])])   # D-109
-    return _relabel(robot.label, [*robot.children, bought_modules(), visible_harness], robot.location)
+    # D-157: no custom boards; what stands in for them is one group.
+    return _relabel(robot.label, [*robot.children, bought_modules(), _d157.group(sys.modules[__name__]), visible_harness], robot.location)
 
 
 # Droid-level CAD changes. From 2026-10-14 the droid's CAD changes are made in
-# this folder, not in the subsystem sources (04-pcbs/README.md#rules), so the
+# this folder, not in the subsystem sources (../README.md), so the
 # subsystem checks do not see them. Each DROID_CUTS entry cuts a world-frame box
 # (x0, x1, y0, y1, z0, z1) from every part whose label fully matches; each
 # DROID_ADDS entry unions one in (a box, or a world-frame shape); each DROID_MOVES
 # entry shifts every matching part by a world-frame (dx, dy, dz).
 
 
-# D-065: PCB-11 status-LED socket, fused into the inside of the bezel's crown. Head
-# frame R, mm; at the neutral pose the head frame is the world frame shifted by
-# HEAD_ORIGIN_IN_CHASSIS. The board (5 x 5 x 0.8) goes into the pocket from behind and
-# rests on a 0.5 mm shoulder round its front edge; the light pipe goes in from the front
-# through the crown bore and stops on the lip. check_pcb11_socket.py measures it.
-PCB11_SOCKET = dict(
-    board=(-8.0, -7.2, 12.7, 17.7, 89.3, 94.3),    # the CAD board, PCB-11 README envelope
-    outer=(-8.0, -1.9, 11.8, 18.6, 88.4, 95.2),    # 0.8 mm walls; 0.1 into the crown front wall
-    pocket=(-8.1, -7.2, 12.6, 17.8, 89.2, 94.4),   # board + 0.1 per side, open at the back
-    cavity=(-7.25, -5.4, 13.2, 17.2, 89.8, 93.8),  # front-part space; board local u, v 0.5-4.5
-    lip=(1.3, -5.4, -5.0),                         # pipe stop: r, X range (Ø2.6 window)
-    bore=(1.8, -5.0, -1.85),                       # pipe bore r, X range; joins the crown bore
-)
-
-
-def _x_cylinder(r, x0, x1):
-    y, z = layout_model.LED_Y, layout_model.LED_Z
-    return layout_model.axial(r, x1 - x0, ((x0 + x1) / 2.0, y, z))
-
-
-def pcb11_socket_local():
-    """The D-065 socket in head frame R, clipped to the crown's outer surface."""
-    s = PCB11_SOCKET
-    crown = extrude(Plane.YZ * Polygon(*layout_model.CROWN_OUTER, align=None), amount=24).moved(Location((-24, 0, 0)))
-    socket = layout_model.block(*s["outer"]) & crown
-    socket = socket - layout_model.block(*s["pocket"]) - layout_model.block(*s["cavity"])
-    socket = socket - _x_cylinder(s["lip"][0], s["lip"][1] - 0.05, s["lip"][2] + 0.05)
-    return socket - _x_cylinder(s["bore"][0], s["bore"][1], s["bore"][2])
-
-
 def _z_cyl(r, z0, z1, x, y):
     return Cylinder(r, z1 - z0).moved(Location((x, y, (z0 + z1) / 2.0)))
-
-
-# D-068: PCB-10 C3 carrier mounting and the Espressif DevKitC. World frame, mm. The carrier
-# (X -14..56, Y -58.4..-56.8, Z 82..125.5) keeps its two lower M2.5 screws (Z 86); the two
-# upper ones sat under the DevKitC, where no driver reaches, and are deleted. Instead each
-# printed upright gets a hook over the board's top edge: the module goes in 2 mm low,
-# slides up under the hooks, and the lower screws fix it. Each upright also gets a relief
-# under both header rows for the DevKitC pin tails (clipped to 1.5 mm), long enough for the
-# 2 mm slide. The subsystem's DevKitC is a generic board's STEP (rows 25.4 mm apart); it is
-# replaced by Espressif's ESP32-S3-DevKitC-1 v1.1, built from Espressif's dimension drawing
-# (DXF_ESP32-S3-DevKitC-1_V1.1_20220429; Espressif publishes no 3D model): rows 22.86 mm apart,
-# keeping the subsystem's pin columns. check_pcb10_mount.py measures all of it.
-PCB10_MOUNT = dict(
-    uprights=((-12.0, -4.0), (20.0, 28.0)),   # X spans (C3_CARRIER_UPRIGHTS)
-    board=(-14.0, 56.0, -58.4, -56.8, 82.0, 125.5),
-    slide=2.0,                                # install drop below the final position
-    relief=(3.0, 3.7, 1.75),                  # depth into the upright; below and above each row
-    lip=(0.1, 1.7, 123.6),                    # gap to the board face, thickness, lip bottom Z
-    bridge=(-60.0, 0.1, 128.0),               # Y of the rail's inboard face, gap over the edge, top Z
-    pin1_x=44.853, pitch=2.54, pins=22,       # J1-1/J3-1 at the antenna end (+X)
-    rows=(98.92, 121.78),                     # J1 (3V3 ... 5V, G), J3 (G, TX ... G)
-    header=2.5, pcb=1.6, tail=1.5, pin=0.64,  # plastic, DevKitC board, clipped tail, pin square
-)
 
 
 def _blk(x0, x1, y0, y1, z0, z1, label=None):
@@ -134,92 +78,9 @@ def _blk(x0, x1, y0, y1, z0, z1, label=None):
     return shape
 
 
-def pcb10_upright_edits():
-    """D-068 world-frame boxes: header-row reliefs cut from, and edge hooks added to, each upright."""
-    m = PCB10_MOUNT
-    face, front, top = m["board"][2], m["board"][3], m["board"][5]
-    depth, below, above = m["relief"]
-    gap, thick, lip_z = m["lip"]
-    rail_y, over, roof = m["bridge"]
-    cuts, adds = [], []
-    for k, (x0, x1) in enumerate(m["uprights"], start=1):
-        label = rf"BODY_FRAME_C3_CARRIER_UPRIGHT_{k}"
-        cuts += [(label, (x0, x1, face - depth, face, z - below, z + above)) for z in m["rows"]]
-        adds += [(label, (x0, x1, front + gap, front + gap + thick, lip_z, top + over)),   # lip on F
-                 (label, (x0, x1, rail_y, front + gap + thick, top + over, roof))]          # bridge over the edge
-    return cuts, adds
-
-
-def pcb10_devkitc():
-    """Espressif ESP32-S3-DevKitC-1 v1.1 (N8) as soldered on PCB-10, from Espressif's drawing."""
-    m = PCB10_MOUNT
-    p1, pitch, n = m["pin1_x"], m["pitch"], m["pins"]
-    p22 = p1 - pitch * (n - 1)
-    y0 = m["board"][3] + m["header"]          # DevKitC underside
-    y1 = y0 + m["pcb"]                        # its component face
-    zc = sum(m["rows"]) / 2.0
-    parts = [
-        _blk(p22 - 8.0, p1 + 1.4, y0, y1, zc - 12.7, zc + 12.7, "C3_DEVKITC_V11_PCB"),            # 62.74 x 25.40
-        _blk(p1 + 1.4 + 6.4 - 25.5, p1 + 1.4 + 6.4, y1, y1 + 3.1, zc - 9.0, zc + 9.0,
-             "C3_DEVKITC_V11_ESP32_S3_WROOM_1_N8"),                                              # 25.5 x 18 x 3.1
-    ]
-    for name, dz in (("UART", 5.7), ("USB", 19.4)):                                              # from the J1 edge
-        z = zc - 12.7 + dz
-        parts.append(_blk(p22 - 8.0, p22 - 8.0 + 7.35, y1, y1 + 3.26, z - 4.47, z + 4.47, f"C3_DEVKITC_V11_USB_C_{name}"))
-    for row, z in zip(("J1", "J3"), m["rows"]):
-        parts.append(_blk(p22 - pitch / 2.0, p1 + pitch / 2.0, m["board"][3], y0, z - 1.27, z + 1.27,
-                          f"C3_DEVKITC_V11_HEADER_{row}"))
-        tails = [_blk(p1 - k * pitch - m["pin"] / 2.0, p1 - k * pitch + m["pin"] / 2.0,
-                      m["board"][2] - m["tail"], y1 + 1.0, z - m["pin"] / 2.0, z + m["pin"] / 2.0) for k in range(n)]
-        parts.append(Compound(label=f"C3_DEVKITC_V11_PINS_{row}", children=tails))
-    return Compound(label="C3_ESP32_S3_DEVKITC_1_V11_ESPRESSIF", children=parts)
-
-
-# D-068 amended (lesson 3, board set-up): the real connector footprints don't fit the CAD's two
-# rows 6 mm apart (GH courtyards are 6.6 mm deep; the real Micro-Fit is 9.65 x 9.9 mm, not the
-# 7.26 mm placeholder): 23 courtyard overlaps on a scratch board. The board grows 6 mm down
-# (Z 76..125.5, 70 x 49.5) and the connectors go in three rows, courtyard bands A Z 89.85-96.45,
-# B 83.15-89.75 (with the screws), C 76.3-82.9; J10-1 spans B and C at the +X edge. The right
-# DRV8833's terminal block (chassis, X 43.5-50.5, top Z 76.1) sits 0.11 mm in front of the board
-# plane, so the bottom edge is notched over it (X 42.5-51 up to Z 79) and J10-1 rises 1.8 mm: the
-# 2 mm-low install position clears it. Body centres (X, Z) of each GH header, from the PCB-10
-# placement proved by KiCad DRC.
-PCB10_GH = {"J10-7": (13.13, 93.15), "J10-3": (25.19, 93.15), "J10-4": (34.73, 93.15), "J10-10": (44.29, 93.15),
-            "J10-2": (1.03, 86.45), "J10-5": (13.09, 86.45), "J10-6": (33.03, 86.45),
-            "J10-12": (26.0, 79.6), "J10-8": (37.0, 79.6)}
-PCB10_J10_1 = dict(header=(46.1, 56.0, -56.8, -49.82, 78.6, 88.255),   # Molex SD-43650-001: 9.65 x 9.90 x 6.98
-                   plug=(56.0, 68.0, -56.8, -46.8, 78.6, 88.255))
-PCB10_BOARD_GROWTH = [(-14.0, 42.5, -58.4, -56.8, 76.0, 82.01), (51.0, 56.0, -58.4, -56.8, 76.0, 82.01),
-                      (42.5, 51.0, -58.4, -56.8, 79.0, 82.01)]          # notched over the terminal block
-
-# Integration follow-up, 2026-11-01 (D-068): JP1's two tails were not in the
-# DevKitC-row reliefs. Clear its entire bbox plus 0.3 mm, swept 2 mm down.
-# Same 3 mm depth as the existing row relief; leaves 4.6 mm of upright behind
-# it and at least 1.92 mm at the sides. No released PCB geometry changes.
-PCB10_JP1_RELIEF = (-8.52, -5.92, -61.4, -58.4, 89.2, 95.8)
-
-
-
-def pcb10_connector_moves():
-    """DROID_MOVES for the C3 GH headers and their mated plugs, from C3_GH_ROWS to PCB10_GH."""
-    from body_v1_model import C3_GH_ROWS
-    moves = []
-    for z_old, row in C3_GH_ROWS.items():
-        for cid, n, x0 in row:
-            x_old = x0 + (1.25 * (n - 1) + 4.5) / 2.0      # header body width (BM0nB-GHS-TBT)
-            x_new, z_new = PCB10_GH[cid]
-            tag = cid.replace("-", "_")
-            moves.append((rf"C3_{tag}_(JST_GH_BM{n:02d}B_HEADER|GHR{n:02d}_MATED_PLUG)",
-                          (round(x_new - x_old, 3), 0.0, round(z_new - z_old, 3))))
-    return moves
-
-
-def pcb10_j10_1():
-    m = PCB10_J10_1
-    return [_blk(*m["header"], "C3_J10_1_MICROFIT3_2P_RA_HEADER"), _blk(*m["plug"], "C3_J10_1_MICROFIT3_2P_MATED_PLUG")]
-
-
-_PCB10_CUTS, _PCB10_ADDS = pcb10_upright_edits()
+# D-157: the two controller uprights as printed on 2026-12-14 (their cuts and hooks were drawn for PCB-10, D-068).
+from d157_no_custom_boards import upright_edits as _upright_edits
+_UPRIGHT_CUTS, _UPRIGHT_ADDS = _upright_edits()
 
 
 # D-070: wheel print fixes. Wheel frame as in wheel_model.py (axis Y, +y outboard); on the
@@ -489,14 +350,14 @@ def d128_post_corbels():
 
 
 # D-129 (body print-release review, 2026-12-05). Two body-frame defects found before printing:
-# 1. The D-107 PCB-08 cradle's rear channel and -X end stop (X -26..-22.15, Y -48..-43, Z 110.5-114.5)
+# 1. The D-107 cradle's (drawn for PCB-08; the neck shelf since D-157) rear channel and -X end stop (X -26..-22.15, Y -48..-43, Z 110.5-114.5)
 #    stand over the rear-right J13 bolt (-22, -48): with only the body frame on, a 2.5 mm key could
 #    not reach it from above (7.6 mm3, check_frame_assembly step 6). A Ø3.5 key slot through that
 #    corner of the cradle, coaxial with the bolt, clears the key by 0.31 mm: a bore whose straight
 #    sides run out through the 0.9 mm channel lip (to Y -46.25), so every cut edge is square (a bore
 #    alone either touched the lip face, an open mesh edge, or left knife-edge cusps on it). It stays
 #    0.25 mm short of the board; the board's -X end stop keeps its face over Y -46.25..-43.
-# 2. The PCB-08 keeper's M2 pilot (Ø1.6 at Y -19) sat in the 2.85 mm wide front beam with only 0.2 mm
+# 2. The keeper's M2 pilot (Ø1.6 at Y -19) sat in the 2.85 mm wide front beam with only 0.2 mm
 #    to its +Y face, and the keeper's Ø2.2 hole broke out of its +Y face. Both grow 1.4 mm in +Y over
 #    clear space (the Pi under it reaches only Z 95.45): pilot wall 1.6 mm, keeper hole wall 1.3 mm,
 #    screw head wholly on the keeper. check_d129_body_print.py measures both.
@@ -504,7 +365,7 @@ D129 = dict(
     key_bore=(-22.0, -48.0, 1.75, 100.0, 120.0),     # x, y, radius, z0, z1 (the cradle spans Z 110.5-114.5)
     key_slot_y1=-46.25,                               # the slot's straight sides run from the bore axis to here
     keeper_boss=(4.5, 9.0, -18.0, -16.6, 111.0, 113.8),  # +Y growth of the front-beam boss round the pilot
-    keeper_y1=-16.6,                                  # keeper +Y face (was -18.0); see d107_umbilical.pcb08_keeper
+    keeper_y1=-16.6,                                  # keeper +Y face (was -18.0); see d107_umbilical.neck_keeper
 )
 
 
@@ -828,46 +689,6 @@ ALIGN_BUDGET = dict(
 )
 
 
-# D-092: PCB-09 sits on two M2.5 x 11 mm round male-female standoffs at the Pi's header-side
-# holes (Pi holes 3 and 4), as a HAT does: the Pi header's 2.5 mm plastic plus Samtec
-# SSW-120-01-T-D's 8.51 mm insulator is 11.01 mm. The standoffs take the place of the Pi's
-# M2.5 x 6 screws there (a 6 mm male thread into the same tray inserts); M2.5 x 5 socket-head
-# screws hold the board. The board rises 0.05 mm onto them (Z 106.45-108.05), and two outline
-# tabs reach the holes. The +X tab's -Y edge stays 0.37 mm off the Active Cooler, and a hex
-# standoff would hit the cooler there, so they are round. check_pcb09_mount.py measures it.
-PCB09_MOUNT = dict(
-    holes=((3, _body.PI_MOUNT_HOLES[2]), (4, _body.PI_MOUNT_HOLES[3])),
-    standoff=(2.25, 11.0, 6.0, 5.0),   # body radius, height, male thread length, female bore depth
-    screw=(2.25, 2.5, 5.0),            # DIN 912 M2.5 head radius, head height, length
-    lift=0.05,                         # placeholder board Z 106.4 -> 106.45
-    tabs=((-11.0, -4.7, 16.3, 22.4), (47.1, 53.4, 17.2, 22.5)),  # world XY, on the board's Z
-    # D-092 amendment: the connector bay grows 6 mm toward -X (X 30-36), from the strip's
-    # +Y edge to the bay's, so the strip's nets have a 17 mm path into it.
-    bay_extension=(30.0, 36.0, 22.4, 39.0),
-)
-
-
-def pcb09_mount_parts():
-    """D-092 world-frame standoffs and screws, labelled, for DROID_INSERTS."""
-    m = PCB09_MOUNT
-    r, height, thread, bore = m["standoff"]
-    head_r, head_h, length = m["screw"]
-    top = _body.PI_PCB_TOP_Z
-    under = top + height
-    over = under + _body.PCB_THICKNESS
-    parts = []
-    for k, (x, y) in m["holes"]:
-        stand = (_z_cyl(r, top, under, x, y) + _z_cyl(1.25, top - thread, top, x, y)
-                 - _z_cyl(1.25, under - bore, under + 0.1, x, y))
-        screw = _z_cyl(1.25, over - length, over, x, y) + _z_cyl(head_r, over, over + head_h, x, y)
-        parts += [_body._paint(stand, f"PCB09_M25X11_ROUND_STANDOFF_{k}", _body.BRONZE, 1.0),
-                  _body._paint(screw, f"PCB09_M25X5_SOCKET_SCREW_{k}", _body.STEEL, 1.0)]
-    return parts
-
-
-PCB09_MOVED = r"C0_(LINK_ADAPTER_PCB09_BOARD|GPIO_2X20_SOCKET_BODY|THVD1451_\w+|J9_\d_\w+)"
-
-
 # D-095 (D-093 plan level 4): the bought modules of D-093/D-094 replace PCB-02, 03, 04, 05, 06,
 # 07 and PCB-13 in the droid. World frame, mm. Pololu STEPs (S13V30F5, S18V20x, #2813) are in
 # purchased/; the INA226, MAX98357A, INMP441 and LSM6DSOX outlines are drawn from vendor drawings
@@ -937,7 +758,6 @@ REAR_BAY = dict(
 )
 CRADLE = dict(rim=1.2, gap=0.25, pad=1.5, pad_size=3.0, lip=0.8)
 REAR_SWITCH = dict(y0=-27.0, z_top=92.5)                  # board Y -27..-1.6, Z 72.18..92.5, terminals toward +Y
-REAR_BUTTON_BUFFER_RESERVE = (-43.5, -36.5, -18.5, -11.5, 94.0, 100.0)  # D-109: moved out of the mushroom keep-out (Y +-11); was (-41, -34, -20, -8)  # rev B: small open-drain buffer beside M1; circuit TBD after #2813 measurements
 INA226_BOARD = (25.5, 20.5, 1.6, 3.0)                     # UNMEASURED: Y, Z, thickness, parts height (+X)
 INA226_AT = (1.0, 72.0)                                    # board Y min, Z min
 CHARGE_SPLICE = dict(axis=(-45.6, -34.0), r=3.5, z=(62.0, 88.0),
@@ -957,6 +777,7 @@ PORTS = dict(
     skin_x=-63.4,                                          # the corridor starts outside the sloped skin
 )
 
+# D-156 (2026-12-30): retired with the long balance lead; only deck_hole (printed already) is still used.
 # Balance lead (D-093 R3). The pack-side 3 x AWG24 lead leaves the cells with W01, through the
 # +Y tub window, and breaks at a JST PA 2.0 mm wire-to-wire pair (PAP-03V-S 8.0 x 5.8 D, PALR-03VF
 # 7.4 x 6.3 E; 3 A, locking) lying in the channel where the NTC break was, 8.0 wide turned along
@@ -976,6 +797,7 @@ BALANCE = dict(
     deck_hole=(52.0, 47.4, 2.5),                           # x, y, r through the front deck
 )
 
+# D-156 (2026-12-30): the cards are dropped; the pockets stay in the plate as wire clearance over the board's ends.
 # CH-103 (D-115, revised D-116): the TIFPS0629 is the common HW-391 board. Its
 # 0V (B-) and 8.4V (B+) pads sit at the two corners of one short end; the
 # 4.2V (BM) pad and the P+/P- pads sit at the other end (listing photos). The
@@ -1054,11 +876,6 @@ IMU = dict(
 )
 IMU_BOARD_Z = IMU["island"][4] + IMU["foam"]                # board underside, Z 63.0
 
-# PCB-08 (D-093): the W23a/W23b sideband headers J8-3 and J8-5 go; the yaw servo plug moves here
-# from PCB-03 J3-5: a Feetech 5264-3P (2.5 mm) top-entry header where J8-3 was, mated plug above.
-PCB08_SERVO = dict(header=(-7.95, 1.95, -42.92, -37.17, 113.6, 119.6),
-                   plug=(-7.45, 1.45, -42.52, -37.57, 116.6, 126.0))
-
 # D-096 (plan level 5) harness parts placed for clearance: the four body-lift power plugs and the
 # switched +/- star splices. Mated wire-to-wire pairs lie loose on the chassis deck, chassis half
 # toward the chassis-side lead, and are unplugged before the body lifts (05-harness §7). Sizes as
@@ -1076,11 +893,13 @@ PCB08_SERVO = dict(header=(-7.95, 1.95, -42.92, -37.17, 113.6, 119.6),
 # D-144: J-BAT and J-CHASSIS are AMASS XT30U pairs (Micro-Fit+ plug side unobtainable). Mated XT30U
 # 20.1 x 5.6 x 10.2 (AMASS drawing; contacts stacked in Z), solder cups inside the 20.1; the 22 mm X
 # span keeps the D-106 faces and covers the heat-shrink collars. Same centres; 0.2 mm taller.
+# D-157: J-S18-H and J-S18-Y are halves of 2S balance leads (JST-XH 3-way pair, 9.8 x 6 E) on edge, same centres.
+# Drawn 19 long between the D-106 lead exits; a 20 mm pair leaves each lead 5.5 mm instead of 6 to turn.
 BODYLIFT = dict(
     plugs=(("J_BAT", "XT30U", (-19.5, 2.5, -29.65, -24.05, 57.0, 67.2)),
            ("J_CHASSIS", "XT30U", (-19.5, 2.5, 24.05, 29.65, 57.0, 67.2)),
-           ("J_S18_H", "MICROFIT3", (-3.0, 16.0, -45.5, -38.5, 59.4, 69.4)),
-           ("J_S18_Y", "MICROFIT3", (-3.0, 16.0, -38.0, -31.0, 59.4, 69.4))),
+           ("J_S18_H", "XH_3WAY", (-3.0, 16.0, -45.0, -39.0, 59.5, 69.3)),
+           ("J_S18_Y", "XH_3WAY", (-3.0, 16.0, -37.5, -31.5, 59.5, 69.3))),
     star_r=3.25, star_y=(-12.0, 12.0), star_z=74.25,
     stars=(("POS", -31.75), ("NEG", -25.25)),
 )
@@ -1142,7 +961,7 @@ D106_ROUTES = {
     "JS18_BODY_LEADS": (-12.0, -3.0, -42.0, -31.0, 57.5, 75.0),
     "W06_WAGO_TO_TERMINAL_L": (43.0, 57.5, 20.1, 31.7, 68.5, 81.0),   # D-148
     # D-148: W07+ out of the +Y WAGO, behind the WAGOs at X 31.6 (W07- straight from the -Y mouth), along -Y
-    # over board R's rear edge (above the motor legs, under J10-6 and PCB-10), a loop out over the body
+    # over board R's rear edge (above the motor legs, under the controller's plugs), a loop out over the body
     # frame's lower bar (Y -60..-66, top Z 69) and into the outboard terminal.
     "W07_WAGO_POS_OUT_R": (31.0, 63.0, 20.1, 30.0, 77.5, 82.4),
     "W07_CROSSOVER_R": (30.2, 33.0, -23.0, 28.0, 77.6, 80.4),
@@ -1162,13 +981,13 @@ D106_ROUTES = {
     "MOTOR_R_BRIDGE": (18.0, 24.0, -43.0, -37.0, 59.0, 63.0),
     "MOTOR_R_TO_BOARD": (22.5, 38.4, -46.0, -38.0, 59.0, 70.0),       # D-148: clear of W13/W17 (X <= 22)
     # J10-8 nose cable (inside D106_NOSE, 0.2 mm in from the walls) and J10-10 TCRT lead
-    "NOSE_J10_8_CHANNEL_EXIT": (89.5, 92.0, -3.0, 3.0, 32.2, 35.8),
-    "NOSE_J10_8_TURN": (85.2, 89.5, -3.0, 3.0, 33.2, 35.8),
-    "NOSE_J10_8_TUNNEL": (85.2, 89.3, -30.0, 3.0, 33.2, 35.8),
-    "NOSE_J10_8_RISER": (83.0, 89.0, -34.0, -28.0, 56.5, 78.0),
-    "TCRT_J10_10_SERVICE_LOOP": (-55.5, -51.1, -30.0, 3.0, 35.0, 42.0),
-    "TCRT_J10_10_AT_LUG": (-55.5, -51.1, -33.0, -27.0, 37.0, 42.0),
-    "TCRT_J10_10_RISER": (-53.0, -50.0, -27.0, -18.0, 37.0, 70.0),
+    "NOSE_CHANNEL_EXIT": (89.5, 92.0, -3.0, 3.0, 32.2, 35.8),
+    "NOSE_TURN": (85.2, 89.5, -3.0, 3.0, 33.2, 35.8),
+    "NOSE_TUNNEL": (85.2, 89.3, -30.0, 3.0, 33.2, 35.8),
+    "NOSE_RISER": (83.0, 89.0, -34.0, -28.0, 56.5, 78.0),
+    "TCRT_SERVICE_LOOP": (-55.5, -51.1, -30.0, 3.0, 35.0, 42.0),
+    "TCRT_AT_LUG": (-55.5, -51.1, -33.0, -27.0, 37.0, 42.0),
+    "TCRT_RISER": (-53.0, -50.0, -27.0, -18.0, 37.0, 70.0),
 }
 D106_NOSE_BORE = (2.0, 33.2, 56.5, 86.0, -31.0)   # r, z0, z1, x, y: the cable in the Ø5 bore
 # Route chains (each a list of D106_ROUTES keys whose consecutive boxes must touch or overlap).
@@ -1183,8 +1002,8 @@ D106_CHAINS = {
     "W13/W17": ["PLATE_STRIP_NY", "PLATE_STRIP_NY_OVER_LUG", "NY_LINK", "W13_W17_TO_JS18"],
     "W08 left": ["MOTOR_L_ALONG_X", "MOTOR_L_UP_Y", "MOTOR_L_BRIDGE", "MOTOR_L_TO_BOARD"],
     "W09 right": ["MOTOR_R_ALONG_X", "MOTOR_R_UP_Y", "MOTOR_R_UNDER_JS18", "MOTOR_R_BRIDGE", "MOTOR_R_TO_BOARD"],
-    "W34 nose": ["NOSE_J10_8_CHANNEL_EXIT", "NOSE_J10_8_TURN", "NOSE_J10_8_TUNNEL"],
-    "W36 TCRT": ["TCRT_J10_10_AT_LUG", "TCRT_J10_10_SERVICE_LOOP", "TCRT_J10_10_RISER"],
+    "W34 nose": ["NOSE_CHANNEL_EXIT", "NOSE_TURN", "NOSE_TUNNEL"],
+    "W36 TCRT": ["TCRT_AT_LUG", "TCRT_SERVICE_LOOP", "TCRT_RISER"],
 }
 
 
@@ -1210,7 +1029,7 @@ def d106_reserves():
         else ("#D94A3A" if n.startswith("MOTOR") else "#44BDD0")
     out = [_tag(_blk(*b), f"HARNESS_D106_{n}", colour(n), 0.35) for n, b in D106_ROUTES.items()]
     r, z0, z1, x, y = D106_NOSE_BORE
-    out.append(_tag(_z_cyl(r, z0, z1, x, y), "HARNESS_D106_NOSE_J10_8_BORE", "#44BDD0", 0.35))
+    out.append(_tag(_z_cyl(r, z0, z1, x, y), "HARNESS_D106_NOSE_BORE", "#44BDD0", 0.35))
     return out
 
 
@@ -1423,18 +1242,13 @@ def rear_bay_rail_pilots():
 
 
 def rear_modules():
-    """M1 (switch) and M6 (INA226) groups, and the charge splice."""
-    switch = [_tag(_place(vendor_solid("PSW_2813"), _switch_frame()), "M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", "#2D6B3F"),
-              _tag(_blk(*REAR_BUTTON_BUFFER_RESERVE), "M1_REAR_BUTTON_BUFFER_CAD_RESERVE", "#44BDD0", 0.25)]
-    iy, iz = INA226_AT
-    w, h, t, parts = INA226_BOARD
-    bx = REAR_BAY["plate"][1] + CRADLE["pad"]
-    ina = [_tag(_blk(bx, bx + t, iy, iy + w, iz, iz + h), "M6_INA226_R010_BOARD_UNMEASURED", _body.PCB_GREEN),
-           _tag(_blk(bx + t, bx + t + parts, iy + 2.0, iy + w - 2.0, iz + 2.0, iz + h - 2.0), "M6_INA226_PARTS_ENVELOPE_UNMEASURED", "#D38132", 0.55)]
+    """M1 (switch) and the charge splice. D-157: the INA226 monitor (M6) and the button buffer went with PCB-09's
+    service plug; battery voltage goes to the ESP32, the button straight to M1. M6's printed cradle stays empty."""
+    switch = [_tag(_place(vendor_solid("PSW_2813"), _switch_frame()), "M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", "#2D6B3F")]
     s = CHARGE_SPLICE
     splice = [_tag(_z_cyl(s["r"], *s["z"], *s["axis"]), "CHARGE_SPLICE_HEATSHRUNK_AWG16", "#202020"),
               _tag(_blk(*s["reserve"]), "CHARGE_SPLICE_AND_LEADS_RESERVE", "#E7A95B", 0.25)]
-    return switch, ina, splice
+    return switch, splice
 
 
 def _port_box(port, extra=0.0, x1=None):
@@ -1463,15 +1277,13 @@ def rear_panel_fill():
 
 
 def port_parts():
-    """M12 parts: XT30 female, parked XHP-3 plug, PA break, and the lead and corridor reserves."""
+    """M12 parts: the rear XT30 female and XHP-3 slot with their corridors, and the pack's parked charge plug.
+
+    D-156: the CH-103 cards, the PA break and the long balance lead are gone; the pack is charged with the
+    tray let down through the hatch. The two rear ports stay drawn until the rear panel is redone
+    (home-build-audit.md 2.6 proposes to leave them out)."""
     out = [_tag(_port_box("xt30"), "M12_XT30U_FEMALE_CHARGE_PORT", "#E5C34B"),
-           _tag(_port_box("xh"), "M12_JST_XHP_3_BALANCE_PORT_PLUG", "#F4F1E6"),
-           _tag(_blk(*BALANCE["pair"]), "M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR", "#F4F1E6")]
-    for card in BALANCE_FUSE["cards"]:
-        # Keep the cured/potted clearance envelope for the pack-removal screen.
-        # The actual PCB and fuses are installed from the KiCad STEP in pcb_integration.
-        out.append(_tag(_blk(*card["carrier"]),
-                        f"M12_CH103_{card['name']}_FUSE_CARD_POTTED_ENVELOPE", "#CDA44D", 0.15))
+           _tag(_port_box("xh"), "M12_JST_XHP_3_BALANCE_PORT_PLUG", "#F4F1E6"), *_d156.port_parts(_tag)]
     length, w, h = PORTS["corridor"]
     mouth = PORTS["face_x"] + PORTS["recess"]
     for k in ("xt30", "xh"):
@@ -1479,10 +1291,6 @@ def port_parts():
         skin = PORTS["skin_x"]
         out.append(_tag(_blk(skin - length, skin, y - w / 2, y + w / 2, z - h / 2, z + h / 2),
                         f"M12_{k.upper()}_MATING_PLUG_CORRIDOR_KEEP_OUT", "#79C4CB", 0.15))
-    for k, box in enumerate(BALANCE["pack_lead"], start=1):
-        out.append(_tag(_blk(*box), f"M12_BALANCE_PACK_LEAD_RESERVE_{k}", "#44BDD0", 0.42))
-    for k, box in enumerate(BALANCE["body_lead"], start=1):
-        out.append(_tag(_blk(*box), f"M12_BALANCE_BODY_LEAD_RESERVE_{k}", "#44BDD0", 0.42))
     return out
 
 
@@ -1649,52 +1457,10 @@ def imu_parts():
     return parts
 
 
-def pcb08_servo_plug():
-    return [_tag(_blk(*PCB08_SERVO["header"]), "YAW_JUNCTION_J8_8_FEETECH_5264_3P_HEADER", "#F4F1E6"),
-            _tag(_blk(*PCB08_SERVO["plug"]), "YAW_JUNCTION_J8_8_YAW_SERVO_5264_3P_MATED_PLUG", "#F4F1E6")]
-
-
-# D-107: remove the original D-052 rotor posts. Removing the D-101
-# replacement alone would restore those source-owned posts into the passage.
 def d107_rotor_post_removals():
     ax=_body.BODY_AXIS_X
     return [(ax+10.95,ax+15.25,-5.65,5.65,137.,143.6),
             (ax-15.25,ax-10.95,-5.65,5.65,137.,143.6)]
-
-
-# D-102: PCB-12 C2 carrier. The printed C2 tray is replaced by the carrier in its
-# front-wall plane (head-local X -25.0..-24.2, Y -44..-14, Z 8..51.5): the
-# ESP32-S3-Zero stays at its seat, soldered to the carrier's -X face. Two M2 x 4
-# button screws at Y -41.5/-16.5, Z = roll axis height, go through the carrier
-# into new crossbar bosses with M2 inserts; the old tray and its screws are
-# removed. Head-local geometry, shifted to the world by HEAD_ORIGIN_IN_CHASSIS at
-# the neutral pose. check_pcb12_fit.py measures the real board through the
-# roll/pitch envelope.
-PCB12 = dict(board=(-25.0, -24.2, -44.0, -14.0, 8.0, 51.5), screws_y=(-41.5, -16.5),
-             boss_r=3.0, boss_x=(-24.2, -21.0), insert_r=1.6, insert_depth=3.2)
-
-
-def _pcb12_x_cyl(r, x0, x1, y, z):
-    return Cylinder(r, x1 - x0).moved(Location(((x0 + x1) / 2.0, y, z), (0, 90, 0)))
-
-
-def pcb12_local(kind):
-    """Head-local PCB-12 mount geometry: 'boss', 'pocket' or 'screws'."""
-    m, z = PCB12, layout_model.ROLL_Z
-    out = []
-    for y in m["screws_y"]:
-        if kind == "boss":
-            out.append(_pcb12_x_cyl(m["boss_r"], *m["boss_x"], y, z) - _pcb12_x_cyl(m["insert_r"], m["boss_x"][0] - 0.1,
-                                                                                     m["boss_x"][0] + m["insert_depth"], y, z))
-        elif kind == "pocket":
-            out.append(_pcb12_x_cyl(m["insert_r"], m["boss_x"][0] - 0.1, m["boss_x"][0] + m["insert_depth"], y, z))
-        else:
-            out.append(layout_model.button_screw(m["board"][0], y, z, "x", -1, shank_length=4))
-    return out
-
-
-def pcb12_world(kind):
-    return [s.moved(Location(HEAD_ORIGIN_IN_CHASSIS)) for s in pcb12_local(kind)]
 
 
 # D-103: PCB-16 head junction, flat on the yaw disc's top over the channel's outer end,
@@ -1712,8 +1478,9 @@ def bodylift_parts():
     m, out = BODYLIFT, []
     for name, fam, (x0, x1, y0, y1, z0, z1) in m["plugs"]:
         xm = (x0 + x1) / 2.0
-        out.append(_tag(_blk(x0, xm, y0, y1, z0, z1), f"{name}_{fam}_1X2_BODY_HALF", "#2E3336"))
-        out.append(_tag(_blk(xm, x1, y0, y1, z0, z1), f"{name}_{fam}_1X2_CHASSIS_HALF", "#3A4044"))
+        kind = fam if fam.startswith("XH") else f"{fam}_1X2"
+        out.append(_tag(_blk(x0, xm, y0, y1, z0, z1), f"{name}_{kind}_BODY_HALF", "#2E3336"))
+        out.append(_tag(_blk(xm, x1, y0, y1, z0, z1), f"{name}_{kind}_CHASSIS_HALF", "#3A4044"))
     y0, y1 = m["star_y"]
     for pol, x in m["stars"]:
         star = Cylinder(m["star_r"], y1 - y0, rotation=(90, 0, 0)).moved(Location((x, (y0 + y1) / 2.0, m["star_z"])))
@@ -1778,7 +1545,7 @@ def _notched(tool):
 def bought_modules():
     """The 'Bought modules' group: one subgroup per D-094 module (M1-M9, M12, M13) and the D-096 harness parts."""
     (m2, m3), (m4, m5) = tub_modules(), tray_modules()
-    switch, ina, splice = rear_modules()
+    switch, splice = rear_modules()
     amp, hub = amp_parts()
     mics = [part for _, parts in mic_modules() for part in parts]
     groups = [
@@ -1787,7 +1554,6 @@ def bought_modules():
         ("M3 yaw 11.1 V, Pololu S18V20ALV", m3),
         ("M4 Pi 5 V, Pololu S13V30F5", m4),
         ("M5 shared 5 V, Pololu S13V30F5", m5),
-        ("M6 INA226 monitor (unmeasured)", ina),
         ("M7 IMU, MPU-6050 breakout (unmeasured)", imu_parts()),
         ("M8 amplifier, MAX98357A breakout (unmeasured)", amp),
         ("M9 microphones, INMP441 x4 (unmeasured)", mics),
@@ -1819,12 +1585,16 @@ import d152_yaw_drive_hub as _d152
 import d131_servo_bus_hub as _d131
 import d148_driver_leads as _d148
 import d150_floor_sensor_socket as _d150
+import d156_battery_tray as _d156
+import d157_no_custom_boards as _d157
+
+# D-157: a source group that lost its board keeps its remaining parts under a true name.
+DROID_GROUP_NAMES = {"C3_CARRIER_PCB10_WITH_DEVKITC": "C3_PRINTED_UPRIGHTS"}
 
 DROID_REMOVES = [
-    # D-068: the generic DevKitC STEP and its header blocks; the two upper screws.
-    r"C3_ESP32_S3_DEVKITC_STEP", r"C3_DEVKIT_HEADER_ROW_[12]", r"C3_CARRIER_M25_SCREW_(HEAD|SHANK)_[24]",
-    # D-068 amended: the 7.26 mm Micro-Fit placeholder blocks, replaced by the real housing below.
-    r"C3_J10_1_MICROFIT3_2P_(RA_HEADER|MATED_PLUG)",
+    # D-068: the generic DevKitC STEP and its header blocks. D-157: all four board screws (the dot board is tied).
+    r"C3_ESP32_S3_DEVKITC_STEP", r"C3_DEVKIT_HEADER_ROW_[12]", r"C3_CARRIER_M25_SCREW_(HEAD|SHANK)_[1-4]",
+    r"C3_J10_1_MICROFIT3_2P_(RA_HEADER|MATED_PLUG)",   # the old controller board's power plug
     # D-072: the M3 x 18 housing screws, replaced by M3 x 16 below.
     r"AXLE_CAP_SCREW_M3X18_[LR]_[1-4]",
     # D-077: the plain nuts under the three top-driven J13 bolts; the bolts go into deck inserts.
@@ -1835,24 +1605,20 @@ DROID_REMOVES = [
     *_NOSE_SPRING_REMOVES,  # CH-066: RS PRO 821245 nose springs -> MISUMI C-UY3-15 below
     # D-144: the body model's Micro-Fit+ J-PK envelope; the XT30U pair goes in below.
     r"PACK_DISCONNECT_MICROFIT_PLUS_1X2_MATED_ENVELOPE",
-    # D-092: the Pi's header-side M2.5 x 6 screws, replaced by PCB-09's standoffs below.
-    r"PI5_M25X6_SCREW_[34]",
     # D-095 (D-093): the dropped boards' placeholders with their plugs and reserves (PCB-02, 03, 04,
-    # 05, 06 x4, 07, 13 and the W16 inlet lead), and PCB-08's J8-3/J8-5 sideband headers.
+    # 05, 06 x4, 07, 13 and the W16 inlet lead).
     r"PCB0[2345]_\w+", r"J[234]_\d_(MICROFIT\w+|GHR\d\d_MATED_PLUG)", r"CHARGE_INLET_\w+", r"PDM_MIC_(FRONT|REAR)_[LR]", r"IMU_PCB07",
-    r"YAW_JUNCTION_J8_[35]_\w+",
     # W13/W14: replace the old board-sized upper placeholder with the route to J1's -X mouth.
     r"HARNESS_HEAD_RISER_UPPER",
     # W42/W43: the old flat box from the cassette exit, replaced by the predicted fold path below.
     r"HARNESS_YAW_FFC_TO_PCB08",
-    # D-102: the C2 tray and its two screws; PCB-12 carries the Zero now.
+    # D-102/D-157: the head controller's tray and its two screws; there is no head controller.
     r"C2_removable_open_rear_tray", r"C2_tray_M2_-(39|19)",
     # D-107: restore the D-051 pivot; retire the cassette and all old head FFCs.
     r"YAW_FFC_CASSETTE_STATOR", r"YAW_FFC_ROLLING_LOOP_RESERVE", r"YAW_CASSETTE_M2X6_POST_SCREW_[1-3]",
     r"PCB14_JOINER_(BOARD|LOWER_ZIF|UPPER_ZIF)_[1-3]",
     r"YAW_ROTOR_FFC_(CORE_FOLD|SLIT_PASSAGE)_RESERVE",
     r"HARNESS_YAW_FFC_CASSETTE_EXIT", r"HARNESS_CSI_FFC_DROP_TO_PI_CAM",
-    r"YAW_JUNCTION_PCB08_FFC_EXTENSION", r"YAW_JUNCTION_J8_6_J8_7_FFC_ZIF_PAIR_RESERVE",
     r"CSI_roof_straight_exit_guide",
     # Head's nonphysical yaw_FFC_x3_* and camera_CSI_* reserves are already
     # omitted by parts_scene(); removal rules here must match actual tree nodes.
@@ -1865,19 +1631,18 @@ DROID_REMOVES = [
     *_d121.REMOVES,   # D-121: HD-010 button heads -> M2 x 3 pan heads
     *_d127.REMOVES,   # D-127: the D-044 custom spring envelope -> MISUMI C-UA90R6-4-1 below
     *_d152.REMOVES,   # D-152: the M2 horn screws -> 4 x M3 x 6 on the horn's real holes
+    *_d156.REMOVES,   # D-156: the welded pack, its straps and foam -> loose cells in the CH-118 tray below
+    *_d157.REMOVES,   # D-157: the last custom-board placeholders (08-12, 15) with their plugs and reserves
 
 ]
 DROID_INSERTS = [
-    (r"C3_CARRIER_PCB10_WITH_DEVKITC", pcb10_devkitc()),
-    *[(r"C3_CARRIER_PCB10_WITH_DEVKITC", shape) for shape in pcb10_j10_1()],
     *_AXLE_SCREW_INSERTS,  # D-072: M3 x 16 housing screws
     *_J13_INSERTS,  # D-077: M4 x 8 deck inserts at the three top-driven J13 bolts
     *_d150.inserts(_body),  # D-150: the builder's putty on the sensor piece
     *_d150.turned(_NOSE_KEEL_INSERTS),  # D-079: M3 x 6 inserts in the pod seat and both crossmembers; 1.2 mm TCRT shims
     *_NOSE_SPRING_INSERTS,  # CH-066: MISUMI C-UY3-15 nose return springs
-    *[(r"C0_LINK_ADAPTER_PCB09", part) for part in pcb09_mount_parts()],  # D-092: standoffs and screws
     # D-095: the tub-bay plate and the IMU adapter (chassis prints), the rear-bay plate (body print),
-    # their fixings, and PCB-08's yaw servo plug. The modules themselves are in "Bought modules".
+    # their fixings. The modules themselves are in "Bought modules".
     (r"CHASSIS_PRIMARY_FRAME", tub_bay_plate()),
     *[(r"CHASSIS_PRIMARY_FRAME", part) for part in tub_bay_hardware()],
     (r"CHASSIS_PRIMARY_FRAME", imu_adapter()),
@@ -1885,11 +1650,7 @@ DROID_INSERTS = [
     (r"POWER_DISTRIBUTION_BOARDS", d144_pack_disconnect()),   # D-144: J-PK as an XT30U pair
     (r"BODY_PRIMARY_FRAME", rear_bay_plate()),
     *[(r"BODY_PRIMARY_FRAME", part) for part in rear_bay_hardware()],
-    *[(r"YAW_JUNCTION_PCB08", part) for part in pcb08_servo_plug()],
     # D-109: the W13/W14 riser boxes (pre-D-107 J1 position) are retired; D109_ROUTES draws the riser.
-    # D-102: PCB-12's two M2 x 4 button screws.
-    *[(r"Head controller and light", _tag(sc, f"PCB12_M2X4_BUTTON_{k}", "#555b5a"))
-      for k, sc in enumerate(pcb12_world("screws"), start=1)],
     *[(group, shape) for group, shape in _d107.inserts(sys.modules[__name__])],
     # D-120: Probots 25T horn, 6061 hub collar, 4 x M2 x 6 and 2 x M3 x 3 set screws on the roll output.
     *_d120.inserts(sys.modules[__name__]),
@@ -1901,6 +1662,8 @@ DROID_INSERTS = [
     *_d131.inserts(sys.modules[__name__]),
     # D-148: the CH-104 VM protection block (100 uF can, SMBJ8.5A, 0.1 uF) on each driver board.
     *_d148.inserts(sys.modules[__name__]),
+    # D-156: the battery tray, its two cells, the holder's contacts (unmeasured) and the protection board.
+    *_d156.inserts(sys.modules[__name__]),
 
 ]
 
@@ -1914,15 +1677,14 @@ DROID_CUTS = [
                        sign * (_body._wheel_arch_fasteners()[1][2] + _body.WHEEL_ARCH_INSERT_HOLE_DEPTH))),
         _body._wheel_arch_fasteners()[1][0], _body._wheel_arch_fasteners()[1][1]))
       for sign, side in ((1., "L"), (-1., "R"))],
-    # D-059: PCB-15 component relief behind the nose Hall board, open at the top and
+    # D-059, printed: relief behind the nose chip's slot (drawn for PCB-15), open at the top and
     # into the lead groove. D-063 deepens it 0.4 mm (to 1.3 mm) with the board.
     (r"BALL_POD_PRINTED_SEAT", (125.3, 126.6, 7.8, 12.2, 30.3, 35.01)),
     # D-063: the slot's back wall moves 0.4 mm back (X 126.5 -> 126.1); the board's
     # ends (local Y 0-0.8, 5.2-6.0) bear on it.
     (r"BALL_POD_PRINTED_SEAT", (126.1, 126.5, 6.9, 13.1, 30.3, 35.01)),
-    # D-068: PCB-10 header-row reliefs in the C3 carrier uprights.
-    *_PCB10_CUTS,
-    (r"BODY_FRAME_C3_CARRIER_UPRIGHT_1", PCB10_JP1_RELIEF),
+    # D-068, printed 2026-12-14: header-row reliefs in the two controller uprights.
+    *_UPRIGHT_CUTS,
     # D-070: hub-cap peg holes (taking the old pegs) and the column trimmed flush.
     *_WHEEL_CAP_CUTS,
     # D-071: stub flange Ø24 -> Ø21; set-screw key notch in the carrier hub.
@@ -1948,8 +1710,6 @@ DROID_CUTS = [
     *[(r"BODY_SHELL", tool) for tool in d109_mic_lead_notches()],   # D-109 F2: W27 exits through the mic bosses
     # D-101: the D-052 PCB-14 posts come off the rotor; the rebuilt ones are added below.
     *[(r"YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG", box) for box in d107_rotor_post_removals()],
-    # D-102: M2 insert pockets where PCB-12's bosses meet the crossbar.
-    *[(r"connected_rolling_cradle_flange_ear_stalks", sh) for sh in pcb12_world("pocket")],
     # D-107: only the lower skin is opened. Remove the source rotor's old
     # PCB-14 posts too; dropping their replacement alone would restore them.
     (r"main_octagonal_skin_lower", _d107.opening().moved(Location(HEAD_ORIGIN_IN_CHASSIS))),
@@ -1967,24 +1727,14 @@ DROID_CUTS = [
     *_d152.CUTS,   # D-152: the old drive hub cut back to the new outline
 ]
 DROID_ADDS = [
-    # D-074: PCB-09's strip must carry both rows of socket copper plus edge margin.
-    # Grow only its +Y edge (20.9 -> 22.4); bridge, bay and board Z stay fixed.
-    (r"C0_LINK_ADAPTER_PCB09_BOARD", (-4.7, 36.0, 20.9, 22.4, 106.4, 108.0)),
-    # D-092: tabs out to the Pi's header-side holes, at the placeholder's Z (lifted with it below).
-    *[(r"C0_LINK_ADAPTER_PCB09_BOARD", (x0, x1, y0, y1, 106.4, 108.0))
-      for x0, x1, y0, y1 in (*PCB09_MOUNT["tabs"], PCB09_MOUNT["bay_extension"])],
-    # D-068: PCB-10 top-edge hooks on the C3 carrier uprights.
-    *_PCB10_ADDS,
-    # D-068 amended: the carrier grows 6 mm down for a third connector row; the plug-layer reserve follows.
-    *[(r"C3_CARRIER_PCB10_BOARD", b) for b in PCB10_BOARD_GROWTH],
-    *[(r"C3_CARRIER_TOP_ENTRY_SIGNAL_PLUG_LAYER_RESERVE", (x0, x1, -56.8, -46.0, max(z0, 76.2), z1))
-      for x0, x1, _, _, z0, z1 in PCB10_BOARD_GROWTH],
+    # D-068, printed 2026-12-14: the hooks over the controller board's top edge.
+    *_UPRIGHT_ADDS,
     # D-063: the slot's front wall moves 0.4 mm back too (X 127.5 -> 127.1), beside the
     # sensor notch (Y 8.3-11.7), so the slot stays 1.0 mm wide and locates the board.
     (r"BALL_POD_PRINTED_SEAT", (127.1, 127.5, 6.9, 8.3, 30.3, 35.0)),
     (r"BALL_POD_PRINTED_SEAT", (127.1, 127.5, 11.7, 13.1, 30.3, 35.0)),
-    # D-065: PCB-11 socket and light-pipe sleeve inside the crown.
-    (r"front_bezel_integral_camera_crown", pcb11_socket_local().moved(Location(HEAD_ORIGIN_IN_CHASSIS))),
+    # D-157: an amber 3 mm LED pushes into this block and fills the window hole (was PCB-11's socket, D-065).
+    (r"front_bezel_integral_camera_crown", _d157.led_socket_local(sys.modules[__name__]).moved(Location(HEAD_ORIGIN_IN_CHASSIS))),
     # D-070: hub holes filled and pegs on the hub; a boss round each cap hole.
     *_WHEEL_RIM_ADDS,
     *_WHEEL_CAP_ADDS,
@@ -2006,11 +1756,9 @@ DROID_ADDS = [
     *[(r"BODY_SHELL", _notched(tool)) for tool in _MIC_ADDS],   # D-109 F2: the W27 exit notches cut the added bosses too
     (r"BODY_FRAME_MAIN_PRINT", amp_bracket()),
     *[(r"BODY_FRAME_MAIN_PRINT", lug) for lug in d109_tie_lugs()],   # D-109 B-05
-    # D-102: PCB-12 screw bosses on the rolling crossbar.
-    *[(r"connected_rolling_cradle_flange_ear_stalks", sh) for sh in pcb12_world("boss")],
     (r"BODY_FRAME_MAIN_PRINT", _d107.body_camera_mount()),
     (r"BODY_FRAME_MAIN_PRINT", _d107.body_clamp()),
-    (r"BODY_FRAME_MAIN_PRINT", _d107.pcb08_cradle() - d129_j13_key_bore()),   # D-129: J13 rear-right key bore
+    (r"BODY_FRAME_MAIN_PRINT", _d107.neck_shelf() - d129_j13_key_bore()),   # D-129: J13 rear-right key bore
     (r"BODY_FRAME_MAIN_PRINT", _blk(*D129["keeper_boss"])),                    # D-129: keeper pilot boss, +Y
     # D-107 collar and camera cradle are fused to head-owned skins here.
     (r"main_octagonal_skin_lower", _d107.collar().moved(Location(HEAD_ORIGIN_IN_CHASSIS))),
@@ -2026,18 +1774,9 @@ DROID_ADDS = [
     *_d131.adds(sys.modules[__name__]),   # D-131: locating pocket for the servo-bus hub on the saddle floor
 ]
 DROID_MOVES = [
-    # PCB-08 J1 housing overhangs the -X edge: place its mated-plug and header
-    # placeholders at the populated STEP position rather than the old flush edge.
-    (r"YAW_JUNCTION_J8_1_MICROFIT3_6P_(RA_HEADER|MATED_PLUG)", (-2.42, -0.015, 0.0)),
-    # D-068 amended: C3 GH headers and plugs into the three proved rows; the J10-1 plug reserve down
-    # with the real Micro-Fit (centre Z 89.5 -> 83.43).
-    *pcb10_connector_moves(),
-    (r"C3_CARRIER_EDGE_CONNECTOR_J101_RESERVE", (0.0, 0.0, -6.07)),
-    # D-063: PCB-15 sits 0.4 mm further back (X 126.2-127.0), so U1 clears the magnet
-    # at the cap's 3 mm stop.
-    (r"BALL_NOSE_HALL_(CARRIER_PCB|DRV5055A3_SOT23)", (-0.4, 0.0, 0.0)),
-    # D-092: PCB-09 and its placeholder parts rise 0.05 mm onto the 11 mm standoffs.
-    (PCB09_MOVED, (0.0, 0.0, PCB09_MOUNT["lift"])),
+    # D-063: the touch chip sits 0.4 mm further back, clear of the magnet at the cap's 3 mm stop.
+    # D-154: it is glued there bare, without its board.
+    (r"BALL_NOSE_HALL_DRV5055A3_SOT23", (-0.4, 0.0, 0.0)),
     *_d150.MOVES,   # D-150: bezel, shims and sensor turned 180 deg about Z, sensor 2.5 mm rearward
 
 ]
@@ -2089,7 +1828,7 @@ def _cut_parts(node, parent_location, hits):
             return node
         if not kept:
             return None
-        return _relabel(node.label, kept, node.location, node.color)
+        return _relabel(DROID_GROUP_NAMES.get(node.label, node.label), kept, node.location, node.color)
     label = node.label or ""
     edits = [(kind, entry) for kind, table in (("cut", DROID_CUTS), ("add", DROID_ADDS), ("move", DROID_MOVES))
              for entry in table if re.fullmatch(entry[0], label)]
@@ -2126,70 +1865,12 @@ def _apply_droid_cuts(robot, strict=True):
     return robot
 
 
-# Custom boards (04-pcbs/README.md register), pulled out of the subsystem trees
-# into one "Custom PCBs" group so they can be shown or isolated together.
-# Each pattern must fully match the label of a node in the subsystem tree; the
-# node moves whole, keeping its global placement. PCB-01 is a bought BMS
-# (Robocraze TIFPS0629, D-019) and stays on the pack. D-093 replaced PCB-02 to 07 and
-# deleted PCB-13; their bought modules are in the "Bought modules" group (D-095).
-CUSTOM_PCBS = [
-    ("PCB-08 yaw junction", r"YAW_JUNCTION_PCB08"),
-    ("PCB-09 C0 link adapter", r"C0_LINK_ADAPTER_PCB09"),
-    ("PCB-10 C3 controller carrier", r"C3_CARRIER_PCB10_WITH_DEVKITC"),
-    ("PCB-11 status LED carrier", r"status_LED_(PCB08_carrier_5x5|WS2812B_2020)"),
-    # The subsystem draws only the ESP32-S3-Zero; pcb_integration installs PCB-12 rev A (Zero included, D-102).
-    ("PCB-12 C2 head controller", r"C2_ESP32_S3_Zero_23_5x18_footprint"),
-    ("PCB-15 nose Hall carrier", r"BALL_NOSE_HALL_(CARRIER_PCB|DRV5055A3_SOT23)"),
-]
-# Printed frame parts inside a board group stay where they are.
-STAYS_IN_PLACE = re.compile(r"BODY_FRAME_\w+")
-_PCB_RULES = [(name, re.compile(pattern)) for name, pattern in CUSTOM_PCBS]
-
-
-def _board_group(label):
-    return next((name for name, rule in _PCB_RULES if rule.fullmatch(label or "")), None)
-
-
 def _relabel(label, children, location, color=None):
     group = Compound(label=label, children=children)
     group.location = location
     if color is not None:
         group.color = color
     return group
-
-
-def _pull_pcbs(node, parent_location, found):
-    """Return node without its board parts (None if nothing is left); collect them in found."""
-    here = parent_location * node.location
-    children = list(node.children) if getattr(node, "children", None) else []
-    board = _board_group(node.label)
-    if board:
-        stays = [c for c in children if STAYS_IN_PLACE.fullmatch(c.label or "")]
-        if not stays:
-            node.location = here
-            found[board].append(node)
-            return None
-        moved = [c for c in children if all(c is not s for s in stays)]
-        found[board].append(_relabel(node.label, moved, here))
-        return _relabel(node.label, stays, node.location)
-    if not children:
-        return node
-    kept = [_pull_pcbs(child, here, found) for child in children]
-    if all(k is c for k, c in zip(kept, children)):
-        return node
-    kept = [k for k in kept if k is not None]
-    return _relabel(node.label, kept, node.location, node.color) if kept else None
-
-
-def _group_custom_pcbs(robot):
-    found = {name: [] for name, _ in CUSTOM_PCBS}
-    rest = _pull_pcbs(robot, Location(), found)
-    missing = [name for name, parts in found.items() if not parts]
-    assert not missing, f"custom PCB labels not found in the subsystem trees: {missing}"
-    pcbs = Compound(label="Custom PCBs", children=[
-        Compound(label=name, children=parts) for name, parts in found.items()
-    ])
-    return _relabel(robot.label, [*rest.children, pcbs], robot.location)
 
 
 def gen_step():

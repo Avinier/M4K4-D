@@ -52,3 +52,11 @@ electrical HOLD (D-096). The custom boards left are PCB-08, 09, 10, 11,
 The first orders arrived (Pi 5, gearmotors, fasteners and others), recorded in
 [`BOM-deliveries.md`](project/03-build/BOM-deliveries.md). The project moves from
 CAD into receiving, measuring and bench testing.
+
+## 2026-12-31: No custom circuit boards
+
+The last boards (PCB-08, 09, 10, 11, 12, 15) were cancelled
+([D-157](project/03-build/decisions.md#d-157)). One ESP32 on a plain dot board
+runs wheels, sensors and head servos; ready-wired plugs and jumper wires do the
+rest ([`04-hand-wired`](project/03-build/04-hand-wired/README.md)). The designs
+are in [`archive/custom-pcbs`](archive/custom-pcbs/README.md).

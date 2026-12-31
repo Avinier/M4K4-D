@@ -1,5 +1,7 @@
 # Chassis v1 CAD starting point
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../../04-hand-wired/README.md) for what is built now.
+
 See the [chassis v1 BOM](../BOM.md) for the modeled quantities, shared test dependencies, and release holds.
 
 This folder contains a copy of the latest working [Layout 02 whole-robot CAD](../../../../02-prototypes/RP-06-cad/body-chassis/layout-02/) as the starting point for chassis v1. `body_chassis_model.py` is the editable source. The check scripts and saved reports came with that snapshot. This folder exports the chassis only: the Layout 02 whole-robot entry (`body-chassis.step.py`, its viewer params and `write_viewer_params.py`) was removed on 2026-10-11. `build_assembly()` stays in the model because `check_layout.py` and `check_nose_service.py` still use it. The whole robot is built in [final v1](../../../final/v1/README.md).

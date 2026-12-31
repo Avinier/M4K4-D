@@ -10,7 +10,7 @@ way as the [frame](../frame/README.md) (2026-10-31). The CAD review and its chec
   The design is [D-011](../../../03-build/decisions.md#d-011) (pod, lid, cap), [D-013](../../../03-build/decisions.md#d-013)
   (Hall sensing) and [D-027](../../../03-build/decisions.md#d-027) (the real GP2Y). Fixes from this
   review go in as droid edits in [`makad-v1.step.py`](../../../03-build/final/v1/cad/makad-v1.step.py).
-  The PCB-15 slot edits ([D-059](../../../03-build/decisions.md#d-059), [D-063](../../../03-build/decisions.md#d-063)) are already droid edits.
+  The touch chip's slot edits ([D-059](../../../03-build/decisions.md#d-059), [D-063](../../../03-build/decisions.md#d-063)) are already droid edits.
 - **Joints:** the [joint register](../../../03-build/01-chassis/v1/joint-register.md) (J07A, J07B, J08A, J08B, J08C).
 - **View:** [`nose-keel.step.py`](../../../03-build/final/v1/cad/nose-keel.step.py),
   shared with the keel. Two copies: **1 assembled** and **2 exploded** (150 mm to −Y), with every
@@ -43,10 +43,10 @@ seat's top face, and the whole pod hangs on the crossmember's front face (X 92) 
 | Sensor pocket | X 95–128.5, \|Y\| ≤ 15.5 (15.0 ahead of X 122.1), open at the top and the front; behind X 109 it narrows at 45° above Z 42.9 to \|Y\| 12.3 | GP2Y body (X 114.5–128) and its lead |
 | Constant nose | X 122.5–128.5: one octagonal section, half-width 17.8, top Z 51 | The cap slides 3 mm on it (J08B) |
 | Snap slots | Both flanks, X 122.4–127.2, Z 32.7–34.9, from \|Y\| 16.8 out | The cap's finger hooks |
-| Hall slot | X 126.1–127.1 (1.0 wide, both walls moved 0.4 mm back by D-063), Y 6.9–13.1, Z 30.3–35, open at the top, with a notch through the front face and a relief behind ([D-059](../../../03-build/decisions.md#d-059), [D-063](../../../03-build/decisions.md#d-063)) | PCB-15 Hall board |
+| Hall slot | X 126.1–127.1 (1.0 wide, both walls moved 0.4 mm back by D-063), Y 6.9–13.1, Z 30.3–35, open at the top, with a notch through the front face and a relief behind ([D-059](../../../03-build/decisions.md#d-059), [D-063](../../../03-build/decisions.md#d-063)) | The bare touch chip, glued in (D-154; drawn for a small board) |
 | Spring pockets, 2 | Ø3.3, from X 122.5 to the front face, at (Y ±3, Z 32) | J08B return springs |
-| Cable channel | 6 × 3 mm, round-cornered, X 91–103, Y ±3, Z 32–35, out through the back wall (1 mm flared mouth), under the crossmember | J10-8 cable to the Ø5 bore at (86, −31) |
-| Hall-lead groove | X 100–126.6, Y 9.5–12.5, Z 33.5–35 | PCB-15 leads to the channel |
+| Cable channel | 6 × 3 mm, round-cornered, X 91–103, Y ±3, Z 32–35, out through the back wall (1 mm flared mouth), under the crossmember | Nose wires to the Ø5 bore at (86, −31) |
+| Hall-lead groove | X 100–126.6, Y 9.5–12.5, Z 33.5–35 | The chip's three wires to the channel |
 | Lid tongue groove | X 93.3–95.5, Y ±6.2, Z 46.8–50, open forward | J08C tongue |
 | Lid screw boss | Ø4.4 at (111.8, −11.8), fused to the −Y wall, up to the lid underside (Z 49); Ø1.6 pilot from Z 36 | J08C screw |
 | Ear slots | X 111.4–119.8, \|Y\| 14.6–22.9 | Vestigial since the GP2Y ears are trimmed (D-027); kept |
@@ -89,7 +89,7 @@ is a fit risk. Check the 0.5 mm gap on the real cap after painting.
 | **J07A** | Caster base to the seat underside; the ball load goes into the seat through the flange, the screws only clamp | 3 × ISO 7380 M3 × 8 (CH-031) through the base's 2.7 mm web into 3 × M3 × 6 inserts in the seat (CH-063) | Below, housing and ball unsnapped; body on | [J07A](../../../03-build/01-chassis/v1/joint-register.md#j07a--pololu-2691-caster-to-printed-pod) |
 | **J07B** | Pod's back face (X 92) to the crossmember front face | 2 × ISO 7380 M3 × 8 (CH-032) through the 3 mm back wall into 2 × M3 × 6 inserts in the crossmember (CH-033) | Inside the pocket, along −X: cap, lid and sensor out | [J07B](../../../03-build/01-chassis/v1/joint-register.md#j07b--pod-to-front-crossmember) |
 | **J08A** | GP2Y0A21YK0F (CH-018) on the pocket floor; the pocket walls locate it in Y, the lid holds it down | None: the lid retains it | Above, cap and lid off | [J08A](../../../03-build/01-chassis/v1/joint-register.md#j08a--front-range-sensor-to-pod) |
-| **J08B** | Cap slides 3 mm rearward on the constant nose; snap hooks hold it on, two springs push it back; a magnet in the cap passes the Hall board in the seat | 2 springs (CH-066), Ø3 × 1.5 magnet (CH-065), PCB-15 (CH-064, CH-019) | Front: spread the fingers, slide forward | [J08B](../../../03-build/01-chassis/v1/joint-register.md#j08b--nose-touch-cap-and-contact-sensing-to-pod) |
+| **J08B** | Cap slides 3 mm rearward on the constant nose; snap hooks hold it on, two springs push it back; a magnet in the cap passes the touch chip in the seat | 2 springs (CH-066), Ø3 × 1.5 magnet (CH-065), touch chip (CH-019) | Front: spread the fingers, slide forward | [J08B](../../../03-build/01-chassis/v1/joint-register.md#j08b--nose-touch-cap-and-contact-sensing-to-pod) |
 | **J08C** | Lid on the pod: rear tongue in the groove, front screw; the shell band holds the rear down | 1 × M2 × 8 countersunk thread-forming (CH-062) into the boss | Above; cap off to slide the lid forward 12 mm and lift | [J08C](../../../03-build/01-chassis/v1/joint-register.md#j08c--sensor-lid-to-pod) |
 
 ## 3. Hardware going into the nose prints
@@ -118,7 +118,7 @@ The final-tree checks are `check_nose_keel_print.py` and `check_nose_keel_assemb
 | ASA on the X1E awaits permission | Closed 2026-12-07: the builder chose PETG, because print services don't print ASA. Geometry unchanged; the PETG cap's fit and snap fatigue are checked on the real part when fitted |
 | The documented 11 mm lid slide does not provide a clear upward path past the speaker panel | 12 mm forward then up is clear; 11 mm then up hits the panel, and sliding 13 mm hits the GP2Y. Both wrong paths are planted (D-081) |
 | Trimmed GP2Y inspection solid had invalid topology | Heal its trimmed solid in the droid tables at the same pose and bounds; printed geometry and sensor position unchanged |
-| PCB-15 slot and relief could be lost in new edits | D-059 and D-063 retained and checked on the final seat |
+| The chip's slot and relief could be lost in new edits | D-059 and D-063 retained and checked on the final seat |
 
 ## 5. Printing (D-080)
 
@@ -192,9 +192,9 @@ perpendicular to a 50 mm lever arm gives 0.2 N·m; use a force gauge or a calibr
    A straight key hits the lid boss on the −Y side; do not cut the boss for access.
    Fit this before the body. For service take the body off first: the shell band blocks the
    L-key entering from above, even with the front panel removed.
-6. Install PCB-15 in the retained D-059/D-063 slot. Route its leads in the groove; fit the
+6. Glue the bare touch chip in the D-059/D-063 slot ([guide](../../../03-build/visuals/README.md), D-154). Route its leads in the groove; fit the
    trimmed-ear GP2Y on the floor with its soldered lead routed through the rear channel.
-   Check the actual PCB-15 board fit and magnet polarity before retaining the cap.
+   Check the chip and the magnet polarity before retaining the cap.
 7. Fit the lid by reversing the checked removal path; screw snug. Install the two return
    springs, the magnet in the cap, and spread the fingers to slide the cap on from the front.
    Check full 3 mm travel and positive return without a trapped wire.
@@ -206,7 +206,7 @@ perpendicular to a 50 mm lever arm gives 0.2 N·m; use a force gauge or a calibr
 | Caster | Unsnap housing, ball and rollers; three screws out; base down 40 mm | 2 mm key from below. Housing blocks all three keys if left on |
 | Cap | Spread both fingers to disengage hooks, slide forward 20 mm; catch springs | From front. Hooks left engaged are a planted blocker |
 | Lid | Cap off; lid screw out; slide forward **12 mm**, then lift 40 mm | PH0 from above; 0.5 mm in X past the panel. Do not over-slide: GP2Y hit begins at 13 mm |
-| GP2Y | Cap and lid off; release cable slack and unplug J10-8 before pulling the tether; sensor out along the checked path | Sensor and Hall board share a routed cable; do not pull a fixed harness |
+| GP2Y | Cap and lid off; release cable slack and open the NOSE plug before pulling the wires; sensor out along the checked path | Sensor and touch chip share a routed cable; do not pull a fixed harness |
 | Hall board | GP2Y out first, then board up 30 mm | The GP2Y stands over the slot and is a planted blocker |
 | Whole pod (body off) | Take body off by frame page §6E/service; cap, lid and GP2Y out; two pod screws out; pod and caster forward 40 mm | Short 2 mm L-key enters from above, body off, with a 60° inward swing. The GP2Y blocks a straight key; retained screws block removal |
 
@@ -215,7 +215,7 @@ perpendicular to a 50 mm lever arm gives 0.2 N·m; use a force gauge or a calibr
 | Gap | Fix or disposition | Decision | Check |
 |---|---|---|---|
 | CNC Kitchen inserts unbought; 6 mm replacement not represented | Nine M3 × 6 models, nose bores and walls measured | D-079 | print: insert bores, walls and engagement |
-| GP2Y over the through insert's far end | Ø5 × 0.5 relief and floor cleanup | D-079 | print: relief, PCB-15 preservation |
+| GP2Y over the through insert's far end | Ø5 × 0.5 relief and floor cleanup | D-079 | print: relief, chip slot kept |
 | Candidate M2 screw | Ø1.6 actual pilot; manufacturer/sample qualification | D-079 | print: lid boss |
 | Wrong cap orientation | Top down; fingers start from supported material | D-080 | print: all-six survey and planted face-down case |
 | Lid short lift meets speaker panel | 12 mm forward then 40 mm up; no sensor move | D-081 | assembly: short path planted, replacement path |
@@ -238,6 +238,6 @@ final printed geometry. Physical release items remain in §8.
 | Caster | Measure the received flange, web and holes; prove snap service and clear screw heads; static/drop/threshold loads at the test-system limits |
 | CH-062 thread-former | Buy the candidate sample; confirm PH0/head angle, Ø1.6 PETG pilot, strip resistance and repeated service |
 | Cap | Print in PETG (builder 2026-12-07); verify slide, spring return, hook release and fatigue on the real part |
-| Sensing | PCB-15 board fit, magnet orientation, trip point, return force, sensor retention and lens alignment; check J10-8 cable slack through the full service path |
+| Sensing | Chip position, magnet orientation, trip point, return force, sensor retention and lens alignment; check the nose wires' slack through the full service path |
 | Supports and bed finish | Inspect the lid hump, finger slits and visible cap top on the actual slice and print |
 | Mass | Measure key dimensions and weigh all three prints; update the hand-kept register (rule 6) |

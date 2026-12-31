@@ -22,14 +22,14 @@
    "check": "key_slot_takes_only_the_cradle_corner",
    "ok": true,
    "removed_mm3": 17.26,
-   "gap_to_board_mm": 0.25,
+   "gap_to_board_mm": 0.45,
    "end_stop_gap_mm_y_minus46_to_minus43": [
-    0.2,
-    0.2,
-    0.2,
-    0.2,
-    0.2,
-    0.2
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
    ]
   },
   {

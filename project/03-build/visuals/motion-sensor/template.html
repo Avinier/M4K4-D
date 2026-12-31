@@ -307,14 +307,14 @@ const STEPS = [
   warn:'Get it straight the first time. A crooked board makes the robot think it’s always turning or leaning a little.',
   check:['Seen from above, the board’s edges run parallel to the mount’s.','The solder joints hang over the front, clear of the two screw heads.'],
   dur:9,size:80,cams:[[0,[112,62,142],[20,0,63],1]]},
- {id:'c3',part:'C',title:'Lay the wires to the right',summary:'The controller board will stand there.',
+ {id:'c3',part:'C',title:'Lay the wires to the right',summary:'The ESP32 will stand there.',
   body:['Used the tie? Close it over the board until it’s just snug, and cut the tail.',
    'Lead the five wires to the right side of the robot, over the motor wires behind board R.',
    'Lay the taped ends on the rear deck and hold them with a bit of tape.',
    'Send me a photo from above.'],
   warn:'The tie crosses the small yellow part on your board. Keep it only just snug, so it doesn’t crush that part or bend the board.',
   check:['The board doesn’t move when you nudge it.','The thin wires don’t pull on their joints or touch the thick power wires.'],
-  note:'That finishes the motion sensor for now. It gets its white plug and its test on the robot when the controller board arrives. The first drive doesn’t need it. Next is the floor sensor.',
+  note:'That finishes the motion sensor for now. When its 4-way plug arrives: cut the metal contacts off and join red (3.3 V), black (ground), yellow (SCL) and blue (SDA), in that order. Green isn’t used: sleeve its end. The first drive doesn’t need this sensor. Next is the floor sensor.',
   dur:9,size:100,cams:[[0,[96,-78,150],[14,0,62],1],[3.6,[96,-78,150],[14,0,62],1],[5.4,[84,-150,178],[4,-26,60],1]]}
 ];
 const PARTS = {A:'A · Test without solder',B:'B · Solder the final wires',C:'C · On the robot'};
@@ -1287,7 +1287,7 @@ function initGL(){
   SC.c3 = S => {
     asBuilt(S); const st = strap(S), hd = head(S); foamPad(S); const G = onRobot(S), W = parkWires(S, G); W.draw();
     const gh = box(70, 41, 1.6, M.ghostG); gh.position.copy(C(21, -57.6, 97)); gh.castShadow = false; S.add(gh);
-    const L1 = callout('Used the tie? Snug, beside the chip', C(16.8, 4, 66), V(-20, 34, -16)), L2 = callout('Over the motor wires, behind board R', C(21, -46, 73), V(40, 8, 24)), L3 = callout('Taped ends rest on the rear deck', C(-38, -32, 58), V(-20, 34, 26)), L4 = callout('Later: the controller board stands here', C(24, -57.6, 116), V(10, 14, 0)); S.add(L1, L2, L3, L4);
+    const L1 = callout('Used the tie? Snug, beside the chip', C(16.8, 4, 66), V(-20, 34, -16)), L2 = callout('Over the motor wires, behind board R', C(21, -46, 73), V(40, 8, 24)), L3 = callout('Taped ends rest on the rear deck', C(-38, -32, 58), V(-20, 34, 26)), L4 = callout('Later: the ESP32 stands here', C(24, -57.6, 116), V(10, 14, 0)); S.add(L1, L2, L3, L4);
     return t => { const k = seg(t, .8, 2.6); if (t < 3.4) st(MIX2(OPEN, SHUT, k)); else st(CUT); hd.position.copy(C(16.8, lerp(35.4, -9.4, k), lerp(83, 67.4, k))); hd.rotation.x = .7 * (1 - k); gh.visible = t > 6.6;
       fade(L1, seg(t, 1.4, 1.8) * (1 - seg(t, 4, 4.4))); fade(L2, seg(t, 4.8, 5.2)); fade(L3, seg(t, 5.6, 6)); fade(L4, seg(t, 6.8, 7.2)); };
   };

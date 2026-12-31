@@ -1,5 +1,7 @@
 # Head umbilical plan: one loose bundle up the yaw axis replaces the head ribbons
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
+
 | Field | Value |
 |---|---|
 | Status | **SELECTED 2026-11-13 as [D-107](decisions.md#d-107), amended the same day to the centre route and to the B0091 camera link.** Study and packaging survey done (§11). PCB-08 rev B and D107 CAD functional corrections are implemented; fabrication remains HOLD, including received geometry, printed strength/proof, thermal/camera tests and the older-register adverse mass sensitivity. Implementation and evidence in [d107-execution.md](final/v1/d107-execution.md). Received-part, camera and wear gates remain open |
@@ -277,10 +279,10 @@ None of these blocks PCB-08 rev B or the CAD work.
 
 D-107, its two amendments and the kit choice (B0091) are written.
 
-### 6.2 PCBs ([04-pcbs](04-pcbs/README.md))
+### 6.2 PCBs ([04-pcbs](../../archive/custom-pcbs/04-pcbs/README.md))
 
 - Board register: PCB-14 and PCB-16 marked superseded by D-107, folders kept as the record. PCB-08 rescoped to rev B.
-- [workflow.md](04-pcbs/workflow.md) and each board README updated together.
+- [workflow.md](../../archive/custom-pcbs/04-pcbs/workflow.md) and each board README updated together.
 - PCB-08 rev B: schematic, netlist audit, layout, DRC, STEP and a new fit check, following the board workflow and recording each stage.
 - PCB-12 rev A: K2 uses the D1 candidate; no added net unless received-board verification rejects that path.
 

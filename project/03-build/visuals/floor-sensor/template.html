@@ -161,11 +161,11 @@ body{margin:0}
 <div class="page">
   <header class="top">
     <h1>Fit the floor sensor</h1>
-    <p class="lede">Chassis task 4, 12 steps. This small part looks down at the floor from the back of the robot. When the floor disappears, the robot stops. You test it first on the board it came on, then take it off, give it its own wires and screw it into the keel. Drag the picture to turn it, scroll or pinch to zoom, arrow keys to change step.</p>
+    <p class="lede">Chassis task 4, 12 steps. This small part looks down at the floor from the back of the robot. When the floor disappears, the robot stops. You test it first on the board it came on, then take it off, give it its own wires and fit it in the keel. Drag the picture to turn it, scroll or pinch to zoom, arrow keys to change step.</p>
     <ul class="order" aria-label="The three parts">
       <li><b>A · Test it on its board</b><span>Three jumpers, no solder</span></li>
       <li><b>B · Free it and add wires</b><span>Unsolder, four thin wires, meter</span></li>
-      <li><b>C · On the robot</b><span>Holder, keel, zip tie, edge test</span></li>
+      <li><b>C · On the robot</b><span>New keel, zip tie, edge test</span></li>
     </ul>
     <p class="later"><strong>Your board:</strong> the blue one with a knob and four pins, drawn from your photo. Only the black sensor underneath goes into the robot.</p>
   </header>
@@ -210,14 +210,16 @@ body{margin:0}
         <li>3 jumpers, socket on one end and pin on the other (only borrowed)</li>
         <li>4 whole thin wires with metal contacts, 30 cm: red, yellow, blue, black</li>
         <li>Heat-shrink: thin (about 1.5 mm) and one wider piece (about 5 mm)</li>
-        <li>Printed holder, 2 printed spacers (1.2 mm), 1 × M2×10 screw</li>
+        <li>Printed holder and 2 printed spacers (1.2 mm), joined to the sensor with putty</li>
+        <li>The new keel, printed 25 Dec or later, with the big open socket. The old one is too narrow</li>
+        <li>A little fresh putty</li>
         <li>1 zip tie, 2.5 mm wide</li>
         <li>For the last test: a 100 Ω resistor and 3 cut-off resistor legs</li></ul></div>
       <div class="kit"><h3>Tools</h3><ul>
         <li>Soldering iron, thin solder, flux</li>
         <li>Wire stripper, side cutters, tweezers, marker</li>
         <li>Meter with diode and beep modes</li>
-        <li>Small screwdriver for the M2 screw</li>
+        <li>2.5 mm hex key for the keel’s M3 screws, small screwdriver for the skid’s screw</li>
         <li>ESP32 in the breadboard, USB cable to the Mac</li>
         <li>White paper, something dark, a folded towel</li></ul></div>
     </div>
@@ -298,7 +300,7 @@ const STEPS = [
    'When all four are cool, slide each thin sleeve down over its joint and shrink it.',
    'Slide one wider sleeve over all four and shrink it too.'],
   wires:{head:['Leg','Wire','Later goes to'],rows:[['A','red','3V3 through 100 Ω'],['K','yellow','4'],['C','blue','5'],['E','black','G']]},
-  warn:'Don’t cut the legs shorter. Keep the bundle slim: together it must fit through a slot 7.6 mm wide.',
+  warn:'Don’t cut the legs shorter. If you hold the sensor in its holder with putty, keep the putty off both eyes.',
   check:['No bare metal showing.','All four wires leave straight up, not sideways.','A light tug moves nothing.'],
   dur:13,size:40,cams:[[0,[30,44,46],[0,15,0]],[8.6,[30,44,46],[0,15,0]],[10,[32,48,48],[0,18,0]]]},
  {id:'b5',part:'B',title:'Check it with the meter',summary:'One reading and three silences.',
@@ -311,31 +313,32 @@ const STEPS = [
   note:'This proves the light eye and its two joints. The seeing eye is checked in the last step.',
   dur:10,size:190,sample:true,cams:[[0,[78,235,225],[84,4,-26]]]},
 
- {id:'c1',part:'C',title:'Stack the holder',summary:'Holder, two spacers, sensor.',
-  body:['Put the printed holder down with its two lips on the table and its small pin pointing up.',
-   'Lay the two 1.2 mm spacers on it, over the pin.',
-   'Set the sensor in, eyes down through the window, until it sits flat.',
-   'With the pin on your left, the cut-corner end points away from you. That way is the front of the robot.'],
-  warn:'Use both spacers. They set how high the sensor sits above the floor.',
-  check:['The sensor sits flat and doesn’t rock.','Both eyes show through the window, with nothing in front of them.'],
-  note:'If it rocks, the sensor is probably the wrong way round. Its cut corners only match one end of the holder.',
-  dur:10,size:36,cams:[[0,[-44,48,32],[0,9,0]]]},
- {id:'c2',part:'C',title:'Up into the keel',summary:'Wires first, then the stack, then one screw.',
+ {id:'c1',part:'C',title:'Put the sensor piece in the new keel',summary:'On the table, before the keel goes on the robot.',
+  body:['Your holder, two spacers and sensor are already one piece, joined with putty. It goes into the new keel as it is.',
+   'Feed the four wires in from below and out at the top.',
+   'Turn the piece so the putty blob points to the back, the end away from the skid.',
+   'Try it without fresh putty first. Push it up until its four corners stop.',
+   'Press a little fresh putty into the small window on each side until it grips the piece. Let it harden.'],
+  warn:'Don’t force it. If it stops early, find the spot that rubs and scrape the inside of the keel there, not your piece.',
+  check:['The spacers’ corners sit on the ledges and nothing rocks.','Both eyes are still clear, with no putty in front of them.'],
+  note:'There’s no screw. To take the sensor out later, dig the putty out of the two windows and push the piece down.',
+  dur:12,size:74,cams:[[0,[-150,72,96],[-42,34,0]],[7,[-150,72,96],[-42,34,0]],[9,[-112,54,100],[-48,44,0]]]},
+ {id:'c2',part:'C',title:'Swap the keel',summary:'Old one off, new one on, same four screws.',
   body:['Lay the robot on its left side on a folded towel, so nothing presses on the motor shaft.',
-   'Find the open slot in the keel, behind the skid.',
-   'Feed the four contacts and wires up through the slot until they come out at the top.',
-   'Push the stack against the keel, the pin into its hole on the robot’s left. That’s the lower hole now.',
-   'Fit the M2×10 screw in the upper hole until it’s just snug.'],
-  warn:'Pull the wires gently from above while you push. Don’t trap one between the spacers and the keel. The screw bites straight into plastic, so stop as soon as it’s snug.',
-  check:['The holder lies flat on the keel all the way round.','The wires still slide a little at the top.'],
-  dur:13,size:80,cams:[[0,[-118,150,112],[-50,92,-26]],[6.6,[-118,150,112],[-50,92,-26]],[8.4,[-96,132,66],[-54,90,-14]]]},
+   'Take out the four long M3×30 screws and lift the old keel off.',
+   'Move the small skid to the new keel: its side screw out, slide it forward and off, then the same in reverse.',
+   'Feed the four wires up behind the crossmember, then set the new keel in place.',
+   'Start all four M3×30 screws by hand, then tighten them snug.'],
+  warn:'Check that no wire is trapped between the keel and the robot before you tighten.',
+  check:['The keel sits flat, with no gap at the top.','The skid is on and doesn’t slide.','The wires still move a little at the top.'],
+  dur:13,size:90,cams:[[0,[-118,150,112],[-44,92,-26]]]},
  {id:'c3',part:'C',title:'Tie the wires at the back',summary:'A small loop, then the zip tie.',
   body:['Stand the robot up again. The wires come out behind the rear crossmember.',
    'Find the small bridge on the back of the crossmember, 3 cm to the right of the middle.',
    'Leave a loose loop of about 3 cm between the keel and the bridge.',
    'Put a 2.5 mm zip tie through the bridge and round the four wires. Snug, not tight.',
    'Lay the rest loosely on the rear deck and hold it with a bit of tape.'],
-  warn:'The loop matters. Without it, taking the sensor out later pulls on its joints.',
+  warn:'The loop matters. Without it, taking the keel off later pulls on the joints.',
   check:['The wires don’t slide through the tie.','Nothing hangs below the keel or near a motor.'],
   note:'Leave the contacts free for the next step. Tape them after that.',
   dur:9,size:90,cams:[[0,[-190,150,120],[-46,44,14]],[4.4,[-190,150,120],[-46,44,14]],[6,[-150,190,130],[-38,50,16]]]},
@@ -347,7 +350,7 @@ const STEPS = [
   wires:{head:['Wire','Through','ESP32 pin'],rows:[['red','100 Ω resistor','3V3'],['yellow','resistor leg','4'],['blue','resistor leg','5'],['black','resistor leg','G']]},
   warn:'Never force a leg into a contact, because that spreads it. If it doesn’t slide in, stop and tell me. Keep one hand on the robot all the time.',
   check:['It sees the table, and loses it past the edge.','With the blue wire pulled off it also reads “no floor”, so the robot would stop.'],
-  note:'After this, tape over the four contacts. They click into the controller board’s plug when it arrives. The front distance sensor is next.',
+  note:'After this, tape over the four contacts. When the 3-way plug arrives, cut them off and join red alone, yellow and black together, blue alone. The front distance sensor is next.',
   dur:13,size:200,sample:true,cams:[[0,[-30,230,300],[-14,74,96]],[5.2,[-30,230,300],[-14,74,96]],[7,[-250,170,250],[-54,74,24]]]}
 ];
 const PARTS = {A:'A · Test it on its board',B:'B · Free it and add wires',C:'C · On the robot'};
@@ -1086,7 +1089,7 @@ function initGL(){
   function hexKey(len=62){ const g = new T.Group(), a = cylY(1.15, len, M.key, 6); a.position.y = len / 2; g.add(a); const h = cylY(6, 50, M.plasticRed, 20); h.position.y = len + 22; g.add(h); return g; }
 
   /* ------------------------------------------------------------- chassis, from the robot CAD */
-  const OAK = {front:'#c39563', rear:'#c39563', keel:'#c39563', carrier:'#b68757', shoe:'#b68757', housing:'#cba274', podseat:'#cba274', imuped:'#cba274', bezel:'#e0b98a', shim:'#59636b', fuseshelf:'#e0a94f', plug:'#e07b2a', cap:'#c9cdd1', motor:'#a2a8ad', shaft:'#c4c8cc', motorenc:'#215a8e', casterbase:'#2c2e31', casterhousing:'#2c2e31', casterball:'#e6e3da'};
+  const OAK = {front:'#c39563', rear:'#c39563', keel:'#c39563', carrier:'#b68757', shoe:'#b68757', housing:'#cba274', podseat:'#cba274', imuped:'#cba274', bezel:'#e0b98a', shim:'#e0cfae', keelold:'#c39563', putty:'#2d2f33', puttyplug:'#2d2f33', fuseshelf:'#e0a94f', plug:'#e07b2a', cap:'#c9cdd1', motor:'#a2a8ad', shaft:'#c4c8cc', motorenc:'#215a8e', casterbase:'#2c2e31', casterhousing:'#2c2e31', casterball:'#e6e3da'};
   const CH = new T.Group(); CH.visible = false; scene.add(CH);
   const parts = [], AX = 42, GEO = {};
   const b64 = (s, Ty) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Ty(u.buffer); };
@@ -1247,7 +1250,7 @@ function initGL(){
 
   /* the chassis as it is now, in a group of its own so the whole robot can be turned or moved with the CAD parts */
   function robot(S, o={}){
-    chassis(['scr_driver', 'scr_keel', 'scr_shoe'].concat(o.fit ? ['shim', 'bezel', 'scr_bezel'] : [])); MOT.L.plug.visible = MOT.R.plug.visible = true; const Rb = new T.Group(); S.add(Rb);
+    chassis(['scr_driver', 'scr_keel', 'scr_shoe'].concat(o.fit ? ['shim', 'bezel', 'putty', 'puttyplug'] : [])); MOT.L.plug.visible = MOT.R.plug.visible = true; const Rb = new T.Group(); S.add(Rb);
     ['L', 'R'].forEach(s => { const R = mounted(Rb, s, {noSens:o.noSens !== false}); tie(Rb, s).userData.tail.visible = false; Object.values(R.pend).forEach(p => { const b = mesh(new T.SphereGeometry(2.8, 18, 12), M.tapeC); b.position.copy(p); Rb.add(b); }); });
     const im = box(16, 1.6, 21, pcbImu); im.position.copy(C(21, 0, 63.8)); Rb.add(im); const ch = box(4, .9, 4, M.ic); ch.position.copy(C(21, 0, 65)); Rb.add(ch);
     ['wRed','wBlack','wYellow','wBlue','wGreen'].forEach((m, i) => { const y = [8.9, 6.35, 3.8, 1.27, -8.9][i], k = (i - 2) * 1.05; Rb.add(tube([C(27.4, -y, 65), C(28.6, -y, 67.4), C(26.4 + k * .3, lerp(-y, -14, .45), 71), C(24.6 + k, -26, 73), C(21 + k, -46, 73), C(8 + k, -57, 63.5), C(-10, -56 + k, 60), C(-26, -50 + k, 57.2), C(-40, -46 + k, 57)], RT, M[m], 80, 8)); });
@@ -1255,11 +1258,11 @@ function initGL(){
     put(0, 0, 0); return {Rb, put, w:p => Rb.localToWorld(p.clone())};
   }
   const pcbImu = own(std('#1d4f9c', .45, .05)); pcbImu.userData.shared = true;
-  const SIT = V(-54, 17, 0);                          // the sensor's place in the keel, in robot coordinates
+  const SIT = V(-56.5, 17, 0);                        // the sensor's place in the keel, in robot coordinates
   /* where the four wires run: out of the legs, up the slot, behind the crossmember, over the rear deck */
   const lane = n => (LN.indexOf(n) - 1.5) * 1.05;
-  const runPts = (n, dn=0) => { const k = lane(n), l = LEG[n]; return [V(SIT.x + l[0], 20.4 - dn, l[1]), V(SIT.x + l[0] * .8, 25 - dn, l[1] * .8), V(-53.6 + k * .5, Math.min(30, 30 - dn * .5), k * .4), C(-54.4 + k * .3, -5, 35.5), C(-55 + k * .2, -16, 33.4), C(-53.4, -27.5 + k, 35), C(-51.8, -30 + k, 40), C(-51.8, -29.6 + k, 48), C(-50.4, -28 + k, 56.6), C(-44, -25 + k, 58.4), C(-34, -21 + k, 57.6), C(-28 - k, -9, 57.6), C(-28 - k, 20, 57.6), C(-34, 29 - k, 57.6), C(-41 + k, 20, 57.6), C(-41 + k, -10, 57.6), C(-41 + k, -60, 57.6)]; };
-  const freePts = (n, dn) => { const k = lane(n), l = LEG[n]; return [V(SIT.x + l[0], 20.4 - dn, l[1]), V(SIT.x + l[0] * .8, 26 - dn, l[1] * .8), V(-53.8 + k * .5, Math.max(10, 24 - dn * .5), k * .4), V(-53.6 + k * .5, 34, k * .5), C(-56 + k * .6, -2, 52), C(-62 + k, -8 + k, 80), C(-76 + k, -18 + k * 1.6, 110), C(-96 + k * 1.4, -26 + k * 2, 150), C(-120, -30 + k * 2, 240)]; };
+  const runPts = (n, dn=0) => { const k = lane(n), l = LEG[n]; return [V(SIT.x - l[0], 20.4 - dn, -l[1]), V(-56 - l[0] * .6, 27 - dn, -l[1] * .8), V(-54 + k * .5, Math.min(33, 33 - dn * .5), k * .4), C(-54.4 + k * .3, -5, 35.8), C(-55 + k * .2, -16, 33.4), C(-53.4, -27.5 + k, 35), C(-51.8, -30 + k, 40), C(-51.8, -29.6 + k, 48), C(-50.4, -28 + k, 56.6), C(-44, -25 + k, 58.4), C(-34, -21 + k, 57.6), C(-28 - k, -9, 57.6), C(-28 - k, 20, 57.6), C(-34, 29 - k, 57.6), C(-41 + k, 20, 57.6), C(-41 + k, -10, 57.6), C(-41 + k, -60, 57.6)]; };
+  const freePts = (n, dn) => { const k = lane(n), l = LEG[n]; return [V(SIT.x - l[0], 20.4 - dn, -l[1]), V(-56 - l[0] * .6, 28 - dn, -l[1] * .8), V(-54.2 + k * .5, Math.max(12, 32 - dn * .5), k * .4), V(-53.8 + k * .5, 38, k * .5), C(-56 + k * .6, -2, 52), C(-62 + k, -8 + k, 80), C(-76 + k, -18 + k * 1.6, 110), C(-96 + k * 1.4, -26 + k * 2, 150), C(-120, -30 + k * 2, 240)]; };
   const WL = 226;
 
   SC.a1 = S => {
@@ -1344,25 +1347,35 @@ function initGL(){
       m.userData.set(k > .95 ? c[3] : 'OL', i < 2 ? 'diode mode' : 'beep mode'); fade(L1, seg(t, .3, .7) * (1 - seg(t, 2.9, 3.2))); fade(L2, seg(t, 4, 4.3) * (1 - seg(t, 5.7, 6))); fade(L3, seg(t, 6.8, 7.1)); };
   };
 
-  SC.c1 = S => {
-    const base = V(54, -7, 0), mk = (k, i) => { const g = cadPart(k, i), o = new T.Group(); g.position.copy(base); o.add(g); S.add(o); return o; }, bz = mk('bezel', 0), s1 = mk('shim', 0), s2 = mk('shim', 1), G = makeTcrt(); G.position.y = 10; S.add(G); wideSl(G); LN.forEach(n => G.add(tube([leg(n, 7), leg(n, 14), V(LEG[n][0] * .8, 24, LEG[n][1]), V(LEG[n][0] - 5, 40, LEG[n][1] * 2 - 6), V(-30, 52, OX[n] - 20)], RT, M[LEG[n][2]], 60, 8)));
-    const L1 = callout('Holder, lips down', V(-6, 1.6, 6.4), V(-14, 4, 12)), L2 = callout('Small pin, on your left', V(0, 9, -5.6), V(-6, 12, -12)), L3 = callout('Two spacers', V(-7, 4.4, 3), V(-16, 6, 8)), L4 = callout('Cut corners this way:\nthe front of the robot', V(5, 8, 0), V(16, 6, -4)), L5 = callout('Screw goes here, from below', V(0, 5.6, 5.6), V(8, 6, 14)); S.add(L1, L2, L3, L4, L5); const ar = handArrow(S, V(8, 7, 0), V(24, 7, 0));
-    return t => { s1.position.y = 16 * (1 - seg(t, 1.8, 2.8)); s2.position.y = 20 * (1 - seg(t, 2.8, 3.8)); s1.visible = t > 1.5; s2.visible = t > 2.5; const k = seg(t, 4.6, 6.2); G.visible = t > 4.3; G.position.y = 10 + 22 * (1 - k);
-      fade(L1, seg(t, .2, .6) * (1 - seg(t, 1.8, 2.2))); fade(L2, seg(t, .7, 1.1) * (1 - seg(t, 4.2, 4.6))); fade(L3, seg(t, 3, 3.4) * (1 - seg(t, 4.8, 5.2))); show(ar, t > 6.4 ? 1 : 0); fade(L4, seg(t, 6.5, 6.9)); fade(L5, seg(t, 7.6, 8)); };
+  /* the keel on its own, with the builder's puttied piece: holder, spacers, putty, sensor */
+  const PIECE = ['bezel', 'shim', 'putty'], plugsOf = () => sel('puttyplug');
+  SC.c1 = S0 => {
+    const UPY = 30, S = new T.Group(); S.position.y = UPY; S0.add(S);
+    const add = (k, i=0) => { const g = cadPart(k, i); S.add(g); return g; }, kl = add('keel'); add('shoe');
+    const pc = new T.Group(); S.add(pc); pc.add(cadPart('bezel'), cadPart('shim', 0), cadPart('shim', 1), cadPart('putty')); const X = makeTcrt(); X.position.copy(SIT); X.rotation.y = Math.PI; pc.add(X);
+    const W = LN.map(n => { const m = strand(S, n); m.userData.q = contact(S, V(), V(1, 0, 0)); return m; }), pl = [add('puttyplug', 0), add('puttyplug', 1)], km = sel('keel');
+    const L1 = callout('New keel', V(-30, 56, 10), V(8, 16, 8)), L2 = callout('Your piece: sensor, spacers\nand holder in one', V(-56, 14, 8), V(26, -10, 14)), L3 = callout('Blob to the back', V(-64.4, 17, 0), V(-20, -8, 6)), L4 = callout('Wires in here, out at the top', V(-54, 64, 0), V(-24, 14, 0)), L5 = callout('Putty in this window, both sides', V(-56, 41, 10.2), V(-16, -12, 16)); S0.add(L1, L2, L3, L4, L5);
+    return t => { const dn = 26 * (1 - seg(t, 3, 6.4)); pc.position.y = -dn; see(km, lerp(1, .42, seg(t, 2.4, 3.2) * (1 - seg(t, 7, 7.8)))); if (t > 7.8 || t < 2.4) km.forEach(p => { p.mat.transparent = false; p.mat.depthWrite = true; });
+      W.forEach((m, i) => { const r = cutTube(m, freePts(LN[i], dn), 190); m.userData.q.position.copy(r.e); m.userData.q.quaternion.setFromUnitVectors(ZF, r.d); });
+      const k = seg(t, 8.6, 10); pl.forEach((g, i) => { g.visible = t > 8.4; g.position.z = (i ? 1 : -1) * 14 * (1 - k); });
+      fade(L1, seg(t, .2, .6) * (1 - seg(t, 2.4, 2.8))); fade(L2, seg(t, .7, 1.1) * (1 - seg(t, 2.8, 3.2))); fade(L3, seg(t, 1.4, 1.8) * (1 - seg(t, 3, 3.4))); fade(L4, seg(t, 3.6, 4) * (1 - seg(t, 6.6, 7))); fade(L5, seg(t, 9.6, 10)); };
   };
 
   SC.c2 = S => {
-    const R = robot(S, {fit:1}), q = new T.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2); R.put(0, 92, 0, q); const X = makeTcrt(); R.Rb.add(X); const sl = wideSl(X), W = LN.map(n => { const m = strand(R.Rb, n); m.userData.q = contact(R.Rb, V(), V(1, 0, 0)); return m; }), kl = sel('keel'), st = [sel('bezel')[0], ...sel('shim')], sc = sel('scr_bezel')[0];
+    const R = robot(S, {fit:1}), q = new T.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2); R.put(0, 92, 0, q); const X = makeTcrt(); X.rotation.y = Math.PI; R.Rb.add(X); const W = LN.map(n => { const m = strand(R.Rb, n); m.userData.q = contact(R.Rb, V(), V(1, 0, 0)); return m; });
+    const old = sel('keelold'), nw = [...sel('keel'), ...PIECE.flatMap(k => sel(k)), ...plugsOf()], sh = [...sel('shoe'), ...sel('scr_shoe')], sc = sel('scr_keel'); old.forEach(p => { p.g.visible = true; });
     const towel = box(330, 6, 190, M.foamB); towel.position.set(-10, 1, -40); S.add(towel); const P = (x, y, z) => R.w(C(x, y, z));
-    const L1 = callout('Open slot in the keel', P(-57, 0, 13), V(-34, 24, 10)), L2 = callout('Skid', P(-27, 0, 4), V(20, 26, 16)), L3 = callout('Wires go in here and out at the top', P(-54, 0, 40), V(-46, 30, -6)), L4 = callout('Pin into the hole on the left', P(-54, 5.6, 9), V(-24, -22, 12)), L5 = callout('M2×10, just snug', P(-54, -5.6, 7), V(8, 24, 12)), L6 = callout('Cut corners toward the front', P(-48, 0, 9), V(28, -10, 14)); S.add(L1, L2, L3, L4, L5, L6);
-    return t => { const dn = 74 * (1 - seg(t, 1.8, 6.4)) , a = seg(t, 0, .1); X.position.copy(SIT).add(V(0, -dn, 0)); st.forEach(p => { p.g.position.y = -dn; }); sc.g.visible = t > 8; sc.g.position.y = -26 * (1 - seg(t, 8.2, 10)); sc.g.rotation.y = 0; see(kl, lerp(1, .38, seg(t, 1.2, 2) * (1 - seg(t, 6.6, 7.4)))); if (t > 7.4) { kl.forEach(p => { p.mat.transparent = false; p.mat.depthWrite = true; }); }
-      W.forEach((m, i) => { const r = cutTube(m, freePts(LN[i], dn), WL); m.userData.q.position.copy(r.e); m.userData.q.quaternion.setFromUnitVectors(ZF, r.d); });
-      glow([sc], pulse(t, 8.2, 10.4)); fade(L1, seg(t, .3, .7) * (1 - seg(t, 2.4, 2.8))); fade(L2, seg(t, .8, 1.2) * (1 - seg(t, 2.4, 2.8))); fade(L3, seg(t, 3, 3.4) * (1 - seg(t, 6, 6.4))); fade(L4, seg(t, 6.6, 7) * (1 - seg(t, 8.2, 8.6))); fade(L6, seg(t, 7, 7.4) * (1 - seg(t, 8.2, 8.6))); fade(L5, seg(t, 9, 9.4)); };
+    const L1 = callout('4 long screws out', P(-40, -5.5, 6), V(20, 26, 16)), L2 = callout('Old keel off', P(-40, 0, -34), V(26, 14, 16)), L3 = callout('The skid moves to the new keel', P(-27, 0, -34), V(30, 10, 10)), L4 = callout('Wires go up behind the crossmember', P(-54, 0, 44), V(-40, 30, -6)), L5 = callout('Same 4 screws, snug', P(-40, -5.5, 6), V(20, 26, 16)); S.add(L1, L2, L3, L4, L5);
+    return t => { const out = seg(t, .6, 2), off = seg(t, 2.2, 4), inn = seg(t, 5, 8), back = seg(t, 8.8, 10.4), dn = 62 * (1 - inn), y = t < 4.6;
+      sc.forEach(p => { p.g.position.y = -(y ? 44 * out : 44 * (1 - back)); p.g.visible = t < 2.6 || t > 8.6; }); old.forEach(p => { p.g.visible = t < 4.6; p.g.position.set(30 * seg(t, 3, 4.6), -62 * off, 0); });
+      nw.forEach(p => { p.g.visible = !y; p.g.position.y = -dn; }); sh.forEach(p => { p.g.position.set(y ? 30 * seg(t, 3, 4.6) : 0, y ? -62 * off : -dn, 0); }); X.visible = !y; X.position.copy(SIT).add(V(0, -dn, 0));
+      W.forEach((m, i) => { m.visible = m.userData.q.visible = !y; const r = cutTube(m, freePts(LN[i], dn), WL); m.userData.q.position.copy(r.e); m.userData.q.quaternion.setFromUnitVectors(ZF, r.d); });
+      glow(sc, pulse(t, 9, 11)); fade(L1, seg(t, .3, .7) * (1 - seg(t, 2, 2.4))); fade(L2, seg(t, 2.8, 3.1) * (1 - seg(t, 4.2, 4.5))); fade(L3, seg(t, 4.8, 5.1) * (1 - seg(t, 5.8, 6.2))); fade(L4, seg(t, 6.2, 6.6) * (1 - seg(t, 8.4, 8.8))); fade(L5, seg(t, 9.6, 10)); };
   };
 
   /* zip tie: through the bridge's tunnel (it runs left to right) and round the wires behind it */
   function backTie(S){ const g = new T.Group(); S.add(g); const pts = [[-49.5, -26.4], [-49.5, -30], [-49.5, -33.6], [-51.4, -34.2], [-53.2, -32.4], [-53.4, -30], [-53.2, -27.6], [-51.4, -25.8]]; [-.9, -.3, .3, .9].forEach(dz => g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(([x, y]) => C(x, y, 40 + dz)), true), 80, .42, 8, true), M.tie))); const h = box(3.6, 4, 4, M.tie); h.position.copy(C(-54.6, -27.6, 40)); g.add(h); const e = box(16, 2.4, .9, M.tie); e.position.copy(C(-63, -27.2, 40)); g.add(e); g.userData.tail = e; return g; }
-  function fitted(R){ const X = makeTcrt(); X.position.copy(SIT); R.Rb.add(X); wideSl(X); return LN.map(n => { const m = strand(R.Rb, n); m.userData.q = contact(R.Rb, V(), V(1, 0, 0)); return m; }); }
+  function fitted(R){ const X = makeTcrt(); X.position.copy(SIT); X.rotation.y = Math.PI; R.Rb.add(X); return LN.map(n => { const m = strand(R.Rb, n); m.userData.q = contact(R.Rb, V(), V(1, 0, 0)); return m; }); }
   const lay = (W, pts) => W.forEach((m, i) => { const r = cutTube(m, pts(LN[i]), WL); m.userData.q.position.copy(r.e); m.userData.q.quaternion.setFromUnitVectors(ZF, r.d); });
   SC.c3 = S => {
     const R = robot(S, {fit:1}), W = fitted(R), tz = backTie(R.Rb); const A = n => freePts(n, 0), B = n => runPts(n, 0);

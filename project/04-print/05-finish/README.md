@@ -93,7 +93,7 @@ These are hidden, so they get no finish work. Clean off supports and elephant's 
 - **Chassis:** front and rear frame modules, both motor carriers, both bearing housings, battery hatch,
   ball pod seat and lid, keel wear shoe, the two TCRT height shims, tub-bay module plate, IMU cradle,
   main fuse shelf. The axle alignment plug is a tool, not part of the robot.
-- **Body:** the main frame, the foot cassette, both C3 carrier uprights, the PCB-08 keeper, the rear-bay
+- **Body:** the main frame, the foot cassette, both controller uprights, the neck shelf keeper, the rear-bay
   module plate, the compute tray, and the whole yaw stage (cartridge housing, bearing clamp ring,
   driven gear, rotor clamp drum, drive hub, sprung pinion half, spring seat).
 - **Head:** cradle, pitch frame and saddle, bearing cartridge, display rear frame, ear inner mounts, CSI guide.

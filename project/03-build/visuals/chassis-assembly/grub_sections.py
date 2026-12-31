@@ -1,4 +1,4 @@
-"""Cut the left axle through the grub-screw hole, for the page's grub-screw section.
+"""Cut the left axle through the grub-screw hole, for the page's grub-screw and glue sections.
 
 Two cuts of the tessellated CAD in chassis.json:
   side: the vertical plane through the axle (X 0), drawn as x = Y, y = -Z
@@ -17,7 +17,8 @@ import numpy as np
 HOLE_Y = 74.8          # radial M3 in the stub (axle-stack.md)
 EPS = 0.0037           # keeps the cut plane off the 0.01 mm vertex grid
 
-SIDE = {'motor': 0.0, 'carrier': 0.0, 'stub': 0.0, 'bearing': 0.0, 'housing': 0.0, 'cap': 0.6}  # cap halves meet at X 0
+SIDE = {'motor': 0.0, 'carrier': 0.0, 'stub': 0.0, 'bearing': 0.0, 'housing': 0.0, 'cap': 0.6,  # cap halves meet at X 0
+        'rim': 0.0, 'hubcap': 0.0}
 END = ('housing', 'stub')
 
 

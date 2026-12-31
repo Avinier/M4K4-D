@@ -1,4 +1,4 @@
-"""D-107 W47: twelve loose wires and stripped HDMI pairs, no hose.
+"""D-107 W47: seven loose wires (twelve before D-157) and stripped HDMI pairs, no hose.
 
 Nominal neutral route. Dynamic candidates and all clearances are checked by
 check_d107_neck.py; connector dress and cable life require physical acceptance.
@@ -8,12 +8,9 @@ from build123d import Compound, Location
 import d107_umbilical as U
 
 WIRES = [
-    ("+6V3_HEAD_PR",22,.75,"#c93a35"),("+5V_C2",26,.5,"#da8642"),
-    ("+5V_DISPLAY",26,.5,"#d0ba42"),("GND_HEAD",22,.75,"#272b31"),
-    ("GND_C2",26,.5,"#42474a"),("GND_DISPLAY",26,.5,"#63686b"),
-    ("GND_SIG",28,.4,"#777e85"),("C0TX_P",28,.4,"#69a989"),
-    ("C0TX_N",28,.4,"#b8cfbd"),("C2TX_N",28,.4,"#8aacc7"),
-    ("C2TX_P",28,.4,"#4376a4"),("SERVO_DATA",28,.4,"#c59bd7")]
+    ("+6V3_HEAD_PR",22,.75,"#c93a35"),("GND_HEAD",22,.75,"#272b31"),("SERVO_DATA",28,.4,"#c59bd7"),
+    ("+5V_DISPLAY",26,.5,"#d0ba42"),("GND_DISPLAY",26,.5,"#63686b"),
+    ("DISPLAY_A",28,.4,"#4376a4"),("DISPLAY_B",28,.4,"#8aacc7")]   # first three: servo plug; rest: display plug
 
 # The candidate router produces these static roll-frame paths. Exact solids,
 # including the new mounts and adapter, are the acceptance check.
@@ -37,9 +34,8 @@ BODY_FFC_LENGTH=150.       # Arducam B0210-class15-way to22-way camera FPC
 FFC_INSERTION_ALLOWANCE=10.  # two5mm ends, E until received
 FFC_SERVICE_ALLOWANCE=15.
 
-BODY_POWER=[(22.42,-36.,117.5),(26.,-32.,118.),(26.,-27.,118.),(28.,-24.,118.)]
-BODY_SIGNALS=[(-6.,-35.,125.),(-6.,-35.,125.5),(22.,-35.,125.5),
-              (26.,-31.,118.),(26.,-27.,118.),(28.,-24.,118.)]
+BODY_SERVO=[(2.,-37.5,116.6),(6.,-36.5,119.),(20.,-34.5,119.),(26.,-31.,118.5),(26.,-27.,118.),(28.,-24.,118.)]
+BODY_DISPLAY=[(4.,-25.9,116.9),(9.,-27.5,118.5),(20.,-29.5,118.5),(26.,-27.,118.),(28.,-24.,118.)]
 BODY_HDMI=[(53.,5.915,120.),(53.,14.,120.),(42.,14.,118.),(28.,8.,118.),(28.,-16.,118.)]
 
 
@@ -101,6 +97,10 @@ def body_ffc():
         sections.append(Wire.make_polygon([c-a-b,c+a-b,c+a+b,c-a+b],close=True))
     return [Solid.make_loft(sections,ruled=True)]
 
+LEAD_RADIUS={'HEAD_CAMERA_HDMI':1.8,'DISPLAY_POWER':1.,'DISPLAY_DATA':.8}
+
+
+
 def lead_paths():
     doc=json.loads((Path(__file__).parent/'d107-internal-routes.json').read_text())
     paths={}
@@ -114,11 +114,7 @@ def lead_paths():
     # The routed lead used to stop 3.1 mm beyond the modeled plug face.
     # Seat its last segment into the B0091 head HDMI plug envelope.
     paths['HEAD_CAMERA_HDMI']=paths['HEAD_CAMERA_HDMI'][:-2]+[[-67.,29.,75.],[-67.,22.,75.],[-67.,15.5,75.]]
-    paths['PCB12_J1']=[list(U.CLAMP),[-50.4,0.,10.],[-44.5,-6.5,10.],[-44.5,-16.,10.],
-                       [-44.5,-23.,6.5],[-39.,-29.4,11.75]]
-    paths['PCB12_J1'].append([-32.485,-29.4,11.75])
-    paths['PCB12_J2_BRANCH']=[list(U.CLAMP),[U.CLAMP[0],0,9],[-44.5,-6.5,9],[-44.5,-23,6.5],
-                              [-33.6,-29.4,8.],[-33.6,-38.8,8.],[-33.6,-38.8,19.55],[-32.485,-38.8,19.55]]
+    # D-157: no head controller; DISPLAY_DATA is the display's RS-485 pair, to behind its -Y socket strip.
     return paths
 
 def servo_loop(roll,roll_axis):
@@ -146,8 +142,8 @@ def body_wire_paths(origin=None,include_neck=False):
     out=[]
     for i,(name,awg,radius,colour) in enumerate(WIRES):
         a=2*math.pi*i/len(WIRES);dx,dy=2.35*math.cos(a),2.35*math.sin(a)
-        fan=BODY_POWER if i<6 else BODY_SIGNALS
-        port=(22.42,(-33.,-36.,-39.)[i%3],115.85 if i<3 else 118.85) if i<6 else (-6.,-38.125+1.25*(i-6),125.)
+        fan=BODY_SERVO if i<3 else BODY_DISPLAY
+        port=(2.,-40.+2.5*i,116.6) if i<3 else (4.,-29.71+2.54*(i-3),116.9)
         pts=[port,*fan[1:-1]]+[(x+dx,y+dy,z) for x,y,z in path]
         out.append((f"W47_{name}_AWG{awg}",pts,radius,colour))
     cam=BODY_HDMI+body[2:]+neck[1:] if include_neck else BODY_HDMI+body[2:]
@@ -159,7 +155,7 @@ def build_head_harness(entry):
     origin=entry.HEAD_ORIGIN_IN_CHASSIS
     wires=[entry._tag(U.tube([(x-origin[0],y-origin[1],z-origin[2]) for x,y,z in pts],radius),name,colour)
            for name,pts,radius,colour in body_wire_paths(origin,include_neck=True)]
-    leads=[entry._tag(U.tube(p,.8 if name=='PCB12_J2_BRANCH' else (1.8 if name=='HEAD_CAMERA_HDMI' else (1. if name=='DISPLAY_POWER' else 1.5))),
+    leads=[entry._tag(U.tube(p,LEAD_RADIUS.get(name,1.5)),
                       f"W47_LEAD_{name}","#bb925f") for name,p in lead_paths().items()]
     axis=(0.,entry.layout_model.ROLL_AXIS.position.Y,entry.layout_model.ROLL_AXIS.position.Z)
     leads.extend([entry._tag(U.tube(servo_loop(0.,axis),1.5),"W47_THREE_SERVO_WIRES_ROLL_LOOP","#b48d6a"),
@@ -167,6 +163,6 @@ def build_head_harness(entry):
     leads.extend(entry._tag(sh,f'W47_CAMERA_HEAD_STATIC_FFC_{i}','#d6b480') for i,sh in enumerate(head_ffc(),1))
     leads.extend(entry._tag(sh.moved(Location(tuple(-v for v in origin))),f'W47_CAMERA_BODY_STATIC_FFC_{i}','#d6b480') for i,sh in enumerate(body_ffc(),1))
     return Compound(label="Harness",children=[Compound(label="Head wires",children=[
-        Compound(label="W47 twelve loose wires and camera pairs",children=wires),
+        Compound(label="W47 seven loose wires and camera pairs",children=wires),
         Compound(label="W47 head fan-out",children=leads),
         Compound(label="D-131 head servo bus",children=D131.harness(entry))])])

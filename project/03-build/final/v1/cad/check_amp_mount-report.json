@@ -36,8 +36,8 @@
    "check": "clear_M8_MAX98357A_BOARD_UNMEASURED",
    "ok": true,
    "clashes": [],
-   "min_gap": 1.7,
-   "nearest": "C0_LINK_ADAPTER_PCB09_BOARD"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
    "check": "clear_M8_MAX98357A_PARTS_ENVELOPE_UNMEASURED",

@@ -1,5 +1,7 @@
 # Body v1 audio system
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../../04-hand-wired/README.md) for what is built now.
+
 Started 2026-10-03. This file collects the body v1 audio system as one picture. Sections 1–6 cover the **custom PCBs**: what each board does in the audio chain, how the boards connect, and how they will be made. Section 7 covers the parts and the alternatives that were rejected, section 8 covers the speaker, cavity and mic placement with the acoustic open items, and section 9 covers finding the direction of a voice with the mic array. Software and bench results will be added later.
 
 This is a working write-up, **not a fabrication release**. No schematic, layout or Gerber exists yet for any board below.
@@ -68,7 +70,7 @@ All converters run from the one Pi i2s0 clock (48 kHz, BCLK 3.072 MHz), so mic c
 | **W28** speaker | K 50 WP solder tabs → PCB-05 `J5-6` | Soldered at the speaker; GH 2 on PCB-05's +Y edge | 2 × AWG26, twisted | Under 150 mm (EMI limit) |
 | **W12** amp power | PCB-04 `J4-5` → PCB-05 `J5-7` | Micro-Fit 3.0 2×1 right-angle, both ends; `J5-7` on PCB-05's −Y edge | 5 V, GND; 2 × AWG22 | ~120 mm |
 
-Pin order inside each connector is set by the board schematics. **W27** is set by [PCB-06's schematic](../../../04-pcbs/pcb-06-pdm-mic/README.md#schematic): GH pin 1 3V3, 2 CLK, 3 GND, 4 DATA, with GND between the clock and the data line. PCB-05's `J5-2…5` use the same order. The [PCB-05 schematic](../../../04-pcbs/pcb-05-audio-front-end/README.md#schematic) sets the rest: **W26** (`J5-1`, `J9-3` wired 1:1) 1 3V3, 2 LRCLK, 3 GND, 4 BCLK, 5 GND, 6 SDO0, 7 SDI1, 8 SDI0, 9 AMP_SD, 10 spare (5V_SENSE) (reordered at routing, D-067); **W28** (`J5-6`) 1 SPK+, 2 SPK−; **W12** (`J5-7`) 1 +5 V, 2 GND, which PCB-04's `J4-5` must match.
+Pin order inside each connector is set by the board schematics. **W27** is set by [PCB-06's schematic](../../../../../archive/custom-pcbs/04-pcbs/pcb-06-pdm-mic/README.md#schematic): GH pin 1 3V3, 2 CLK, 3 GND, 4 DATA, with GND between the clock and the data line. PCB-05's `J5-2…5` use the same order. The [PCB-05 schematic](../../../../../archive/custom-pcbs/04-pcbs/pcb-05-audio-front-end/README.md#schematic) sets the rest: **W26** (`J5-1`, `J9-3` wired 1:1) 1 3V3, 2 LRCLK, 3 GND, 4 BCLK, 5 GND, 6 SDO0, 7 SDI1, 8 SDI0, 9 AMP_SD, 10 spare (5V_SENSE) (reordered at routing, D-067); **W28** (`J5-6`) 1 SPK+, 2 SPK−; **W12** (`J5-7`) 1 +5 V, 2 GND, which PCB-04's `J4-5` must match.
 
 Crimp tools: GH needs its own tool (terminal `SSHL-002T-P0.2`), and Micro-Fit 3.0 needs another.
 
@@ -132,7 +134,7 @@ All four boards are **one design**. Only the LR strap changes per position.
 | Board | 12 × 14 × 1.0 mm ([D-037](../../../decisions.md#d-037)). The mic and the lead pads sit on the inboard face, so the outer face stays flat on the boss seat and the gasket |
 | Connector | None on the board. A pre-crimped JST GH 4-way AWG28 lead (W27) is soldered to four pads beside the mic: 3V3, GND, CLK, DATA ([D-037](../../../decisions.md#d-037), which dropped the SM04B header: it would hit the frame's upper side rails as the shell is lowered) |
 | Strap | LR to GND (L mics) or VDD (R mics): two 1 kΩ 0402 footprints, and the fab fits one. L and R assembly variants of one board ([D-066](../../../decisions.md#d-066)) |
-| Other parts | Decoupling and a DATA series resistor. The datasheet asks for 1 µF at VDD and recommends 100 nF, and suggests about 100 Ω on DATA. Values are set in the [PCB-06 schematic](../../../04-pcbs/pcb-06-pdm-mic/README.md#inputs) |
+| Other parts | Decoupling and a DATA series resistor. The datasheet asks for 1 µF at VDD and recommends 100 nF, and suggests about 100 Ω on DATA. Values are set in the [PCB-06 schematic](../../../../../archive/custom-pcbs/04-pcbs/pcb-06-pdm-mic/README.md#inputs) |
 | Fixing | Two M2 × 4 thread-forming screws into the shell boss clamp the board on a foam gasket that seals the port ([D-037](../../../decisions.md#d-037)). All four boards are on the one shell print, so the array stays rigid |
 
 **Layout notes (`E`):**
@@ -224,7 +226,7 @@ The whole PCBA order (PCB-05 to PCB-08, fab, setup, shipping, customs) was estim
 4. **Mic to header map:** closed, [D-067](../../../decisions.md#d-067) (§2.3).
 5. **PCB-09 BOM row:** done, CH-084 in the shared rows (D-038).
 6. **Mounting:** closed, [D-067](../../../decisions.md#d-067) for PCB-05 (§2.4); [D-037](../../../decisions.md#d-037) for PCB-06.
-7. **Schematics and layouts:** PCB-05 started 2026-10-27, inputs frozen ([board README](../../../04-pcbs/pcb-05-audio-front-end/README.md)); PCB-06 started 2026-10-26 ([board README](../../../04-pcbs/pcb-06-pdm-mic/README.md)).
+7. **Schematics and layouts:** PCB-05 started 2026-10-27, inputs frozen ([board README](../../../../../archive/custom-pcbs/04-pcbs/pcb-05-audio-front-end/README.md)); PCB-06 started 2026-10-26 ([board README](../../../../../archive/custom-pcbs/04-pcbs/pcb-06-pdm-mic/README.md)).
 8. **Model comment:** done. The comment above `MIC_BOARD_OUTER_Y` in `body_v1_model.py` now describes the D-037 board.
 9. **Mass:** replace the PCB-05 (~6 g) and mic-board (~2 g total) estimates in `BODY_AUDIO` with weighed boards.
 

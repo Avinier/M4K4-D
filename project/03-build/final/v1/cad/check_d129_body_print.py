@@ -6,7 +6,7 @@ Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md;
    hex key (R 1.443 across corners) reaches the (-22, -48) bolt head from above; and the other two
    top-driven J13 bolts still do (check_frame_assembly step 6, all three).
 2. The key slot takes only the cradle corner (a Ø3.5 bore with straight sides out through the channel lip):
-   it stays at least 0.2 mm from the PCB-08 board, and the board's -X edge still meets the end stop over
+   it stays at least 0.2 mm from the neck-shelf card (D-157; was PCB-08), and the card's -X edge still meets the end stop over
    Y -46.25..-43.
 3. Keeper pilot: the Ø1.6 M2 pilot at (6.5, -19) has at least 1.0 mm of wall all round (was 0.2 mm to the
    +Y face); 1.6 mm to the new +Y face.
@@ -55,9 +55,9 @@ def main():
 
     # 2. What the bore took.
     bore = entry.d129_j13_key_bore()
-    old = U.pcb08_cradle()
+    old = U.neck_shelf()
     taken = C.common(bore, old)
-    board = next(lf for lf in leaves if lf.label.endswith("_PCB") and "pcb-08" in lf.label)
+    board = by["D157_NECK_SHELF_PLASTIC_CARD"]
     gap = C.distance(bore, board.solid)
     stop = []
     for yy in np.arange(-46.0, -43.1, 0.5):

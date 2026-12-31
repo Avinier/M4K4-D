@@ -1,4 +1,5 @@
 <title>Chassis Build Phases</title>
+<meta name="claude:search" content="Step-by-step assembly guide for a small wheeled robot chassis, in eight phases, with a turnable 3D view of the CAD, checklists, screws and torques. Two close-ups show the axle in cut-away drawings: fitting the grub screw, and gluing the stub to the motor shaft with Loctite 641 instead. A bench manual with light and dark themes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,6 +201,22 @@ footer p{margin:0 0 6px}
 .gs-body .chk b{color:var(--ok)}
 .gs-body .wrn{font-size:14px;background:var(--warn-soft);border-radius:8px;padding:8px 10px}
 .gs-body .wrn b{color:var(--warn)}
+/* Glue section: same two cuts, plus glue, tape, wheel and the plate's face. */
+:root{--gl-glue:#f0b800;--gl-glue-edge:#8a6400;--gl-tape:#2f7fd1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gl-glue:#ffd02e;--gl-glue-edge:#ffe69a;--gl-tape:#6db1ff}}
+:root[data-theme="dark"]{--gl-glue:#ffd02e;--gl-glue-edge:#ffe69a;--gl-tape:#6db1ff}
+.gl-intro{margin:0 0 14px;max-width:82ch}
+.gl-coat{fill:var(--gl-glue);fill-opacity:.55;stroke:none} .gl-line{fill:none;stroke:var(--gl-glue);stroke-linecap:butt} .gl-line.bad{stroke:var(--warn);stroke-dasharray:.7 .5}
+.gl-tape{fill:none;stroke:var(--gl-tape)}
+.gl-scuff{fill:none;stroke:var(--accent);stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.gl-steel{fill:var(--gv-brg)} .gl-dark{fill:var(--gv-key);stroke:none} .gl-dry{fill:none;stroke:var(--warn);stroke-width:1.6px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.ga text.big{fill:var(--ink)}
+.gl-spin{animation:glspin 1.8s linear infinite} @keyframes glspin{to{transform:rotate(360deg)}}
+.gl-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.gl-bars{display:grid;gap:10px;margin-top:4px}
+.gl-bar{display:grid;gap:4px} .gl-bar div{display:flex;justify-content:space-between;gap:10px;font-size:14px} .gl-bar b{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.gl-bar i{display:block;height:12px;border-radius:3px;background:var(--gl-glue)} .gl-bar.m i{background:var(--steel)}
+@media (prefers-reduced-motion: reduce){.gl-spin{animation:none}}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
 </style>
 
@@ -211,7 +228,7 @@ footer p{margin:0 0 6px}
     <ul class="state" aria-label="Where things stand">
       <li><span class="pill done">Done</span><b>Phases 1 to 6</b><span>Inserts, the frame, both motors aligned, the nose pod and caster, both wheels, body-bolt inserts, IMU pedestal and keel.</span></li>
       <li><span class="pill now">Now</span><b>Phase 7: axles and wheels on</b><span>Stubs drilled and tapped, bearings on. The order changed on 28 Dec: the cap screws go through the cap halves before the stub goes into the housing.</span></li>
-      <li><span class="pill later">Later</span><b>Phase 8: sensors, drivers, battery</b><span>The two driver boards are built in bench Lesson 7, now. The nose has its own guide and can start now. The rest waits for the balance fuse cards and the GH housings.</span></li>
+      <li><span class="pill later">Later</span><b>Phase 8: sensors, drivers, battery</b><span>Driver boards and motion sensor are on. The floor sensor, the nose and the battery each have their own guide. The first drive doesn’t need the battery.</span></li>
     </ul>
   </header>
 
@@ -263,6 +280,40 @@ footer p{margin:0 0 6px}
         <div class="gv-now" id="gNow" aria-hidden="true"></div>
       </div>
       <ol class="gv-steps" id="gSteps"></ol>
+    </div>
+  </section>
+
+  <section class="grub" id="glue" aria-labelledby="glueHead">
+    <div class="section-head"><h2 id="glueHead">Glue instead of the grub screw</h2><p>For when the grub screw won&rsquo;t go in. Left side drawn; the right is the same.</p></div>
+    <p class="gl-intro">Yellow Loctite 641 holds the stub on the motor shaft, with no grub screw at all. It replaces phase 7 steps 3, 6, 7, 10 and 11; the other steps stay the same. Do one wheel completely and test it before you glue the other.</p>
+    <div class="gv">
+      <div class="gv-figs">
+        <div class="gv-views">
+          <figure class="gv-fig gv-side"><figcaption><b>Side cut, through the axle</b><span>motor &larr; &rarr; wheel</span></figcaption><svg id="glSide" viewBox="66 -59.9 38 35.8" role="img" aria-label="Side cut through the axle"></svg></figure>
+          <figure class="gv-fig gv-end"><figcaption><b>End cut</b><span>from the wheel side</span></figcaption><svg id="glEnd" viewBox="-12.5 -60 25 36" role="img" aria-label="End cut across the axle"></svg></figure>
+        </div>
+        <div class="transport">
+          <button class="btn" id="lPrev" type="button" aria-label="Previous glue step">&#8592; Prev</button>
+          <span class="gv-count" id="lCount" aria-live="polite">Step 1</span>
+          <button class="btn primary" id="lNext" type="button" aria-label="Next glue step">Next &#8594;</button>
+          <button class="btn" id="lReplay" type="button">Replay</button>
+        </div>
+        <div class="gv-now" id="lNow" aria-hidden="true"></div>
+        <div class="gl-extra">
+          <div class="kit"><h3>Have these ready</h3><ul>
+            <li>Loctite with <b>641</b> on the label. It&rsquo;s yellow; the purple 222 is too weak here</li>
+            <li>320 sandpaper, alcohol, a clean cloth, toothpicks</li>
+            <li>Thin tape, cut about 3 mm wide</li>
+            <li>The 2 mm key, and a book or two to tilt the robot</li>
+          </ul><p class="small">The glue is drawn thicker than it is. The real gap is 0.025 mm on each side.</p></div>
+          <div class="kit"><h3>Will it hold?</h3><div class="gl-bars">
+            <div class="gl-bar m"><div><span>Motor&rsquo;s hardest push, likely</span><b>0.25&ndash;0.3 N&middot;m</b></div><i style="width:46%"></i></div>
+            <div class="gl-bar"><div><span>641 after 24 hours</span><b>about 0.5 N&middot;m</b></div><i style="width:77%"></i></div>
+            <div class="gl-bar"><div><span>641 after 3 days</span><b>about 0.65 N&middot;m</b></div><i style="width:100%"></i></div>
+          </div><p class="small">Worked out, not measured: the motor from its 3.4 &Omega; and 0.14 A at 6 V (about 0.4 N&middot;m at the very most), the glue from Henkel&rsquo;s curve for aluminium. The hold test in glue step 12 is the real proof.</p></div>
+        </div>
+      </div>
+      <ol class="gv-steps" id="lSteps"></ol>
     </div>
   </section>
 
@@ -373,7 +424,7 @@ const PHASES = [
    'Carriers: seat each carrier’s cheeks on the front and rear rail ends, keys in their pockets. Drive four M3×8 per carrier from inside the motor bay with the L-key, short leg in the screw and long leg up through the bay: 0.3 N·m. If a screw stops hard but the carrier still moves, it is bottoming on plastic pushed into the hole by the insert: use an M3×6 button head there instead (built 21 Dec: the front joints took M3×6). Never heat a screw to force it.',
    'Lay the steel rule across both decks at each side and along the centre. No gap over 0.2 mm.',
    'Fuse shelf: drop its socket over the key on top of the fuse column. Sit your BF-013A holder on it to see whether it fits; the holder the design was drawn for isn’t sold in India.',
-   'Dry-fit the battery hatch (four M3×6 from below, 0.2 N·m) and the regulator plate (two M3×6 at the rear edge, two M3×8 at the front, from above, snug). Then take both off: the pack and the regulators go on them later. These two aren’t animated.'],
+   'Dry-fit the battery hatch (four M3×6 from below, 0.2 N·m) and the regulator plate (two M3×6 at the rear edge, two M3×8 at the front, from above, snug). Then take the hatch off again: the battery’s strap goes through there later. The plate can stay on. These two aren’t animated.'],
   need:['8 × M3×8 button (spare M3×6 button in case one bottoms)','2 mm L-key, torque screwdriver, steel rule','BF-013A fuse holder','For the dry-fits: 6 × M3×6, 2 × M3×8'],
   check:['The keys seat by hand, without force.','Deck gap 0.2 mm or less; no cracks at the rail ends.'],
   warn:['Do the carrier screws now, before the motors: a motor in the bay covers every one of them.'],
@@ -455,19 +506,19 @@ const PHASES = [
   need:['Both stubs with their bearings, both housings, both caps','A hacksaw, 320 sandpaper and a flat tile, two scraps of wood for the vice','8 × M3×16 button (from phase 3)','From the screw order: 2 × M3×3 cup-point grub, 6 × M3×6 button, 2 × M3×10 button','Loctite 222, a paint pen or nail polish','1.5 mm and 2 mm keys, torque screwdriver, the bench supply'],
   check:['Both cap halves sit flat on the housing face, and neither touches the stub when it turns.','The stub turns as freely after the last pass as before it, with no end play you can feel.','The wheel spins with no wobble at the tyre edge (0.3 mm or less).','At 6.0 V with the wheel off the ground, each motor draws 0.19 A or less (0.14 A on its own in Lesson 4, plus 0.05 A allowed).'],
   warn:['The saw line must miss all six holes: through the middle, halfway between the big holes.','Never tighten the housing screws while the motor runs. If the stub gets stiffer after tightening, loosen all four and do steps 12 and 13 again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
-  note:'Why the cap is cut: its 12.4 mm hole can’t get past the stub’s 21 mm flange or the 16 mm bearings, and the bearings are already pressed on. The halves close round the stub in the 4.5 mm gap between the bearings and the flange instead, and the four screws clamp them onto the bearings’ outer rings (decided 27 Dec). The screws go through the halves first because their heads overlap the flange by about 1.3 mm (corrected 28 Dec; each move here is checked against the CAD). The numbers on the 3D labels match these steps; click one to zoom in. The housing is drawn see-through so you can see the stub and the set screw. After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
- {id:'phase-8', status:'later', title:'Then: sensors, drivers and battery', dur:12,
+  note:'Grub screw won’t go in? Use “Glue instead of the grub screw”, further down this page. Why the cap is cut: its 12.4 mm hole can’t get past the stub’s 21 mm flange or the 16 mm bearings, and the bearings are already pressed on. The halves close round the stub in the 4.5 mm gap between the bearings and the flange instead, and the four screws clamp them onto the bearings’ outer rings (decided 27 Dec). The screws go through the halves first because their heads overlap the flange by about 1.3 mm (corrected 28 Dec; each move here is checked against the CAD). The numbers on the 3D labels match these steps; click one to zoom in. The housing is drawn see-through so you can see the stub and the set screw. After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
+ {id:'phase-8', status:'later', title:'Sensors, drivers and battery', dur:12,
   summary:'What finishes the chassis after the mechanics, and what each part waits for.',
   body:[
-   'Driver boards: built in bench Lesson 7 (inputs joined, protection diode and capacitors, leads at robot length, one spin each). Each goes on its two posts with M2.5×6 screws, 0.15 N·m.',
-   'IMU board, in hand: it sits on the pedestal on foam tape, held by the tie. The tie isn’t threaded yet (pedestal screwed on 21 Dec without it): cut its tail at a slant, push it down one end slot, along the 1.3 mm channel under the pedestal and up the other slot, then close it over the board. If it won’t go, loop it round the whole pedestal instead. No bench check: the controller board gets optional pull-up resistor spots, so it works whichever way the IMU board is made.',
+   'Driver boards: done, 23 December. Both sit on their posts with the motor and power wires tied down.',
+   'Motion sensor: done, 23 December. It sits on its mount with five wires, held by a zip tie on the rear deck. Its 4-way plug goes on when the plugs arrive.',
+   'Floor sensor: follow the Floor sensor guide (claude.ai/artifact/QUNVWxKohpDhg2cTwrZVvw). It’s soldered and passed the meter checks. Next: test it in the hand, print the new keel, then put it in from below.',
    'Nose: follow the Nose sensor guide (claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke), 17 steps from the desk test to go, slow, stop. No circuit board any more: the touch chip gets its wires directly. The springs (ordered from MISUMI on 9 Dec) are only needed for the cap, the last part to go on.',
-   'Floor sensor: solder the TCRT5000 to its lead, then into the bezel with two 1.2 mm shims and one M2×10 from below, snug. Waits for that soldering, the GH housings from Mouser and the M2×10 screw (to buy).',
-   'Battery: two cells and the protection board, held down by two hook-and-loop straps through the hatch slots, with foam pads on the tub’s end walls. The straps and the foam sheet are in hand. Waits for the balance fuse cards (PCB order) and a way to join the cells.',
-   'The controller board, power switch and 5 V regulators live in the body. So the first drive runs on a bench tether: the bench supply feeds the drivers and the ESP32 runs on USB.'],
+   'Battery: follow the Battery guide (claude.ai/artifact/S5SxjYwu9TENKFtit7YoHK), 18 steps: check the parts, wire them, first charge, strap it on, first run. Your two cells lie in the holder on the regulator plate, the protection board on its side, a 5 A fuse and a yellow plug behind it. The first drive doesn’t need it. Waits for the holder and the fuses, ordered 30 December.',
+   'The ESP32, power switch and 5 V regulators live in the body. So the first drive runs on a bench tether: the bench supply feeds the drivers and the ESP32 runs on USB.'],
   need:['Soldering kit','Parts as each line says'],
   check:['None of this needs the mechanics in phases 1 to 6 taken apart.'],
-  note:'The parts drawn in blue aren’t fitted yet. The regulators on the tub plate aren’t drawn at all, because the yaw step-up’s mount is still to be designed. The ballast bar isn’t drawn either: it waits until the whole robot is built and tip-tested (decided 25 Nov), and its deck holes stay empty until then.'}
+  note:'The parts drawn in blue belong to this phase; the driver boards and the motion sensor are already on. The regulators on the tub plate aren’t drawn at all, because the yaw step-up’s mount is still to be designed. The ballast bar isn’t drawn either: it waits until the whole robot is built and tip-tested (decided 25 Nov), and its deck holes stay empty until then.'}
 ];
 
 /* --------------------------------------------------------------- page UI */
@@ -612,7 +663,7 @@ $('#dimBox').addEventListener('change', () => { renderLegend(); if (gl) gl.refre
 window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
 document.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) || '';
-  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('#grub'))) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('#grub,#glue'))) return;
   if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
 });
@@ -706,7 +757,7 @@ function initGL(){
   };
   const METAL = new Set(['cap','stub','bearing','motor','shaft']);
   const EDGED = new Set(['front','rear','carrier','housing','podseat','keel','rim','ring','hubcap','tyre','shoe','imuped','fuseshelf','cap','stub','plug','casterbase','casterhousing','motor']);
-  const GHOST = new Set(['strap','foam','driver','scr_driver','imuboard','gp2y','lid','scr_lid','nosecap','spring','magnet','hall','bezel','shim','tcrt','scr_bezel','cell','bms','hatch','scr_hatch','tubplate','scr_tub']);
+  const GHOST = new Set(['strap','holder','hcontact','driver','scr_driver','imuboard','gp2y','lid','scr_lid','nosecap','spring','magnet','hall','bezel','shim','tcrt','scr_bezel','cell','bms','hatch','scr_hatch','tubplate','scr_tub']);
   const MUTED = new T.Color('#8e9499'), SCREW_NOW = new T.Color('#19c37d');
 
   function b64(s, Type){ const bin = atob(s); const u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return new Type(u.buffer); }
@@ -881,7 +932,9 @@ function initGL(){
       else if (['gp2y','lid','scr_lid','spring','magnet','hall'].includes(k)) w = [.30, .44];
       else if (k === 'nosecap') { w = [.30, .44]; from = [15, 0, 0]; }
       else if (['bezel','shim','tcrt','scr_bezel'].includes(k)) { w = [.48, .60]; from = [0, 0, -15]; }
-      else if (['cell','bms','hatch','scr_hatch','strap','foam'].includes(k)) { w = [.64, .78]; from = [0, 0, -30]; }
+      else if (['cell','bms','holder','hcontact'].includes(k)) { w = [.64, .74]; from = [0, 0, 45]; }
+      else if (k === 'strap') { w = [.74, .80]; from = [0, 0, 0]; }
+      else if (k === 'hatch' || k === 'scr_hatch') { w = [.80, .88]; from = [0, 0, -30]; }
       else { w = [.82, .92]; }
       R.vis = t >= w[0] - 0.005; R.off = arrive(t, w[0], w[1], from); return R;
     }
@@ -1133,11 +1186,11 @@ function initGL(){
      ['Hub cap over its two pegs', [0, 101, 50], [25, 20, 30], .85, 16, .89],
      ['Hub-cap screw into the stub centre\nM3×10 button head · 1, 0.2 N·m; hold the tyre', [0, 101, 42], [30, 25, 42], .89, 17, .94],
      ['Spin it: free, no wobble, no rubbing\nthen the right side', [0, 84, 84], [25, 15, 20], .94, 18, 1]],
-    [['Driver boards: soldering lesson first\nM2.5×6 round head · 2 per board, 0.15 N·m', [47, 44, 68], [25, 40, 38], .04, 0, 1],
-     ['IMU board: its ESP32 check first\nfoam tape, held by the tie', [21, 0, 64], [-10, -50, 45], .18, 0, 1],
-     ['Nose sensor: Hall board (PCB) + springs\nlid: M2×8 countersunk · 1', [127, 10, 33], [-3, -40, 57], .30, 0, 1],
-     ['Floor sensor: solder its lead; GH housings\nM2×10 · 1 from below, two 1.2 mm shims', [-54, 0, 12], [-30, 30, -15], .48, 0, 1],
-     ['Battery: fuse cards (PCB) + joining the cells\nhatch: M3×6 · 4 from below, 0.2 N·m\nstraps and foam pads: in hand', [56, -30, 41], [10, -50, -45], .64, 0, 1]]
+    [['Driver boards: done 23 Dec\nM2.5×6 round head · 2 per board, 0.15 N·m', [47, 44, 68], [25, 40, 38], .04, 0, 1],
+     ['Motion sensor: done 23 Dec\nzip tie on the rear deck', [21, 0, 64], [-10, -50, 45], .18, 0, 1],
+     ['Nose: own guide, no circuit board\nlid: M2×8 countersunk · 1', [127, 10, 33], [-3, -40, 57], .30, 0, 1],
+     ['Floor sensor: own guide\nwaits for the new keel', [-54, 0, 12], [-30, 30, -15], .48, 0, 1],
+     ['Battery: own guide\nwaits for the holder and the fuses\nhatch: M3×6 · 4 from below, 0.2 N·m', [75, -10, 81], [10, -45, 40], .64, 0, 1]]
   ];
   // What each label points at: [which parts light up, view direction in CAD axes (null = keep the current one)].
   const K = (...ks) => P => ks.includes(P.k);
@@ -1155,7 +1208,7 @@ function initGL(){
     [[P => P.k === 'ins_m4' && P.cx < 0, UP], [P => P.k === 'ins_m4' && P.cx > 0, UP], [K('imuped', 'scr_imu', 'imutie'), null], [K('scr_keel'), null], [K('shoe', 'scr_shoe'), null]],
     [[KL('scr_set'), null], [KL('cap'), null], [KL('cap'), null], [KL('scr_cap'), null], [KL('cap'), null], [KL('stub', 'bearing', 'cap', 'scr_cap'), null], [KL('stub'), null], [KL('shaft'), null], [KL('housing', 'stub'), null], [KL('scr_cap'), null],
      [KL('scr_set'), null], [KL('scr_set'), null], [KL('stub'), null], [KL('scr_cap'), null], [KL('rim'), null], [KL('scr_wheel'), null], [KL('hubcap'), null], [KL('scr_hubcap'), null], [KL('tyre'), null]],
-    [[K('driver', 'scr_driver'), null], [K('imuboard'), null], [K('hall', 'spring', 'magnet', 'scr_lid'), null], [K('tcrt', 'bezel', 'shim', 'scr_bezel'), null], [K('cell', 'bms', 'scr_hatch', 'strap', 'foam'), null]]
+    [[K('driver', 'scr_driver'), null], [K('imuboard'), null], [K('hall', 'spring', 'magnet', 'scr_lid'), null], [K('tcrt', 'bezel', 'shim', 'scr_bezel'), null], [K('cell', 'bms', 'holder', 'hcontact', 'strap'), null]]
   ];
   const VIEW_NUM = {2: [0.2, 1, 0.9]};   // table row 2 covers both modules' rail ends
   { const f = makeLabel('Front', {dot:'#9aa6b1'}); f.position.copy(C(132, -135, 6)); fixedRoot.add(f); }
@@ -1715,5 +1768,255 @@ function initGL(){
   go(0);
   if (window.ResizeObserver){ let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (!busy) annotate(); }, 60); }).observe(V.side.svg); }
   window.__grub = {go, steps: STEPS.length};
+  window.__cut = {mk, n, clamp, ease, helpers, shaftSide, dShape, reduced};
+})();
+</script>
+<script>
+/* Glue close-up: Loctite 641 in place of the grub screw. Same CAD cuts as the grub section, with the
+   wheel added; the shaft, glue, tape, housing screws and the plate's face are drawn here from their sizes.
+   Side cut: x = Y, y = -Z, tilted about (80, 42) for the glue steps. End cut: x = -X, y = -Z. */
+(() => {
+  const root = document.getElementById('glue');
+  const G = (typeof DATA !== 'undefined' && DATA.grub) || null, K = window.__cut;
+  if (!root) return;
+  if (!G || !K) { root.hidden = true; return; }
+  const {mk, n, clamp, ease, helpers, shaftSide, dShape, reduced} = K;
+  const Z0 = 42, HY = 74.8, PX = 80, RB = 2.025;
+  const S = document.getElementById('glSide'), E = document.getElementById('glEnd');
+  const cad = (view, k, cls, parent) => (G[view][k] || []).forEach(d => mk('path', {d, class: 'gp ' + cls}, parent));
+  const circ = (x, z, r, cls, parent) => mk('circle', {cx: x, cy: -z, r, class: cls}, parent);
+
+  // Side cut
+  const s = {};
+  s.scene = mk('g', {}, S);
+  cad('side', 'motor', 'gp-motor', s.scene); cad('side', 'carrier', 'gp-plate', s.scene);
+  s.move = mk('g', {}, s.scene);
+  s.wheel = mk('g', {}, s.move); cad('side', 'rim', 'gp-plate', s.wheel); cad('side', 'hubcap', 'gp-plate', s.wheel);
+  cad('side', 'stub', 'gp-stub', s.move);
+  s.hole = mk('g', {}, s.move);
+  mk('path', {class: 'gp-hole', d: `M${HY - 1.25} ${-(Z0 + RB) + .035}H${HY + 1.25}V${-(Z0 + 4) - .08}H${HY - 1.25}Z`}, s.hole);
+  s.plug = mk('path', {class: 'gp-stub', d: `M${HY - 1.56} ${-(Z0 + RB)}H${HY + 1.56}V${-(Z0 + 4)}H${HY - 1.56}Z`}, s.move);
+  cad('side', 'bearing', 'gp-brg', s.move);
+  s.hous = mk('g', {}, s.move); cad('side', 'housing', 'gp-housing', s.hous); cad('side', 'cap', 'gp-cap', s.hous);
+  s.tape = mk('path', {class: 'gl-tape', 'stroke-width': .34, d: `M73.15 ${-(Z0 + 4.2)}H76.15M73.15 ${-(Z0 - 4.2)}H76.15`}, s.move);
+  s.bore = mk('path', {class: 'gl-scuff', d: `M73 ${-(Z0 + RB)}H82M73 ${-(Z0 - RB)}H82`}, s.move);
+  mk('path', {class: 'gp gp-shaft', d: shaftSide(0)}, s.scene);
+  s.scuff = mk('path', {class: 'gl-scuff', d: Array.from({length: 8}, (_, i) => `M${73.5 + i * .95} ${-(Z0 - 1.6)}l.7 -2.7`).join('')}, s.scene);
+  s.coat = mk('path', {class: 'gl-coat'}, s.scene);
+  s.line = mk('path', {class: 'gl-line', 'stroke-width': .36}, s.scene);
+  s.dry = mk('path', {class: 'gl-dry', d: `M71.7 ${-(Z0 + 2.7)}H74.9V${-(Z0 - 2.7)}H71.7Z`}, s.scene);
+  s.ann = mk('g', {class: 'ga'}, S);
+
+  // End cut
+  const e = {};
+  e.plate = mk('g', {}, E);
+  circ(0, Z0, 16.5, 'gp gp-plate', e.plate); circ(0, Z0, 6, 'gp gp-hole', e.plate); circ(0, Z0, 3.5, 'gp gp-motor', e.plate);
+  for (const x of [-8.5, 8.5]){
+    circ(x, Z0, 3.25, 'gp gp-hole', e.plate); circ(x, Z0, 2.85, 'gp gl-steel', e.plate);
+    mk('path', {class: 'gl-dark', d: 'M' + [0, 1, 2, 3, 4, 5].map(i => n(x + 1.15 * Math.cos(i * Math.PI / 3)) + ' ' + n(-Z0 + 1.15 * Math.sin(i * Math.PI / 3))).join('L') + 'Z'}, e.plate);
+  }
+  e.hous = mk('g', {}, E); cad('end', 'housing', 'gp-housing', e.hous);
+  for (const x of [-1, 1]) mk('path', {class: 'gp gp-hole', d: `M${7.15 * x} ${-Z0 - 1.32}H${8.5 * x}A1.32 1.32 0 0 ${x > 0 ? 1 : 0} ${8.5 * x} ${-Z0 + 1.32}H${7.15 * x}Z`, style: 'stroke:var(--gv-edge)'}, e.hous);
+  e.scr = mk('g', {}, e.hous);
+  const Q = 8.485, SCR = [[-Q, Q], [Q, -Q], [Q, Q], [-Q, -Q]];   // numbered in diagonal order
+  SCR.forEach(([x, z]) => circ(x, Z0 + z, 1.5, 'gp gl-steel', e.scr));
+  e.move = mk('g', {}, E); cad('end', 'stub', 'gp-stub', e.move);
+  mk('path', {class: 'gp-hole', d: `M-1.25 ${-(Z0 + RB) + .035}H1.25V${-(Z0 + 4) - .08}H-1.25Z`}, e.move);
+  e.tape = circ(0, Z0, 4.2, 'gl-tape', e.move); e.tape.setAttribute('stroke-width', .34);
+  e.bore = circ(0, Z0, RB, 'gl-scuff', e.move);
+  e.shaftG = mk('g', {transform: `translate(0 ${-Z0})`}, E);
+  e.spin = mk('g', {}, e.shaftG);
+  e.turn = mk('g', {}, e.spin);
+  mk('path', {class: 'gp gp-shaft', d: dShape}, e.turn);
+  e.line = mk('path', {class: 'gl-line', 'stroke-width': .42, d: 'M1.36 -1.54A2.05 2.05 0 1 1 -1.36 -1.54'}, e.turn);
+  e.ann = mk('g', {class: 'ga'}, E);
+
+  // off: how far the housing with stub and bearings sits outboard (mm); asm/hs: stub with bearings, housing with cap (side cut);
+  // eStub/eHs/plate/sh: stub, housing, plate face and shaft in the end cut; stub/flat: angles from up; tilt: degrees, wheel end down;
+  // coat: glue; gl: its inner end (Y); tape, scuff, wheel, scr, dry: opacities; bad: the glue has let go.
+  const BASE = {off: 9, asm: 1, hs: 1, eStub: 1, eHs: 1, plate: 0, sh: 1, stub: 0, flat: 0, tilt: 0, coat: 0, gl: 75.6, tape: 1, scuff: 0, wheel: 0, scr: 1, dry: 0, bad: 0, ms: 950};
+  const TILT = 9;
+  const STEPS = [
+    {grp: 'Before any glue', t: 'Check the motor', ref: 'last chance', s: {asm: 0, hs: 0, eStub: 0, eHs: 0, plate: 1, tape: 0, scr: 0, ms: 1900}, from: {flat: -720},
+     d: 'Take out the M2 or grub screw and pull the housing off. Run the motor both ways, check that its speed sensor counts, and check that its two face screws are tight (0.3 N·m).',
+     wrn: 'Once it’s glued, this motor only comes off with strong heat.'},
+    {t: 'Scuff and clean', ref: 'dry', s: {hs: 0, eHs: 0, sh: 0, scr: 0, tape: 0, scuff: 1},
+     d: 'Take the stub out of the housing. Give the shaft’s end a few light turns with 320 sandpaper, then do the inside of the stub with a strip rolled round a toothpick. Keep the dust out of the motor and the bearings. Wipe both with alcohol, let them dry, and don’t touch them again.',
+     why: 'Just take the shine off. Sanding more widens the gap, and this glue needs a thin one.'},
+    {t: 'Tape over the side hole', ref: 'dry', s: {hs: 0, eHs: 0, sh: 0, scr: 0},
+     d: 'Wrap one turn of thin tape round the end of the stub, over the screw hole, and press it flat. Keep the strip about 3 mm wide, so it stays off the bearing.',
+     why: 'The hole is right beside the bearing. The tape stops glue coming out there, and it can stay on.'},
+    {t: 'Back into the housing', ref: 'phase 7: 4–5', s: {sh: 0},
+     d: 'Cap halves and their four screws round the stub, then push the lot into the housing, the same as before.'},
+    {t: 'Slide it on once, dry', ref: 'phase 7: 8–9', s: {off: 0},
+     d: 'No glue yet. Slide it all the way onto the shaft and check that the housing sits flat on the plate. Then take it off again. The flat can face any way: the glue doesn’t use it.',
+     chk: 'It goes on easily and doesn’t rock on the shaft.',
+     wrn: 'If it rocks, the gap is too big for the 641. Use slow Araldite instead.'},
+    {grp: 'Glue it, in one go', t: 'Tilt the robot', ref: 'glue', s: {asm: 0, eStub: 0, eHs: 0, plate: 1, scr: 0, tilt: TILT},
+     d: 'Put a book or two under the other side, so this shaft points slightly down, away from the motor.',
+     why: 'The 641 is runny. Tilted this way, it runs away from the motor.'},
+    {t: 'Coat the shaft', ref: 'glue', s: {asm: 0, eStub: 0, eHs: 0, plate: 1, scr: 0, tilt: TILT, coat: 1, dry: 1},
+     d: 'Half a drop on a toothpick is enough. Spread a thin, wet coat round the outer half of the shaft. Leave the flat dry, so air can get out as the stub goes on. Leave the half nearest the motor dry too.',
+     wrn: 'If the 641 gets into the motor or a bearing, it can lock it solid.'},
+    {t: 'Slide it on, turning', ref: 'phase 7: 8', s: {off: 0, tilt: TILT, coat: 1, gl: 73.3, ms: 1900}, from: {stub: -360},
+     d: 'Slide the stub on and turn it by its flange as it goes, until the housing sits flat on the plate.',
+     why: 'Turning spreads the glue all the way round.'},
+    {t: 'Start the four screws', ref: 'phase 7: 9', s: {off: 0, tilt: TILT, coat: 1, gl: 73.3},
+     d: 'A turn or two each in rotation while you press the housing on, then finger-tight only.'},
+    {t: 'Turn the stub, then tighten', ref: 'phase 7: 12–13', s: {off: 0, tilt: TILT, coat: 1, gl: 73.3, ms: 2200}, from: {stub: -720},
+     d: 'Turn the stub two or three turns by its flange, so the housing settles. Tighten the four screws in diagonal order: snug, turn the stub once more, then 0.4 N·m. Keep the motor off.',
+     chk: 'The stub still turns as freely as before you tightened.',
+     wrn: 'Do this straight away, while the glue is wet. Wipe off any glue you can see: 641 can crack plastic.'},
+    {grp: 'Then', t: 'Leave it for 24 hours', ref: 'wait', s: {off: 0, tilt: TILT, coat: 1, gl: 73.3},
+     d: 'Leave the robot tilted. Don’t turn the stub and don’t run the motor until this time tomorrow.'},
+    {t: 'Wheel on, then the hold test', ref: 'phase 7: 14–17', s: {off: 0, coat: 1, gl: 73.3, wheel: 1},
+     d: 'Fit the wheel and hub cap as in phase 7. Lift the wheels off the ground and set the supply to 6 V with a 2 A limit. Hold this wheel still with your hand and run its motor for one second at most. Do that five times each way, with a few seconds’ rest in between.',
+     chk: 'The motor stalls and nothing turns, every time. The glue has just held the most this motor can do at 6 V.',
+     why: 'Drive gently for the first three days, with no sudden reversals: the glue is still getting stronger. Then glue the other wheel.'},
+    {t: 'If the glue slips', ref: 'if needed', bad: true, s: {off: 0, coat: 1, gl: 73.3, wheel: 1, bad: 1},
+     d: 'The motor turns while you hold the wheel still: the glue has let go. Stop the motor. Nothing falls apart, because the bearings carry the robot and the cap keeps the stub in.',
+     wrn: 'Take the housing off, clean off the old glue, and glue it again with slow Araldite.'}
+  ];
+  const stateOf = i => Object.assign({}, BASE, STEPS[i].s);
+
+  const rot = (x, z, th) => { const a = th * Math.PI / 180, dx = x - PX, dy = Z0 - z; return [PX + dx * Math.cos(a) - dy * Math.sin(a), Z0 - (dx * Math.sin(a) + dy * Math.cos(a))]; };
+  // Arc with an arrowhead round (0, Z0); angles from up, clockwise.
+  const arc = (h, r, a0, a1, cls = '') => {
+    const P = a => [r * Math.sin(a * Math.PI / 180), -Z0 - r * Math.cos(a * Math.PI / 180)];
+    const d = Math.sign(a1 - a0), w = h.fs * .34, back = h.fs * .6 / r * 180 / Math.PI;
+    const p0 = P(a0), p1 = P(a1 - d * back), tip = P(a1), a = (a1 - d * back) * Math.PI / 180;
+    h.R(`<path class="ln ${cls}" d="M${n(p0[0])} ${n(p0[1])}A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${d > 0 ? 1 : 0} ${n(p1[0])} ${n(p1[1])}"/>` +
+      `<path class="dot ${cls}" d="M${n(tip[0])} ${n(tip[1])}L${n(p1[0] + w * Math.sin(a))} ${n(p1[1] - w * Math.cos(a))}L${n(p1[0] - w * Math.sin(a))} ${n(p1[1] + w * Math.cos(a))}Z"/>`);
+  };
+
+  const LM = (h, x1, z1, x2, z2, txt, cls = '') => {
+    const g = h.fs * (.6 * String(txt).split('\n').length + .3) * (z2 > z1 ? -1 : 1);
+    h.L(x1, z1, x2, z2 + g, '', 'middle', cls); h.T(x2, z2, txt, 'middle', cls);
+  };
+  const ANN = {
+    side(h, st, i){
+      const f = st.off, th = st.tilt, p = (x, z) => rot(x, z, th);
+      const T = (x, z, txt, an = 'middle', cls = 'lab') => h.T(...p(x, z), txt, an, cls);
+      const L = (x1, z1, x2, z2, txt, an, cls) => an === 'middle' ? LM(h, ...p(x1, z1), ...p(x2, z2), txt, cls) : h.L(...p(x1, z1), ...p(x2, z2), txt, an, cls);
+      T(69.2, 48.6, 'motor'); T(71.6, 55.6, 'plate');
+      if (st.asm){
+        T(81.5 + f, 48.1, 'bearings'); T(86.4 + f, 41.9, 'stub');
+        if (st.hs) T(80.6 + f, 54.4, 'housing');
+      }
+      if (st.wheel) T(95, 53, 'wheel');
+      if (i === 0){ L(78, 43.5, 81.5, 47.5, 'flat', 'start', 'lab'); T(83, 38.6, 'runs both ways?', 'start', ''); }
+      if (i === 1){ L(77, 40, 79, 34.6, 'scuff the end\nof the shaft', 'middle', ''); L(83, 44, 83, 54.5, 'and inside\nthe stub', 'middle', ''); }
+      if (i === 2) L(83.8, 46.3, 79.2, 53.5, 'tape over\nthe hole', 'middle', '');
+      if (i === 3) T(94, 28.2, 'cap halves and\nscrews first', 'middle', '');
+      if (i === 4){ h.A(...p(96, 30.5), ...p(88, 30.5)); T(92, 28.2, 'dry, no glue', 'middle', ''); }
+      if (i === 5){ h.A(...p(83, 42), ...p(97, 42)); T(90, 45.6, 'slightly down,\naway from the motor', 'middle', ''); }
+      if (i === 6){ L(79.6, 40.4, 84.6, 35.6, 'thin coat of 641', 'start', ''); L(74.9, 39.6, 76.5, 33.2, 'keep dry', 'middle', 'bad'); L(79.4, 43.5, 84.6, 47.4, 'flat stays dry', 'start', ''); }
+      if (i === 7){ h.A(...p(101, 52.5), ...p(94.5, 52.5)); T(97.8, 54.8, 'turn as\nyou slide', 'middle', ''); }
+      if (i === 8) T(97, 53.5, 'finger-tight', 'middle', '');
+      if (i === 9) T(97, 54.2, 'turn, then\ntighten', 'middle', '');
+      if (i === 7 || i === 9 || i === 10) L(79.2, 40, 83.2, 28.6, 'glue all along here', 'start', '');
+      if (i === 10) h.R(`<text class="big" x="95.5" y="-53.6" font-size="${n(h.fs * 2)}" stroke-width="${n(h.fs * .6)}" text-anchor="middle">24 h</text>`);
+      if (i === 11) T(90.3, 29.6, 'hold the\nwheel still', 'middle', '');
+      if (i === 12) L(78, 40.2, 80.2, 28.6, 'glue has\nlet go', 'middle', 'bad');
+    },
+    end(h, st, i){
+      if (st.eHs) h.T(0, 28.6, 'housing', 'middle', 'lab');
+      if (st.plate){ h.T(0, 28.6, 'plate', 'middle', 'lab'); }
+      if (st.eStub && !st.scuff && i !== 11 && i !== 12) h.T(0, 38.95, 'stub', 'middle', 'lab');
+      if (st.sh && i !== 6 && i !== 12 && i !== 11) h.T(0, 41.6, 'shaft', 'middle', 'lab');
+      if (i === 0){ arc(h, 4.7, -60, 60); arc(h, 4.7, 235, 125); LM(h, 8.5, 43, 6, 52.5, 'face screws\ntight?'); }
+      if (i === 1) h.L(1.4, 43.4, 6, 50, 'scuff\ninside', 'start');
+      if (i === 2) h.L(2.9, 45, 6, 50, 'tape', 'start');
+      if (i === 6){ h.L(1.5, 40.6, 5.2, 35.2, '641', 'start'); LM(h, 0, 43.5, 0, 50.5, 'flat dry'); }
+      if (i === 7 || i === 9) arc(h, 5.3, -70, 70);
+      if (i === 8 || i === 9) SCR.forEach(([x, z], j) => h.T(x, Z0 + z, String(j + 1), 'middle', i === 9 ? '' : 'lab'));
+      if (i === 9) h.T(0, 53.6, 'tighten 1–2–3–4', 'middle');
+      if (i === 10) h.T(0, 53.6, 'don’t turn it', 'middle');
+      if (i === 11){ arc(h, 1.25, -110, 110); LM(h, 0.9, 42.9, 4.6, 53.4, 'motor\npushes'); LM(h, 0, 38.9, 0, 32.4, 'stub\nstays still'); }
+      if (i === 12){ arc(h, 1.25, -110, 110, 'bad'); LM(h, 0.9, 42.9, 4.6, 53.4, 'shaft\nspins', 'bad'); LM(h, 0, 38.9, 0, 32.4, 'stub\nstays still'); }
+    }
+  };
+
+  const op = (el, v) => { el.style.opacity = n(clamp(v)); };
+  function frame(st){
+    s.scene.setAttribute('transform', `rotate(${n(st.tilt)} ${PX} ${-Z0})`);
+    s.move.setAttribute('transform', `translate(${n(st.off)} 0)`);
+    const w = Math.abs(((st.stub % 360) + 540) % 360 - 180), ho = clamp(1 - w / 25);
+    op(s.move, st.asm); op(s.hous, st.hs); op(s.wheel, st.wheel); op(s.hole, ho); op(s.plug, 1 - ho);
+    op(s.tape, st.tape); op(s.bore, st.scuff); op(s.scuff, st.scuff); op(s.dry, st.dry);
+    s.coat.setAttribute('d', `M${n(st.gl)} ${-(Z0 + 1.42)}H81V${-(Z0 - 2)}H${n(st.gl)}Z`); op(s.coat, st.coat);
+    s.line.setAttribute('d', `M${n(st.gl)} ${-(Z0 - 2.02)}H81`); op(s.line, st.coat);
+    const bad = st.bad > .5;
+    s.line.classList.toggle('bad', bad); e.line.classList.toggle('bad', bad);
+    op(e.plate, st.plate); op(e.hous, st.eHs); op(e.scr, st.scr); op(e.move, st.eStub); op(e.shaftG, st.sh); op(e.line, st.coat); op(e.tape, st.tape); op(e.bore, st.scuff);
+    e.move.setAttribute('transform', `rotate(${n(st.stub)} 0 ${-Z0})`);
+    e.turn.setAttribute('transform', `rotate(${n(st.flat)})`);
+    e.spin.classList.toggle('gl-spin', bad);
+  }
+
+  let cur = 0, anim = 0, busy = false, shown = stateOf(0);
+  function annotate(){
+    for (const [view, svg, a] of [['side', S, s.ann], ['end', E, e.ann]]){
+      const vb = svg.viewBox.baseVal, w = svg.getBoundingClientRect().width || 400, px = w < 330 ? 11 : 12.5;
+      const h = helpers(view, px * vb.width / w); h.fs = px * vb.width / w;
+      ANN[view](h, stateOf(cur), cur);
+      a.innerHTML = h.out(); a.style.opacity = 1;
+    }
+  }
+  function animate(from, to){
+    cancelAnimationFrame(anim);
+    s.ann.style.opacity = 0; e.ann.style.opacity = 0;
+    if (reduced){ busy = false; shown = to; frame(to); annotate(); return; }
+    busy = true;
+    const t0 = performance.now();
+    const tick = now => {
+      const u = clamp((now - t0) / to.ms), q = ease(u), st = {};
+      for (const k in to) st[k] = from[k] + (to[k] - from[k]) * q;
+      st.bad = u < 1 ? 0 : to.bad;
+      shown = st; frame(st);
+      if (u < 1) anim = requestAnimationFrame(tick); else { busy = false; annotate(); }
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  const list = document.getElementById('lSteps');
+  STEPS.forEach((X, i) => {
+    if (X.grp){ const g = document.createElement('li'); g.className = 'grp'; g.setAttribute('aria-hidden', 'true'); g.textContent = X.grp; list.appendChild(g); }
+    const li = document.createElement('li'); li.className = 'gst' + (X.bad ? ' bad' : '');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gs';
+    for (const [c, txt] of [['gs-n', i + 1], ['gs-t', X.t], ['gs-ref', X.ref]]){ const q = document.createElement('span'); q.className = c; q.textContent = txt; b.appendChild(q); }
+    b.addEventListener('click', () => go(i));
+    const body = document.createElement('div'); body.className = 'gs-body';
+    const p = (cls, txt, lead) => { if (!txt) return; const q = document.createElement('p'); if (cls) q.className = cls; if (lead){ const k = document.createElement('b'); k.textContent = lead + ' '; q.appendChild(k); } q.appendChild(document.createTextNode(txt)); body.appendChild(q); };
+    p('', X.d); p('wrn', X.wrn, X.bad ? 'Next:' : 'Watch out:'); p('chk', X.chk, 'Check:'); p('why', X.why);
+    li.append(b, body); list.appendChild(li); X.body = body;
+  });
+  const items = [...list.querySelectorAll('li.gst')];
+  const count = document.getElementById('lCount'), prev = document.getElementById('lPrev'), next = document.getElementById('lNext');
+  function go(i, replay){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    const from = Object.assign({}, replay && i ? stateOf(i - 1) : replay ? stateOf(0) : shown, {stub: 0, flat: 0}, STEPS[i].from || {});
+    cur = i;
+    items.forEach((li, j) => { li.classList.toggle('on', j === i); li.querySelector('.gs').setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
+    count.textContent = `Step ${i + 1} of ${STEPS.length}`;
+    const now = document.getElementById('lNow'); now.innerHTML = ''; now.className = 'gv-now' + (STEPS[i].bad ? ' bad' : '');
+    const h3 = document.createElement('h3'); h3.textContent = `${i + 1} · ${STEPS[i].t}`; now.append(h3, STEPS[i].body.cloneNode(true));
+    prev.disabled = i === 0; next.disabled = i === STEPS.length - 1;
+    const label = `Glue step ${i + 1}: ${STEPS[i].t}. ${STEPS[i].d}`;
+    S.setAttribute('aria-label', 'Side cut through the axle. ' + label);
+    E.setAttribute('aria-label', 'End cut across the axle. ' + label);
+    animate(from, stateOf(i));
+  }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  document.getElementById('lReplay').addEventListener('click', () => go(cur, true));
+  root.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowRight'){ go(cur + 1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowLeft'){ go(cur - 1); ev.preventDefault(); }
+  });
+  frame(shown);
+  go(0);
+  if (window.ResizeObserver){ let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (!busy) annotate(); }, 60); }).observe(S); }
+  window.__glue = {go, steps: STEPS.length};
 })();
 </script>

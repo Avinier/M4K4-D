@@ -3,12 +3,11 @@ route boxes and lengths, not cable dynamics. Rows:
 
 - shell lift: each W27 hub-end plug can be drawn back along its route (section screen).
 - tray slide (90 mm +X, 2 mm lift, front out): as built it is blocked (C3 headers, M5); in the
-  service state (body off the chassis, C3 carrier out, M4/M5 detached from below) it clears, and
-  it meets only route boxes of leads unplugged first (W10 at the Pi; J6 is pre-mated and travels).
+  service state (body off the chassis, controller board out, M4/M5 detached from below) it clears, and
+  it meets only route boxes of leads unplugged first (W10 at the Pi; the jumper sockets on the Pi's pins).
 - rear-panel withdrawal (40 mm -X): every lead to a panel part reaches its new position
   within CAD length + service allowance, or has a named break.
 - body lift: every chain ending at a body-lift half carries >= 40 mm withdrawal slack.
-- PCB-08 removal: W17 (soldered) reaches the board's withdrawn pad position from J-S18-Y.
 """
 
 import json
@@ -22,14 +21,14 @@ HERE = Path(__file__).resolve().parent
 PLUG_SECTION = (5.6, 8.1)
 TRAY_SWEEP = 90.0
 PANEL_TRAVEL = 40.0
-UNPLUG_BEFORE_TRAY = {"W10", "W24", "W25", "W26", "W41", "W28"}   # Pi USB-C; the four PCB-09 plugs (PCB-09 leaves with the tray); W28 goes with the speaker
-TRAVELS_WITH_TRAY = {"J6 lead"}              # J6 pre-mated; the rear break is opened first
-TRAY_RIDERS = ("COMPUTE_TRAY", "C0_", "PI5_", "PCB09_", "PI_")   # move with the tray (Pi, cooler, PCB-09)
+UNPLUG_BEFORE_TRAY = {"W10", "W25", "W26", "W40 off", "W28"}   # Pi USB-C; the jumper sockets on the Pi's pins; W28 goes with the speaker
+TRAVELS_WITH_TRAY = set()
+TRAY_RIDERS = ("COMPUTE_TRAY", "C0_", "PI5_", "PI_")   # move with the tray (Pi, cooler)
 MODULE_FIXINGS = ("M4_M2X4_BOARD_SCREW", "M5_M2X4_BOARD_SCREW", "M4_M2X6_FF_HEX_STANDOFF",
                   "M5_M2X6_FF_HEX_STANDOFF", "M4_M2X5_TRAY_SCREW", "M5_M2X5_TRAY_SCREW")   # removed from below
-LIFTS_ASIDE = ("J_S18_Y_MICROFIT3_1X2_BODY_HALF", "J_S18_H_MICROFIT3_1X2_BODY_HALF")   # body halves hang on their leads
+LIFTS_ASIDE = ("J_S18_Y_XH_3WAY_BODY_HALF", "J_S18_H_XH_3WAY_BODY_HALF")   # body halves hang on their leads
 PANEL_PARTS = {"XT30": "W04", "MUSHROOM": "W40 switch"}
-PANEL_BREAKS = {"W40 switch": "2-way header at the button buffer (unplug before withdrawing the panel)"}
+PANEL_BREAKS = {}   # W40 has a 50 mm loop; undo the button's two terminal screws once the panel is out
 
 
 def main():
@@ -53,16 +52,16 @@ def main():
         r.check(f"shell lift: {chain} plug draws back along its route", not tight, constrictions=tight,
                 note="OPEN if failing: resolve in the D-037 shell mock-up (smaller plug, reroute, or wider gap)")
     # tray slide (rewritten 2026-11-17). M4/M5 hang 5 mm under the tray on F-F standoffs and the
-    # tray's -Y edge passes the C3 J10 headers, so the old row (tray and Pi boxes vs route boxes only)
+    # tray's -Y edge passed the old controller board's headers, so the old row (tray and Pi boxes vs route boxes only)
     # could not see the real blockers. Rows: (a) as built, the first part contact of the tray-riding
     # parts (records why the service state below is needed); (b) the M2x4 board screws are reachable
-    # from below with the body lifted off the chassis; (c) in the service state (C3 carrier out, tray
+    # from below with the body lifted off the chassis; (c) in the service state (controller board out, tray
     # M3 screws out, M4/M5 board screws and standoffs out, modules left hanging on their leads) the
     # tray and every non-vendor rider sweep 90 mm (+2 mm lift) clear of fixed parts; (d) the route
     # boxes the sweep meets belong only to leads unplugged first or travelling with the tray.
     parts = [lf for lf in leaves if C.is_part(lf.path)]
     removed_first = ("BODY_SHELL", "FRONT_SERVICE_PANEL", "REAR_SERVICE_PANEL", "SPEAKER", "M9_", "M8_",
-                     "C3_", "TRAY_M3X8_SCREW_")
+                     "C3_", "D157_", "TRAY_M3X8_SCREW_")
     riders = [lf for lf in parts if lf.label.startswith(TRAY_RIDERS) and not lf.vendor
               and "MATED_PLUG" not in lf.label]   # W24/W25/W26/W41 plugs are pulled first
     module_fixings = [lf for lf in parts if lf.label.startswith(MODULE_FIXINGS)]
@@ -79,7 +78,7 @@ def main():
 
     as_built = first_contact([*riders, *module_fixings], [lf for lf in parts if lf not in riders and lf not in module_fixings])
     r.check("tray slide as built is blocked (why the service state is needed)", as_built is not None, first_contact=as_built,
-            note="C3 J10 headers meet the tray edge; M5 and its standoffs meet the frame near 57 mm")
+            note="the controller and its plugs meet the tray edge; M5 and its standoffs meet the frame near 57 mm")
     reach = []
     for lf in parts:
         if lf.label.startswith(("M4_M2X4_BOARD_SCREW", "M5_M2X4_BOARD_SCREW")):
@@ -94,7 +93,7 @@ def main():
             screws=reach, tool="3 mm driver, 40 mm straight", lifts_aside=list(LIFTS_ASIDE))
     service = first_contact(riders, fixed)
     r.check("tray slide in the service state clears every fixed part", service is None, first_contact=service,
-            riders=len(riders), state="C3 carrier out; tray M3x8 out; M4/M5 M2x4 and standoffs out, modules on their leads",
+            riders=len(riders), state="controller board out; tray M3x8 out; M4/M5 M2x4 and standoffs out, modules on their leads",
             note="vendor Pi/cooler are checked by 02-body check_compute_mount.py (D-042 insertion sweep); not swept here")
     met = set()
     for label in ("COMPUTE_TRAY", "C0_RASPBERRY_PI5_EXACT_STEP"):
@@ -121,15 +120,6 @@ def main():
         n = sum(1 for e in (a, z) if e and e.endswith("_BODY"))
         if n:
             r.check(f"body lift slack: {chain}", lengths[chain]["slack_mm"] >= 40.0 * n, slack_mm=lengths[chain]["slack_mm"])
-    # PCB-08 removal: tilt front 15 deg, +Y 6, -X 60 (check_d107_body); pad moves about that much
-    pad = ends["PCB08_J6_PADS"]["mouth"]
-    out = (pad[0] - 60.0, pad[1] + 6.0, pad[2] + 34.0 * math.sin(math.radians(15)))
-    js = ends["J_S18_Y_BODY"]["mouth"]
-    need = math.dist(out, js) * 1.3   # 30 % for the riser path vs the straight line (E)
-    have = lengths["W17"]["cad_mm"] + lengths["W17"]["slack_mm"]
-    r.check("PCB-08 removal: W17 follows the board", have >= need, pad_out=[round(v, 1) for v in out],
-            need_mm_E=round(need, 1), cad_plus_service_mm=round(have, 1),
-            note="J-S18-Y unplugged on the deck, riser ties released first")
     r.finish()
 
 

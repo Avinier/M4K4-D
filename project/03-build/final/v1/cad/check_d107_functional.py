@@ -11,7 +11,7 @@ from OCP.GProp import GProp_GProps
 import module_checks as C
 import d107_umbilical as U
 import head_harness as H
-import pcb_integration as P
+import d157_no_custom_boards as D157
 
 MATERIAL_CREDIT_MPA=20.  # E, must be demonstrated by the selected PETG/process
 DESIGN_FACTOR=2.
@@ -28,7 +28,7 @@ def section(shape):
 
 def main():
     e=C.load_entry();r=C.Report('check_d107_functional')
-    pc=U.pcb08_cradle();bc=U.body_clamp()
+    pc=U.neck_shelf();bc=U.body_clamp()
     raw=e._body.body_primary_frame()
     base=next(C.place(sh,l) for p,sh,l in C._leaves(raw) if p[-1]=='BODY_FRAME_MAIN_PRINT')
     joint=pc & base & U.block(28.8,38.4,-47,-29,134,135)
@@ -71,12 +71,11 @@ def main():
     r.check('board_edge_stop_bearing_screen',max(bearing,stop_bend)<=ALLOWABLE_MPA,
             stop_thickness_mm=3.85,engaged_length_mm=4.2,bearing_MPa=bearing,bending_MPa=stop_bend,
             note='does not qualify connector solder joints or FR4; support the housing during first mating and proof the complete cradle')
-    loc=P.placements(8,e._body,e.HEAD_ORIGIN_IN_CHASSIS)[0][1]
-    core=next(s for s in P.installed_board(8,'MAIN',loc).children if s.label.endswith('_PCB'))
-    retainer=pc+U.pcb08_keeper();travel={}
+    core=D157.blk(*D157.SHELF_CARD)   # D-157: the plastic card in the old board slot
+    retainer=pc+U.neck_keeper();travel={}
     for name,v in [('X+', (1,0,0)),('X-',(-1,0,0)),('Y+',(0,1,0)),('Y-',(0,-1,0)),('Z+',(0,0,1)),('Z-',(0,0,-1))]:
         travel[name]=C.common(core.moved(Location(v)),retainer)
-    r.check('pcb08_rigid_capture_in_six_directions',C.common(core,retainer)<1e-4 and all(v>.1 for v in travel.values()),
+    r.check('neck_shelf_card_captured_in_six_directions',C.common(core,retainer)<1e-4 and all(v>.1 for v in travel.values()),
             translated_1mm_obstruction_mm3=travel,note='keeper fitted; service path deliberately releases the keeper first; not a pull-out strength test')
     for name,points,stock in [('HEAD_15WAY',H.HEAD_FFC_POINTS,H.HEAD_FFC_LENGTH),('PI_22_TO_15',H.BODY_FFC_POINTS,H.BODY_FFC_LENGTH)]:
         points=np.asarray(points);route=float(np.linalg.norm(np.diff(points,axis=0),axis=1).sum());straight=float(np.linalg.norm(points[-1]-points[0]))

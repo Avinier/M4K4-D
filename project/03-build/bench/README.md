@@ -1,5 +1,7 @@
 # Bench: one part at a time
 
+> **Since 2026-12-31 there are no custom circuit boards ([D-157](../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../04-hand-wired/README.md) for what is built now.
+
 Unit tests for single parts on the bench, run as lessons with the builder before any integration test (N1–N12, Feetech B1–B6). They are not prototype runs: none of these results scores a gate, so they carry no run ID (`01-system/run-record-convention.md`). Readings are logged here; facts the design needs go to the BOM row, the decision and the owning plan.
 
 Tools in this folder:

@@ -1,7 +1,7 @@
 """D-131 servo-bus hub: SCS-Y4 board in a pocket on the pitch-frame saddle floor.
 
 Builds the head parts (catalog off) with the droid edits that matter inside the
-head (DROID_REMOVES, the D-107 skin/collar/camera/clamp/PCB-12/fan-out leads and
+head (DROID_REMOVES, the D-107 skin/collar/camera/clamp/fan-out leads and
 camera ribbon, the D-120 roll output), adds the D-131 pocket, board, tape, plugs,
 leads, coils and splice from d131_servo_bus_hub, then checks:
 
@@ -77,7 +77,6 @@ def main():
     entry = C.load_entry()
     import layout_model as m
     import head_harness as H
-    import pcb_integration as P
     import d120_roll_horn_hub as D120
     parts = m.build_parts(catalog=False)
     C.log("head parts built")
@@ -91,15 +90,10 @@ def main():
     for n in ("C2_removable_open_rear_tray", "C2_tray_M2_-39", "C2_tray_M2_-19", "C2_ESP32_S3_Zero_23_5x18_footprint"):
         physical.pop(n, None)
     extra = {}
-    loc = P.placements(12, entry._body, (0, 0, 0))[0][1]
-    for name, sh in P.raw_parts(12):
-        extra["PCB12_" + name] = P.placed_copy(sh, loc)
     for n, sh in U.camera_parts(U.HEAD_BOARD).items():
         extra["B0091_" + n] = sh
     extra["B0091_RETAINING_TIE"] = U.camera_tie(U.HEAD_BOARD, True)
     extra.update(CLAMP_JAW=U.clamp_bar(), CLAMP_COLLAR=U.collar())
-    for n, sh in U.pcb12_plugs().items():
-        extra["GHR_" + n] = sh
     inv = Location(tuple(-v for v in entry.HEAD_ORIGIN_IN_CHASSIS))
     for _, sh in D120.inserts(entry):
         extra[sh.label] = sh.moved(inv)
@@ -188,7 +182,7 @@ def main():
     r.check("pitch_sweep_vs_yaw_frame", not yhits, poses=len(pitches), nearest=yw, under_min=yhits[:12])
 
     # Rolling fan-out leads (R) and the roll-crossing loop (moves with both frames).
-    rleads = {n: (np.asarray(p, float), .8 if n == "PCB12_J2_BRANCH" else (1.8 if n == "HEAD_CAMERA_HDMI" else (1. if n == "DISPLAY_POWER" else 1.5)))
+    rleads = {n: (np.asarray(p, float), H.LEAD_RADIUS.get(n, 1.5))
               for n, p in H.lead_paths().items()}
     lw = (99., None, None)
     for roll in rolls:

@@ -88,7 +88,7 @@ for the paint to hold; test the paint on a spare print first. Do not paint the w
 | **J10A** | Shoe tongue in the keel groove, stopped by the groove end, held by a screw across the tongue | 1 × M2 × 6 thread-forming (CH-070): clearance in the keel, thread in the shoe | +Y side, then the shoe slides out forward | [J10A](../../../03-build/01-chassis/v1/joint-register.md#j10a--wear-shoe-to-keel) |
 | **J10B** | Guard lips, part of the bezel, 3 mm below the optical face at any shim count | As J09B | As J09B | [J10B](../../../03-build/01-chassis/v1/joint-register.md#j10b--tcrt-guards-to-keel) |
 
-The rear module also carries the J10-10 tie lug (X −51 to −48, Y −33 to −27) on the
+The rear module also carries the floor-sensor wires' tie lug (X −51 to −48, Y −33 to −27) on the
 crossmember's rear face: one zip tie (CH-072) holds the TCRT lead at the foot of its riser.
 
 ## 3. Hardware going into the keel prints
@@ -183,7 +183,7 @@ flat plate; torque driver to 0.3 N·m; cutters and a replacement 2.5 mm zip tie 
    then put **two 1.2 mm shims** above the bezel. Lift this stack onto the recessed flat,
    locating pin in its hole. Drive CH-069 from below, snug. Face Z 10, guard lips Z 7.
 6. Route the cable with its 30 mm slack loop, restrain it at the crossmember lug with CH-072,
-   and connect J10-10 at PCB-10. Check no load reaches the sensor's soldered legs.
+   and connect the 3-way FLOOR plug. Check no load reaches the sensor's soldered legs.
 
 ### Service, body fitted
 
@@ -191,7 +191,7 @@ flat plate; torque driver to 0.3 N·m; cutters and a replacement 2.5 mm zip tie 
 |---|---|---|
 | Wear shoe | CH-070 out from +Y; slide shoe forward 15 mm out of the groove | PH0 shaft path checked with wheels on; retained screw is a planted blocker |
 | Bezel/shims | CH-069 out; lower bezel and shims 30 mm | PH0 from below; keel remains fitted |
-| TCRT | Bezel/shims off; rear service panel off; unplug J10-10 and cut the crossmember tie; release slack and draw sensor/lead down through the pocket | Lead is continuous to PCB-10; do not pull against the tie or plug. Bezel is a planted blocker |
+| TCRT | Bezel/shims off; rear service panel off; open the FLOOR plug and cut the crossmember tie; release slack and draw sensor/lead down through the pocket | The wires are continuous to the plug; do not pull against the tie or plug. Bezel is a planted blocker |
 | Keel | TCRT and lead out first; four M3 × 30 out; keel and shoe down 40 mm through the shell slot | 2.5 mm key from below with shoe/bezel fitted; screw retained is a planted blocker |
 
 **Shim limits.** Optical height is `12.4 − 1.2 × count` mm. Counts 0/1/2 give 12.4/11.2/10 mm.

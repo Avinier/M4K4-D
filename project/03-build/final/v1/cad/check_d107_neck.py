@@ -106,8 +106,7 @@ def main():
                'B0091_RETAINING_TIE':U.camera_tie(U.HEAD_BOARD,True),
                'CLAMP_BAR':U.clamp_bar(),'COLLAR':U.collar(),
                **{f'CLAMP_SCREW_{i}':s for i,s in enumerate(U.clamp_screws())},
-               **{f'CLAMP_INSERT_{i}':s for i,s in enumerate(U.clamp_inserts())},
-               **{f'GHR_{n}':s for n,s in U.pcb12_plugs().items()}}
+               **{f'CLAMP_INSERT_{i}':s for i,s in enumerate(U.clamp_inserts())}}
     closest=(999.,None,None);hits=[]
     for row in data['routes']:
         q,r=row['pitch'],row['roll']
@@ -129,12 +128,7 @@ def main():
     report.check('clamp_grip_and_tool_access',grip_min>=0 and not tool_hits,
                  hard_jaw_min_mm=grip_min,tool_diameter_mm=2.6,tool_reach_mm=15,clashes=tool_hits,
                  note='soft silicone pads grip a bundle repacked/taped to6.8 +/-0.05mm; actual grip requires physical acceptance; remove front jaw along +X')
-    # Actual PCB-12 parts replace its proxy before internal wire checks.
-    import pcb_integration as P
-    physical.pop('C2_ESP32_S3_Zero_23_5x18_footprint',None)
-    pools['R'].pop('C2_ESP32_S3_Zero_23_5x18_footprint',None)
-    loc=P.placements(12,entry._body,(0,0,0))[0][1]
-    for name,sh in P.raw_parts(12):pools['R']['PCB12_'+name]=P.placed_copy(sh,loc)
+    # D-157: no head controller (its placeholder is in DROID_REMOVES).
     # Internal fan-outs: static in R, the servo lead in P, and a fixed
     # 30 mm loose loop between the two frames. Mating contact at the servo
     # port is excluded only over the last 3 mm of that lead.
@@ -143,19 +137,17 @@ def main():
     pools['R']['B0091_RETAINING_TIE']=U.camera_tie(U.HEAD_BOARD,True)
     pools['R']['CLAMP_JAW']=U.clamp_bar()
     pools['R']['CLAMP_COLLAR']=U.collar()
-    for n,sh in U.pcb12_plugs().items():pools['R']['GHR_'+n]=sh
     paths=H.lead_paths()
     static=[]
     for name,points in paths.items():
-        radius=.8 if name=='PCB12_J2_BRANCH' else (1.8 if name=='HEAD_CAMERA_HDMI' else (1. if name=='DISPLAY_POWER' else 1.5))
+        radius=H.LEAD_RADIUS.get(name,1.5)
         near=(999.,None,None)
         for row in data['routes']:
             q,roll=row['pitch'],row['roll']
             world=head.to_world(points,'R',0,q,roll)
             for f,pool in pools.items():
                 local=head.to_frame(world,f,0,q,roll)
-                own={'PCB12_J1':'GHR_J1','PCB12_J2_BRANCH':'GHR_J2',
-                     'HEAD_CAMERA_HDMI':'B0091_HDMI_MATED_PLUG_E'}.get(name)
+                own={'HEAD_CAMERA_HDMI':'B0091_HDMI_MATED_PLUG_E','DISPLAY_DATA':'display_module_1to1_envelope'}.get(name)
                 gap,other=nearby_distance(local,{n:s for n,s in pool.items() if n!=own},radius)
                 if f=='R' and own and name!='HEAD_CAMERA_HDMI':
                     # Exclude only the final 2.5 mm seated in its own connector.

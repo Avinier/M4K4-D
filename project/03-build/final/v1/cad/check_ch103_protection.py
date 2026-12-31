@@ -1,4 +1,6 @@
-"""CH-103 pack-carried fuse-card fit and removal screen (millimetres).
+"""RETIRED by D-156 (2026-12-31): the parts it measures left the droid; it fails on purpose. Kept as the record.
+
+CH-103 pack-carried fuse-card fit and removal screen (millimetres).
 
 Cards drawn for an assumed 4.0 mm BMS (2026-12-02): 0.2 mm to the pocket floor, 1.0 mm roof.
 """

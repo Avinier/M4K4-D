@@ -76,15 +76,15 @@
    "note": "does not qualify connector solder joints or FR4; support the housing during first mating and proof the complete cradle"
   },
   {
-   "check": "pcb08_rigid_capture_in_six_directions",
+   "check": "neck_shelf_card_captured_in_six_directions",
    "ok": true,
    "translated_1mm_obstruction_mm3": {
-    "X+": 3.9015,
-    "X-": 3.9015,
-    "Y+": 9.5243,
-    "Y-": 30.294,
-    "Z+": 6.2063,
-    "Z-": 111.7015
+    "X+": 2.73,
+    "X-": 2.73,
+    "Y+": 5.8125,
+    "Y-": 21.6,
+    "Z+": 4.097,
+    "Z-": 108.015
    },
    "note": "keeper fitted; service path deliberately releases the keeper first; not a pull-out strength test"
   },

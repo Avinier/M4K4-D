@@ -3,7 +3,7 @@
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 3 min.
 Measures:
 1. every harness reserve on the chassis (the D-106 routes and the older motor-pigtail, GP2Y-lead,
-   balance-lead and charge-splice reserves) clear of every part, and the D-106 routes outside every
+   charge-splice reserves; the balance lead went with D-156) clear of every part, and the D-106 routes outside every
    non-harness reserve or keep-out (speaker cavity, plug corridors, PCB plug layers);
 2. each route chain continuous (consecutive boxes touch or overlap);
 3. room for the leads at both ends of every body-lift plug: 8 mm (XT30U, D-144) or 6 mm (Micro-Fit 3.0)
@@ -16,9 +16,9 @@ import module_checks as C
 
 OWN_GROUP = "D-106 chassis harness routes"
 OLDER = ("MOTOR_L_PIGTAIL_RESERVE", "MOTOR_R_PIGTAIL_RESERVE", "GP2Y_J10_8_SOLDERED_LEAD_RESERVE",
-         "M12_BALANCE_", "CHARGE_SPLICE_AND_LEADS_RESERVE")
+         "CHARGE_SPLICE_AND_LEADS_RESERVE")
 HARNESS_LIKE = ("HARNESS", "PIGTAIL", "BALANCE", "LEAD_RESERVE", "CHARGE_SPLICE")
-EXIT = {"XT30U": 8.0, "MICROFIT3": 6.0}   # D-144: XT30U keeps the AWG16 8 mm
+EXIT = {"XT30U": 8.0, "XH_3WAY": 6.0}   # D-144: XT30U keeps the AWG16 8 mm
 
 
 def _touch(a, b, tol=0.01):
@@ -38,9 +38,6 @@ def main():
         hits = C.clashes(lf.shape, leaves, min_vol=1e-3)
         if lf.label.startswith("CHARGE_SPLICE"):          # the reserve wraps its own splice
             hits = [h for h in hits if not h[0].startswith("CHARGE_SPLICE")]
-        if lf.label == "M12_BALANCE_PACK_LEAD_RESERVE_1":
-            # The protected pack lead terminates on this card; overlap is intentional.
-            hits = [h for h in hits if not h[0].startswith("M12_CH103_")]
         r.check(f"clear_{lf.label}", not hits, clashes=hits)
     for lf in mine:
         rsv = [h for h in C.clashes(lf.shape, leaves, parts_only=False, min_vol=1e-3)
@@ -53,8 +50,8 @@ def main():
     for name, chain in entry.D106_CHAINS.items():
         gaps = [f"{a}->{b}" for a, b in zip(chain, chain[1:]) if not _touch(box[a], box[b])]
         r.check(f"chain_{name}", not gaps, breaks=gaps)
-    r.check("chain_W34_bore", _touch(box["NOSE_J10_8_TUNNEL"], box["NOSE_J10_8_BORE"])
-            and _touch(box["NOSE_J10_8_BORE"], box["NOSE_J10_8_RISER"]))
+    r.check("chain_W34_bore", _touch(box["NOSE_TUNNEL"], box["NOSE_BORE"])
+            and _touch(box["NOSE_BORE"], box["NOSE_RISER"]))
 
     # 3. Lead exits at the body-lift plugs.
     for name, fam, (x0, x1, y0, y1, z0, z1) in entry.BODYLIFT["plugs"]:

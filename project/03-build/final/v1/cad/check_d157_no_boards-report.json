@@ -1,0 +1,276 @@
+{
+ "script": "check_d157_no_boards",
+ "passed": 31,
+ "total": 31,
+ "rows": [
+  {
+   "check": "ALL no custom board, header or plug left in the droid",
+   "ok": true,
+   "left": []
+  },
+  {
+   "check": "PCB-10 dot board, ESP32 and parts clear of everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "PCB-10 dot board sits on the printed uprights under their hooks",
+   "ok": true,
+   "gap_to_uprights": [
+    0.0,
+    0.0
+   ],
+   "hook_slot_mm": 1.7,
+   "board_mm": 1.6,
+   "note": "uprights as printed 2026-12-14: no reprint, no screws"
+  },
+  {
+   "check": "PCB-10 ESP32's two rows land on the dot board's holes",
+   "ok": true,
+   "worst_offset_mm": 0.0,
+   "free_rows_below": 7,
+   "note": "E: 5 x 7 cm board, 26 x 18 holes on 2.54, bottom row snapped off"
+  },
+  {
+   "check": "PCB-10 board clears the right driver's terminal when the body goes on",
+   "ok": true,
+   "board_bottom_z": 78.91,
+   "terminal_top_z": 76.1,
+   "whole_5x7_board_bottom_z": 75.5
+  },
+  {
+   "check": "PCB-10 controller comes down with the body past every chassis part",
+   "ok": true,
+   "first_hit": null
+  },
+  {
+   "check": "PCB-10 board slides up 2 mm under the hooks",
+   "ok": true,
+   "first_hit": null
+  },
+  {
+   "check": "PCB-10 pin tails stay in the uprights' reliefs",
+   "ok": true,
+   "nearest_mm": 1.12
+  },
+  {
+   "check": "PCB-10 five signal plugs clear of everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "PCB-10 five signal plugs all have different sizes",
+   "ok": true,
+   "ways": {
+    "MOTORS": 8,
+    "SPEED": 6,
+    "MOTION": 4,
+    "FLOOR": 3,
+    "NOSE": 5
+   },
+   "wires": 26
+  },
+  {
+   "check": "PCB-10 plug MOTORS pin order fills its ways",
+   "ok": true,
+   "order": [
+    "IN1 left",
+    "IN2 left",
+    "IN1 right",
+    "IN2 right",
+    "SLP",
+    "FLT",
+    "GND",
+    "GND"
+   ]
+  },
+  {
+   "check": "PCB-10 plug SPEED pin order fills its ways",
+   "ok": true,
+   "order": [
+    "3V3",
+    "GND",
+    "A left",
+    "B left",
+    "A right",
+    "B right"
+   ]
+  },
+  {
+   "check": "PCB-10 plug MOTION pin order fills its ways",
+   "ok": true,
+   "order": [
+    "3V3",
+    "GND",
+    "SCL",
+    "SDA"
+   ]
+  },
+  {
+   "check": "PCB-10 plug FLOOR pin order fills its ways",
+   "ok": true,
+   "order": [
+    "LED",
+    "GND",
+    "sensor"
+   ]
+  },
+  {
+   "check": "PCB-10 plug NOSE pin order fills its ways",
+   "ok": true,
+   "order": [
+    "5V",
+    "GND",
+    "distance",
+    "3V3",
+    "touch"
+   ]
+  },
+  {
+   "check": "PCB-10 every ESP32 pin used once and usable",
+   "ok": true,
+   "used": 22,
+   "usable": 25,
+   "spare": [
+    38,
+    47,
+    48
+   ]
+  },
+  {
+   "check": "PCB-09 jumper sockets clear of everything but the Pi's own pins",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "PCB-09 sockets clear the cooler's real faces",
+   "ok": true
+  },
+  {
+   "check": "PCB-09 the Pi is held by its own four screws again",
+   "ok": true
+  },
+  {
+   "check": "PCB-09 no wire on a 5 V pin",
+   "ok": true,
+   "pins": [
+    7,
+    9,
+    12,
+    14,
+    15,
+    16,
+    17,
+    29,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40
+   ],
+   "blocked": [
+    2,
+    4
+   ]
+  },
+  {
+   "check": "PCB-08 shelf card, plugs and splices clear of everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "PCB-08 card slides into the printed slot",
+   "ok": true,
+   "card_mm": [
+    33.6,
+    24.5,
+    1.5
+   ],
+   "slot_mm": 1.8,
+   "note": "two bank-card thicknesses, 2 x 0.76 mm"
+  },
+  {
+   "check": "PCB-08 both neck plugs pass the 18 mm bore, and differ",
+   "ok": true,
+   "diagonals_mm": [
+    11.4909,
+    13.8235
+   ],
+   "bore_mm": 18.0
+  },
+  {
+   "check": "PCB-08 seven neck wires, down from twelve",
+   "ok": true,
+   "wires": [
+    "+6V3_HEAD_PR",
+    "GND_HEAD",
+    "SERVO_DATA",
+    "+5V_DISPLAY",
+    "GND_DISPLAY",
+    "DISPLAY_A",
+    "DISPLAY_B"
+   ]
+  },
+  {
+   "check": "PCB-15 bare chip and its glue clear of everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "PCB-15 chip face where the board held it",
+   "ok": true,
+   "chip_face_x": 128.0,
+   "pod_face_x": 128.5,
+   "gap_to_magnet_at_3mm_press": 0.5
+  },
+  {
+   "check": "E battery and distance signals stay under 3.3 V",
+   "ok": true,
+   "battery_v": 2.1,
+   "battery_wire_max_ma": 0.28,
+   "distance_v": 2.0667
+  },
+  {
+   "check": "E floor sensor light straight from a pin",
+   "ok": true,
+   "ma": 19.0,
+   "pin_rating_ma": 40
+  },
+  {
+   "check": "E servo line with a 1 k pull-up rises inside half a bit at 1 Mbps",
+   "ok": true,
+   "rise_us": {
+    "150 pF": 0.1397,
+    "220 pF": 0.2049
+   },
+   "half_bit_us": 0.5,
+   "servo_sinks_ma": 3.3,
+   "low_seen_by_esp32_v": "0.44 normal, 0.68 with everything stalled",
+   "limit_v": 0.825,
+   "note": "E: 1 m of line and 3 servos; fallback a 74HC125 on the spare spot, or 250 kbps"
+  },
+  {
+   "check": "E motor noise stays inside each line's margin",
+   "ok": true,
+   "picked_up_v": {
+    "driven wire": 0.0233,
+    "wire through 220 ohm": 0.126,
+    "servo line resting on 1 k": 0.4667
+   },
+   "margins_v": {
+    "links low": 0.42,
+    "servo line high": 0.825
+   },
+   "note": "E coupling; the desk test with motors running decides"
+  },
+  {
+   "check": "E head and display current through the neck plugs",
+   "ok": true,
+   "servo_a": 2.4,
+   "xh_contact_a": 3.0,
+   "display_a": 0.45,
+   "rmc_contact_a": 1.0
+  }
+ ]
+}
