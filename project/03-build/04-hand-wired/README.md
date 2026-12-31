@@ -53,7 +53,7 @@ Two bought parts leave with them:
 | From the Pi, to the Pi | 13, 14 | 220 Ω in line each |
 | Servo line: send, hear | 11, 12 | Both on the line; **1 kΩ from the line to 3.3 V**. Send is an open-drain pin |
 | Display data | 17 | To the MAX485's DI |
-| Battery voltage | 10 | 10 kΩ to ground. Three more 10 kΩ in a row sit at the battery end of the wire |
+| Battery voltage | 10 | 10 kΩ to ground. Three more 10 kΩ in a row sit at the battery end of the wire, in the shared 5 V regulator's input hole (§5a) |
 
 **Power:** 5 V through the SS34 diode (CH-105) to the ESP32's 5V pin, the MAX485 and the nose plug. 3.3 V comes from the ESP32's own regulator.
 
@@ -99,6 +99,21 @@ Socket-to-socket jumper wires, taped into blocks. **Cover pins 2 and 4 first: th
 - **Red button:** its two wires go to the power switch's own A and B button pads. **A press cuts power at once**, so the normal way off is a shutdown on the Pi, which then pulses OFF.
 - The Pi is held by its own four M2.5 × 6 screws again.
 
+## 4a. Microphones
+
+Decided 2026-12-31 ([D-158](../decisions.md#d-158)); no crimping.
+
+- **Wire:** 40 cm socket-to-socket jumper wires, five per mic, pulled off the pack as one flat strip. The longest lead needs about 37 cm.
+- **Mic end:** cut the sockets off and solder the five wires to the mic board. Its sixth pad, L/R, is joined **on the board**: to GND on one mic of each pair, to VDD on the other.
+- **Hub end:** solder a 2 × 3 block of pins for each mic, and pull out the sixth pin. Tape the five sockets into one 3 + 2 block. Paint a dot at the 3.3 V corner of both.
+
+| Pins on the hub | | | |
+|---|---|---|---|
+| Top row | 3.3 V (dot) | SD | GND |
+| Bottom row | SCK | WS | no pin |
+
+Turned round by mistake, the mic gets no supply and nothing is harmed.
+
 ## 5. Neck (was PCB-08)
 
 The cradle printed for PCB-08 stays. Glue two old plastic cards (bank-card size, 0.76 mm each) together, cut 33.6 × 24.5 mm with scissors, slide them into the board slot and fit the printed keeper and its screw. The plugs lie on the card, tied through the cradle.
@@ -109,12 +124,46 @@ The cradle printed for PCB-08 stays. Glue two old plastic cards (bank-card size,
 | Display | 4-way Relimate pair | 5 V, ground, A, B |
 
 - **Two sizes, two families: they can't be swapped.** Supply side is the half with the hidden contacts.
-- Seven wires go up the neck instead of twelve (W47). The bundle is thinner now, about 5.7 mm with the camera cable: tape it up to 6.8 mm where the head clamp grips it.
+- Seven wires go up the neck instead of twelve (W47). In the head they lie flat on the relief wall beside the camera ribbon, held by one cable tie ([D-158](../decisions.md#d-158)).
 - **Yaw servo:** cut its supplied cable. Red to 11.1 V, black to ground, white to the servo data line. Three joints, soldered, sleeved one by one.
 - **100 Ω in the ground wire that comes from the dot board with the servo data.** A plain wire there would carry up to about 1 A of servo current when everything stalls.
 - The body-lift plugs J-S18-H and J-S18-Y are also halves of 2S balance leads: ground on pin 1 of both, + on pin 2 for the head and pin 3 for yaw; cut the spare wire off. That is three of the nine leads in hand, plus one for the battery's charger. They are drawn 19 mm long, joined; up to 20 mm fits. Measure one pair before the body goes on.
 - The speaker lead and the red button's lead need no plug: both end in screw terminals. Leave 5 cm of slack on the button's.
-- With the microphones on ready-made jumper wires ([audit §2.3](../home-build-audit.md)), **nothing on the robot needs a crimping tool any more.**
+- With the microphones on ready-made jumper wires (§4a), **nothing on the robot needs a crimping tool any more.**
+
+## 5a. Rear power: no joints
+
+Decided 2026-12-31 ([D-158](../decisions.md#d-158)). The power switch board joins everything: Pololu gives each of its terminals one large hole and two small ones on each side it is brought out ([product page](https://www.pololu.com/product/2813), drawing in `final/v1/cad/purchased`). **One wire per hole.** Solder on the desk, before the board goes in its cradle; trim the ends to 1 mm behind it.
+
+| Power switch hole | Wire | Size |
+|---|---|---|
+| VIN, large | Battery + (`J-BAT`) | AWG16 |
+| GND, large, beside VIN | Battery − (`J-BAT`) | AWG16 |
+| VOUT, large | Chassis + (`J-CHASSIS`) | AWG16 |
+| GND, large, beside VOUT | Chassis − (`J-CHASSIS`) | AWG16 |
+| VOUT, small × 2 | Pi regulator +, shared regulator + | 0.5 mm² |
+| GND, small × 2, beside them | Pi regulator −, shared regulator − | 0.5 mm² |
+| A, B | Red button | AWG24 |
+| OFF, GND | From the Pi, 1 kΩ in line | AWG28 |
+
+Large holes carry the big currents: Pololu asks for them above 5 A, and the small ones here see 2.8 A at most.
+
+| Shared 5 V regulator hole | Wire |
+|---|---|
+| VIN, large; GND, large | From the power switch |
+| VIN, small | The three 10 kΩ in a row, then the thin wire to GPIO10 |
+| VOUT, large; the other GND, large | Amplifier and display wires, twisted together first |
+| VOUT, small; GND, small | Dot board. The diode sits in the + wire |
+
+**Before power:** beep test 5 V, battery + and ground against each other on both boards. No beeps.
+
+## 5b. Camera ribbon
+
+Decided 2026-12-31 ([D-158](../decisions.md#d-158)), **on trial until test 5 passes**. Two Waveshare HDMI plug boards and one 500 × 10.7 × 0.5 mm shielded ribbon replace the stripped HDMI cable.
+
+- **Body end:** plug into the camera adapter, ribbon out to the front, folded once toward the yaw axis and once toward the back, then up the middle of the neck. Fold the spare 22 cm in a flat stack (2.6 cm long, 8 or 9 layers) and stick it up under the body frame's front rail with foam tape.
+- **Head end:** flat on the relief wall with 1 mm foam behind it, straight up behind the adapter board, into the plug. No folds.
+- **Handling:** fold it once, flat, with a finger, never with a hard crease. Ribbon contacts face opposite ways at its two ends; the plug boards' latches must close over it squarely.
 
 ## 6. Head (was PCB-12 and PCB-11)
 
@@ -128,8 +177,9 @@ The cradle printed for PCB-08 stays. Glue two old plastic cards (bank-card size,
 2. **The same from the ESP32**, no adapter: GPIO11 and 12, the 1 kΩ, the 100 Ω. Everything is in hand. Pass: the same.
 3. **Freeze test:** wheels off the ground, motors on, freeze the program on purpose. Pass: both motors off within 0.1 s, and they stay off until the program starts them again.
 4. **Pi link and sound together**, with the drive motors running. Needs the Pi's microSD card. Pass: no bad message in 10 minutes, no crackle.
+5. **Camera ribbon, on the desk:** camera → adapter → plug, ribbon, plug → adapter → Pi. Needs the camera set, the ribbon and the Pi's microSD card. Pass: steady picture for 10 minutes, and still steady while you twist the ribbon 60° each way and bend it to a 1 cm curve. **No neck part of the head prints before this passes.**
 
-**Fallbacks:** servo line, see §2. A noisy Pi link: a ready-made RS-485 module at each end. If 1 and 2 both fail for good, PCB-12's design is still in the archive.
+**Fallbacks:** camera ribbon: Waveshare's other plug shape or a shorter ribbon, then fallback F1 of the [head cable plan](../head-umbilical-plan.md#10-fallbacks). Servo line, see §2. A noisy Pi link: a ready-made RS-485 module at each end. If 1 and 2 both fail for good, PCB-12's design is still in the archive.
 
 ## 8. Check cycle, board by board
 
@@ -159,9 +209,12 @@ CAD checks prove room, not that a circuit works.
 | Dot board, 5 × 7 cm | 2 | ₹60 |
 | MAX485CPA, DIP-8 ([about ₹35](https://geekobot.in/in/products/max485-rs485-transceiver-ic)) | 1 | ₹35 |
 | Yellow 3 mm LED (optional) | 1 | ₹2 |
-| Socket-to-socket jumper wires, 40 pack, if none in hand | 1 | ₹80 |
+| Socket-to-socket jumper wires, **40 cm**, 40 pack: 20 for the mics, 14 for the Pi ([₹85](https://robu.in/product/female-to-female-dupont-line-40-pin-40cm/)) | 1 | ₹85 |
+| Pin strip 2 × 40, for the hub's mic pins (a spare strip from any board will do) | 1 | ₹20 |
+| Camera ribbon 0.5 m ([₹66](https://evelta.com/diy-hdmi-cable-0-5m-ffc/)) and straight HDMI plug boards × 2 ([₹160–195 each](https://robu.in/product/waveshare-diy-hdmi-cable-straight-hdmi-plug-adapter/)) | 1 + 2 | ₹460 |
+| M2 × 4 grub screw, the yaw peg ([₹5.80](https://onlyscrews.in/products/m2-x-4mm-grub-screw-ss304-dia-4mm-length-4mm)) | 3 | ₹18 |
 | 74HC125, DIP-14 ([₹55](https://compoden.com/products/74hc125-quad-bus-buffer-tri-state-dip14-package)); only if test 2 fails | 0 | – |
 
-About ₹250 plus shipping, against ₹8,200 to 8,800 for the four boards. Dot board, LED and jumper prices are typical, not quoted. Resistors, the 100 nF capacitors, heat-shrink and the XH leads are in hand.
+About ₹750 plus shipping, ₹460 of it for the camera ribbon, against ₹8,200 to 8,800 for the four boards. Dot board, LED and jumper prices are typical, not quoted. Resistors, the 100 nF capacitors, heat-shrink and the XH leads are in hand.
 
 **Now spare:** ESP32-S3-Zero, servo adapter (desk tool), 12 × SN65HVD31, 3 × Samtec Pi socket, TPS3436, the Micro-Fit lot, the GH housings and leads (use the leads as thin wire), the XH 5S lead, the two nylon Pi standoffs, the INA226 and its shunt.

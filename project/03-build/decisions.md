@@ -141,6 +141,7 @@ The central record of every decision and change made during the build phase. New
 | [D-155](#d-155) | 2026-12-30 | Battery: the two 25R cells in hand, unwelded, in a bought two-cell holder on the chassis top (CH-117); no welded pack, balance fuse cards or cell breaker (CH-022, CH-023, CH-024, CH-026, CH-102, CH-103) | Builder cannot get cells welded and does not want to pay for a ready-made pack; nobody had settled how the cells would be joined | ACTIVE; holder and 5 A fuses ordered 2026-12-30 |
 | [D-156](#d-156) | 2026-12-31 | Battery build, test and fit plan (18-step guide); one block on the chassis, and a printed tray in the tub for the finished robot, using the holder's own contacts (new CH-118); no charging bag; long balance lead dropped (CH-102, W02B) | The cells need a place once the body is on, and phase 8 had no battery steps | ACTIVE (builder asked for plan, design and CAD); tray on HOLD until the holder's contacts are measured |
 | [D-157](#d-157) | 2026-12-31 | **No custom circuit boards.** PCB-08, 09, 10, 11, 12 and 15 are cancelled; hand-wired replacements in [04-hand-wired](04-hand-wired/README.md) (CH-044, 047, 064, 083 to 086, 099; HN-003, 004, 009, 012; HD-031; BO-065; new CH-119, CH-120, BO-075, HD-039, HN-013) | Builder: "cancelling all custom pcb plans". The four left cost ₹8,200 to 8,800 and about 500 hand-soldered joints; everything they do can be done with a dot board, jumper wires and ready-wired plugs | ACTIVE; design and CAD done, nothing built. Supersedes the board work of D-038 to D-147 (list in the entry) |
+| [D-158](#d-158) | 2026-12-31 | **The rest of the home-build audit.** No rear joints or charge ports, a flat camera ribbon and a relief wall in the neck, mic jumper wires, yaw booster on its posts, screws and pins uncut, stick-on balance weights (CH-013, 038, 040, 101, 102, 106, 116; BO-006, 021, 047, 048, 067, 072; HN-001, 006; HD-003, 010, 014, 021 to 025, 028; new HD-040) | Builder: "the rest of the list, you need to do it rn". Each of these needed a tool, a crimp or a joint that can't be done at home | ACTIVE; design and CAD done, nothing built. The ribbon is on trial until its desk test; one shaft cut stays a shop job |
 | [D-159](#d-159) | 2026-12-31 | Chassis / drive motors: foam cushions in front of and behind each motor (new CH-121; CH-014; J01); stub glued on the shaft where the set screw would not go in (amends D-072, D-153) | On the first powered run with the axle on, the motor's rear end moved. Its two face screws are its only fixing, they sit on one horizontal line, and they can't be reached once the stub is glued | ACTIVE; fitted by the builder on both motors, right side run with it; CAD follows the photo, foam height `E`; face-screw tightness, full power and the hold test open |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
@@ -5588,6 +5589,58 @@ How each part is wired and tested: [04-hand-wired/README.md](04-hand-wired/READM
 **Not proven:** every size of the dot board and plugs (typical, not received); the servo line over about 1 m from the ESP32; the Pi link and sound with the motors running; the freeze test. Order of tests in 04-hand-wired §7. If the servo line fails on both routes, PCB-12 is the one board to look at again.
 
 **Superseded, for the custom boards only:** D-038, D-058, D-060, D-062, D-064, D-065, D-068, D-092, D-098, D-102, D-119, D-122, D-138, D-140, D-142, D-143, D-145, D-147. Amended: D-095 (M6 and the button buffer go), D-107 (twelve wires to seven), D-109 (W24, W40 sense, W44 and the J6 lead go), D-112, D-144 (J6 break goes), D-154 (its plug).
+
+## D-158
+
+**2026-12-31 · The rest of the home-build audit: every part can now be made or joined at home, except one shaft cut · ACTIVE (builder: "the rest of the list, you need to do it rn"); design and CAD done, nothing built; the camera ribbon is on trial until its desk test**
+
+The [audit](home-build-audit.md) of 30 December found 34 rows that needed a tool or a skill the builder doesn't have. [D-157](#d-157) closed the boards, the small power plugs, the current sensor and the button circuit. This closes the other seven problems (3 and 4 below were one).
+
+| # | Was | Now |
+|---|---|---|
+| 1 | Six soldered rear joints, some of four thick wires (HN-006, HN-001) | **None.** Each wire has its own hole on the power switch board or the shared 5 V regulator |
+| 2 | XT30 and balance sockets glued into the rear panel (CH-101, CH-102) | **Gone.** Plain panel; the pack is charged at its own plugs (D-155, D-156) |
+| 3 | HDMI cable stripped to its foil pairs in the neck (HD-028) | **Flat Waveshare ribbon** with two small HDMI plugs; only the ribbon passes the neck |
+| 4 | Split head clamp with screws, inserts, silicone (HD-024) | **A wall printed with the lower skin** and one cable tie |
+| 5 | 24 crimped microphone contacts, mating part never found (BO-006) | **40 cm jumper wires**, five per mic, taped into one block |
+| 6 | Yaw booster without a mount (CH-116) | **Rests on the four printed posts**, held by foam tape |
+| 7 | Pins and screws to cut or file (BO-072, HD-003, 010, 014, stop pins) | **All used as bought** |
+| 8 | Machined copper balance bar (CH-013) | **Stick-on wheel weights**, only if the robot tips, from below with the body on |
+
+**Changed from what the audit proposed**
+- **Rear joints:** it proposed two lever connectors in the rear bay. With their wires they don't fit: every place leaves under 5 mm in front of the wire entries. The earlier check had left the wires out. Pololu's own page has the better answer: "Each power node can be accessed through a large hole … or two smaller 0.1″-spaced holes along the sides of the board" ([#2813](https://www.pololu.com/product/2813)). It asks for the large holes above 5 A, so the battery and chassis wires take those; the two 5 V regulators (2.8 A each at a 6 V pack) take the small ones. Hole by hole: [04-hand-wired §5a](04-hand-wired/README.md#5a-rear-power-no-joints).
+- **Balance weight:** it proposed about 90 g of steel washers. They don't fit the slot in that weight. Wheel weights are 19 mm wide, the slot is 19.7 mm high, and it is open from below.
+- **The shared 5 V joints** (three wire pairs each) weren't in the audit. They go the same way, onto the regulator's own holes.
+
+**Camera ribbon**
+- Parts: Waveshare 14722 (20-pin, 500 × 10.7 × 0.5 mm, shielded) and 2 × 14474 (29.5 × 18 × 4.5 mm). About ₹460.
+- About 28 cm is routed, so the 200 mm ribbon is too short. The spare 22 cm is folded flat under the body frame's front rail.
+- The head's adapter board moves to (−65, 4, 70.8) and turns round, so the ribbon rises behind it with a slight lean: no fold in the head, two in the body. The servo hub's joint moves 7 mm closer to its plug to make room.
+- **Not proven.** Arducam only promises normal HDMI cables; the ribbon must twist ±61° with the head. The neck model treats it as a rod of half its width: it can't show a crease. Desk test first ([04-hand-wired §7](04-hand-wired/README.md#7-tests-in-this-order), test 5); the lower skin, camera cradle, bushing and liner don't print before it passes.
+
+**Head as bought:** the cradle gets a boss for the whole 10 mm roll pin and four Ø3 reliefs behind the display screws; the pitch frame's pin lug is 2 mm longer; two holes in the −Y leg go through its last 0.3 mm. No head part was printed yet.
+
+**Shell:** the four microphone notches are 3.8 mm wide instead of 3.0, because five jumper wires are thicker than the six thin wires first drawn. The shell and rear panel aren't printed yet; their STLs and the ASA print project are exported again. **The printed parts are all unchanged.**
+
+**One shop job left, not urgent.** Message for Super Cut Engineering Works, with one of the spare 60 mm shafts by courier:
+
+> Hello, you cut two 5 mm D-shafts for me in December. I'm sending one more, 60 mm long, chrome-plated hard steel. Please cut one piece **26.0 to 26.5 mm long**, square, and take the burr off both ends. Leave the flat and the 5 mm diameter exactly as they are; no holes, no thread. Please don't heat it blue. What will it cost, and when can you send it back?
+
+**BOM:** CH-013, 100, 106, 116, BO-006, 021, 047, 048, 067, 072, HN-001, 006, HD-003, 010, 014, 021 to 025, 028 changed; CH-038, 040, 101, 102 superseded; HD-040 (stop pins) new. To buy: ribbon set about ₹460, jumper wires ₹85, three M2 × 4 grub screws ₹18.
+
+**CAD:** `final/v1/cad/d158_home_build.py`, `d107_umbilical.py`, `head_harness.py`, `makad-v1.step.py` tables, `d109_body_parts.py`, `d109_routes.py`, `body_harness.py`, `body_harness_endpoints.py`; wires in `d158-routes.json` (`route_d158.py`) and `d158-ribbon-routes.json` (`solve_d107_routes.py ribbon`). `check_rear_panel_ports.py` is removed: its part is gone.
+
+**Checks** (2026-12-31; they prove room, not that anything works):
+- **New:** `check_d158_home_build` 16/16 (nothing left of the joints, ports and bar; a hole for every wire; plain panel; booster on its posts; weights in from below), `check_d158_head` 17/17 (pins and screws uncut).
+- **Neck and ribbon:** `check_d107_neck` 14/14, `check_d107_body` 27/27, `check_d107_seating` 7/7, `check_d107_camera_chain` 5/5, `check_d107_functional` 10/10, `check_d131_servo_hub` 14/14. Tightest: the ribbon's edge to the opening under the head 0.9 mm (sand that edge round); the servo leads to the camera board 0.8 mm.
+- **Wires:** `check_body_endpoints` 37/37, `check_d109_placements` 6/6, `check_d109_routes` 44/44, `check_body_harness` 58/58, `check_body_vs_head` 27/27, `check_chassis_harness` 116/116, `check_d106_harness` 132/132, `check_d109_mic_leads` 20/20, `check_mic_bosses` 64/64, `check_d157_no_boards` 31/31, `check_d148_driver_leads` 58/58.
+- **Building and service:** `check_assembly_paths` 43/43, `check_frame_assembly` 46/46, `check_d109_service` 11/11, `check_d096_bodylift` 21/21, `check_bay_rear` 18/18, `check_bay_tub` 35/35, `check_bay_tray` 24/24, `check_d156_battery` 43/43, `check_d129_body_print` 11/11, `check_imu_adapter` 28/28, `check_amp_mount` 10/10, `check_cnc_fab` 13/13 (it had stopped working with D-157; repaired).
+- **Tipping (worst head pose, full turn, `E`):** limit 1.47 m/s² with no weight, against 1.58 wanted, so firmware keeps its 1.2 m/s² cap (FW-B5) until the tip test. With 68 g of steel wheel weights 1.62, 2.5 to 2.8 % above. The old 80 g bar gave 4.5 to 4.9 %.
+- **Found by these runs and fixed:** three signal wires through the ribbon or each other, the ribbon's camera board in the way of two servo leads and the servo hub's joint, and mic notches too narrow for jumper wires.
+
+**Not proven:** the ribbon (above); heat in the power switch with the return current also passing through its board (N1); the foam tape under a warm booster; every size marked `E`.
+
+**Superseded:** the soldered rear splices of D-124, the rear ports of D-095, the 2 × 3 plugs of D-109, the split clamp and stripped cable of D-107, the bar of D-026 and D-105. Amended: D-053 (screws and pins uncut), D-121 (HD-010 is an M2 × 4 again), D-125 and D-136 (the peg is a glued grub screw), D-132 (mount closed).
 
 ## D-159
 

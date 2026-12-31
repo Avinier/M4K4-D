@@ -10,6 +10,8 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 
 **2026-12-31 ([D-157](decisions.md#d-157), no custom boards):** the lists by place below lose 2 × M2×4, 2 × M2.5×5, 2 × M2×3 inserts and 2 × M2.5×4 inserts. All were bought, so they are spares. The "To buy" table is the order as placed.
 
+**2026-12-31 ([D-158](decisions.md#d-158), nothing cut or filed):** pins, M2×20 and M2×4 are used as bought. The head clamp goes, so 2 × M2×8 and 2 × M2×3 inserts are spares, and so are the yaw booster's 4 × M2×5 and the balance bar's 2 × M3×12. **New to buy: 3 × M2×4 grub screw** (₹5.80 each).
+
 ## To buy
 
 | Article | Need | Have | Buy |
@@ -48,7 +50,7 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 **Check before buying these:**
 
 - **Yaw drive hub to the servo horn: M3 × 6, not M2 × 16 (D-152, 2026-12-28).** The horn is tapped M3. Use the four M3 × 6 from the servo's box, or the M3 × 6 button heads (31 in hand, 26 used elsewhere, so 1 spare left). Never longer than 6 mm. The seven M2 × 16 bought for this are spares.
-- **M2 × 5 for the yaw 11.1 V board:** 4 are an allowance. Its U3V70A mount isn't designed yet (D-132).
+- **M2 × 5 for the yaw 11.1 V board:** not needed; it sits on foam tape (D-158).
 - **M4 × 8 inserts:** must be about 5.9 mm across for the 5.5 mm deck holes.
 - **M3 × 6 inserts:** slant-knurled (OnlyScrews SKU 3DPBIM3-6) hold better than the plain ones.
 - **M2 × 4 pan heads for the 4 front bearing retainers:** the pockets were drawn for button heads (an open D-121 check); pan heads may sit 0.3 mm proud.
@@ -56,10 +58,10 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 **OnlyScrews substitutes (17 Dec, after checking their range):**
 
 - **M2 × 3 inserts:** theirs are 3.8 mm across, not 3.6. Before the head prints, melt a few into a test block with Ø3.2 and Ø3.4 holes. If Ø3.2 bulges, change `INSERT_R` in `03-head/v1/cad/details.py` and re-run `check_fasteners.py`.
-- **Servo horn centre screws:** no SS304 M3 × 5 socket. File 1 mm off an M3 × 6 (nut on the thread first) so it still goes 3.8 mm into the servo shaft. Black alloy-steel M3 × 5 also works.
+- **Servo horn centre screws:** no SS304 M3 × 5 socket. **No filing (D-158):** turn an M3 × 6 into the bare servo shaft by hand. 10 full turns or more: use it as bought. Fewer: two black alloy-steel M3 × 5.
 - **Yaw rotor screws:** the rotor is printed with Ø4.8 × 2.0 head pockets. Try the in-hand M2.5 × 6 laptop screws first; if the heads don't drop in, buy the pan heads and open each pocket by hand with a 5.5 mm drill bit. Not socket heads: 2.5 mm tall, they'd hit the cable cassette wall under the rotor.
 - **Washers:** no M2.5 × Ø6 anywhere at OnlyScrews. Servo ears take the 6.5 × 0.8 galvanised M3 washer: 0.05 mm to the case wall, M2 grip 2.7 mm (2.4 minimum). Mics take the 7 × 0.5 SS304 M3 washer: `check_mic_bosses` re-run with it 64/64. The 6.5 × 0.8 failed there, putting 4 screw heads 0.2 mm from the frame. The 7 mm one would hit the servo case wall.
-- **Ø2 pins:** shortest at OnlyScrews is 10 mm, and every pin sits in a blind hole sized to it. Cut with an abrasive disc or ask Munna Diemaker; the factory-chamfered end goes into the hole.
+- **Ø2 pins:** shortest at OnlyScrews is 10 mm. The head's two stop pins now use them whole; the yaw peg is an M2 × 4 grub screw instead ([D-158](decisions.md#d-158)). Nothing is cut.
 
 ## Enough already
 
@@ -83,7 +85,7 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 
 | Article | Part of robot | Where | Qty |
 |---|---|---|---:|
-| M2×4 pan head | head | cut to M2×3: pitch pivot retainer (HD-010) | 2 |
+| M2×4 pan head | head | pitch pivot retainer (HD-010), uncut | 2 |
 | M2×4 pan head | head | front bearing retainers | 4 |
 | M2×4 pan head | head | ear hidden mounts | 4 |
 | M2×4 pan head | body | mic boards (BO-013) | 8 |
@@ -91,7 +93,6 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M2×4 pan head | body | audio hub (CH-110) | 2 |
 | M2×4 pan head | body | neck shelf keeper (D-107) | 1 |
 | M2×5 pan head | chassis | head 5.5 V board (S18V20ALV) | 4 |
-| M2×5 pan head | chassis | yaw 11.1 V board (U3V70A; mount not designed, allowance) | 4 |
 | M2×5 pan head | body | 5 V boards into the tray (CH-110) | 4 |
 | M2×5 pan head | head | ear trim screws | 2 |
 | M2×6 pan head | chassis | IMU pedestal | 2 |
@@ -103,12 +104,11 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M2×6 pan head | head | ear screws | 4 |
 | M2×6 pan head | head | camera bracket | 2 |
 | M2×8 pan head | head | front skin (lower pair) | 2 |
-| M2×8 pan head | head | cable clamp in the head (HD-024) | 2 |
 | M2×8 pan head | body | yaw servo to frame (BO-061, low head) | 4 |
 | M2×8 pan head | body | yaw bearing clamp ring (BO-049) | 3 |
 | M2×8 countersunk | chassis | nose pod lid | 1 |
 | M2×10 pan head | chassis | floor sensor bezel | 1 |
-| M2×20 pan head | head | cut to 18.5: display frame (HD-014) | 4 |
+| M2×20 pan head | head | display frame (HD-014), uncut | 4 |
 | M2×25 socket head | head | roll bearing cartridge | 4 |
 | M3×6 button head or the servo's own (D-152; was M2×16) | body | yaw drive hub to servo horn (BO-061) | 4 |
 
@@ -144,7 +144,6 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M3×8 button head | body | electronics tray (BO-038) | 3 |
 | M3×8 pan head | body | service panels (BO-031; head Ø5.6 × 1.8 on a printed wedge washer) | 8 |
 | M3×10 button head | chassis | hub caps | 2 |
-| M3×12 countersunk | chassis | ballast bar (deferred) | 2 |
 | M3×16 button head | chassis | bearing housings and caps | 8 |
 | M3×16 button head | body | rear-bay plate | 2 |
 | M3×16 button head | body | feet cassette | 2 |
@@ -187,9 +186,9 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M2.5 washer, Ø6 × 0.5 | head | servo ears (HD-007) | 8 |
 | M2.5 washer, Ø6 × 0.5 | body | mic boards (BO-068) | 8 |
 | M2×6 F-F hex standoff | body | 5 V boards (CH-110) | 4 |
-| Ø2 × 4 steel dowel | body | yaw pinion pre-wind peg (BO-072) | 1 |
-| Ø2 × 5 steel pin | head | roll hard stop (no BOM row yet) | 1 |
-| Ø2 × 8 steel pin | head | pitch hard stop (no BOM row yet) | 1 |
+| M2 × 4 grub screw | body | yaw pinion pre-wind peg (BO-072): **to buy** | 1 |
+| Ø2 × 10 steel pin | head | roll hard stop (HD-040) | 1 |
+| Ø2 × 10 steel pin | head | pitch hard stop (HD-040) | 1 |
 | Ø4 × 8 dowel pin | chassis | body locating pins | 2 |
 | 688ZZ bearing | chassis | wheel axles | 4 |
 | Ø3 × 1.5 N35 magnet | chassis | nose touch sensor | 1 |

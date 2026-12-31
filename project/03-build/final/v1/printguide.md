@@ -331,6 +331,8 @@ colours against the [palette](#4-colour-scheme), inserts, paint) are tracked in
 
 ## D-107 print changes — 2026-11-13
 
+**Changed by [D-158](../../decisions.md#d-158):** no clamp jaw, screws, inserts or silicone pads; a relief wall is printed as part of the lower skin and one cable tie holds the cables. The rear panel is plain, without charge ports. Bushing, liner, lower skin and camera cradle print only after the camera ribbon's desk test.
+
 Use final droid geometry: lower skin opening/collar, split clamp jaw, roof B0091 cradle with tie slots, body frame B0091 cradle/strain-relief saddle/neck shelf, its keeper, disc bushing and rotor liner. Retire D105 camera bracket and D104 hollow leg/channel; the solid D051 pivot remains. Integral mounts inherit their parent material/colour; jaw and keeper PETG dark grey, bushing/liner smooth PA12 or PETG after edge finishing (received cable wear check required). Silicone grip pads are cut soft liners, not rigid prints. Two M2×8 plus inserts retain the head jaw; one M2×4 retains PCB08. Two 2.5 mm ties retain the B0091 boards. No new STLs, slicing or prints have been released by D107; derive them from the rebuilt final STEP after received-part checks.
 
 

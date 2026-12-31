@@ -10,7 +10,8 @@ The build follows the [D-093](decisions.md#d-093) simplification: bought power m
 - **Droid CAD** for the modules, ports and mounts is done ([D-095](decisions.md#d-095)); the chassis front module and the D-095 mount prints are re-exported to [04-print](../04-print/01-chassis/README.md) ([D-099](decisions.md#d-099)).
 - **Harness**: [05-harness](05-harness/README.md) is **released for build with conditions** ([D-108](decisions.md#d-108)): one closed-body heat check of the power switch at first power-up. Nothing on the robot needs a crimping tool.
 - **No custom circuit boards** since 2026-12-31 ([D-157](decisions.md#d-157)). A dot board, jumper wires and ready-wired plugs do their jobs: [04-hand-wired](04-hand-wired/README.md). The board designs are in the [archive](../../archive/custom-pcbs/README.md).
-- **BOM**: [BOM.csv](BOM.csv) is reconciled to D-157; the subsystem BOM snapshots still predate D-093.
+- **Everything can be made at home** except one shaft cut ([D-158](decisions.md#d-158)): no rear joints or charge ports, a flat camera ribbon up the neck (desk test first), screws and pins as bought.
+- **BOM**: [BOM.csv](BOM.csv) is reconciled to D-158; the subsystem BOM snapshots still predate D-093.
 
 ## Where things are
 
@@ -20,7 +21,7 @@ The build follows the [D-093](decisions.md#d-093) simplification: bought power m
 | [BOM.csv](BOM.csv) | The single parts register |
 | [BOM-deliveries.md](BOM-deliveries.md) | What has physically arrived, mapped to BOM rows, with problems found |
 | [TODO.md](TODO.md) | Open ordering, receiving and release actions |
-| [home-build-audit.md](home-build-audit.md) | Can each part be made or joined at home? What fails, and the simpler plan (2026-12-30) |
+| [home-build-audit.md](home-build-audit.md) | Can each part be made or joined at home? All simpler plans adopted ([D-158](decisions.md#d-158), 2026-12-31) |
 | [simplification-plan.md](simplification-plan.md) | The D-093 change map, levels of work and bench register (N-tests) |
 | [module-selection.md](module-selection.md) | Bought modules (M1–M13) and their acceptance gates |
 | [01-chassis](01-chassis/), [02-body](02-body/), [03-head](03-head/) | Subsystem specs, BOM snapshots and subsystem-only CAD |

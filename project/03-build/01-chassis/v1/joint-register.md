@@ -25,7 +25,7 @@
 | J10B | TCRT guards to keel | CAD defined in the J09B bezel (D-014) | Floor-strike and sensor-protection test |
 | J11A | Battery hatch to tub | CAD defined (D-028, D-030) | First-part boss insert fit; retention test with the strapped pack |
 | J11B | Battery pack to tub | CAD defined: strapped to the hatch (D-030) | Shock/inversion test, hook-and-loop strap sourcing and received foam fit, safe removal |
-| J12 | Ballast bar to deck | M3 × 12 CSK modeled (D-026); source identified (D-030) | Verify received head against the seat, tool/load check |
+| J12 | Balance weights to the tub's front wall | Stick-on wheel weights, no screws ([D-158](../../decisions.md#d-158)) | Only after a tip test; adhesion after bumps |
 | J13 | Body frame to chassis deck | M4 × 12 into deck inserts at three bolts, cassette nut at the front-left (D-030, D-077) | Verify head seat, pin fits, insert fit and lift-off |
 | J14 | TPU tyre to wheel rim | Designed in wheel CAD | Material/process fit, clamp, creep and runout |
 | J15A | IMU board to deck | Modeled | Board-hole confirmation and screw fit |
@@ -188,7 +188,9 @@
 - **Access/service:** support the robot. Remove the four J11A screws and lower the hatch with the pack strapped to it. With the hatch open and the pack lowered, unplug the CN-05 disconnect through the +Y window, as before. `check_frame_fasteners.py` sweeps hatch, straps and pack 60 mm down clear of everything else.
 - **Proof/state:** CAD defined. **Open:** hook-and-loop strap sourcing; received 1.5 mm EVA sheet cut-pad/adhesive fit; strap thickness ≤ 1.5 mm; inversion and shock test with no load on the BMS or cell ends; slot-edge chafe; insulation of the strap-to-cell-end contact; lead slack for the lowered pack.
 
-### J12 — ballast bar to front deck
+### J12 — balance weight
+
+**Superseded by [D-158](../../decisions.md#d-158):** self-adhesive wheel weights on the tub's outer front wall (X 68.6–77, Y ±30, Z 32.7–51.7), about 68 g, from below with the hatch off, and only if the tip test asks for it. The two deck holes stay empty. The bar as it was:
 
 - **Parts/load path:** 9 × 60 × 19 mm steel bar under deck; two screws transfer ballast inertia to front deck.
 - **Location/joint:** flat face seats on deck underside; two axes at X = 74, Y = ±20. 90° countersinks, Ø6.5 at the deck top, modeled from above (D-026).

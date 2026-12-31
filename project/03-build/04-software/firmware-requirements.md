@@ -44,7 +44,7 @@
 | FW-B2 | **Floor sensor light:** on when GPIO4 is **high** (the bench program `floor_check.bare()` is the other way round) | D-157 | Floor test on the robot |
 | FW-B3 | Keep the D-038 speed clamp (`6.0 V / V_bus` duty limit) and the latching fault on `FLT`; `V_bus` comes from FW-P1 | power-boards §2.4 | N4 |
 | FW-B4 | Read the MPU-6050 over I²C (GPIO8 SCL, GPIO9 SDA, 100 kHz, address 0x68); check WHO_AM_I. Correct its up/down reading (1.31 g measured) | D-126 | N10 |
-| FW-B5 | **No balance bar fitted (CH-013 left out, builder 2026-12-28):** cap acceleration and braking at about 1.2 m/s² until the whole robot passes a tip test. Estimated tipping limit without the bar about 1.45 m/s² (`E`) | D-152, BOM CH-013 | Tip test |
+| FW-B5 | **No balance weight fitted (CH-013: stick-on weights only after a failed tip test, D-158; builder 2026-12-28):** cap acceleration and braking at about 1.2 m/s² until the whole robot passes a tip test. Estimated tipping limit without the bar about 1.45 m/s² (`E`) | D-152, BOM CH-013 | Tip test |
 
 ## 3a. Display (C3 to display)
 

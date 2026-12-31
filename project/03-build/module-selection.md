@@ -59,7 +59,7 @@ The pass criteria for every N-test are in the plan's bench register ([simplifica
 | **M6 board** | Dropped ([D-157](decisions.md#d-157)): the ESP32 reads battery voltage through four 10 kΩ resistors |
 | **M10 charger** | A seller in stock, or the fallback charger chosen |
 | **M11 adapter** | A specific BIS-registered adapter with its PDO list confirmed |
-| **M12 ports** | CAD placed (D-095): XT30U female epoxied in a panel opening, the body-side lead's XHP-3 plug parked face-out in a slot, and a JST PA 3P wire-to-wire balance break (PAP-03V-S + PALR-03VF) in the pack channel. Exact articles, polarity marks and the XT60→XT30 lead still to buy |
+| **M12 ports** | Gone ([D-158](decisions.md#d-158)): the pack is charged at its own plugs, the rear panel is plain |
 | **Outlines** | M9 (and M8) measured on receipt; their CAD outlines are UNMEASURED envelopes in cradles or pockets with clearance (D-095). M7 is drawn from Adafruit's EAGLE board file (25.4 × 17.78, two Ø2.5 holes 20.32 apart) |
 | **STEP models** | Closed (D-095): Pololu publishes STEPs for all three Pololu modules (S13V30F5 0J1808, S18V20x 0J1416, #2813 0J1405); they are in `final/v1/cad/purchased/`. The #2813 has no mounting holes, so it sits in a printed cradle |
 

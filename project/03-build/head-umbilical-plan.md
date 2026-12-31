@@ -1,5 +1,7 @@
 # Head umbilical plan: one loose bundle up the yaw axis replaces the head ribbons
 
+> **2026-12-31 ([D-158](decisions.md#d-158)):** the camera link is no longer a stripped HDMI cable but a flat Waveshare ribbon with two small HDMI plugs, and the split head clamp is a printed wall with one cable tie. W47 is seven wires ([D-157](decisions.md#d-157)). The route up the yaw axis, the opening and the fallbacks below still stand. Desk test first: [04-hand-wired §7](04-hand-wired/README.md#7-tests-in-this-order).
+
 > **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
 
 | Field | Value |

@@ -26,7 +26,7 @@ The [project BOM](../../BOM.csv) carries the specification, source and release c
 |---|---|---:|---|
 | HD-008 | MR106ZZ bearing (6 × 10 × 3) in the −Y yoke leg: the passive pitch pivot ([D-051](../../decisions.md#d-051)) | 1 | CANDIDATE |
 | HD-009 | Ø6 h6 steel D-shaft pin, cut to 11.5 mm: through the bearing into a D-bore on the pitch frame's −Y boss | 1 | CANDIDATE |
-| HD-010 | Pivot retainer screws, M2 × 3 Phillips pan head (an in-hand M2 × 4 pan head cut to 3.0 mm), into two M2 × 3 inserts in the −Y leg pad; heads in 0.4 mm retainer-lug counterbores, 0.1 mm below the leg face ([D-121](../../decisions.md#d-121)) | 2 | CANDIDATE |
+| HD-010 | Pivot retainer screws, M2 × 4 Phillips pan head **as bought** ([D-158](../../decisions.md#d-158); was cut to 3.0), into two M2 × 3 inserts in the −Y leg pad; heads in 0.4 mm retainer-lug counterbores, 0.1 mm below the leg face ([D-121](../../decisions.md#d-121)) | 2 | CANDIDATE |
 | HD-011 | Yoke leg to disc screws, M2 × 6 Phillips pan head ([D-121](../../decisions.md#d-121)), from each plinth's inner face into M2 × 3 inserts in the disc keys | 4 | CANDIDATE |
 
 ## Assembly-path hardware
@@ -35,7 +35,8 @@ The [project BOM](../../BOM.csv) carries the specification, source and release c
 |---|---|---:|---|
 | HD-012 | Roll spindle set screw, ISO 4029 M3 × 5 cup point, on the spindle's D-flat in the cradle boss ([D-053](../../decisions.md#d-053)) | 1 | CANDIDATE |
 | HD-013 | M3 × 4 short heat-set insert for HD-012, from +Z in the cradle's spindle boss | 1 | CANDIDATE |
-| HD-014 | Display rear frame screws, M2 × 18 Phillips pan head (an M2 × 20 pan head cut to 18.5 ± 0.5 mm; uncut, it stands 1.1 mm behind the tab), through the four upper skin bosses into the frame tabs (replace four of the six front M2 × 8) | 4 | CANDIDATE |
+| HD-014 | Display rear frame screws, M2 × 20 Phillips pan head **as bought** ([D-158](../../decisions.md#d-158); was cut to 18.5), through the four upper skin bosses into the frame tabs (replace four of the six front M2 × 8) | 4 | CANDIDATE |
+| HD-040 | Stop pins, Ø2 × 10 hard dowel used whole: roll stop and pitch stop ([D-158](../../decisions.md#d-158)) | 2 | CANDIDATE |
 | HD-015 | Display rear foam pads, closed-cell Ø7 × 1.5 mm free, 0.7 mm installed on the display's M3 standoffs | 4 | CANDIDATE |
 | HD-016 | M2 × 3 heat-set inserts (OD 3.6) in the display rear frame tabs | 4 | CANDIDATE |
 | HD-034 | Roll spindle, Ø6 g6/h6 hardened steel × 44.4 mm: front 9.8 mm 0.5 mm D-flat (+Z) into the cradle boss, rear 0.5 × 8.6 mm flat (+Y) for the HD-004 collar ([D-053](../../decisions.md#d-053), [D-120](../../decisions.md#d-120)); row added 2026-11-21; drawing `final/v1/fab/HD-034_roll_spindle_drawing.pdf` ([D-125](../../decisions.md#d-125)) | 1 | CANDIDATE |
@@ -134,6 +135,8 @@ These parts are in the head CAD and mass tree but have no BOM row yet. The `M0xx
 8. **Register the head parts above** as HD rows as their selections firm up.
 
 ## D-107 current head cable installation
+
+**Changed by [D-158](../../decisions.md#d-158) (2026-12-31):** the camera link is a flat Waveshare ribbon with two small HDMI plugs (HD-028); W47 is seven wires; HD-024 is a relief wall printed with the lower skin plus one cable tie, not a split clamp. HD-022 to HD-025 print only after the ribbon's desk test. Older notes:
 
 The final assembly restores HD-008 MR106 bearing, HD-009 solid D-051 pivot pin and HD-010 retainer hardware. HD-017–020 (PCB16/D104/D105 cable parts) are superseded. HD-021 W47 is twelve loose wires plus camera pairs; HD-022 is the flared Ø18 bore bushing, HD-023 the B0091 pair with slim HDMI and two static CSI ribbons, HD-024 the split clamp (two M2×8, two M2×3 inserts, silicone grip liners), and HD-025 the Ø18 rotor liner. The roof cradle is integral to the upper skin with a 2.5 mm retaining tie; the lower skin has the opening and fixed clamp half. The camera is now the SC0872 Standard (D-118). See [execution](../../final/v1/d107-execution.md), [W47](../../05-harness/README.md). Subsystem CAD is historical; use final droid geometry. None of these items is received or physically accepted.
 

@@ -10,9 +10,13 @@
 
 **Assembly audit (2026-12-27):** [final/v1/assembly-path-audit.md](final/v1/assembly-path-audit.md): build order, seven traps, metal parts to test now. The builder's answers (28 Dec): hub redrawn ([D-152](decisions.md#d-152)), head fit test ready to print ([04-print/03-head](../04-print/03-head/README.md)), balance bar left for later, phase 7 page corrected.
 
-**Home-build audit (2026-12-30):** [home-build-audit.md](home-build-audit.md): can each live part be made or joined at home with the tools in hand? 177 of 197 yes, 19 need the simpler plans in its §2, 1 needs a small shop job (pinion shaft). Counts after D-157.
+**Home-build audit, closed 2026-12-31 ([D-157](decisions.md#d-157), [D-158](decisions.md#d-158)):** [home-build-audit.md](home-build-audit.md): every live part can be made or joined at home; one small shop job is left (pinion shaft).
 - [x] **No custom circuit boards** (builder, 2026-12-31, [D-157](decisions.md#d-157)). Design, CAD, parts list and wiring guide updated the same day: [04-hand-wired](04-hand-wired/README.md)
-- [ ] **Order the hand-wired parts** ([list](04-hand-wired/README.md#10-to-buy), about ₹250): six Relimate pairs with wires on both halves, 2 dot boards, MAX485 DIP-8, yellow 3 mm LED; jumper wires if none in hand
+- [ ] **Order the hand-wired parts** ([list](04-hand-wired/README.md#10-to-buy), about ₹750): six Relimate pairs with wires on both halves, 2 dot boards, MAX485 DIP-8, yellow 3 mm LED, one 40-pack of 40 cm jumper wires, camera ribbon 0.5 m + 2 straight HDMI plugs, 3 × M2×4 grub screws
+- [ ] **Test 5, camera ribbon on the desk** ([04-hand-wired §7](04-hand-wired/README.md#7-tests-in-this-order)): when the camera, both adapter boards, the ribbon and a microSD card are here. No neck part of the head prints before it passes
+- [ ] **Pinion shaft:** send one spare 60 mm D-shaft to Super Cut; the message is in [D-158](decisions.md#d-158). Not urgent: needed when the yaw stage goes together
+- [ ] **Send Gaurav the new `body_a1_asa.3mf`** (rebuilt 31 Dec), not an older copy: plain rear panel, wider microphone notches
+- [x] The rest of the audit in CAD, BOM and docs (2026-12-31): no rear joints, no charge ports, camera ribbon and neck wall, mic jumper wires, yaw booster on its posts, screws and pins uncut, wheel weights instead of the bar
 - [ ] **Test 1:** all three servos on one line from the Mac, adapter on 3V3, 7.0 V (everything in hand)
 - [ ] **Test 2:** the same from the ESP32 with one 1 kΩ resistor, no adapter (everything in hand). Claude: write the program
 - [ ] Test 3 (freeze the program, motors must stop) and test 4 (Pi link and sound with the motors running; needs a microSD card): [04-hand-wired §7](04-hand-wired/README.md#7-tests-in-this-order)
@@ -48,7 +52,7 @@
 - [x] HN-004 JST GH pre-crimped cables: **one 70-pc pack, 300 mm, ordered and received 2026-12-08** (Anubis RC, 28AWG silicone double-ended, GH-compatible, no housings; about ₹500; the 2026-11-21 "ordered" entry was wrong): 56 of 70 wires used per `final/v1/cad/harness-cut-list.csv` (see BOM HN-004). On receipt: wire ≥ 290 mm end to end, pin click and latch on a genuine JST header
 - [x] ~~HN-004 GH housings~~ (Mouser, 2026-12-08): no GH socket is left, [D-157](decisions.md#d-157). Spares
 - [x] HN-006 tub pair: WAGO 221-415 ordered 2026-11-21 ([D-113](decisions.md#d-113)); qty not reported (3 advised). **Received (builder, 2026-12-08)**; count not reported
-- [ ] HN-006 rear splices (charge ±, switched star ±, shared 5 V ±), [D-124](decisions.md#d-124): soldered inline splices under two layers of plain 2:1 heat-shrink with collars and ties (**no adhesive, D-124 amended 2026-12-08**); make one practice splice and measure its OD against the CAD envelopes (charge Ø6.5, shared 5 V Ø5.0) before building. **Star sleeve ordered 2026-11-21: WOER HST 10 mm (2:1, no adhesive), builder's choice instead of 9.5 mm 3:1 adhesive**: it is the star splices' outer layer over a 6 mm 2:1 inner
+- [x] ~~HN-006 rear splices~~: gone, [D-158](decisions.md#d-158). Every rear wire solders into its own hole on the power switch or the shared 5 V regulator ([table](04-hand-wired/README.md#5a-rear-power-no-joints)). The star sleeve is a spare
 - [x] ~~CH-099 shunt~~ (ordered 2026-11-21): not used, [D-157](decisions.md#d-157). Spare
 - [ ] XT30 pairs for `J-PK`, `J-BAT`, `J-CHASSIS` ([D-144](decisions.md#d-144), 2026-12-15; replaced the Micro-Fit+ pairs of D-123 after element14 India cancelled the 223794-0201 plug housings and the 215953-0041 male terminals stayed out of stock): 2 F + 3 M from the fioparts CH-101 lot (not yet arrived) + 1 AMASS XT30U female + 1 spare male added to a Robu cart 2026-12-15 (HN-002). Female on the live side. Ask element14 to cancel the 215759-1002 receptacles and 206460-0041 females if not shipped. J6 rear break: JST-XH 5S extension lead cut in half, Robu ₹88, ordered 2026-12-15 (HN-012).
 - [x] ~~Micro-Fit 3.0 housings and terminals~~ (received 2026-12-08): not used, [D-157](decisions.md#d-157). Every plug that was Micro-Fit is now half of a 2S balance lead or gone with its board
@@ -60,7 +64,7 @@
 
 ## D-123 CAD changes (droid edits in `final/v1/cad`)
 
-- [ ] **PH balance break envelope.** When the PH set arrives, measure the mated pair with the soldered W02B tails (L × W × H) and the lead OD. Replace `M12_JST_PA_3P_BALANCE_BREAK_MATED_PAIR` in `makad-v1.step.py` (DROID_CUTS area, PA comment near line 845) with a `M12_JST_PH_3P_BALANCE_BREAK_MATED_PAIR` of the measured size; update its mass row in `check_d095_mass.py` (was 0.5 g E) and the name in every check that matches it: `check_balance_channel.py`, `check_chassis_harness.py` (W02P/W02B patterns), `check_bay_rear.py`, `check_bay_tray.py`, `check_bay_tub.py`. Run `check_balance_channel.py`; if it fails, re-turn the pair in the 13.5 mm channel before touching the walls
+- [x] ~~PH balance break envelope~~: no break ([D-156](decisions.md#d-156))
 - [ ] **J-BAT gender label.** D-123 puts the receptacle on J-BAT's chassis half. Rename `J_BAT_MICROFIT_PLUS_1X2_RECEPTACLE_HALF` (body side) to the plug half and the chassis side to the receptacle in `makad-v1.step.py`, `body_harness_endpoints.py` and the chassis harness labels; geometry unchanged. J-PK (pack half receptacle) and J-CHASSIS (body half receptacle) already match; confirm while editing
 - [ ] Rebuild `makad-v1.step` after both edits; run `check_balance_channel.py`, `check_chassis_harness.py`, `check_d106_harness.py` and the three `check_bay_*.py` rather than the full check_layout
 
@@ -72,7 +76,7 @@
 - [ ] BO-016 adapter: BIS CRS number on the label and a 15 V PDO
 - [ ] Measure outlines of M8 (BO-007) and M9 (BO-066) and compare with the D-095 UNMEASURED envelopes
 - [ ] CH-039 (old 2 × M2 × 5 IMU screw row): check whether CH-110 covers it, then retire or order
-- [ ] D-121 M2 pan heads (HD-006/010/011/032): heads ≤ Ø4.0 × 1.6 and machine thread; HD-032 horn hub ≤ Ø9.6; taller HD-006 heads clear beside the ear slots; cut 3–4 of the M2 × 6 pan heads to 3.0 ± 0.1 mm for HD-010 (nut on while cutting; no M2 × 3 sold locally)
+- [ ] D-121 M2 pan heads (HD-006/010/011/032): heads ≤ Ø4.0 × 1.6 and machine thread; HD-032 horn hub ≤ Ø9.6; taller HD-006 heads clear beside the ear slots. Nothing is cut (D-158)
 
 ## Feetech release order (moved from the retired feetech-migration-status.md, 2026-10-07)
 
@@ -88,7 +92,7 @@ Bench protocol: [03-head/v1/feetech-bench-protocol.md](03-head/v1/feetech-bench-
 
 ## D-107 physical integration (current)
 
-- [ ] **HD-028 HDMI plug vs the Ø18 liner (2026-11-20).** No slim HDMI-A cable surveyed publishes a plug that clears Ø18: Kramer C-HM/HM/PICO is 16 × 8 mm (17.9 mm diagonal, 0.05 mm spare) and Lindy CROMO Slim is 19 × 7 mm. The fdealz 50 cm 2-pack being bought is a bench/measurement cable (flat). On receipt, measure plug W × T and boot; if the diagonal is over about 17.3 mm, design split inserts for the bare Ø21 bore ([d107-corrections.md](final/v1/d107-corrections.md)). Buy a round thin 0.5 m A–A cable for the neck before the motion tests
+- [x] ~~HD-028 HDMI plug vs the Ø18 liner~~: no plug passes the neck any more, only a flat ribbon ([D-158](decisions.md#d-158)); test 5 above
 - [x] **Camera chain ordered 2026-11-20:** B0091 pack of 2 (HD-023), 150 mm 15-pin FFC (HD-026), Arducam B0210 (HD-027), 50 cm HDMI (HD-028), W47 silicone wire (HD-021). Seller/price still to record on receipt
 
 CAD/electrical implementation is recorded in [d107-execution.md](final/v1/d107-execution.md). Before release: receive and measure the slim HDMI plugs, B0091 adapters, the neck plugs; verify the servo pin order; identify the display's power and RS-485 sockets; run C0–C4 camera gates, head-link/servo-bus/rail checks, strain-relief pull checks and first-hour wear inspection. The moved servo-wire anchor has at least1.54mm nominal screw clearance in the CAD sweep; verify actual wire dress before motion. Weigh printed parts and the cable; confirm tipping. No board, cable or print has been ordered by this work.
@@ -123,7 +127,7 @@ CAD Levels 0–6 done ([review](05-harness/body-design-review.md)). Remaining:
 - [x] ~~2-way header at the button buffer~~: no buffer and no plug ([D-157](decisions.md#d-157)); the red button's wires end in its own screw terminals
 - [x] Adhesive cable clips for the shell-dressed W27: 20 ordered 2026-11-21
 - [x] Order samples: Molex C-Grid III 2×3 latching headers/housings ×4 + spares, 2-way speaker inline pair (the Micro-Fit 3.0 1×6 J6 pair and AWG26–30 contacts were ordered 2026-11-21, D-123) — ordered 2026-11-21: 6 × 90142-0006 housings + 30 × 28–26 AWG C-Grid III female terminals; speaker and W40 breaks are 2 × 43645-0200 + 2 × 43640-0201 (HN-003). Hub-side mating header PN still to confirm on receipt
-- [ ] Weigh the built harness; re-run `MAKAD_D109_MASS=1 check_d107_mass.py`; keep copper ballast until steel shows ≥ 3 %
+- [ ] Weigh the built harness and re-run `MAKAD_D109_MASS=1 check_d107_mass.py`; the tip test decides about the balance weights (CH-013)
 - [x] Rebuild `makad-v1.step` (inspection)
 - [x] Rebuild the presentation STEP
 

@@ -17,7 +17,7 @@ Method:
 | T4 | Yaw servo | "From below" | Straight up it hits the frame 20 mm early. With the body on the chassis there is no way in at all | On the bench: start about 7 mm forward, raise, slide back for the last 20 mm. Finish it before the body goes on the chassis |
 | T5 | Pinion glued with 641 | Loctite 641 on the aluminium half | The shell, the bearing cartridge and the servo are all locked in while the pinion is on. 641 holds that half with about 150–270 N (`E`), and Henkel advises against it on thermoplastics (stress cracking); PETG is all round it | No glue until the yaw tests pass. The head disc sits 0.4 mm above the peg, so it can't come off |
 | T6 | Collar set screws | Two M3 × 3 from +Y | Fine at D-120; since D-131 the servo-bus plugs sit in the key's path | Tighten them before the servo hub board is plugged in |
-| T7 | Balance bar "later" | Fit only if the robot tips | Its screws go in from above, under the regulator plate, the tray and the Pi | Decide before the regulator plate goes on (§6) |
+| T7 | Balance bar "later" | Fit only if the robot tips | Its screws would go in from above, under the regulator plate, the tray and the Pi | **Solved ([D-158](../../decisions.md#d-158)):** stick-on wheel weights go in from below, hatch off, body on |
 
 Confirmed fine: battery pack, four M4 body bolts, bearing cartridge, neck gear, skins, display frame, head into the yoke, pivot pin, horn screws, leg screws, disc screws.
 
@@ -64,7 +64,7 @@ The Ø16.0 bearing seats on the axle printed at 15.6–15.9, and were redrawn at
 | Roll bearings in block | 15 | 15.1 | Not printed |
 | Pivot bearing in leg | 10 | 10.1 | Not printed |
 | Spindle and pin D-holes | 6 | 6.1 | Not printed |
-| Stop pins | 2 | 2.0 | Not printed: drill Ø2 first |
+| Stop pins | 2 | 2.0 | Not printed: size from the fit test; whole 10 mm pins, pushed in flush (D-158) |
 
 Never press a bearing on dry to "see if it fits". Slip it on by hand or stop.
 
@@ -83,11 +83,11 @@ Never press a bearing on dry to "see if it fits". Slip it on by hand or stop.
 
 The metal is not the weak point; the plastic holding it is. The 0.30 N·m yaw limit is a CAD assumption. **Corrected 2026-12-28:** firmware rule FW-S1 already asks for a torque limit, but its 1.5 A candidate allows about 1.2 N·m, four times what the gears are sized for. FW-S7 now says to start at 20 % or less with the pinion on. Don't turn the head by hand with the yaw servo on.
 
-Tools: the only metal-to-metal press left is the Ø2 peg into the aluminium half. A vice with soft jaws does it.
+Tools: no metal-to-metal press is left. The yaw peg is an M2 × 4 grub screw glued into the aluminium half ([D-158](../../decisions.md#d-158)).
 
 ## 6. Builder's answers (2026-12-28)
 
 1. **Drive hub:** redrawn, [D-152](../../decisions.md#d-152).
 2. **Head prints:** fit test first, [04-print/03-head](../../../04-print/03-head/README.md).
-3. **Balance bar:** left out until the robot is tip-tested. Adding it later means taking off the body and the regulator plate. Firmware caps the acceleration until then (FW-B5).
+3. **Balance weight:** nothing until the robot is tip-tested. If it tips, stick-on wheel weights from below ([D-158](../../decisions.md#d-158)); the body stays on. Firmware caps the acceleration until then (FW-B5).
 4. **3D page:** phase 7 corrected. Its own motion was replayed on the CAD at 401 moments with no overlap. That also showed the set screw catching the plate's groove by 0.2 mm, so the housing stays 0.3 mm loose until the set screw is in.

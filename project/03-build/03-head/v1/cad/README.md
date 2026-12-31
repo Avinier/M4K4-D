@@ -214,7 +214,7 @@ is the order they now imply.
    - Fit the bearing cartridge to the pitch frame (four M2 × 25 from above).
    - **Corrected 2026-12-27 for D-120's horn and collar:** put the horn + collar in the gap behind the block first, then the roll servo from behind; with the servo bolted in they can't reach the spline. The pitch servo slides into its open bracket from the front and below, before the cradle ([audit §2](../../../final/v1/assembly-path-audit.md#2-build-order)).
    - Fit the roll servo and coupler, and the pitch servo on its collar. Press its horn onto the spline, without the centre screw.
-   - Press the Ø2 pitch-stop dowel into the frame lug.
+   - Push the Ø2 × 10 pitch-stop pin into the frame lug, flush with its inner face, and the roll-stop pin into the cradle's boss, flush with its front (whole pins, [D-158](../../../decisions.md#d-158)).
    - Push the Ø6 roll spindle through the bearings into the coupler. Slide the cradle onto the spindle's D-flat and drive the M3 × 5 set screw (HD-012) from above, then clamp the coupler.
 2. **Shell and display frame.**
    - The skin is two halves, split at the ear line (Z 42) through the stalk ports. Raise the lower half from below round the cradle's ear stalks.
@@ -224,7 +224,7 @@ is the order they now imply.
 3. **Display.**
    - Stick the four foam pads (HD-015) on the display's M3 standoffs.
    - Slide the display in from the front, past the side bosses' flats, until the pads touch the frame.
-   - Fit the bezel: the two Z 16 screws are M2 × 8 into skin inserts. The four upper screws are M2 × 18 (HD-014) through their bosses into the frame's inserts. They clamp the bezel, both skin halves and the frame together.
+   - Fit the bezel: the two Z 16 screws are M2 × 8 into skin inserts. The four upper screws are M2 × 20 (HD-014, uncut) through their bosses into the frame's inserts. They clamp the bezel, both skin halves and the frame together.
    - To remove the display, take out the six front screws and draw the bezel and display forward. The frame stays behind.
 4. **Into the yoke.**
    - On the bench, fit the legs to the disc. Screw the disc to the body hub.

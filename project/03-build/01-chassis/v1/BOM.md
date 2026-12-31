@@ -23,7 +23,7 @@ The subsystem geometry is [chassis-v1.step.py](cad/chassis-v1.step.py) and [body
 | CH-068 | 1.2 mm TCRT height shim (D-079); two fitted retain nominal datum Z 10 with the recessed keel flat. Print four; three/four fitted need requalification | 2 | DESIGN |
 | CH-011 | Battery tub bottom hatch: four M3 screws, two strap slots ([D-030](../../decisions.md#d-030)) | 1 | DESIGN |
 | CH-012 | Turned aluminium stub (6061-T6/6082-T6, [D-135](../../decisions.md#d-135); was steel): bearing seats, D-shaft bore, Ø21 flange and spigot with an M3 tapped end for the hub cap ([D-007](../../decisions.md#d-007), [D-033](../../decisions.md#d-033), [D-071](../../decisions.md#d-071)) | 2 | DESIGN |
-| CH-013 | 9 × 60 × 19 mm steel ballast bar | 1 | DESIGN |
+| CH-013 | Balance weight, only if the robot tips: stick-on steel wheel weights, 19 mm wide, two layers × 60 mm on the tub's front wall ([D-158](../../decisions.md#d-158); was a machined bar) | 1 lot | DEFERRED |
 | CH-051 | Printed bearing housing, Ø3.2 screw holes, printed inboard face down ([D-007](../../decisions.md#d-007), [D-071](../../decisions.md#d-071)) | 2 | DESIGN |
 | CH-052 | 1.2 mm aluminium bearing retaining cap | 2 | DESIGN |
 | CH-089 | Axle alignment plug: printed tool that holds the motor shaft on the housing axis while the face screws are tightened; kept for motor refits ([D-071](../../decisions.md#d-071)). Ø15.96 body, a close sliding fit printed after the seat is tuned ([D-072](../../decisions.md#d-072)) | 1 | DESIGN |
@@ -90,7 +90,7 @@ The canonical [project BOM](../../BOM.csv) and this chassis snapshot are the sou
 | CH-035 | [M4 × 12 hex-socket button-head SS304 screw](https://onlyscrews.in/products/hex-allen-button-head-m4-x-12-screw-pack-of-20), reported available | 4 | CANDIDATE |
 | CH-036 | [M4 SS304 plain hex nut](https://onlyscrews.in/products/m4-nut-ss-304), in the front-left body-foot cassette | 1 | CANDIDATE; front-left cassette only (D-077) |
 | CH-037 | [Ø4 × 8 mm hardened body locating pin](https://onlyscrews.in/products/m4-x-8mm-hard-dowel-pins-dia-4mm-length-8mm) | 2 | CANDIDATE |
-| CH-038 | [M3 × 12 Phillips CSK mild-steel black-oxide ballast screw](https://onlyscrews.in/products/m3-x-12mm-phillips-countersunk-csk-mild-steel-black-oxide-screw-dia-3mm-length-12mm) | 2 | CANDIDATE |
+| CH-038 | [M3 × 12 Phillips CSK mild-steel black-oxide ballast screw](https://onlyscrews.in/products/m3-x-12mm-phillips-countersunk-csk-mild-steel-black-oxide-screw-dia-3mm-length-12mm) | 2 | SUPERSEDED, [D-158](../../decisions.md#d-158) |
 | CH-039 | M2 × 5 IMU screw | 2 | CANDIDATE |
 | CH-048 | [ISO 7380 M3 × 8 tyre clamp-ring screw](https://onlyscrews.in/products/hex-allen-button-head-m3-x-8-screw-pack-of-20) | 12 | CANDIDATE |
 | CH-049 | [M3 × ~4 mm rim heat-set insert](https://onlyscrews.in/products/m3-x-4mm-3d-printing-brass-threaded-inserts-dia-3mm-length-4mm) | 12 | CANDIDATE; in hand 2026-10-30, enough for the build |

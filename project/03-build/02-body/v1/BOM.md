@@ -14,7 +14,7 @@ The model basis is [body_v1_model.py](cad/body_v1_model.py). The project BOM car
 |---|---|---:|---|
 | BO-019 | Open-bottom faceted body shell, one print with four frame bosses, four mic bosses, wheel-arch seats, the +Y fan grille/collar and both internal service-panel frames | 1 | DESIGN |
 | BO-020 | Front service panel print with open Ø46 speaker aperture and cup | 1 | DESIGN |
-| BO-021 | Rear service panel print with power-button well, charge-inlet pad and vent slots | 1 | DESIGN |
+| BO-021 | Rear service panel print with power-button well and vent slots; no charge ports ([D-158](../../decisions.md#d-158)) | 1 | DESIGN |
 | BO-022 | Front internal service-panel frame with four insert bosses, **printed as part of BO-019** ([D-045](../../decisions.md#d-045)) | 1 | DESIGN |
 | BO-023 | Rear internal service-panel frame with four insert bosses, **printed as part of BO-019** (D-045) | 1 | DESIGN |
 | BO-024 | Amber rear-button bezel, separate trim print (D-055 removed the front badge land) | 1 | DESIGN |
@@ -64,7 +64,7 @@ The Pi's four M2.5 holes are modeled over tray bosses; the Active Cooler's push-
 | BO-046 | Scissor pinion, two m1 z37 halves: 2.0 mm PETG sprung half below, aluminium fixed half above ([D-125](../../decisions.md#d-125)), 1.5 mm since [D-136](../../decisions.md#d-136) (no 2 mm sheet to be had). [D-127](../../decisions.md#d-127): the sprung half gets a counterbore and groove that catch the spring's upper arm, and its peg slot is mirrored for the right-hand spring | 1 assembly (2 halves) | DESIGN |
 | BO-047 | Ø5 h6 steel D-shaft, 26.0–26.5 mm ([D-152](../../decisions.md#d-152); was 17.4), full-length flat, no tapped hole ([D-125](../../decisions.md#d-125)) | 1 | CANDIDATE |
 | BO-048 | MISUMI economy torsion spring C-UA90R6-4-1 (SUS304, ID 6, wire 1.0, OD 8, 4 coils, 90° arms, right-hand), about 0.053 N·m preload; replaces the custom spring (no maker found, 2026-11-29; [D-127](../../decisions.md#d-127)). Arms trimmed to 4.8 mm from the coil axis. The M2 × 4 countersunk screw is dropped by [D-125](../../decisions.md#d-125) | 1 set | SELECTED (ordered 2026-12-09, MISUMI India) |
-| BO-072 | Pre-wind peg, ISO 8734 Ø2 × 4 m6 dowel pressed into the fixed half, 0.5 mm proud of its top face ([D-125](../../decisions.md#d-125), [D-136](../../decisions.md#d-136)) | 1 | CANDIDATE |
+| BO-072 | Pre-wind peg: an M2 × 4 grub screw glued whole into the fixed half, 0.5 mm proud of its top face ([D-158](../../decisions.md#d-158); was a cut dowel; [D-125](../../decisions.md#d-125), [D-136](../../decisions.md#d-136)) | 1 | CANDIDATE |
 | BO-073 | Yaw spring seat print (PETG): D-bore on BO-047's flat, stands on the cut BO-056 collar; lug and post catch the spring's lower arm ([D-127](../../decisions.md#d-127)) | 1 | DESIGN |
 | BO-049 | Bearing clamp ring print (stationary), with 3 × M2 × 8 thread-forming screws | 1 | DESIGN |
 | BO-050 | Three 22-pin 0.5 mm FFCs, about 200 mm (power, sideband, CSI); CSI needs a 22-to-22 mini-mini Pi camera/display FPC or qualified equivalent, with 0.3 mm end/stiffener compatibility verified against the shared PCB-08/14 ZIF | 1 set | SUPERSEDED by [D-107](../../decisions.md#d-107) |
@@ -88,7 +88,7 @@ The Pi's four M2.5 holes are modeled over tray bosses; the Active Cooler's push-
 | BO-003 | MAX98357AETE+T I²S class-D amplifier, on PCB-05; retired by D-093 | 1 | RETIRED |
 | BO-004 | [ADAU7002ACBZ-R7](https://in.element14.com/analog-devices/adau7002acbz-r7/tdm-conversion-ic-2-channel-wlcsp/dp/4028782) PDM-to-I²S converter, on PCB-05 (element14 India 4028782; LCSC C481886); distributor description "Audio Control, Sample Rate Converter, 1.62V to 3.6V, I2S, TDM, WLCSP, 8 Pins, -40 °C"; retired by D-093 | 2 | RETIRED |
 | BO-005 | Mic board PCB-06, 12 × 14 mm, with one Infineon IM73D122V01; shell-mounted ([D-037](../../decisions.md#d-037)); L and R assembly variants set the mic's LR strap ([D-066](../../decisions.md#d-066)); retired by D-093 | 4 assemblies | RETIRED |
-| BO-006 | Audio cable set: W12, W26, W27 × 4, W28 | 1 set | HOLD |
+| BO-006 | 40 cm socket-to-socket jumper wires, 40-pack: mics and Pi ([D-158](../../decisions.md#d-158)) | 1 pack | CANDIDATE |
 | BO-012 | [Infineon IM73D122V01XTMA1 PDM mic](https://in.element14.com/infineon/im73d122v01xtma1/mems-microphone-pdm-122db-pg-llga/dp/4125831) (element14 India 4125831), one per BO-005 board; buy 6 for reflow spares ([D-036](../../decisions.md#d-036)); bought by the builder and supplied to the PCB-06 fab ([D-066](../../decisions.md#d-066)); retired by D-093 | 4 | RETIRED |
 | BO-013 | M2 × 4 pan-head thread-forming screw for plastics, two per mic board into the shell boss ([D-037](../../decisions.md#d-037)); retired by D-093 | 8 | RETIRED |
 | BO-014 | Mic port gasket, closed-cell foam ring Ø6.5/Ø2.0 × 1.0 mm, compressed 30% in the boss pocket ([D-037](../../decisions.md#d-037)); cut from Robu EVA foam tape, 50 mm × 5 m, 1 mm (builder-reported 2026-10-04); retired by D-093 | 4 | RETIRED |
