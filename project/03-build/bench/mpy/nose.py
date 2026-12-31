@@ -5,7 +5,8 @@
 # Guide: visuals/nose-sensor. Not run on the ESP32 yet (logic checked on the Mac, 2026-12-30).
 #   .venv/bin/mpremote connect <port> cp mpy/nose.py :
 #   .venv/bin/mpremote connect <port> exec "import nose; nose.distance(30)"
-# In step order: distance(), touch(), both(), teach(cm), rest(), presses(), go(). read() is for the drive program.
+# In step order: distance() (A3, B4, D1), teach(cm) (D2), go() (D3). read() is for the drive program.
+# touch(), both(), rest() and presses() are only for the touch chip, which the guide no longer has.
 import json
 import time
 from machine import ADC, Pin
@@ -104,7 +105,7 @@ def _watch(seconds, every_ms, line):
 
 
 def distance(seconds=30):
-    """A3: the sensor's own volts. About 0.4 V at 80 cm, 2.3 V at 10 cm, falling again closer in."""
+    """A3, B4, D1: the sensor's own volts. About 0.4 V at 80 cm, 2.3 V at 10 cm, falling again closer in."""
     def line():
         v = dist_volts()
         return "%.2f V  about %2d cm  %s" % (v, to_cm(v), _bar(v))
@@ -112,7 +113,7 @@ def distance(seconds=30):
 
 
 def touch(seconds=30):
-    """B5: the touch chip's volts. About 1.65 V with no magnet near; must rise with the dotted side near."""
+    """The touch chip's volts. About 1.65 V with no magnet near; must rise with the dotted side near."""
     lo, hi = [9.0], [0.0]
 
     def line():
@@ -124,7 +125,7 @@ def touch(seconds=30):
 
 
 def both(seconds=30):
-    """B7 and D1: both sensors side by side."""
+    """Both sensors side by side."""
     if TOUCH_FITTED:
         _watch(seconds, 300, lambda: "distance %.2f V   touch %.2f V" % (dist_volts(), touch_volts()))
     else:
@@ -143,7 +144,7 @@ def teach(cm):
 
 
 def rest():
-    """D2: hands off the cap. Stores the touch chip's resting volts."""
+    """Hands off the cap. Stores the touch chip's resting volts."""
     v = sorted(touch_volts() for _ in range(25))[12]
     if 0.5 < v < 2.8:
         CAL["rest"] = round(v, 3)
@@ -154,7 +155,7 @@ def rest():
 
 
 def presses(want=20, seconds=90):
-    """D2: counts presses and full releases of the cap."""
+    """Counts presses and full releases of the cap."""
     if CAL["rest"] is None:
         print("run rest() first")
         return

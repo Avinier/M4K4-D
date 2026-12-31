@@ -14,7 +14,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | 4 | Floor sensor | Ready | – |
 | 5 | Front distance sensor | Ready | – |
 | 6 | Axles and wheels | **Right axle on and turning (31 Dec)**; wheels not on yet | Hold test; left axle |
-| 7 | Nose touch sensor | **Skipped for now (31 Dec):** the chip's legs are too small to solder by hand | Someone to solder it, or the version with long legs |
+| 7 | Nose touch sensor | **Left out (31 Dec, builder):** the chip's legs are too small to solder by hand | – |
 | 8 | First drive | Blocked | Task 6 |
 | 9 | Battery | Parts of it can start now (guide A2, B4, D1) | Holder and fuses, ordered 30 Dec |
 
@@ -91,14 +91,14 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** the darkest floor gives at least 3× the signal of no floor. Pulling a wire out reads as "no floor", so the robot would stop.
 
 ## 5. Front distance sensor (Sharp GP2Y0A21)
-**Guide, with task 7:** [Get the nose working, 17 3D steps](https://claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke). Do both tasks from it: the touch chip sits under this sensor, so both go in together (D-154). Program: `bench/mpy/nose.py` (not run on the ESP32 yet).
+**Guide:** [Get the nose working, 13 3D steps](https://claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke), distance sensor only. Program: `bench/mpy/nose.py` (not run on the ESP32 yet).
 
 **Need:** sensor, wires, 3 × 10 kΩ resistors, 3-pin white plug (test only), nose lid, 1 × M2×8 countersunk screw.
 
-**Wires:** Vcc → **5V**, GND → G, Vo → 10 kΩ → pin 1, with 2 × 10 kΩ in a row from pin 1 to G. Don't skip these resistors: they protect the ESP32. Five wires for both nose sensors, **21 cm** each (path 17 + 1 + 3), soldered on the sensor's back, behind the socket.
+**Wires:** Vcc → **5V**, GND → G, Vo → 10 kΩ → pin 1, with 2 × 10 kΩ in a row from pin 1 to G. Don't skip these resistors: they protect the ESP32. Three wires, **21 cm** each (path 17 + 1 + 3), soldered on the sensor's back, behind the socket.
 - [ ] Test on the desk first, before soldering anything
 - [ ] **Leave both mounting ears on** (31 Dec: the printed nose has a pocket for each, and they fit); solder the wires to its pins
-- [ ] Run all five wires (both sensors) out through the nose channel, the small hole under the crossmember and up onto the front deck
+- [ ] Run the three wires out through the nose channel, the small hole under the crossmember and up onto the front deck
 - [ ] Set the sensor on the nose floor, lenses forward; fit the lid
 - [ ] Test again
 
@@ -122,11 +122,11 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
 
 ## 7. Nose touch sensor
-**Skipped for now (31 Dec, builder):** the chip's legs are too small to solder by hand. Task 5 goes on without it: three wires (red, black, yellow), guide steps B3, B4, B5 and C2 left out. The first drive doesn't need it, but the robot won't feel a bump: drive slowly, hand on the supply switch. To add it later, take out the lid screw, the lid and the distance sensor, then set `TOUCH_FITTED = True` in `nose.py`. Ways: a phone repair shop solders the three wires, or the DRV5055 with long legs (TO-92). On paper that one fits the printed slot (4.0 × 1.5 mm body, 4.4 × 1.8 mm free) but sits about 1 mm deeper; check it in the CAD before buying.
+**Left out (31 Dec, builder):** the chip's legs are too small to solder by hand. Task 5 goes on without it, on three wires (red, black, yellow), and the guide no longer has the touch steps; the version that does is in Git at `5a086a07`. The first drive doesn't need it, but the robot won't feel a bump: drive slowly, hand on the supply switch. To add it later, take out the lid screw, the lid and the distance sensor, then set `TOUCH_FITTED = True` in `nose.py`. Ways: a phone repair shop solders the three wires, or the DRV5055 with long legs (TO-92). On paper that one fits the printed slot (4.0 × 1.5 mm body, 4.4 × 1.8 mm free) but sits about 1 mm deeper; check it in the CAD before buying.
 
 **Need:** 2 springs, magnet, touch cap, DRV5055 chip, 1 × 100 nF (marked 104), epoxy.
 
-**Decided 30 Dec (D-154): no circuit board**, the wires go straight on the chip. Steps B3 to D3 of the guide in task 5.
+**Decided 30 Dec (D-154): no circuit board**, the wires go straight on the chip.
 
 **Wires:** power → 3V3, GND → G, signal → pin 2.
 - [ ] Solder the thin wires, then test with the magnet (the chip is too small for the breadboard). Mark the magnet side that makes the reading go up: it faces the chip

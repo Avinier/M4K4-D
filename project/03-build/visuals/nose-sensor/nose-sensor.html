@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nose sensor guide</title>
-<meta name="claude:search" content="Step-by-step 3D build guide for the nose of a small robot: testing a Sharp distance sensor, wiring it and a tiny touch chip, fitting both with a lid, springs and cap, then checking go, slow and stop. 17 animated steps with a turnable 3D model, wire tables, checks and tick boxes.">
+<meta name="claude:search" content="Step-by-step 3D build guide for the nose of a small robot: testing a Sharp distance sensor, soldering its three wires, fitting it with a lid, springs and cap, then checking go, slow and stop. 13 animated steps with a turnable 3D model, wire tables, checks and tick boxes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -93,8 +93,6 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .note h3{color:var(--muted)}
 .warn{background:var(--warn-soft)}
 .warn h3{color:var(--warn)}
-.skip{background:var(--accent-soft)}
-.skip h3{color:var(--accent)}
 .done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
 .done input{width:18px;height:18px;accent-color:var(--ok)}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -165,14 +163,14 @@ body{margin:0}
 <div class="page">
   <header class="top">
     <h1>Get the nose working</h1>
-    <p class="lede">Chassis tasks 5 and 7 in one go, 17 steps. The nose sees what’s ahead and feels when it bumps into something. You test the distance sensor first, give both sensors their wires, fit everything, then teach it when to stop. Drag the picture to turn it, scroll or pinch to zoom, arrow keys to change step.</p>
+    <p class="lede">Chassis task 5, in 13 steps. The nose sees what’s ahead, so the robot can stop before it hits something. You test the distance sensor first, solder its wires, fit it in the nose, then teach it when to stop. Drag the picture to turn it, scroll or pinch to zoom, arrow keys to change step.</p>
     <ul class="order" aria-label="The four parts">
       <li><b>A · Distance sensor on the desk</b><span>No solder yet</span></li>
-      <li><b>B · Wires on</b><span>Fit check, five wires, both sensors tested</span></li>
-      <li><b>C · Into the nose</b><span>Thread, glue overnight, lid, cap</span></li>
+      <li><b>B · Wires on</b><span>Fit check, three wires, tested again</span></li>
+      <li><b>C · Into the nose</b><span>Thread, sensor, lid, cap</span></li>
       <li><b>D · Make it work</b><span>Teach it, then go, slow, stop</span></li>
     </ul>
-    <p class="later"><strong>Something not here yet?</strong> No touch chip, or its legs are too small to solder: go on without it. Skip B3, B4, B5 and C2, and follow the “No touch chip?” box in the other steps. It can go in later: take out one screw, and the lid and the sensor come out. No springs: do everything except the cap. No 3-pin plug: start with part B and test in B7.</p>
+    <p class="later"><strong>Something not here yet?</strong> No springs: do everything except the cap. No 3-pin plug: start with part B and test in B4.</p>
   </header>
 
   <section class="workspace" aria-label="Current step">
@@ -193,7 +191,6 @@ body{margin:0}
     <article class="card" id="card" aria-live="polite">
       <p class="card-part" id="cardPart">Part</p>
       <h2 id="cardTitle">Step</h2>
-      <div class="block skip" id="cardSkipWrap" hidden><h3>No touch chip?</h3><p id="cardSkip" style="margin:0"></p></div>
       <ol id="cardBody"></ol>
       <div id="cardWires" hidden></div>
       <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><p id="cardWarn" style="margin:0"></p></div>
@@ -204,7 +201,7 @@ body{margin:0}
   </section>
 
   <section aria-labelledby="ixHead">
-    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount">0 of 17 done</p></div>
+    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount">0 of 13 done</p></div>
     <div class="parts" id="index"></div>
   </section>
 
@@ -212,23 +209,20 @@ body{margin:0}
     <div class="section-head"><h2 id="kitHead">Get these ready</h2><p>You don’t need the bench supply for this one.</p></div>
     <div class="kit-grid">
       <div class="kit"><h3>Look for these first</h3><ul>
-        <li>Touch chips DRV5055Z3, printed 55Z3, from Mouser: three ordered 19 Nov</li>
         <li>2 small springs from MISUMI: ordered 9 Dec</li>
         <li>3-pin white plug with wires: maybe in the sensor’s bag, otherwise the battery one ordered 21 Nov</li>
-        <li>3 × 10 kΩ resistors</li>
-        <li>1 small capacitor marked 104, from the Elegoo kit</li></ul></div>
+        <li>3 × 10 kΩ resistors</li></ul></div>
       <div class="kit"><h3>Parts you have</h3><ul>
         <li>Sharp distance sensor (one, no spare)</li>
         <li>Nose lid and cap, printed</li>
         <li>1 × M2×8 countersunk screw</li>
-        <li>Magnet, 3 × 1.5 mm (one, no spare)</li>
-        <li>5 whole thin wires with contacts, 30 cm: red, black, yellow, white, blue</li>
-        <li>Heat-shrink: thin (about 1.5 mm) and one piece of about 5 mm</li>
-        <li>Araldite, clear tape, a bit of cereal-box card</li>
-        <li>3 jumpers with pins on both ends, 5 cut-off resistor legs</li></ul></div>
+        <li>3 whole thin wires with contacts, 30 cm: red, black, yellow</li>
+        <li>Thin heat-shrink (about 1.5 mm)</li>
+        <li>Tape</li>
+        <li>3 jumpers with pins on both ends, 3 cut-off resistor legs</li></ul></div>
       <div class="kit"><h3>Tools</h3><ul>
         <li>Soldering iron with a fine tip, thin solder, flux, tweezers</li>
-        <li>Side cutters, craft knife, marker</li>
+        <li>Side cutters, craft knife, pen</li>
         <li>Meter with volts and beep modes</li>
         <li>Small Phillips screwdriver</li>
         <li>12 cm of stiff bare wire, for threading</li>
@@ -240,19 +234,15 @@ body{margin:0}
   <section aria-labelledby="prHead">
     <div class="section-head"><h2 id="prHead">The test program</h2><p>Say “go” and I run these for you. Not run on the ESP32 yet.</p></div>
     <div class="cut-wrap"><table class="cut"><thead><tr><th>Step</th><th>Command</th><th>What it does</th></tr></thead><tbody>
-      <tr><td>A3</td><td class="v">nose.distance()</td><td>Shows the distance sensor’s volts and the centimetres</td></tr>
-      <tr><td>B5</td><td class="v">nose.touch()</td><td>Shows the touch chip’s volts</td></tr>
-      <tr><td>B7, D1</td><td class="v">nose.both()</td><td>Shows both, side by side</td></tr>
+      <tr><td>A3, B4, D1</td><td class="v">nose.distance()</td><td>Shows the distance sensor’s volts and the centimetres</td></tr>
       <tr><td>D2</td><td class="v">nose.teach(20)</td><td>Stores what the sensor reads at 20 cm; same for 10, 40 and 80</td></tr>
-      <tr><td>D2</td><td class="v">nose.rest()</td><td>Stores the cap’s resting value</td></tr>
-      <tr><td>D2</td><td class="v">nose.presses()</td><td>Counts 20 presses, each one released</td></tr>
       <tr><td>D3</td><td class="v">nose.go()</td><td>Says GO, SLOW or STOP, and why</td></tr>
     </tbody></table></div>
-    <p class="cut-note">The file is bench/mpy/nose.py. It’s set to run without the touch chip for now; I switch that on once the chip is in. It stops below 20 cm and only goes again past 30 cm. The 20, 30 and 40 cm are my starting values; we can change them after the first drive.</p>
+    <p class="cut-note">The file is bench/mpy/nose.py. It stops below 20 cm and only goes again past 30 cm. The 20, 30 and 40 cm are my starting values; we can change them after the first drive.</p>
   </section>
 
   <footer>
-    <p>The chassis, nose, lid, cap, springs and the distance sensor’s shape come from the robot’s CAD. Its pin order comes from Sharp’s drawing, and the touch chip’s legs from Texas Instruments’ datasheet. Wire curves, tools and the numbers in the pictures are examples, and the book’s distances in D1 and D3 are drawn shorter than they are.</p>
+    <p>The chassis, nose, lid, cap, springs and the distance sensor’s shape come from the robot’s CAD. Its pin order comes from Sharp’s drawing. Wire curves, tools and the numbers in the pictures are examples, and the book’s distances in D1 and D3 are drawn shorter than they are.</p>
   </footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -265,13 +255,12 @@ const $ = s => document.querySelector(s);
 const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 // cams: [time in seconds, camera, target]; c:true means CAD millimetres (X forward, Y left, Z up)
 const STEPS = [
- {id:'a1',part:'A',title:'What goes in the nose',summary:'Two sensors, a lid, two springs and a cap.',
+ {id:'a1',part:'A',title:'What goes in the nose',summary:'The distance sensor, a lid, two springs and a cap.',
   body:['The distance sensor looks straight ahead through the slot in the cap.',
-   'The touch chip is tiny. It sits low in the nose, on the robot’s left, just behind the cap.',
-   'The cap carries a small magnet. Push the cap in, the magnet comes closer, and the chip feels it.',
-   'Two springs push the cap back out.'],
+   'The lid holds the sensor down, with one screw.',
+   'Two springs push the cap back out when something presses it in.'],
   check:['You’ve laid out the parts from the list further down.'],
-  note:'Neither sensor looks at the floor. That’s the job of the one at the back.',
+  note:'This sensor doesn’t look at the floor. That’s the job of the one at the back.',
   dur:11,size:150,cams:[[0,[262,150,205],[122,52,0]]]},
  {id:'a2',part:'A',title:'Connect the distance sensor',summary:'Its plug, three resistors, three jumpers. No solder.',
   body:['USB out. Hold the sensor with its back to you and the white socket up. Push the 3-pin plug in.',
@@ -281,7 +270,7 @@ const STEPS = [
   wires:{head:['Wire','Breadboard','ESP32 pin'],rows:[['Left (5 V)','row 1','5V'],['Right (signal)','row 3','–'],['Middle (ground)','row 15','G'],['Between resistors 1 and 2','row 7','1']]},
   warn:'Check left and middle twice before the USB goes in. The wrong way round can kill the sensor, and there’s no spare.',
   check:['Each resistor reads about 10 kΩ on the meter.','The three jumpers are in rows 1, 7 and 15.'],
-  note:'The sensor runs on 5 V, but pin 1 takes 3.3 V at most. The resistors pass on two thirds of the signal. No plug that fits? Don’t force jumpers into the socket. Do part B first, leaving B1 for later, and test in B7.',
+  note:'The sensor runs on 5 V, but pin 1 takes 3.3 V at most. The resistors pass on two thirds of the signal. No plug that fits? Don’t force jumpers into the socket. Do part B first and test in B4.',
   dur:12,size:170,cams:[[0,[96,170,215],[42,6,8]]]},
  {id:'a3',part:'A',title:'Test it from 80 to 10 cm',summary:'A sheet of paper, coming closer.',
   body:['Meter on DC volts, black probe on row 15, red on row 7. USB in, your hand 10 cm in front of the lenses: about 1.5 V.',
@@ -290,159 +279,98 @@ const STEPS = [
    'Then go even closer, once, to see the number fall again.'],
   warn:'More than 2.2 V on row 7? USB out, and check the resistors before pin 1 sees more of it.',
   check:['About 0.4 V at 80 cm, rising smoothly to about 2.3 V at 10 cm.','No jumps when you wiggle the wires.'],
-  note:'Closer than about 8 cm the number drops, as if the paper had moved away again. That’s how this sensor works, and it’s why the nose also has a touch sensor. The program shows the sensor’s own volts, not the two thirds.',
+  note:'Closer than about 8 cm the number drops, as if the paper had moved away again. That’s how this sensor works, and it’s why the robot has to stop well before that, at 20 cm. The program shows the sensor’s own volts, not the two thirds.',
   dur:13,size:240,sample:true,cams:[[0,[-210,150,190],[150,40,0]],[8,[-210,150,190],[150,40,0]],[10,[-120,110,190],[60,30,0]]]},
-
  {id:'b1',part:'B',title:'Check the fit, ears on',summary:'Nothing to cut: the nose has a pocket for each ear.',
   body:['Lower the sensor straight down into the nose: lenses forward, white socket up, an ear in the pocket on each side.',
    'Press it down until it sits on the floor of the nose.',
    'Try the lid, without its screw: hold it 12 mm too far forward, lower it on, then slide it back.',
-   'Take both out again. The touch chip and the wires go in first.'],
+   'Take both out again. The sensor gets its wires first.'],
   warn:'Don’t cut the ears. This step used to say so, and that was wrong.',
   check:['The top of the black case is about 1 mm below the edge of the nose.','The lid lies flat and slides back all the way.'],
   note:'The ears also stay clear of the cap, even when it’s pushed all the way in.',
   dur:12,size:70,cams:[[0,[218,132,112],[112,46,0]]]},
- {id:'b2',part:'B',title:'Cut five thin wires to 21 cm',summary:'And one short black piece of 6 cm.',
-  skip:'Cut only red, black and yellow. Leave out white, blue and the 6 cm piece.',
-  body:['Take five whole thin wires, 30 cm: red, black, yellow, white and blue.',
-   'Cut 9 cm off one end of each. Keep the short pieces.',
-   'Strip and tin 2 mm at the cut ends of the long pieces.',
-   'From the short black piece, cut 6 cm without its contact. Strip and tin both ends.'],
-  wires:{head:['Wire','Job','Later in the plug'],rows:[['red','5 V for the distance sensor','1'],['black','ground for both','2'],['yellow','distance signal','3'],['white','3.3 V for the touch chip','4'],['blue','touch signal','5']]},
-  check:['Five wires of 21 cm, each with one contact left on.','One black piece of 6 cm.'],
+ {id:'b2',part:'B',title:'Cut three thin wires to 21 cm',summary:'Red, black and yellow.',
+  body:['Take three whole thin wires, 30 cm: red, black and yellow.',
+   'Cut 9 cm off one end of each. Keep the short pieces as spares.',
+   'Strip and tin 2 mm at the cut ends of the long pieces.'],
+  wires:{head:['Wire','Job','Later in the plug'],rows:[['red','5 V','1'],['black','ground','2'],['yellow','distance signal','3']]},
+  check:['Three wires of 21 cm, each with one contact left on.'],
   note:'Why 21 cm: the path from the nose to its plug by the ESP32 is about 17 cm, plus 1 cm to solder and 3 cm to spare.',
-  dur:10,size:240,cams:[[0,[30,285,285],[30,0,2]]]},
- {id:'b3',part:'B',title:'Solder three wires to the touch chip',summary:'White, blue, black. One second each.',
-  skip:'Skip this step.',
-  body:['Hold the chip down on a bit of tape, printed side up, its two legs pointing away from you.',
-   'Put a touch of solder on each leg.',
-   'Lay a tinned wire on its leg and touch both for about one second. White, blue, then the long black.',
-   'Bend the black wire back under the chip, so all three leave the same way.'],
-  wires:{head:['Leg','Where','Wire'],rows:[['3.3 V','top right','white'],['Signal','top left','blue'],['Ground','bottom, on its own','black']]},
-  warn:'One second per leg, then let it cool. Too much heat kills it, or the leg comes off.',
-  check:['Meter in beep mode: no two of the three wires beep together.','A light tug moves nothing.'],
-  note:'This chip is too small for the breadboard, so it gets its real wires before its first test. You ordered three, so one spoiled chip isn’t a problem.',
-  dur:13,size:16,cams:[[0,[7,17,15],[0,.4,.4]]]},
- {id:'b4',part:'B',title:'Add the capacitor',summary:'Between white and black, 3 cm from the chip.',
-  skip:'Skip this step.',
-  body:['Slide one wide sleeve (about 5 mm) onto the three wires from the contact end.',
-   'Measure 3 cm from the chip. Take 3 mm of the coating off the white wire there, and off the black one.',
-   'Solder one leg of the capacitor marked 104 to each bare spot. Either way round is fine.',
-   'Solder the 6 cm black piece to the black wire’s bare spot as well.',
-   'Put a bit of tape between the two joints, then slide the sleeve over everything and shrink it.'],
-  warn:'White and black must not touch here. That would short the 3.3 V.',
-  check:['Meter in beep mode: white and black stay silent.','The loose end of the short black piece beeps with the long black wire.'],
-  note:'The capacitor keeps the chip’s supply steady. The nose has no room for it next to the chip, so it goes in the space behind the distance sensor.',
-  dur:13,size:60,cams:[[0,[36,62,62],[24,2,0]]]},
- {id:'b5',part:'B',title:'Test the chip, mark the magnet',summary:'Find the side that makes the number go up.',
-  skip:'Skip this step.',
-  body:['USB out. Stand three cut-off resistor legs in the ESP32 pins’ own holes and slide the contacts on.',
-   'USB in, magnet far away. Tell me “go”: about 1.65 V.',
-   'Bring the magnet’s flat side slowly towards the printed side of the chip.',
-   'If the number goes down, turn the magnet over. When it goes up, put a marker dot on the side that faces the chip.'],
-  wires:{head:['Wire','Through','ESP32 pin'],rows:[['white','resistor leg','3V3'],['black','resistor leg','G'],['blue','resistor leg','2']]},
-  warn:'White goes to 3V3, never to 5V. And there’s only one magnet: it jumps onto tools, so keep it on a piece of tape.',
-  check:['About 1.65 V with no magnet near.','Above 2.5 V with the dotted side a few millimetres away.'],
-  note:'Why up and not down: a cut wire reads 0 V. If a press went down too, the robot couldn’t tell the two apart.',
-  dur:12,size:120,sample:true,cams:[[0,[120,170,200],[52,14,10]],[5,[120,170,200],[52,14,10]],[6.6,[148,40,68],[109,8,24]]]},
- {id:'b6',part:'B',title:'Solder the distance sensor’s wires',summary:'On its back, behind the white socket.',
-  skip:'Solder the long black wire to the middle point. There’s no short one.',
+  dur:8,size:240,cams:[[0,[30,285,285],[30,0,2]]]},
+ {id:'b3',part:'B',title:'Solder the wires to the sensor',summary:'On its back, behind the white socket.',
   body:['Hold the sensor with its back to you and the white socket up. Find the three solder points on the small board behind the socket.',
-   'Slide a thin sleeve onto the red, the yellow and the short black wire.',
+   'Slide a thin sleeve onto each wire.',
    'Solder them as in the table, the wires pointing down. Two seconds each.',
    'Slide the sleeves over the joints and shrink them.'],
-  wires:{head:['Point, from the back','Wire','Job'],rows:[['Left','red','5 V'],['Middle','black, the short one','ground'],['Right','yellow','signal']]},
+  wires:{head:['Point, from the back','Wire','Job'],rows:[['Left','red','5 V'],['Middle','black','ground'],['Right','yellow','signal']]},
   warn:'If your sensor has no three points there, stop and send me a photo. I took this from Sharp’s drawing, not from your sensor.',
   check:['Beep mode: no two of the three points are joined.','No bare metal touches the black case.'],
   dur:12,size:44,cams:[[0,[-58,46,34],[-4,13,0]]]},
- {id:'b7',part:'B',title:'Check both on the desk',summary:'The last easy moment to fix a joint.',
-  skip:'Connect only red, black and yellow, and check only the distance.',
+ {id:'b4',part:'B',title:'Check it on the desk',summary:'The last easy moment to fix a joint.',
   body:['USB out. The breadboard keeps its three resistors and the jumpers from rows 7 and 15. Take the row 1 jumper out.',
-   'Slide the five contacts onto resistor legs, as in the table.',
-   'USB in, and tell me “go”. Move your hand in front of the lenses, then the magnet near the chip.'],
-  wires:{head:['Wire','Through','Goes to'],rows:[['red','resistor leg','5V'],['black','resistor leg','row 15'],['yellow','resistor leg','row 3'],['white','resistor leg','3V3'],['blue','resistor leg','2']]},
-  warn:'Red on 5V and white on 3V3. Read the names on the board once more before the USB goes in.',
-  check:['Both numbers move, each only for its own sensor.','A gentle pull on each wire changes nothing.'],
-  dur:10,size:170,sample:true,cams:[[0,[120,190,235],[52,6,18]]]},
+   'Stand three cut-off resistor legs: one in the ESP32’s own 5V hole, one in row 15, one in row 3. Slide the contacts onto them, as in the table.',
+   'USB in, and tell me “go”. Move your hand in front of the lenses.'],
+  wires:{head:['Wire','Through','Goes to'],rows:[['red','resistor leg','5V'],['black','resistor leg','row 15'],['yellow','resistor leg','row 3']]},
+  warn:'Red on 5V, black on row 15. Read the names on the board once more before the USB goes in: the wrong way round can kill the sensor.',
+  check:['The number goes up as your hand comes closer.','A gentle pull on each wire changes nothing.'],
+  dur:9,size:170,sample:true,cams:[[0,[120,190,235],[52,6,18]]]},
 
  {id:'c1',part:'C',title:'Thread the wires through the nose',summary:'In at the nose, out on the front deck.',
-  skip:'You pull three contacts through, not five.',
   body:['USB out, contacts off. Lay the robot on its left side on a towel.',
    'Under the front crossmember, 3 cm to the robot’s right of the middle, there’s a small hole. The wires come out there first.',
    'Take 12 cm of stiff bare wire and bend its last 5 mm sideways. Push it through the channel at the back of the nose, bend pointing to the robot’s right, until you see it in that hole.',
-   'Tape the five contacts to its other end, one behind the other. Pull them through and out.',
+   'Tape the three contacts to its other end, one behind the other. Pull them through and out.',
    'Push them back into the same hole, straight up. They come out on top of the front deck.'],
   warn:'Pull on the stiff wire, never on a contact.',
-  check:['Five contacts on the front deck.','The chip and the sensor hang just above the nose.'],
+  check:['Three contacts on the front deck.','The sensor hangs just above the nose.'],
   dur:14,size:90,cams:[[0,[232,128,176],[104,48,8]]]},
- {id:'c2',part:'C',title:'Glue the chip and the magnet',summary:'Two small drops of Araldite, then overnight.',
-  skip:'Skip this step. Keep the magnet somewhere safe.',
-  body:['Cut a 3 × 4 mm bit of cereal-box card (0.5 mm thick) and wrap it in clear tape. Set it in the small window low on the front of the nose, and hold it with tape from outside.',
-   'Lower the chip into the slot behind it: printed side forward, against the card, two legs up.',
-   'Lay its three wires side by side in the groove, then put a tiny drop of Araldite behind the chip.',
-   'Glue the magnet into its pocket inside the cap, dotted side showing.',
-   'Leave both overnight. Then take the tape and the card off.'],
-  warn:'Neither may stick out, not even a little. With the cap pushed in, only half a millimetre is left between them.',
-  check:['A ruler laid across the front of the nose doesn’t touch the chip.','A ruler laid across the inside of the cap doesn’t touch the magnet.'],
-  note:'The window is 1 cm to the robot’s left of the middle. The wires’ groove runs back from it along the floor of the nose.',
-  dur:15,size:44,cams:[[0,[188,72,-52],[124,36,-8]],[8.4,[188,72,-52],[124,36,-8]],[9.8,[128,52,-98],[201,11,-62]]]},
- {id:'c3',part:'C',title:'Fit the sensor and the lid',summary:'Straight down, then slide the lid back.',
-  skip:'There’s no capacitor to tuck in, and no chip wires in the groove. The rest is the same.',
-  body:['Pull the slack wire up to the deck, gently. Tuck the capacitor into the space behind the sensor.',
+ {id:'c2',part:'C',title:'Fit the sensor and the lid',summary:'Straight down, then slide the lid back.',
+  body:['Pull the slack wire up to the deck, gently.',
    'Lower the sensor straight down: lenses forward, white socket up, wires behind it.',
    'Hold the lid 12 mm too far forward, lower it on, then slide it back until it stops.',
    'One M2×8 countersunk screw. It cuts its own thread, so turn slowly, and stop as soon as the head sits.'],
-  warn:'Look before the sensor goes down: the chip’s three wires must lie in the groove, not across its edges.',
+  warn:'Look before the sensor goes down: the three wires go behind it, not under it.',
   check:['The lid lies flat and doesn’t lift at the back.','No wire is pinched.'],
-  note:'If the wires hold the sensor up by half a millimetre, that’s fine. The lid leaves it 1 mm.',
   dur:13,size:70,cams:[[0,[218,132,112],[112,46,0]]]},
- {id:'c4',part:'C',title:'Springs and cap',summary:'Both clip on from the front.',
-  skip:'The same, but without the magnet. The cap is then only a bumper.',
+ {id:'c3',part:'C',title:'Springs and cap',summary:'Both clip on from the front.',
   body:['Put the two springs in the two round holes low on the front of the nose. They stick out about 9 mm.',
-   'Hold the cap in front, magnet at the bottom, inside facing the robot.',
+   'Hold the cap in front, its inside facing the robot. The small round pocket inside goes at the bottom, and stays empty.',
    'Spread its two side fingers by about a millimetre and slide it on until both click.',
    'Push it in and let go, ten times.'],
   warn:'Spread the fingers only as far as needed. They’re thin, and there’s one cap.',
   check:['It moves about 3 mm and comes back by itself, also from halfway.','Both fingers hold when you pull on it lightly.'],
-  note:'No springs yet? Leave the cap off and go on. The distance sensor works without it, and the cap goes on later without opening anything.',
+  note:'No springs yet? Leave the cap off and go on. The sensor works without it, and the cap goes on later without opening anything. Then check D1 once more.',
   dur:12,size:70,cams:[[0,[236,92,120],[126,40,0]]]},
 
- {id:'d1',part:'D',title:'Connect it on the robot',summary:'The same five wires, now from the deck.',
-  skip:'Connect only red, black and yellow. Pushing the cap does nothing.',
+ {id:'d1',part:'D',title:'Connect it on the robot',summary:'The same three wires, now from the deck.',
   body:['USB out. Set the ESP32 in its breadboard beside the robot’s right front corner.',
-   'Slide the five contacts onto their resistor legs again, as in the table.',
-   'USB in, and tell me “go”. Hold a book 30 cm in front of the cap, then take it away.',
-   'Push the cap in once.'],
-  wires:{head:['Wire','Through','Goes to'],rows:[['red','resistor leg','5V'],['black','resistor leg','row 15'],['yellow','resistor leg','row 3'],['white','resistor leg','3V3'],['blue','resistor leg','2']]},
-  check:['The book at 30 cm reads about 1 V, close to what it read on the desk.','With 1.5 m clear ahead it stays below 0.5 V.','The touch number jumps up when you push.'],
+   'Slide the three contacts onto their resistor legs again, as in the table.',
+   'USB in, and tell me “go”. Hold a book 30 cm in front of the nose, then take it away.'],
+  wires:{head:['Wire','Through','Goes to'],rows:[['red','resistor leg','5V'],['black','resistor leg','row 15'],['yellow','resistor leg','row 3']]},
+  check:['The book at 30 cm reads about 1 V, close to what it read on the desk.','With 1.5 m clear ahead it stays below 0.5 V.'],
   warn:'Clear space but still above 0.5 V? The sensor is seeing the cap or the floor. Tell me, and we’ll find out which by taking the cap off.',
-  note:'With the cap on, the touch number rests a little higher than before, near 1.9 V, because the magnet is close.',
-  dur:11,size:190,sample:true,cams:[[0,[190,300,400],[92,14,84]]]},
- {id:'d2',part:'D',title:'Teach it distance and touch',summary:'Four distances, one rest value, twenty presses.',
-  skip:'Do the four distances and the two check distances. Leave out the resting value and the presses.',
-  body:['Stand a box or a book upright in front of the cap, at 10, 20, 40 and 80 cm. I store the reading at each one.',
-   'Hands off the cap: I store its resting value.',
-   'Press the cap 20 times, some light, some all the way. I count.',
+  dur:9,size:190,sample:true,cams:[[0,[190,300,400],[92,14,84]]]},
+ {id:'d2',part:'D',title:'Teach it the distance',summary:'Four distances, then two to check.',
+  body:['Stand a box or a book upright in front of the nose, at 10, 20, 40 and 80 cm. I store the reading at each one.',
    'Then we check two distances you haven’t taught it, such as 15 and 30 cm.'],
-  check:['Every closer distance reads higher than the one before.','20 presses counted out of 20, each one released.','15 and 30 cm come out within 2 cm.'],
-  note:'A light press should already count, somewhere in the first third of the travel. The values stay on the ESP32 when it’s switched off. The 2 cm limit is my proposal.',
-  dur:13,size:420,sample:true,cams:[[0,[-30,420,620],[330,30,0]],[8,[-30,420,620],[330,30,0]],[9.6,[260,130,190],[122,42,0]]]},
+  check:['Every closer distance reads higher than the one before.','15 and 30 cm come out within 2 cm.'],
+  note:'The values stay on the ESP32 when it’s switched off. The 2 cm limit is my proposal.',
+  dur:12,size:420,sample:true,cams:[[0,[-60,560,900],[450,40,0]]]},
  {id:'d3',part:'D',title:'Go, slow, stop',summary:'What the robot will do when it drives.',
-  skip:'Leave out the cap and the blue wire, but do pull yellow. The robot won’t feel a bump, and anything closer than about 8 cm looks farther away than it is. So drive slowly, with a hand on the supply switch.',
   body:['Bring the book in slowly from a metre away. The program says GO, then SLOW below 40 cm, then STOP below 20 cm.',
    'Take the book away: it says GO again.',
-   'Press the cap: STOP at once.',
-   'Pull the blue wire off its leg: it reports a fault, which also counts as STOP. Do the same with yellow.',
-   'Tape the five contacts and write “nose” on the tape.'],
-  check:['STOP every time, from the book, the cap and each pulled wire.'],
-  warn:'If pulling yellow doesn’t give a fault, tell me. A broken wire must never look like a clear road.',
-  note:'The nose now works. The first drive uses this same program. When the 5-way plug arrives, cut the metal contacts off and join each wire to it: 1 red, 2 black, 3 yellow, 4 white, 5 blue. There is no circuit board any more.',
-  dur:13,size:300,sample:true,cams:[[0,[320,270,460],[160,24,50]],[8.4,[320,270,460],[160,24,50]],[9.6,[130,190,360],[66,14,112]]]}
+   'Pull the yellow wire off its leg: it reports a fault, which also counts as STOP.',
+   'Tape the three contacts and write “nose” on the tape.'],
+  check:['STOP every time, from the book and from the pulled wire.'],
+  warn:'The robot can’t feel a bump, and anything closer than about 8 cm looks farther away than it is. On the first drives, go slowly with a hand on the supply switch. If pulling yellow doesn’t give a fault, tell me: a broken wire must never look like a clear road.',
+  note:'The nose now works, and the first drive uses this same program. When the 5-way plug arrives, cut the metal contacts off and join each wire to it: 1 red, 2 black, 3 yellow. Places 4 and 5 stay empty.',
+  dur:12,size:300,sample:true,cams:[[0,[320,270,460],[160,24,50]],[6.8,[320,270,460],[160,24,50]],[8,[130,190,360],[66,14,112]]]}
 ];
 const PARTS = {A:'A · Distance sensor on the desk',B:'B · Wires on',C:'C · Into the nose',D:'D · Make it work'};
-const KEY = 'nose-sensor-done-1';
+const KEY = 'nose-sensor-done-2', KEEP_DONE = ['a1','a2','a3','b1','b2'];   // steps after b2 were renumbered on 31 Dec 2026
 let doneSet = new Set();
-try { doneSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e) {}
+try { const s = localStorage.getItem(KEY); doneSet = new Set(s ? JSON.parse(s) : JSON.parse(localStorage.getItem('nose-sensor-done-1') || '[]').filter(x => KEEP_DONE.includes(x))); } catch(e) {}
 const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...doneSet])); } catch(e) {} };
 let cur = 0;
 
@@ -474,7 +402,7 @@ function renderCard(){
   const list = (el, a) => { el.innerHTML = ''; a.forEach(t => { const li = document.createElement('li'), sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); el.appendChild(li); }); };
   list($('#cardBody'), s.body); list($('#cardCheck'), s.check);
   const w = $('#cardWires'); w.innerHTML = ''; w.hidden = !s.wires; if (s.wires) w.appendChild(wireTable(s.wires));
-  $('#cardSkipWrap').hidden = !s.skip; $('#cardSkip').textContent = s.skip || ''; $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || ''; $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
+  $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || ''; $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
   $('#doneBox').checked = doneSet.has(s.id);
   $('#hudStep').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length + ' · ' + s.title; $('#hudSample').hidden = !s.sample;
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
@@ -1287,25 +1215,13 @@ function initGL(){
       e.add(new T.LineSegments(new T.EdgesGeometry(g, 28), new T.LineBasicMaterial({color:0x8a9096, transparent:true, opacity:.5}))); e.children[1].rotation.copy(m.rotation); e.children[1].position.copy(m.position); G.add(e); return e; });
     return G;
   }
-  /* ------------------------------------------------- the touch chip, SOT-23, true size
-     Local frame: centre of the body, printed face to +x, two legs up. 3.3 V at -z, signal at +z, ground below. */
-  const chipTex = () => canvasTex(292, 130, (ctx, w, h) => { ctx.fillStyle = '#1b1c1f'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#c3c8cc'; ctx.font = '700 84px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('55Z3', w / 2, h / 2 + 4); });
-  const LG = {W:[.95, -.95], B:[.95, .95], K:[-.95, 0]};
-  function makeChip(){
-    const G = new T.Group(); G.add(box(1, 1.3, 2.92, M.ic)); const p = new T.Mesh(new T.PlaneGeometry(2.8, 1.2), own(new T.MeshBasicMaterial({map:chipTex(), toneMapped:false}))); p.rotation.y = Math.PI / 2; p.position.x = .505; G.add(p);
-    Object.values(LG).forEach(([y, z]) => { const s = Math.sign(y), a = box(.14, .34, .42, M.tin), b = box(.5, .14, .42, M.tin), c = box(.14, .42, .42, M.tin); a.position.set(0, s * .78, z); b.position.set(-.25, s * .92, z); c.position.set(-.45, s * 1.06, z); G.add(a, b, c); }); return G;
-  }
-  function makeMagnet(dot=true){ const g = new T.Group(); g.add(cylX(1.5, 1.5, M.chrome, 32)); if (dot){ const d = mesh(new T.CircleGeometry(.55, 20), own(new T.MeshBasicMaterial({color:'#e0342b', toneMapped:false})), false); d.rotation.y = -Math.PI / 2; d.position.x = -.77; g.add(d); g.userData.dot = d; } return g; }   // dotted side to -x
-
   /* thin wire with its crimped contact */
-  const RT = .5, WC = {R:'wRed', K:'wBlack', Y:'wYellow', W:'wWhite', B:'wBlue'}, WN = Object.keys(WC);
+  const RT = .5, WC = {R:'wRed', K:'wBlack', Y:'wYellow'}, WN = Object.keys(WC);
   function contact(G, E, d){ const g = new T.Group(), a = box(1, .9, 1.7, M.tin), b = box(1.15, 1.05, 2.3, M.tin); a.position.z = .8; b.position.z = 2.9; g.add(a, b); g.quaternion.setFromUnitVectors(ZF, d); g.position.copy(E); G.add(g); return g; }
   const strand = (S, n) => { const m = mesh(new T.BufferGeometry(), M[WC[n]]); S.add(m); return m; };
   const curve = pts => new T.CatmullRomCurve3(pts, false, 'centripetal');
   function subTube(m, c, a, b, r=RT, seg=110){ const L = c.getLength(), P = []; for (let i = 0; i <= 44; i++) P.push(c.getPointAt(clamp(lerp(a, b, i / 44) / L))); setTube(m, P, r, seg, 8); return {s:P[0], e:P[44], d:c.getTangentAt(clamp(b / L))}; }
   const lineW = (S, n, pts, seg=90, r=RT) => { const m = tube(pts, r, M[WC[n]], seg, 8); S.add(m); return m; };
-  function makeCap(){ const g = new T.Group(), b = mesh(new T.SphereGeometry(1, 22, 16), M.ceramic); b.scale.set(2.3, 2.3, 1.3); b.position.y = 3; g.add(b); [-1, 1].forEach(s => g.add(tube([V(s * .9, 1.4, 0), V(s * 1.25, .2, 0), V(s * 1.25, -1.2, s * .4)], .25, M.tin, 14, 6))); return g; }
-
   /* ------------------------------------------------- ESP32 in its breadboard. pin -> [side, position]; side a = local +z, b = local -z */
   const PIN2 = {'5V':['a', 21], '3V3':['a', 1], 'G':['b', 1], '1':['b', 4], '2':['b', 5]};
   function rig(S, pos, ry, usb=true){
@@ -1320,9 +1236,9 @@ function initGL(){
     const e = t.clone().addScaledVector(D, 17), e2 = t.clone().addScaledVector(D, 26), s = a.clone().add(V(0, 13.5, 0)); g.add(tube([s, s.clone().add(V(0, 7, Math.sign(D.z) * 2)), s.clone().lerp(e2, .5).setY(h + 8), e2, e], .7, M[mat], 60, 8)); return g; }
   /* a cut-off resistor leg standing in a pin's own hole or in a row; returns where the contact slides on */
   function legAt(Q, where, tall=12){ const g = new T.Group(), row = typeof where === 'number', p = row ? Q.hole(where, 'g').add(V(0, -.4, 0)) : Q.tip(where), d = row ? V(0, 1, -.25).normalize() : V(0, 1, .4 * Math.sign(Q.dir(where).z)).normalize(); g.position.copy(p); g.quaternion.setFromUnitVectors(UP, d); Q.g.add(g); const l = cylY(.28, tall + 5, M.tin, 8); l.position.y = tall / 2 - 2.5; g.add(l); Q.g.updateMatrixWorld(true); const e = g.localToWorld(V(0, tall + 1, 0)); return {g, e, d:e.clone().sub(g.localToWorld(V(0, tall, 0))).normalize()}; }
-  const FIVE = {R:'5V', K:15, Y:3, W:'3V3', B:'2'}, SAY = {R:'Red: 5V', K:'Black: row 15', Y:'Yellow: row 3', W:'White: 3V3', B:'Blue: 2'};
-  Object.assign(M, {resB:std('#8fb4c9', .55), paperW:new T.MeshBasicMaterial({color:'#fdfcf8', side:T.DoubleSide, toneMapped:false}), sand:std('#8a5a34', .98), epoxy:std('#e9d9a0', .25, 0, {transparent:true, opacity:.78}), card:std('#c9a978', .9), tapeX:std('#dfe9ee', .2, 0, {transparent:true, opacity:.42, depthWrite:false, side:T.DoubleSide}), book:std('#3f6f8f', .7), bookP:std('#efe9da', .9),
-    beam:new T.MeshBasicMaterial({color:'#7fa8ff', transparent:true, opacity:.75, toneMapped:false, depthWrite:false}), beamB:new T.MeshBasicMaterial({color:'#ffcf4a', transparent:true, opacity:.8, toneMapped:false, depthWrite:false})}); ['resB','paperW','sand','epoxy','card','tapeX','book','bookP','beam','beamB'].forEach(k => { M[k].userData.shared = true; });
+  const GOES = {R:'5V', K:15, Y:3}, SAY = {R:'Red: 5V', K:'Black: row 15', Y:'Yellow: row 3'};
+  Object.assign(M, {resB:std('#8fb4c9', .55), paperW:new T.MeshBasicMaterial({color:'#fdfcf8', side:T.DoubleSide, toneMapped:false}), book:std('#3f6f8f', .7), bookP:std('#efe9da', .9),
+    beam:new T.MeshBasicMaterial({color:'#7fa8ff', transparent:true, opacity:.75, toneMapped:false, depthWrite:false}), beamB:new T.MeshBasicMaterial({color:'#ffcf4a', transparent:true, opacity:.8, toneMapped:false, depthWrite:false})}); ['resB','paperW','book','bookP','beam','beamB'].forEach(k => { M[k].userData.shared = true; });
   const ray = (S, mat) => { const m = mesh(new T.CylinderGeometry(1, 1, 1, 10), mat, false); m.receiveShadow = false; S.add(m); return (a, b, r) => { m.visible = r > .02; const d = b.clone().sub(a), L = d.length(); m.scale.set(r, L, r); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(UP, d.normalize()); }; };
   const EMIT = V(7, 6.5, 9.8), SEEN = V(7, 6.5, -9.9);
   const VCM = cm => cm >= 8 ? Math.pow(27.7 / cm, 1 / 1.2) : 2.8 * cm / 8;             // the usual curve, for the example numbers
@@ -1336,29 +1252,26 @@ function initGL(){
     const im = box(16, 1.6, 21, pcbImu); im.position.copy(C(21, 0, 63.8)); Rb.add(im); const ch = box(4, .9, 4, M.ic); ch.position.copy(C(21, 0, 65)); Rb.add(ch);
     const put = (x, y, z) => { CH.position.set(x, y, z); Rb.position.set(x, y, z); Rb.updateMatrixWorld(true); CH.updateMatrixWorld(true); }; put(0, 0, 0); return {Rb, put, w:p => Rb.localToWorld(p.clone())};
   }
-  const NOSE = ['lid', 'scr_lid', 'nosecap', 'spring', 'magnet'], SHP = C(121, 0, 35), CHP = C(127.5, 10, 32.6), nudge = (k, x, y=0, z=0) => sel(k).forEach(p => p.g.position.set(x, z, -y));
+  const NOSE = ['lid', 'scr_lid', 'nosecap', 'spring'], SHP = C(121, 0, 35), nudge = (k, x, y=0, z=0) => sel(k).forEach(p => p.g.position.set(x, z, -y));
   /* where the wires run: small offsets keep them side by side in the channel, the tunnel and the bore */
-  const OFS = {R:[0, .1], K:[1.05, 0], Y:[-1.05, 0], W:[.55, 1], B:[-.55, 1]};
+  const OFS = {R:[1.05, 0], K:[0, .1], Y:[-1.05, 0]};
   const inPocket = n => ({R:[C(117.1, 2, 50.6), C(113, 2.2, 50.4), C(110, 2, 45), C(107.6, 1, 38)], Y:[C(117.1, -2, 50.6), C(113, -2.2, 50.4), C(110, -2.2, 45), C(107.6, -1.4, 38)],
-    W:[C(127.05, 10.95, 33.75), C(126.2, 11, 34.3), C(121, 11.9, 34.15), C(108, 11.9, 34.2), C(103.6, 9, 35.4)], B:[C(127.05, 9.05, 33.75), C(126, 9.4, 34.3), C(121, 10, 34.15), C(108, 10, 34.2), C(102.6, 7, 35)], K:[C(127.05, 10, 31.55), C(125.8, 10, 31.6), C(125.5, 10.4, 33.6), C(121, 10.95, 34.35), C(108, 10.95, 34.4), C(103, 8, 35.2)]})[n];
+    K:[C(117.1, 0, 50.6), C(113, 0, 50.4), C(110, 0, 45), C(107.6, 0, 38)]})[n];
   const through = n => { const [a, b] = OFS[n]; return [C(101, a, 33.4 + b), C(94, a, 33.4 + b), C(89.4, a * .8 - .4, 34 + b * .8), C(87.4 + a * .5, -4, 34 + b * .8), C(87.4 + a * .5, -16, 34 + b * .8), C(87 + a * .5, -27, 34.2 + b * .8), C(86 + a * .6, -31 + b * .6, 37.5), C(86 + a * .6, -31 + b * .6, 47), C(86 + a * .6, -31 + b * .6, 57.5)]; };
   const deckRun = n => { const [a, b] = OFS[n]; return [C(84 + a, -27 + b, 63), C(78 + a, -15 + b, 59), C(76 + a, 2, 57.2 + b), C(78 + a, 17 + b, 57 + b), C(84 + a * .6, 24 + b, 57 + b), C(89 + a, 14 + b, 57 + b), C(88 + a, 0, 57 + b), C(86, -14, 58)]; };
-  const JN = C(104.5, 6.4, 40);                                                        // the capacitor and its two joints, behind the sensor
-  function capPack(S, at){ const g = new T.Group(); g.position.copy(at); const s = box(9, 7.4, 6.2, M.shrink); g.add(s); S.add(g); return g; }
-  function shortK(S, from, to){ return lineW(S, 'K', [from, from.clone().add(V(-2.5, .2, 0)), V(lerp(from.x, to.x, .6), lerp(from.y, to.y, .45), to.z * .5), to], 40); }
   /* everything in place; len = how much of each wire is drawn */
   function fitted(R, o={}){
-    const G = new T.Group(); R.Rb.add(G); const ch = makeChip(); ch.position.copy(CHP); G.add(ch); const sh = makeSharp(); sh.position.copy(SHP); G.add(sh); G.add(capPack(G, JN)); shortK(G, SHP.clone().add(JS.K).add(V(.2, 0, 0)), JN.clone().add(V(0, 3, 0))); const W = {};
+    const G = new T.Group(); R.Rb.add(G); const sh = makeSharp(); sh.position.copy(SHP); G.add(sh); const W = {};
     WN.forEach(n => { const m = strand(G, n), P = inPocket(n).concat(through(n), o.end ? o.end(n) : deckRun(n)), c = curve(P); if (o.end) subTube(m, c, 0, c.getLength(), RT, 150); else { const r = subTube(m, c, 0, 210); contact(G, r.e, r.d); } W[n] = m; });
-    return {G, ch, sh, W};
+    return {G, sh, W};
   }
 
   /* A1: the whole nose, pulled apart along the ways the parts go in */
   SC.a1 = S => {
-    const R = robot(S, NOSE), sh = makeSharp(), ch = makeChip(); R.Rb.add(sh, ch);
-    const L = [callout('Distance sensor', V(), V()), callout('Touch chip, in a slot in the floor', V(), V()), callout('Lid and one screw', V(), V()), callout('Two springs', V(), V()), callout('Magnet, inside the cap', V(), V()), callout('Cap', V(), V())]; S.add(...L);
-    return t => { const k = 1 - seg(t, 7.2, 10.2), e = (x, y, z) => C(x * k, y * k, z * k); sh.position.copy(SHP).add(e(0, 0, 44)); ch.position.copy(CHP).add(e(2, 0, 21)); nudge('lid', 6 * k, 0, 74 * k); nudge('scr_lid', 6 * k, 0, 96 * k); nudge('spring', 26 * k); nudge('nosecap', 62 * k); nudge('magnet', 45 * k);
-      const on = i => io(t, .4 + i * .9, 6.9); setCall(L[0], sh.position.clone().add(V(7, 8, 8)), V(24, 18, 44)); setCall(L[1], ch.position.clone(), V(-6, 26, -46)); setCall(L[2], C(116 + 6 * k, 0, 57 + 74 * k), V(-50, 8, -14)); setCall(L[3], C(128 + 26 * k, -3, 32), V(-8, -20, 46)); setCall(L[4], C(133 + 45 * k, 10, 32.6), V(16, -22, 22)); setCall(L[5], C(133 + 62 * k, -8, 50), V(26, 22, 6)); L.forEach((c, i) => fade(c, on([0, 1, 4, 3, 2, 5][i]))); };
+    const R = robot(S, NOSE), sh = makeSharp(); R.Rb.add(sh);
+    const L = [callout('Distance sensor', V(), V()), callout('Lid and one screw', V(), V()), callout('Two springs', V(), V()), callout('Cap', V(), V())]; S.add(...L);
+    return t => { const k = 1 - seg(t, 7.2, 10.2), e = (x, y, z) => C(x * k, y * k, z * k); sh.position.copy(SHP).add(e(0, 0, 44)); nudge('lid', 6 * k, 0, 74 * k); nudge('scr_lid', 6 * k, 0, 96 * k); nudge('spring', 26 * k); nudge('nosecap', 62 * k);
+      const on = i => io(t, .4 + i * 1.3, 6.9); setCall(L[0], sh.position.clone().add(V(7, 8, 8)), V(24, 18, 44)); setCall(L[1], C(116 + 6 * k, 0, 57 + 74 * k), V(-50, 8, -14)); setCall(L[2], C(128 + 26 * k, -3, 32), V(-8, -20, 46)); setCall(L[3], C(133 + 62 * k, -8, 50), V(26, 22, 6)); L.forEach((c, i) => fade(c, on(i))); };
   };
 
   /* A2: plug, three resistors, three jumpers. The rig is turned so pins 1, 2 and G face you; row 1 is on the right */
@@ -1389,123 +1302,78 @@ function initGL(){
   };
 
   SC.b2 = S => {
-    const H = WN.map((n, i) => { const z = (i - 2) * 10, mk = (x0, x1, d) => { const g = new T.Group(); S.add(g); g.add(tube([V(x0, .6, z), V(lerp(x0, x1, .3), .6, z + 1.5), V(lerp(x0, x1, .7), .6, z - 1.5), V(x1, .6, z)], .8, M[WC[n]], 70, 8)); contact(g, V(d < 0 ? x0 : x1, .6, z), V(d, 0, 0)); return g; };
-      const l = mk(-120, 90, -1), b = cylX(.34, 2.4, M.tin, 10); b.position.set(91.2, .6, z); l.add(b); return {n, z, l, b, r:n === 'K' ? null : mk(90, 180, 1)}; });
-    const k = H[1], s6 = new T.Group(), s3 = new T.Group(); S.add(s6, s3); s6.add(tube([V(90, .6, k.z), V(120, .6, k.z + 1), V(150, .6, k.z)], .8, M.wBlack, 40, 8)); [89, 151].forEach(x => { const b = cylX(.34, 2.4, M.tin, 10); b.position.set(x, .6, k.z); s6.add(b); }); s3.add(tube([V(150, .6, k.z), V(180, .6, k.z)], .8, M.wBlack, 20, 8)); contact(s3, V(180, .6, k.z), V(1, 0, 0));
-    const bar = own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false})), c1 = box(.7, .1, 62, bar), c2 = box(.7, .1, 12, bar); c1.position.set(90, .12, 0); c2.position.set(150, .12, k.z); S.add(c1, c2);
-    const L = [callout('Whole 30 cm wires', V(-70, 1, -20), V(-10, 26, -34)), callout('Cut 9 cm off', V(90, 1, 20), V(4, 24, 40)), callout('21 cm: use these', V(-20, 1, 20), V(-10, 20, 44)), callout('Contact stays on', V(-122, 1, 20), V(-6, 26, 32)), callout('6 cm of black, both ends bare', V(134, 1, -10), V(6, 26, -34)), callout('Spare', V(160, 1, 20), V(16, 18, 36))]; S.add(...L);
-    return t => { const a = seg(t, 2, 3), b = seg(t, 5.6, 6.6); H.forEach(h => { h.l.position.x = -8 * a; if (h.r) h.r.position.x = 14 * a; h.b.visible = t > 4; }); s6.position.x = 14 * a; s6.position.z = -8 * b; s3.position.x = 14 * a + 10 * b; s6.children.slice(1).forEach(m => { m.visible = t > 7; }); c1.visible = t < 2.4; c2.visible = t > 4.6 && t < 6; c2.position.x = 164; fade(L[0], io(t, .2, 1.8)); fade(L[1], io(t, .9, 2.5)); fade(L[2], io(t, 3)); fade(L[3], io(t, 3.6)); fade(L[4], io(t, 6.6)); fade(L[5], io(t, 7.4)); };
-  };
-
-  /* B3: chip on its back, printed side up, two legs away from you */
-  SC.b3 = S => {
-    const pad = box(13, .5, 11, M.tapeDS); pad.position.y = .25; S.add(pad); const O = new T.Group(), I = makeChip(); O.rotation.y = -Math.PI / 2; I.rotation.z = Math.PI / 2; O.add(I); O.position.y = 1.02; S.add(O); O.updateMatrixWorld(true); const at = n => I.localToWorld(V(-.38, LG[n][0] * 1.22, LG[n][1])), iron = makeIron(); S.add(iron); setTipLook(iron, 1);
-    const P = {W:p => [p.clone().add(V(0, .4, -.9)), p.clone().add(V(.1, .5, -3)), V(1.6, .9, -8), V(1.6, .9, -30)], B:p => [p.clone().add(V(0, .4, -.9)), p.clone().add(V(-.1, .5, -3)), V(-1.6, .9, -8), V(-1.6, .9, -30)], K:p => [p.clone().add(V(0, .4, .8)), p.clone().add(V(0, .6, 3)), V(0, .9, 12), V(1, .9, 26)]}, K2 = [at('K').add(V(0, .4, .8)), at('K').add(V(-.6, .4, 2.2)), V(-2.6, .7, 2.6), V(-3.6, .8, -1), V(-3.2, .8, -6), V(-3.2, .8, -30)];
-    const ord = ['W', 'B', 'K'], W = {}; ord.forEach(n => { const g = new T.Group(); S.add(g); const p = at(n), m = strand(g, n); setTube(m, P[n](p), RT, 60, 10); const b = cylX(.2, 1.6, M.tin, 8); b.rotation.set(Math.PI / 2, 0, 0); b.position.copy(p).add(V(0, .3, n === 'K' ? .2 : -.2)); g.add(b); const j = mesh(new T.SphereGeometry(.42, 14, 10), M.tin); j.scale.set(.85, .7, 1.1); j.position.copy(p).add(V(0, .2, 0)); g.add(j); W[n] = {g, m, j, d:n === 'K' ? 1 : -1}; });
-    const L = {W:callout('White: 3.3 V', at('W'), V(5, 3, -2.4)), B:callout('Blue: signal', at('B'), V(-5, 3, -2.4)), K:callout('Black: ground', at('K'), V(4.4, 2.2, 3))}, L0 = callout('Printed side up', V(0, 1.6, 0), V(5, 4.6, 1.6)), L1 = callout('About 3 mm wide', V(-1.4, 1.4, .6), V(-5, 3.4, 3.4)), L2 = callout('Bend black round, so all three leave together', V(-3.4, 1.2, -3), V(-3, 4.6, 3)); S.add(L.W, L.B, L.K, L0, L1, L2);
-    return t => { ord.forEach((n, i) => { const a = 2.4 + i * 2.4, w = W[n]; w.g.visible = t > a; w.g.position.z = w.d * 7 * (1 - seg(t, a, a + .6)); w.j.visible = t > a + 1; fade(L[n], io(t, a + .4, n === 'K' ? 10 : 0)); }); const i = Math.floor((t - 2.8) / 2.4), u = (t - 2.8) - i * 2.4, on = i >= 0 && i < 3 && u < 1.3; iron.visible = on; if (on){ const n = ord[i], s = n === 'K' ? 1 : -1, d = V(n === 'B' ? -.5 : .55, 1, s * .75); aim(iron, at(n).add(V(0, .35, s * .3)).addScaledVector(d, 3 * Math.max(0, 1 - u * 3)), d); }
-      const k = seg(t, 9.8, 11.4), p0 = P.K(at('K')), a = curve(p0), b = curve(K2), Q = []; for (let q = 0; q <= 16; q++) Q.push(a.getPointAt(q / 16).lerp(b.getPointAt(q / 16), k)); if (t > 7) setTube(W.K.m, Q, RT, 60, 10); fade(L0, io(t, .2, 2.4)); fade(L1, io(t, 1, 2.4)); fade(L2, io(t, 11.2)); };
-  };
-
-  /* the chip lying printed side up with its wires running off to +x: used in B4, B5 and B7 */
-  function flatChip(S, at){ const O = new T.Group(), I = makeChip(); O.rotation.y = Math.PI; I.rotation.z = Math.PI / 2; O.add(I); O.position.copy(at); S.add(O); O.updateMatrixWorld(true); return {O, I, at:n => I.localToWorld(V(-.38, LG[n][0] * 1.25, LG[n][1]))}; }
-  const LZ = {W:1.9, K:0, B:-1.9};
-  SC.b4 = S => {
-    const F = flatChip(S, V(0, .55, 0)), run = n => { const p = F.at(n), z = LZ[n]; return n === 'K' ? [p, p.clone().add(V(-1.4, .1, -.4)), V(-3, .6, -2.6), V(0, .6, -3.6), V(6, .6, -1), V(14, .6, z), V(40, .6, z), V(130, .6, z)] : [p, V(4, .6, z), V(14, .6, z), V(40, .6, z), V(130, .6, z)]; }; ['W', 'K', 'B'].forEach(n => lineW(S, n, run(n), 120));
-    const X = 30, win = ['W', 'K'].map(n => { const g = new T.Group(); S.add(g); const c = cylX(.52, 3, M.copper, 10); c.position.set(X + (n === 'W' ? 1.3 : -1.3), .62, LZ[n]); g.add(c); return g; }), cp = makeCap(); S.add(cp); cp.rotation.y = .97; const sk = new T.Group(); S.add(sk); sk.add(tube([V(X - 1.3, 1, 0), V(X + 1, 2, -3), V(X + 12, .7, -6), V(X + 26, .7, -11), V(X + 30, .7, -26)], RT, M.wBlack, 50, 8)); const tb = cylY(.34, 2.4, M.tin, 10); tb.rotation.x = Math.PI / 2; tb.position.set(X + 30.2, .7, -27); sk.add(tb);
-    const jn = [[1.3, 1.9], [-1.3, 0]].map(([x, z]) => { const m = mesh(new T.SphereGeometry(.85, 14, 10), M.tin); m.scale.set(1.4, .8, .9); m.position.set(X + x, .95, z); S.add(m); return m; }), sl = box(15, 7.4, 6.6, M.shrink), sl0 = new T.Group(); sl0.add(sl); sl.position.y = 3.8; S.add(sl0);
-    const L = [callout('3 cm from the chip', V(15, .8, 1.9), V(-2, 14, 16)), callout('3 mm of white and black bared', V(X, 1, 1), V(8, 18, 12)), callout('Capacitor, marked 104', V(X, 4, 0), V(-14, 16, -8)), callout('Short black: to the distance sensor', V(X + 28, 1, -17), V(4, 12, 6)), callout('One sleeve over everything', V(X, 7.4, 0), V(-6, 16, 10)), callout('Blue passes by, untouched', V(X + 18, .8, -1.9), V(16, 12, 18))]; S.add(...L); const mm = box(30, .15, .5, own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false}))); mm.position.set(15, .2, 5); S.add(mm);
-    return t => { cp.visible = false; win.forEach(g => { g.visible = t > 2.4; }); mm.visible = t > .4 && t < 4; cp.visible = t > 4 && t < 11; cp.position.set(X, 1.4 + 16 * (1 - seg(t, 4, 5)), .95); jn[0].visible = t > 5.2; jn[1].visible = t > 5.6; sk.visible = t > 6.8; sk.position.set(0, 12 * (1 - seg(t, 6.8, 7.6)), 0); const k = seg(t, 9.6, 11); sl0.position.x = lerp(78, X, k); sl0.visible = t > .2; sl0.scale.set(1, lerp(1, .92, seg(t, 11, 11.8)), lerp(1, .92, seg(t, 11, 11.8))); if (t < 9) sl0.position.x = 100; else if (t < 9.6) sl0.position.x = lerp(100, 78, seg(t, 9, 9.6));
-      fade(L[0], io(t, .6, 2.6)); fade(L[1], io(t, 2.6, 4.6)); fade(L[2], io(t, 5, 8.6)); fade(L[3], io(t, 7.4)); fade(L[4], io(t, 11)); fade(L[5], io(t, 5.8, 8.8)); };
+    const H = WN.map((n, i) => { const z = (i - 1) * 12, mk = (x0, x1, d) => { const g = new T.Group(); S.add(g); g.add(tube([V(x0, .6, z), V(lerp(x0, x1, .3), .6, z + 1.5), V(lerp(x0, x1, .7), .6, z - 1.5), V(x1, .6, z)], .8, M[WC[n]], 70, 8)); contact(g, V(d < 0 ? x0 : x1, .6, z), V(d, 0, 0)); return g; };
+      const l = mk(-120, 90, -1), b = cylX(.34, 2.4, M.tin, 10); b.position.set(91.2, .6, z); l.add(b); return {n, z, l, b, r:mk(90, 180, 1)}; });
+    const bar = own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false})), c1 = box(.7, .1, 46, bar); c1.position.set(90, .12, 0); S.add(c1);
+    const L = [callout('Whole 30 cm wires', V(-70, 1, -12), V(-10, 26, -34)), callout('Cut 9 cm off', V(90, 1, 12), V(4, 24, 40)), callout('21 cm: use these', V(-20, 1, 12), V(-10, 20, 44)), callout('Contact stays on', V(-122, 1, 12), V(-6, 26, 32)), callout('2 mm bare, with solder', V(84, 1, -12), V(-14, 26, -34)), callout('Spares', V(160, 1, 12), V(16, 18, 36))]; S.add(...L);
+    return t => { const a = seg(t, 2, 3); H.forEach(h => { h.l.position.x = -8 * a; h.r.position.x = 14 * a; h.b.visible = t > 4.6; }); c1.visible = t < 2.4; fade(L[0], io(t, .2, 1.8)); fade(L[1], io(t, .9, 2.5)); fade(L[2], io(t, 3)); fade(L[3], io(t, 3.6)); fade(L[4], io(t, 4.8)); fade(L[5], io(t, 5.8)); };
   };
 
   /* wires from a desk point to their legs on the rig */
-  function plugOn(S, Q, n, from, bow=26){ const l = legAt(Q, FIVE[n]), b = l.e.clone().addScaledVector(l.d, 4), g = new T.Group(); S.add(g); const p = from.concat([from[from.length - 1].clone().lerp(b, .55).setY(Math.max(b.y, 10) + bow), b.clone().addScaledVector(l.d, 13), b]); g.add(tube(p, RT, M[WC[n]], 110, 8)); contact(g, b, l.d.clone().negate()); return {g, l, b}; }
-  SC.b5 = S => {
-    const Q = rig(S, V(0, 0, 0), Math.PI), at = V(112, .55, 24), O = new T.Group(); S.add(O); const F = flatChip(S, at); F.O.rotation.y = 0; F.O.updateMatrixWorld(true); FIVE.K = 'G'; const pk = capPack(S, V(86, 3.6, 26)); pk.scale.setScalar(.9); const W = {}; ['W', 'K', 'B'].forEach((n, i) => { const p = F.at(n); W[n] = plugOn(S, Q, n, [p, V(104, .7, 24 + (i - 1) * 1.6), V(92, 2.4, 25 + (i - 1) * 1.6), V(78, 1.4, 27 + (i - 1) * 3)], 14 + i * 6); }); FIVE.K = 15;
-    const mg = makeMagnet(), H = new T.Group(); H.add(mg); mg.rotation.z = Math.PI / 2; S.add(H); const pc = own(new T.MeshBasicMaterial({color:'#ffcf4a', toneMapped:false}));
-    const L = [callout('White: 3V3', W.W.b, V(-10, 24, -24)), callout('Black: G', W.K.b, V(18, 30, 30)), callout('Blue: 2', W.B.b, V(-20, 26, 36)), callout('Chip, printed side up', at.clone().add(V(0, .6, 0)), V(16, 12, 12)), callout('Magnet', V(), V()), callout('Dot the side that faces the chip', V(), V())]; S.add(...L);
-    return t => { const y = t < 5 ? 60 : lerp(26, 3.2, seg(t, 5.6, 7.6)) + 18 * pulse(t, 8, 9), up = t > 8.5, a = 14 * Math.max(0, 1 - seg(t, 5, 5.6)); H.visible = t > 4.8; H.position.set(at.x + a, at.y + .9 + y, at.z); H.rotation.x = -.75 * seg(t, 10, 10.6); H.position.y += 3 * seg(t, 10, 10.6); mg.rotation.z = (up ? Math.PI / 2 : -Math.PI / 2) + Math.PI * pulse(t, 8, 9) * .001; mg.rotation.z = lerp(-Math.PI / 2, Math.PI / 2, seg(t, 8.1, 8.9)); mg.userData.dot.visible = t > 10;
-      const d = Math.max(2.6, y), f = 1.35 / Math.pow(d / 3.2, 1.6), s = t < 8.5 ? -1 : 1, v = 1.65 + (t > 5 ? s * Math.min(1.5, f) : 0); readout(t < 3.6 ? '' : v.toFixed(2) + ' V' + (t > 6.4 && t < 8 ? ': going down, turn it over' : t > 9.2 ? ': going up' : '')); [0, 1, 2].forEach(i => fade(L[i], io(t, .4 + i * .9, 4.8))); fade(L[3], io(t, 3, 7.4)); setCall(L[4], H.position.clone().add(V(1.5, 0, 0)), V(12, 8, 4)); fade(L[4], io(t, 5.4, 9.8)); setCall(L[5], H.position.clone().add(V(0, -.8, .8)), V(12, 4, 12)); fade(L[5], io(t, 10.2)); };
-  };
-
-  SC.b6 = S => {
-    const sh = makeSharp(); S.add(sh); const iron = makeIron(); S.add(iron); setTipLook(iron, 1); const ord = ['R', 'K', 'Y'], W = {}; ord.forEach((n, i) => { const g = new T.Group(); S.add(g); const p = JS[n], z = (i - 1); g.add(tube([p.clone().add(V(-.6, -.6, 0)), p.clone().add(V(-1.6, -3, 0)), p.clone().add(V(-4.6, -9, z * 1.2)), V(-14, .8, z * 6), n === 'K' ? V(-34, .8, 2) : V(-70, .8, z * 14)], RT, M[WC[n]], 70, 10)); const b = mesh(new T.SphereGeometry(.95, 16, 12), M.tin); b.scale.set(.8, 1.2, .85); b.position.copy(p).add(V(-.2, -.1, 0)); g.add(b); const s = mesh(new T.CylinderGeometry(.95, .95, 4.6, 16), M.shrink); s.quaternion.setFromUnitVectors(UP, V(.4, 1, 0).normalize()); g.add(s); W[n] = {g, b, s, z}; });
-    const L = {R:callout('Left: red, 5 V', JS.R, V(-6, 12, -12)), K:callout('Middle: short black, ground', JS.K, V(-10, 18, 2)), Y:callout('Right: yellow, signal', JS.Y, V(-6, 10, 14))}, L0 = callout('Three solder points behind the socket', V(-3.8, 16, 0), V(-8, 14, 6)), L1 = callout('Lenses look the other way', V(4, 12, 10), V(8, 12, 10)), L2 = callout('Sleeves over the joints', V(-4.6, 14.4, 2), V(-12, 14, 10)); S.add(L.R, L.K, L.Y, L0, L1, L2);
+  function plugOn(S, Q, n, from, bow=26){ const l = legAt(Q, GOES[n]), b = l.e.clone().addScaledVector(l.d, 4), g = new T.Group(); S.add(g); const p = from.concat([from[from.length - 1].clone().lerp(b, .55).setY(Math.max(b.y, 10) + bow), b.clone().addScaledVector(l.d, 13), b]); g.add(tube(p, RT, M[WC[n]], 110, 8)); contact(g, b, l.d.clone().negate()); return {g, l, b}; }
+  SC.b3 = S => {
+    const sh = makeSharp(); S.add(sh); const iron = makeIron(); S.add(iron); setTipLook(iron, 1); const ord = ['R', 'K', 'Y'], W = {}; ord.forEach((n, i) => { const g = new T.Group(); S.add(g); const p = JS[n], z = (i - 1); g.add(tube([p.clone().add(V(-.6, -.6, 0)), p.clone().add(V(-1.6, -3, 0)), p.clone().add(V(-4.6, -9, z * 1.2)), V(-14, .8, z * 6), V(-70, .8, z * 14)], RT, M[WC[n]], 70, 10)); const b = mesh(new T.SphereGeometry(.95, 16, 12), M.tin); b.scale.set(.8, 1.2, .85); b.position.copy(p).add(V(-.2, -.1, 0)); g.add(b); const s = mesh(new T.CylinderGeometry(.95, .95, 4.6, 16), M.shrink); s.quaternion.setFromUnitVectors(UP, V(.4, 1, 0).normalize()); g.add(s); W[n] = {g, b, s, z}; });
+    const L = {R:callout('Left: red, 5 V', JS.R, V(-6, 12, -12)), K:callout('Middle: black, ground', JS.K, V(-10, 18, 2)), Y:callout('Right: yellow, signal', JS.Y, V(-6, 10, 14))}, L0 = callout('Three solder points behind the socket', V(-3.8, 16, 0), V(-8, 14, 6)), L1 = callout('Lenses look the other way', V(4, 12, 10), V(8, 12, 10)), L2 = callout('Sleeves over the joints', V(-4.6, 14.4, 2), V(-12, 14, 10)); S.add(L.R, L.K, L.Y, L0, L1, L2);
     return t => { ord.forEach((n, i) => { const a = 2.6 + i * 2.1, w = W[n]; w.g.visible = t > a; w.g.position.x = -9 * (1 - seg(t, a, a + .6)); w.b.visible = t > a + 1; const k = seg(t, 9.4 + i * .3, 10.2 + i * .3); w.s.position.copy(JS[n]).add(V(lerp(-4.6, -.6, k), lerp(-8, -1.2, k), w.z * lerp(1, 0, k))); fade(L[n], io(t, a + .3, 9.2)); }); const i = Math.floor((t - 3.1) / 2.1), u = (t - 3.1) - i * 2.1, on = i >= 0 && i < 3 && u < 1.2; iron.visible = on; if (on){ const d = V(-.7, .6, -1); aim(iron, JS[ord[i]].clone().add(V(-.7, .2, 0)).addScaledVector(d, 6 * Math.max(0, 1 - u * 3)), d); } fade(L0, io(t, .3, 2.4)); fade(L1, io(t, 1, 2.4)); fade(L2, io(t, 10.6)); };
   };
 
-  SC.b7 = S => {
-    const Q = rig(S, V(0, 0, 0), Math.PI), sh = makeSharp(); sh.position.set(132, 0, 20); S.add(sh); sh.updateMatrixWorld(true); divider(Q); jumper(Q, 7, 'i', '1', 'wGreen', 24); jumper(Q, 15, 'i', 'G', 'wBlack', 20); const F = flatChip(S, V(136, .55, 62)); F.O.rotation.y = 0; F.O.updateMatrixWorld(true); const pk = capPack(S, V(108, 3.4, 52)); pk.scale.setScalar(.9); const j = n => sh.localToWorld(JS[n].clone()); S.add(tube([j('K'), j('K').add(V(-3, -4, 1)), V(118, 2, 38), V(109, 3, 50)], RT, M.wBlack, 40, 8));
-    const W = {R:plugOn(S, Q, 'R', [j('R'), j('R').add(V(-4, -4, 0)), V(112, 6, 14)], 30), Y:plugOn(S, Q, 'Y', [j('Y'), j('Y').add(V(-4, -4, 0)), V(112, 4, 26)], 16)}; ['W', 'K', 'B'].forEach((n, i) => { W[n] = plugOn(S, Q, n, [F.at(n), V(124, .7, 60 + (i - 1) * 1.6), V(108, 2.4, 52 + (i - 1) * 1.8), V(92, 2, 50 + (i - 1) * 3)], 14 + i * 7); });
-    const OF = {R:V(-10, 34, -26), K:V(14, 20, 40), Y:V(24, 26, 34), W:V(20, 44, -20), B:V(-26, 24, 40)}, L = WN.map(n => callout(SAY[n], W[n].b, OF[n])); S.add(...L); const hand = box(3, 90, 60, own(std('#d9a98a', .8))); S.add(hand); const mg = makeMagnet(); mg.rotation.z = Math.PI / 2; S.add(mg); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), P = p => sh.localToWorld(p.clone()), Lh = callout('Your hand', V(), V()), Lm = callout('Magnet near the chip', V(136, 4, 62), V(-20, 26, 30)); S.add(Lh, Lm);
-    return t => { const cm = t < 5 ? 60 : lerp(60, 12, pulse(t, 5, 7.4)), y = lerp(30, 4, pulse(t, 7.6, 9.8)); hand.visible = t > 5 && t < 7.4; hand.position.set(139 + cm * 1.6, 45, 20); r1(P(EMIT), V(137.5 + cm * 1.6, 8, 21), hand.visible ? .8 : 0); r2(V(137.5 + cm * 1.6, 8, 21), P(SEEN), hand.visible ? .8 : 0); mg.visible = t > 7.5; mg.position.set(136, 1 + y, 62); readout(t < 4.4 ? '' : 'distance ' + VCM(cm).toFixed(2) + ' V   touch ' + (1.65 + (t > 7.5 ? Math.min(1.4, 40 / Math.pow(y, 2.3)) : 0)).toFixed(2) + ' V'); setCall(Lh, V(hand.position.x, 70, 40), V(-26, 14, 10)); fade(Lh, io(t, 5.4, 7)); fade(Lm, io(t, 7.8)); L.forEach((c, i) => fade(c, io(t, .3 + i * .7, 4.6))); };
+  SC.b4 = S => {
+    const Q = rig(S, V(0, 0, 0), Math.PI), sh = makeSharp(); sh.position.set(132, 0, 20); S.add(sh); sh.updateMatrixWorld(true); divider(Q); jumper(Q, 7, 'i', '1', 'wGreen', 24); jumper(Q, 15, 'i', 'G', 'wBlack', 20); const j = n => sh.localToWorld(JS[n].clone());
+    const W = {}; [['R', V(112, 6, 14), 30], ['K', V(112, 5, 20), 23], ['Y', V(112, 4, 26), 16]].forEach(([n, m, bow]) => { W[n] = plugOn(S, Q, n, [j(n), j(n).add(V(-4, -4, 0)), m], bow); });
+    const OF = {R:V(-10, 34, -26), K:V(14, 20, 40), Y:V(24, 26, 34)}, L = WN.map(n => callout(SAY[n], W[n].b, OF[n])); S.add(...L); const hand = box(3, 90, 60, own(std('#d9a98a', .8))); S.add(hand); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), P = p => sh.localToWorld(p.clone()), Lh = callout('Your hand', V(), V()); S.add(Lh);
+    return t => { const on = t > 4.4 && t < 8.4, cm = on ? lerp(60, 12, pulse(t, 4.4, 8.4)) : 60; hand.visible = on; hand.position.set(139 + cm * 1.6, 45, 20); r1(P(EMIT), V(137.5 + cm * 1.6, 8, 21), on ? .8 : 0); r2(V(137.5 + cm * 1.6, 8, 21), P(SEEN), on ? .8 : 0); readout(t < 3.8 ? '' : 'distance ' + VCM(cm).toFixed(2) + ' V'); setCall(Lh, V(hand.position.x, 70, 40), V(-26, 14, 10)); fade(Lh, io(t, 4.8, 8)); L.forEach((c, i) => fade(c, io(t, .3 + i * .9, 4.2))); };
   };
 
-  /* C1: one long path. Before the pocket it comes in from above; the two sensors hang on its tail */
+  /* C1: one long path. Before the pocket it comes in from above; the sensor hangs on its tail */
   SC.c1 = S => {
     const R = robot(S), fr = sel('front'), ps = sel('podseat'), OF2 = n => OFS[n], base = n => { const [a, b] = OF2(n); return [C(150, 40 + a * 4, 330 + b * 4), C(128, 20 + a * 3, 190 + b * 2), C(116, 6 + a * 2, 104 + b), C(108, 1.5 + a * 1.6, 60 + b), C(105, a, 39 + b)]; };
     const A = {}, B = {}; WN.forEach(n => { const th = through(n), [a, b] = OF2(n); A[n] = curve(base(n).concat(th.slice(0, 6), [C(86 + a * .5, -30.5, 31), C(86 + a * .5, -31, 12)])); B[n] = curve(base(n).concat(th, deckRun(n))); });
-    const near = (c, p) => { let bd = 1e9, s = 0; const L = c.getLength(); for (let i = 0; i <= 400; i++){ const d = c.getPointAt(i / 400).distanceTo(p); if (d < bd){ bd = d; s = L * i / 400; } } return s; }, sIn = near(A.R, C(103, 0, 35)), sHole = near(A.R, C(86, -31, 30)), sB = near(B.R, C(86, -30, 36)), sTop = near(B.R, C(86, -31, 57)) + 82; const W = {}; WN.forEach(n => { const m = strand(R.Rb, n); m.userData.q = contact(R.Rb, V(), V(1, 0, 0)); W[n] = m; }); const sh = makeSharp(), ch = makeChip(), pk = capPack(R.Rb, V()); R.Rb.add(sh, ch);
+    const near = (c, p) => { let bd = 1e9, s = 0; const L = c.getLength(); for (let i = 0; i <= 400; i++){ const d = c.getPointAt(i / 400).distanceTo(p); if (d < bd){ bd = d; s = L * i / 400; } } return s; }, sIn = near(A.R, C(103, 0, 35)), sHole = near(A.R, C(86, -31, 30)), sB = near(B.R, C(86, -30, 36)), sTop = near(B.R, C(86, -31, 57)) + 82; const W = {}; WN.forEach(n => { const m = strand(R.Rb, n); m.userData.q = contact(R.Rb, V(), V(1, 0, 0)); W[n] = m; }); const sh = makeSharp(); R.Rb.add(sh);
     const fw = mesh(new T.BufferGeometry(), M.copper); R.Rb.add(fw); const fish = curve([C(128, 6, 120), C(114, 2, 70), C(106, 0, 40), C(101, 0, 33.8), C(93, 0, 33.8), C(88.6, -.8, 34.4), C(87.4, -6, 34.5), C(87.2, -18, 34.5), C(87, -28, 34.5)]), fL = fish.getLength();
-    const L = [callout('Stiff wire, its tip bent', V(), V()), callout('Channel at the back of the nose', C(96, 0, 33), V(16, -14, 54)), callout('Small hole underneath, 3 cm right of the middle', C(86, -31, 32), V(-20, -20, 40)), callout('Pull all five through', C(86, -31, 20), V(-14, -10, 44)), callout('Then straight up, onto the front deck', C(84.5, -28, 62), V(-24, 30, 30)), callout('Seen through the plastic', C(90, 20, 50), V(-20, 34, -20))]; S.add(...L); const LL = 205;
+    const L = [callout('Stiff wire, its tip bent', V(), V()), callout('Channel at the back of the nose', C(96, 0, 33), V(16, -14, 54)), callout('Small hole underneath, 3 cm right of the middle', C(86, -31, 32), V(-20, -20, 40)), callout('Pull all three through', C(86, -31, 20), V(-14, -10, 44)), callout('Then straight up, onto the front deck', C(84.5, -28, 62), V(-24, 30, 30)), callout('Seen through the plastic', C(90, 20, 50), V(-20, 34, -20))]; S.add(...L); const LL = 205;
     return t => { see(fr, .22); see(ps, .4); const f = seg(t, .6, 3.4); fw.visible = t < 5.2; subTube(fw, fish, 0, Math.max(8, fL * f), .4, 80); setCall(L[0], fish.getPointAt(clamp(Math.max(.05, f))), V(40, 20, 40)); let c, s; if (t < 8.4){ c = A; s = lerp(sIn - 70, sHole + 16, seg(t, 4.2, 7.6)); s -= 16 * seg(t, 8, 8.4); } else { c = B; s = lerp(sB, sTop, seg(t, 8.4, 11.4)); }
-      const vis = t > 3.9; let tail; WN.forEach((n, i) => { const lag = i * 4.2 * (1 - seg(t, 10.6, 11.6)), r = subTube(W[n], c[n], Math.max(0, s - LL), Math.max(6, s - lag)); W[n].visible = W[n].userData.q.visible = vis; W[n].userData.q.position.copy(r.e); W[n].userData.q.quaternion.setFromUnitVectors(ZF, r.d); if (n === 'R') tail = r.s; }); sh.visible = ch.visible = pk.visible = vis; sh.position.copy(tail).add(V(4, -16, 0)); ch.position.copy(tail).add(V(12, -2, -12)); pk.position.copy(tail).add(V(-2, -6, -8));
+      const vis = t > 3.9; let tail; WN.forEach((n, i) => { const lag = i * 4.2 * (1 - seg(t, 10.6, 11.6)), r = subTube(W[n], c[n], Math.max(0, s - LL), Math.max(6, s - lag)); W[n].visible = W[n].userData.q.visible = vis; W[n].userData.q.position.copy(r.e); W[n].userData.q.quaternion.setFromUnitVectors(ZF, r.d); if (n === 'R') tail = r.s; }); sh.visible = vis; sh.position.copy(tail).add(V(4, -16, 0));
       fade(L[0], io(t, .3, 1.8)); fade(L[1], io(t, 1.6, 3.6)); fade(L[2], io(t, 3, 5.6)); fade(L[3], io(t, 6.6, 8.2)); fade(L[4], io(t, 10.4)); fade(L[5], io(t, .3, 3)); };
   };
 
   SC.c2 = S => {
-    const R = robot(S), ps = sel('podseat'), ch = makeChip(); R.Rb.add(ch); const W = {}; ['W', 'B', 'K'].forEach(n => { W[n] = strand(R.Rb, n); });
-    const card = box(.5, 3.6, 3.2, M.card); R.Rb.add(card); const tp = box(.12, 9, 12, M.tapeX); R.Rb.add(tp); const ep = mesh(new T.SphereGeometry(1, 18, 12), M.epoxy); ep.position.copy(C(125.9, 10, 32.6)); R.Rb.add(ep); const pick = cylY(.9, 60, M.card, 10); R.Rb.add(pick);
-    const N = new T.Group(); N.position.set(70, -28.8, -60); S.add(N); const cp = cadPart('nosecap'); N.add(cp); const mg = makeMagnet(); mg.scale.setScalar(1); N.add(mg); const e2 = mesh(new T.SphereGeometry(.8, 14, 10), M.epoxy); e2.scale.x = .5; e2.position.copy(C(132.6, 10, 32.6)); N.add(e2);
-    const L = [callout('Small window, 1 cm left of the middle', C(128.6, 10, 33), V(20, -10, -16)), callout('Taped card, 0.5 mm thick', C(128.6, 10.6, 34), V(18, 14, -10)), callout('Chip: printed side forward', V(), V()), callout('Three wires side by side in the groove', C(118, 11, 34.4), V(-10, 26, -24)), callout('A tiny drop behind the chip', C(125.8, 10, 34), V(-14, 26, 4)), callout('Inside of the cap', C(131.4, -14, 46).add(N.position), V(-8, 14, 10)), callout('Magnet, dotted side showing', C(131.4, 10, 32.6).add(N.position), V(-10, 10, -14))]; S.add(...L);
-    return t => { see(ps, .5); const k = seg(t, 2.6, 4.4), h = 24 * (1 - k); card.visible = t > .8; tp.visible = t > 1.2; card.position.copy(C(128.28 + 14 * (1 - seg(t, .8, 1.6)), 10, 33.1)); tp.position.copy(C(128.62 + 16 * (1 - seg(t, 1.2, 2.2)), 10, 32)); ch.visible = t > 2.2; ch.position.copy(CHP).add(V(0, h, 0)); setCall(L[2], ch.position.clone().add(V(.5, .4, 0)), V(16, 20, 22));
-      ['W', 'B', 'K'].forEach(n => { W[n].visible = t > 2.2; const P = inPocket(n), Q = P.map((p, i) => p.clone().add(V(0, h * (i < 3 ? 1 : i === 3 ? .6 : .3), 0))).concat(through(n)); subTube(W[n], curve(Q), 0, 80); });
-      const e = seg(t, 5.8, 7); ep.visible = t > 5.8; ep.scale.set(.75 * e, 1.7 * e, 2.3 * e); pick.visible = t > 5.2 && t < 7.4; pick.position.copy(C(125.4, 10, 64 + 20 * (1 - seg(t, 5.2, 5.9)) + 10 * seg(t, 7, 7.4))); e2.visible = t > 10; mg.visible = t > 9.6; mg.position.copy(C(132.25 - 20 * (1 - seg(t, 10.6, 11.8)), 10, 32.6));
-      fade(L[0], io(t, .2, 1.8)); fade(L[1], io(t, 1.7, 3.2)); fade(L[2], io(t, 2.8, 5)); fade(L[3], io(t, 4.6, 6.4)); fade(L[4], io(t, 6.2, 8.2)); fade(L[5], io(t, 9.8, 11.6)); fade(L[6], io(t, 11.8)); };
+    const R = robot(S, ['lid', 'scr_lid']), G = new T.Group(); R.Rb.add(G); const sh = makeSharp(); G.add(sh);
+    const mv = WN.map(n => { const m = strand(G, n); m.userData.q = contact(G, V(), V(1, 0, 0)); return [n, m]; }), ps = sel('podseat'), scd = cylY(1.6, 50, M.steel, 16), sch = cylY(5, 34, M.plasticRed, 20); S.add(scd, sch);
+    const L = [callout('Wires go behind the sensor, not under it', V(), V()), callout('Sensor: straight down', V(), V()), callout('Lid: 12 mm too far forward, down, then back', V(), V()), callout('One M2×8 countersunk, just snug', C(111.8, -11.8, 51), V(-16, 26, 34))]; S.add(...L);
+    return t => { if (t < 6) see(ps, .55); else ps.forEach(p => { p.mat.transparent = false; p.mat.opacity = 1; p.mat.depthWrite = true; }); const h = 46 * (1 - seg(t, 2, 4.6)); sh.position.copy(SHP).add(V(0, h, 0)); mv.forEach(([n, m]) => { const P = inPocket(n), z = P.map((p, i) => p.clone().add(V(0, h * [1, 1, .75, .35][i], 0))), r = subTube(m, curve(z.concat(through(n), deckRun(n))), 0, 210); m.userData.q.position.copy(r.e); m.userData.q.quaternion.setFromUnitVectors(ZF, r.d); });
+      const dn = 50 * (1 - seg(t, 5.8, 7.6)), bk = 12 * (1 - seg(t, 8, 9.2)); sel('lid').forEach(p => { p.g.visible = t > 5.4; p.g.position.set(bk, dn, 0); }); const sd = seg(t, 10, 11.8); sel('scr_lid').forEach(p => { p.g.visible = t > 9.6; p.g.position.y = 24 * (1 - sd); }); glow(sel('scr_lid'), pulse(t, 10, 12.4)); const on = t > 9.8 && t < 12.4; scd.visible = sch.visible = on; scd.position.copy(C(111.8, -11.8, 76 + 24 * (1 - sd))); sch.position.copy(scd.position).add(V(0, 40, 0));
+      setCall(L[0], sh.position.clone().add(V(-9, 6, 2)), V(-30, 24, 10)); fade(L[0], io(t, .4, 3.4)); setCall(L[1], sh.position.clone().add(V(7, 8, 8)), V(30, 10, 26)); fade(L[1], io(t, 2.2, 5.2)); setCall(L[2], C(120 + bk, 6, 57 + dn), V(18, 26, 14)); fade(L[2], io(t, 6, 9.6)); fade(L[3], io(t, 10.2)); };
   };
 
   SC.c3 = S => {
-    const R = robot(S, ['lid', 'scr_lid']), G = new T.Group(); R.Rb.add(G); const ch = makeChip(); ch.position.copy(CHP); G.add(ch); const ep = mesh(new T.SphereGeometry(1, 18, 12), M.epoxy); ep.scale.set(.75, 1.7, 2.3); ep.position.copy(C(125.9, 10, 32.6)); G.add(ep); const sh = makeSharp(); G.add(sh); const pk = capPack(G, JN); ['W', 'B', 'K'].forEach(n => { const r = subTube(strand(G, n), curve(inPocket(n).concat(through(n), deckRun(n))), 0, 210); contact(G, r.e, r.d); });
-    const mv = ['R', 'Y'].map(n => { const m = strand(G, n); m.userData.q = contact(G, V(), V(1, 0, 0)); return [n, m]; }), ks = strand(G, 'K'), ps = sel('podseat'), scd = cylY(1.6, 50, M.steel, 16), sch = cylY(5, 34, M.plasticRed, 20); S.add(scd, sch);
-    const L = [callout('Capacitor goes behind the sensor', JN.clone().add(V(0, 3, 0)), V(-30, 24, -20)), callout('Sensor: straight down', V(), V()), callout('Lid: 12 mm too far forward, down, then back', V(), V()), callout('One M2×8 countersunk, just snug', C(111.8, -11.8, 51), V(-16, 26, 34))]; S.add(...L);
-    return t => { if (t < 6) see(ps, .55); else ps.forEach(p => { p.mat.transparent = false; p.mat.opacity = 1; p.mat.depthWrite = true; }); const h = 46 * (1 - seg(t, 2, 4.6)); sh.position.copy(SHP).add(V(0, h, 0)); pk.position.copy(JN).add(V(0, 20 * (1 - seg(t, .8, 2)), 0)); mv.forEach(([n, m]) => { const P = inPocket(n), z = P.map((p, i) => p.clone().add(V(0, h * [1, 1, .75, .35][i], 0))), r = subTube(m, curve(z.concat(through(n), deckRun(n))), 0, 210); m.userData.q.position.copy(r.e); m.userData.q.quaternion.setFromUnitVectors(ZF, r.d); });
-      const a = sh.position.clone().add(JS.K), b = pk.position.clone().add(V(0, 3, 0)); setTube(ks, [a, a.clone().add(V(-3, .2, 0)), a.clone().lerp(b, .5).add(V(-4, 2, 0)), b], RT, 40, 8);
-      const dn = 50 * (1 - seg(t, 5.8, 7.6)), bk = 12 * (1 - seg(t, 8, 9.2)); sel('lid').forEach(p => { p.g.visible = t > 5.4; p.g.position.set(bk, dn, 0); }); const sd = seg(t, 10, 11.8); sel('scr_lid').forEach(p => { p.g.visible = t > 9.6; p.g.position.y = 24 * (1 - sd); }); glow(sel('scr_lid'), pulse(t, 10, 12.4)); const on = t > 9.8 && t < 12.4; scd.visible = sch.visible = on; scd.position.copy(C(111.8, -11.8, 76 + 24 * (1 - sd))); sch.position.copy(scd.position).add(V(0, 40, 0));
-      fade(L[0], io(t, .6, 2.4)); setCall(L[1], sh.position.clone().add(V(7, 8, 8)), V(30, 10, 26)); fade(L[1], io(t, 2.2, 5.2)); setCall(L[2], C(120 + bk, 6, 57 + dn), V(18, 26, 14)); fade(L[2], io(t, 6, 9.6)); fade(L[3], io(t, 10.2)); };
-  };
-
-  SC.c4 = S => {
-    const R = robot(S, NOSE); fitted(R); const L = [callout('Two springs, about 9 mm sticking out', V(), V()), callout('Cap: magnet low, on the robot’s left', V(), V()), callout('Spread the fingers a little', V(), V()), callout('3 mm in, and back by itself', C(133.6, -4, 42), V(26, 20, 30))]; S.add(...L); const ar = handArrow(S, C(176, 0, 42), C(140, 0, 42));
+    const R = robot(S, NOSE); fitted(R); const L = [callout('Two springs, about 9 mm sticking out', V(), V()), callout('Cap: small round pocket at the bottom', V(), V()), callout('Spread the fingers a little', V(), V()), callout('3 mm in, and back by itself', C(133.6, -4, 42), V(26, 20, 30))]; S.add(...L); const ar = handArrow(S, C(176, 0, 42), C(140, 0, 42));
     return t => { const a = 34 * (1 - seg(t, .6, 2.2)), k = seg(t, 3.4, 5.6), c = 52 * (1 - k), pr = 3 * (pulse(t, 7.4, 8.6) + pulse(t, 9, 10) + .5 * pulse(t, 10.4, 11.2)); const sq = clamp(1 - (6 - Math.min(6, c)) / 15 - pr / 15, .3, 1), len = 9 * sq * (15 / 9); sel('spring').forEach(p => { p.g.visible = t > .4; const L0 = 15, L1 = Math.min(15, 9 + c), l = Math.max(6, L1 - pr), f = l / 9; p.g.scale.x = f; p.g.position.set(122.5 * (1 - f) + a, 0, 0); });
-      sel('nosecap').concat(sel('magnet')).forEach(p => { p.g.visible = t > 3; p.g.position.set(c - pr, 0, 0); }); setCall(L[0], C(137 + a, -3, 32), V(14, -16, 34)); setCall(L[1], C(133 + c, 8, 36), V(20, 24, -14)); setCall(L[2], C(128 + c, -19, 38), V(4, 26, 26)); fade(L[0], io(t, .8, 3.2)); fade(L[1], io(t, 3.2, 5)); fade(L[2], io(t, 4.6, 6.6)); show(ar, t > 7 && t < 11.4 ? 1 : 0); fade(L[3], io(t, 7.4)); };
+      sel('nosecap').forEach(p => { p.g.visible = t > 3; p.g.position.set(c - pr, 0, 0); }); setCall(L[0], C(137 + a, -3, 32), V(14, -16, 34)); setCall(L[1], C(133 + c, 8, 36), V(20, 24, -14)); setCall(L[2], C(128 + c, -19, 38), V(4, 26, 26)); fade(L[0], io(t, .8, 3.2)); fade(L[1], io(t, 3.2, 5)); fade(L[2], io(t, 4.6, 6.6)); show(ar, t > 7 && t < 11.4 ? 1 : 0); fade(L[3], io(t, 7.4)); };
   };
 
   /* the ESP32 beside the robot's right front corner; pins 1, 2 and G face away from the robot */
   function onRobot(S, usb=true){
-    const R = robot(S, NOSE), Q = rig(S, V(40, 0, 150), Math.PI, usb); divider(Q); jumper(Q, 7, 'i', '1', 'wGreen', 24); jumper(Q, 15, 'i', 'G', 'wBlack', 20); const E = {}; WN.forEach(n => { E[n] = legAt(Q, FIVE[n]); E[n].b = E[n].e.clone().addScaledVector(E[n].d, 4); }); const g = new T.Group(); S.add(g);
+    const R = robot(S, NOSE), Q = rig(S, V(40, 0, 150), Math.PI, usb); divider(Q); jumper(Q, 7, 'i', '1', 'wGreen', 24); jumper(Q, 15, 'i', 'G', 'wBlack', 20); const E = {}; WN.forEach(n => { E[n] = legAt(Q, GOES[n]); E[n].b = E[n].e.clone().addScaledVector(E[n].d, 4); }); const g = new T.Group(); S.add(g);
     const end = n => { const b = E[n].b, [a, k] = OFS[n]; return [C(85 + a, -34 + k, 66), C(82 + a, -50 + k * 2, 66 + a), V(lerp(82, b.x, .6), 58 + a * 3, lerp(56, b.z, .55)), b.clone().addScaledVector(E[n].d, 14), b]; };
     const F = fitted(R, {end}); const con = {}; WN.forEach(n => { con[n] = contact(g, E[n].b, E[n].d.clone().negate()); }); return {R, Q, E, F, con, end};
   }
   function makeBook(){ const g = new T.Group(), a = box(24, 210, 150, M.book), b = box(20, 204, 146, M.bookP); b.position.set(0, 0, 4); g.add(a, b); a.position.y = b.position.y = 105; a.scale.z = .98; return g; }
-  const press = x => { sel('nosecap').concat(sel('magnet')).forEach(p => p.g.position.set(-x, 0, 0)); sel('spring').forEach(p => { const f = (9 - x) / 9; p.g.scale.x = f; p.g.position.set(122.5 * (1 - f), 0, 0); }); };
-  const TV = x => Math.min(3.2, 1.89 + (x > 0 ? .21 * x + .38 * x * x : 0));
   const FACE = 133.5, eye = p => SHP.clone().add(p);
   SC.d1 = S => {
-    const X = onRobot(S), OF = {R:V(-30, 40, -10), K:V(26, 24, 30), Y:V(34, 14, 44), W:V(24, 50, -20), B:V(-22, 34, 36)}, L = WN.map(n => callout(SAY[n], X.E[n].b, OF[n])), bk = makeBook(), Lb = callout('Book, 30 cm ahead', V(), V()), Lc = callout('Push the cap once', C(FACE, -6, 44), V(30, 34, 20)); S.add(...L, bk, Lb, Lc); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB);
-    return t => { const on = t > 5 && t < 7.8, cm = 30, x = FACE + cm * 3.2; bk.visible = on; bk.position.set(x + 12 + 60 * (1 - seg(t, 5, 5.8)), 0, 0); const h = V(bk.position.x - 12, 44, 0); r1(eye(EMIT), h, on ? .9 : 0); r2(h, eye(SEEN), on ? .9 : 0); const pr = 3 * pulse(t, 8.6, 10); press(pr); setCall(Lb, V(bk.position.x, 150, 40), V(-20, 26, 40)); readout(t < 4.6 ? '' : 'distance ' + (on ? VCM(lerp(90, 30, seg(t, 5, 5.8))) : .28).toFixed(2) + ' V   touch ' + TV(pr).toFixed(2) + ' V'); L.forEach((c, i) => fade(c, io(t, .3 + i * .7, 4.8))); fade(Lb, io(t, 5.6, 7.4)); fade(Lc, io(t, 8.4)); };
+    const X = onRobot(S), OF = {R:V(-30, 40, -10), K:V(26, 24, 30), Y:V(34, 14, 44)}, L = WN.map(n => callout(SAY[n], X.E[n].b, OF[n])), bk = makeBook(), Lb = callout('Book, 30 cm ahead', V(), V()); S.add(...L, bk, Lb); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB);
+    return t => { const on = t > 5 && t < 7.8, cm = 30, x = FACE + cm * 3.2; bk.visible = on; bk.position.set(x + 12 + 60 * (1 - seg(t, 5, 5.8)), 0, 0); const h = V(bk.position.x - 12, 44, 0); r1(eye(EMIT), h, on ? .9 : 0); r2(h, eye(SEEN), on ? .9 : 0); setCall(Lb, V(bk.position.x, 150, 40), V(-20, 26, 40)); readout(t < 4.6 ? '' : 'distance ' + (on ? VCM(lerp(90, 30, seg(t, 5, 5.8))) : .28).toFixed(2) + ' V'); L.forEach((c, i) => fade(c, io(t, .3 + i * .9, 4.8))); fade(Lb, io(t, 5.6, 7.4)); };
   };
 
   SC.d2 = S => {
-    const X = onRobot(S), bk = makeBook(), D = [10, 20, 40, 80]; S.add(bk); D.concat([15, 30]).forEach((c, i) => { const m = box(1.4, .3, 70, own(new T.MeshBasicMaterial({color:i < 4 ? '#ffcf4a' : '#8fe0ae', toneMapped:false}))); m.position.set(FACE + c * 10, .3, 0); m.castShadow = false; S.add(m); if (i < 4) S.add(tag(c + ' cm', V(FACE + c * 10, 6, 62), {scale:.36, dot:false})); }); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), Lc = callout('20 presses, light and full', C(FACE, -6, 44), V(24, 30, 20)); S.add(Lc);
-    return t => { const i = Math.min(3, Math.floor(t / 1.9)), u = t - i * 1.9, a = D[Math.max(0, i - 1)], cm = t < 7.8 ? lerp(i ? a : 10, D[i], seg(u, 0, .7)) : 80, x = FACE + cm * 10; bk.visible = t < 8.4; bk.position.set(x + 12, 0, 0); const h = V(x, 43, 0), on = t < 8.2; r1(eye(EMIT), h, on ? 1.2 : 0); r2(h, eye(SEEN), on ? 1.2 : 0); const n = Math.max(0, t - 9.8), q = t > 9.8 && t < 12.9 ? 2.4 * Math.abs(Math.sin(n * Math.PI * 1.6)) : 0; press(q); readout(t < 8.2 ? D[i] + ' cm = ' + VCM(D[i]).toFixed(2) + ' V' : t < 9.8 ? 'cap at rest = 1.89 V' : 'press ' + Math.min(20, Math.floor(n * 6.6)) + ' of 20'); fade(Lc, io(t, 9.8)); };
+    const X = onRobot(S), bk = makeBook(), D = [10, 20, 40, 80]; S.add(bk); D.concat([15, 30]).forEach((c, i) => { const m = box(1.4, .3, 70, own(new T.MeshBasicMaterial({color:i < 4 ? '#ffcf4a' : '#8fe0ae', toneMapped:false}))); m.position.set(FACE + c * 10, .3, 0); m.castShadow = false; S.add(m); if (i < 4) S.add(tag(c + ' cm', V(FACE + c * 10, 6, 62), {scale:.36, dot:false})); }); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), G6 = [[10, 0], [20, 1.9], [40, 3.8], [80, 5.7], [15, 7.8], [30, 9.8]], L1 = callout('Teach: 10, 20, 40, 80 cm', V(), V()), L2 = callout('Check: 15 and 30 cm', V(), V()); S.add(L1, L2);
+    return t => { let i = 0; while (i < 5 && t >= G6[i + 1][1]) i++; const [c, t0] = G6[i], cm = lerp(i ? G6[i - 1][0] : c, c, seg(t, t0, t0 + .7)), x = FACE + cm * 10, h = V(x, 43, 0); bk.position.set(x + 12, 0, 0); r1(eye(EMIT), h, 1.2); r2(h, eye(SEEN), 1.2); readout(i < 4 ? c + ' cm = ' + VCM(c).toFixed(2) + ' V' : 'at ' + c + ' cm it says ' + (c + (c === 15 ? 0 : 1)) + ' cm'); setCall(L1, V(x, 150, 40), V(20, 60, 40)); setCall(L2, V(x, 150, 40), V(20, 60, 40)); fade(L1, io(t, .3, 7.4)); fade(L2, io(t, 8)); };
   };
 
   SC.d3 = S => {
-    const X = onRobot(S), bk = makeBook(); S.add(bk); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), L1 = callout('Slow below 40 cm, stop below 20', V(), V()), L2 = callout('Cap pressed: stop', C(FACE, -6, 44), V(24, 34, 20)), L3 = callout('Blue pulled off: fault, stop', X.E.B.b, V(-20, 40, 40)), L4 = callout('Tape the five contacts: “nose”', V(60, 40, 150), V(20, 44, 30)); S.add(L1, L2, L3, L4); [20, 40].forEach(c => { const m = box(1.6, .3, 70, own(new T.MeshBasicMaterial({color:c === 20 ? '#ff6a5a' : '#ffcf4a', toneMapped:false}))); m.position.set(FACE + c * 5, .3, 0); m.castShadow = false; S.add(m); S.add(tag(c + ' cm', V(FACE + c * 5, 6, 62), {scale:.36, dot:false})); });
-    const base = X.con.B.position.clone(), cB = X.F.W.B, PB = inPocket('B').concat(through('B'));
-    return t => { const cm = t < 4.6 ? lerp(75, 14, ease(clamp((t - .4) / 4))) : t < 5.4 ? 14 : lerp(14, 90, seg(t, 5.4, 6.6)), x = FACE + cm * 5, on = t < 6.4; bk.visible = on; bk.position.set(x + 12, 0, 0); const h = V(x, 43, 0); r1(eye(EMIT), h, on ? 1 : 0); r2(h, eye(SEEN), on ? 1 : 0); const pr = 3 * pulse(t, 7, 8.4), off = seg(t, 9, 9.8); press(pr); const E = X.E.B, d = E.d.clone().multiplyScalar(16 * off).add(V(0, 0, 10 * off)); X.con.B.position.copy(base).add(d); if (off > 0 || X.offWas){ const e = X.end('B'); const c = curve(PB.concat(e.slice(0, 3), [e[3].clone().add(d), e[4].clone().add(d)])); subTube(cB, c, 0, c.getLength(), RT, 150); X.offWas = off > 0; }
-      const st = t > 9.4 ? 'STOP: touch wire off' : pr > .8 ? 'STOP: cap pressed' : !on ? 'GO' : cm < 20 || (t > 4 && t < 6 && cm < 30) ? 'STOP  ' + cm.toFixed(0) + ' cm' : cm < 40 ? 'SLOW  ' + cm.toFixed(0) + ' cm' : 'GO  ' + cm.toFixed(0) + ' cm'; readout(st); setCall(L1, V(x, 140, 30), V(10, 30, 50)); fade(L1, io(t, .4, 4.6)); fade(L2, io(t, 7, 8.6)); fade(L3, io(t, 9.2, 11.2)); fade(L4, io(t, 11.4)); };
+    const X = onRobot(S), bk = makeBook(); S.add(bk); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), L1 = callout('Slow below 40 cm, stop below 20', V(), V()), L3 = callout('Yellow pulled off: fault, stop', X.E.Y.b, V(-20, 40, 40)), L4 = callout('Tape the three contacts: “nose”', V(60, 40, 150), V(20, 44, 30)); S.add(L1, L3, L4); [20, 40].forEach(c => { const m = box(1.6, .3, 70, own(new T.MeshBasicMaterial({color:c === 20 ? '#ff6a5a' : '#ffcf4a', toneMapped:false}))); m.position.set(FACE + c * 5, .3, 0); m.castShadow = false; S.add(m); S.add(tag(c + ' cm', V(FACE + c * 5, 6, 62), {scale:.36, dot:false})); });
+    const base = X.con.Y.position.clone(), cY = X.F.W.Y, PY = inPocket('Y').concat(through('Y'));
+    return t => { const cm = t < 4.6 ? lerp(75, 14, ease(clamp((t - .4) / 4))) : t < 5.4 ? 14 : lerp(14, 90, seg(t, 5.4, 6.6)), x = FACE + cm * 5, on = t < 6.4; bk.visible = on; bk.position.set(x + 12, 0, 0); const h = V(x, 43, 0); r1(eye(EMIT), h, on ? 1 : 0); r2(h, eye(SEEN), on ? 1 : 0); const off = seg(t, 8, 8.8), E = X.E.Y, d = E.d.clone().multiplyScalar(16 * off).add(V(0, 0, 10 * off)); X.con.Y.position.copy(base).add(d); if (off > 0 || X.offWas){ const e = X.end('Y'); const c = curve(PY.concat(e.slice(0, 3), [e[3].clone().add(d), e[4].clone().add(d)])); subTube(cY, c, 0, c.getLength(), RT, 150); X.offWas = off > 0; }
+      const st = t > 8.4 ? 'STOP: distance wire off' : !on ? 'GO' : cm < 20 || (t > 4 && t < 6 && cm < 30) ? 'STOP  ' + cm.toFixed(0) + ' cm' : cm < 40 ? 'SLOW  ' + cm.toFixed(0) + ' cm' : 'GO  ' + cm.toFixed(0) + ' cm'; readout(st); setCall(L1, V(x, 140, 30), V(10, 30, 50)); fade(L1, io(t, .4, 4.6)); fade(L3, io(t, 8.2, 10.2)); fade(L4, io(t, 10.4)); };
   };
   /* ------------------------------------------------------- load + loop */
   const tmp = V();
