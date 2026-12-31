@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build a Bambu Studio project for a lab visit (``--visit``, default m4k4-d).
 
-m4k4-d, 2026-11-26 visit (01-chassis/visit-2026-11-26.md); all A1 0.4, textured PEI:
+m4k4-d, 2026-11-26 visit (archive/build-records/printing/visit-2026-11-26.md); all A1 0.4, textured PEI:
   1  T1   tyre 1, lab TPU 95A (filament 1), placed as sliced on 2026-11-24
   2  T2   tyre 2, same
   3  P-A  motor carriers L/R, bearing housings L/R, ball pod seat, alignment plug x2,
           Sunlu PETG Oak (filament 2, Generic PETG profile)
 
-Lab visit 2026-11-30 / 2026-12-01 (01-chassis/visit-2026-11-30.md), three projects, one per session
+Lab visit 2026-11-30 / 2026-12-01 (archive/build-records/printing/visit-2026-11-30.md), three projects, one per session
 (builder 2026-11-28). Day beds are time-boxed and carry exact quantities at one chosen value; the
 overnight bed has no time or material limit, so it carries the spares and the alternative values.
 Tyres are not here: already in the lab's print queue.

@@ -1,5 +1,7 @@
 # Primary frame — parts, joints and the review layout
 
+**State (2026-12-31): printed and on the robot.** Read this page to take it apart or to print a part again. The notes below are from the time it was designed.
+
 > **D-158 (2026-12-31).** No ballast bar any more: skip every J12 step below (bar, two M3 × 12 screws, torque). Its two deck holes stay empty; the printed frame is unchanged. If the finished robot tips, stick-on wheel weights go in from below with the hatch off. See [D-158](../../../03-build/decisions.md#d-158).
 >
 > **D-128 (2026-12-03).** The +Y inner driver post snapped off the P-F print at the deck. Both inner posts now stand on a 45° corbel under the deck edge (X 36–46, from the deck's edge face at Z 53.4 to the deck top at |Y| 31.4), so they no longer hang half over the battery opening and print without support. The backing dowel in §5 and §6 is no longer needed. The front-module STL is re-exported; reprint from `chassis-frame-reprint`. See [D-128](../../../03-build/decisions.md#d-128).
@@ -116,7 +118,7 @@ the nose and the keel.
 
 ## 4. Issues going in and what was done ([D-075](../../../03-build/decisions.md#d-075))
 
-Carried over from the [chassis print list](../README.md#before-the-first-export), plus what the
+Carried over from the [chassis print list](../../../../archive/build-records/printing/chassis-prints-plan.md#before-the-first-export), plus what the
 layout above turned up. Fixes are droid edits in `final/v1`, checked by
 [`check_frame_print.py`](../../../03-build/final/v1/cad/check_frame_print.py): **29/29** on
 2026-10-30.
@@ -323,9 +325,9 @@ the chassis source is unchanged. Checks: [`check_frame_print.py`](../../../03-bu
 | J12 | Received countersunk head against the 90° seat | J12 |
 | J15A | M2 × 5 thread-forming sample (CH-039, still a candidate) in the Ø1.6 pilot | J15A |
 | J15B | 20 N tug on a motor lead goes into the tie, not the terminal block | J15B |
-| Junctions | Rail-to-crossmember and deck loads, on the assembled frame | [Test system](../../../03-build/01-chassis/v1/testsystem.md) |
+| Junctions | Rail-to-crossmember and deck loads, on the assembled frame | [Test system](../../../../archive/build-records/chassis/testsystem.md) |
 | Mass | Weigh both modules and the hatch (rule 6); update the register | Rule 6 |
 
 The frame review is complete in CAD. The combined [nose](../nose/README.md) and
 [keel](../keel/README.md) review also completed J07–J10 (D-079–D-081). See the
-[hardware order reconciliation](../hardware-order.md) for current ordered quantities and remaining hardware.
+[hardware order reconciliation](../../../../archive/build-records/printing/hardware-order.md) for current ordered quantities and remaining hardware.

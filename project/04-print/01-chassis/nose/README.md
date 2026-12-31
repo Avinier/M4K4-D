@@ -1,5 +1,7 @@
 # Nose (ball transfer) — parts, printing, assembly and service
 
+**State (2026-12-31): printed; the pod and the ball are on the robot.** The sensors, lid and cap go on with [chassis to-do tasks 5 and 7](../../../03-build/01-chassis/v1/chassis-todo.md#5-front-distance-sensor-sharp-gp2y0a21). The touch chip needs no circuit board, and is left out for now ([D-154](../../../03-build/decisions.md#d-154)).
+
 The nose of [chassis v1](../README.md): the printed pod that carries the ball caster and the
 front range sensor, its sensor lid and the sliding touch cap, and every joint they carry. This
 page reviews the nose for printing, together with the [rear keel](../keel/README.md), the same

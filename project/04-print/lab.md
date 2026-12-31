@@ -1,4 +1,20 @@
-# The print lab
+# Where we print
+
+**Now: Gaurav Bohra Designs,** an outside print service, since 7 December 2026.
+
+| | |
+|---|---|
+| Printers | Bambu, including an enclosed P1S |
+| We send | The Bambu project file (`.3mf`). It is printed exactly as sent, so our settings carry through |
+| PETG | ₹6 per gram of the sliced weight, supports included, with our own filament. ₹900 for the chassis reprint, ₹1,442 for the body's PETG parts |
+| ASA | Agreed to on 19 December (body and head skins, white). **Price not known: ask** |
+| PLA, black PLA-CF, TPU | Not known. PLA-CF needs a hardened nozzle: ask before the head's fit test |
+
+Rules that came out of it: exact numbers of parts, no spares. Keep beds within 220 × 220 mm, so the same file also fits a Creality; if a print has to go on one, `tools/make_creality_project.py` makes the file with our settings in it (about 1.24 times slower).
+
+The university lab below is the fallback: it has two printers that take carbon-filled plastic.
+
+## The university lab
 
 The ISDI rapid-prototyping lab, Atlas SkillTech University, Mumbai. Visited
 2026-10-28: the rules and rates come from the lab poster, the machines from
@@ -82,7 +98,7 @@ of prints in total: the yaw gears, tight fits and the CF leg will need reprints.
 
 The builder instructs that ASA be assumed allowed for planning and reports
 OrcaSlicer installed. Batch the chassis request to minimise visits; the current
-[chassis sequence](01-chassis/README.md#order) replaces a separate first-part
+[chassis sequence](../../archive/build-records/printing/chassis-prints-plan.md#order) replaces a separate first-part
 visit. The machine inventory and lab rules above remain the documented basis.
 No saved machine/filament profiles or confirmed nozzle diameters are recorded
 here; the lab applies its real profiles when slicing the submitted STLs.

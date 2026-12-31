@@ -8,12 +8,12 @@ inspected and weighed.
 
 | File | What it holds |
 |---|---|
-| [lab.md](lab.md) | The lab: rules, machines, rates, cost estimate and open permissions |
+| [lab.md](lab.md) | Where we print: the service we use now and its prices, and the university lab |
 | [workflow.md](workflow.md) | The steps every part goes through, the part card, file names and what "print-ready" means |
-| [01-chassis/](01-chassis/README.md) | Chassis v1 prints |
-| [02-body/](02-body/README.md) | Body v1 prints: 22 STLs and two A1 projects (PETG structure + yaw stage, ASA skins), sliced 2026-12-04; PETG plates B1–B3 printed, received 2026-12-14 ([log](02-body/log.md)) |
-| [04-cnc/](04-cnc/README.md) | Machined and cut parts (CH-012, CH-013, CH-052, BO-046 fixed half, BO-047, HD-004, HD-009, HD-034): order pack, quote text, upload files copied from `final/v1/fab/` |
-| [03-head/](03-head/README.md) | Head v1 prints: the fit test comes first, `head-fit-test.3mf` (2026-12-28), with the redrawn yaw drive hub |
+| [01-chassis/](01-chassis/README.md) | Chassis: everything printed except the new keel |
+| [02-body/](02-body/README.md) | Body: the PETG parts are here ([receipt](02-body/receipt-2026-12-14.md)); the white ASA skins print next |
+| [04-cnc/](04-cnc/README.md) | Machined and cut metal parts: all made, one shaft cut left |
+| [03-head/](03-head/README.md) | Head: the fit test comes first, `head-fit-test.3mf`, with the redrawn neck drive hub |
 | [05-finish/](05-finish/README.md) | Primer, paint and weathering: which parts get painted, colours, masking, order of work (started 2026-12-19) |
 
 ## Rules
@@ -48,7 +48,7 @@ inspected and weighed.
    **Chassis batch exception (builder, 2026-11-01):** use reviewed nominal CAD
    interfaces and batch all quantities, including both tyres, to minimise lab
    visits. Receiving measurements and first-part fits do not gate this batch;
-   physical acceptance remains assembly work. See the chassis order and workflow.
+   physical acceptance remains assembly work. The body got the same exception on 2026-12-05 ([workflow](workflow.md)).
 6. **Measure and weigh every print.** A part's mass and key dimensions go in
    its subsystem log. The mass registers in `03-build` are hand-kept tables, so
    a measured mass reaches them only when someone updates them.
@@ -63,11 +63,11 @@ the parts that depend on it are printed.
 
 | Phase | What | Printers | Ends with | Status |
 |---|---|---|---|---|
-| 0. Access | Lab sign-off, faculty sponsor, spools bought and dried (choices in [filament-log.md](filament-log.md)); open questions in [lab.md](lab.md#still-open) answered | — | Permission for ASA on the X1E and approval of the 3Idea brand (white ASA, PLA-CF) | Open |
-| 1. Chassis | [Frame, axle stack, wheels, nose and keel](01-chassis/README.md), about 20 parts, mostly PETG. Small parts and one tyre first | A1, Guider II; A1 for TPU | The rolling-chassis tests in [chassis testsystem.md](../03-build/01-chassis/v1/testsystem.md) | Not started |
-| 2. Body structure | Body frame and foot cassette, compute tray, yaw stage and gears (PETG) | A1, Guider II | Frame on the chassis; the yaw stage bench test (D-044) | **Printed**: B1–B3 received 2026-12-14, all 14 parts ([receipt](02-body/receipt-2026-12-14.md)); cleanup, fits and the D-107 proofs open |
-| 3. Body skins | Shell, service panels, wheel-arch pods, trims (ASA, ivory and taupe) | X1E (an outside A1 assumed 2026-12-04) | The shell lowered over the frame; panels and mics fitted | Sliced for an A1, [body_a1_asa](02-body/README.md#a1-project-files) (2026-12-04); shell on HOLD; not printed |
-| 4. Head | PLA frames, CF yoke legs (3Idea PLA-CF proposed, after the stiffness test bar; D-049 still asks 4.5 GPa), ASA skins, two-tone ears | X1E, X-CF Pro, A1 | Head assembled on the yaw disc; the D-053 assembly paths tried | Not started |
+| 0. Access | A printer that takes our files and materials | — | — | **Done:** outside print service since 7 December ([lab.md](lab.md)) |
+| 1. Chassis | [Frame, axle, wheels, nose and keel](01-chassis/README.md), 20 kinds of part, mostly PETG | Lab, then the print service | [Chassis complete](../03-build/01-chassis/v1/chassis-todo.md#chassis-complete-when) | **Printed**, except the new keel; being put together |
+| 2. Body structure | Body frame and foot, compute tray, neck stage and gears (PETG) | Print service | Frame on the chassis; the neck turns | **Printed**, received 14 December; clean-up and fits open |
+| 3. Body skins | Shell, service panels, wheel-arch pods, trims (white ASA, painted) | Print service, enclosed P1S | Shell lowered over the frame; panels and microphones fitted | **Next.** File rebuilt 31 December ([D-158](../03-build/decisions.md#d-158)); eight small washers still have to be added |
+| 4. Head | Frames (PLA), yoke legs (PLA-CF, if the test bar is stiff enough), skins (white ASA), ears | To be asked; PLA-CF needs a hardened nozzle | Head assembled on the neck disc | Fit test ready to print. No neck part before the camera ribbon's desk test |
 | 5. Finish | Primer, paint, clear coat, weathering | — | The finished look in the print guide §3 | Not started |
 
 Phases 2 and 4 can overlap with phase 1 once the chassis small parts have shown

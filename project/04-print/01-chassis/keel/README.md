@@ -1,5 +1,7 @@
 # Rear keel — parts, printing, assembly and service
 
+**State (2026-12-31): the old keel is on the robot; a new one has to be printed** ([D-150](../../../03-build/decisions.md#d-150)). The new keel takes sensor, holder and shims as one puttied piece in a socket. So where this page speaks of the holder's screw, its pin or changing shims, it no longer applies.
+
 The rear keel of [chassis v1](../README.md): the faceted keel under the rear crossmember, its
 replaceable wear shoe, the TCRT bezel with its guard lips and the height shims, and every joint
 they carry. This page reviews the keel for printing, together with the [nose](../nose/README.md),

@@ -84,7 +84,7 @@ filament profiles; software defaults are not recorded lab profiles.
 
 The builder extended the same exception to the whole body set: all five A1
 plates in `02-body/slicer` (B1–B3, S1–S2), printed from the nominal CAD as
-reviewed in `03-build/02-body/v1/print-release-review.md` (D-129). No receiving
+reviewed in the [print-release review](../../archive/build-records/body/print-release-review.md) (D-129). No receiving
 measurements are needed first. That includes B3, which is drawn round the
 MISUMI spring's catalogue free angle and coil height before the spring has
 arrived. It also includes S1, the shell, which prints before the

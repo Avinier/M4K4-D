@@ -1,5 +1,7 @@
 # Wheels — parts, printing, assembly and service
 
+**State (2026-12-31): both wheels are built,** with the lab's blue tyres. They go on after the axles.
+
 The two drive wheels of [chassis v1](../README.md): what is printed, how each
 joint holds, how to put a wheel together and take it apart, and the gaps found
 on the 2026-10-29 review with their fixes ([D-070](../../../03-build/decisions.md#d-070)).
@@ -45,7 +47,7 @@ caps), 12 inserts, 12 × M3 × 8, 6 × M3 × 6, 2 × M3 × 10. One wheel is abou
 | Rim | 2 | **The lip side (inboard face)** | Inside the dish only: under the spoke backs (17 mm up, 1,188 mm²) and under the hub web (20 mm up, 766 mm²). Tree supports from the bed, taken out through the open inboard side | Tyre seat and ribs (vertical walls); lip and ring-seat faces (both face up); insert holes (vertical, open upward); Ø10 bore (vertical); **the web's underside**: the stub flange clamps on it, so use a PLA support interface on the AMS, or check it flat and sand it lightly on glass |
 | Clamp ring | 2 | Its flat inboard face | None | The inboard face, which clamps the tyre and stops on the rim |
 | Hub cap | 2 | **Its underside**, flat since D-070 | None. The recess roof bridges 6.7 mm, column to wall | The visible top: it prints as top surfaces and 45° facets |
-| Tyre | 2 (one at first, see the [chassis order](../README.md#order)) | Either side face, axis vertical | None | The bore and its 12 slots; the side faces |
+| Tyre | 2 (one at first, see the [chassis order](../../../../archive/build-records/printing/chassis-prints-plan.md#order)) | Either side face, axis vertical | None | The bore and its 12 slots; the side faces |
 
 - **Rim: why the lip side down.** The wheel README said "outer face down". That way, the ring-seat face, which holds the six insert holes, floats 3 mm above the bed: 1,137 mm² that needs supports. The lip's tyre face also prints as a 2 mm ledge 22 mm up. Lip side down, every fit face is either vertical or on top. Only hidden faces need supports.
 - **Tyre:** print it on an A1, which is direct drive. TPU does not go through the AMS. Dry the spool first.

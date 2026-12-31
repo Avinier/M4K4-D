@@ -1,5 +1,7 @@
 # Axle stack — parts, printing, assembly and service
 
+**State (2026-12-31): right side on the robot, left side next.** Follow [chassis to-do task 6](../../../03-build/01-chassis/v1/chassis-todo.md#6-axles-and-wheels-guide-phase-7) for the steps. Two things on this page changed on the robot: the bearings sit dry, without Loctite 641, and the stub is glued to the motor shaft because the set screw wouldn't start ([D-159](../../../03-build/decisions.md#d-159)).
+
 The two drive axles of [chassis v1](../README.md): the motor carrier, bearing housing and
 cap, the turned steel stub, the bearings and the motor. Covered here: what is printed, how
 the stack works, how to put one side together and take it apart, and the gaps found on

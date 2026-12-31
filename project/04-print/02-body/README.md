@@ -1,12 +1,12 @@
 # Body prints
 
-The printed parts of [body v1](../../03-build/02-body/v1/BOM.md): 22 STLs in [`stl/`](stl/), one [part card](cards/) each, and two Bambu Studio projects for an A1 in [`slicer/`](slicer/).
+The printed parts of [body v1](../../../archive/build-records/body/BOM.md): 22 STLs in [`stl/`](stl/), one [part card](cards/) each, and two Bambu Studio projects for an A1 in [`slicer/`](slicer/).
 
 **2026-12-14: B1–B3 printed by Gaurav Bohra Designs from `body_a1_petg.3mf` as sent, and received (₹1,442).** All 14 PETG parts arrived and match the current CAD; the ASA plates S1–S2 aren't printed yet. Findings, expected weights and the fit tests to do now are in [receipt-2026-12-14.md](receipt-2026-12-14.md); the print log is [log.md](log.md). Before assembly, clear the neck shelf's slot (drawn for PCB-08; a plastic card goes there now, [D-157](../../03-build/decisions.md#d-157)) and the camera-ribbon passage on the frame, and sand the gear's tooth-root ring flat. The drive hub has the known counterbore fault and will likely be reprinted.
 
 **2026-12-31: shell and rear panel exported again ([D-158](../../03-build/decisions.md#d-158)), before the ASA plates print.** The rear panel has no charge ports and no pad behind its skin. The shell's four microphone notches are 3.8 mm wide, for jumper wires. `body_a1_asa` is rebuilt with both; send this version to Gaurav, not an older copy.
 
-**2026-12-05: body print-release review ([03-build/02-body/v1/print-release-review.md](../../03-build/02-body/v1/print-release-review.md)).** The 2026-12-04 export came before the release steps, so they were run afterwards:
+**2026-12-05: body print-release review ([03-build/02-body/v1/print-release-review.md](../../../archive/build-records/body/print-release-review.md)).** The 2026-12-04 export came before the release steps, so they were run afterwards:
 - [D-129](../../03-build/decisions.md#d-129) fixes two body-frame defects found there. The rear-right J13 bolt couldn't be keyed with the frame on, so a Ø3.5 key slot goes through the neck shelf's corner. The keeper's M2 pilot had 0.2 mm of wall, so the boss and keeper grow 1.4 mm.
 - The uprights get their own BOM row (BO-074).
 - BO-025 and BO-054 are re-exported and the projects re-sliced; nothing else changed.
@@ -58,7 +58,7 @@ All presets are Bambu Lab A1 0.4 nozzle, 0.20 mm Standard, on the textured PEI p
 | Yaw stage | Housing, clamp ring, hub gear, rotor, drive hub, pinion half, spring seat | 0.16 mm | 4 | 35 % gyroid | Tree (auto) on housing, gear, rotor, hub | — | Slower walls (outer 60, inner 120 mm/s) for the gear teeth and bearing seats; no hole compensation (these first prints are the fit test, [rule 5](../README.md#rules)) |
 | Skins | Shell, panels, pods, trims, bezel | 0.20 mm | 4 | 35 % gyroid | Tree (auto) on the shell and panels | 5 mm outer; 8 mm on the shell and the standing panels | ASA slot: part fan max 40 % (preset 80 %), min 10 %, overhang fan 60 %; nozzle 260 °C, bed 100 °C (preset) |
 
-**D-107 solid zones.** [d107-corrections.md](../../03-build/final/v1/d107-corrections.md) asks for solid infill at the neck shelf's hanger web, its plate root, the rear and front beams, the upper tie and its rear-crossrail root, and the W47 saddle gusset. The 35 % sparse infill must not be used there.
+**D-107 solid zones.** [d107-corrections.md](../../../archive/build-records/head/d107-corrections.md) asks for solid infill at the neck shelf's hanger web, its plate root, the rear and front beams, the upper tie and its rear-crossrail root, and the W47 saddle gusset. The 35 % sparse infill must not be used there.
 - **Where they come from.** The export writes the five zones into the body-frame row of `stl/manifest.json` as boxes in STL coordinates. The project tool adds them to the frame as modifier parts at 100 % infill.
 - **Checked in the G-code.** Infill inside the zones is 1.3 to 2.2 times heavier than without them, and the plate gains 1.4 g. The rear beam is 3.2 mm thick, so it is almost all walls anyway.
 - **Bambu labels this infill "Sparse infill" even at 100 %**, so the feature name in the preview doesn't show the zones.
