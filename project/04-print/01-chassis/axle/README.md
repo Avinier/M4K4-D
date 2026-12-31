@@ -143,25 +143,31 @@ The housing goes back on the same four screws in close-fit Ø3.2 holes, within a
     - The stub turns freely, and there's no end play you can feel.
     - Then, powered, the motor's no-load current at 6.0 V is within max(0.05 A, 10 %) of the motor on its own ([axle-stack.md §9](../../../03-build/01-chassis/v1/research/axle-stack.md#coupon-and-assembly-gates), gate 7).
 
+17. **Foam cushions** ([D-159](../../../03-build/decisions.md#d-159)). Push soft foam strips between the motor and the frame, from below: about 20 mm deep behind the motor, 12 mm in front (battery hatch off). Snug, not tight; never a hard wedge.
+    - Keep the front foam above the battery hatch's edge, and all of it off the black disc at the motor's end.
+    - The motor's rear end must not move when you push it, and the current must not go up.
+
 Then the wheel: [wheels page §4C–D](../wheels/README.md#c-the-wheel-onto-the-stub).
 
 ### E. After the run-in (once per side, D-072)
 
 The plastic under the face-screw heads relaxes a little in the first hours, and once the housing is on, those screws can't be reached. So check them once, after the axle rig or the first 30 minutes of driving:
 
-17. Take the wheel off ([wheels page §5](../wheels/README.md#5-disassembly-and-service)), loosen the set screw, and slide the housing off with the cartridge and cap (§5).
-18. Check each face screw at **0.3 N·m**.
+**Stub glued to the shaft instead of the set screw** (as built on the right side, D-159)? Then the housing can't come off and steps 18–21 can't be done. Push the motor's rear end instead: if it moves or clicks, add foam. Check the face screws are tight **before** gluing.
+
+18. Take the wheel off ([wheels page §5](../wheels/README.md#5-disassembly-and-service)), loosen the set screw, and slide the housing off with the cartridge and cap (§5).
+19. Check each face screw at **0.3 N·m**.
     - If it turns a little before the driver clicks, that's the plastic relaxing. Leave it at 0.3 N·m. Tightening a screw in place doesn't move the motor, so the plug isn't needed.
     - If a face screw was loose enough to turn by hand, the motor may have shifted. Loosen both and realign with the plug (§4C).
-19. Refit by steps 12–16, with a new drop of Loctite 222 on the set screw and a new witness mark.
-20. Put the wheel back, with the wheel screws at 0.3 N·m (D-070's first-run check).
+20. Refit by steps 12–17, with a new drop of Loctite 222 on the set screw and a new witness mark.
+21. Put the wheel back, with the wheel screws at 0.3 N·m (D-070's first-run check).
 
 ## 5. Disassembly and service
 
 | To do | Steps | Tools |
 |---|---|---|
 | **Wheel or tyre** | See the [wheels page §5](../wheels/README.md#5-disassembly-and-service) | 2 mm hex |
-| **Bearings or stub** | Take the wheel off. Loosen the set screw from +Z through the slot. Take out the four housing screws. Slide the housing, cartridge and cap off outboard. Take the cap off and push the cartridge out. Press the bearings off the stub, pushing on the inner rings | 2 mm and 1.5 mm hex, press |
+| **Bearings or stub** (not possible once the stub is glued to the shaft, D-159) | Take the wheel off. Loosen the set screw from +Z through the slot. Take out the four housing screws. Slide the housing, cartridge and cap off outboard. Take the cap off and push the cartridge out. Press the bearings off the stub, pushing on the inner rings | 2 mm and 1.5 mm hex, press |
 | **Motor** | As for the bearings, then take out the two face screws. They are reachable once the housing is off. Slide the motor inboard off its pilot and lift it out of the bay. **Refitting: repeat §4C with the plug** | 2 mm hex |
 | **Carrier** | Take the motor out, then take out the four J04 screws from the motor bay. The carrier comes out toward the chassis centre | 2 mm hex |
 

@@ -1562,6 +1562,7 @@ def bought_modules():
         ("D-109 body harness parts", _d109_parts.parts(_tag)),
         ("D-096 body-lift plugs and switched star", bodylift_parts()),
         ("D-106 chassis harness routes", d106_reserves()),
+        ("Motor foam cushions (D-159)", _d159.parts(_tag)),
     ]
     return Compound(label="Bought modules", children=[Compound(label=name, children=parts) for name, parts in groups])
 
@@ -1587,6 +1588,7 @@ import d148_driver_leads as _d148
 import d150_floor_sensor_socket as _d150
 import d156_battery_tray as _d156
 import d157_no_custom_boards as _d157
+import d159_motor_foam as _d159
 
 # D-157: a source group that lost its board keeps its remaining parts under a true name.
 DROID_GROUP_NAMES = {"C3_CARRIER_PCB10_WITH_DEVKITC": "C3_PRINTED_UPRIGHTS"}

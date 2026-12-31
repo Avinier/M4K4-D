@@ -222,7 +222,7 @@ footer p{margin:0 0 6px}
 
 <div class="page">
   <header class="top">
-    <p class="eyebrow">Chassis build · phase by phase · updated 28 Dec 2026</p>
+    <p class="eyebrow">Chassis build · phase by phase · updated 31 Dec 2026</p>
     <h1>Building the chassis</h1>
     <p class="lede">Eight phases, in order. Phases 1 to 6 are done; phase 7, the axles, is next. Every part in the 3D view is the robot's own CAD at its real position; parts slide in from a short distance to show which way they go in. Drag to turn, scroll or pinch to zoom; the arrow keys move between phases. Click a label to zoom in on those holes or screws; they turn pink.</p>
     <ul class="state" aria-label="Where things stand">
@@ -504,9 +504,9 @@ const PHASES = [
    'One M3×10 button head through the hub cap into the stub’s centre: 0.2 N·m. Hold the tyre so the wheel doesn’t turn.',
    'Spin the wheel by hand: free, no wobble, no rubbing. Then do the right side the same way.'],
   need:['Both stubs with their bearings, both housings, both caps','A hacksaw, 320 sandpaper and a flat tile, two scraps of wood for the vice','8 × M3×16 button (from phase 3)','From the screw order: 2 × M3×3 cup-point grub, 6 × M3×6 button, 2 × M3×10 button','Loctite 222, a paint pen or nail polish','1.5 mm and 2 mm keys, torque screwdriver, the bench supply'],
-  check:['Both cap halves sit flat on the housing face, and neither touches the stub when it turns.','The stub turns as freely after the last pass as before it, with no end play you can feel.','The wheel spins with no wobble at the tyre edge (0.3 mm or less).','At 6.0 V with the wheel off the ground, each motor draws 0.19 A or less (0.14 A on its own in Lesson 4, plus 0.05 A allowed).'],
+  check:['Both cap halves sit flat on the housing face, and neither touches the stub when it turns.','The stub turns as freely after the last pass as before it, with no end play you can feel.','The wheel spins with no wobble at the tyre edge (0.3 mm or less).','At 6.0 V with the wheel off the ground, each motor draws 0.19 A or less (0.14 A on its own in Lesson 4, plus 0.05 A allowed).','The motor’s back end doesn’t move when you push it.'],
   warn:['The saw line must miss all six holes: through the middle, halfway between the big holes.','Never tighten the housing screws while the motor runs. If the stub gets stiffer after tightening, loosen all four and do steps 12 and 13 again.','The set screw has about four threads in aluminium and there’s no spare stub. Snug only.'],
-  note:'Grub screw won’t go in? Use “Glue instead of the grub screw”, further down this page. Why the cap is cut: its 12.4 mm hole can’t get past the stub’s 21 mm flange or the 16 mm bearings, and the bearings are already pressed on. The halves close round the stub in the 4.5 mm gap between the bearings and the flange instead, and the four screws clamp them onto the bearings’ outer rings (decided 27 Dec). The screws go through the halves first because their heads overlap the flange by about 1.3 mm (corrected 28 Dec; each move here is checked against the CAD). The numbers on the 3D labels match these steps; click one to zoom in. The housing is drawn see-through so you can see the stub and the set screw. After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles.'},
+  note:'Grub screw won’t go in? Use “Glue instead of the grub screw”, further down this page. Motor’s back end moves when it runs? Push soft foam strips between the motor and the frame: about 20 mm of foam behind it and 12 mm in front. Snug, never hard, off the black disc at its end, and above the battery hatch’s edge (on both motors since 31 Dec). Why the cap is cut: its 12.4 mm hole can’t get past the stub’s 21 mm flange or the 16 mm bearings, and the bearings are already pressed on. The halves close round the stub in the 4.5 mm gap between the bearings and the flange instead, and the four screws clamp them onto the bearings’ outer rings (decided 27 Dec). The screws go through the halves first because their heads overlap the flange by about 1.3 mm (corrected 28 Dec; each move here is checked against the CAD). The numbers on the 3D labels match these steps; click one to zoom in. The housing is drawn see-through so you can see the stub and the set screw. After the first 30 minutes of driving, take the wheel and housing off once and check the face screws at 0.3 N·m: the plastic under their heads settles. On a glued side the housing can’t come off, so push the motor’s back end instead: it must not move.'},
  {id:'phase-8', status:'later', title:'Sensors, drivers and battery', dur:12,
   summary:'What finishes the chassis after the mechanics, and what each part waits for.',
   body:[
@@ -1839,7 +1839,8 @@ function initGL(){
   const STEPS = [
     {grp: 'Before any glue', t: 'Check the motor', ref: 'last chance', s: {asm: 0, hs: 0, eStub: 0, eHs: 0, plate: 1, tape: 0, scr: 0, ms: 1900}, from: {flat: -720},
      d: 'Take out the M2 or grub screw and pull the housing off. Run the motor both ways, check that its speed sensor counts, and check that its two face screws are tight (0.3 N·m).',
-     wrn: 'Once it’s glued, this motor only comes off with strong heat.'},
+     wrn: 'Once it’s glued, this motor only comes off with strong heat.',
+     why: 'The stub hides those two screws for good. If they’re loose, the motor’s back end moves every time it runs, and only foam can steady it.'},
     {t: 'Scuff and clean', ref: 'dry', s: {hs: 0, eHs: 0, sh: 0, scr: 0, tape: 0, scuff: 1},
      d: 'Take the stub out of the housing. Give the shaft’s end a few light turns with 320 sandpaper, then do the inside of the stub with a strip rolled round a toothpick. Keep the dust out of the motor and the bearings. Wipe both with alcohol, let them dry, and don’t touch them again.',
      why: 'Just take the shine off. Sanding more widens the gap, and this glue needs a thin one.'},

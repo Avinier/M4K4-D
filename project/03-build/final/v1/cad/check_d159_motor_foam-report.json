@@ -1,0 +1,130 @@
+{
+ "script": "check_d159_motor_foam",
+ "passed": 18,
+ "total": 18,
+ "rows": [
+  {
+   "check": "four_cushions_each_one_solid",
+   "ok": true,
+   "cm3": {
+    "MOTOR_L_FOAM_CUSHION_FRONT": 2.28,
+    "MOTOR_L_FOAM_CUSHION_REAR": 6.32,
+    "MOTOR_R_FOAM_CUSHION_FRONT": 2.28,
+    "MOTOR_R_FOAM_CUSHION_REAR": 6.32
+   },
+   "total_g": 2.1
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_FRONT_touches_motor_and_frame",
+   "ok": true,
+   "mm": {
+    "motor": 0.0,
+    "frame": 0.0
+   }
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_FRONT_clear_of_everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_FRONT_off_the_speed_sensor",
+   "ok": true,
+   "mm": {
+    "ENCODER_CAP": 6.56,
+    "ENCODER_6PIN_CONNECTOR": 23.27
+   }
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_FRONT_goes_in_from_below",
+   "ok": true,
+   "hits": {}
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_REAR_touches_motor_and_frame",
+   "ok": true,
+   "mm": {
+    "motor": 0.0,
+    "frame": 0.0
+   }
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_REAR_clear_of_everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_REAR_off_the_speed_sensor",
+   "ok": true,
+   "mm": {
+    "ENCODER_CAP": 5.3,
+    "ENCODER_6PIN_CONNECTOR": 4.0
+   }
+  },
+  {
+   "check": "MOTOR_L_FOAM_CUSHION_REAR_goes_in_from_below",
+   "ok": true,
+   "hits": {}
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_FRONT_touches_motor_and_frame",
+   "ok": true,
+   "mm": {
+    "motor": 0.0,
+    "frame": 0.0
+   }
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_FRONT_clear_of_everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_FRONT_off_the_speed_sensor",
+   "ok": true,
+   "mm": {
+    "ENCODER_CAP": 6.56,
+    "ENCODER_6PIN_CONNECTOR": 23.27
+   }
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_FRONT_goes_in_from_below",
+   "ok": true,
+   "hits": {}
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_REAR_touches_motor_and_frame",
+   "ok": true,
+   "mm": {
+    "motor": 0.0,
+    "frame": 0.0
+   }
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_REAR_clear_of_everything",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_REAR_off_the_speed_sensor",
+   "ok": true,
+   "mm": {
+    "ENCODER_CAP": 5.3,
+    "ENCODER_6PIN_CONNECTOR": 4.0
+   }
+  },
+  {
+   "check": "MOTOR_R_FOAM_CUSHION_REAR_goes_in_from_below",
+   "ok": true,
+   "hits": {}
+  },
+  {
+   "check": "battery_hatch_closes_under_the_front_foam",
+   "ok": true,
+   "mm": {
+    "MOTOR_L_FOAM_CUSHION_FRONT": 3.0,
+    "MOTOR_R_FOAM_CUSHION_FRONT": 3.0
+   }
+  }
+ ]
+}

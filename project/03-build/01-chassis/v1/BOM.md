@@ -112,6 +112,7 @@ The canonical [project BOM](../../BOM.csv) and this chassis snapshot are the sou
 | CH-077 | [M3 × 6 frame heat-set insert](https://onlyscrews.in/products/m3-x-6mm-3d-printing-brass-threaded-inserts-dia-3mm-length-6mm), as CH-061: J11A bosses (D-030; the J05/J06/J16 inserts were removed by D-033) | 4 | CANDIDATE; earlier in-hand report; shared 15 slant + 10 other order pool, qualification as above |
 | CH-078 | 10 mm hook-and-loop pack strap, J11B (D-030) | 2 | CANDIDATE |
 | CH-079 | 1.5 mm closed-cell foam cell-end pad, J11B (D-030) | 2 | CANDIDATE |
+| CH-121 | Motor foam cushions, soft strips stacked by hand in front of and behind each drive motor ([D-159](../../decisions.md#d-159)) | 2 sets | SELECTED, fitted |
 | CH-080 | M2.5 × 4 heat-set insert in the driver posts, J15B (D-030) | 4 | CANDIDATE |
 | CH-081 | M2.5 × 6 Phillips round-head driver screw, J15B; exact head/driver envelope to confirm | 4 | CANDIDATE; 15 ordered |
 | CH-082 | 2.5 × 100 mm nylon zip tie, motor-lead strain relief, J15B (D-030) | 2 | CANDIDATE |

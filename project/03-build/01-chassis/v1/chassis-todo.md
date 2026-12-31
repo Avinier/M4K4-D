@@ -13,7 +13,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | 3 | Motion sensor | Ready | – |
 | 4 | Floor sensor | Ready | – |
 | 5 | Front distance sensor | Ready | – |
-| 6 | Axles and wheels | Next, after task 2 | Stubs drilled and tapped (25 Dec); check them first |
+| 6 | Axles and wheels | **Right axle on and turning (31 Dec)**; wheels not on yet | Hold test; left axle |
 | 7 | Nose touch sensor | Blocked | 2 MISUMI springs; sensor chips not confirmed received |
 | 8 | First drive | Blocked | Task 6 |
 | 9 | Battery | Parts of it can start now (guide A2, B4, D1) | Holder and fuses, ordered 30 Dec |
@@ -111,6 +111,11 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [ ] Cut both caps in two through the middle (D-151: the cap can't get past the flange or the bearings now they're on). Hacksaw, rub the edges flat on sandpaper laid on a tile, deburr
 - [ ] **Screws first:** two M3×16 through each cap half, halves closed round the stub (between bearing and flange), then stub, halves and screws into the housing together. With the stub already in, the screw heads can't pass its flange ([audit](../../final/v1/assembly-path-audit.md)). Housing onto the shaft, four screws finger-tight. Start the four screws a little at a time while pressing the housing on (their tips stick out about 1 mm). Set screw (D-153): started in the bare stub before the halves go on (222, tip just into the bore, back half a turn), finished down the groove, **snug only**: about 1½ turns, top 0.5 mm proud (tight in under half a turn, 1 mm proud = on the round: back out, pulse the motor, redo). Paint a line across it
 - [ ] Settle the housing by turning the stub, then tighten to 0.4 N·m with the motor **stopped**
+- [x] **Right side, as built (31 Dec, [D-159](../../decisions.md#d-159)):** the set screw wouldn't go in, so the stub is glued to the shaft. First run at half power, 6.0 V: smooth both ways, only the stub turns. The motor's rear end moved, so both motors got foam cushions in front and behind; second run "working well"
+- [ ] Look at the right motor's **rear bracket** where it meets the frame: the photo shows a lump of melted plastic there. A crack must be fixed before driving
+- [ ] Fit the battery hatch once: the front foam must not touch its edge
+- [ ] Right side, full power for a few seconds at 6.0 V: 0.19 A or less, foam in. Then the wheel, then the hold test
+- [ ] Left side: check the two motor screws are tight **before** any glue, then the same
 - [ ] Wheel 0.3 N·m with 222, hub cap 0.2 N·m. Repeat on the other side
 
 **Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
@@ -134,7 +139,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [ ] Wheels off the ground, 6.0 V, 2 A limit **(p)**: each wheel both ways, then a stop command
 - [ ] On the floor, slow: forward, back, turn left, turn right, stop
 - [ ] 30 minutes of gentle driving in total, with rests. Write down the highest amps the supply shows: it decides the battery's fuse
-- [ ] Take the wheels and housings off once; recheck the motor face screws at 0.3 N·m
+- [ ] Take the wheels and housings off once; recheck the motor face screws at 0.3 N·m. On a glued side the housing can't come off: push the motor's rear end instead, it must not move, and check the foam hasn't shifted
 
 **Don't:** stall both motors, slam into reverse or start at full power. The bench supply can't handle it.
 

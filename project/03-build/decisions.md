@@ -141,6 +141,7 @@ The central record of every decision and change made during the build phase. New
 | [D-155](#d-155) | 2026-12-30 | Battery: the two 25R cells in hand, unwelded, in a bought two-cell holder on the chassis top (CH-117); no welded pack, balance fuse cards or cell breaker (CH-022, CH-023, CH-024, CH-026, CH-102, CH-103) | Builder cannot get cells welded and does not want to pay for a ready-made pack; nobody had settled how the cells would be joined | ACTIVE; holder and 5 A fuses ordered 2026-12-30 |
 | [D-156](#d-156) | 2026-12-31 | Battery build, test and fit plan (18-step guide); one block on the chassis, and a printed tray in the tub for the finished robot, using the holder's own contacts (new CH-118); no charging bag; long balance lead dropped (CH-102, W02B) | The cells need a place once the body is on, and phase 8 had no battery steps | ACTIVE (builder asked for plan, design and CAD); tray on HOLD until the holder's contacts are measured |
 | [D-157](#d-157) | 2026-12-31 | **No custom circuit boards.** PCB-08, 09, 10, 11, 12 and 15 are cancelled; hand-wired replacements in [04-hand-wired](04-hand-wired/README.md) (CH-044, 047, 064, 083 to 086, 099; HN-003, 004, 009, 012; HD-031; BO-065; new CH-119, CH-120, BO-075, HD-039, HN-013) | Builder: "cancelling all custom pcb plans". The four left cost ₹8,200 to 8,800 and about 500 hand-soldered joints; everything they do can be done with a dot board, jumper wires and ready-wired plugs | ACTIVE; design and CAD done, nothing built. Supersedes the board work of D-038 to D-147 (list in the entry) |
+| [D-159](#d-159) | 2026-12-31 | Chassis / drive motors: foam cushions in front of and behind each motor (new CH-121; CH-014; J01); stub glued on the shaft where the set screw would not go in (amends D-072, D-153) | On the first powered run with the axle on, the motor's rear end moved. Its two face screws are its only fixing, they sit on one horizontal line, and they can't be reached once the stub is glued | ACTIVE; fitted by the builder on both motors, right side run with it; CAD follows the photo, foam height `E`; face-screw tightness, full power and the hold test open |
 
 Status words: `ACTIVE` is in force, `SUPERSEDED` names its replacement, and `HOLD` names the evidence that must arrive before dependent work is released.
 
@@ -3165,7 +3166,7 @@ Option B2, locating the motor by a close-fit plate pilot and tightening the face
   - A torque screwdriver covering 0.2–0.6 N·m joins the tools.
 - **One check of the face screws after the run-in** (axle page §4E): wheel off, set screw loose, housing off, face screws checked at 0.3 N·m, refit by steps 12–16. Re-tightening a screw in place doesn't move the motor, so the plug is needed only if a screw was found loose.
 - **The set screw** (one cup point on the D-flat, 2 mm of thread) stays as designed: 0.6 N·m, Loctite 222 (Henkel's grade for set screws) and a painted witness mark. The axle rig's 200 reversals (axle-stack.md §9 gate 7) remain the proof; this gap stays open until then.
-- **The motor's rear is unsupported** (the clearance probe: the cheeks 1 mm off the gearbox, the J04 heads 1.5 mm, nothing below). Closed by calculation: 110 g with its centre 28.8 mm behind the face (mass register Y 40.2, face 69), at 5 g, is 0.16 N·m. The face screws sit on the motor's horizontal centreline, so the clamp resists it about the gearbox edge on a 12.5 mm lever: 12.5 N against 500 N of preload relaxed to half (40×), and 5.4 N of shear against 150 N of friction (28×). No support is added; the torque and the run-in check keep the clamp.
+- **The motor's rear is unsupported** (the clearance probe: the cheeks 1 mm off the gearbox, the J04 heads 1.5 mm, nothing below). Closed by calculation: 110 g with its centre 28.8 mm behind the face (mass register Y 40.2, face 69), at 5 g, is 0.16 N·m. The face screws sit on the motor's horizontal centreline, so the clamp resists it about the gearbox edge on a 12.5 mm lever: 12.5 N against 500 N of preload relaxed to half (40×), and 5.4 N of shear against 150 N of friction (28×). No support is added; the torque and the run-in check keep the clamp. **Changed by [D-159](#d-159) (2026-12-31): foam cushions added; the run-in check can't be done on a side whose stub is glued.**
 
 **4. The encoder plug's direction joins the motor assumptions (axle-stack.md §7; PCB-04).**
 
@@ -5587,3 +5588,33 @@ How each part is wired and tested: [04-hand-wired/README.md](04-hand-wired/READM
 **Not proven:** every size of the dot board and plugs (typical, not received); the servo line over about 1 m from the ESP32; the Pi link and sound with the motors running; the freeze test. Order of tests in 04-hand-wired §7. If the servo line fails on both routes, PCB-12 is the one board to look at again.
 
 **Superseded, for the custom boards only:** D-038, D-058, D-060, D-062, D-064, D-065, D-068, D-092, D-098, D-102, D-119, D-122, D-138, D-140, D-142, D-143, D-145, D-147. Amended: D-095 (M6 and the button buffer go), D-107 (twelve wires to seven), D-109 (W24, W40 sense, W44 and the J6 lead go), D-112, D-144 (J6 break goes), D-154 (its plug).
+
+## D-159
+
+**2026-12-31 · Foam cushions behind and in front of each drive motor; stub glued on instead of the set screw · ACTIVE, as built**
+
+**What happened.** The right motor ran for the first time with its axle on (half power, 6.0 V, 4 s each way, twice). The stub turned smoothly both ways, and the motor's rear end moved as well. The builder pushed foam into the spaces around both motors and ran it again: "working well". The current and the size of the movement were not reported.
+
+**Why it can move.** D-072 left the rear unsupported because the two face screws clamp the motor's face hard enough. That needs them tight. They sit on one horizontal line, so if they loosen, the rear end can nod up and down. Whether they are loose is not known.
+
+**Why the screws can't simply be tightened.** The set screw (CH-055) would not start in the stub on the robot, so the stub was glued to the shaft with Loctite (641 intended; the label wasn't confirmed). With the stub fixed to the shaft, the housing can't come off, and with the housing on, a 2 mm key can't reach the face screws at any angle from 0 to 30° (CAD: the stub, the housing or the cap is in the way). So on a glued side the run-in check of D-072 can't be done.
+
+**The cushions (CH-121).** Black foam strips about 5 mm thick, by hand, no tools:
+
+| Where | Space in the CAD | As fitted |
+|---|---|---|
+| Behind each motor, to the rear crossmember | 19.8 mm | 4 layers, about 22 mm long |
+| In front, to the battery tub's rear crossmember | 11.8 mm | 3 layers, about 13 mm long |
+
+- **Soft on purpose.** The bearings already hold the shaft. A hard wedge, glue or a tight strap would push the motor off that line and load the shaft and the glue.
+- **Keep the front foam above the battery hatch's edge.** The hatch runs 3 mm under it, top at Z 32. Foam that hangs lower stops the hatch closing. The drawn foam clears it by 3 mm.
+- **Keep it off the speed sensor** at the motor's end: the black disc spins.
+- The foam goes in from below; the front pieces with the hatch off.
+
+**CAD:** `final/v1/cad/d159_motor_foam.py`, drawn from the photo: lengths about ±3 mm, the left rear stack really sits about 4 mm further out, **height assumed** (Z 35–49, the photo is from straight below). About 2 g in total (`E`), not added to the mass table. One more small piece between the right front bracket and the frame, seen in the photo, isn't drawn.
+
+**Checks** (room only): `check_d159_motor_foam` 18/18 (touches motor and frame, clear of everything else, 4 mm or more from the speed sensors, goes in from below, hatch closes under it). With the foam in: `check_assembly_paths` 43/43, `check_chassis_harness` 116/116, `check_d106_harness` 132/132, `check_d148_driver_leads` 58/58, `check_d156_battery` 43/43.
+
+**Not proven:** that the face screws are tight, that the foam stays put while driving, and the glue joint (hold test open).
+
+**Open:** the photo shows what looks like a lump of melted plastic where the right motor's **rear bracket** meets the frame, with the bracket leaning away beyond it. If that bracket is cracked, foam is not the fix.
