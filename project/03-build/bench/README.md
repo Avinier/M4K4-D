@@ -2,7 +2,7 @@
 
 > **Since 2026-12-31 there are no custom circuit boards ([D-157](../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../04-hand-wired/README.md) for what is built now.
 
-Unit tests for single parts on the bench, run as lessons with the builder before any integration test (N1–N12, Feetech B1–B6). They are not prototype runs: none of these results scores a gate, so they carry no run ID (`01-system/run-record-convention.md`). Readings are logged here; facts the design needs go to the BOM row, the decision and the owning plan.
+What was tried on the bench, part by part, and what came out. The formal tests that are left are in [register.md](register.md). Readings the design needs also go to the parts list and the decision they belong to.
 
 Tools in this folder:
 - `feetech_check.py`: talks to one Feetech bus servo through the FE-URT-1 (scan, info, watch, move, setid). Set up once with `uv venv .venv && uv pip install --python .venv feetech-servo-sdk pyserial`.
@@ -80,7 +80,7 @@ Plan: test one board; the second stays untouched as the spare (the builder's A1 
 
 **Lesson 5 closed after A2 (builder, 2026-12-20).** The builder stopped during B1 (tip oxidised, slow joints on the large pads) and asked to skip the rest. Cut-off, release and standby current are not measured. The low-voltage cut-off is backed by the robot's own low-battery stop, which acts first; shorts and overcurrent by the 15 A main fuse (never bench-testable here); standby drain matters only for long storage. Replacement check at the pack build: with the cells on, ⊕ to ⊖ reads the pack voltage (about 7–8.4 V); near 0 V means swap in the spare board.
 
-### Lesson 6: yaw servo on 3.3 V and the ESP32-S3-Zero pads (planned 2026-12-19)
+### Lesson 6: yaw servo on 3.3 V and the ESP32-S3-Zero pads (done 2026-12-20)
 
 Guide: [visuals/lesson6-yaw-servo-zero.html](../visuals/lesson6-yaw-servo-zero.html). Closes PCB-12's two pre-order checks (CH-086): B5, whether the ST3215-HS understands the 3.3 V bus, and the received Zero (HD-031, arrived 2026-12-19) against the `Waveshare_ESP32-S3-Zero_Castellated` land pattern. The yaw servo had not been powered before this; lesson 2 ran only the two STS3045M with the switch on 5V.
 
@@ -102,7 +102,7 @@ Plan: A, Korad 7.40 V (0.10 A for the polarity check, then 1.000 A) into V1/G, a
 
 **B2 and flat-sit (2026-12-20).** The Zero drops onto two 9-pin header strips in breadboard columns b and f (2.54 mm pitch, rows 15.24 mm apart). It sits flat on a flat surface, so the USB-C shell legs on the back don't stand proud. **Part B done.** Lesson 6 closed both PCB-12 pre-order checks. PCB-12 is ready to quote, and R7 moves to bring-up ([D-147](../decisions.md#d-147)). The edge photo was skipped, because the flat-sit check answers what it was for. The Zero keeps MicroPython 1.29.0 until the robot firmware replaces it.
 
-### Lesson 7: the two motor driver boards (planned 2026-12-20)
+### Lesson 7: the two motor driver boards, and mounting them on the chassis (done 2026-12-23)
 
 Guide: [visuals/lesson7-driver-boards.html](../visuals/lesson7-driver-boards.html). Program: `mpy/driver_spin.py`. A build lesson (builder, 2026-12-20: lessons must end with robot hardware built, not checks): both Adafruit #3297 boards (CH-017) leave it finished, with one spin each as the only check. The motion-sensor check proposed earlier is dropped; PCB-10 gets optional SDA/SCL pull-up footprints at the board order instead.
 

@@ -18,7 +18,7 @@
 | PCB-08, yaw junction | Passes power and signals to the neck | **Two neck plugs of two sizes** and three splices, on a plastic card in the printed cradle (§5) |
 | PCB-12, head controller | Servo line, display link | **The ESP32 drives the servos itself**; one MAX485 chip on the dot board feeds the display (§2, §6). The ESP32-S3-Zero is a spare |
 | PCB-11, status light | One light | **A yellow 3 mm LED** in the crown's window hole, on the display's own pin. Optional (§6) |
-| PCB-15, nose touch board | Holds the touch chip | **The bare chip, glued in its slot** ([D-154](../decisions.md#d-154), [guide](../visuals/README.md)) |
+| PCB-15, nose touch board | Holds the touch chip | **The bare chip, glued in its slot** ([D-154](../decisions.md#d-154), [guide](../visuals/README.md)). Left out for now: its legs are too small to solder by hand |
 | PCB-17, battery fuse cards | Fuses on the balance lead | Gone with the long balance lead ([D-155](../decisions.md#d-155), [D-156](../decisions.md#d-156)) |
 | PCB-02 to 07, 13, 14, 16 | Power, sound, sensors, joints | Bought modules, or gone, since [D-093](../decisions.md#d-093) and [D-107](../decisions.md#d-107) |
 
@@ -71,7 +71,7 @@ Relimate (RMC) 2.54 mm pairs with wires on both halves. **Each has a different n
 |---|---:|---|---|
 | Motors | 8 | IN1 left, IN2 left, IN1 right, IN2 right, sleep, fault, ground, ground | W32, W33. Sleep is one wire to both drivers; so is fault |
 | Speed sensors | 6 | 3.3 V, ground, A left, B left, A right, B right | W30, W31 |
-| Nose | 5 | 5 V, ground, distance, 3.3 V, touch | W34 |
+| Nose | 5 | 5 V, ground, distance, 3.3 V, touch. The last two stay empty until the touch chip is in | W34 |
 | Motion sensor | 4 | 3.3 V, ground, SCL, SDA | W29. Its green INT wire is not used: sleeve the end |
 | Floor sensor | 3 | light (red), ground (black + yellow together), sensor (blue) | W36 |
 
@@ -179,7 +179,7 @@ Decided 2026-12-31 ([D-158](../decisions.md#d-158)), **on trial until test 5 pas
 4. **Pi link and sound together**, with the drive motors running. Needs the Pi's microSD card. Pass: no bad message in 10 minutes, no crackle.
 5. **Camera ribbon, on the desk:** camera → adapter → plug, ribbon, plug → adapter → Pi. Needs the camera set, the ribbon and the Pi's microSD card. Pass: steady picture for 10 minutes, and still steady while you twist the ribbon 60° each way and bend it to a 1 cm curve. **No neck part of the head prints before this passes.**
 
-**Fallbacks:** camera ribbon: Waveshare's other plug shape or a shorter ribbon, then fallback F1 of the [head cable plan](../head-umbilical-plan.md#10-fallbacks). Servo line, see §2. A noisy Pi link: a ready-made RS-485 module at each end. If 1 and 2 both fail for good, PCB-12's design is still in the archive.
+**Fallbacks:** camera ribbon: Waveshare's other plug shape or a shorter ribbon, then fallback F1 of the [head cable plan](../../../archive/build-records/head/head-umbilical-plan.md#10-fallbacks). Servo line, see §2. A noisy Pi link: a ready-made RS-485 module at each end. If 1 and 2 both fail for good, PCB-12's design is still in the archive.
 
 ## 8. Check cycle, board by board
 

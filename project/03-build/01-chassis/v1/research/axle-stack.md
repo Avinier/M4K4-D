@@ -1,8 +1,13 @@
-# Wheel-to-chassis axle stack — work package 1
+# The axle: how the wheel is carried and driven
 
-**Status:** D-007 axle stack accepted and modelled; J04 carrier-to-frame architecture added to CAD on 2026-09-29. Neither is physically proven: the motor is not on hand, parts have not been printed or assembled, and the stub has not been quoted. This page records the selected design plus the remaining coupon and test gates.
+**Status (2026-12-31): being built as designed, with four changes.** This page says why the axle is made this way; the steps are in [chassis-todo task 6](../chassis-todo.md#6-axles-and-wheels-guide-phase-7).
 
-The motor is the **ThinkRobotics MOT3001-6V230RPM** ([D-003](../../../decisions.md#d-003)). No unit is on hand ([D-005, motor interface](../../../decisions.md#d-005)). Every motor-facing dimension is therefore a supplier-drawing or CAD assumption, listed in §7. The [motor interface sheet](motor-interface-sheet.md) is parked for later fit evidence.
+- The stubs are aluminium, not steel ([D-135](../../../decisions.md#d-135)).
+- The bearings sit dry on the stub, without Loctite: they were too tight to need it.
+- The bearing cap is cut in two; in one piece it can't be fitted ([D-151](../../../decisions.md#d-151)).
+- The right stub is glued to the motor shaft, because the set screw wouldn't start, and foam holds the motor's rear end still ([D-159](../../../decisions.md#d-159)).
+
+The motor is the **ThinkRobotics MOT3001-6V230RPM** ([D-003](../../../decisions.md#d-003)); both are here. What was measured on them is in the [motor interface sheet](motor-interface-sheet.md); §7 lists what the design had assumed. The test plan in §9 was never run.
 
 All positions are **|Y| from the robot centre plane**, the same convention as the CAD. The fixed constraints are the 170 mm track (wheel mid-plane |Y| 85), the Ø84 × 24 mm wheel (|Y| 73–97) and the motor faceplate at |Y| 69.
 
@@ -132,10 +137,7 @@ face |            | stub ━━━━━━━┿━━━━━━━━━━�
 
 ## 8. Next
 
-1. **Stub drawing, then a quote** from a local turning shop.
-2. **First real parts as the fit test** ([D-071](../../../decisions.md#d-071), [04-print rule 5](../../../../04-print/README.md#rules); this replaces the coupon series that was planned here): try the real bearings in the first housing, the stub spigot in the first rim, and inserts in the first plate. Correct a printer offset with XY hole compensation. Record printer, material, orientation, settings and measured fits in the [print log](../../../../04-print/01-chassis/README.md).
-3. **Wheel model port.** Done in D-009; rerun `check_wheel_on_chassis.py` after the new J04 cheeks and complete `check_layout.py` against this revision before release.
-4. **Axle rig** once motor, bearings and stubs arrive. The fixture concept and numeric criteria are specified in §9.
+The left side, then the wheels: [chassis-todo task 6](../chassis-todo.md#6-axles-and-wheels-guide-phase-7).
 
 ## 9. J04 carrier and test plan
 

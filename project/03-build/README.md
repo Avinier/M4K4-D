@@ -1,76 +1,74 @@
 # 03 — Build
 
-Turn the [prototype decisions](../02-prototypes/) into parts that can be printed, assembled, measured, and revised. This phase is complete when the built robot passes its integration tests, not when the CAD looks finished.
+Everything about building Makad: what it is made of, how it is wired, what is left to do. This folder governs; where another folder disagrees, this one is right.
 
-## Status (2026-12-31)
+## Where the robot stands (2026-12-31)
 
-The build follows the [D-093](decisions.md#d-093) simplification: bought power modules replace the charger, motor-gate, converter, audio, mic and IMU boards. Progress by level is in the [simplification plan §7](simplification-plan.md#7-levels-of-work).
-
-- **Modules** selected ([D-094](decisions.md#d-094), [module-selection.md](module-selection.md)) and **ordered 2026-11-08**; each still has a bench gate (N1–N12).
-- **Droid CAD** for the modules, ports and mounts is done ([D-095](decisions.md#d-095)); the chassis front module and the D-095 mount prints are re-exported to [04-print](../04-print/01-chassis/README.md) ([D-099](decisions.md#d-099)).
-- **Harness**: [05-harness](05-harness/README.md) is **released for build with conditions** ([D-108](decisions.md#d-108)): one closed-body heat check of the power switch at first power-up. Nothing on the robot needs a crimping tool.
-- **No custom circuit boards** since 2026-12-31 ([D-157](decisions.md#d-157)). A dot board, jumper wires and ready-wired plugs do their jobs: [04-hand-wired](04-hand-wired/README.md). The board designs are in the [archive](../../archive/custom-pcbs/README.md).
-- **Everything can be made at home** except one shaft cut ([D-158](decisions.md#d-158)): no rear joints or charge ports, a flat camera ribbon up the neck (desk test first), screws and pins as bought.
-- **BOM**: [BOM.csv](BOM.csv) is reconciled to D-158; the subsystem BOM snapshots still predate D-093.
-
-## Where things are
-
-| Record | Holds |
+| Part | State |
 |---|---|
-| [decisions.md](decisions.md) | The ledger: every decision, part selection, BOM change and CAD edit |
-| [BOM.csv](BOM.csv) | The single parts register |
-| [BOM-deliveries.md](BOM-deliveries.md) | What has physically arrived, mapped to BOM rows, with problems found |
-| [TODO.md](TODO.md) | Open ordering, receiving and release actions |
-| [home-build-audit.md](home-build-audit.md) | Can each part be made or joined at home? All simpler plans adopted ([D-158](decisions.md#d-158), 2026-12-31) |
-| [simplification-plan.md](simplification-plan.md) | The D-093 change map, levels of work and bench register (N-tests) |
-| [module-selection.md](module-selection.md) | Bought modules (M1–M13) and their acceptance gates |
-| [01-chassis](01-chassis/), [02-body](02-body/), [03-head](03-head/) | Subsystem specs, BOM snapshots and subsystem-only CAD |
-| [04-hand-wired](04-hand-wired/README.md) | The electronics that replaced the custom boards: pin map, plugs, Pi pins, neck, tests, shopping list |
-| [04-software](04-software/firmware-requirements.md) | Firmware requirements (low-battery stop, button-off, servo limits, mics) |
-| [05-harness](05-harness/README.md) | Connectors, cables, pinouts and service breaks |
-| [final/v1](final/v1/README.md) | The whole-robot CAD and its checks, plus the [print guide](final/v1/printguide.md) |
+| **Chassis** | Being built. Frame, motors, caster, keel, driver boards and motion sensor are on, and the wheels are assembled. Both motors run from the ESP32. Right axle glued on, left one next, then the first drive on the bench supply. The nose gets its distance sensor; its touch chip is left out for now |
+| **Battery** | Two cells, protection board and charger are here. Holder and fuses ordered. Not needed for the first drive |
+| **Electronics** | No circuit boards of our own ([D-157](decisions.md#d-157)). Regulators, power switch, ESP32 and Pi are here. The dot board, its plugs and the wires are designed, not built |
+| **Body** | All PETG parts printed. The white skins (ASA) go to Gaurav next |
+| **Neck** | Servo tested, bearing and gears here. The drive hub has to be printed again, one shaft cut, a spring is on its way |
+| **Head** | Servos tested, display here. Nothing printed: the fit test comes first, and no neck part prints before the camera ribbon's desk test |
+| **Software** | Small test programs only |
 
-Printing (lab, workflow, coupons, per-part print settings) is in [04-print](../04-print/README.md).
+Everything can be made at home except one shaft cut ([D-158](decisions.md#d-158)).
 
-## Governing context
+## Where to look
 
-**From 2026-09-28, `03-build/` governs.** Record every new decision, part selection, BOM change and CAD edit here, in the subsystem and version folder it belongs to, and log it in [`decisions.md`](decisions.md).
+| Question | File |
+|---|---|
+| What do I do next? | [TODO.md](TODO.md); for the chassis [chassis-todo.md](01-chassis/v1/chassis-todo.md) |
+| Do we have this part? | [BOM.csv](BOM.csv), column `have` |
+| What does this code mean? | [codes.md](codes.md) |
+| How is it wired? | [04-hand-wired](04-hand-wired/README.md): pins, plugs, neck, rear power. [05-harness](05-harness/README.md): every wire, its length and its current |
+| In what order does it go together? | [assembly audit](final/v1/assembly-path-audit.md) |
+| Which tests are left? | [bench/register.md](bench/register.md); results in the [bench log](bench/README.md) |
+| What must the software do? | [firmware requirements](04-software/firmware-requirements.md) |
+| Where is the 3D model, and where is it wrong? | [final/v1](final/v1/README.md) |
+| How is it printed and machined? | [04-print](../04-print/README.md) |
+| Can this be made at home? | [home-build audit](home-build-audit.md), with the list of tools |
+| What arrived, and when? | [BOM-deliveries.md](BOM-deliveries.md); screws in [fastener-count.md](fastener-count.md) |
+| Why is it like this? | [decisions.md](decisions.md). Its index says what holds today |
+| Where are the step-by-step 3D guides? | [visuals](visuals/README.md) |
+| Where did the old plans go? | [archive](../../archive/build-records/README.md) |
 
-[`02-prototypes/`](../02-prototypes/) and its RP folders, including RP-03 locomotion and RP-06 CAD, are **read-only reference**. Link to them for earlier research, gates and evidence; do not add decisions to them or edit their CAD. Where an RP document disagrees with `03-build/`, `03-build/` wins.
+Design notes that still hold: [axle](01-chassis/v1/research/axle-stack.md), [chassis joints](01-chassis/v1/joint-register.md), [motor measurements](01-chassis/v1/research/motor-interface-sheet.md), [sound](02-body/v1/research/audiosystem.md), [head moves](03-head/v1/feetech-motion-storyboard.md).
 
-Each subsystem's `cad/` holds only that subsystem. The whole robot is in [`final/v1/cad/`](final/v1/README.md), and droid-level changes (envelope fixes, cuts, bought-part STEPs) go there with a targeted check.
+## Rules
 
-## BOM conventions
+1. **Decisions, parts and drawings change here only.** [02-prototypes](../02-prototypes/) and [01-system](../01-system/) are read-only.
+2. **A decision goes into [decisions.md](decisions.md), and in the same change** into its index, the parts list and the wiring page it touches ([D-160](decisions.md#d-160)).
+3. **The whole robot is drawn in [final/v1](final/v1/README.md).** Changes for the robot are made there, with a check of just what changed. The `cad/` folders in 01-chassis, 02-body and 03-head are its raw material and still draw older parts.
+4. **Every part must be makeable at home** with the tools in hand, or a simpler plan takes its place at once. No bare HOLD: next step, who, and how it is made ([audit §6](home-build-audit.md#6-rule-from-here-on)).
+5. **A finished plan or closed review goes to the archive.** Pages here say what is true now: short, one home per fact, links for the rest.
+6. **An estimate is not a measurement.** Mark which it is ([letters](codes.md#everything-else)). A check in the 3D model proves there is room, not that it works.
 
-[BOM.csv](BOM.csv) is the single parts register. Subsystem `BOM.md` files are dated working snapshots, not fabrication releases; refresh them deliberately after a BOM change.
+## Parts list
 
-In the register, `DESIGN` means custom geometry exists, `CANDIDATE` means a part or family is proposed, `SELECTED` means the build choice is settled with receiving and physical verification still separate, `OPEN` means the design needs a choice before release, and `HOLD` means do not order or fabricate until its blocker is resolved. `SUPERSEDED` rows are kept for history. `supplier_candidate` is a lead to verify, not a stock claim. Update `procurement` and `received_measurements` with order and caliper evidence; do not infer receipt from CAD or an old availability check.
+[BOM.csv](BOM.csv) is the only parts list. One row per part, 15 columns. Two of them say where a part stands:
+
+| `have` | |
+|---|---|
+| `yes` | It's here: in the box, printed, or on the robot |
+| `partly` | Some of it is here; `procurement` says what's missing |
+| `ordered` | Ordered, arrival not confirmed |
+| `to buy` / `to make` | Nothing stands in the way |
+| `not yet` | Don't get it yet; `release_check` says what it waits for |
+| `no` | Not used on the robot |
+
+| `status` | |
+|---|---|
+| `SELECTED` | A bought part, chosen |
+| `DESIGN` | Our own part: printed, cut or wired |
+| `OPEN` | Something still has to be chosen |
+| `HOLD` | Don't order or make it; `release_check` has the next step and who does it |
+| `SUPERSEDED`, `DROPPED` | Kept as a record |
+
+`procurement` starts with what is true now; what was true earlier follows after "Before:". A pasted shopping cart is not an order, and "it all came" needs a count.
 
 ## Build order
 
-1. [Chassis and locomotion](01-chassis/): wheels, drive, supports and the body mounting interface. Test with representative body and head mass and centre of mass.
-2. [Body](02-body/): load-bearing frame, packaging, power and wiring, access, cooling and the head support. Recheck its effect on the chassis.
-3. [Head](03-head/): build and test the mechanism on its real body support. Part selection and isolated joint tests can start earlier.
-4. [Full droid](final/v1/README.md): assemble the subsystems and rerun whole-robot motion, power, thermal, fault and interaction tests.
-
-Work can overlap. Freeze only the interfaces needed for the next release, and record changes that affect another subsystem. Chassis fit and drive tests run from a bench supply.
-
-## What a version means
-
-`v1`, `v2`, `v3`, and later folders are **build iterations**. Each version aims to produce a **print-ready build release** for its defined scope, followed by a physical build and test. A version is not called production-ready before its printed article passes its tests.
-
-Each release needs only these records:
-
-1. **Scope and interfaces** — parts included, assumed loads and mass, dimensions that other subsystems depend on, and known exclusions.
-2. **BOM and procurement** — exact purchased parts, quantities, sources, status, and measured dimensions. Keep one project BOM; capture the version's exact BOM as a release snapshot so subsystem lists cannot silently diverge.
-3. **Fabrication package** — source CAD and revision, printable exports, material, printer/process settings, orientation, supports, tolerances, inserts, and assembly instructions. Measure received hardware and correct dependent CAD before releasing custom parts.
-4. **Test plan and evidence** — focused stress-test research, expected loads, measurable pass/fail criteria set before scored tests, test setup, results, photos/logs, and failures. Mark unrun tests **OPEN**, not passed.
-5. **Exit decision** — `PASS`, `ITERATE`, or `HOLD`, with the evidence and the specific change needed. A failed or improved design becomes the next version; a passing subsystem can move forward while its shared interfaces remain tracked.
-
-For the chassis, test at least fit and retention, loaded stiffness, wheel runout, traction and turning, braking and tipping, support/skid behaviour, motor temperature, and service access. Use representative worst-case body/head ballast until those assemblies exist. Reuse the [RP-03 locomotion gates](../02-prototypes/RP-03-locomotion/gates.md) and [RP-06 open items](../02-prototypes/RP-06-cad/TODO.md) as inputs; register relevant numeric limits and test conditions before scoring a run.
-
-The working loop is **select → order → measure → update CAD → release → print/assemble → test → record → iterate or lock**. `LOCKED` means the built article passed its defined tests and its interfaces are controlled. A CAD check or paper calculation alone does not lock a part.
-
-## Documentation rule
-
-Keep these pages shorter and more decisive than [02-prototypes](../02-prototypes/). Link to existing research instead of copying it. State the current decision, revision, evidence, open risk, and next action; remove abandoned options from the active build instructions. Do not call estimates measurements or let a later CAD edit silently change a released version.
+Chassis, then body, then head, then the whole robot (builder, 8 December). Each one is the stand for the next. Parts with long delivery are bought meanwhile. `v1` is this first robot; what we learn goes into `v2`.

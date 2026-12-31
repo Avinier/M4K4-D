@@ -1,8 +1,6 @@
-# Chassis v1 CAD starting point
+# Chassis v1: CAD source
 
-> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../../04-hand-wired/README.md) for what is built now.
-
-See the [chassis v1 BOM](../BOM.md) for the modeled quantities, shared test dependencies, and release holds.
+> **This source is not the current robot.** It still draws the chassis of October: circuit boards, a welded battery pack, a balance bar, the first floor sensor mount. Every change since then is made in [final/v1](../../../final/v1/README.md), which loads this source and edits it. Take the size of anything you build from there; what differs on the real robot is [listed there too](../../../final/v1/README.md#where-the-model-differs-from-the-robot).
 
 This folder contains a copy of the latest working [Layout 02 whole-robot CAD](../../../../02-prototypes/RP-06-cad/body-chassis/layout-02/) as the starting point for chassis v1. `body_chassis_model.py` is the editable source. The check scripts and saved reports came with that snapshot. This folder exports the chassis only: the Layout 02 whole-robot entry (`body-chassis.step.py`, its viewer params and `write_viewer_params.py`) was removed on 2026-10-11. `build_assembly()` stays in the model because `check_layout.py` and `check_nose_service.py` still use it. The whole robot is built in [final v1](../../../final/v1/README.md).
 
@@ -30,7 +28,7 @@ The scoped export is built by **chassis-v1.step.py** as **chassis-v1.step**. In 
 **Ball-transfer nose ([D-011](../../../decisions.md#d-011)):** covers joints J07 and J08.
 
 - **Caster:** the three caster screws are ISO 7380 M3 × 8, driven from below into CNC Kitchen M3 × 5.7 inserts in a 6 mm pod seat. Unsnap the housing and ball first to reach them.
-- **Touch cap:** it slides 3 mm on a constant-section nose, is held by two snap fingers, and is returned by two springs. Contact is sensed contactlessly by a DRV5055 Hall sensor reading a magnet in the cap ([D-013](../../../decisions.md#d-013), [board spec](../research/nose-hall-board.md)).
+- **Touch cap:** it slides 3 mm on a constant-section nose, is held by two snap fingers, and is returned by two springs. Contact is sensed contactlessly by a DRV5055 Hall sensor reading a magnet in the cap ([D-013](../../../decisions.md#d-013), [board spec](../../../../../archive/build-records/chassis/nose-hall-board.md)).
 - **Lid:** a rear tongue sits under the shell band, and one M2 × 8 countersunk screw goes in behind the sensor at X 111.8. A hump covers the sensor's header and soldered lead, and the cap's top notch clears it ([D-027](../../../decisions.md#d-027)).
 - **Front sensor:** the GP2Y0A21YK0F is the vendor STEP with its ears trimmed, lenses forward and connector up. Take it out before the Hall board.
 - **J10-8 cable:** it leaves through a round-cornered slot in the pod's back wall and rises through a Ø5 bore in the crossmember and deck at (86, −31).
@@ -42,7 +40,7 @@ The scoped export is built by **chassis-v1.step.py** as **chassis-v1.step**. In 
 - **Height:** 1 mm shims set the optical height: two give Z 10, zero to four give 12 to 8.
 - **Wear shoe:** it slides in on a dovetail and is held by one M2 screw.
 - **J10-10 cable:** it rises out of the keel top behind the crossmember with a 30 mm slack loop and a zip-tie lug, and runs to the C3 carrier.
-- **Lead:** there is no board in the keel. The TCRT is soldered to a 4-wire GH lead that plugs into C3 J10-10 ([spec](../research/rear-tcrt-lead.md), [D-016](../../../decisions.md#d-016)); the keel only comes off after the sensor is pulled out below.
+- **Lead:** there is no board in the keel. The TCRT is soldered to a 4-wire GH lead that plugs into C3 J10-10 ([spec](../../../../../archive/build-records/chassis/rear-tcrt-lead.md), [D-016](../../../decisions.md#d-016)); the keel only comes off after the sensor is pulled out below.
 
 After a keel change, run `check_rear_keel.py` (about 2 min). It writes `generated/rear-keel-checks.json`.
 

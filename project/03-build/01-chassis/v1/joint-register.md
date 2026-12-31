@@ -1,36 +1,36 @@
 # Chassis v1 joint register
 
-**Status:** working engineering register, not a fabrication release. It records the joint architecture in current CAD and source documents, including gaps between them. “Defined in CAD” means geometry and intended load path exist; it does not mean fit, strength, service access or physical tests have passed. Materials and orientations are defined by the completed 04-print reviews (D-070–D-081); printer-specific settings and per-part exports remain. The builder reports motors, bearings and 1.5 mm EVA foam received on 2026-11-01; motor/bearing measurements and first-part fits remain open. See the [hardware order reconciliation](../../../04-print/01-chassis/hardware-order.md).
+How each part of the chassis is held to the next, and why. The table says how each joint stands on the real robot (2026-12-31). The details below describe the drawing; where the robot differs, a line starting with **Now** says so. What's left to do is in [chassis-todo.md](chassis-todo.md).
 
 **Coordinates:** chassis origin at axle line on floor; +X forward, +Y robot-left, +Z up. Counts are for one chassis unless noted. “Open” names detail or evidence still required before release.
 
 ## Summary
 
-| ID | Interface | State | Main release gate |
-|---|---|---|---|
-| J01 L/R | Motor face to carrier | Provisional CAD | Motor pattern, screw engagement, clamp and alignment |
-| J02 L/R | Bearings, housing, cap and stub | Designed; fits provisional | Supplier drawing/lot, first-housing fit, retention and endplay |
-| J03 L/R | Motor shaft to stub to wheel | Designed; fit/torque provisional | Motor fit, shaft coupling, runout and reversals |
-| J04 L/R | Carrier to front/rear rails | Defined in CAD | First-part fit, insert pull-out and loaded stiffness/clearance |
-| J05 | Front crossmember to rails | Integrated by D-033: one front-module print, no hardware | Assembled junction and pod/crossmember load proof |
-| J06 | Rear crossmember to rails | Integrated by D-033: one rear-module print, no hardware | Assembled junction and impact/torsion proof |
-| J07A | Ball caster to pod | Defined in CAD (D-011) | Received-caster measurement, insert pull-out, load tests |
-| J07B | Pod to front crossmember | Defined in CAD (D-011) | First-part insert fit, physical tool access and load test |
-| J08A | Range sensor to pod | Defined in CAD (D-011) | Vibration retention and lens alignment |
-| J08B | Nose cap/snap fingers/Hall sensing to pod | Defined in CAD (D-011, D-013) | Bench trip point, spring return, finger fatigue, removal cycles |
-| J08C | Sensor lid to pod | Defined in CAD (D-011) | Dry-fit, removal cycles, screw strip torque |
-| J09A | Rear keel to rear crossmember | CAD defined (D-014) | First-part insert fit; skid load and impact test |
-| J09B | Rear TCRT cartridge to keel | CAD defined (D-014, D-016); soldered lead, no board | Optical height on real floors |
-| J10A | Wear shoe to keel | CAD defined (D-014); PETG recommended (D-017) | Retention and abrasion test |
-| J10B | TCRT guards to keel | CAD defined in the J09B bezel (D-014) | Floor-strike and sensor-protection test |
-| J11A | Battery hatch to tub | CAD defined (D-028, D-030) | First-part boss insert fit; retention test with the strapped pack |
-| J11B | Battery pack to tub | CAD defined: strapped to the hatch (D-030) | Shock/inversion test, hook-and-loop strap sourcing and received foam fit, safe removal |
-| J12 | Balance weights to the tub's front wall | Stick-on wheel weights, no screws ([D-158](../../decisions.md#d-158)) | Only after a tip test; adhesion after bumps |
-| J13 | Body frame to chassis deck | M4 × 12 into deck inserts at three bolts, cassette nut at the front-left (D-030, D-077) | Verify head seat, pin fits, insert fit and lift-off |
-| J14 | TPU tyre to wheel rim | Designed in wheel CAD | Material/process fit, clamp, creep and runout |
-| J15A | IMU board to deck | Modeled | Board-hole confirmation and screw fit |
-| J15B | Driver boards and motor-lead restraint | CAD defined (D-030, D-031) | First-part insert fit, tug/vibration test, service dry run |
-| J16 | Decks to rails | Integrated by D-033: deck and rails are one print per end | Deck coplanarity across the carriers; bending/racking proof |
+| ID | Joint | On the robot |
+|---|---|---|
+| J01 L/R | Motor face to carrier | Built. Foam holds the motors' rear ends still ([D-159](../../decisions.md#d-159)) |
+| J02 L/R | Bearings, housing, cap and stub | Bearings on both stubs. Right side on the robot, left side next |
+| J03 L/R | Motor shaft to stub to wheel | Right stub glued on, left one gets glue too. Wheels not on yet |
+| J04 L/R | Carrier to front/rear rails | Built |
+| J05 | Front crossmember to rails | One print, no joint ([D-033](../../decisions.md#d-033)) |
+| J06 | Rear crossmember to rails | One print, no joint ([D-033](../../decisions.md#d-033)) |
+| J07A | Ball caster to pod | Built |
+| J07B | Pod to front crossmember | Built |
+| J08A | Distance sensor to pod | Next: task 5. Mounting ears stay on |
+| J08B | Nose cap, springs, touch chip and magnet | Cap printed; springs on the way; chip glued in without a board ([D-154](../../decisions.md#d-154)) |
+| J08C | Sensor lid to pod | Lid printed, fits; goes on after the sensors |
+| J09A | Rear keel to rear crossmember | Old keel on. New one to print ([D-150](../../decisions.md#d-150)) |
+| J09B | Floor sensor to keel | Changed by [D-150](../../decisions.md#d-150): one puttied piece in a socket |
+| J10A | Wear shoe to keel | On the old keel; moves to the new one |
+| J10B | Floor sensor's guard lips | Part of the puttied piece |
+| J11A | Battery hatch to tub | Printed, inserts in |
+| J11B | Battery | Changed by [D-155](../../decisions.md#d-155) and [D-156](../../decisions.md#d-156): holder on top for the chassis, tray in the tub for the finished robot |
+| J12 | Balance weights to the tub's front wall | Only if the robot tips ([D-158](../../decisions.md#d-158)) |
+| J13 | Body frame to chassis deck | Inserts in; the body isn't on yet |
+| J14 | Tyre to wheel rim | Built, both wheels |
+| J15A | Motion sensor to deck | Built: printed pedestal, sensor on double-sided tape |
+| J15B | Driver boards and motor wires | Built |
+| J16 | Decks to rails | One print, no joint ([D-033](../../decisions.md#d-033)) |
 
 ## Detailed interfaces
 
@@ -52,6 +52,8 @@
 - **Proof/state:** D-012 selects the OnlyScrews 688 ZZ listing, with stock observed on 2026-09-30 and recorded in the [project BOM](../../BOM.csv); the page still omits maker, drawing and load rating. Confirm the supplied lot; check fit, shield contact, race drag, runout, endplay ≤0.10 mm target and the 0.46 mm set-screw-hole edge margin. Pull inner-ring/stub joint to 100 N for 10 s with <0.10 mm relative motion. **Designed; bearings received per builder (four installed); measured lot, physical fit and retention open.**
 
 ### J03 L/R — motor shaft to stub to wheel
+
+**Now:** the right stub is glued to the motor shaft with Loctite; the set screw wouldn't start. The left one gets glue too ([D-159](../../decisions.md#d-159)). What follows about the set screw doesn't apply to a glued side.
 
 - **Parts/load path:** motor 4 mm D-shaft → EN8/C45 stub CH-012 → flange → wheel web CH-004. Torque passes through set screw on motor flat and three wheel screws into wheel.
 - **Location/joint:** Ø4.05 H8 bore gives 8 mm shaft engagement; DIN 916 screw bears on flat at |Y| 74.8 (D-012, maintaining tap-drill edge clearance to the wider bearing). Ø10 g6 stub spigot locates wheel in Ø10 H7 hub bore; flange Ø21 since D-071 (Ø24 blocked the housing-screw key); stub shoulder/bearing stack establish axial datum.
@@ -118,12 +120,12 @@
 ### J08B — nose touch cap and contact sensing to pod
 
 - **Parts/load path:** the cap (CH-007) slides on the pod's constant-section nose (X 122.5–128.5) with a 0.5 mm running gap. A push travels 3.0 mm rearward until the cap's inner face stops on the pod face.
-- **Retention and return:** two vertical snap fingers, 2.0 × 16.5 mm, hold the cap. Their 0.8 mm hooks ride in flank slots, at about 2.2 % strain for a 1 mm spread. Two selected RS PRO 821245 springs (CH-066: OD 2.75, wire 0.25, free length 15.7 mm) sit at Y ±3, with modeled installed gaps 9 mm at rest and 6 mm at the stop. Preload, stop force, unsupported-length behavior and return need physical checks; the old Ø3 × 10 / force estimate does not describe the selected spring.
+- **Retention and return:** two vertical snap fingers, 2.0 × 16.5 mm, hold the cap. Their 0.8 mm hooks ride in flank slots, at about 2.2 % strain for a 1 mm spread. Two MISUMI C-UY3-15 springs (CH-066, [D-134](../../decisions.md#d-134): OD 3.0, wire 0.23, free length 15 mm) sit at Y ±3, with modeled installed gaps 9 mm at rest and 6 mm at the stop. Preload, stop force, unsupported-length behavior and return need physical checks; the old Ø3 × 10 / force estimate does not describe the selected spring.
 - **Removal:** spread the finger tips and slide the cap forward.
 - **Sensing ([D-013](../../decisions.md#d-013)):** contactless, so nothing bottoms out.
   - A selected Ø3 × 1.5 N35 magnet (CH-065) sits in the cap wall.
   - A DRV5055 linear Hall sensor (CH-019; Z3 fitted since 2026-11-19, designed for A3) is glued bare (D-154) in a slot in the seat's front face. The final slot/relief retain D-059 and D-063; `check_d157_no_boards.py` checks the chip and magnet clearances.
-  - The current source treats +12 mT as a bench starting threshold only; measure the selected magnet/board/spring assembly before choosing the released trip point. See [nose-hall-board.md](research/nose-hall-board.md).
+  - The current source treats +12 mT as a bench starting threshold only; measure the selected magnet/board/spring assembly before choosing the released trip point. See [nose-hall-board.md](../../../../archive/build-records/chassis/nose-hall-board.md).
 - **Print:** top down (+Z): 145 mm² bed and 33 mm² support at the visor underside; keep finger slits free. Nose face down leaves the fingers starting over their slits (D-080).
 - **Proof/state:** CAD defined; `check_nose_joints.py` → `touch_cap_sweeps_3mm_rearward` (includes the magnet clearance at the stop), `touch_cap_running_clearance`. **Open:**
   - bench trip point 0.4–1.2 mm;
@@ -153,7 +155,9 @@
 
 ### J09B — rear TCRT cartridge to keel
 
-- **Parts/load path:** the TCRT5000 sits in a pocket open below the keel belly, face down in contoured end cradles of a printed bezel (D-079) (CH-010). A 4-wire GH lead is soldered to its legs under heat-shrink (CH-020, [spec](research/rear-tcrt-lead.md), D-016) and leaves straight up through the pocket, which runs out through the keel top.
+**Now:** the sensor, two shims and the holder are one puttied piece. It goes up into a socket in a new keel and is held with putty through two side windows: no screw, no pin, no height adjustment ([D-150](../../decisions.md#d-150)). Its wires end in the 3-way floor plug.
+
+- **Parts/load path:** the TCRT5000 sits in a pocket open below the keel belly, face down in contoured end cradles of a printed bezel (D-079) (CH-010). A 4-wire GH lead is soldered to its legs under heat-shrink (CH-020, [spec](../../../../archive/build-records/chassis/rear-tcrt-lead.md), D-016) and leaves straight up through the pocket, which runs out through the keel top.
 - **Location/joint:** nominal sensor datum = recessed keel flat Z 12.4 minus 1.2 mm shims (CH-068, D-079): two retain Z 10; zero to four give Z 12.4 to 7.6. Keep two for normal use: three/four lower the guards enough to lose shoe-first tip contact. Z 10 is the existing lowest-STEP-feature datum; actual optical standoff needs a received-sensor check. The original flat ledges allowed about 4 mm of drop before supporting the rounded case; the cradles contact within 0.05 mm without moving the sensor. The shim windows are widened to 11.8 × 7.6 for the cradles; the bezel keeps its 9 × 7.6 optical window. The shims have a window, so nothing bears on the leads; the flexible lead and its slack loop take up the travel.
 - **Hardware/access/service:** one candidate M2 × 10 thread-forming screw (CH-069), snug only, and a moulded Ø1.8 pin fix bezel and shims (D-081). The Ø1.6 pilot ends at Z 21.9 and the pin hole at Z 19.4 (D-079), 1 mm beyond their zero-shim tips. Sensor swap from below with the keel on: screw out, bezel and shims off, open the FLOOR plug, cut the zip tie, and pull the sensor and lead down through the pocket. The keel comes off only after that; there is no disconnect at the keel. The lead rises behind the crossmember, with a 30 mm slack loop, a zip tie (CH-072) at a lug on the crossmember's rear face, and a route beside PCB-02 and over PCB-04 to C3 J10-10.
 - **Proof/state:** CAD defined (D-014). **Open:** optical height on real floors, joint sleeve and lead bend in hardware.
@@ -165,6 +169,8 @@
 - **Material/access/proof:** PETG recommended ([D-017](../../decisions.md#d-017)). Swap: PH0 from +Y with wheels on; screw out, slide forward 15 mm (final CAD checked, D-081). **Open:** retention and abrasion test.
 
 ### J10B — TCRT guards to keel
+
+**Now:** part of the puttied piece of J09B.
 
 - **Parts/load path:** both guard lips (Z 7.0–8.5) are part of the J09B bezel, so they are retained by its screw and pin and seat on the shim stack along their full length.
 - **Location/joint:** lips at Y ±5.6, X −61.5 to −49. They move with the sensor across the J09 height range, so the lip-to-face offset is constant (3 mm below the face).
@@ -179,6 +185,8 @@
 - **Proof/state:** CAD defined; `check_frame_fasteners.py` checks the hardware and the drop-out path. **Open:** first-part boss insert fit (no separate coupon, D-075), hatch cycles, inversion/shock retention with the pack strapped on.
 
 ### J11B — battery pack to tub
+
+**Now:** no strapped pack. On the chassis alone, two cells sit in a bought holder on top, under one strap; in the finished robot a printed tray in the tub holds them ([D-156](../../decisions.md#d-156)).
 
 - **Parts/load path ([D-030](../../decisions.md#d-030)):** the pack is strapped to the hatch and comes out with it as one cartridge. Vertical and fore-aft loads go strap → hatch → J11A screws; lateral (Y) loads go through foam into the tub walls.
 - **Restraint:**
@@ -216,6 +224,8 @@
 
 ### J15A — IMU board to deck
 
+**Now:** an MPU-6050 on a printed pedestal over the same two holes, on double-sided tape ([D-126](../../decisions.md#d-126)).
+
 - **Parts/load path:** PCB-07 IMU to deck crossbar; board vibration/mass passes through two screws into deck.
 - **Location/joint:** 16 × 20 × 1 mm board flat on deck; two holes modeled at X = 22, Y = ±7.5.
 - **Hardware/clamp:** 2 × M2 × 5 thread-forming screws (CH-039) into Ø1.6 pilots through the 4 mm deck (final CAD, [D-075](../../decisions.md#d-075)); CAD assumes 4 mm thread engagement. Confirm PCB clearance and head/component stand-off.
@@ -235,11 +245,3 @@
 - **Now:** each deck is one print with its two rails and crossmember. The deck transfers body, battery, ballast and crossmember loads into the rails through continuous material ([D-033](../../decisions.md#d-033)).
 - **Removed:** six ISO 7380 M3 × 10 screws (CH-075, retired), six rail-top inserts (CH-077) and the 8 × 8 mm deck ears. The fastener review found that the two rear ears sat 1.00 mm off the rear deck plate. The rear J16 screws therefore clamped detached pads to the rails, not the deck; the module removes that defect.
 - **Proof/state:** `check_frame_fasteners.py` checks that each module is one solid and that the rear deck plate sits on both rear rails. **Open:** deck-top coplanarity across the motor bay once the J04 carriers join the modules, and a bending/racking test.
-
-## Release actions
-
-1. CAD receiver gaps are closed: J07/J08 by D-011, J09A/B and J10A/B by D-014. Confirm the J07B and J09A crossmember insert fit and screw engagement with the real hardware.
-2. Done by [D-030](../../decisions.md#d-030): J11A, J11B and J15B hardware is in CAD and the BOM, the J12 source is identified and the J13 stack is closed. Source the hook-and-loop straps; cut and check the received EVA foam. [D-033](../../decisions.md#d-033) then integrated J05, J06 and J16 into two frame-module prints, removing their hardware.
-3. Use the completed material/orientation reviews and final droid geometry; choose printer-specific settings at export/slicing. No separate coupons: first real housing, carrier, pod seat and tyre establish the fits; the alignment plug follows the tuned housing. Record measured dimensions and retention results (D-071/D-075).
-4. Update J01/J03 using measured motor/stub hardware when received. Build axle rig and record test results separately from CAD checks.
-5. Physically dry-run each documented service state after printing, including wiring disconnects and battery removal. Keep the body on only where the final CAD review allows it: whole-pod access requires the body off and a short L-key (D-081). Per-part exports/slicer settings, filament discussion and ASA permission are deferred by the builder; fit, load and tyre tests follow printing.

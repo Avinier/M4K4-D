@@ -1,21 +1,10 @@
 # Head v1
 
-The head v1 CAD is in [cad/](cad/README.md). It is based on the latest RP-06
-Layout 04, with its source and purchased geometry moved into the build tree.
-The head now shares body v1's yaw datum and has modeled M3 disc fixings to
-its three hub inserts. The [head export](cad/head-v1.step.py) is the head
-alone; the head on body v1 and chassis v1 is built in
-[final v1](../../final/v1/README.md).
+Nothing of the head is printed yet. First comes the [fit test](../../../04-print/03-head/README.md); no neck part prints before the camera ribbon's desk test ([04-hand-wired §7](../../04-hand-wired/README.md#7-tests-in-this-order)).
 
-The whole-robot CAD is a geometry and packaging handoff. The purchased fits,
-print process and tolerances, cable flex, and measured balance remain physical
-build checks before fabrication release.
+| File | Holds |
+|---|---|
+| [cad/](cad/README.md) | CAD source of the head alone. The current head is in [final/v1](../../final/v1/README.md) |
+| [feetech-motion-storyboard.md](feetech-motion-storyboard.md) | The fastest nods, slowed for these servos |
 
-The head's purchased parts and their selection state are in the
-[head BOM](BOM.md).
-
-The Feetech change is tracked in the [actuator screen](feetech-actuator-screen.md),
-[revised storyboard](feetech-motion-storyboard.md), and
-[bench protocol](feetech-bench-protocol.md). The head CAD in [cad/](cad/README.md)
-installs both STS3045M servos ([D-049](../../decisions.md#d-049)); the head
-exports were regenerated with them on 2026-10-08.
+Parts: [BOM.csv](../../BOM.csv), rows `HD-`. Servo tests: [bench/register.md](../../bench/register.md#head-and-neck-servos); what the servos did so far: [bench log](../../bench/README.md). How the servos were chosen: [archive](../../../../archive/build-records/README.md#head-and-neck).

@@ -95,7 +95,7 @@ Reopen the camera-module selection only after a recorded hard failure: procureme
 
 ## D-107 moving link update — 2026-11-13
 
-SC0874 and the native Pi pipeline remain selected. The CAD implementation uses a passive B0091 adapter pair, short static CSI ribbons and a slim HDMI lead with its neck section stripped to loose pairs. No Ethernet receiver or HAT is installed. Geometry is documented/envelope based; camera function, noise, fatigue and received plug dimensions remain the C0–C4 gates in [head-umbilical-plan.md](../03-build/head-umbilical-plan.md).
+SC0874 and the native Pi pipeline remain selected. The CAD implementation uses a passive B0091 adapter pair, short static CSI ribbons and a slim HDMI lead with its neck section stripped to loose pairs. No Ethernet receiver or HAT is installed. Geometry is documented/envelope based; camera function, noise, fatigue and received plug dimensions remain the C0–C4 gates in [head-umbilical-plan.md](../../archive/build-records/head/head-umbilical-plan.md).
 
 ## D-118 camera change — 2026-11-19
 

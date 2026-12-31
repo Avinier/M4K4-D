@@ -1,11 +1,11 @@
-# 05 — Harness: chassis wiring and D-107 head umbilical
+# 05 — Wiring: every wire, its length and its plugs
 
 | Field | Value |
 |---|---|
-| Status | **Released for build with conditions**, 2026-11-15 ([D-108](../decisions.md#d-108)): the builder lifted the 2026-11-07 electrical HOLD, accepting the §6 ~16 A all-loads-stalled screen as unlikely. Conditions: one closed-body 30-minute normal-duty heat check of M1 (< 70 °C) at first power-up. No wire cut, crimped or tested yet; lengths are estimates |
-| **2026-12-31** | **No custom boards ([D-157](../decisions.md#d-157)).** Pin maps, plugs and Pi pins are in [04-hand-wired](../04-hand-wired/README.md); this page keeps the wires, lengths, power and service steps. **No rear joints or charge ports, and a flat camera ribbon up the neck ([D-158](../decisions.md#d-158))** |
-| Basis | [D-093](../decisions.md#d-093), [D-094](../decisions.md#d-094), [D-095](../decisions.md#d-095), [module selection](../module-selection.md), [simplification plan](../simplification-plan.md#44-harness), final-v1 CAD |
-| Scope | Installed body/chassis wiring and D107 W47 head wiring (§4.3) |
+| Status | **Released for build** ([D-108](../decisions.md#d-108)), with one condition: a heat check of the power switch at the first power-up (test N1). Built so far: the motor drivers' leads and the sensors' own wires. Lengths are estimates until cut |
+| Read with | [04-hand-wired](../04-hand-wired/README.md): pin maps, plugs, the Pi's pins, neck and rear power. This page keeps the wires, lengths, currents and service steps |
+| Decided in | [D-093](../decisions.md#d-093), [D-144](../decisions.md#d-144), [D-149](../decisions.md#d-149), [D-157](../decisions.md#d-157), [D-158](../decisions.md#d-158). Codes: [codes.md](../codes.md) |
+| Covers | Chassis, body and the wires up the neck (`W47`, §4.3) |
 | Evidence | `D` vendor/documented, `E` estimate, `U` verify on receipt, `W` measured. No `W` values yet |
 
 There are no custom boards ([D-157](../decisions.md#d-157)). Wires end at bought modules, the controller's dot board, the Pi's pins or ready-wired plugs. All lengths below are millimetres.
@@ -18,11 +18,11 @@ There are no custom boards ([D-157](../decisions.md#d-157)). Wires end at bought
 | H-02 | `J-PK` is the isolator. Open it before changing any other power connection. M1 OFF does **not** make VIN dead: everything up to the switch stays live |
 | H-03 | **The power switch board M1 is the star ([D-158](../decisions.md#d-158)).** Each rear wire has its own hole on it: pack pair and `J-CHASSIS` pair in the large holes, M4 and M5 pairs in the small ones. No splice in the rear bay. The `J-CHASSIS` feeder crosses to the two tub lever connectors, which feed both #3297 drivers and M2/M3 |
 | H-04 | XT30 carries AWG16 ([D-144](../decisions.md#d-144)). Smaller power plugs are halves of 2S JST-XH balance leads; signal plugs are ready-wired Relimate pairs ([D-157](../decisions.md#d-157)). **Nothing is crimped.** Joints are staggered solder under two layers of heat-shrink. Pull-test each one |
-| H-05 | Retired by [D-144](../decisions.md#d-144) (2026-12-15): J-PK, J-BAT and J-CHASSIS are soldered XT30 pairs, so the AWG16 runs need no thin-wall wire. |
 | H-06 | Head power and servo data go through the 3-way neck plug, the display through the 4-way one ([04-hand-wired](../04-hand-wired/README.md) §5). Yaw is spliced to the servo's own cable: white data, red power, black ground (cable checked 2026-12-13, D-138). Still energize first at a current limit |
-| H-07 | **Dropped by [D-156](../decisions.md#d-156)** (no long balance lead). Was: JST PH 3-way (D-123; was JST PA, D-095) replaces the NTC/SM break in the pack channel. Female PH with silicone leads on the pack side, male PH header soldered to W02B. CAD still models the PA envelope until the received PH pair is measured. The body lead follows D-095 `M12_BALANCE_*_RESERVE`: channel loop, Ø5 front-deck hole, under left driver and cross rail, rear XHP-3 port. |
-| H-08 | After pack removal, **9 body-lift plugs**: fused feed, switched chassis feeder, two S18 outputs, and five signal plugs of five sizes ([D-157](../decisions.md#d-157)). The balance break and `J-PK` were opened for pack removal. No bulkhead. Accessibility and slack are first-build checks. |
+| H-08 | After pack removal, **9 body-lift plugs**: fused feed, switched chassis feeder, two S18 outputs, and five signal plugs of five sizes ([D-157](../decisions.md#d-157)). `J-PK` is already open by then. No bulkhead. Accessibility and slack are first-build checks. |
 | H-09 | Speed sensors run on the ESP32's 3.3 V. No old permit, arm or NTC signal is carried. |
+
+H-05 (thin-wall wire) and H-07 (long balance lead) are retired: [D-144](../decisions.md#d-144), [D-156](../decisions.md#d-156).
 
 ## 2. Power tree as wired
 
@@ -60,49 +60,33 @@ The fuse, holder, PCB-01 and cell breaker retain prior selections. The table def
 
 ## 4. Wire list
 
-**Chassis CAD view (2026-11-15).** `final/v1/cad/chassis_harness.py` adds
-`Harness → Chassis wires` beside `Harness → Head wires` in the whole-robot
-inspection model. It contains 34 labelled, insulated wire/cable envelopes plus
-two nominal tub-splice envelopes. The earlier power/sensor runs follow D-106
-corridors and the D-095 balance channel; W29–W33 use the new neutral-pose
-signal paths. `chassis-harness.step.py` is a
-focused review entry. The route boxes remain visible under `Bought modules →
-D-106 chassis harness routes` as *reserves*, distinct from the installed-wire
-view. The coloured geometry is a nominal routing sketch, **not** a measured
-cut length, accepted bend, conductor separation, electrical release, or a
-replacement for the physical harness check.
+**Which length to use:** the cut list, [`harness-cut-list.csv`](../final/v1/cad/harness-cut-list.csv). Cut only when both ends are fitted: path + 30 mm, and 40 mm more only where a plug opens when the body lifts off ([D-149](../decisions.md#d-149)). The lengths in §4.1 and §4.2 are older and often longer.
+
+**In the 3D model:** the groups `Harness → Chassis wires`, `Body wires` and `Head wires`. They show where a wire runs, not its exact length or bend.
 
 | CAD labels | What they carry |
 |---|---|
-| `W01` / `W02` / `W02X` | Protected pack main +/− to J-PK; the four links between the tray's contacts and PCB-01 (−/mid/+, AWG16); the short charge lead to its parked XH plug ([D-156](../decisions.md#d-156)). `W02P`/`W02B` are gone |
+| `W01` / `W02` / `W02X` | Protected pack main +/− to J-PK; the four links between the tray's contacts and PCB-01 (−/mid/+, AWG16); the short charge lead to its parked XH plug ([D-156](../decisions.md#d-156)). |
 | `W03a` / `W03b` | J-PK positive to the front 15 A fuse; pack negative to J-BAT; fuse output back to J-BAT positive |
-| `W05c` / `W05t` / `HN006` | Switched +/− through J-CHASSIS to the tub plate, then the M2/M3 input distribution. Two Ø6.5 × 24 mm insulated splice envelopes are placed above the CH-106 rear arms; their actual rated parts and fan-out are still open |
+| `W05c` / `W05t` / `HN006` | Switched +/− through J-CHASSIS to the tub plate, then the M2/M3 input distribution. The joints are two WAGO 221-415 lever connectors ([D-113](../decisions.md#d-113), in hand) |
 | `W06` / `W07` | Tub distribution +/− to left/right motor-driver VM and GND |
-| `W08` / `W09` | Left/right driver outputs through their inline motor plugs to the motors |
+| `W08` / `W09` | Left/right driver outputs, joined to the motor cables without a plug ([D-148](../decisions.md#d-148)) |
 | `W13` / `W17` | M2 6.3 V head rail and M3 11.1 V yaw rail, each with its return, to their body-lift plugs |
 | `W29` | Motion sensor to the 4-way MOTION plug |
 | `W30` / `W31` | Left/right motor speed-sensor signals to the 6-way SPEED plug. These are separate from the motor power pairs |
 | `W32` / `W33` | Left/right motor-driver logic to the 8-way MOTORS plug. These do not carry motor VM |
 | `W34` / `W36` | Nose sensors to the 5-way NOSE plug; floor sensor to the 3-way FLOOR plug. Each appears as one outer envelope |
 
-`W29`–`W33` now have continuous neutral-pose CAD paths to their GH plugs.
-The chassis-side source exit, clips, body-lift slack and separation from live
-motor leads still need a physical dressing check. The two tub HN-006 bodies
-represent selected WAGO 221-415 five-port splices, with one W05c input and four
-AWG18 outputs per polarity. Opposite-polarity jackets overlap at several routing
-crossings in the drawing (bundle size and lever access are unproved); sleeve and tie them against abrasion at assembly. Pack cell-end joints,
-CH-103 potting and exact module-pad terminations require first-build inspection. The visible
-shapes are routing aids; the wire list and terminations remain the tables below.
+Tie the two WAGO connectors' wires so opposite wires don't rub where they cross. Keep signal wires away from the live motor leads.
 
-Lengths are `E` cut allowances with service loop, **not measured CAD centerlines**. String-route and record `W` lengths on the assembled robot before cutting. At every module, solder to its *marked* VIN/GND/VOUT or signal pad, photograph pad labels and support the tail so the pad carries no cable strain. Leave ≥40 mm withdrawable slack at body-lift plugs.
+At every module, solder to its *marked* VIN/GND/VOUT or signal pad, photograph pad labels and support the tail so the pad carries no cable strain. Leave ≥40 mm withdrawable slack at body-lift plugs.
 
 ### 4.1 Pack and power
 
 | ID | From → to / termination | Conductors; E cut | Route and check |
 |---|---|---|---|
 | `W01` | Pack protected +/− → `J-PK` pack half, solder/MF+ | 2×AWG16; 120 | Tub window; 1:+, 2:− |
-| `W02P` | **Dropped by [D-155](../decisions.md#d-155) (cells in a holder, short XH lead at the protection board).** Was: cell taps B−/mid/B+ → PH female half, its silicone leads joined via the PCB-17 fuse cards | 3×AWG24; 110 each | D-095 pack reserves beside W01; sleeve the three taps as a group, apart from W01 ([D-137](../decisions.md#d-137)). These taps bypass PCB-01's main power path and the 15 A fuse; **do not build** until a cell-end short-protection method, compatible with charger balancing/sensing, is selected and checked |
-| `W02X` | PCB-01 pads 0V/4.2V/8.4V → XH plug (half a 2S extension lead) | 3 × the lead's own wire; about 130 | Between the cells and out of the tub window, plug parked at X 57–67, Y 41–47. Unfused, short ([D-156](../decisions.md#d-156)). Replaces `W02B`, the long lead to the rear port |
+| `W02X` | PCB-01 pads 0V/4.2V/8.4V → XH plug (half a 2S extension lead) | 3 × the lead's own wire; about 130 | Between the cells and out of the tub window, plug parked at X 57–67, Y 41–47. Unfused, short ([D-156](../decisions.md#d-156)). |
 | `W03a` | `J-PK` body half → fuse input | AWG16 +; 110 | Front channel. Negative `W03a−` AWG16 to J-BAT −, E 270 |
 | `W03b` | Fuse output → `J-BAT` chassis half | AWG16 +; 250 | Front X52–82 to rear X−50, supported +Y; old W03d corridor reused |
 | `W03r` | `J-BAT` body half → M1 VIN and the GND hole beside it, large holes | 2×AWG16; §4.4 | Solder before the board goes in its cradle; tie to the rail |
@@ -119,7 +103,7 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | `W17` | M3 VOUT/GND → `J-S18-Y` (XH) → yaw servo's red and black | 2×AWG22; 250 | Tub plate to the neck shelf; three sleeved joints |
 | `W15` | The yaw servo's own cable, cut and spliced on the neck shelf | Vendor 3-wire | White data, red 11.1 V, black ground |
 
-`W04`, `W05` and `W05s` are gone since [D-158](../decisions.md#d-158): no charge port, and every wire solders to M1 or M5 directly. On M5, W12 and W14 are twisted together in the large 5 V and GND holes and W11 sits in the small ones; tie the bundle to the tray. `W02a/b`, old `W03c/d`, old OPBUS/CHGBUS `W05`, and `W16` are deleted. New W04 and W05 reuse numbers only after explicitly retiring their former functions.
+`W02P` and `W02B` (long balance lead) are gone since [D-156](../decisions.md#d-156). `W04`, `W05` and `W05s` are gone since [D-158](../decisions.md#d-158): no charge port, and every wire solders to M1 or M5 directly. On M5, W12 and W14 are twisted together in the large 5 V and GND holes and W11 sits in the small ones; tie the bundle to the tray. `W02a/b`, old `W03c/d`, old OPBUS/CHGBUS `W05`, and `W16` are deleted. New W04 and W05 reuse numbers only after explicitly retiring their former functions.
 
 ### 4.2 Signals and audio
 
@@ -133,7 +117,7 @@ Lengths are `E` cut allowances with service loop, **not measured CAD centerlines
 | `W29` | MPU-6050 breakout → MOTION plug: 3V3, ground, GPIO8 SCL, GPIO9 SDA | Wires already on the sensor, 150. INT not used: sleeve it. AD0 low |
 | `W30/31` | MOT3001 encoder → SPEED plug | Motor cable cut at 110 (§5): **yellow ground, green 3V3, black A, red B**; left and right share the 3V3 and ground ways. 10 kΩ pull-ups on the dot board (outputs are open-collector) |
 | `W32/33` | #3297 logic → MOTORS plug | IN1, IN2 each side; sleep, fault and ground shared by both boards |
-| `W34` | Nose sensors → NOSE plug: 5V, ground, distance, 3V3, touch | 5×AWG28, 210. Thread them first; the plug joins on the deck (it can't pass the 5 mm hole) |
+| `W34` | Nose sensors → NOSE plug: 5V, ground, distance, 3V3, touch. For now only the first three: the touch chip is left out ([D-154](../decisions.md#d-154)) | 5×AWG28, 210. Thread them first; the plug joins on the deck (it can't pass the 5 mm hole) |
 | `W36` | Floor sensor → FLOOR plug: light (red), ground (black + yellow), sensor (blue) | Wires already on the sensor, 230 |
 | `W40` | Red button NO contacts → power switch M1's own A and B pads; Pi pin 33 (GPIO13) → 1 kΩ → M1 OFF, pin 34 → M1 GND | 2×AWG24 with 50 slack for the panel; 2×AWG28. **A press cuts power at once**; the normal way off is a shutdown on the Pi, which pulses OFF at the end (N1) |
 | `W41` | Fan → amplifier's 5 V pair W12 | Always on, about 0.5 W |
@@ -176,7 +160,7 @@ The head's underside opening is 34 × 30.2 mm, with a 2.4 mm relief wall across 
 
 ### 4.4 Body harness (D-109, 2026-11-15)
 
-`final/v1/cad/body_harness.py` adds `Harness → Body wires` beside the head and chassis wires: outer envelopes along the D-109 route chains (`d109_routes.py`) and the D-157 wire paths (`d157-routes.json`), the D-158 rear wires (`d158-routes.json`), with placement envelopes for the potted SS34 and the audio hub's four mic pin blocks. Checks (2026-12-31): endpoints 39/39, placements 6/6, routes 62/62, wires 68/68, vs head harness 32/32, service 15/15, shell-dressed mic leads 16/16 (2026-11-17); [design review](body-design-review.md). One cut list for all three harnesses: `final/v1/cad/harness-cut-list.csv` (`harness_cut_list.py`). These are **body-side** lengths: chassis portions of W13/W17/W05c are in §4.1. Cut = centreline + 2 × 15 mm terminations + body-lift slack (40 mm per body-lift end) + service allowance (W27 shell 40, Pi pins 40, red button 50). All `E`; string-route and record `W` lengths on the built robot.
+`final/v1/cad/body_harness.py` adds `Harness → Body wires` beside the head and chassis wires: outer envelopes along the D-109 route chains (`d109_routes.py`) and the D-157 wire paths (`d157-routes.json`), the D-158 rear wires (`d158-routes.json`), with placement envelopes for the potted SS34 and the audio hub's four mic pin blocks. Checks (2026-12-31): endpoints 39/39, placements 6/6, routes 62/62, wires 68/68, vs head harness 32/32, service 15/15, shell-dressed mic leads 16/16 (2026-11-17); [design review](../../../archive/build-records/harness/body-design-review.md). One cut list for all three harnesses: `final/v1/cad/harness-cut-list.csv` (`harness_cut_list.py`). These are **body-side** lengths: chassis portions of W13/W17/W05c are in §4.1. Cut = centreline + 2 × 15 mm terminations + body-lift slack (40 mm per body-lift end) + service allowance (W27 shell 40, Pi pins 40, red button 50). All `E`; string-route and record `W` lengths on the built robot.
 
 | Chain | CAD label | CAD centreline | Slack | Cut `E` |
 |---|---|---:|---:|---:|
@@ -212,7 +196,7 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 
 | Interface | Pin / pad map |
 |---|---|
-| `J-PK`, `J-BAT`, `J-CHASSIS` 2-way | 1 positive, 2 negative. Respectively protected pack, fused unswitched, switched shunt-monitored. Give unlike feeds distinct keys/labels. D-123: receptacle (female) on the live side, so J-PK pack half, J-BAT chassis half, J-CHASSIS body half; J-BAT and J-CHASSIS then cannot cross-mate. Add coloured sleeve and labels |
+| `J-PK`, `J-BAT`, `J-CHASSIS` 2-way | 1 positive, 2 negative. Respectively protected pack, fused unswitched, switched. Give unlike feeds distinct keys/labels. D-123: receptacle (female) on the live side, so J-PK pack half, J-BAT chassis half, J-CHASSIS body half; J-BAT and J-CHASSIS then cannot cross-mate. Add coloured sleeve and labels |
 | M1 #2813 | Hole by hole in [04-hand-wired §5a](../04-hand-wired/README.md#5a-rear-power-no-joints). VIN and GND from `J-BAT`; VOUT and GND to `J-CHASSIS`, M4 and M5; A and B from the red button; OFF from Pi pin 33 through 1 kΩ; ON and CTRL unused |
 | M2 S18V20ALV | VIN+/GND from tub branch; VOUT+/GND to W13 6.3 V (D-100 amendment; was 6.0 V). Label the setpoint at the module |
 | M3 U3V70A ([D-132](../decisions.md#d-132)) | VIN+/GND from tub branch; VOUT+/GND to W17 11.1 V; ENABLE left unconnected (enabled by default on Pololu boards; confirm on the received board). Set 11.1 V with the input below 4 V, never below about 9 V (a higher input passes through). Label the setpoint at the module |
@@ -228,7 +212,9 @@ Pin 1 means the **moulded cavity number**, not the leftmost cavity in a photogra
 
 AWG16/18/20/22 resistance at 20 °C: 13.2/21/33.3/53 mΩ/m; ×1.16 hot. These **screening estimates** omit unknown solder, fuse holder, splices and module losses. XT30U contact 0.7 mΩ per mated contact (AMASS; D-144, was Micro-Fit+ 2.5/10 mΩ assumed). Two-way power pairs have a positive and return contact. Four-wire test the assembled pack-to-star and pack-to-driver paths at 5 A.
 
-| Segment | Hot round-trip copper | Typical/max MF+ contacts | Drop at current, before omitted losses |
+The contact figures below were worked out for the older Micro-Fit+ plugs. XT30 contacts are lower (0.7 mΩ), so the real drops are smaller.
+
+| Segment | Hot round-trip copper | Typical/max contacts | Drop at current, before omitted losses |
 |---|---:|---:|---:|
 | J-PK→fuse→rear splice: + 0.11+0.25 m, − 0.27 m AWG16 | 9.7 mΩ | J-PK + J-BAT: 10/40 mΩ | **0.315/0.795 V at 16 A demand** |
 | Rear M1 (was M1 + star; shorter since D-158), ~0.24 m + and 0.10 m − AWG16 | 5.2 mΩ | none | 0.083 V at 16 A, **plus** M1 |
@@ -238,21 +224,17 @@ AWG16/18/20/22 resistance at 20 °C: 13.2/21/33.3/53 mΩ/m; ×1.16 hot. These **
 | M4→Pi 0.10 m each way AWG18 | 4.9 mΩ | USB-C loss unknown | 0.015 V at 3 A; N12 measures Pi input |
 | M5→ESP32 0.11 m each way AWG22 | 13.5 mΩ | none (soldered); diode unknown | N8 measures loaded voltage/back-feed |
 
-**D-093 low-pack current screen, 6.0 V input, assumed 90% conversion efficiency (`E`):** Pi 5 V × 3 A → 2.78 A pack; head 5.5 V × 2.8 A → 2.85 A; yaw 11.1 V × 2.4 A → 4.93 A; shared 5 V × 1.5 A → 1.39 A; both drives at the old 2 A each → 4.0 A. **Sum ≈15.95 A demand** (≈11.39 A at 8.4 V with the same output loads/efficiency). This is a coincident-stall *demand*, not a claim the chosen M2/M3 can deliver it: their ~2 A output capability may collapse first. Even limiting head and yaw outputs to 2 A yields about **14.3 A** at 6 V under the same assumptions. The former 10.2 A came from a superseded rail configuration and cannot size this harness. **[D-100](../decisions.md#d-100) sets M2 to 6.3 V** with the head limited to ≤ 2.4 A in total: 6.3 V × 2.4 A → 2.80 A pack, below the 2.85 A head term above, so the screen is not raised; the unlimited 6.3 V × 2.8 A case would be 3.27 A. M2 current delivery at the 6.0 V low-pack point remains an N2(b) gate.
+**D-093 low-pack current screen, 6.0 V input, assumed 90% conversion efficiency (`E`):** Pi 5 V × 3 A → 2.78 A pack; head 5.5 V × 2.8 A → 2.85 A; yaw 11.1 V × 2.4 A → 4.93 A; shared 5 V × 1.5 A → 1.39 A; both drives at the old 2 A each → 4.0 A. **Sum ≈15.95 A demand** (≈11.39 A at 8.4 V with the same output loads/efficiency). This is a coincident-stall *demand*, not a claim that the regulators can deliver it: M2 gives about 2 A. Even limiting head and yaw outputs to 2 A yields about **14.3 A** at 6 V under the same assumptions. The former 10.2 A came from a superseded rail configuration and cannot size this harness. **[D-100](../decisions.md#d-100) sets M2 to 6.3 V** with the head limited to ≤ 2.4 A in total: 6.3 V × 2.4 A → 2.80 A pack, below the 2.85 A head term above, so the screen is not raised; the unlimited 6.3 V × 2.8 A case would be 3.27 A. M2 current delivery at the 6.0 V low-pack point remains an N2(b) gate.
 
 **Duration-based design candidate, not a new limit:** if both head servos are proved to stay at or below 1.0 A each and yaw at or below 1.5 A **from the first instant of a stall**, the same arithmetic gives about **13.0 A** at a true 6.0 V *module input*. Feetech's protection-current register and overload timeout must not be assumed to be an instantaneous current regulator; measure current waveforms, persistence after power cycle, fault reset and torque/speed on the received servos. An 8 A continuous / ≤2 s peak budget is only a proposal until the real duty cycle, closed-body temperatures and source sag are measured. At 6.0 V **open-circuit** pack voltage, the old 84 mΩ pack estimate implies 1.09 V sag already at 13 A, so treating 6.0 V as both open-circuit and module-input voltage understates converter input current. Define the voltage observation point before adopting either number.
 
-At the 16 A demand screen, the table sums to **0.558/1.038 V** typical/contact-maximum pack-to-M4/M5 input, **0.729/1.386 V** pack-to-M2/M3 input, and about **0.738/1.395 V** pack-to-driver VM; these exclude fuse/holder, PCB-01, M1, splices, pads and temperature rise beyond the 1.16 factor. [D-108](../decisions.md#d-108) accepts this screen as unlikely; overload is limited by servo/driver current settings, not the fuse. Output copper adds 0.054 V head or 0.046 V yaw at the cited stall currents, plus MF3/FFC; M4 output adds 0.015 V at 3 A plus USB-C loss. Measure at the 6.0 V low-pack threshold and recompute from logged simultaneous branch currents.
+At the 16 A demand screen, the table sums to **0.558/1.038 V** typical/contact-maximum pack-to-M4/M5 input, **0.729/1.386 V** pack-to-M2/M3 input, and about **0.738/1.395 V** pack-to-driver VM; these exclude fuse/holder, PCB-01, M1, splices, pads and temperature rise beyond the 1.16 factor. [D-108](../decisions.md#d-108) accepts this screen as unlikely; overload is limited by servo/driver current settings, not the fuse. Output copper adds 0.054 V head or 0.046 V yaw at the cited stall currents, plus the neck plug and `W47`; M4 output adds 0.015 V at 3 A plus USB-C loss. Measure at the 6.0 V low-pack threshold and recompute from logged simultaneous branch currents.
 
-`J-PK`, fuse, `J-BAT`, M1 and the charge splice face the ~16 A demand screen, **above** the nominal 15 A fuse and the XT30U's 15 A (18 AWG) rating, inside its 20 A maximum with 16 AWG (D-144; Micro-Fit+ was 13 A). The HP switch's 16 A vendor figure is at a 150 °C board, unacceptable in the PETG bay; N1 must establish a lower safe limit. Check fuse/holder time-current coordination and every connector's derated current, then enforce servo/drive limits and measure the coincident load. Charging in **OFF** instead carries only the selected charger's 1–2 A through J-PK/fuse/J-BAT/charge splice; XT30 carries charge current and the balance contacts carry balancing current. Charging while ON is prohibited, so charge current is not added to the operating case. Validate charger behavior if either main lead or balance lead disconnects. M3's ~2 A capability is below 2.4 A yaw lock; M2's ~2 A is below 2.8 A head stall. N2(b), N3 and N12 gate those rails.
+`J-PK`, fuse, `J-BAT` and M1 face the ~16 A demand screen, **above** the nominal 15 A fuse and the XT30U's 15 A (18 AWG) rating, inside its 20 A maximum with 16 AWG (D-144; Micro-Fit+ was 13 A). The HP switch's 16 A vendor figure is at a 150 °C board, unacceptable in the PETG bay; N1 must establish a lower safe limit. Check fuse/holder time-current coordination and every connector's derated current, then enforce servo/drive limits and measure the coincident load. Charging is done at the pack's own plugs with `J-PK` open ([D-156](../decisions.md#d-156)), so no wire in the robot carries it. M2's ~2 A is below the 2.8 A head stall, so the head servos' torque limits matter. M3 (U3V70A) gives about 2.9 A from a 6.0 V pack (`E`, [D-132](../decisions.md#d-132)), above the 2.4 A yaw stall. N2(b), N3 and N12 gate those rails.
 
 The **XT30U figures are temperature-rise ratings** (AMASS: 20 A with 16 AWG at under 85 °C rise), not trip thresholds; a 16 A pulse is not automatically unacceptable, but an 85 °C rise is far too hot for the PETG bay, so the temperature rise after repeated pulses in the soldered pairs is unmeasured and N1 decides. (Until D-144 this paragraph applied to the 13 A Micro-Fit+ rating.) [Littelfuse's ATOF data](https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/atof/287/0287015-l) makes 15 A the nominal part; the series time-current and ambient derating must be applied to the installed holder, not inferred from the label. [Pololu's #2813 data](https://www.pololu.com/product/2813/specs) calls 16 A continuous only at a **150 °C board**; its detailed thermal table gives **6 A at 55 °C** in 22 °C still air. N1 must log 8 A continuous and 13–16 A pulses in the **closed PETG body** before accepting a proposed duty budget.
 
-**No longer applies since [D-156](../decisions.md#d-156) (no long balance lead). Balance-lead fault path:** W02P/B connects the cell taps to an external panel port **ahead of** the main fuse and PCB-01's output FETs. A short between balance cavities can draw cell current through AWG24 without the main fuse clearing it. Before fabrication, select and bench-check cell-end protection and wire/connector current limits against the chosen charger's sense and balancing behaviour. N5 must include reversed/mis-seated plug prevention, one open balance wire, main-lead disconnected and adjacent balance-pin short tests with a current-limited cell simulator, not live cells for fault injection. The D-095 CAD clearance checks do not establish electrical fault safety.
-
-**Cell-end fuse candidate:** one suitably DC-rated fuse per balance tap close to the cell is a plausible way to protect the long AWG24 lead; [Batrium's cell-monitor wiring guidance](https://wiki.batrium.com/en/product/cell-monitor/cellmate-k9) uses this pattern for larger packs. It is **not yet a three-part BOM selection** for Makad. Choose actual fuse clearing current/time, DC interrupt rating, cold resistance and construction against the selected charger's balance current and the cell fault source. An open tap must be detected before charging; check that a fuse opening cannot cause the charger to apply the wrong cell voltage. Add the three fuse bodies, joints, insulation and strain relief to pack CAD and mass before claiming D-095's channel and tub clearances still pass. A resettable PTC is not interchangeable with a one-shot fuse without its hot-state leakage and trip-time analysis.
-
-**Mass:** former ~73 g harness estimate excluded pack, IMU, TCRT and audio. New working allowance: ~52 g insulated conductors plus ~35 g connectors/splices/sleeve/ties = **~87 g (`E`)**, excluding W01 pack, W02 balance, W04 charge, W26–29 audio/IMU and CH-020 TCRT. This is a provisional +14 g to the former harness row, **not** an addition to the separate balance/charge rows already counted by D-095. Weigh the built sets and reconcile the whole-robot mass register at Level 7.
+**Mass:** former ~73 g harness estimate excluded pack, IMU, TCRT and audio. New working allowance: ~52 g insulated conductors plus ~35 g connectors/splices/sleeve/ties = **~87 g (`E`)**, excluding W01 pack, W26–29 audio/IMU and CH-020 TCRT. This is a provisional +14 g to the former harness row, **not** an addition to the separate balance/charge rows already counted by D-095. Weigh the built sets and reconcile the whole-robot mass register at Level 7.
 
 ### 6.1 Thinner, fewer wires (2026-12-23, [D-149](../decisions.md#d-149))
 
@@ -309,69 +291,35 @@ The **9** body-lift plugs are counted *after* J-PK. Verify hand access, strain r
 3. Lift the head and pass the two small plugs and the bare ribbon through the Ø18 clear liner one at a time.
 4. For cable replacement, remove the head rear cover, unplug the fan-out leads, cut the relief wall's cable tie and draw the bundle down through the underside opening. Keep the pivot bearing, pin and retainer installed.
 
-## 8. Schedule change record
+## 8. Wire numbers not to use again
 
-| Retired | Replacement |
-|---|---|
-| NTC W02a/b, SM2, J2-7 | PA W02P/B balance break and XHP-3 |
-| PCB-02/03/04/05/06/07/13 headers, old W03c/d, W04/05, W16 | M1, bought modules |
-| Charge splices, switched stars, shared 5 V splices, rear XT30 and XHP-3, W04, W05s, 2×3 mic plugs, stripped HDMI | M1's and M5's own holes, jumper-wire blocks, camera ribbon ([D-158](../decisions.md#d-158)) |
-| W20, W21, W23a/b, W39 | No cables |
-| PCB-05 W26, PDM W27, old amp W28 | GH10 to hub, four six-wire I²S mics, direct breakout speaker |
-| PCB-07 GH8 at IMU | Soldered W29 at MPU-6050, pending exact module verification |
-| PCB-03 J3-5 yaw | M3 → W17 → spliced to the yaw servo's own cable |
-| Former H-08 body-board list | Four power plus seven signal body-lift plugs |
-| Every custom board with its GH, Micro-Fit and Pi-header connectors; W24, W44, J6 cable, M6 monitor, button buffer | Dot board, five signal plugs, two neck plugs, jumper wires; W48, W49 ([D-157](../decisions.md#d-157)) |
+`W02a/b`, `W02B`, `W02P`, `W03c/d`, `W04`, `W05`, `W05s`, `W16`, `W20` to `W24`, `W37` to `W39`, `W42` to `W46` and the J6 cable are gone. `W05b`, `W05c` and `W05t` are in use. What replaced the circuit boards and their plugs: [04-hand-wired §1](../04-hand-wired/README.md#1-what-replaced-what).
 
 ## 9. Open and acceptance
 
-The [2026-11-15 chassis design review](chassis-design-review.md) separates the
-static CAD/planning work completed now from decisions that need selected parts
-or measured hardware. The priority list below is the current release checklist.
+What to do next is in [TODO.md](../TODO.md); the numbered tests are in [bench/register.md](../bench/register.md). When a wire goes in, check:
 
-| Item | Closure |
+| Item | Good when |
 |---|---|
-| Connectors — **open, P1** | Click and tug test on one XH half and one Relimate pair; measure both against the CAD envelopes; tug each jumper socket on the hub |
-| CH-103 balance-tap protection — **design selected, N5 P0** | **Dropped by [D-155](../decisions.md#d-155)/[D-156](../decisions.md#d-156).** Was: [D-116](../decisions.md#d-116)/[D-117](../decisions.md#d-117): the HW-391 pads are at both ends, so PCB-17 card A (BM) sits at the +Y end and card B (B−/B+) at the −Y end of the PCB-01 BMS, each under a CH-106 relief (`check_ch103_protection` 12/12, stubs ≤ 11.5 mm). D-116 has the card build spec, the received-board check, the strap-pressure check and the N5 procedure. W02P stays unbuilt until N5 passes. |
-| HN-006 tub distribution — **WAGO 221-415 selected; physical P1** | [D-113](../decisions.md#d-113): two 30 × 18.6 × 8.4 mm rated five-conductor housings over the tub modules, one AWG16 input and four AWG18 output tails per polarity. Explicit CAD tails and neutral-pose clearances pass; verify housing support, 11 mm strips, strain relief, tray service and hot current at first build. The rear splices are gone (D-158). |
-| CAD reserves — **CAD done; first-build P1** | **Placed 2026-11-07 ([D-099](../decisions.md#d-099)); moved and routed 2026-11-13 ([D-106](../decisions.md#d-106), `check_d106_harness.py` 134/134):** `J-BAT` X −19.5..2.5, Y −31..−22.7, Z 57–67 and `J-CHASSIS` the same X at Y 22.7..31 (drawn 40 mm inward to unmate; 8 mm lead room past both ends); `J-S18-Y` / `J-S18-H` X −3..16 at Y −38..−31 / −45.5..−38.5, Z 59.4–69.4 (unmated in place); chassis half +X, body half −X on all four; (gone since D-158:) the ± star splices along Y above the rail at X −31.75/−25.25, Z 74.25. Every chassis run of §4 is drawn as a reserve chain (`HARNESS_D106_*`): W03a up a new deck slot past J-PK and over the left driver into the fuse; W03b from the fuse back along Y 33–38.5 and the +Y trunk, across the motor bay into J-BAT; W05c to the tub-plate +Y strip; W13/W17 from the −Y strip to the J-S18 chassis ends; W06–W09 (the right motor inline pair now on top of its board); W34 through the restored under-crossmember tunnel; W36 tied at the rear lug. Five more 2.5 mm ties (CH-082): fuse column, two deck lugs, two tub-plate lugs. 2026-11-15 update: nominal HN-006 splice envelopes are placed without printed-part collision, but actual splice selection and fan-out remain open; CH-103 fuse bodies failed the four tested three-fuse pack-exit rows (see design review). Module pad ends and fuse-holder lead height are `E`; string-route W03b/W05c/W13/W17 with modules installed and the body moving, and check hand reach at first build |
-| Chassis signal dressing — **CAD done; physical P1** | W29 IMU, W30/W31 motor encoders, and W32/W33 driver logic now have continuous neutral-pose cable envelopes in `Harness → Chassis wires`; printed-part and modeled power-lead intersections clear. Dress and retain the actual leads, check source exits and separation, verify body-lift motion and ≥40 mm withdrawal slack, then replace estimated cuts with measured lengths |
-| Power switch — **open, P0** | Red button on pads A and B turns it on and off; GPIO13 stays low through boot and halt; the OFF pulse works through 1 kΩ; nothing feeds an unpowered Pi |
-| Bench — **open, P0** | N1 switch heat, N2 head/shared rails, N3 yaw, N4 VM, N5 charge/balance fault cases, N8 Schottky/back-feed, N9 audio, N10 IMU, N11 mic timing, N12 Pi voltage: exact setup/pass in [plan §4.12](../simplification-plan.md#412-tests), with the added balance-lead cases in §6. Four-wire pack-to-star/driver at 5 A and hot load drop |
-| First build — **open, P1** | Record `W` cut lengths, pad/termination photos, full polarity and balance voltages, 9-plug reach/slack, panel removal path and cable-set masses; reconcile D-095 balance/charge mass rows |
+| Plugs | One XH half and one Relimate pair clicked, tugged and measured before the rest are made. Each jumper socket on the sound hub tugged |
+| WAGO connectors | 11 mm of bare wire, held in their place, the wires tied so they can't pull; warm at most under load |
+| Chassis signal wires | Tied away from the live motor wires, at least 40 mm of slack where the body lifts off |
+| Power switch | Red button on pads A and B turns it on and off. GPIO13 stays low while the Pi starts and stops. The OFF pulse works through 1 kΩ. Nothing feeds a Pi that is off |
+| ESP32's diode (`W11`) | Test N8: 4.5 V or more on the ESP32's 5 V pin when running; 0 V on the switched supply with the robot off and USB plugged in |
+| Neck and head wires | Nothing rubs or pulls on the first slow sweep of all three axes; look again after the first hour |
+| First build | Write down the real cut lengths, photograph the joints, try all 9 body plugs by hand, weigh the wires |
 
-These rows feed the Level 6 BOM. An estimated length, unverified pad or connector family name is not an assembly release.
+The room for every plug and wire is checked in the 3D model ([final/v1](../final/v1/README.md)).
 
-### D-107 acceptance update (2026-11-13)
+### Camera: from sensor to Pi
 
-The earlier FFC resistance/fold acceptance is superseded. AWG22 copper alone over 0.30 m each way is about0.0318Ω, 0.076V at2.4A (`E`, excludes plugs/PCB). At350mm each way it is about0.0371Ω /0.089V at20°C, or0.0430Ω /0.103V with the §6 hot factor1.16. Review M2's 6.3V setpoint against measured servo voltage; retain N2(b), ground-loop current and servo-bus edge checks. Camera gates C0–C4 are in `head-umbilical-plan.md` §3.5. Inspect bushing and clamp wear after the first hour. The display's power and data sockets, received plug sizes and physical cable life remain open.
+`camera SC0872 → 150 mm 15-way cable (HD-026) → adapter board in the head → small HDMI plug → flat ribbon, 500 mm, through head, neck and body (HD-028) → small HDMI plug → adapter board in the body → 150 mm 15-to-22-way cable (HD-027) → Pi 5`
 
-W47 needs no contacts: its ends are soldered to the two neck plugs' wires ([D-157](../decisions.md#d-157)).
+- One Arducam B0091 kit (HD-023) gives **both** adapter boards. The cables in the kit are too short for the head: the way there is 111 mm, and the plug ends and slack need 25 mm more. Its spare cables stay spares.
+- The body cable has about 65 mm to spare. Fold it flat, clear of everything. Never pull on the sockets.
+- Check which side the contacts are on before plugging anything in.
+- On trial until desk test 5 passes: [04-hand-wired §5b and §7](../04-hand-wired/README.md#5b-camera-ribbon).
 
+### Up the neck
 
-### D107 received-cable corrections —2026-11-14
-
-Static camera ribbons are separate BOM items: HD-026150mm15-way head FFC (route111.20mm +25mm insertion/service), HD-027150mm15-to22 Pi5 FPC (route59.97mm +25mm). B0091’s included60mm15-way ribbons are spares. Check contact faces, continuity, insertion and static excess-length dressing; never tension the sockets.
-
-**Since [D-158](../decisions.md#d-158) no HDMI plug passes the neck, only the ribbon.** Before it: buy/measure the entire HDMI plug housing/latch/boot before printing closed inserts: their finished bore is18mm, versus bare21mm. The assumed16×7mm plug is not receipt evidence. If it fails, unplug at the head or separately design/check split inserts. (The taped bundle and split clamp are gone too.)
-
-The roll-frame servo anchor is now(−28,−12,46), with1.5418mm minimum screw clearance across85 poses at0.5°. Secure/dress actual wires and inspect the first full sweep for rubbing. The body route ends at(28,−24,118) before the saddle atY−16. The plastic card slides out of the printed cradle once the two plugs and the keeper are off.
-
-N2(b) must still establish the servos' actual terminal voltage. See [functional/proof record](../final/v1/d107-corrections.md).
-
-
-### Camera signal path and head fan-out
-
-One flat ribbon goes through the neck ([D-158](../decisions.md#d-158)); the camera's own thin 15-way ribbons stay at each end. The installed chain is:
-
-`SC0872 camera → HD-026 150 mm 15-way ribbon → B0091 head adapter → small HDMI plug → one 500 mm flat ribbon through head, neck and body (HD-028, D-158) → small HDMI plug → B0091 body adapter → HD-027 150 mm 15-to-22 ribbon → Pi 5 CSI socket`.
-
-One selected Arducam B0091 kit (HD-023) supplies the **pair** of passive boards represented by `D107_B0091_HEAD_*` and `D107_B0091_BODY_*` CAD envelopes. The camera ribbon with its two plugs (HD-028) and two installed150mm ribbons (HD-026/027) are separate purchase rows; the kit's60mm camera ribbon is too short. Buy/measure the HDMI cable before printing the closed bore inserts. B0091 does not replace the Camera Module 3 Wide.
-
-In the head, the clamp takes the common loose bundle before separate leads fan out: head power continues to the servo hub on the pitch frame (D-131); the servo lead crosses the roll joint to the hub; display power and RS-485 reach the display; the camera inner pairs continue as `W47_LEAD_HEAD_CAMERA_HDMI` to the B0091 head adapter's **mated HDMI plug**. This is a physical cable branch, not an electrical splice of CSI into the seven W47 wires. The route now terminates inside the plug envelope, instead of stopping beyond it.
-
-The body Pi ribbon is shown as one continuous thin, tapered FPC envelope through the static body route, with mitered bends. **This geometry failed follow-up verification:** its stock-length slack is absent and the Viewer shape is not a credible installed fold. The head HDMI lead also approaches the plug from below despite overlapping its envelope. See the [camera verification](../final/v1/d107-camera-verification.md); the camera harness remains HOLD.
-
-### W11 single-diode acceptance
-
-The purchased SS34 is the only diode (the old board had a second one). Record M5 and the ESP32's 5 V pin at running load (4.5 V or more), then M5 and switched-bus voltage with main power off and service USB on (bus 0 V). Not done yet.
+Seven loose wires and the ribbon pass a smooth 18 mm hole; no plug has to go through it except the two small neck plugs when the head comes off. The wires' ends are soldered to the plugs' own wires. The two head servo wires lose about 0.09 to 0.10 V at 2.4 A over 35 cm (`E`), so what counts is the voltage measured at the servo (test N2).

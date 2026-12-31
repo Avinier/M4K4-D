@@ -6,13 +6,12 @@ in `makad-v1-presentation.step.py` should carry its real filament colour, and
 the mass registers should use the real material and fill. Slicer settings and
 shop-floor steps come later.
 
-It covers the printed parts of [chassis v1](../../01-chassis/v1/BOM.md),
-[body v1](../../02-body/v1/BOM.md) and [head v1](../../03-head/v1/BOM.md).
+It covers every printed part: the `DESIGN` rows of the [parts list](../../BOM.csv).
 
-**Status:** draft, being written one section at a time. The lab was visited on
-2026-10-28: the ISDI rapid-prototyping lab at Atlas SkillTech University
-([§1](#1-the-lab)). Its machines, rules, rates and open
-permissions are in [04-print/lab.md](../../../04-print/lab.md).
+**Status (2026-12-31):** sections 1 to 4 are in use: materials, finish, colours.
+Sections 5 to 8 (part by part, with weights) were never written. Prints go to an
+outside service now; its prices, and the university lab this guide was written
+around, are in [04-print/lab.md](../../../04-print/lab.md).
 
 The BOM and [decisions](../../decisions.md) stay the authority for part
 geometry and material decisions. This guide collects them in one place. Where
@@ -329,11 +328,8 @@ The visit answered most of this list. The answers and the remaining questions
 colours against the [palette](#4-colour-scheme), inserts, paint) are tracked in
 [04-print/lab.md](../../../04-print/lab.md#still-open).
 
-## D-107 print changes — 2026-11-13
+## Neck and camera parts
 
-**Changed by [D-158](../../decisions.md#d-158):** no clamp jaw, screws, inserts or silicone pads; a relief wall is printed as part of the lower skin and one cable tie holds the cables. The rear panel is plain, without charge ports. Bushing, liner, lower skin and camera cradle print only after the camera ribbon's desk test.
-
-Use final droid geometry: lower skin opening/collar, split clamp jaw, roof B0091 cradle with tie slots, body frame B0091 cradle/strain-relief saddle/neck shelf, its keeper, disc bushing and rotor liner. Retire D105 camera bracket and D104 hollow leg/channel; the solid D051 pivot remains. Integral mounts inherit their parent material/colour; jaw and keeper PETG dark grey, bushing/liner smooth PA12 or PETG after edge finishing (received cable wear check required). Silicone grip pads are cut soft liners, not rigid prints. Two M2×8 plus inserts retain the head jaw; one M2×4 retains PCB08. Two 2.5 mm ties retain the B0091 boards. No new STLs, slicing or prints have been released by D107; derive them from the rebuilt final STEP after received-part checks.
-
-
-**2026-11-14 structural correction:** the neck shelf’s former 2×2 hanger is replaced by a9.6×18mm web, an upper rear-crossrail tie and deeper cradle beams. The body saddle has a6.4×9.4mm gusset throat. Apply solid-infill/perimeter modifiers through the beams, web and frame roots in PETG; the hand screen assumes20MPa printed strength with factor2 at service load and does not establish interlayer strength/creep. The actual selected print process must demonstrate this credit. Before production use, proof the complete cradle100N in connector directions and saddle100N cable pull,10s each, without cracking or permanent set; fixture/method and stress limits are in [corrections](d107-corrections.md). The liner’s OD24.8 flange seats on rotor topZ137 and prevents downward escape. Buy/measure HDMI before printing the closedØ18 inserts. Tape/repack the bundle to6.8±0.05mm at the padded clamp, or revise the clamp if the bare bundle is larger. No print release is implied by nominal clearance.
+- **Bushing, liner, lower head skin and the head's camera holder** print only after the camera ribbon's desk test ([D-158](../../decisions.md#d-158)). A small wall for the ribbon and wires is part of the lower skin; one cable tie holds them. Bushing and liner: PETG or nylon, smooth inside, edges sanded.
+- **The neck shelf, the cable saddle and the body's camera holder** are part of the body frame, printed on 14 December with solid infill where the load goes. The shelf's [pull test](../../bench/register.md#before-the-neck-and-body-are-loaded) is still to do.
+- **The rear panel is plain:** no charging sockets.

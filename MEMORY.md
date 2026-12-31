@@ -53,6 +53,19 @@ The first orders arrived (Pi 5, gearmotors, fasteners and others), recorded in
 [`BOM-deliveries.md`](project/03-build/BOM-deliveries.md). The project moves from
 CAD into receiving, measuring and bench testing.
 
+## 2026-12-08: Built from the bottom up
+
+Chassis first, then body, then head; each is the stand for the next. The chassis
+drives on the bench supply before the body goes on. Printing moved from the
+university lab to an outside service (Gaurav Bohra Designs) the day before.
+
+## 2026-12-30: Everything must be makeable at home
+
+Every part, joint and connector has to be possible with the tools in hand, or a
+simpler plan takes its place at once ([audit](project/03-build/home-build-audit.md)).
+The battery cells had been stuck since September because nobody had asked who
+would weld them.
+
 ## 2026-12-31: No custom circuit boards
 
 The last boards (PCB-08, 09, 10, 11, 12, 15) were cancelled
@@ -60,3 +73,10 @@ The last boards (PCB-08, 09, 10, 11, 12, 15) were cancelled
 runs wheels, sensors and head servos; ready-wired plugs and jumper wires do the
 rest ([`04-hand-wired`](project/03-build/04-hand-wired/README.md)). The designs
 are in [`archive/custom-pcbs`](archive/custom-pcbs/README.md).
+
+## 2026-12-31: One place for each kind of fact
+
+Finished plans and copied parts lists moved to
+[`archive/build-records`](archive/build-records/README.md). One to-do list, one
+test list, one parts list with a `have` column, one key to the codes
+([D-160](project/03-build/decisions.md#d-160)).

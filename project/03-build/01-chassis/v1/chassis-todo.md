@@ -1,6 +1,6 @@
 # Chassis: what's left
 
-**Date:** 2026-12-23, axle stubs updated 2026-12-25 · **Done:** assembly phases 1–6 (frame, motors, caster, wheels, body-bolt inserts, motion sensor mount, keel) · **Guide:** [chassis build phases](https://claude.ai/artifact/ACB8WQ5LGTYzqgCPDshD99)
+**Updated:** 2026-12-31 · The rest of the robot: [TODO.md](../../TODO.md) · **Done:** assembly phases 1–6 (frame, motors, caster, wheels, body-bolt inserts, motion sensor mount, keel) · **Guide:** [chassis build phases](https://claude.ai/artifact/ACB8WQ5LGTYzqgCPDshD99)
 
 **End goal:** the chassis drives on the floor, on command, from the bench supply and the Mac, with every sensor reading. No battery or body needed.
 
@@ -173,5 +173,5 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 
 ## Claude's jobs
 - [ ] Test programs: drive. Nose: `bench/mpy/nose.py` written 30 Dec, logic checked on the Mac with a fake sensor, not run on the ESP32 yet. Motor + encoder: `bench/mpy/drive_check.py` written 23 Dec, not run on the ESP32 yet (first use: task 2)
-- [ ] Update the CAD for how the driver board capacitors were really built
+- [ ] Bring the 3D model in line with the real chassis: [list of differences](../../final/v1/README.md#where-the-model-differs-from-the-robot)
 - [ ] Mark phase 6 done in the chassis guide

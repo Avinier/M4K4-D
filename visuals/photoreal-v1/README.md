@@ -10,26 +10,26 @@ Prepared 2026-10-13 from the build sources and finish snapshots available then. 
 4. Generate the rear view and material close-up, then try weathering and colour comparisons separately.
 5. Save accepted outputs here with descriptive names, for example `baseline-front.png`, `baseline-rear.png`, `finish-closeup.png`, `weathered-front.png`, and `palette-b-front.png`.
 
-Reference images matter: a text-only prompt cannot reliably reproduce this CAD. If an agent accepts actual CAD, the optional geometry input is [the presentation STEP](../../docs/03-build/final/v1/cad/makad-v1-presentation.step), approximately 0.5 GB. Most image agents should receive the PNGs instead. Image generations are aesthetic studies, not dimensionally verified renders.
+Reference images matter: a text-only prompt cannot reliably reproduce this CAD. If an agent accepts actual CAD, the optional geometry input is [the presentation STEP](../../project/03-build/final/v1/cad/makad-v1-presentation.step), approximately 0.5 GB. Most image agents should receive the PNGs instead. Image generations are aesthetic studies, not dimensionally verified renders.
 
 ## Sources and authority
 
 | Source | Used for |
 |---|---|
-| [Print guide §§2–4](../../docs/03-build/final/v1/printguide.md) | Material assignments, finishes, exact baseline palette, optional weathering |
-| [Finish colour rules](../../docs/03-build/final/v1/cad/finish_colours.py) | Current presentation colour-to-part mapping |
-| [Final assembly README](../../docs/03-build/final/v1/README.md) | Opaque presentation assembly, excluding inspection overlays |
-| [Build decisions](../../docs/03-build/decisions.md) | D-049 composite legs; D-050 faceted supports/disc; D-053 split head skin; D-054/D-056 camera fin; D-055 speaker-panel badge removal and grille clearance |
-| [Head dimensions](../../docs/03-build/03-head/v1/cad/dimensions.md) | Face, display, ears, crown and head dimensions |
-| [Head motion envelope](../../docs/03-build/03-head/v1/cad/motion-envelope.json) | Body/head datum, raised disc and neutral height calculation |
-| [Current body source](../../docs/03-build/02-body/v1/cad/body_v1_model.py) | Wheel scale, body placement, current interfaces |
-| [Body dimensions](../../docs/03-build/02-body/v1/cad/generated/dimensions.md) | Shell envelope |
-| [Vision](../../docs/00-foundation/vision.md) and [memory](../../MEMORY.md) | Personal droid identity, visibly assembled and repairable character; authority of foundation intent |
+| [Print guide §§2–4](../../project/03-build/final/v1/printguide.md) | Material assignments, finishes, exact baseline palette, optional weathering |
+| [Finish colour rules](../../project/03-build/final/v1/cad/finish_colours.py) | Current presentation colour-to-part mapping |
+| [Final assembly README](../../project/03-build/final/v1/README.md) | Opaque presentation assembly, excluding inspection overlays |
+| [Build decisions](../../project/03-build/decisions.md) | D-049 composite legs; D-050 faceted supports/disc; D-053 split head skin; D-054/D-056 camera fin; D-055 speaker-panel badge removal and grille clearance |
+| [Head dimensions](../../project/03-build/03-head/v1/cad/dimensions.md) | Face, display, ears, crown and head dimensions |
+| [Head motion envelope](../../project/03-build/03-head/v1/cad/motion-envelope.json) | Body/head datum, raised disc and neutral height calculation |
+| [Current body source](../../project/03-build/02-body/v1/cad/body_v1_model.py) | Wheel scale, body placement, current interfaces |
+| [Body dimensions](../../project/03-build/02-body/v1/cad/generated/dimensions.md) | Shell envelope |
+| [Vision](../../project/00-foundation/vision.md) and [memory](../../MEMORY.md) | Personal droid identity, visibly assembled and repairable character; authority of foundation intent |
 
 The two supplied references are byte-for-byte copies of:
 
-- `docs/03-build/final/v1/cad/snapshots/makad-v1-finish-front_20261012T191514Z.png` → `references/01-front.png`.
-- `docs/03-build/final/v1/cad/snapshots/makad-v1-finish-rear_20261012T191531Z.png` → `references/02-rear.png`.
+- `project/03-build/final/v1/cad/snapshots/makad-v1-finish-front_20261012T191514Z.png` → `references/01-front.png`.
+- `project/03-build/final/v1/cad/snapshots/makad-v1-finish-rear_20261012T191531Z.png` → `references/02-rear.png`.
 
 ## Interpretation notes
 

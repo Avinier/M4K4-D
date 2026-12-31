@@ -5,9 +5,53 @@ Makad v1 put together: [chassis v1](../../01-chassis/v1/cad/README.md),
 Each subsystem folder exports only its own parts. This folder is the only
 place they are combined. Both entries import the live subsystem sources, so a
 subsystem edit shows up here on the next rebuild. From 2026-10-14 the droid's CAD
-changes are also made here and nowhere else ([04-pcbs rules](../../../../archive/custom-pcbs/04-pcbs/README.md#rules)).
+changes are also made here and nowhere else ([rule 3](../../README.md#rules)).
 In `makad-v1.step.py`, `DROID_CUTS` cuts material from parts as the droid is built, `DROID_ADDS` adds material to them and `DROID_MOVES` shifts them ([D-063](../../decisions.md#d-063)). An entry is a world-frame box or, since [D-065](../../decisions.md#d-065), a world-frame shape. `PRINT_STATES` lists parts printed in another state than the assembly shows, such as the stretched tyre ([D-070](../../decisions.md#d-070)), and `PRINT_TOOLS` the printed tools that are not robot parts, such as the axle alignment plug ([D-071](../../decisions.md#d-071)); the STL export uses both. Check scripts that build one subsystem tree call `_apply_droid_cuts(tree, strict=False)`, which skips entries for parts outside that tree.
 The subsystem checks don't see these changes, so each one has a check script here.
+
+## Where the model differs from the robot
+
+Last full build of both STEP files: 2026-12-31, 13:04, with every decision up to [D-159](../../decisions.md#d-159). Only what is listed here is known to be different. Add a line when the build departs from the drawing; take it out when the drawing follows.
+
+| Part | In the model | On the robot |
+|---|---|---|
+| Right wheel's stub | Held by a set screw, drawn 2.5 mm long | Glued to the motor shaft; the 3 mm screw wouldn't start ([D-159](../../decisions.md#d-159)). The left side gets glue too |
+| Axle bearing caps | One piece | Cut in two ([D-151](../../decisions.md#d-151)) |
+| Axle bearing seats | 16.0 mm | Printed from files with 16.3 mm seats (`..._SEAT16.3.stl`): the drawn size was too tight |
+| Right driver board's protection parts | On top of the board | Under it: the small capacitor clashed with the screw terminal |
+| Left driver board's protection parts | Standing on their own legs | Standing on two short wires, a little higher |
+| Front distance sensor | Without its mounting ears | Ears left on; they fit ([D-154](../../decisions.md#d-154)) |
+| Foam round the motors | Heights guessed from a photo | The left rear stack sits about 4 mm further out, and one small piece by the right front bracket isn't drawn |
+| Keel | The new one, with a socket for the floor sensor ([D-150](../../decisions.md#d-150)) | Still the old one; the new one has to be printed |
+| Hub caps and one rim | With their locating pegs | Both caps lost the ring round the pegs, one rim lost a peg. Accepted: the centre screw holds the cap |
+| Weight table | Axle stubs in steel | Aluminium, about 21 g lighter for the two ([D-135](../../decisions.md#d-135)) |
+
+**Drawn from typical sizes, because the parts aren't here:** dot board, all plugs, microphones, amplifier, the battery holder's contacts, the camera ribbon's plugs.
+
+## Which check after which change
+
+Run only the checks for what you changed; they take seconds to minutes. The full `check_layout.py` is for a release. The checks in this folder see the whole robot; the ones in 01-chassis, 02-body and 03-head see only the old source. All of them prove room, not function.
+
+| You changed | Run, in this order | Then |
+|---|---|---|
+| A wheel | `01-chassis/v1/cad/wheel/check_wheel.py` (seconds), `check_wheel_on_chassis.py` (9 min) after rebuilding `chassis-v1.step` | `check_wheel_print.py` |
+| A chassis print, the deck, the regulator plate, a body-lift plug | `check_d106_harness.py`, `check_chassis_harness.py` | Export again: `export_chassis_front_stl.py`, `export_d095_prints_stl.py`, `export_keel_stl.py` |
+| Anything near the motor drivers or the WAGO connectors | `check_d148_driver_leads.py`, `check_chassis_harness.py`, `check_d106_harness.py` | `harness_cut_list.py` |
+| A bought module or its mount | The matching one of `check_bay_rear`, `check_bay_tub`, `check_bay_tray`, `check_mic_bosses`, `check_amp_mount`, `check_imu_adapter` | `check_d095_mass.py` |
+| The body, its wires or their ends | `check_body_endpoints.py` **first** (the others read its report), then `check_d109_placements`, `check_d109_routes`, `check_body_harness`, `check_body_vs_head`, `check_d109_service` | `harness_cut_list.py`, `check_d109_mass.py` |
+| The dot board, plugs, rear power, neck wall | `check_d157_no_boards.py`, `check_d157_head.py`, `check_d158_home_build.py`, `check_d158_head.py` | The wire checks above |
+| Head wires, servo hub, camera ribbon | `check_d131_servo_hub.py`, `check_d107_neck.py`, `check_d107_body.py`, `check_d107_camera_chain.py` | `harness_cut_list.py`, then `MAKAD_D109_MASS=1 check_d107_mass.py` |
+| The neck stage: gears, spring, shaft, hub | `check_d125_pinion_dbore.py`, `check_d127_yaw_spring.py`, `check_d152_drive_hub.py` | `MAKAD_D109_MASS=1 check_d107_mass.py` |
+| The roll drive | `check_d120_roll_coupler.py` | Mass as above |
+| A head screw, pin or insert | `check_d158_head.py`, `check_d121_trunnion_pan_heads.py`. For the head's source: `check_fasteners.py` (`check_revision.py` misses screws within one frame) | |
+| The battery, tray or hatch | `check_d156_battery.py` | `check_d095_mass.py` |
+| A machined part | `export_cnc_fab.py`, `cnc_drawings.py`, `check_cnc_fab.py` | `package_cnc.py` |
+| Anything heavy in the head or on the neck | `MAKAD_D109_MASS=1 check_d107_mass.py`: the limit must hold over the whole turn, and is worst near 24–28° | |
+| **Before writing or animating any assembly step** | `check_assembly_paths.py`, and add a row for the step | |
+
+`harness_cut_list.py` needs `PYTHONPATH` with the `cad` folders of 03-head, 01-chassis and 02-body.
+
+## Files
 
 | Path | Role |
 |---|---|
@@ -18,9 +62,9 @@ The subsystem checks don't see these changes, so each one has a check script her
 | `cad/check_d157_no_boards.py` | D-157, board by board on the droid tree: nothing left of the boards; each replacement clear of everything; the dot board under the printed hooks and past the driver terminal as the body comes down; pin map; plug sizes; electrical arithmetic. **31/31**. About 1.5 min |
 | `cad/check_d157_head.py` | D-157, head side: no head controller, display data wires, the LED in the crown. **7/7**. About 1 min |
 | `cad/chassis_harness.py` / `cad/chassis-harness.step.py` | Nominal visible chassis leads, under `Harness → Chassis wires` beside `Head wires`; focused review entry for 34 wire/cable envelopes and two HN-006 splice-placement envelopes ([snapshot](cad/snapshots/chassis-harness-updated_20261115T093020Z.png)). The D-106 boxes remain separate translucent route reserves. See [05-harness §4](../../05-harness/README.md#4-wire-list) for the electrical mapping and unresolved terminations. |
-| `cad/check_chassis_harness.py` / `cad/study_ch103_fuse_fit.py` | Reproducible neutral-pose cable/splice clearance check and bounded three-fuse pack-exit fit study. The [chassis design review](../../05-harness/chassis-design-review.md) states their limits and remaining decisions. |
+| `cad/check_chassis_harness.py` | Are the drawn chassis wires clear of everything, in the resting pose. **116/116** (2026-12-31) |
 | `cad/body_harness.py` / `cad/body-harness.step.py` | D-109: `Harness → Body wires`, 28 nominal envelopes along `d109_routes.py` and `d157-routes.json` between endpoints from `body_harness_endpoints.py`; D-109 placement envelopes in `d109_body_parts.py` ([snapshot](cad/snapshots/body-harness-iso_20261115T191424Z.png)). Lengths to `body-harness-lengths.json` |
-| `cad/check_body_endpoints.py` / `check_d109_placements.py` / `check_d109_routes.py` / `check_body_harness.py` / `check_d109_mass.py` | D-109 checks (`module_checks.droid_tree()` carries the D-157 hand-wired parts), 1.5 to 4 min each (one droid-tree build): 37/37, 6/6, 44/44, 58/58, 3/3 on 2026-12-31 (D-158 took nine wires and their boxes out); `check_body_vs_head.py` 27/27; `check_d109_service.py` 11/11; `study_d109_mic_leads.py` + `check_d109_mic_leads.py` 16/16 (shell-dressed W27, boss notches); `study_d109_tie_lugs.py` (no lug qualifies); `harness_cut_list.py` writes the three-harness `harness-cut-list.csv`. `MAKAD_D109_MASS=1 check_d107_mass.py` re-runs the full tipping sweep with the routed body harness (steel 2.15 %, copper 3.72 %). Add the cad folder itself to `PYTHONPATH` for `gen`. [Body design review](../../05-harness/body-design-review.md) |
+| `cad/check_body_endpoints.py` / `check_d109_placements.py` / `check_d109_routes.py` / `check_body_harness.py` / `check_d109_mass.py` | D-109 checks (`module_checks.droid_tree()` carries the D-157 hand-wired parts), 1.5 to 4 min each (one droid-tree build): 37/37, 6/6, 44/44, 58/58, 3/3 on 2026-12-31 (D-158 took nine wires and their boxes out); `check_body_vs_head.py` 27/27; `check_d109_service.py` 11/11; `study_d109_mic_leads.py` + `check_d109_mic_leads.py` 16/16 (shell-dressed W27, boss notches); `study_d109_tie_lugs.py` (no lug qualifies); `harness_cut_list.py` writes the three-harness `harness-cut-list.csv`. `MAKAD_D109_MASS=1 check_d107_mass.py` re-runs the full tipping sweep with the routed body harness (steel 2.15 %, copper 3.72 %). Add the cad folder itself to `PYTHONPATH` for `gen`. [Body design review](../../../../archive/build-records/harness/body-design-review.md) |
 
 | [Whole-robot chassis harness context snapshot](cad/snapshots/chassis-harness-in-robot-updated_20261115T093235Z.png) | Updated wires within the translucent printed assembly. |
 | `cad/makad-v1-presentation.step.py` | The same robot as built: every part opaque and in its real finish colour, reservations and overlays left out (D-050). Use it to judge appearance. |
@@ -31,7 +75,6 @@ The subsystem checks don't see these changes, so each one has a check script her
 | `cad/check_bay_rear.py` | D-095: power switch in its cradle on the rear-bay plate (the INA226's cradle stays empty, D-157), (was PCB-02; no charge splice since D-158): arms on the cross rail, insert pilots, M3 × 16 engagement, driver path from the rear, boards on the cradle pads, clearances, slide-in with the panel off, body lowering. About 1 min |
 | `cad/check_d158_home_build.py` | [D-158](../../decisions.md#d-158), body and chassis (`d158_home_build.py`, wires in `d158-routes.json` from `route_d158.py`): charge ports, rear splices, balance bar gone; a hole for every wire on the power switch and M5; rear panel closed and flat, button well unchanged (replaces `check_rear_panel_ports.py`); the yaw booster on its four posts; mic blocks clear; wheel-weight strips into their slot from below. About 1.5 min |
 | `cad/check_d158_head.py` | [D-158](../../decisions.md#d-158), head: 10 mm stop pins, M2 × 20 display screws and M2 × 4 pivot screws uncut, clear over the pose grid, tips in their reliefs; the neck's relief wall one piece with the skin. The camera ribbon is in `check_d107_neck.py`, `check_d107_body.py`, `check_d107_camera_chain.py` and `check_d107_functional.py`. About 2.5 min; legacy runtime, `MAKAD_RELIEF_SERIAL=1`, PYTHONPATH with 03-head first |
-| `cad/check_balance_channel.py` | **Retired by [D-156](../../decisions.md#d-156)** with the PA/PH balance break. Was D-095 (R3): fit and slide-out of the break in the pack channel |
 | `cad/d159_motor_foam.py` / `cad/check_d159_motor_foam.py` | [D-159](../../decisions.md#d-159): the foam cushions in front of and behind each drive motor, from the builder's photo; the check: touching motor and frame, clear of everything else, off the speed sensors, in from below, battery hatch closes under them. **18/18** (2026-12-31; about 1 min). Legacy runtime, PYTHONPATH `../../../02-body/v1/cad:.` |
 | `cad/check_d156_battery.py` | D-156: the battery tray (`d156_battery_tray.py`: tray, contacts `E`, board, wires) against the whole droid, its straight drop through the hatch, the room for one squeezed contact (3.1 mm), and the chassis-only holder block with its strap. **43/43** (2026-12-30; about 1.5 min). Legacy runtime, PYTHONPATH `../../../02-body/v1/cad:.` |
 | `cad/check_mic_bosses.py` | D-095: four INMP441s in the redesigned shell bosses at the D-037 ports: no new material outside the skin, board in its pocket, gasket, port open, pilots and skin beyond, screw engagement, washer overlap at worst case, nothing inboard of \|Y\| 68.5, clearances, shell lowering. Supersedes body `check_mic_mounts.py` for the droid. About 1.5 min |
@@ -45,7 +88,7 @@ The subsystem checks don't see these changes, so each one has a check script her
 | `cad/study_umbilical_span.py` | D-107 Level 2, read-only: the umbilical as a clamped bending rod with own weight and soft contact against the samples. `--screen`/`--full` for rear-loop configurations, `--plot KEY`, `--neck DX LENGTH RADIUS` for the centre route. Report `study_umbilical_span-report.json`, pictures `snapshots/umbilical-*.png`. Needs the geometry study's `.npz` first; numpy/scipy only |
 | `cad/study_umbilical_homes.py` | D-107 centre route, read-only: labelled surface samples of every head and body part; the yaw-axis column, the parts round the head's underside opening, and free-slab searches for the camera-link boards (head roll frame over the envelope; body, with exact boolean checks). Report `study_umbilical_homes-report.json`. About 7 min; legacy runtime, `MAKAD_RELIEF_SERIAL=1`, PYTHONPATH with 03-head first |
 | `cad/check_d095_mass.py` | D-095: applies the module change to the hand-kept body register (rows removed, measured prints and hardware, D/E module rows, printed-part volume changes against the pre-D-095 commit `a6affd42`) and reports total, CoM and a_tip at the neutral and worst head pose against 1.582. About 2 min |
-| `cad/check_d096_bodylift.py` | D-099: the D-096 body-lift plugs (`J-BAT`, `J-CHASSIS` AMASS XT30U since [D-144](../../decisions.md#d-144), was Micro-Fit+; `J-S18-H`, `J-S18-Y` Micro-Fit 3.0): 0.5 mm clear of parts, outside every other reserve, each pair unmated before the lift (drawn 40 mm, or separated in place with 20 mm hand room) (about 2 min). Plug positions as moved in D-106 |
+| `cad/check_d096_bodylift.py` | D-099: the D-096 body-lift plugs (`J-BAT`, `J-CHASSIS` AMASS XT30U since [D-144](../../decisions.md#d-144), was Micro-Fit+; `J-S18-H`, `J-S18-Y` halves of 2S balance leads since [D-157](../../decisions.md#d-157)): 0.5 mm clear of parts, outside every other reserve, each pair unmated before the lift (drawn 40 mm, or separated in place with 20 mm hand room) (about 2 min). Plug positions as moved in D-106 |
 | `cad/check_d106_harness.py` | D-106: the chassis harness routes (`D106_ROUTES`, `HARNESS_D106_*`) and the older chassis harness reserves clear of every part; the routes outside every non-harness keep-out; the 11 route chains continuous; 8/6 mm lead room past both ends of the four body-lift plugs; the front-module slot, nose tunnel, notch, bore and fuse-column tie tunnel open, and the deck and CH-106 tie lugs with open tunnels. Current **142/142** (2026-12-22, after D-148's W06/W07/W08/W09 boxes; about 3 min) |
 | `cad/check_d148_driver_leads.py` | D-148 (bench Lesson 7): the #3297 leads from `d148_driver_leads.py` (W06/W07 into the Vmotor terminals, W08/W09 Y legs lap-joined to the motor cable, no Micro-Fit inline pair) and the CH-104 envelopes (DROID_INSERTS): reserves gone and chains ending at the leads, blocks clear of every part (body included) and of the main fuse, lead ends in the terminals and pins, every lead clear of parts and signal cables, bends at least one OD; prints the cut list. Current **58/58**; with it `check_chassis_harness.py` **120/120** (51 wires) (2026-12-22, about 2 min; PYTHONPATH with `../../../01-chassis/v1/cad` and `.`) |
 | `cad/export_chassis_front_stl.py` | D-099: writes `04-print/01-chassis/stl/CH-001_CHASSIS_FRAME_FRONT_MODULE.stl` from the droid tree, checks the D-095 balance hole and tub-plate pilots in the B-rep and the mesh, the D-106 openings, D-128 corbels and D-130 shelf removal on the mesh, mesh closure and volume, and updates its manifest row. Since D-130 it also writes `CH-114_MAIN_FUSE_SHELF.stl` (flat, socket open). **28/28** (2026-12-05; about 1 min). |
@@ -57,7 +100,7 @@ The subsystem checks don't see these changes, so each one has a check script her
 | `cad/axle-alignment.step.py` | D-071 view: the left axle at the motor-alignment step (plug and keys in) beside the finished stack. Builds the chassis tree, about 2 min |
 | `cad/check_frame_print.py` | D-075, D-076: probes the frame pilots the droid edits resize: J04 rail ends and J11A bosses Ø4.0 (J04 7 mm deep), driver posts Ø3.5, IMU Ø1.6 through the deck; both modules still one solid; the unedited pilots planted. D-076: bed and support area of the three frame prints in their print orientations, and the flat-bottom fills clear of every chassis and body part; counts the D-128 corbels in the volume change. Current **36/36** (2026-12-03; front support 1093 mm²). Builds the chassis tree twice and the body once, about 15 min. Run it like the builds below |
 | `cad/check_assembly_paths.py` | Can each part get to its place in the order it is fitted ([audit](assembly-path-audit.md)): every translation searched on voxels, axle to head; known traps are rows too. **43/43** (2026-12-31; about 3 min after a CAD change, then 20 s). Translation only, nominal sizes. Legacy runtime, no PYTHONPATH needed |
-| `cad/check_frame_assembly.py` | D-077 and the frame page §6: the J13 deck inserts (sockets filled, Ø5.5 pilots, bolt engagement, 45° bosses clear, pin holes through), the rear J04 key walls, and every frame tool path (J04, J11A, J12, J13 including the D-078 hatch notch, J15A, J15B, and since D-128 the inner posts' insert rings backed by their corbels) in the state its step is done in, with planted cases. Current **46/48** (2026-12-05, after D-129; 45/48 on 2026-12-03, the first run since D-107, when it had crashed on load). The J12 PH1 path meets the D-095 tub-bay plate at both ballast screws (drive them before the plate goes on), still open. The rear-right J13 key (−22, −48) is fixed by the D-129 slot. Builds the chassis tree twice and the body once, about 5 min |
+| `cad/check_frame_assembly.py` | D-077 and the frame page §6: the J13 deck inserts (sockets filled, Ø5.5 pilots, bolt engagement, 45° bosses clear, pin holes through), the rear J04 key walls, and every frame tool path (J04, J11A, J12, J13 including the D-078 hatch notch, J15A, J15B, and since D-128 the inner posts' insert rings backed by their corbels) in the state its step is done in, with planted cases. Current **46/46** (2026-12-31). The rear-right J13 key (−22, −48) is fixed by the D-129 slot. Builds the chassis tree twice and the body once, about 5 min |
 | `cad/check_d128_driver_posts.py` | D-128: the 45° corbels under the two inner driver posts (`D128`, `d128_post_corbels()` in DROID_ADDS): landed as one solid, post footprint on material (91 %, ledge ≤ 2 mm), slope 45° joined to the deck, 1 mm clear of everything below the deck top (pack straps 1.12 mm) and never above it, M2.5 pilot open and walled, planted half-over-air posts. Current **11/11**. About 1 min; PYTHONPATH with `../../../01-chassis/v1/cad` and `.`; then `export_chassis_front_stl.py` |
 | `cad/check_d130_fuse_shelf.py` | D-130: the main-fuse shelf as its own print (`D130`, `d130_shelf_cut()` in DROID_CUTS, `d130_fuse_shelf()` in DROID_INSERTS): shelf off the front module with the 4 × 6 mm key left on the column, no material above the deck in the old footprint, a flat prism part, socket 0.2 mm round the key and seated on the column, no overlap with anything in the droid tree, 1.0 mm over the body's foot cassette, holder envelope on top, column tie tunnel open; planted: the source module has the shelf. **9/9** (about 1 min) |
 | `cad/check_d129_body_print.py` | D-129 (body print-release review): the three top-driven J13 keys with the body frame on (the rear-right one through the new Ø3.5 slot in the neck shelf's corner), what the slot takes and the card's end stop, the keeper pilot's walls (1.05 mm minimum, was 0.2) and the keeper's hole and head, clearances on the real Pi geometry, keeper lift-off, and planted checks for both old defects. 11/11, about 2 min |
@@ -81,9 +124,17 @@ The subsystem checks don't see these changes, so each one has a check script her
 | `printguide.md` | Print guide: material, colour and mass of every printed part, for a realistic finished CAD (draft). |
 | `cad/snapshots/` | Whole-robot review images. Files named `head-v1-integrated-*` and `head-v1-presentation-*` came from the head folder before this split; they show the same assembly. |
 
-## D107 centre umbilical
+## Neck wires and camera ribbon
 
-Current electrical and geometry evidence: [execution record](d107-execution.md). The independent [camera verification](d107-camera-verification.md) now passes **5/5 CAD geometry checks**; physical camera release remains on HOLD. `check_d107_neck.py` covers complete neck spans and head fan-outs, `check_d107_body.py` the neck shelf, plugs, mounts, individual body wires, static camera ribbon and service path; `check_d107_seating.py` the adapter/tie and coaxial seating, and `check_d107_mass.py` the signed mass ledger and full-yaw tipping screen. Retired FFC/D104/D105 checks are in git history. The D103 passage study remains a historical report with an explicit retirement notice.
+All head wires and the camera ribbon go up through the middle of the neck ([D-107](../../decisions.md#d-107), changed by [D-157](../../decisions.md#d-157) and [D-158](../../decisions.md#d-158)). How they are wired: [04-hand-wired §5 and §5b](../../04-hand-wired/README.md#5-neck-was-pcb-08).
+
+- `check_d107_neck.py`: the ribbon and the seven wires through the neck, and where they fan out in the head.
+- `check_d107_body.py`: the neck shelf, its plugs, the wires below and the ribbon in the body.
+- `check_d107_seating.py`: the camera's adapter boards in their holders.
+- `check_d107_functional.py`: strength sums of the shelf and cable lengths.
+- `check_d107_mass.py`: weight and tipping over the head's full turn.
+
+They prove room, not that anything works. The shelf's pull test and the ribbon's desk test are still to do: [bench/register.md](../../bench/register.md), [04-hand-wired §7](../../04-hand-wired/README.md#7-tests-in-this-order). How D-107 was drawn: [archive](../../../../archive/build-records/head/d107-execution.md).
 
 ## Hand-wired electronics (D-157)
 
@@ -110,7 +161,3 @@ interface. For example, the head-to-body yaw stage is checked by body v1's
 `check_yaw_stage.py`, and the head checks by `03-head/v1/cad/run_checks.py`.
 This CAD is a geometry and packaging handoff. It is not a fabrication release
 or physical proof.
-
-
-**D107 corrections,2026-11-14:** [Functional record](d107-corrections.md) supersedes the first clearance-only implementation. Broad two-root neck shelf cradle and saddle gusset, positively seated liner flange, separate150mm head/Pi ribbons are implemented. `check_d107_functional.py` adds section/load, rigid retention and purchased-length screens. Fabrication remains HOLD for actual HDMI dimensions, printed-process strength/proof, cable dressing, received mass/tipping and powered thermal/camera gates.
-

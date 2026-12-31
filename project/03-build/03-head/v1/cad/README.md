@@ -1,5 +1,7 @@
 # Head v1 CAD
 
+> **This source is not the current robot.** It still draws the head controller, the first roll coupler, servos chained by two plugs, and screws and pins cut to length. [final/v1](../../../final/v1/README.md) loads it and makes the changes ([D-120](../../../decisions.md#d-120), [D-131](../../../decisions.md#d-131), [D-157](../../../decisions.md#d-157), [D-158](../../../decisions.md#d-158)). Export prints only from there, and only after the [fit test](../../../../04-print/03-head/README.md).
+
 Head v1 starts from the latest RP-06 head, Layout 04, and is now the live source
 used by body v1. The source and purchased reference STEPs are local to this
 folder. `head-v1.step.py` produces a parts-only head assembly. This folder
@@ -130,11 +132,11 @@ screws, and withdraw the inner ring. `check_ears.py` tests that nominal
 straight path on both sides at neutral and checks one valid solid per main
 print part. The check does not prove driver room, wire slack, insert pull-out,
 or repeated removal. Print dimensions and orientation still need a slicer
-and fit coupon; see [`../research/fabrication-audit.md`](../research/fabrication-audit.md).
+and fit coupon; see [`../research/fabrication-audit.md`](../../../../../archive/build-records/head/fabrication-audit.md).
 
 ## Fabrication details (2026-10-07)
 
-Changes from the [fabrication audit](../research/fabrication-audit.md):
+Changes from the [fabrication audit](../../../../../archive/build-records/head/fabrication-audit.md):
 
 - **Walls.** The skin inset is 1.3 mm (`SKIN`), which keeps the tapered rear
   facets at ≥ 1.2 mm along their normals; the recessed stern lands have a

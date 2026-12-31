@@ -1,8 +1,6 @@
 # Body v1 CAD
 
-> **Since 2026-12-31 there are no custom circuit boards ([D-157](../../../decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](../../../04-hand-wired/README.md) for what is built now.
-
-> **Final-CAD override notice (2026-11-07).** This body source still models PCB-02, PCB-13 with its USB-C inlet, PCB-05/06 and the `J2-8`/`J2-9` plugs, and its `check_charge_inlet.py` and `check_power_button.py` test them. Subsystem sources are not edited for droid changes (rule D-063). [D-095](../../../decisions.md#d-095) removes those parts in [final/v1/cad](../../../final/v1/README.md) and adds the bought modules, rear XT30/balance ports and new mic bosses there; use the final-v1 checks (`check_rear_panel_ports.py`, `check_bay_rear.py`, `check_balance_channel.py`, `check_mic_bosses.py`) for the current robot.
+> **This source is not the current robot.** It still draws the body of October: circuit boards, a USB-C charging inlet, the first microphone boards, the ribbon cassette in the neck. [final/v1](../../../final/v1/README.md) loads it, takes those out and adds what is built now. Take the size of anything you build from there, and use the checks there. `check_charge_inlet.py` and `check_power_button.py` here test parts that are gone.
 
 This directory follows the chassis v1 CAD layout: an editable model and STEP entry point at the root, `generated/` for derived reports, `snapshots/` for review images, and `purchased/` for vendor-reference provenance. Subsystem folders are added when a body component has its own model. The current body is one scoped assembly, so its source remains in the root. `body-v1.step` is the body alone; the chassis it sits on is `chassis_v1_reference()`, which the fit checks still load. Build the complete chassis, body and head view in [final v1](../../../final/v1/README.md).
 
@@ -22,7 +20,7 @@ This directory follows the chassis v1 CAD layout: an editable model and STEP ent
 | `check_yaw_stage.py` | Head yaw stage (D-044): fit, ±61° sweep with the counter-rotating pinion, ±62° hard stops, involute mesh clearance, cartridge and pinion install paths, the D-052 cable path (drum slit, FFC fold, PCB-14 joiner boards, disc bore and channel), and load, spring, FFC-loop and mass estimates (about 15–25 min; run with `MAKAD_RELIEF_SERIAL=1` after head edits). |
 | `check_power_button.py` | Rear-panel mushroom power button: well clearance, PCB-02 clearance, W40 lead and `J2-9` plug clashes and the panel-removal sweep (D-041; about 5 min). |
 | `check_body_layout.py` | CAD-volume mass/CoM, body axes/envelope, and whole-robot stability-screen audit. |
-| `check_feetech_yaw_fit.py`, `check_feetech_yaw_relocation.py`, `check_feetech_yaw_compute_shift.py`, `check_feetech_yaw_cradle.py` | **Superseded historical trials:** these placed the official STEP 25.5 mm off its horn axis. Their candidate frame/package STEP files are not the D-048 live assembly. See the [fit history](feetech-yaw-fit.md) and the D-048 section below. |
+| `check_feetech_yaw_fit.py`, `check_feetech_yaw_relocation.py`, `check_feetech_yaw_compute_shift.py`, `check_feetech_yaw_cradle.py` | **Superseded historical trials:** these placed the official STEP 25.5 mm off its horn axis. Their candidate frame/package STEP files are not the D-048 live assembly. See the [fit history](../../../../../archive/build-records/body/feetech-yaw-fit.md) and the D-048 section below. |
 | `write_outputs.py` | Writes body dimensions, frames, and a partial body mass-register report to `generated/`. |
 | `purchased/` | Provenance and current import locations for vendor STEP sources. |
 | `snapshots/` | Dated images from STEP review. |

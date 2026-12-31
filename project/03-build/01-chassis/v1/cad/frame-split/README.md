@@ -1,8 +1,8 @@
 # Frame print-split study
 
-**Status:** frame print units after D-033, not a fabrication release. Open `frame-split.step` in CAD Viewer. `frame-split.step.py` is the editable source. This view calls the same frame print-unit geometry as the main `chassis-v1.step.py` assembly.
+**Status (2026-12-31): done.** The frame was printed in these pieces ([D-033](../../../../decisions.md#d-033)) and is on the robot; the open points below were settled by the build. Open `frame-split.step` in CAD Viewer. `frame-split.step.py` is the editable source. This view calls the same frame print-unit geometry as the main `chassis-v1.step.py` assembly.
 
-The view keeps the chassis coordinate system: origin at the axle line on the floor, +X forward, +Y robot-left, +Z up. The gray motor barrels and green battery block are **reference envelopes**, not print units. They show why the top deck has a motor relief and battery aperture. This frame-only view leaves the rail ends visible; the integrated J04 carriers are defined in the main chassis CAD and [axle-stack §9](../../axle-stack.md#9-j04-carrier-and-test-plan). J04 print fit and strength proof are still open.
+The view keeps the chassis coordinate system: origin at the axle line on the floor, +X forward, +Y robot-left, +Z up. The gray motor barrels and green battery block are **reference envelopes**, not print units. They show why the top deck has a motor relief and battery aperture. This frame-only view leaves the rail ends visible; the integrated J04 carriers are defined in the main chassis CAD and [axle-stack §9](../../research/axle-stack.md#9-j04-carrier-and-test-plan). J04 print fit and strength proof are still open.
 
 ## Print units (D-033)
 
@@ -48,5 +48,3 @@ D-030's J05 (CH-073), J06 (CH-074) and J16 (CH-075) screws and their ten CH-077 
 - Check body-on and body-off tool access, caster pod removal, rear keel removal, downward battery exit, connector reach, and cable strain relief through a numbered assembly/service sequence.
 - Print mating and insert coupons on the selected process. Revise the pilot allowance and hole/receiver dimensions from measurements. Then dry-assemble the frame and inspect alignment, racking, forced fits, damaged inserts and tool collisions.
 - Assign final part IDs, add chosen hardware to the project BOM, update the build decision ledger, make per-part printable exports and rerun CAD/mesh checks before any fabrication release.
-
-The existing `engineering-checklist.md` remains the release gate. This CAD view is a reviewable starting point for its print-split work package; it does not check off that package or claim a proven structural joint.
