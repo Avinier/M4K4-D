@@ -344,13 +344,16 @@ const STEPS = [
   dur:12,size:70,cams:[[0,[236,92,120],[126,40,0]]]},
 
  {id:'d1',part:'D',title:'Connect it on the robot',summary:'The same three wires, now from the deck.',
-  body:['USB out. Set the ESP32 in its breadboard beside the robot’s right front corner.',
-   'Slide the three contacts onto their resistor legs again, as in the table.',
+  body:['USB out. Put the breadboard close along the robot’s right side, USB end toward the back. The wires are only 21 cm, so it can’t sit further away.',
+   'Fold the right motor board’s five loose wires back over the deck. They stay unplugged.',
+   'Did you skip step 7 (B4)? Then take the row 1 jumper out now, and stand three cut-off resistor legs: one in the ESP32’s own 5V hole, one in row 15, one in row 3.',
+   'Slide the three contacts onto their resistor legs, as in the table.',
    'USB in, and tell me “go”. Hold a book 30 cm in front of the nose, then take it away.'],
   wires:{head:['Wire','Through','Goes to'],rows:[['red','resistor leg','5V'],['black','resistor leg','row 15'],['yellow','resistor leg','row 3']]},
   check:['The book at 30 cm reads about 1 V, close to what it read on the desk.','With 1.5 m clear ahead it stays below 0.5 V.'],
-  warn:'Clear space but still above 0.5 V? The sensor is seeing the cap or the floor. Tell me, and we’ll find out which by taking the cap off.',
-  dur:9,size:190,sample:true,cams:[[0,[190,300,400],[92,14,84]]]},
+  warn:'Red on 5V, black on row 15: check it before the USB goes in, because the wrong way round can kill the sensor. Clear space but still above 0.5 V? The sensor is seeing the cap or the floor. Tell me, and we’ll find out which by taking the cap off.',
+  note:'Do this before the right wheel goes on: the breadboard sits where the wheel will be. If a wire doesn’t reach, move the breadboard, don’t pull the wire.',
+  dur:12,size:300,sample:true,cams:[[0,[150,235,330],[68,18,84]],[6.2,[150,235,330],[68,18,84]],[7.2,[205,360,740],[190,62,30]]]},
  {id:'d2',part:'D',title:'Teach it the distance',summary:'Four distances, then two to check.',
   body:['Stand a box or a book upright in front of the nose, at 10, 20, 40 and 80 cm. I store the reading at each one.',
    'Then we check two distances you haven’t taught it, such as 15 and 30 cm.'],
@@ -365,7 +368,7 @@ const STEPS = [
   check:['STOP every time, from the book and from the pulled wire.'],
   warn:'The robot can’t feel a bump, and anything closer than about 8 cm looks farther away than it is. On the first drives, go slowly with a hand on the supply switch. If pulling yellow doesn’t give a fault, tell me: a broken wire must never look like a clear road.',
   note:'The nose now works, and the first drive uses this same program. When the 5-way plug arrives, cut the metal contacts off and join each wire to it: 1 red, 2 black, 3 yellow. Places 4 and 5 stay empty.',
-  dur:12,size:300,sample:true,cams:[[0,[320,270,460],[160,24,50]],[6.8,[320,270,460],[160,24,50]],[8,[130,190,360],[66,14,112]]]}
+  dur:12,size:300,sample:true,cams:[[0,[250,430,880],[290,50,20]],[6.8,[250,430,880],[290,50,20]],[8,[165,215,320],[84,18,88]]]}
 ];
 const PARTS = {A:'A · Distance sensor on the desk',B:'B · Wires on',C:'C · Into the nose',D:'D · Make it work'};
 const KEY = 'nose-sensor-done-2', KEEP_DONE = ['a1','a2','a3','b1','b2'];   // steps after b2 were renumbered on 31 Dec 2026
@@ -1161,6 +1164,7 @@ function initGL(){
     const zt = {AIN1:0, AIN2:1, SLP:2, FLT:3, GND:4}; R.tail = {};
     Object.keys(zt).forEach(n => { const i = zt[n], st = w(n === 'GND' ? R.gnd : padTop(n).add(V(0, .8, 0))), m = M[B.tails[n]], H = o.holes && o.holes[n]; let pts;
       if (H){ const top = H.clone().add(V(0, 12, 0)); pts = [st, st.clone().add(V(5, 2, 0)), st.clone().lerp(top, .5).add(V(6 - i * 2, 14, 0)), top.clone().add(V(0, 12, 0)), top]; const hv = box(2.5, 12, 2.5, M.dupont); hv.position.copy(H).add(V(0, 6, 0)); W.add(hv); W.add(tube(pts, .7, m, 60, 8)); }
+      else if (o.back){ const e = C(-27, g * (26 + i * 4.5), 58.6), d = V(-1, 0, 0); pts = [st, st.clone().add(V(5, 3, 0)), st.clone().add(V(3, 12, 0)), C(36, g * (52 - i * 2.5), 85), C(8, g * (38 + i * 2), 78), C(-13, g * (28 + i * 4), 63), e.clone().addScaledVector(d, -2), e]; W.add(tube(pts, .7, m, 80, 8)); maleEnd(W, e, d); }
       else { const e = C(84 + i * 6, g * (118 - i * 3), 1.6), d = V(.25, 0, -g).normalize(); pts = [st, st.clone().add(V(5, 1.4, 0)), C(66 + i * 3, g * (60 - i * 1.5), 63), C(74 + i * 4.5, g * (78 - i * 2), 40), C(80 + i * 5.4, g * (98 - i * 2.6), 6), e.clone().addScaledVector(d, -2), e]; W.add(tube(pts, .7, m, 70, 8)); maleEnd(W, e, d); }
       R.tail[n] = pts; });
     /* cable: plug -> deck gap -> joints; the four sensor wires lie on the rear deck */
@@ -1246,9 +1250,9 @@ function initGL(){
   /* ------------------------------------------------- the robot as it is now, with its nose parts */
   const cadPart = (k, i=0) => { const m = new T.Mesh(GEO[k][i], sel(k)[i].mat); m.castShadow = m.receiveShadow = true; const g = new T.Group(); g.add(m, new T.LineSegments(new T.EdgesGeometry(GEO[k][i], 28), new T.LineBasicMaterial({color:0x2a2420, transparent:true, opacity:.35, depthWrite:false}))); return g; };
   const pcbImu = own(std('#1d4f9c', .45, .05)); pcbImu.userData.shared = true;
-  function robot(S, extra=[]){
+  function robot(S, extra=[], back=false){
     chassis(['scr_driver', 'scr_keel', 'scr_shoe', 'scr_pod'].concat(extra)); MOT.L.plug.visible = MOT.R.plug.visible = true; const Rb = new T.Group(); S.add(Rb);
-    ['L', 'R'].forEach(s => { const R = mounted(Rb, s, {noSens:true}); tie(Rb, s).userData.tail.visible = false; Object.values(R.pend).forEach(p => { const b = mesh(new T.SphereGeometry(2.8, 18, 12), M.tapeC); b.position.copy(p); Rb.add(b); }); });
+    ['L', 'R'].forEach(s => { const R = mounted(Rb, s, {noSens:true, back:back && s === 'R'}); tie(Rb, s).userData.tail.visible = false; Object.values(R.pend).forEach(p => { const b = mesh(new T.SphereGeometry(2.8, 18, 12), M.tapeC); b.position.copy(p); Rb.add(b); }); });
     const im = box(16, 1.6, 21, pcbImu); im.position.copy(C(21, 0, 63.8)); Rb.add(im); const ch = box(4, .9, 4, M.ic); ch.position.copy(C(21, 0, 65)); Rb.add(ch);
     const put = (x, y, z) => { CH.position.set(x, y, z); Rb.position.set(x, y, z); Rb.updateMatrixWorld(true); CH.updateMatrixWorld(true); }; put(0, 0, 0); return {Rb, put, w:p => Rb.localToWorld(p.clone())};
   }
@@ -1351,17 +1355,18 @@ function initGL(){
       sel('nosecap').forEach(p => { p.g.visible = t > 3; p.g.position.set(c - pr, 0, 0); }); setCall(L[0], C(137 + a, -3, 32), V(14, -16, 34)); setCall(L[1], C(133 + c, 8, 36), V(20, 24, -14)); setCall(L[2], C(128 + c, -19, 38), V(4, 26, 26)); fade(L[0], io(t, .8, 3.2)); fade(L[1], io(t, 3.2, 5)); fade(L[2], io(t, 4.6, 6.6)); show(ar, t > 7 && t < 11.4 ? 1 : 0); fade(L[3], io(t, 7.4)); };
   };
 
-  /* the ESP32 beside the robot's right front corner; pins 1, 2 and G face away from the robot */
+  /* the ESP32 close along the robot's right side; pins 1, 2 and G face away from the robot. Every wire is drawn 21 cm long */
   function onRobot(S, usb=true){
-    const R = robot(S, NOSE), Q = rig(S, V(40, 0, 150), Math.PI, usb); divider(Q); jumper(Q, 7, 'i', '1', 'wGreen', 24); jumper(Q, 15, 'i', 'G', 'wBlack', 20); const E = {}; WN.forEach(n => { E[n] = legAt(Q, GOES[n]); E[n].b = E[n].e.clone().addScaledVector(E[n].d, 4); }); const g = new T.Group(); S.add(g);
-    const end = n => { const b = E[n].b, [a, k] = OFS[n]; return [C(85 + a, -34 + k, 66), C(82 + a, -50 + k * 2, 66 + a), V(lerp(82, b.x, .6), 58 + a * 3, lerp(56, b.z, .55)), b.clone().addScaledVector(E[n].d, 14), b]; };
+    const R = robot(S, NOSE, true), Q = rig(S, V(50, 0, 102), Math.PI, usb); divider(Q); jumper(Q, 7, 'i', '1', 'wGreen', 24); jumper(Q, 15, 'i', 'G', 'wBlack', 20); const E = {}; WN.forEach(n => { E[n] = legAt(Q, GOES[n]); E[n].b = E[n].e.clone().addScaledVector(E[n].d, 4); }); const g = new T.Group(); S.add(g);
+    const run = (n, k) => { const b = E[n].b, [a, c] = OFS[n]; return [C(85 + a, -37 + c, 62 + k * .3), C(lerp(85, b.x, .15) + a, -56 + c * 2, 62 + k * .7), V(lerp(85, b.x, .6), 46 + k, lerp(62, b.z, .62)), b.clone().addScaledVector(E[n].d, 9), b]; }, bow = {};
+    WN.forEach(n => { let lo = -14, hi = 60; for (let i = 0; i < 14; i++){ const k = (lo + hi) / 2; if (curve(inPocket(n).concat(through(n), run(n, k))).getLength() > 208) hi = k; else lo = k; } bow[n] = lo; }); const end = n => run(n, bow[n]);
     const F = fitted(R, {end}); const con = {}; WN.forEach(n => { con[n] = contact(g, E[n].b, E[n].d.clone().negate()); }); return {R, Q, E, F, con, end};
   }
   function makeBook(){ const g = new T.Group(), a = box(24, 210, 150, M.book), b = box(20, 204, 146, M.bookP); b.position.set(0, 0, 4); g.add(a, b); a.position.y = b.position.y = 105; a.scale.z = .98; return g; }
   const FACE = 133.5, eye = p => SHP.clone().add(p);
   SC.d1 = S => {
-    const X = onRobot(S), OF = {R:V(-30, 40, -10), K:V(26, 24, 30), Y:V(34, 14, 44)}, L = WN.map(n => callout(SAY[n], X.E[n].b, OF[n])), bk = makeBook(), Lb = callout('Book, 30 cm ahead', V(), V()); S.add(...L, bk, Lb); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB);
-    return t => { const on = t > 5 && t < 7.8, cm = 30, x = FACE + cm * 3.2; bk.visible = on; bk.position.set(x + 12 + 60 * (1 - seg(t, 5, 5.8)), 0, 0); const h = V(bk.position.x - 12, 44, 0); r1(eye(EMIT), h, on ? .9 : 0); r2(h, eye(SEEN), on ? .9 : 0); setCall(Lb, V(bk.position.x, 150, 40), V(-20, 26, 40)); readout(t < 4.6 ? '' : 'distance ' + (on ? VCM(lerp(90, 30, seg(t, 5, 5.8))) : .28).toFixed(2) + ' V'); L.forEach((c, i) => fade(c, io(t, .3 + i * .9, 4.8))); fade(Lb, io(t, 5.6, 7.4)); };
+    const X = onRobot(S), OF = {R:V(-46, 34, 0), K:V(-6, 20, 62), Y:V(34, 26, 30)}, L = WN.map(n => callout(SAY[n], X.E[n].b, OF[n])), bk = makeBook(), Lb = callout('Book, 30 cm ahead', V(), V()); S.add(...L, bk, Lb); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB);
+    return t => { const on = t > 7 && t < 10.4, x = FACE + 300; bk.visible = on; bk.position.set(x + 12 + 160 * (1 - seg(t, 7, 7.9)), 0, 0); const h = V(bk.position.x - 12, 44, 0); r1(eye(EMIT), h, on ? .9 : 0); r2(h, eye(SEEN), on ? .9 : 0); setCall(Lb, V(bk.position.x, 150, 40), V(-20, 26, 40)); readout(t < 6.6 ? '' : 'distance ' + (on ? VCM(lerp(90, 30, seg(t, 7, 7.9))) : .28).toFixed(2) + ' V'); L.forEach((c, i) => fade(c, io(t, .3 + i * .9, 6.2))); fade(Lb, io(t, 7.8, 10)); };
   };
 
   SC.d2 = S => {
@@ -1370,9 +1375,9 @@ function initGL(){
   };
 
   SC.d3 = S => {
-    const X = onRobot(S), bk = makeBook(); S.add(bk); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), L1 = callout('Slow below 40 cm, stop below 20', V(), V()), L3 = callout('Yellow pulled off: fault, stop', X.E.Y.b, V(-20, 40, 40)), L4 = callout('Tape the three contacts: “nose”', V(60, 40, 150), V(20, 44, 30)); S.add(L1, L3, L4); [20, 40].forEach(c => { const m = box(1.6, .3, 70, own(new T.MeshBasicMaterial({color:c === 20 ? '#ff6a5a' : '#ffcf4a', toneMapped:false}))); m.position.set(FACE + c * 5, .3, 0); m.castShadow = false; S.add(m); S.add(tag(c + ' cm', V(FACE + c * 5, 6, 62), {scale:.36, dot:false})); });
+    const X = onRobot(S), bk = makeBook(); S.add(bk); const r1 = ray(S, M.beam), r2 = ray(S, M.beamB), L1 = callout('Slow below 40 cm, stop below 20', V(), V()), L3 = callout('Yellow pulled off: fault, stop', X.E.Y.b, V(30, 34, 30)), L4 = callout('Tape the three contacts: “nose”', X.E.K.b, V(-10, 20, 62)); S.add(L1, L3, L4); [20, 40].forEach(c => { const m = box(1.6, .3, 70, own(new T.MeshBasicMaterial({color:c === 20 ? '#ff6a5a' : '#ffcf4a', toneMapped:false}))); m.position.set(FACE + c * 10, .3, 0); m.castShadow = false; S.add(m); S.add(tag(c + ' cm', V(FACE + c * 10, 6, 62), {scale:.36, dot:false})); });
     const base = X.con.Y.position.clone(), cY = X.F.W.Y, PY = inPocket('Y').concat(through('Y'));
-    return t => { const cm = t < 4.6 ? lerp(75, 14, ease(clamp((t - .4) / 4))) : t < 5.4 ? 14 : lerp(14, 90, seg(t, 5.4, 6.6)), x = FACE + cm * 5, on = t < 6.4; bk.visible = on; bk.position.set(x + 12, 0, 0); const h = V(x, 43, 0); r1(eye(EMIT), h, on ? 1 : 0); r2(h, eye(SEEN), on ? 1 : 0); const off = seg(t, 8, 8.8), E = X.E.Y, d = E.d.clone().multiplyScalar(16 * off).add(V(0, 0, 10 * off)); X.con.Y.position.copy(base).add(d); if (off > 0 || X.offWas){ const e = X.end('Y'); const c = curve(PY.concat(e.slice(0, 3), [e[3].clone().add(d), e[4].clone().add(d)])); subTube(cY, c, 0, c.getLength(), RT, 150); X.offWas = off > 0; }
+    return t => { const cm = t < 4.6 ? lerp(75, 14, ease(clamp((t - .4) / 4))) : t < 5.4 ? 14 : lerp(14, 90, seg(t, 5.4, 6.6)), x = FACE + cm * 10, on = t < 6.4; bk.visible = on; bk.position.set(x + 12, 0, 0); const h = V(x, 43, 0); r1(eye(EMIT), h, on ? 1 : 0); r2(h, eye(SEEN), on ? 1 : 0); const off = seg(t, 8, 8.8), E = X.E.Y, d = E.d.clone().multiplyScalar(16 * off).add(V(0, 0, 10 * off)); X.con.Y.position.copy(base).add(d); if (off > 0 || X.offWas){ const e = X.end('Y'); const c = curve(PY.concat(e.slice(0, 3), [e[3].clone().add(d), e[4].clone().add(d)])); subTube(cY, c, 0, c.getLength(), RT, 150); X.offWas = off > 0; }
       const st = t > 8.4 ? 'STOP: distance wire off' : !on ? 'GO' : cm < 20 || (t > 4 && t < 6 && cm < 30) ? 'STOP  ' + cm.toFixed(0) + ' cm' : cm < 40 ? 'SLOW  ' + cm.toFixed(0) + ' cm' : 'GO  ' + cm.toFixed(0) + ' cm'; readout(st); setCall(L1, V(x, 140, 30), V(10, 30, 50)); fade(L1, io(t, .4, 4.6)); fade(L3, io(t, 8.2, 10.2)); fade(L4, io(t, 10.4)); };
   };
   /* ------------------------------------------------------- load + loop */

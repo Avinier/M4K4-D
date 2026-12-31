@@ -12,7 +12,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | 2 | Motor speed sensors (encoders) + first run of board L | Ready: do it just before task 6 | – |
 | 3 | Motion sensor | Ready | – |
 | 4 | Floor sensor | Ready | – |
-| 5 | Front distance sensor | Ready | – |
+| 5 | Front distance sensor | **Paused 31 Dec (builder)**: no good signal on the breadboard yet | Beep test of its three wires (section 5) |
 | 6 | Axles and wheels | **Right axle on and turning (31 Dec)**; wheels not on yet | Hold test; left axle |
 | 7 | Nose touch sensor | **Left out (31 Dec, builder):** the chip's legs are too small to solder by hand | – |
 | 8 | First drive | Blocked | Task 6 |
@@ -91,7 +91,15 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** the darkest floor gives at least 3× the signal of no floor. Pulling a wire out reads as "no floor", so the robot would stop.
 
 ## 5. Front distance sensor (Sharp GP2Y0A21)
-**Guide:** [Get the nose working, 13 3D steps](https://claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke), distance sensor only. Program: `bench/mpy/nose.py` (not run on the ESP32 yet).
+**Guide:** [Get the nose working, 13 3D steps](https://claude.ai/artifact/LvWTTJKiNTb5XEYacRU8Ke), distance sensor only. Program: `bench/mpy/nose.py` (the ESP32 still has the older copy from before the touch chip was dropped: copy it again).
+
+**Paused 31 Dec. Start here next time:**
+- The sensor answered in step 3 (about 0.6 to 2 V as things moved in front, with some jumps to the maximum). On its final three wires it has not given a trustworthy distance yet.
+- **Wrong resistors, fixed:** the first ones were 100 Ω (brown, black, black, **black**, brown). 10 kΩ is brown, black, black, **red**, brown. Measure each one before it goes in.
+- **Now wired with two resistors, not three:** yellow → 10 kΩ → blue (pin 1) → 10 kΩ → G. Pin 1 sees half, so set `GAIN = 2` in `nose.py`; the guide still shows three.
+- **Last reading:** pin 1 jumps between 0 V and 2.66 V, so yellow carries about 5 V and a contact drops out. Not proven why: black not reaching the sensor, or red and yellow swapped at the sensor.
+- **First thing to do, USB out, meter on beep:** ESP32 5V to the socket's left pin, G to the middle, resistor 1's yellow side to the right (sensor's back to you, socket up). Wiggle each wire while it beeps. If red and yellow are swapped, swap their plugs on the breadboard.
+- Pin 1 saw too much voltage for a while; it still worked in a check afterwards.
 
 **Need:** sensor, wires, 3 × 10 kΩ resistors, 3-pin white plug (test only), nose lid, 1 × M2×8 countersunk screw.
 
