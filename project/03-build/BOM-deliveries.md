@@ -1,10 +1,10 @@
 # Delivered parts record
 
-> **Since 2026-12-31 there are no custom circuit boards ([D-157](decisions.md#d-157)).** Where this record speaks of PCB-08, 09, 10, 11, 12 or 15, or their J8, J9 and J10 plugs, read [04-hand-wired](04-hand-wired/README.md) for what is built now.
+What arrived, when, and what was wrong with it, newest first. **Whether we have a part today is the `have` column of [BOM.csv](BOM.csv),** not here.
 
-This file lists parts that have physically arrived and maps each one to its row in the [project BOM](BOM.csv). `BOM.csv` is still the parts register. Its `procurement` and `received_measurements` columns are updated in one pass when Level 6 closes ([simplification-plan.md](simplification-plan.md)). Until then, this file is the receipt record.
+"Arrived" means the builder said the parcel came. It doesn't mean the part was measured or tried. The entries are as they were written: circuit boards and their plugs in them are history ([D-157](decisions.md#d-157)).
 
-"Delivered" means the builder confirmed the parcel arrived. It does not mean the part has been measured, fitted or tested. Those checks stay open in each BOM row's `release_check`.
+**Not logged here:** the drilled stubs and collar (25 December, [04-cnc §8](../04-print/04-cnc/README.md#8-quotes-and-orders)), the display (30 December) and the battery parts (list of 30 December, `BOM.csv` rows CH-022 to CH-029, CH-100, HN-002).
 
 ## 2026-12-14: yaw step-up regulator
 
@@ -114,7 +114,7 @@ Source: the builder's summary of supplier emails and delivery confirmations, pas
 
 ### OnlyScrews: ONLSCR63381ze
 
-This is the order pasted on 2026-11-01 and reconciled in [04-print hardware-order.md](../04-print/01-chassis/hardware-order.md).
+This is the order pasted on 2026-11-01 and reconciled in [04-print hardware-order.md](../../archive/build-records/printing/hardware-order.md).
 
 | Article | Qty | BOM rows | Demand vs stock |
 |---|---:|---|---|

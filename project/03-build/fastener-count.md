@@ -1,18 +1,14 @@
 # Fastener and insert count, whole robot
 
-Counted 2026-12-17 against the builder's own list of what is in hand. Every screw, insert, standoff, washer, nut and pin in the robot, from the CAD where it is modelled (the final/v1 droid tree for the chassis and body, the head layout model plus the D-102/D-107/D-120/D-121 droid edits for the head), and from the BOM rows where it is not. Spares: 3 to 5 per article, more for the small, easy-to-lose or easy-to-ruin parts (M2 inserts, grub screws).
+**State (2026-12-31): everything here is in hand.** The third OnlyScrews order arrived on 21 December and every count matched (builder). Only three M2 × 4 grub screws are still to buy, for the neck's gear ([D-158](decisions.md#d-158)).
 
-**In hand** is what came from the only two fastener orders ever placed, as the builder listed it on 2026-12-17: OnlyScrews ONLSCR63381 (29 Oct) and the 2026-11-29 OnlyScrews order (the 12 M2.5 × 4 inserts and 10 M2 × 6 standoffs). The 2026-11-20 OnlyScrews cart (M4 × 8 inserts, 30 M3 × 6 inserts, the M2 pan heads, M3 × 30, M3 × 10, grub screws, M4 nuts, M2.5 washers, M2 × 25 and more) was recorded in the BOM as an order but was never placed (builder, 2026-12-17), and the screws reported the same day as bought from another seller (M3 × 5 socket, M3 × 5 grub, M2 × 3 inserts, M2 × 10) were never ordered either. Both are counted here as not in hand.
+How it was counted, on 17 December: every screw, insert, standoff, washer, nut and pin, from the 3D model where it is drawn and from the parts list where it isn't, against the builder's own list of what was there. Spares are 3 to 5 of each, more for small ones that get lost.
 
-**Already fitted** (builder, 2026-12-17): the 10 plain M3 × 6 inserts and 4 or 5 of the 15 slant-knurled M3 × 6. They are still counted in "have", against the positions they fill.
+- Only three fastener orders were ever placed, all OnlyScrews: 29 October (ONLSCR63381), 29 November, and the list below. A cart pasted on 20 November was never ordered.
+- Already melted in by 17 December: the 10 plain M3 × 6 inserts and 4 or 5 of the 15 slant-knurled ones. They count as "have".
+- **Left over since [D-157](decisions.md#d-157) and [D-158](decisions.md#d-158):** 2 × M2×4, 2 × M2.5×5, 2 × M2×8, 4 × M2×5, 2 × M3×12, 4 × M2×3 inserts and 2 × M2.5×4 inserts. Pins, M2×20 and M2×4 are used whole; nothing is cut or filed.
 
-**RECEIVED (builder, 2026-12-21): everything on the "To buy" list below came and all counts match.** The whole robot's fasteners are now in hand, with the spares in the Buy column. (Before: the third OnlyScrews order was placed and dispatched the same day.) Order number, date placed, price and the item list were not reported; taken to be the "To buy" list below until the invoice says otherwise. On arrival, count it against this table.
-
-**2026-12-31 ([D-157](decisions.md#d-157), no custom boards):** the lists by place below lose 2 × M2×4, 2 × M2.5×5, 2 × M2×3 inserts and 2 × M2.5×4 inserts. All were bought, so they are spares. The "To buy" table is the order as placed.
-
-**2026-12-31 ([D-158](decisions.md#d-158), nothing cut or filed):** pins, M2×20 and M2×4 are used as bought. The head clamp goes, so 2 × M2×8 and 2 × M2×3 inserts are spares, and so are the yaw booster's 4 × M2×5 and the balance bar's 2 × M3×12. **New to buy: 3 × M2×4 grub screw** (₹5.80 each).
-
-## To buy
+## The order of 21 December (all here)
 
 | Article | Need | Have | Buy |
 |---|---:|---:|---:|
@@ -47,7 +43,7 @@ Counted 2026-12-17 against the builder's own list of what is in hand. Every scre
 
 297 pieces in all (OnlyScrews substitutes of 17 Dec applied). Need and Have are whole-robot totals; Buy is the shortfall plus spares.
 
-**Check before buying these:**
+**Notes on some of them:**
 
 - **Yaw drive hub to the servo horn: M3 × 6, not M2 × 16 (D-152, 2026-12-28).** The horn is tapped M3. Use the four M3 × 6 from the servo's box, or the M3 × 6 button heads (31 in hand, 26 used elsewhere, so 1 spare left). Never longer than 6 mm. The seven M2 × 16 bought for this are spares.
 - **M2 × 5 for the yaw 11.1 V board:** not needed; it sits on foam tape (D-158).
