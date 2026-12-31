@@ -82,6 +82,15 @@ def main():
         local=head.to_frame(points,'R',0,q,r)
         gap=C.distance(line(local),opened)-U.RADIUS
         if gap<opening_min[0]: opening_min=(round(gap,4),(q,r))
+    # D-158: the camera ribbon's own span, as a rod of half its width; it may lie on the relief wall it is tied to.
+    ribbon={f:(999.,None,None) for f in pools}
+    for row in U.route_data(True)['routes']:
+        q,r=row['pitch'],row['roll']
+        for f,pool in pools.items():
+            gap,name=nearby_distance(head.to_frame(np.asarray(row['points']),f,0,q,r),pool,U.RIBBON_RADIUS)
+            if gap<ribbon[f][0]: ribbon[f]=(round(gap,4),name,(q,r))
+    report.check('camera_ribbon_clear_over_45_poses',all(v[0]>=.8 for v in ribbon.values()),minima=ribbon,radius_mm=U.RIBBON_RADIUS,
+                 note='half-width rod, worst way round at every point; the ribbon edge and its twist need the desk test')
     report.check('neck_clear_of_head_over_45_poses',all(v[0]>=3 for v in minima.values()),
                  minima=minima,poses=len(data['routes']),radius_mm=U.RADIUS,
                  note='exact OCC distance from every piecewise-linear centreline segment minus bundle radius; yaw symmetry about the bore')
@@ -104,9 +113,7 @@ def main():
     # Camera and collar motion against the other frames (own seating is excluded).
     additions={**{f'B0091_{n}':s for n,s in U.camera_parts(U.HEAD_BOARD).items()},
                'B0091_RETAINING_TIE':U.camera_tie(U.HEAD_BOARD,True),
-               'CLAMP_BAR':U.clamp_bar(),'COLLAR':U.collar(),
-               **{f'CLAMP_SCREW_{i}':s for i,s in enumerate(U.clamp_screws())},
-               **{f'CLAMP_INSERT_{i}':s for i,s in enumerate(U.clamp_inserts())}}
+               'COLLAR':U.collar(),'NECK_TIE':U.neck_tie(),'NECK_FOAM':U.neck_foam()}
     closest=(999.,None,None);hits=[]
     for row in data['routes']:
         q,r=row['pitch'],row['roll']
@@ -120,14 +127,14 @@ def main():
                     if gap<closest[0]: closest=(round(gap,4),f'{name}/{other}',(q,r))
                     if gap<.2: hits.append((name,other,q,r,round(C.common(posed,target),4)))
     report.check('camera_and_clamp_clear_of_pitch_and_yaw',not hits,minimum_mm=closest,clashes=hits[:30])
-    grip_min=min(C.distance(line(head.to_frame(np.asarray(row['points']),'R',0,row['pitch'],row['roll'])),
-                            U.clamp_bar())-U.RADIUS for row in data['routes'])
-    tools=[U.xc(1.3,U.CLAMP[0]+3,U.CLAMP[0]+18,y,4.) for y in (-9.5,9.5)]
-    tool_hits=[n for tool in tools for n,s in pools['R'].items()
-               if C._hit(C._box(tool),C._box(s)) and C.common(tool,s)>1e-4]
-    report.check('clamp_grip_and_tool_access',grip_min>=0 and not tool_hits,
-                 hard_jaw_min_mm=grip_min,tool_diameter_mm=2.6,tool_reach_mm=15,clashes=tool_hits,
-                 note='soft silicone pads grip a bundle repacked/taped to6.8 +/-0.05mm; actual grip requires physical acceptance; remove front jaw along +X')
+    # The tie goes on by hand from below: ribbon and wires side by side inside it, both slots open through the wall.
+    x0,x1=U.TIE_SLOTS[0][1],U.TIE_SLOTS[1][0];w=U.RIBBON['width']
+    lie=dict(ribbon=(U.RIBBON_CLAMP[0]-w/2,U.RIBBON_CLAMP[0]+w/2),wires=(U.CLAMP[0]-3.7,U.CLAMP[0]+3.7))   # 2 x 1.5 + 2 x 1.0 + 3 x 0.8
+    fits=lie['ribbon'][0]>=x0+.3 and lie['ribbon'][1]<=lie['wires'][0]-.3 and lie['wires'][1]<=x1-.3
+    blocked=C.common(U.neck_tie(),U.collar())
+    tie_hits=[n for n,s in pools['R'].items() if C._hit(C._box(U.neck_tie()),C._box(s)) and C.common(U.neck_tie(),s)>1e-4]
+    report.check('neck_tie_holds_ribbon_and_wires',fits and blocked<1e-4 and not tie_hits,between_slots=(x0,x1),lie=lie,
+                 tie_in_wall_mm3=blocked,clashes=tie_hits,note='snug, not tight: the foam gives, the ribbon must not crease')
     # D-157: no head controller (its placeholder is in DROID_REMOVES).
     # Internal fan-outs: static in R, the servo lead in P, and a fixed
     # 30 mm loose loop between the two frames. Mating contact at the servo
@@ -135,7 +142,6 @@ def main():
     import head_harness as H
     for n,sh in U.camera_parts(U.HEAD_BOARD).items(): pools['R']['B0091_'+n]=sh
     pools['R']['B0091_RETAINING_TIE']=U.camera_tie(U.HEAD_BOARD,True)
-    pools['R']['CLAMP_JAW']=U.clamp_bar()
     pools['R']['CLAMP_COLLAR']=U.collar()
     paths=H.lead_paths()
     static=[]
@@ -147,21 +153,28 @@ def main():
             world=head.to_world(points,'R',0,q,roll)
             for f,pool in pools.items():
                 local=head.to_frame(world,f,0,q,roll)
-                own={'HEAD_CAMERA_HDMI':'B0091_HDMI_MATED_PLUG_E','DISPLAY_DATA':'display_module_1to1_envelope'}.get(name)
+                own={'DISPLAY_DATA':'display_module_1to1_envelope'}.get(name)
                 gap,other=nearby_distance(local,{n:s for n,s in pool.items() if n!=own},radius)
-                if f=='R' and own and name!='HEAD_CAMERA_HDMI':
+                if f=='R' and own:
                     # Exclude only the final 2.5 mm seated in its own connector.
                     trimmed=trim_end(local,2.5)
                     own_gap=C.distance(line(trimmed),pool[own])-radius
                     if own_gap<gap:gap,other=own_gap,own
                 if gap<near[0]:near=(round(gap,4),other,(q,roll))
         static.append((name,near))
-    plug=U.camera_parts(U.HEAD_BOARD)['HDMI_MATED_PLUG_E']
-    port=H.lead_paths()['HEAD_CAMERA_HDMI']
-    overlap=C.common(U.tube(port[-2:],1.8),plug)
-    report.check('head_hdmi_lead_seated_in_plug',overlap>1.,
-                 terminal_overlap_mm3=overlap,terminal=port[-1],
-                 note='plug is an E housing envelope; received cable exit and strain relief still need checking')
+    # D-158: the head's ribbon run, fixed in the roll frame, against all three frames over the grid.
+    run=U.strip(U.RIBBON_HEAD[1:],[(1,0,0)]*(len(U.RIBBON_HEAD)-2));near={f:(9.,None,None) for f in pools}
+    for row in data['routes']:
+        q,roll=row['pitch'],row['roll']
+        for f,pool in pools.items():
+            if f=='R' and (q or roll):continue
+            posed=run if f=='R' else run.rotate(m.ROLL_AXIS,roll) if f=='P' else run.rotate(m.ROLL_AXIS,roll).rotate(m.PITCH_AXIS,q)
+            for n,s in pool.items():
+                if n in ('B0091_HDMI_RIBBON_PLUG_E','CLAMP_COLLAR') or not C._hit(C._box(posed),C._box(s),3.):continue
+                gap=0. if C.piece_common(posed,s)>1e-4 else C.distance(posed,s)
+                if gap<near[f][0]:near[f]=(round(gap,3),n,(q,roll))
+    end=C.distance(run,U.camera_parts(U.HEAD_BOARD)['HDMI_RIBBON_PLUG_E'])
+    report.check('head_ribbon_run_clear_and_reaches_its_plug',all(v[0]>=.8 for v in near.values()) and end<.2,nearest=near,gap_to_plug_mm=end)
     report.check('internal_roll_frame_leads_clear',all(x[1][0]>=.2 for x in static),minima=static)
     ffc_hits=[]
     for i,sh in enumerate(H.head_ffc()):

@@ -205,7 +205,7 @@
       -30.0,
       113.0
      ],
-     "E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g of the HDMI lead"
+     "E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g for the ribbon plug (4 g) and the folded half of the ribbon"
     ],
     [
      "M006 prior CSI allowance removed",
@@ -221,39 +221,29 @@
      "B0091 head board, ribbon and HDMI share",
      11.8,
      [
-      -8.5813,
-      -20.0,
-      258.5
+      -6.5813,
+      4.0,
+      260.3
      ],
-     "E 4.3 g adapter + .5 g static ribbon + 7 g HDMI share"
+     "E 4.3 g adapter + .5 g static ribbon + 7 g for the ribbon plug (4 g) and its share of the ribbon"
     ],
     [
      "lower skin opening and collar",
-     0.0722,
+     -0.3546,
      [
-      8.0187,
+      10.1187,
       0,
-      191.5
+      192.5
      ],
      "E exact signed CAD volume change at collar centre"
     ],
     [
      "roof camera cradle",
-     2.6852,
+     2.4275,
      [
-      -8.5813,
-      -20.5734,
-      265.369
-     ],
-     "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
-    ],
-    [
-     "head clamp jaw",
-     0.9621,
-     [
-      11.7378,
-      0.0,
-      193.627
+      -6.5813,
+      4.6343,
+      266.2845
      ],
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
@@ -278,24 +268,14 @@
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
     [
-     "head clamp screws and inserts",
-     0.7,
+     "neck relief cable tie and foam",
+     0.3,
      [
-      8.0187,
+      5.6187,
       0,
       193.5
      ],
-     "E two M2\u00d78 plus two M2\u00d73 brass inserts"
-    ],
-    [
-     "head clamp silicone liners",
-     0.03,
-     [
-      8.0187,
-      0,
-      195.0
-     ],
-     "E two thin silicone half liners"
+     "E one 2.5 mm nylon tie, one foam strip (D-158)"
     ],
     [
      "B0091 retaining ties",
@@ -311,9 +291,9 @@
      "B0091 head retaining tie",
      0.1,
      [
-      -8.5813,
-      -20.0,
-      258.5
+      -6.5813,
+      4.0,
+      260.3
      ],
      "E one 2.5 mm nylon tie"
     ],
@@ -471,9 +451,9 @@
      "D-131 splice and Feetech tail",
      0.6,
      [
-      0.5787,
-      15.23,
-      250.43
+      -4.3413,
+      16.52,
+      246.05
      ],
      "E (check_d131_servo_hub)"
     ],
@@ -488,7 +468,7 @@
      "E (check_d131_servo_hub)"
     ]
    ],
-   "net_delta_g": 8.7341,
+   "net_delta_g": 6.6575,
    "retained_allowances": "M020 wires and fanout 15 g; M008 C2 20 g is taken out by D-157",
    "note": "D/E estimates only; D-095 baseline before D-104/105; full 360\u00b0 yaw and actual 1\u00b0 pitch/roll centroid sweep"
   },
@@ -496,92 +476,108 @@
    "check": "mass_and_tipping",
    "ok": true,
    "steel": {
-    "mass_g": 2644.9747,
+    "mass_g": 2630.0281,
     "com_mm": [
-     18.5857,
-     0.7894,
-     109.2517
+     18.7483,
+     0.9893,
+     109.3854
     ],
-    "worst_yaw_a_tip": 1.6557,
+    "worst_yaw_a_tip": 1.6597,
     "pose_yaw_pitch_roll": [
-     39,
-     13,
+     48,
+     18,
      -21
     ],
-    "margin_pct": 4.6422,
+    "margin_pct": 4.8944,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
-   "copper": {
-    "mass_g": 2656.0194,
+   "no_weight": {
+    "mass_g": 2548.9017,
     "com_mm": [
-     18.8162,
-     0.7862,
-     108.9741
+     16.9897,
+     1.0208,
+     111.5142
     ],
-    "worst_yaw_a_tip": 1.6807,
+    "worst_yaw_a_tip": 1.4727,
     "pose_yaw_pitch_roll": [
-     39,
-     13,
+     48,
+     16,
      -21
     ],
-    "margin_pct": 6.2224,
+    "margin_pct": -6.9246,
+    "poses": 1068120,
+    "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
+   },
+   "wheel_weights": {
+    "mass_g": 2616.9017,
+    "com_mm": [
+     18.44,
+     0.9943,
+     109.7131
+    ],
+    "worst_yaw_a_tip": 1.6271,
+    "pose_yaw_pitch_roll": [
+     48,
+     18,
+     -21
+    ],
+    "margin_pct": 2.8326,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "minimum": 1.5823,
-   "ballast_choice": "steel restored",
    "required_margin_pct": 1.5,
-   "steel_release_margin_pct": 3.0
+   "note": "steel: the old 80 g bar, kept as the reference the other checks read. no_weight is how the robot is built: firmware caps the acceleration (FW-B5) until the tip test; the weights go in only if it asks for them"
   },
   {
    "check": "original_register_bound_and_camera_mass_sensitivity",
    "ok": true,
    "original_register_bound": {
-    "mass_g": 2644.9747,
+    "mass_g": 2630.0281,
     "com_mm": [
-     18.5857,
-     0.7894,
-     109.2517
+     18.7483,
+     0.9893,
+     109.3854
     ],
-    "a_tip": 1.6689,
-    "worst_pose_a_tip": 1.6447,
-    "margin_pct": 3.9463,
+    "a_tip": 1.6814,
+    "worst_pose_a_tip": 1.6571,
+    "margin_pct": 4.7315,
     "extra_camera_g": 0.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "original_register_extra10g": {
-    "mass_g": 2654.9747,
+    "mass_g": 2640.0281,
     "com_mm": [
-     18.4834,
-     0.7111,
-     109.8138
+     18.6524,
+     1.0007,
+     109.957
     ],
-    "a_tip": 1.6512,
-    "worst_pose_a_tip": 1.6272,
-    "margin_pct": 2.8428,
+    "a_tip": 1.6641,
+    "worst_pose_a_tip": 1.64,
+    "margin_pct": 3.6524,
     "extra_camera_g": 10.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "actual_moving_frame_extra10g": {
-    "mass_g": 2654.9747,
+    "mass_g": 2640.0281,
     "com_mm": [
-     18.4834,
-     0.7111,
-     109.8138
+     18.6524,
+     1.0007,
+     109.957
     ],
-    "worst_yaw_a_tip": 1.6421,
+    "worst_yaw_a_tip": 1.6432,
     "pose_yaw_pitch_roll": [
-     31,
-     -2,
+     46,
+     5,
      -21
     ],
-    "margin_pct": 3.783,
+    "margin_pct": 3.8493,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "steel_release_margin_pct": 3.0,
-   "original_register_extra10g_clears_3pct": false,
+   "original_register_extra10g_clears_3pct": true,
    "physical_release": "HOLD: original register all10g-in-head sensitivity is below3%; weigh/dress actual cable and validate physical tipping",
    "note": "PASS records nominal>=3%, moving-frame adverse>=3% and legacy adverse>=1.5% operating minimum; it does NOT assert every method/scenario clears3%"
   }

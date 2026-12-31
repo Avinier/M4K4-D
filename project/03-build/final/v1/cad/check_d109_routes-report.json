@@ -1,68 +1,8 @@
 {
  "script": "check_d109_routes",
- "passed": 62,
- "total": 62,
+ "passed": 44,
+ "total": 44,
  "rows": [
-  {
-   "check": "box T1_JBAT_AFT clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_POS_SPLICE_SIDE clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_SPLICE_TO_XT30 clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_XT30_UP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_XT30_LOW clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_M1_M6_FRONT clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_M1_M6_GAP clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_TO_STARS clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T1_STARS_TO_JCH clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
-  {
-   "check": "box T2_STARS_FWD clear",
-   "ok": true,
-   "hits": [],
-   "where": []
-  },
   {
    "check": "box T2_M5_TO_S5 clear",
    "ok": true,
@@ -154,7 +94,13 @@
    "where": []
   },
   {
-   "check": "box T5_TAIL_DOWN clear",
+   "check": "box T5_TAIL_OVER_PINS clear",
+   "ok": true,
+   "hits": [],
+   "where": []
+  },
+  {
+   "check": "box T5_TAIL_AT_PINS clear",
    "ok": true,
    "hits": [],
    "where": []
@@ -250,70 +196,7 @@
    "where": []
   },
   {
-   "check": "chain W03r",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W03r-",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W04",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05 M1",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05 stars",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05c",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05b M4",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05b M5",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
    "check": "chain W10",
-   "ok": true,
-   "gaps": [],
-   "start": true,
-   "end": true
-  },
-  {
-   "check": "chain W05s",
    "ok": true,
    "gaps": [],
    "start": true,

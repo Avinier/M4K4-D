@@ -696,7 +696,7 @@ ALIGN_BUDGET = dict(
 # "UNMEASURED"). Boards without mounting holes sit in printed cradles: a rim 0.25 mm clear of the
 # board, open on the wire edge, with 1.5 mm pads under the corners for the solder tails, the board
 # held on the pads with VHB foam (E). Check scripts: check_bay_rear/tub/tray.py,
-# check_rear_panel_ports.py, check_balance_channel.py, check_mic_bosses.py, check_amp_mount.py,
+# check_d158_home_build.py, check_mic_bosses.py, check_amp_mount.py,
 # check_imu_adapter.py and check_d095_mass.py.
 PURCHASED = Path(__file__).resolve().with_name("purchased")
 VENDOR_STEPS = {
@@ -760,22 +760,7 @@ CRADLE = dict(rim=1.2, gap=0.25, pad=1.5, pad_size=3.0, lip=0.8)
 REAR_SWITCH = dict(y0=-27.0, z_top=92.5)                  # board Y -27..-1.6, Z 72.18..92.5, terminals toward +Y
 INA226_BOARD = (25.5, 20.5, 1.6, 3.0)                     # UNMEASURED: Y, Z, thickness, parts height (+X)
 INA226_AT = (1.0, 72.0)                                    # board Y min, Z min
-CHARGE_SPLICE = dict(axis=(-45.6, -34.0), r=3.5, z=(62.0, 88.0),
-                     reserve=(-49.6, -41.6, -38.0, -30.0, 60.0, 90.0))
-
-# Rear panel (D-093 Q7): the PCB-13 pad keeps its outline; the USB-C pocket, receptacle hole, pin
-# relief and screw pilots are filled, and an XT30 charge port and a JST-XH 3P balance port go in.
-# XT30U female (AMASS) 10.2 x 5.2, 16 long with solder cups (E), epoxied in a 0.2 mm-clear hole,
-# mouth 0.5 mm inside the outer face. The balance port is the body-side lead's XHP-3 plug parked in
-# a slot, face out; the charger's balance lead plugs onto it. Polarity marks are printed on the
-# panel at the print stage.
-PORTS = dict(
-    xt30=dict(yz=(-8.0, 64.0), body=(10.2, 5.2, 16.0), clear=0.2),
-    xh=dict(yz=(8.5, 64.0), body=(9.9, 5.75, 9.8), clear=0.2),
-    face_x=-62.0, recess=0.5,                              # mouth plane: outer skin ~X -62.2..-63.2 here
-    corridor=(30.0, 14.0, 10.0),                           # mating plug and lead outside: length, Y, Z
-    skin_x=-63.4,                                          # the corridor starts outside the sloped skin
-)
+# D-158: the charge splice and the two rear ports are gone (d158_home_build.py); the rear panel is plain.
 
 # D-156 (2026-12-30): retired with the long balance lead; only deck_hole (printed already) is still used.
 # Balance lead (D-093 R3). The pack-side 3 x AWG24 lead leaves the cells with W01, through the
@@ -900,8 +885,6 @@ BODYLIFT = dict(
            ("J_CHASSIS", "XT30U", (-19.5, 2.5, 24.05, 29.65, 57.0, 67.2)),
            ("J_S18_H", "XH_3WAY", (-3.0, 16.0, -45.0, -39.0, 59.5, 69.3)),
            ("J_S18_Y", "XH_3WAY", (-3.0, 16.0, -37.5, -31.5, 59.5, 69.3))),
-    star_r=3.25, star_y=(-12.0, 12.0), star_z=74.25,
-    stars=(("POS", -31.75), ("NEG", -25.25)),
 )
 
 # D-106: the chassis harness (05-harness §4) routed in CAD, and the print features it needs. Each
@@ -1134,9 +1117,9 @@ def tub_bay_deck_pilots():
 
 
 def tub_modules():
-    """M2 and M3 groups: each S18V20ALV and its four M2 x 5 screws."""
+    """M2: the S18V20ALV and its four M2 x 5 screws. M3 (D-132): the U3V70A resting on its posts, on foam tape (D-158)."""
     groups = []
-    for (name, loc), what in zip(tub_module_frames(), ("5V5_HEAD", "11V1_YAW")):
+    for (name, loc), what in zip(tub_module_frames()[:1], ("6V3_HEAD",)):
         board_top = TUB_BOARD_Z + PCB_T
         parts = [_tag(_place(vendor_solid("S18V20X"), loc), f"{name}_POLOLU_2572_S18V20ALV_{what}_STEP", "#2D6B3F")]
         for k, (lx, ly) in enumerate(VENDOR_HOLES["S18V20X"], start=1):
@@ -1144,7 +1127,7 @@ def tub_modules():
             screw = _z_cyl(M2_HEAD[0], board_top, board_top + M2_HEAD[1], x, y) + _z_cyl(0.75, board_top - TUB_BAY["screw_len"], board_top, x, y)
             parts.append(_tag(screw, f"{name}_M2X5_THREAD_FORMING_SCREW_{k}", _body.STEEL))
         groups.append(parts)
-    return groups
+    return [*groups, _d158.booster_parts(sys.modules[__name__])]
 
 
 def tray_modules():
@@ -1242,56 +1225,9 @@ def rear_bay_rail_pilots():
 
 
 def rear_modules():
-    """M1 (switch) and the charge splice. D-157: the INA226 monitor (M6) and the button buffer went with PCB-09's
-    service plug; battery voltage goes to the ESP32, the button straight to M1. M6's printed cradle stays empty."""
-    switch = [_tag(_place(vendor_solid("PSW_2813"), _switch_frame()), "M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", "#2D6B3F")]
-    s = CHARGE_SPLICE
-    splice = [_tag(_z_cyl(s["r"], *s["z"], *s["axis"]), "CHARGE_SPLICE_HEATSHRUNK_AWG16", "#202020"),
-              _tag(_blk(*s["reserve"]), "CHARGE_SPLICE_AND_LEADS_RESERVE", "#E7A95B", 0.25)]
-    return switch, splice
-
-
-def _port_box(port, extra=0.0, x1=None):
-    p = PORTS[port]
-    (y, z), (w, h, length) = p["yz"], p["body"]
-    mouth = PORTS["face_x"] + PORTS["recess"]
-    return _blk(mouth - extra, (mouth + length if x1 is None else x1) + extra, y - w / 2 - extra, y + w / 2 + extra, z - h / 2 - extra, z + h / 2 + extra)
-
-
-def rear_panel_port_cuts():
-    """REAR_SERVICE_PANEL_OCTAGONAL cuts: the XT30 hole and the XH slot, through the pad and skin."""
-    out = []
-    for k in ("xt30", "xh"):
-        (y, z), (w, h, _), c = PORTS[k]["yz"], PORTS[k]["body"], PORTS[k]["clear"]
-        out.append(_blk(-66.0, -50.0, y - w / 2 - c, y + w / 2 + c, z - h / 2 - c, z + h / 2 + c))
-    return out
-
-
-def rear_panel_fill():
-    """REAR_SERVICE_PANEL_OCTAGONAL add: the PCB-13 pocket, hole, relief and pilots filled, ports kept open."""
-    pad, cuts = _body.rear_panel_charge_inlet()
-    fill = pad & cuts
-    for tool in rear_panel_port_cuts():
-        fill = fill - tool
-    return fill
-
-
-def port_parts():
-    """M12 parts: the rear XT30 female and XHP-3 slot with their corridors, and the pack's parked charge plug.
-
-    D-156: the CH-103 cards, the PA break and the long balance lead are gone; the pack is charged with the
-    tray let down through the hatch. The two rear ports stay drawn until the rear panel is redone
-    (home-build-audit.md 2.6 proposes to leave them out)."""
-    out = [_tag(_port_box("xt30"), "M12_XT30U_FEMALE_CHARGE_PORT", "#E5C34B"),
-           _tag(_port_box("xh"), "M12_JST_XHP_3_BALANCE_PORT_PLUG", "#F4F1E6"), *_d156.port_parts(_tag)]
-    length, w, h = PORTS["corridor"]
-    mouth = PORTS["face_x"] + PORTS["recess"]
-    for k in ("xt30", "xh"):
-        y, z = PORTS[k]["yz"]
-        skin = PORTS["skin_x"]
-        out.append(_tag(_blk(skin - length, skin, y - w / 2, y + w / 2, z - h / 2, z + h / 2),
-                        f"M12_{k.upper()}_MATING_PLUG_CORRIDOR_KEEP_OUT", "#79C4CB", 0.15))
-    return out
+    """M1, the power switch: the only part on the rear-bay plate. Its own terminals join every rear wire (D-158).
+    M6's printed cradle stays empty (D-157)."""
+    return [_tag(_place(vendor_solid("PSW_2813"), _switch_frame()), "M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", "#2D6B3F")]
 
 
 def balance_deck_hole():
@@ -1470,21 +1406,16 @@ def d107_rotor_post_removals():
 # up the bore, along the channel and up into PCB-16's two mouths; the CSI exit and
 # the two wire-bundle exits are labelled keep-outs, still unrouted. Shifted to the
 # D-104/D-105 cable factories retired by D-107; see git history.
-D105_BALLAST = dict(material="C110 copper", density=8.94, was_density=7.85)  # mass comparison only
 
 
 def bodylift_parts():
-    """D-096: the four mated body-lift pairs (two halves each, along X) and the two star splices."""
+    """D-096: the four mated body-lift power pairs (two halves each, along X)."""
     m, out = BODYLIFT, []
     for name, fam, (x0, x1, y0, y1, z0, z1) in m["plugs"]:
         xm = (x0 + x1) / 2.0
         kind = fam if fam.startswith("XH") else f"{fam}_1X2"
         out.append(_tag(_blk(x0, xm, y0, y1, z0, z1), f"{name}_{kind}_BODY_HALF", "#2E3336"))
         out.append(_tag(_blk(xm, x1, y0, y1, z0, z1), f"{name}_{kind}_CHASSIS_HALF", "#3A4044"))
-    y0, y1 = m["star_y"]
-    for pol, x in m["stars"]:
-        star = Cylinder(m["star_r"], y1 - y0, rotation=(90, 0, 0)).moved(Location((x, (y0 + y1) / 2.0, m["star_z"])))
-        out.append(_tag(star, f"SWITCHED_STAR_{pol}_AWG16_SPLICE", "#202020" if pol == "NEG" else "#8B1E1E"))
     return out
 
 
@@ -1518,16 +1449,16 @@ def d109_tie_lugs():
 
 
 def d109_mic_lead_notches():
-    """D-109 F2: one box per W27 exit segment (d109-mic-leads.json notch points), 1.5 mm round the
-    lead, cut from the mic bosses; inboard of the skin's inner surface."""
+    """D-109 F2: one box per W27 exit segment (d109-mic-leads.json notch points), 1.9 mm round the lead
+    (D-158: five jumper wires, each about 1.3 mm; was 1.5 for thin wire), cut from the mic bosses; inboard of the skin's inner surface."""
     import json
     path = Path(__file__).resolve().with_name("d109-mic-leads.json")
     out = []
     for d in (json.loads(path.read_text()).values() if path.exists() else []):
         pts = d["notch"]
         for a, b in zip(pts[1:], pts[2:]):
-            lo = [min(a[i], b[i]) - 1.5 for i in range(3)]
-            hi = [max(a[i], b[i]) + 1.5 for i in range(3)]
+            lo = [min(a[i], b[i]) - 1.9 for i in range(3)]
+            hi = [max(a[i], b[i]) + 1.9 for i in range(3)]
             out.append(_blk(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]))
         # 2026-11-17: REAR_L passes over the fan collar ring; its print peak is cut back
         # (study_d109_mic_leads.COLLAR_PEAK_NOTCH). Boxes are (x0, x1, y0, y1, z0, z1).
@@ -1545,22 +1476,23 @@ def _notched(tool):
 def bought_modules():
     """The 'Bought modules' group: one subgroup per D-094 module (M1-M9, M12, M13) and the D-096 harness parts."""
     (m2, m3), (m4, m5) = tub_modules(), tray_modules()
-    switch, splice = rear_modules()
     amp, hub = amp_parts()
     mics = [part for _, parts in mic_modules() for part in parts]
     groups = [
-        ("M1 power switch, Pololu #2813 HP", switch),
-        ("M2 head 5.5 V, Pololu S18V20ALV", m2),
-        ("M3 yaw 11.1 V, Pololu S18V20ALV", m3),
+        ("M1 power switch, Pololu #2813 HP", rear_modules()),
+        ("M2 head 6.3 V, Pololu S18V20ALV", m2),
+        ("M3 yaw 11.1 V, Pololu U3V70A", m3),
         ("M4 Pi 5 V, Pololu S13V30F5", m4),
         ("M5 shared 5 V, Pololu S13V30F5", m5),
         ("M7 IMU, MPU-6050 breakout (unmeasured)", imu_parts()),
         ("M8 amplifier, MAX98357A breakout (unmeasured)", amp),
         ("M9 microphones, INMP441 x4 (unmeasured)", mics),
-        ("M12 charge and balance ports, charge splice", [*port_parts(), *splice]),
-        # D-109: audio hub v2 (four mic headers, cradle-held) replaces the M13 perfboard and its screws.
+        ("Pack charge plug, parked (D-156)", _d156.port_parts(_tag)),
+        # D-109: audio hub v2 (cradle-held) replaces the M13 perfboard and its screws; D-158: plain pin strips.
         ("D-109 body harness parts", _d109_parts.parts(_tag)),
-        ("D-096 body-lift plugs and switched star", bodylift_parts()),
+        ("D-096 body-lift plugs", bodylift_parts()),
+        ("Balance weight slot (D-158), empty until the tip test",
+         [_tag(_blk(*_d158.WEIGHTS), "WHEEL_WEIGHT_STRIPS_RESERVE", "#8a8f94", 0.25)]),
         ("D-106 chassis harness routes", d106_reserves()),
         ("Motor foam cushions (D-159)", _d159.parts(_tag)),
     ]
@@ -1588,6 +1520,7 @@ import d148_driver_leads as _d148
 import d150_floor_sensor_socket as _d150
 import d156_battery_tray as _d156
 import d157_no_custom_boards as _d157
+import d158_home_build as _d158
 import d159_motor_foam as _d159
 
 # D-157: a source group that lost its board keeps its remaining parts under a true name.
@@ -1635,6 +1568,7 @@ DROID_REMOVES = [
     *_d152.REMOVES,   # D-152: the M2 horn screws -> 4 x M3 x 6 on the horn's real holes
     *_d156.REMOVES,   # D-156: the welded pack, its straps and foam -> loose cells in the CH-118 tray below
     *_d157.REMOVES,   # D-157: the last custom-board placeholders (08-12, 15) with their plugs and reserves
+    *_d158.REMOVES,   # D-158: cut pins and screws in the head (as-bought ones below); the balance bar
 
 ]
 DROID_INSERTS = [
@@ -1666,7 +1600,7 @@ DROID_INSERTS = [
     *_d148.inserts(sys.modules[__name__]),
     # D-156: the battery tray, its two cells, the holder's contacts (unmeasured) and the protection board.
     *_d156.inserts(sys.modules[__name__]),
-
+    *_d158.head_inserts(sys.modules[__name__]),   # D-158: 10 mm stop pins, M2 x 20 display screws, all as bought
 ]
 
 
@@ -1702,12 +1636,12 @@ DROID_CUTS = [
     *_NOSE_KEEL_CUTS,
     *_d150.CUTS,   # D-150: the sensor pocket opens to the whole piece
     # D-095: tub-plate insert pilots and the balance-lead hole in the front deck; rear-bay insert pilots in
-    # the cross rail; standoff holes in the tray; XT30 and XH openings in the rear panel; INMP441 pockets.
+    # the cross rail; standoff holes in the tray; INMP441 pockets.
     *[(r"CHASSIS_FRAME_FRONT_MODULE", tool) for tool in tub_bay_deck_pilots()],
     (r"CHASSIS_FRAME_FRONT_MODULE", balance_deck_hole()),
     *[(r"BODY_FRAME_MAIN_PRINT", tool) for tool in rear_bay_rail_pilots()],
     *[(r"COMPUTE_TRAY", tool) for tool in tray_holes_cuts()],
-    *[(r"REAR_SERVICE_PANEL_OCTAGONAL", tool) for tool in rear_panel_port_cuts()],
+    (r"REAR_SERVICE_PANEL_OCTAGONAL", _d158.rear_panel_edits(_body)[0]),   # D-158: no charge ports, no pad behind the skin
     *[(r"BODY_SHELL", tool) for tool in _MIC_CUTS],
     *[(r"BODY_SHELL", tool) for tool in d109_mic_lead_notches()],   # D-109 F2: W27 exits through the mic bosses
     # D-101: the D-052 PCB-14 posts come off the rotor; the rebuilt ones are added below.
@@ -1727,6 +1661,7 @@ DROID_CUTS = [
     # D-127: hub collar down to Z 138.2; sprung-half counterbore and upper-arm groove; housing flange notch.
     *_d127.CUTS,
     *_d152.CUTS,   # D-152: the old drive hub cut back to the new outline
+    *_d158.head_table(sys.modules[__name__], "cut"),   # D-158: room for the uncut screws and the longer pitch pin
 ]
 DROID_ADDS = [
     # D-068, printed 2026-12-14: the hooks over the controller board's top edge.
@@ -1752,9 +1687,9 @@ DROID_ADDS = [
     # D-079: the wear shoe's tongue 1 mm taller over its M2 pilot.
     *_NOSE_KEEL_ADDS,
     *_d150.adds(_chassis_model().rear_keel_screw_points()),   # D-150: collar round the new socket
-    # D-095: the PCB-13 pocket, hole, relief and pilots filled round the new ports; the INMP441 bosses
+    # D-158: the rear panel's skin closed where the inlet and ports were. D-095: the INMP441 bosses
     # (built with their own voids, so the cuts above stay open); the amp bracket on the front +Y post.
-    (r"REAR_SERVICE_PANEL_OCTAGONAL", rear_panel_fill()),
+    (r"REAR_SERVICE_PANEL_OCTAGONAL", _d158.rear_panel_edits(_body)[1]),
     *[(r"BODY_SHELL", _notched(tool)) for tool in _MIC_ADDS],   # D-109 F2: the W27 exit notches cut the added bosses too
     (r"BODY_FRAME_MAIN_PRINT", amp_bracket()),
     *[(r"BODY_FRAME_MAIN_PRINT", lug) for lug in d109_tie_lugs()],   # D-109 B-05
@@ -1774,6 +1709,7 @@ DROID_ADDS = [
     *_d127.ADDS,   # D-127: the lip under the sprung half that catches the upper arm
     *_d152.ADDS,   # D-152: the new drive hub and the 9.1 mm longer pinion shaft
     *_d131.adds(sys.modules[__name__]),   # D-131: locating pocket for the servo-bus hub on the saddle floor
+    *_d158.head_table(sys.modules[__name__], "add"),   # D-158: boss and lug that hold the whole 10 mm stop pins
 ]
 DROID_MOVES = [
     # D-063: the touch chip sits 0.4 mm further back, clear of the magnet at the cap's 3 mm stop.

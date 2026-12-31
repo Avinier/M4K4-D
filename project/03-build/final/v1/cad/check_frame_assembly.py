@@ -208,16 +208,13 @@ def main():
         h = hits(zc(1.155, -40.0, bb.min.Z + 0.2, c.X, c.Y), everything, skip=(name,))
         check(f"J11A {name[-1]} key from below, body on", not h, f"{h or 'clear'}")
 
-    # 5. J12 ballast.
-    bar = chassis["BALLAST_STEEL_BAR"]
-    drop = box(69.5, 78.5, -30.0, 30.0, -10.0, 33.0)
-    open_state = subset(chassis, drop=("BALLAST_", "BATTERY_", "PACK_", "J11A_HATCH_SCREW"))
+    # 5. J12 balance weights (D-158): stick-on strips from below, hatch off; no screws.
+    x0, x1, y0, y1, z0, _ = entry._d158.WEIGHTS
+    drop = box(x0, x1, y0, y1, -10.0, z0)
+    open_state = subset(chassis, drop=("BATTERY_TUB_BOTTOM_HATCH", "J11A_HATCH_SCREW"))
     h = hits(drop, open_state)
-    check("J12 bar drops out with the hatch and pack out", not h, f"{h or 'clear'}")
-    check("planted: the hatch blocks the bar", bool(hits(drop, subset(chassis, ("BATTERY_TUB_BOTTOM_HATCH",)))), "hatch in the way")
-    for y in (-20.0, 20.0):
-        h = hits(zc(2.25, 56.0, 200.0, 74.0, y), chassis, skip=("BALLAST_",))
-        check(f"J12 (74, {y}) PH1 from above, body off", not h, f"{h or 'clear'}")
+    check("J12 weight strips go in from below with the hatch off", not h, f"{h or 'clear'}")
+    check("planted: the hatch blocks them", bool(hits(drop, subset(chassis, ("BATTERY_TUB_BOTTOM_HATCH",)))), "hatch in the way")
 
     # 6. J13 keys, body frame only.
     frame_on = {**chassis, **subset(body, ("BODY_FRAME_MAIN_PRINT", "BODY_FRAME_FRONT_LEFT_FOOT_CASSETTE", "BODY_CHASSIS_"))}

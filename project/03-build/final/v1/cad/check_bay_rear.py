@@ -1,16 +1,16 @@
-"""D-095: the rear bay: power switch and charge splice on the rear-bay plate (D-157: no INA226; its cradle is empty).
+"""D-095: the rear bay: the power switch on the rear-bay plate (D-157: no INA226; D-158: no charge splice, no rear ports).
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 2 min.
 Measures: the arms seated on the cross rail, the insert pilots and walls, screw engagement, the
 counterbore and driver path from the rear, the switch in its cradle (rim gap, on the pads),
-every part clear of the robot, the splice reserve, the plate sliding in from the rear with the
+every part clear of the robot, the plate sliding in from the rear with the
 panel off, and the body lowering onto the chassis.
 """
 
 import module_checks as C
 
-OWN = ("REAR_BAY_", "M1 power switch", "CHARGE_SPLICE")
-PANEL = ("REAR_SERVICE_PANEL", "REAR_PANEL_", "POWER_BUTTON_MUSHROOM", "M12_XT30", "M12_JST_XHP")
+OWN = ("REAR_BAY_", "M1 power switch")
+PANEL = ("REAR_SERVICE_PANEL", "REAR_PANEL_", "POWER_BUTTON_MUSHROOM")
 
 
 def main():
@@ -63,16 +63,14 @@ def main():
         hits = C.clashes(lf.shape, leaves, skip=skip)
         gap, near = C.min_gap(lf.shape, leaves, skip=skip)
         r.check(f"clear_{lf.label}", not hits and gap >= 0.2, clashes=hits, min_gap=gap, nearest=near)
-    res = C.find(leaves, "CHARGE_SPLICE_AND_LEADS_RESERVE")
-    r.check("splice_reserve_clear", not C.clashes(res.shape, leaves, skip=OWN), clashes=C.clashes(res.shape, leaves, skip=OWN))
 
-    # 5. Install: plate, boards and splice slide +X onto the rail with the rear panel off.
+    # 5. Install: plate and board slide +X onto the rail with the rear panel off.
     group = [(lf.label, lf.shape) for lf in subjects if "SCREW" not in lf.label and "INSERT" not in lf.label]
     hit = C.sweep(group, leaves, (-1, 0, 0), [0.3 + 1.0 * k for k in range(25)], skip=OWN + PANEL)
     r.check("slides_in_from_rear_panel_off", hit is None, first_hit=hit)
 
     # 6. Body lowering onto the chassis with the rear bay fitted: chassis-side parts only.
-    chassis_side = ("CHASSIS_V1_REFERENCE", "M2 head", "M3 yaw", "M7 IMU", "M12_JST_PA_3P")
+    chassis_side = ("CHASSIS_V1_REFERENCE", "M2 head", "M3 yaw", "M7 IMU")
     below = [lf for lf in leaves if any(k in "/".join(lf.path) for k in chassis_side)]
     hit = C.sweep([(lf.label, lf.shape) for lf in subjects], below, (0, 0, 1), [1.0 * k for k in range(0, 81, 2)])
     r.check("body_lowering_with_rear_bay", hit is None, first_hit=hit)

@@ -4,7 +4,8 @@ import module_checks as C
 import d109_routes as R
 from body_harness_endpoints import resolve
 
-IGNORE = ("HARNESS_", "M12_BALANCE_", "CHARGE_SPLICE_AND_LEADS_RESERVE")
+IGNORE = ("HARNESS_",)
+PAD_MODULE = {"M1": "M1_POLOLU", "M4": "M4_POLOLU", "M5": "M5_POLOLU"}   # D-158: a wire may touch the board it is soldered to
 
 
 def touches(a, b, pad=0.5):
@@ -51,7 +52,7 @@ def main():
     for name, (a, boxes, b) in R.CHAINS.items():
         bbs = [as_bb(R.box(entry, n)) for n in boxes]
         gaps = [f"{boxes[i]}->{boxes[i+1]}" for i in range(len(bbs) - 1) if not touches(bbs[i], bbs[i + 1], 0.0)]
-        start = a is None or touches(bbs[0], ends[a]["box"])
+        start = a is None or touches(bbs[0], ends[a]["box"], 2.0 if a.endswith("_PADS") else 0.5)   # the pads sit just above the box
         end = touches(bbs[-1], ends[b]["box"])
         r.check(f"chain {name}", not gaps and start and end, gaps=gaps, start=start, end=end)
     r.finish()

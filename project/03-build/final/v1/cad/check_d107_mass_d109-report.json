@@ -1,6 +1,6 @@
 {
  "script": "check_d107_mass_d109",
- "passed": 2,
+ "passed": 3,
  "total": 3,
  "rows": [
   {
@@ -205,7 +205,7 @@
       -30.0,
       113.0
      ],
-     "E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g of the HDMI lead"
+     "E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g for the ribbon plug (4 g) and the folded half of the ribbon"
     ],
     [
      "M006 prior CSI allowance removed",
@@ -221,39 +221,29 @@
      "B0091 head board, ribbon and HDMI share",
      11.8,
      [
-      -8.5813,
-      -20.0,
-      258.5
+      -6.5813,
+      4.0,
+      260.3
      ],
-     "E 4.3 g adapter + .5 g static ribbon + 7 g HDMI share"
+     "E 4.3 g adapter + .5 g static ribbon + 7 g for the ribbon plug (4 g) and its share of the ribbon"
     ],
     [
      "lower skin opening and collar",
-     0.0722,
+     -0.3546,
      [
-      8.0187,
+      10.1187,
       0,
-      191.5
+      192.5
      ],
      "E exact signed CAD volume change at collar centre"
     ],
     [
      "roof camera cradle",
-     2.6852,
+     2.4275,
      [
-      -8.5813,
-      -20.5734,
-      265.369
-     ],
-     "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
-    ],
-    [
-     "head clamp jaw",
-     0.9621,
-     [
-      11.7378,
-      0.0,
-      193.627
+      -6.5813,
+      4.6343,
+      266.2845
      ],
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
@@ -278,24 +268,14 @@
      "E authored volume \u00d7 PETG 1.20; complete mounting envelope conservatively counted"
     ],
     [
-     "head clamp screws and inserts",
-     0.7,
+     "neck relief cable tie and foam",
+     0.3,
      [
-      8.0187,
+      5.6187,
       0,
       193.5
      ],
-     "E two M2\u00d78 plus two M2\u00d73 brass inserts"
-    ],
-    [
-     "head clamp silicone liners",
-     0.03,
-     [
-      8.0187,
-      0,
-      195.0
-     ],
-     "E two thin silicone half liners"
+     "E one 2.5 mm nylon tie, one foam strip (D-158)"
     ],
     [
      "B0091 retaining ties",
@@ -311,91 +291,11 @@
      "B0091 head retaining tie",
      0.1,
      [
-      -8.5813,
-      -20.0,
-      258.5
+      -6.5813,
+      4.0,
+      260.3
      ],
      "E one 2.5 mm nylon tie"
-    ],
-    [
-     "D-109 W03r_JBAT_TO_CHARGE_SPLICE_POS_AWG16",
-     1.6,
-     [
-      -34.9,
-      -30.4,
-      76.8
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W03r_JBAT_TO_CHARGE_SPLICE_NEG_AWG16",
-     1.46,
-     [
-      -29.5,
-      -30.1,
-      73.5
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W04_CHARGE_SPLICES_TO_XT30_2XAWG16",
-     3.6,
-     [
-      -43.0,
-      -22.1,
-      75.5
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W05_POS_SPLICE_TO_M1_VIN_AWG16",
-     0.97,
-     [
-      -43.5,
-      -19.9,
-      84.5
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W05_M1_VOUT_TO_POS_STAR_AWG16",
-     0.78,
-     [
-      -37.8,
-      3.7,
-      79.9
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W05c_STARS_TO_JCHASSIS_2XAWG16",
-     2.61,
-     [
-      -22.8,
-      21.1,
-      69.3
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W05b_STARS_TO_M4_2XAWG18",
-     0.9,
-     [
-      -18.5,
-      10.6,
-      72.1
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W05b_STARS_TO_M5_2XAWG18",
-     1.33,
-     [
-      -18.5,
-      -3.2,
-      72.1
-     ],
-     "E routed body harness (check_d109_mass)"
     ],
     [
      "D-109 W10_M4_TO_PI5_USBC_2XAWG18",
@@ -408,32 +308,22 @@
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 W05s_M5_TO_SHARED_5V_2XAWG18",
-     0.89,
+     "D-109 W11_M5_TO_SS34_2XAWG22",
+     0.42,
      [
-      -6.4,
-      -32.1,
-      73.7
+      0.8,
+      -36.2,
+      77.5
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 W11_SHARED_5V_TO_SS34_2XAWG22",
-     0.37,
+     "D-109 W14_M5_TO_NECK_DISPLAY_PLUG_2XAWG22",
+     1.08,
      [
-      4.7,
-      -38.4,
-      78.2
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W14_SHARED_5V_TO_NECK_DISPLAY_PLUG_2XAWG22",
-     1.07,
-     [
-      -24.6,
-      -35.6,
-      97.0
+      -22.6,
+      -34.7,
+      93.9
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -458,52 +348,52 @@
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 W12_SHARED_5V_TO_AMP_2XAWG22",
-     1.69,
+     "D-109 W12_M5_TO_AMP_2XAWG22",
+     1.75,
      [
-      43.0,
-      21.1,
-      92.1
+      38.1,
+      16.5,
+      90.5
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 W27_HUB_TO_MIC_FRONT_L_6XAWG28",
-     1.44,
+     "D-109 W27_HUB_TO_MIC_FRONT_L_5XAWG28",
+     1.48,
      [
-      65.7,
+      63.6,
+      56.4,
+      115.7
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 W27_HUB_TO_MIC_FRONT_R_5XAWG28",
+     2.27,
+     [
+      65.6,
+      0.5,
+      117.0
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 W27_HUB_TO_MIC_REAR_L_5XAWG28",
+     1.97,
+     [
+      63.6,
       56.3,
-      114.8
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W27_HUB_TO_MIC_FRONT_R_6XAWG28",
-     2.23,
-     [
-      67.3,
-      0.4,
       116.2
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 W27_HUB_TO_MIC_REAR_L_6XAWG28",
-     1.94,
+     "D-109 W27_HUB_TO_MIC_REAR_R_5XAWG28",
+     2.67,
      [
-      65.7,
-      56.2,
-      115.2
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 W27_HUB_TO_MIC_REAR_R_6XAWG28",
-     2.63,
-     [
-      67.3,
-      0.5,
-      116.6
+      65.6,
+      0.6,
+      117.4
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -529,11 +419,11 @@
     ],
     [
      "D-109 W25_PI_PINS_TO_DOT_BOARD_3XAWG28",
-     0.83,
+     0.66,
      [
-      43.6,
-      -20.4,
-      102.4
+      21.9,
+      -22.9,
+      106.0
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -559,11 +449,11 @@
     ],
     [
      "D-109 W40_PI_PIN33_TO_POWER_SWITCH_OFF_2XAWG28",
-     0.4,
+     0.43,
      [
-      1.9,
-      1.1,
-      108.8
+      -3.4,
+      0.2,
+      110.4
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -578,16 +468,6 @@
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 W48_PLUS_STAR_30K_TO_DOT_BOARD_BATTERY_AWG28",
-     0.22,
-     [
-      9.8,
-      -14.1,
-      78.4
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
      "D-109 W49_DOT_BOARD_TO_NECK_SERVO_DATA_AND_RS485_4XAWG28",
      0.59,
      [
@@ -598,42 +478,62 @@
      "E routed body harness (check_d109_mass)"
     ],
     [
+     "D-109 W03r_JBAT_TO_POWER_SWITCH_2XAWG16",
+     3.28,
+     [
+      -31.0,
+      -14.6,
+      76.7
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 W05c_POWER_SWITCH_TO_JCHASSIS_2XAWG16",
+     3.32,
+     [
+      -28.9,
+      12.5,
+      69.9
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 W05b_POWER_SWITCH_TO_M4_2XAWG20",
+     0.95,
+     [
+      -22.1,
+      6.3,
+      74.2
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 W05b_POWER_SWITCH_TO_M5_2XAWG20",
+     0.97,
+     [
+      -20.8,
+      -25.0,
+      74.8
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 W48_M5_INPUT_30K_TO_DOT_BOARD_BATTERY_AWG28",
+     0.13,
+     [
+      18.1,
+      -36.9,
+      76.7
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
      "D-109 ties and sleeve",
      3.0,
      [
-      5.9,
-      -5.7,
-      91.1
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE",
-     1.5,
-     [
-      -37.5,
-      -34.0,
-      77.0
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 D109_SHARED_5V_POS_SPLICE_ENVELOPE",
-     1.2,
-     [
-      -12.0,
-      -38.2,
-      77.6
-     ],
-     "E routed body harness (check_d109_mass)"
-    ],
-    [
-     "D-109 D109_SHARED_5V_NEG_SPLICE_ENVELOPE",
-     1.2,
-     [
-      -12.0,
-      -43.4,
-      77.6
+      11.9,
+      -2.6,
+      93.9
      ],
      "E routed body harness (check_d109_mass)"
     ],
@@ -658,18 +558,48 @@
      "E routed body harness (check_d109_mass)"
     ],
     [
-     "D-109 D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE",
-     2.4,
+     "D-109 D158_MIC_JUMPER_SOCKETS_1_E",
+     1.2,
      [
-      56.1,
-      49.2,
-      111.0
+      54.9,
+      44.9,
+      104.1
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 D158_MIC_JUMPER_SOCKETS_2_E",
+     1.2,
+     [
+      54.9,
+      53.9,
+      104.1
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 D158_MIC_JUMPER_SOCKETS_3_E",
+     1.2,
+     [
+      54.9,
+      44.9,
+      115.6
+     ],
+     "E routed body harness (check_d109_mass)"
+    ],
+    [
+     "D-109 D158_MIC_JUMPER_SOCKETS_4_E",
+     1.2,
+     [
+      54.9,
+      53.9,
+      115.6
      ],
      "E routed body harness (check_d109_mass)"
     ],
     [
      "D-109 share of HARNESS_AND_FASTENERS allowance",
-     -47.63,
+     -40.55,
      [
       20.0,
       0.0,
@@ -831,9 +761,9 @@
      "D-131 splice and Feetech tail",
      0.6,
      [
-      0.5787,
-      15.23,
-      250.43
+      -4.3413,
+      16.52,
+      246.05
      ],
      "E (check_d131_servo_hub)"
     ],
@@ -848,7 +778,7 @@
      "E (check_d131_servo_hub)"
     ]
    ],
-   "net_delta_g": 8.7341,
+   "net_delta_g": 6.6575,
    "retained_allowances": "M020 wires and fanout 15 g; M008 C2 20 g is taken out by D-157",
    "note": "D/E estimates only; D-095 baseline before D-104/105; full 360\u00b0 yaw and actual 1\u00b0 pitch/roll centroid sweep"
   },
@@ -856,92 +786,108 @@
    "check": "mass_and_tipping",
    "ok": true,
    "steel": {
-    "mass_g": 2644.9747,
+    "mass_g": 2630.0281,
     "com_mm": [
-     18.3388,
-     0.6791,
-     109.3002
+     18.7021,
+     1.033,
+     109.5003
     ],
-    "worst_yaw_a_tip": 1.6328,
+    "worst_yaw_a_tip": 1.6538,
     "pose_yaw_pitch_roll": [
-     39,
-     13,
+     48,
+     18,
      -21
     ],
-    "margin_pct": 3.1958,
+    "margin_pct": 4.523,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
-   "copper": {
-    "mass_g": 2656.0194,
+   "no_weight": {
+    "mass_g": 2548.9017,
     "com_mm": [
-     18.5703,
-     0.6763,
-     109.0224
+     16.9421,
+     1.0659,
+     111.6328
     ],
-    "worst_yaw_a_tip": 1.6579,
+    "worst_yaw_a_tip": 1.4669,
     "pose_yaw_pitch_roll": [
-     39,
-     13,
+     48,
+     16,
      -21
     ],
-    "margin_pct": 4.7777,
+    "margin_pct": -7.288,
+    "poses": 1068120,
+    "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
+   },
+   "wheel_weights": {
+    "mass_g": 2616.9017,
+    "com_mm": [
+     18.3936,
+     1.0382,
+     109.8286
+    ],
+    "worst_yaw_a_tip": 1.6212,
+    "pose_yaw_pitch_roll": [
+     48,
+     18,
+     -21
+    ],
+    "margin_pct": 2.4625,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "minimum": 1.5823,
-   "ballast_choice": "steel restored",
    "required_margin_pct": 1.5,
-   "steel_release_margin_pct": 3.0
+   "note": "steel: the old 80 g bar, kept as the reference the other checks read. no_weight is how the robot is built: firmware caps the acceleration (FW-B5) until the tip test; the weights go in only if it asks for them"
   },
   {
    "check": "original_register_bound_and_camera_mass_sensitivity",
-   "ok": false,
+   "ok": true,
    "original_register_bound": {
-    "mass_g": 2644.9747,
+    "mass_g": 2630.0281,
     "com_mm": [
-     18.3388,
-     0.6791,
-     109.3002
+     18.7021,
+     1.033,
+     109.5003
     ],
-    "a_tip": 1.646,
-    "worst_pose_a_tip": 1.6218,
-    "margin_pct": 2.5003,
+    "a_tip": 1.6755,
+    "worst_pose_a_tip": 1.6513,
+    "margin_pct": 4.3604,
     "extra_camera_g": 0.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "original_register_extra10g": {
-    "mass_g": 2654.9747,
+    "mass_g": 2640.0281,
     "com_mm": [
-     18.2374,
-     0.6012,
-     109.8622
+     18.6064,
+     1.0442,
+     110.0715
     ],
-    "a_tip": 1.6285,
-    "worst_pose_a_tip": 1.6046,
-    "margin_pct": 1.4101,
+    "a_tip": 1.6583,
+    "worst_pose_a_tip": 1.6342,
+    "margin_pct": 3.2857,
     "extra_camera_g": 10.0,
     "method": "D095 original register bound, unchanged source-head radii; final delta centroids stationary"
    },
    "actual_moving_frame_extra10g": {
-    "mass_g": 2654.9747,
+    "mass_g": 2640.0281,
     "com_mm": [
-     18.2374,
-     0.6012,
-     109.8622
+     18.6064,
+     1.0442,
+     110.0715
     ],
-    "worst_yaw_a_tip": 1.6194,
+    "worst_yaw_a_tip": 1.6374,
     "pose_yaw_pitch_roll": [
-     31,
-     -2,
+     46,
+     5,
      -21
     ],
-    "margin_pct": 2.3489,
+    "margin_pct": 3.482,
     "poses": 1068120,
     "method": "actual frame centroids over 1 degree pitch/roll grid to hard stops, full 360 degree yaw"
    },
    "steel_release_margin_pct": 3.0,
-   "original_register_extra10g_clears_3pct": false,
+   "original_register_extra10g_clears_3pct": true,
    "physical_release": "HOLD: original register all10g-in-head sensitivity is below3%; weigh/dress actual cable and validate physical tipping",
    "note": "PASS records nominal>=3%, moving-frame adverse>=3% and legacy adverse>=1.5% operating minimum; it does NOT assert every method/scenario clears3%"
   }

@@ -15,35 +15,28 @@ from build123d import Compound
 
 import d109_routes as R
 import d157_no_custom_boards as D157
+import d158_home_build as D158
 from chassis_harness import _tube
 
 # chain -> (label, radius, colour, class, group, g/m)
 WIRES = {
-    "W03r": ("W03r_JBAT_TO_CHARGE_SPLICE_POS_AWG16", 1.0, "#cf413a", "power", "Rear-bay power", 14),
-    "W03r-": ("W03r_JBAT_TO_CHARGE_SPLICE_NEG_AWG16", 1.0, "#30343a", "power", "Rear-bay power", 14),
-    "W04": ("W04_CHARGE_SPLICES_TO_XT30_2XAWG16", 2.0, "#e07a3a", "power", "Rear panel", 28),
-    "W05 M1": ("W05_POS_SPLICE_TO_M1_VIN_AWG16", 1.0, "#cf413a", "power", "Rear-bay power", 14),
-    "W05 stars": ("W05_M1_VOUT_TO_POS_STAR_AWG16", 1.0, "#cf413a", "power", "Rear-bay power", 14),
-    "W05c": ("W05c_STARS_TO_JCHASSIS_2XAWG16", 2.0, "#a8322c", "power", "Rear-bay power", 28),
-    "W05b M4": ("W05b_STARS_TO_M4_2XAWG18", 1.8, "#c25a3a", "power", "Tray 5 V", 18),
-    "W05b M5": ("W05b_STARS_TO_M5_2XAWG18", 1.8, "#c25a3a", "power", "Tray 5 V", 18),
     "W10": ("W10_M4_TO_PI5_USBC_2XAWG18", 1.8, "#d98b3a", "power", "Tray 5 V", 18),
-    "W05s": ("W05s_M5_TO_SHARED_5V_2XAWG18", 1.8, "#d98b3a", "power", "Tray 5 V", 18),
-    "W11": ("W11_SHARED_5V_TO_SS34_2XAWG22", 1.3, "#e0a13a", "power", "Tray 5 V", 8),
-    "W14": ("W14_SHARED_5V_TO_NECK_DISPLAY_PLUG_2XAWG22", 1.8, "#e0a13a", "power", "Riser to the neck", 8),
+    "W11": ("W11_M5_TO_SS34_2XAWG22", 1.3, "#e0a13a", "power", "Tray 5 V", 8),
+    "W14": ("W14_M5_TO_NECK_DISPLAY_PLUG_2XAWG22", 1.8, "#e0a13a", "power", "Riser to the neck", 8),
     "W13": ("W13_JS18H_TO_NECK_SERVO_PLUG_6V3_2XAWG20", 1.6, "#d8a344", "power", "Riser to the neck", 12),
     "W17": ("W17_JS18Y_TO_YAW_SPLICES_11V1_2XAWG20", 1.6, "#a77ac4", "power", "Riser to the neck", 12),
-    "W12": ("W12_SHARED_5V_TO_AMP_2XAWG22", 1.3, "#e0a13a", "power", "Audio", 8),
-    "W27 FL": ("W27_HUB_TO_MIC_FRONT_L_6XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
-    "W27 FR": ("W27_HUB_TO_MIC_FRONT_R_6XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
-    "W27 RL": ("W27_HUB_TO_MIC_REAR_L_6XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
-    "W27 RR": ("W27_HUB_TO_MIC_REAR_R_6XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
+    "W12": ("W12_M5_TO_AMP_2XAWG22", 1.3, "#e0a13a", "power", "Audio", 8),
+    "W27 FL": ("W27_HUB_TO_MIC_FRONT_L_5XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
+    "W27 FR": ("W27_HUB_TO_MIC_FRONT_R_5XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
+    "W27 RL": ("W27_HUB_TO_MIC_REAR_L_5XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
+    "W27 RR": ("W27_HUB_TO_MIC_REAR_R_5XAWG28", 1.2, "#b48fd4", "audio", "Audio", 7.2),
     "W28": ("W28_AMP_TO_SPEAKER_TWISTED_2XAWG22", 1.3, "#c59bd7", "audio", "Audio", 8),
 }
 WIRES.update(D157.WIRES)      # D-157: wires that took over from the custom boards; most are polylines, not box chains
+WIRES.update(D158.WIRES)      # D-158: rear power straight onto the power switch; battery sense from M5's input
 TERMINATION = 15.0           # per end: strip, crimp/solder, strain relief (E)
 BODY_LIFT_SLACK = 40.0        # H-08 withdrawable slack at a body-lift plug end
-SERVICE = {"W04": 52.4, "W27 FL": 40.0, "W27 FR": 40.0, "W27 RL": 40.0, "W27 RR": 40.0,
+SERVICE = {"W27 FL": 40.0, "W27 FR": 40.0, "W27 RL": 40.0, "W27 RR": 40.0,
            "W25": 40.0, "W26": 40.0, "W40 off": 40.0, "W40 switch": 50.0}   # panel withdrawal; shell-lift plugging; unplugging at the Pi's pins (E)
 
 
@@ -63,12 +56,12 @@ def chain_ends(chain):
 
 
 POLY_ENDS = {"W11 dot": ("SS34", "DOT_BOARD"), "W25": ("PI_PINS", "DOT_BOARD"), "W26": ("PI_PINS", "HUB_W26_PADS"),
-             "W41": ("FAN", None), "W40 off": ("PI_PINS", "M1"), "W48": ("STAR_POS", "DOT_BOARD"), "W49": ("DOT_BOARD", "NECK_SERVO")}
+             "W41": ("FAN", None), "W40 off": ("PI_PINS", "M1"), "W49": ("DOT_BOARD", "NECK_SERVO"), **D158.POLY_ENDS}
 
 
 def centreline(entry, ends, chain):
     if chain in POLY_ENDS:
-        return [tuple(p) for p in D157.routes()["body"][chain]]
+        return [tuple(p) for p in {**D157.routes()["body"], **D158.routes()}[chain]]
     a, names, z = R.CHAINS[chain]
     boxes = [R.box(entry, n) for n in names]
     pts = [_clamp(ends[a]["mouth"], boxes[0]) if a else _mid(boxes[0])]
@@ -116,7 +109,7 @@ def build_body_harness(entry, ends=None):
     groups = {}
     for chain, pts in shell_dressed().items():
         groups.setdefault("Audio, shell-dressed", []).append(
-            entry._tag(_tube(pts, 1.2), WIRES[chain][0].replace("_6XAWG28", "_SHELL_RUN_6XAWG28"), "#9b74c2"))
+            entry._tag(_tube(pts, 1.2), WIRES[chain][0].replace("_5XAWG28", "_SHELL_RUN_5XAWG28"), "#9b74c2"))
     for chain, pts in paths(entry, ends).items():
         label, r, colour, _, group, _ = WIRES[chain]
         groups.setdefault(group, []).append(entry._tag(_tube(pts, r), label, colour))

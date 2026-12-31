@@ -231,7 +231,6 @@ WIRES = {
     "W41": ("W41_FAN_TO_AMP_5V_PINS_2XAWG28", 0.9, "#55a8a9", "power", "Audio", 2.4),
     "W40 off": ("W40_PI_PIN33_TO_POWER_SWITCH_OFF_2XAWG28", 0.8, "#9bba71", "signal", "Compute signals", 2.4),
     "W40 switch": ("W40_RED_BUTTON_TO_POWER_SWITCH_2XAWG24", 0.9, "#9bba71", "signal", "Rear panel", 3.4),
-    "W48": ("W48_PLUS_STAR_30K_TO_DOT_BOARD_BATTERY_AWG28", 0.8, "#c25a3a", "signal", "Compute signals", 1.2),
     "W49": ("W49_DOT_BOARD_TO_NECK_SERVO_DATA_AND_RS485_4XAWG28", 1.2, "#c59bd7", "signal", "Compute signals", 4.8),
 }
 

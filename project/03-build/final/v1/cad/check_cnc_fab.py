@@ -3,8 +3,8 @@
 For every machined part the droid carries, the part as the droid draws it is taken
 from the built trees, moved into the fab frame and compared with the fab source:
 
-- CH-013 ballast bar and BO-047 pinion shaft (with its D-125 flat): chassis + body
-  droid tree (module_checks.droid_tree) against export_cnc_fab's nominal() shapes;
+- BO-047 pinion shaft (with its D-125 flat; the CH-013 bar left the robot with D-158):
+  chassis + body droid tree (module_checks.droid_tree) against export_cnc_fab's nominal() shapes;
 - CH-012 stub and CH-052 cap: the same tree against the STEPs on disk
   (export_axle_fab frame);
 - HD-009 pivot pin and HD-034 roll spindle (with the D-120 rear flat): the head
@@ -30,7 +30,6 @@ FAB = Path(__file__).resolve().parent.parent / "fab"
 TOL = 1e-2
 PACK = {   # part -> files the shop needs
     "CH-012_stub": [".step", "_drawing.pdf"],
-    "CH-013_ballast_bar": [".step", "_drawing.pdf"],
     "CH-052_cap": [".step", ".dxf", "_drawing.pdf"],
     "BO-047_pinion_shaft": [".step", "_drawing.pdf"],
     "BO-046_fixed_pinion_half": [".step", ".dxf", "_drawing.pdf"],   # droid match in check_d125_pinion_dbore
@@ -73,10 +72,7 @@ def main():
         r.check(f"{name}_step_is_current", d < TOL, symdiff_mm3=d, volume=now.volume)
 
     # --- Chassis + body droid tree -----------------------------------------
-    entry, _, leaves = C.droid_tree(with_modules=False, revb_pcb08=False)
-    bar = by_bbox(C.find(leaves, "BALLAST_STEEL_BAR").shape.rotate(Axis.Z, 90))   # droid Y -> fab X
-    d, _ = symdiff(bar, F.ballast_bar(nominal=True))
-    r.check("CH-013_matches_droid_bar", d < TOL, symdiff_mm3=d, droid_volume=bar.volume)
+    entry, _, leaves = C.droid_tree(with_modules=False)
     import d125_pinion_dbore as P125   # the flat moves the bbox centre, so place it on its axis
     shaft = C.find(leaves, "YAW_PINION_SHAFT_D5_STEEL").shape.moved(Location((-P125.PX, -P125.PY, -P125.Z0)))
     d, _ = symdiff(shaft, F.pinion_shaft(nominal=True))

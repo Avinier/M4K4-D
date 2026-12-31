@@ -7,20 +7,15 @@ check_d109_placements.py.
 
 from build123d import Box, Cylinder, Location
 
-# B-07: the unswitched negative charge splice, beside the existing + splice
-# (axis -45.6, -34), forward of the rear plate and above the cross rail.
-NEG_CHARGE_SPLICE = dict(axis=(-37.5, -34.0), r=3.25, z=(70.0, 84.0))   # under the compute tray (Z 84.5)
+from d158_home_build import mic_pin_boxes
 
-# B-02: shared-5 V +/- splices (one AWG18 feed in, three outputs: W11, W12, W14)
-# under the compute tray, -Y of M5, axis along X; SS34 potted joint on W11.
-SHARED_5V = {"POS": (-12.0, -38.2, 77.6), "NEG": (-12.0, -43.4, 77.6)}   # Z 75.1-80.1: above the J-S18 body-lead reserve (Z 75)   # NEG stays Y > -46: C3 plug layer
-SHARED_5V_R, SHARED_5V_LEN = 2.5, 16.0   # X -20..-4: W10 drops through the tray at X -3..3
+# D-158: B-07 (charge splice) and B-02 (shared 5 V splices) are gone: the wires solder to the power switch and to M5.
 SS34_POTTED = dict(centre=(12.0, -38.5, 75.5), r=3.0, length=18.0)
 
 # B-01: audio hub v2 replaces the M13 perfboard. Below it the fuse-holder envelope
 # tops out at Z 99; beyond Y 58.5 is the frame's front +Y post. So the board grows
-# only down to Z 99.5 (18.5 x 23). Parts side (-X): four 2.54 mm 2x3 latching
-# headers (Molex C-Grid III class, U) in a 2x2 grid, mated plugs toward -X, plugged
+# only down to Z 99.5 (18.5 x 23). Parts side (-X): four 2 x 3 pin blocks (D-158; were
+# latching headers), each taking a taped block of five jumper sockets toward -X, plugged
 # through the front aperture in the D-037 order. Resistors are 0805 SMD on the
 # bracket side in the 1.5 mm boss gap. The two M2 screws are dropped (they sit in
 # the header area); the board is held in a printed cradle on the bracket bosses
@@ -29,7 +24,6 @@ SS34_POTTED = dict(centre=(12.0, -38.5, 75.5), r=3.0, length=18.0)
 # shell inboard of |Y| 70.3 hits the frame's upper side rail as the shell lowers.
 # B-08: no W28 inline break since D-157: the speaker lead comes off at the amplifier's screw terminal.
 HUB_V2_BOARD = (63.2, 64.8, 40.0, 58.5, 99.5, 122.5)
-MIC_HEADERS_MATED = (49.0, 63.2, 40.5, 58.0, 100.0, 122.0)
 
 
 def _box(b):
@@ -40,15 +34,10 @@ def _box(b):
 def parts(tag):
     """[(label, shape)] tagged with the entry's _tag(shape, label, colour)."""
     out = []
-    a, r, (z0, z1) = NEG_CHARGE_SPLICE["axis"], NEG_CHARGE_SPLICE["r"], NEG_CHARGE_SPLICE["z"]
-    out.append(tag(Cylinder(r, z1 - z0).moved(Location((a[0], a[1], (z0 + z1) / 2))),
-                   "D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE", "#202020"))
-    for pol, xyz in SHARED_5V.items():
-        out.append(tag(Cylinder(SHARED_5V_R, SHARED_5V_LEN, rotation=(0, 90, 0)).moved(Location(xyz)),
-                       f"D109_SHARED_5V_{pol}_SPLICE_ENVELOPE", "#8B1E1E" if pol == "POS" else "#202020"))
     s = SS34_POTTED
     out.append(tag(Cylinder(s["r"], s["length"], rotation=(0, 90, 0)).moved(Location(s["centre"])),
                    "D109_W11_SS34_POTTED_JOINT_ENVELOPE", "#555555"))
     out.append(tag(_box(HUB_V2_BOARD), "D109_AUDIO_HUB_V2_PERFBOARD", "#C8A060"))
-    out.append(tag(_box(MIC_HEADERS_MATED), "D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE", "#F4F1E6"))
+    for k, b in enumerate(mic_pin_boxes(), start=1):
+        out.append(tag(_box(b), f"D158_MIC_JUMPER_SOCKETS_{k}_E", "#2E3336"))
     return out

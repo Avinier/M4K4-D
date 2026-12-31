@@ -1,96 +1,8 @@
 {
  "script": "check_body_harness",
- "passed": 68,
- "total": 68,
+ "passed": 58,
+ "total": 58,
  "rows": [
-  {
-   "check": "W03r vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W03r no reversal",
-   "ok": true,
-   "worst_turn_deg": 71.0
-  },
-  {
-   "check": "W03r- vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W03r- no reversal",
-   "ok": true,
-   "worst_turn_deg": 71.8
-  },
-  {
-   "check": "W04 vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W04 no reversal",
-   "ok": true,
-   "worst_turn_deg": 87.2
-  },
-  {
-   "check": "W05 M1 vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W05 M1 no reversal",
-   "ok": true,
-   "worst_turn_deg": 87.9
-  },
-  {
-   "check": "W05 stars vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W05 stars no reversal",
-   "ok": true,
-   "worst_turn_deg": 79.9
-  },
-  {
-   "check": "W05c vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W05c no reversal",
-   "ok": true,
-   "worst_turn_deg": 62.2
-  },
-  {
-   "check": "W05b M4 vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W05b M4 no reversal",
-   "ok": true,
-   "worst_turn_deg": 55.2
-  },
-  {
-   "check": "W05b M5 vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W05b M5 no reversal",
-   "ok": true,
-   "worst_turn_deg": 83.5
-  },
   {
    "check": "W10 vs assembly",
    "ok": true,
@@ -103,17 +15,6 @@
    "worst_turn_deg": 90.0
   },
   {
-   "check": "W05s vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W05s no reversal",
-   "ok": true,
-   "worst_turn_deg": 46.1
-  },
-  {
    "check": "W11 vs assembly",
    "ok": true,
    "hits": [],
@@ -122,7 +23,7 @@
   {
    "check": "W11 no reversal",
    "ok": true,
-   "worst_turn_deg": 5.4
+   "worst_turn_deg": 77.2
   },
   {
    "check": "W14 vs assembly",
@@ -166,7 +67,7 @@
   {
    "check": "W12 no reversal",
    "ok": true,
-   "worst_turn_deg": 102.3
+   "worst_turn_deg": 109.4
   },
   {
    "check": "W27 FL vs assembly",
@@ -177,7 +78,7 @@
   {
    "check": "W27 FL no reversal",
    "ok": true,
-   "worst_turn_deg": 86.5
+   "worst_turn_deg": 94.7
   },
   {
    "check": "W27 FR vs assembly",
@@ -188,7 +89,7 @@
   {
    "check": "W27 FR no reversal",
    "ok": true,
-   "worst_turn_deg": 90.0
+   "worst_turn_deg": 90.3
   },
   {
    "check": "W27 RL vs assembly",
@@ -199,7 +100,7 @@
   {
    "check": "W27 RL no reversal",
    "ok": true,
-   "worst_turn_deg": 86.5
+   "worst_turn_deg": 94.7
   },
   {
    "check": "W27 RR vs assembly",
@@ -245,7 +146,7 @@
   {
    "check": "W25 no reversal",
    "ok": true,
-   "worst_turn_deg": 84.1
+   "worst_turn_deg": 79.2
   },
   {
    "check": "W26 vs assembly",
@@ -278,7 +179,7 @@
   {
    "check": "W40 off no reversal",
    "ok": true,
-   "worst_turn_deg": 38.7
+   "worst_turn_deg": 45.8
   },
   {
    "check": "W40 switch vs assembly",
@@ -294,17 +195,6 @@
    "worst_turn_deg": 90.0
   },
   {
-   "check": "W48 vs assembly",
-   "ok": true,
-   "hits": [],
-   "keepout_beyond_terminal_zone_mm3": null
-  },
-  {
-   "check": "W48 no reversal",
-   "ok": true,
-   "worst_turn_deg": 110.9
-  },
-  {
    "check": "W49 vs assembly",
    "ok": true,
    "hits": [],
@@ -314,6 +204,61 @@
    "check": "W49 no reversal",
    "ok": true,
    "worst_turn_deg": 68.5
+  },
+  {
+   "check": "W03r vs assembly",
+   "ok": true,
+   "hits": [],
+   "keepout_beyond_terminal_zone_mm3": null
+  },
+  {
+   "check": "W03r no reversal",
+   "ok": true,
+   "worst_turn_deg": 82.6
+  },
+  {
+   "check": "W05c vs assembly",
+   "ok": true,
+   "hits": [],
+   "keepout_beyond_terminal_zone_mm3": null
+  },
+  {
+   "check": "W05c no reversal",
+   "ok": true,
+   "worst_turn_deg": 99.1
+  },
+  {
+   "check": "W05b M4 vs assembly",
+   "ok": true,
+   "hits": [],
+   "keepout_beyond_terminal_zone_mm3": null
+  },
+  {
+   "check": "W05b M4 no reversal",
+   "ok": true,
+   "worst_turn_deg": 68.2
+  },
+  {
+   "check": "W05b M5 vs assembly",
+   "ok": true,
+   "hits": [],
+   "keepout_beyond_terminal_zone_mm3": null
+  },
+  {
+   "check": "W05b M5 no reversal",
+   "ok": true,
+   "worst_turn_deg": 90.0
+  },
+  {
+   "check": "W48 vs assembly",
+   "ok": true,
+   "hits": [],
+   "keepout_beyond_terminal_zone_mm3": null
+  },
+  {
+   "check": "W48 no reversal",
+   "ok": true,
+   "worst_turn_deg": 71.1
   },
   {
    "check": "W27 FL segregated from power",
@@ -361,20 +306,20 @@
    "near": []
   },
   {
-   "check": "W48 segregated from power",
+   "check": "W49 segregated from power",
    "ok": true,
    "near": []
   },
   {
-   "check": "W49 segregated from power",
+   "check": "W48 segregated from power",
    "ok": true,
    "near": []
   },
   {
    "check": "lengths written",
    "ok": true,
-   "total_conductor_g_E": 37.6,
-   "wires": 28
+   "total_conductor_g_E": 32.0,
+   "wires": 23
   }
  ]
 }

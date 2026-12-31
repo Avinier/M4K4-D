@@ -18,7 +18,7 @@ import module_checks as C
 import d109_routes as R
 
 HERE = Path(__file__).resolve().parent
-PLUG_SECTION = (5.6, 8.1)
+PLUG_SECTION = (5.2, 7.7)   # D-158: five jumper sockets taped 3 + 2
 TRAY_SWEEP = 90.0
 PANEL_TRAVEL = 40.0
 UNPLUG_BEFORE_TRAY = {"W10", "W25", "W26", "W40 off", "W28"}   # Pi USB-C; the jumper sockets on the Pi's pins; W28 goes with the speaker
@@ -27,7 +27,7 @@ TRAY_RIDERS = ("COMPUTE_TRAY", "C0_", "PI5_", "PI_")   # move with the tray (Pi,
 MODULE_FIXINGS = ("M4_M2X4_BOARD_SCREW", "M5_M2X4_BOARD_SCREW", "M4_M2X6_FF_HEX_STANDOFF",
                   "M5_M2X6_FF_HEX_STANDOFF", "M4_M2X5_TRAY_SCREW", "M5_M2X5_TRAY_SCREW")   # removed from below
 LIFTS_ASIDE = ("J_S18_Y_XH_3WAY_BODY_HALF", "J_S18_H_XH_3WAY_BODY_HALF")   # body halves hang on their leads
-PANEL_PARTS = {"XT30": "W04", "MUSHROOM": "W40 switch"}
+PANEL_PARTS = {"MUSHROOM": "W40 switch"}   # D-158: no charge port in the panel
 PANEL_BREAKS = {}   # W40 has a 50 mm loop; undo the button's two terminal screws once the panel is out
 
 
@@ -38,9 +38,9 @@ def main():
             if row["check"].startswith("endpoint ")}
     lengths = {w["chain"]: w for w in json.loads((HERE / "body-harness-lengths.json").read_text())["wires"]}
     fixed = ("BODY_SHELL", "M9_", "HARNESS_", "D109_", "YAW_JUNCTION_")
-    # shell lift: the hub-end plug (2x3 C-Grid III housing, E 5.6 x 8.1 section) must be
+    # shell lift: the hub-end block (five jumper sockets, E 5.2 x 7.7 section) must be
     # drawn back along the lead's route as the shell rises. Every route box on the way
-    # must admit that section across its travel (two shorter sides >= 5.6 and >= 8.1).
+    # must admit that section across its travel (two shorter sides >= the section).
     for chain in ("W27 FL", "W27 FR", "W27 RL", "W27 RR"):
         tight = []
         for n in R.CHAINS[chain][1]:

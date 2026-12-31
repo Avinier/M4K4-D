@@ -12,11 +12,11 @@
    "check": "head_tie_motion_clear",
    "ok": true,
    "minimum_mm": [
-    8.1898,
+    4.1,
     "connected_pitch_frame_roll_servo_saddle",
     [
-     43.0,
-     -21.0
+     -25.0,
+     -10.5
     ]
    ],
    "poses": 45

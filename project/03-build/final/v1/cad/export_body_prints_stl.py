@@ -64,7 +64,7 @@ PARTS = (
     ("BO-020", "FRONT_SERVICE_PANEL_EXPOSED_SPEAKER", "ASA, white; taupe finish", (), "Bottom edge (-Z), standing as installed",
      "Speaker cup, gasket land and panel fasteners"),
     ("BO-021", "REAR_SERVICE_PANEL_OCTAGONAL", "ASA, white; taupe finish", (), "Bottom edge (-Z), standing as installed",
-     "XT30/XH port fit, button well and removal"),
+     "Button well and removal; plain, no charge ports (D-158)"),
     ("BO-024", "REAR_PANEL_BUTTON_AMBER_BEZEL", "ASA, white; signal-amber finish", (("Y", 90),),
      "Back (+X, glue) face down; the visible face prints on top", "Fit round the button well, flat glue face"),
     ("BO-008", "WHEEL_ARCH_POD_L", "ASA, white; ivory finish", (("X", -90),), "Outer face (+Y)", "Top Ø4.10 pilot, inserts, tyre running gap"),

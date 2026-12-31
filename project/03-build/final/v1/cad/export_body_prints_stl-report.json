@@ -358,13 +358,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 7180
+   "triangles": 6538
   },
   {
    "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_volume",
    "ok": true,
-   "mesh_mm3": 2827.68,
-   "cad_mm3": 2828.27
+   "mesh_mm3": 2106.85,
+   "cad_mm3": 2107.2
   },
   {
    "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_bed",
@@ -379,8 +379,8 @@
    "check": "YAW_DRIVE_HUB_ON_ST3215_HS_HORN_fits_A1",
    "ok": true,
    "size_mm": [
-    17.6,
-    17.6,
+    19.0,
+    19.0,
     16.35
    ]
   },
@@ -482,13 +482,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 51986
+   "triangles": 52010
   },
   {
    "check": "BODY_SHELL_volume",
    "ok": true,
-   "mesh_mm3": 142562.99,
-   "cad_mm3": 142505.09
+   "mesh_mm3": 142501.37,
+   "cad_mm3": 142443.65
   },
   {
    "check": "BODY_SHELL_bed",
@@ -544,13 +544,13 @@
    "ok": true,
    "open_edges": 0,
    "degenerate_dropped": 0,
-   "triangles": 4028
+   "triangles": 3956
   },
   {
    "check": "REAR_SERVICE_PANEL_OCTAGONAL_volume",
    "ok": true,
-   "mesh_mm3": 26959.11,
-   "cad_mm3": 26959.02
+   "mesh_mm3": 25259.14,
+   "cad_mm3": 25259.04
   },
   {
    "check": "REAR_SERVICE_PANEL_OCTAGONAL_bed",

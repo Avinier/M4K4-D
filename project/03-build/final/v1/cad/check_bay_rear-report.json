@@ -1,7 +1,7 @@
 {
  "script": "check_bay_rear",
- "passed": 20,
- "total": 20,
+ "passed": 18,
+ "total": 18,
  "rows": [
   {
    "check": "arms_on_rail_no_overlap",
@@ -115,18 +115,6 @@
    "clashes": [],
    "min_gap": 3.0,
    "nearest": "POWER_BUTTON_MUSHROOM_HEX_LOCKNUT_20_AF_ESTIMATED"
-  },
-  {
-   "check": "clear_CHARGE_SPLICE_HEATSHRUNK_AWG16",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 3.0,
-   "nearest": null
-  },
-  {
-   "check": "splice_reserve_clear",
-   "ok": true,
-   "clashes": []
   },
   {
    "check": "slides_in_from_rear_panel_off",

@@ -1,4 +1,4 @@
-"""D-107 W47: seven loose wires (twelve before D-157) and stripped HDMI pairs, no hose.
+"""D-107 W47: seven loose wires (twelve before D-157) and the flat camera ribbon (D-158), no hose.
 
 Nominal neutral route. Dynamic candidates and all clearances are checked by
 check_d107_neck.py; connector dress and cable life require physical acceptance.
@@ -36,7 +36,6 @@ FFC_SERVICE_ALLOWANCE=15.
 
 BODY_SERVO=[(2.,-37.5,116.6),(6.,-36.5,119.),(20.,-34.5,119.),(26.,-31.,118.5),(26.,-27.,118.),(28.,-24.,118.)]
 BODY_DISPLAY=[(4.,-25.9,116.9),(9.,-27.5,118.5),(20.,-29.5,118.5),(26.,-27.,118.),(28.,-24.,118.)]
-BODY_HDMI=[(53.,5.915,120.),(53.,14.,120.),(42.,14.,118.),(28.,8.,118.),(28.,-16.,118.)]
 
 
 def ribbon_segment(a,b,width_axis,width,thickness=.3):
@@ -46,7 +45,8 @@ def ribbon_segment(a,b,width_axis,width,thickness=.3):
     return Box((b-a).length,width,thickness).moved(Plane(origin=(a+b)*.5,x_dir=along,z_dir=normal).location)
 
 
-HEAD_FFC_POINTS=[(-67.,-33.915,72.6),(-67.,-25.,83.),(-67.,10.,83.),(-35.,10.,83.),(-35.,0.,83.),(-14.5,0.,83.)]
+# D-158: the adapter board is turned round: this ribbon starts at its +Y end, runs back over it and turns past its cradle.
+HEAD_FFC_POINTS=[(-65.,17.915,74.4),(-65.,9.,84.),(-65.,-17.5,84.),(-35.,-17.5,84.),(-35.,0.,83.),(-14.5,0.,83.)]
 BODY_FFC_POINTS=[(53.,-43.915,117.),(53.,-48.,117.),(53.,-48.,103.),(53.,-39.,103.),
                  (40.12,-39.,103.),(40.12,-39.,104.5),(53.,-39.,104.5),
                  (53.,-39.,106.),(40.12,-39.,106.),(40.12,-39.,107.5),
@@ -97,7 +97,7 @@ def body_ffc():
         sections.append(Wire.make_polygon([c-a-b,c+a-b,c+a+b,c-a+b],close=True))
     return [Solid.make_loft(sections,ruled=True)]
 
-LEAD_RADIUS={'HEAD_CAMERA_HDMI':1.8,'DISPLAY_POWER':1.,'DISPLAY_DATA':.8}
+LEAD_RADIUS={'DISPLAY_POWER':1.,'DISPLAY_DATA':.8}
 
 
 
@@ -106,14 +106,11 @@ def lead_paths():
     paths={}
     for name,points in doc['paths'].items():
         if points is None: raise ValueError(f'unrouted D-107 internal lead: {name}')
-        pts=[list(U.CLAMP),[U.CLAMP[0],0.,9.]]+points[1:]
-        # Clear the top of the jaw before the fan-out turns down to the floor.
+        pts=[list(U.CLAMP),[U.CLAMP[0],U.CLAMP[1],9.]]+points[1:]
+        # Clear the top of the wall before the fan-out turns down to the floor.
         if pts[2][2]<9.:pts[2][2]=9.
         paths[name]=pts
     paths['SERVO_ROLL']=paths['SERVO_ROLL'][:-2]+[[-28.,-12.,44.],list(SERVO_R_ANCHOR)]
-    # The routed lead used to stop 3.1 mm beyond the modeled plug face.
-    # Seat its last segment into the B0091 head HDMI plug envelope.
-    paths['HEAD_CAMERA_HDMI']=paths['HEAD_CAMERA_HDMI'][:-2]+[[-67.,29.,75.],[-67.,22.,75.],[-67.,15.5,75.]]
     # D-157: no head controller; DISPLAY_DATA is the display's RS-485 pair, to behind its -Y socket strip.
     return paths
 
@@ -146,8 +143,6 @@ def body_wire_paths(origin=None,include_neck=False):
         port=(2.,-40.+2.5*i,116.6) if i<3 else (4.,-29.71+2.54*(i-3),116.9)
         pts=[port,*fan[1:-1]]+[(x+dx,y+dy,z) for x,y,z in path]
         out.append((f"W47_{name}_AWG{awg}",pts,radius,colour))
-    cam=BODY_HDMI+body[2:]+neck[1:] if include_neck else BODY_HDMI+body[2:]
-    out.append(("W47_STRIPPED_HDMI_INNER_PAIRS_E",cam,1.45,"#b7b1a4"))
     return out
 
 
@@ -163,6 +158,9 @@ def build_head_harness(entry):
     leads.extend(entry._tag(sh,f'W47_CAMERA_HEAD_STATIC_FFC_{i}','#d6b480') for i,sh in enumerate(head_ffc(),1))
     leads.extend(entry._tag(sh.moved(Location(tuple(-v for v in origin))),f'W47_CAMERA_BODY_STATIC_FFC_{i}','#d6b480') for i,sh in enumerate(body_ffc(),1))
     return Compound(label="Harness",children=[Compound(label="Head wires",children=[
-        Compound(label="W47 seven loose wires and camera pairs",children=wires),
+        Compound(label="W47 seven loose wires",children=wires),
+        Compound(label="Camera ribbon (D-158)",children=[
+            entry._tag(sh.moved(Location(tuple(-v for v in origin))),f'W47_CAMERA_RIBBON_{name}','#d8d2c4')
+            for name,sh in U.ribbon_solids(origin)]),
         Compound(label="W47 head fan-out",children=leads),
         Compound(label="D-131 head servo bus",children=D131.harness(entry))])])

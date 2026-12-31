@@ -275,9 +275,9 @@ def steps():
     pf, block = hd("connected_pitch_frame"), hd("bearing_cartridge_trial$", "roll_bearing_[12]_", "roll_bearing_retainer", "bearing_retainer_M2x4", "cartridge_M2x25")
     rs, rss = hd("roll_STS3045M"), hd("roll_servo_ear")
     hc = hd("D120_ROLL_HORN_25T", "D120_ROLL_HUB_COLLAR", "D120_ROLL_HORN_TO_HUB")
-    spindle, cradle, centre = hd("rolling_spindle"), hd("connected_rolling_cradle", "roll_hard_stop"), hd("roll_coupler_centre")
+    spindle, cradle, centre = hd("rolling_spindle"), hd("connected_rolling_cradle", "D158_ROLL_STOP_PIN"), hd("roll_coupler_centre")
     ps = hd("pitch_STS3045M", "pitch_horn_25T")
-    pframe = pf + block + rs + rss + hc + centre + spindle + ps + hd("pitch_servo_ear", "pitch_hard_stop")
+    pframe = pf + block + rs + rss + hc + centre + spindle + ps + hd("pitch_servo_ear", "D158_PITCH_STOP_PIN")
     row("head", "roll horn + collar", "bearing block on, servo out", hc, pf + block, "free")
     row("head", "roll horn + collar", "bearing block on, servo bolted in", hc, pf + block + rs + rss, "trapped", .25, 9, 1)
     row("head", "roll servo", "from behind, collar waiting in the gap", rs, pf + block + hc, "free", .4, 40)
@@ -301,9 +301,8 @@ def steps():
     # Battery and nose
     pack = b("BATTERY_2S1P")
     row("chassis", "battery pack", "hatch and straps off, from below", pack, [r for r in without(chassis, pack) if not re.search("PACK_STRAP|HATCH", r["full"])], "free", .6, 40, 10)
-    bar = b("BALLAST_STEEL_BAR")
-    row("chassis", "balance bar", "hatch off, from below", bar, [r for r in chassis if not re.search("HATCH|BALLAST|BATTERY_2S1P|PACK_STRAP", r["full"])], "free", .4, 30, 5)
-    row("chassis", "balance-bar screw", "regulator plate on", b("BALLAST_M3_CSK_HEAD_L$", "BALLAST_M3_SHANK_L$"), without(chassis, bar), "trapped", .4, 25, 2)
+    weights = sel(B, "WHEEL_WEIGHT_STRIPS")   # D-158: stick-on weights instead of the bar, so the body can stay on
+    row("chassis", "balance weights", "hatch off, body on, from below", weights, [r for r in chassis + frame + foot if not re.search("HATCH", r["full"])], "free", .4, 30, 5)
     return rows
 
 

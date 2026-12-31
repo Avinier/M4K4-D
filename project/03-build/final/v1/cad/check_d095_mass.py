@@ -32,7 +32,7 @@ DROPPED_ROWS = ("PCB02_CHARGE_AND_SYSTEM_POWER", "CHARGE_INLET_PCB13", "PCB03_MO
 MODULE_MASS = {
     "M1_POLOLU_2813": (2.7, "D Pololu #2813 specs"),
     "M2_POLOLU_2572": (7.5, "D Pololu #2572 specs"),
-    "M3_POLOLU_2572": (7.5, "D Pololu #2572 specs"),
+    "M3_POLOLU_2890_U3V70A_11V1_YAW_BOARD": (3.9, "D Pololu #2890 specs (D-132, D-158)"),
     "M4_POLOLU_4082": (3.5, "D Pololu #4082 specs"),
     "M5_POLOLU_4082": (3.5, "D Pololu #4082 specs"),
     "M7_MPU6050_BREAKOUT_BOARD_UNMEASURED": (2.0, "E GY-521 class MPU-6050 breakout"),
@@ -41,11 +41,8 @@ MODULE_MASS = {
     "M9_INMP441_FRONT_R_BOARD": (1.0, "E INMP441 module"),
     "M9_INMP441_REAR_L_BOARD": (1.0, "E INMP441 module"),
     "M9_INMP441_REAR_R_BOARD": (1.0, "E INMP441 module"),
-    "M12_XT30U_FEMALE_CHARGE_PORT": (1.5, "E AMASS XT30U-F with solder cups"),
-    "M12_JST_XHP_3_BALANCE_PORT_PLUG": (0.5, "E XHP-3 with three SXH contacts"),
     "M12_JST_XHP_3_PACK_BALANCE_PLUG_PARKED": (0.5, "E XHP-3 with contacts, on the pack's short charge lead (D-156)"),
-    "CHARGE_SPLICE_HEATSHRUNK_AWG16": (4.4, "E butt splice 1.5 g + 2 x AWG16 x 150 mm XT30 leads 2.9 g"),
-    "D109_AUDIO_HUB_V2_PERFBOARD": (5.0, "E D-109 hub v2: 18.5 x 23 perfboard, four 2x3 latching headers, SMD resistors, wire ends (was M13 3.0 g)"),
+    "D109_AUDIO_HUB_V2_PERFBOARD": (5.0, "E D-109 hub v2: 18.5 x 23 perfboard, four pin blocks, resistors, wire ends (was M13 3.0 g)"),
 }
 # Leads with no solid: (mass g, centroid, evidence)
 EXTRA = {"CHARGE_LEAD_SHORT": (1.0, (47.0, 10.0, 48.0), "E half a 2S XH extension lead, about 0.13 m (D-156)")}

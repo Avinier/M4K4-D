@@ -1,7 +1,7 @@
 {
  "script": "check_d107_neck",
- "passed": 13,
- "total": 13,
+ "passed": 14,
+ "total": 14,
  "rows": [
   {
    "check": "opening_cuts_lower_skin_only",
@@ -18,7 +18,7 @@
    "ok": true,
    "solids": 1,
    "valid": true,
-   "volume_delta_mm3": 60.1914
+   "volume_delta_mm3": -295.464
   },
   {
    "check": "head_camera_mount_fused_to_roof",
@@ -27,19 +27,51 @@
    "valid": true
   },
   {
+   "check": "camera_ribbon_clear_over_45_poses",
+   "ok": true,
+   "minima": {
+    "Y": [
+     4.3192,
+     "yaw_turntable_disc_flush",
+     [
+      -17.0,
+      10.5
+     ]
+    ],
+    "P": [
+     2.7801,
+     "connected_pitch_frame_roll_servo_saddle",
+     [
+      43.0,
+      21.0
+     ]
+    ],
+    "R": [
+     0.8851,
+     "main_octagonal_skin_lower",
+     [
+      -8.5,
+      10.5
+     ]
+    ]
+   },
+   "radius_mm": 5.4,
+   "note": "half-width rod, worst way round at every point; the ribbon edge and its twist need the desk test"
+  },
+  {
    "check": "neck_clear_of_head_over_45_poses",
    "ok": true,
    "minima": {
     "Y": [
-     6.0652,
+     6.2543,
      "yaw_turntable_disc_flush",
      [
-      -8.5,
+      0.0,
       0.0
      ]
     ],
     "P": [
-     4.2553,
+     5.9935,
      "connected_pitch_frame_roll_servo_saddle",
      [
       0.0,
@@ -47,11 +79,11 @@
      ]
     ],
     "R": [
-     3.6833,
+     3.6019,
      "front_bezel_integral_camera_crown",
      [
       43.0,
-      -21.0
+      21.0
      ]
     ]
    },
@@ -63,10 +95,10 @@
    "check": "opening_edge_margin",
    "ok": true,
    "minimum_mm": [
-    4.6101,
+    3.8725,
     [
      43.0,
-     -21.0
+     21.0
     ]
    ],
    "opening": [
@@ -80,11 +112,11 @@
    "check": "free_length_slack",
    "ok": true,
    "free_mm": 95.0,
-   "longest_span_mm": 70.6785,
-   "margin_pct": 34.4115,
-   "bend_radius_min_mm": 9.5234,
+   "longest_span_mm": 67.5108,
+   "margin_pct": 40.7183,
+   "bend_radius_min_mm": 9.9604,
    "twist_deg_per_mm": 0.6421,
-   "solver_residual": 8.9697,
+   "solver_residual": 0.0001,
    "note": "solver force/torque are estimates, not an equilibrium certificate"
   },
   {
@@ -99,13 +131,13 @@
     "240": true,
     "300": true
    },
-   "leg_channel_edits": false
+   "leg_channel_edits": true
   },
   {
    "check": "camera_and_clamp_clear_of_pitch_and_yaw",
    "ok": true,
    "minimum_mm": [
-    2.1397,
+    2.7565,
     "COLLAR/connected_pitch_frame_roll_servo_saddle",
     [
      0.0,
@@ -115,56 +147,63 @@
    "clashes": []
   },
   {
-   "check": "clamp_grip_and_tool_access",
+   "check": "neck_tie_holds_ribbon_and_wires",
    "ok": true,
-   "hard_jaw_min_mm": 0.0428,
-   "tool_diameter_mm": 2.6,
-   "tool_reach_mm": 15,
+   "between_slots": [
+    -63.6,
+    -42.0
+   ],
+   "lie": {
+    "ribbon": [
+     -62.85,
+     -52.15
+    ],
+    "wires": [
+     -50.2,
+     -42.8
+    ]
+   },
+   "tie_in_wall_mm3": 0.0,
    "clashes": [],
-   "note": "soft silicone pads grip a bundle repacked/taped to6.8 +/-0.05mm; actual grip requires physical acceptance; remove front jaw along +X"
+   "note": "snug, not tight: the foam gives, the ribbon must not crease"
   },
   {
-   "check": "head_hdmi_lead_seated_in_plug",
+   "check": "head_ribbon_run_clear_and_reaches_its_plug",
    "ok": true,
-   "terminal_overlap_mm3": 4.2242,
-   "terminal": [
-    -67.0,
-    15.5,
-    75.0
-   ],
-   "note": "plug is an E housing envelope; received cable exit and strain relief still need checking"
+   "nearest": {
+    "Y": [
+     9.0,
+     null,
+     null
+    ],
+    "P": [
+     1.825,
+     "connected_pitch_frame_roll_servo_saddle",
+     [
+      0.0,
+      21.0
+     ]
+    ],
+    "R": [
+     6.96,
+     "main_octagonal_skin_lower",
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "gap_to_plug_mm": 0.0
   },
   {
    "check": "internal_roll_frame_leads_clear",
    "ok": true,
    "minima": [
     [
-     "HEAD_CAMERA_HDMI",
-     [
-      0.2,
-      "CLAMP_COLLAR",
-      [
-       43.0,
-       -10.5
-      ]
-     ]
-    ],
-    [
      "SERVO_ROLL",
      [
-      0.9946,
-      "connected_rolling_cradle_flange_ear_stalks",
-      [
-       0.0,
-       0.0
-      ]
-     ]
-    ],
-    [
-     "DISPLAY_POWER",
-     [
-      0.7,
-      "display_module_1to1_envelope",
+      0.25,
+      "CLAMP_COLLAR",
       [
        43.0,
        21.0
@@ -172,10 +211,21 @@
      ]
     ],
     [
+     "DISPLAY_POWER",
+     [
+      0.6763,
+      "CLAMP_COLLAR",
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    [
      "DISPLAY_DATA",
      [
-      1.9421,
-      "CLAMP_JAW",
+      0.95,
+      "CLAMP_COLLAR",
       [
        43.0,
        21.0
@@ -194,10 +244,10 @@
    "check": "servo_roll_crossing_and_pitch_lead_clear",
    "ok": true,
    "pitch_lead": [
-    1.2121,
+    0.8095,
     "main_octagonal_skin",
     [
-     0.0,
+     43.0,
      -21.0
     ]
    ],

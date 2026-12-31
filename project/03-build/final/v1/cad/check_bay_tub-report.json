@@ -1,7 +1,7 @@
 {
  "script": "check_bay_tub",
- "passed": 37,
- "total": 37,
+ "passed": 35,
+ "total": 35,
  "rows": [
   {
    "check": "plate_on_deck_no_overlap",
@@ -131,8 +131,8 @@
    "check": "clear_TUB_BAY_DECK_INSERT_M3X6_3",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.3,
-   "nearest": "BALLAST_STEEL_BAR"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
    "check": "clear_TUB_BAY_PLATE_M3X8_SCREW_4",
@@ -145,11 +145,11 @@
    "check": "clear_TUB_BAY_DECK_INSERT_M3X6_4",
    "ok": true,
    "clashes": [],
-   "min_gap": 2.3,
-   "nearest": "BALLAST_STEEL_BAR"
+   "min_gap": 3.0,
+   "nearest": null
   },
   {
-   "check": "clear_M2_POLOLU_2572_S18V20ALV_5V5_HEAD_STEP",
+   "check": "clear_M2_POLOLU_2572_S18V20ALV_6V3_HEAD_STEP",
    "ok": true,
    "clashes": [],
    "min_gap": 2.5408,
@@ -184,39 +184,25 @@
    "nearest": null
   },
   {
-   "check": "clear_M3_POLOLU_2572_S18V20ALV_11V1_YAW_STEP",
+   "check": "clear_M3_POLOLU_2890_U3V70A_11V1_YAW_BOARD",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "clear_M3_M2X5_THREAD_FORMING_SCREW_1",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 1.67,
-   "nearest": "BALLAST_M3_CSK_HEAD_L"
-  },
-  {
-   "check": "clear_M3_M2X5_THREAD_FORMING_SCREW_2",
+   "check": "clear_M3_POLOLU_2890_U3V70A_PARTS_ENVELOPE",
    "ok": true,
    "clashes": [],
    "min_gap": 3.0,
    "nearest": null
   },
   {
-   "check": "clear_M3_M2X5_THREAD_FORMING_SCREW_3",
+   "check": "clear_M3_FOAM_TAPE_2P5_STACK",
    "ok": true,
    "clashes": [],
-   "min_gap": 1.67,
-   "nearest": "BALLAST_M3_CSK_HEAD_R"
-  },
-  {
-   "check": "clear_M3_M2X5_THREAD_FORMING_SCREW_4",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 3.0,
-   "nearest": null
+   "min_gap": 2.5,
+   "nearest": "CHASSIS_FRAME_FRONT_MODULE"
   },
   {
    "check": "modules_under_signal_trunks",

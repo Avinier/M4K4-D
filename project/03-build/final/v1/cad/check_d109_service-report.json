@@ -1,7 +1,7 @@
 {
  "script": "check_d109_service",
- "passed": 15,
- "total": 15,
+ "passed": 11,
+ "total": 11,
  "rows": [
   {
    "check": "shell lift: W27 FL plug draws back along its route",
@@ -95,33 +95,11 @@
    "unexpected": []
   },
   {
-   "check": "panel withdrawal: W04",
-   "ok": true,
-   "straight_after_mm": 53.3,
-   "cad_plus_service_mm": 98.4,
-   "via": "supported loop"
-  },
-  {
    "check": "panel withdrawal: W40 switch",
    "ok": true,
    "straight_after_mm": 33.4,
    "cad_plus_service_mm": 110.2,
    "via": "supported loop"
-  },
-  {
-   "check": "body lift slack: W03r",
-   "ok": true,
-   "slack_mm": 40.0
-  },
-  {
-   "check": "body lift slack: W03r-",
-   "ok": true,
-   "slack_mm": 40.0
-  },
-  {
-   "check": "body lift slack: W05c",
-   "ok": true,
-   "slack_mm": 40.0
   },
   {
    "check": "body lift slack: W13",

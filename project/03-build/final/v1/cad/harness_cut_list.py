@@ -43,8 +43,7 @@ def main():
     servo = leads["SERVO_ROLL"] + HH.SERVO_LOOP_LENGTH + length(HH.SERVO_P_PATH)
     dest = {"+6V3_HEAD_PR": servo, "GND_HEAD": servo, "SERVO_DATA": servo,
             "+5V_DISPLAY": leads["DISPLAY_POWER"], "GND_DISPLAY": leads["DISPLAY_POWER"],
-            "DISPLAY_A": leads["DISPLAY_DATA"], "DISPLAY_B": leads["DISPLAY_DATA"],
-            "STRIPPED_HDMI": leads["HEAD_CAMERA_HDMI"]}
+            "DISPLAY_A": leads["DISPLAY_DATA"], "DISPLAY_B": leads["DISPLAY_DATA"]}   # the camera ribbon is not cut (D-158)
     for label, pts, _, _ in HH.body_wire_paths(entry.HEAD_ORIGIN_IN_CHASSIS, include_neck=True):
         net = label[4:].rsplit("_AWG", 1)[0]
         fan = next((v for k, v in dest.items() if net.startswith(k)), 0.0)

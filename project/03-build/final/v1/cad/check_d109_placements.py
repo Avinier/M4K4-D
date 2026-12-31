@@ -12,7 +12,7 @@ def main():
     r = C.Report("check_d109_placements")
     for s in new:
         hits = C.clashes(s, others, min_vol=0.05, parts_only=False)
-        hits = [h for h in hits if not h[0].startswith(("HARNESS_", "M12_BALANCE_"))]
+        hits = [h for h in hits if not h[0].startswith("HARNESS_")]
         r.check(f"{s.label} clear", not hits, hits=hits[:8], gap=C.min_gap(s, others, reach=3.0, parts_only=False))
     r.finish()
 

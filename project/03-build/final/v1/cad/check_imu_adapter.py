@@ -83,7 +83,7 @@ def main():
     band = C.blk((x - 1.5, x + 1.5, cy - by / 2 + 1.0, cy + by / 2 - 1.0, board_top + 0.05, board_top + 6.0))
     hits = [h for h in C.clashes(band, leaves) if not h[0].startswith("M7_")]
     r.check("wire_room_over_pin_row", not hits, clashes=hits)
-    chassis_side = [lf for lf in leaves if any(k in "/".join(lf.path) for k in ("CHASSIS_V1_REFERENCE", "M2 head", "M3 yaw", "M12_JST_PA_3P"))]
+    chassis_side = [lf for lf in leaves if any(k in "/".join(lf.path) for k in ("CHASSIS_V1_REFERENCE", "M2 head", "M3 yaw"))]
     hit = C.sweep([(lf.label, lf.shape) for lf in subjects if lf.label.startswith("M7_") and "J15A" not in lf.label and "TIE" not in lf.label],
                   chassis_side, (0, 0, 1), [0.5 + k for k in range(30)], skip=OWN)
     r.check("board_goes_on_from_above", hit is None, first_hit=hit)

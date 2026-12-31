@@ -21,24 +21,17 @@ ENDPOINTS = {
     "J_CHASSIS_BODY": (r"J_CHASSIS_XT30U_1X2_BODY_HALF", (-1, 0, 0), "W05c"),
     "J_S18_H_BODY": (r"J_S18_H_XH_3WAY_BODY_HALF", (-1, 0, 0), "W13"),
     "J_S18_Y_BODY": (r"J_S18_Y_XH_3WAY_BODY_HALF", (-1, 0, 0), "W17"),
-    "CHARGE_SPLICE_POS": (r"CHARGE_SPLICE_HEATSHRUNK_AWG16", (0, 0, 1), "W03r W04 W05"),
-    "STAR_POS": (r"SWITCHED_STAR_POS_AWG16_SPLICE", (0, 1, 0), "W05 W05c W05b"),
-    "STAR_NEG": (r"SWITCHED_STAR_NEG_AWG16_SPLICE", (0, 1, 0), "W05 W05c W05b"),
-    "M1": (r"M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", (0, 1, 0), "W05 W40"),
-    "XT30": (r"M12_XT30U_FEMALE_CHARGE_PORT", (1, 0, 0), "W04"),
+    "M1": (r"M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP", (0, 1, 0), "W40"),   # power holes: the M1_* pads below
     "MUSHROOM": (r"POWER_BUTTON_MUSHROOM_(LEFT|RIGHT)_TERMINAL_SCREW_HEAD", (1, 0, 0), "W40"),   # the two NO terminals, not the whole button (2026-11-17)
     # tray
-    "M4": (r"M4_POLOLU_4082_S13V30F5_\w+_STEP", (0, 0, -1), "W05b W10|W05s"),
-    "M5": (r"M5_POLOLU_4082_S13V30F5_\w+_STEP", (0, 0, -1), "W05b W05s|W10"),
+    "M4": (r"M4_POLOLU_4082_S13V30F5_\w+_STEP", (0, 0, -1), "W10"),
+    "M5": (r"M5_POLOLU_4082_S13V30F5_\w+_STEP", (0, 0, -1), "at the M5_PADS below"),
     "PI_USBC": (r"PI5_POWER_USBC_RIGHT_ANGLE_PLUG_RESERVE", (0, 0, -1), "W10"),
     "FAN": (r"ENCLOSURE_FAN_3010\w*", (1, 0, 0), "W41"),
     # audio
-    "HUB_MIC_HEADERS": (r"D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE", (-1, 0, 0), "W27"),
+    "HUB_MIC_HEADERS": (r"D158_MIC_JUMPER_SOCKETS_\d_E", (-1, 0, 0), "W27"),
     "HUB_W26_PADS": (r"D109_AUDIO_HUB_V2_PERFBOARD", (0, 0, 1), "W26"),
     # D-109 Level 2 parts
-    "CHARGE_SPLICE_NEG": (r"D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE", (0, 0, 1), "W03r W04 W05"),
-    "SHARED_5V_POS": (r"D109_SHARED_5V_POS_SPLICE_ENVELOPE", (1, 0, 0), "W05s W11 W12 W14"),
-    "SHARED_5V_NEG": (r"D109_SHARED_5V_NEG_SPLICE_ENVELOPE", (1, 0, 0), "W05s W11 W12 W14"),
     "SS34": (r"D109_W11_SS34_POTTED_JOINT_ENVELOPE", (0, 0, 1), "W11"),
     "AMP": (r"M8_\w*BOARD\w*", (0, 0, -1), "W12"),
     "AMP_TERMINAL": (r"M8_SPEAKER_SCREW_TERMINAL_UNMEASURED", (1, 0, 0), "W28"),
@@ -67,6 +60,15 @@ def _skin_exits():
 
 
 FIXED.update(_skin_exits())
+
+
+# D-158: solder pads on the power switch and the two hanging 5 V regulators (3 mm cubes at the hole groups).
+def _pads():
+    from d158_home_build import PADS
+    return {n: ((x - 1.5, y - 1.5, z - 1.5, x + 1.5, y + 1.5, z + 1.5), d, w) for n, ((x, y, z), d, w) in PADS.items()}
+
+
+FIXED.update(_pads())
 
 
 def mouth(box, direction):

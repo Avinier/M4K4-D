@@ -67,8 +67,8 @@
      "connected_pitch_frame_roll_servo_saddle"
     ],
     "splice": [
-     2.206,
-     "cartridge_M2x25_57.5_10"
+     3.1,
+     "bearing_cartridge_trial"
     ]
    },
    "clashes": [],
@@ -89,8 +89,8 @@
    "ok": true,
    "poses": 29,
    "nearest": [
-    2.653,
-    "splice/B0091_HDMI_MATED_PLUG_E",
+    5.277,
+    "plug_A/D120_ROLL_HUB_COLLAR_6061",
     -21.0
    ],
    "under_min": []
@@ -110,9 +110,9 @@
    "check": "hub_clear_of_rolling_leads_and_loop",
    "ok": true,
    "nearest": [
-    3.336,
-    "splice/HEAD_CAMERA_HDMI",
-    -21.0
+    99.0,
+    null,
+    null
    ],
    "poses": 29
   },
@@ -143,12 +143,12 @@
    },
    "rolling_parts": {
     "pitch_in": [
-     7.509,
-     "W47_CAMERA_HEAD_STATIC_FFC_1",
+     1.014,
+     "main_octagonal_skin",
      -21.0
     ],
     "pitch_out": [
-     16.219,
+     4.12,
      "main_octagonal_skin",
      -21.0
     ],
@@ -158,26 +158,26 @@
      -21.0
     ],
     "roll_out": [
-     15.63,
+     2.862,
      "main_octagonal_skin",
      -21.0
     ],
     "w47": [
-     1.212,
+     0.809,
      "main_octagonal_skin",
      -21.0
     ]
    },
    "rolling_leads_and_loop": {
     "pitch_in": [
-     5.006,
-     "HEAD_CAMERA_HDMI",
+     33.883,
+     "SERVO_ROLL_LOOP",
      -21.0
     ],
     "pitch_out": [
-     3.0,
-     "HEAD_CAMERA_HDMI",
-     -21.0
+     54.448,
+     "SERVO_ROLL_LOOP",
+     21.0
     ],
     "roll_in": [
      70.418,
@@ -190,9 +190,9 @@
      21.0
     ],
     "w47": [
-     0.869,
-     "HEAD_CAMERA_HDMI",
-     -21.0
+     18.435,
+     "SERVO_ROLL",
+     3.0
     ]
    },
    "yaw_frame": {
@@ -264,12 +264,12 @@
    "check": "splice_on_static_pitch_frame_run",
    "ok": true,
    "splice_centre": [
-    -57.8372,
-    15.2349,
-    60.9279
+    -62.7634,
+    16.5156,
+    56.5523
    ],
-   "from_roll_loop_anchor_mm": 44.8056,
-   "from_plug_mm": 21.0,
+   "from_roll_loop_anchor_mm": 51.8056,
+   "from_plug_mm": 14.0,
    "w47_pitch_frame_run_mm": 65.8056,
    "old_run_to_pitch_servo_mm": 46.4433,
    "note": "tail 26 AWG E: about 20 mV loop drop at 2.8 A double stall"
@@ -278,7 +278,7 @@
    "check": "droid_entry_applies_d131",
    "ok": true,
    "missing": [],
-   "saddle_volume_added_mm3": 818.1942
+   "saddle_volume_added_mm3": 896.5258
   },
   {
    "check": "mass rows",
@@ -318,9 +318,9 @@
      "splice and Feetech tail",
      0.6,
      [
-      -57.84,
-      15.23,
-      60.93
+      -62.76,
+      16.52,
+      56.55
      ],
      "P"
     ],

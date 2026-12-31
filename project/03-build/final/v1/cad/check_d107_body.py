@@ -64,12 +64,24 @@ def main():
         own='D157_NECK_DISPLAY' if 'DISPLAY' in name else 'D157_NECK_SERVO'
         for lf in leaves:
             if not C.is_part(lf.path) or lf.vendor:continue
-            if own in lf.label or ('STRIPPED_HDMI' in name and 'D107_B0091_BODY_HDMI' in lf.label):continue
+            if own in lf.label:continue
             if not C._hit(C._box(path),lf.box,radius+2):continue
             d=C.distance(path,lf.solid)-radius
             if d<near[0]:near=(d,lf.label)
         wire_min.append((name,near))
     report.check('individual_body_wires_clear',all(v[0]>=.1 for n,v in wire_min),minima=wire_min)
+    # D-158: the flat camera link between the two adapter boards: body run, folded surplus, up the bore.
+    origin=entry.HEAD_ORIGIN_IN_CHASSIS
+    near={}
+    for name,sh in U.ribbon_solids(origin)[:2]:
+        skip=('D107_B0091_BODY_HDMI_RIBBON_PLUG','D107_ROTOR_SMOOTH_LINER','D107_DISC_BORE_BUSHING')
+        gap,lab=C.min_gap(sh,[lf for lf in leaves if not lf.vendor and C.is_part(lf.path)],skip=skip)
+        ph=[b for b in faces if C._hit(C._box(sh),b)]
+        near[name]=(gap,lab,len(ph))
+    side=(9.**2-(U.RIBBON['width']/2)**2)**.5
+    report.check('camera_ribbon_body_run_clear',all(v[0]>=.8 and not v[2] for v in near.values()),nearest=near)
+    report.check('camera_ribbon_passes_the_18mm_bore',side>=3.5,half_width_mm=U.RIBBON['width']/2,room_beside_centre_mm=side,
+                 note='only the ribbon and seven wires pass; both small HDMI plugs go on afterwards')
     ribbons=H.body_ffc()
     report.check('body_camera_ribbon_continuous_valid',len(ribbons)==1 and ribbons[0].is_valid and len(ribbons[0].solids())==1,
                  pieces=len(ribbons),solids=len(ribbons[0].solids()),valid=bool(ribbons[0].is_valid),
@@ -96,10 +108,9 @@ def main():
         pull.setdefault('SERVO' if 'SERVO' in lf.label else 'DISPLAY',[]).append((lf.label,hits[:2]))
     report.check('neck_plugs_pull_apart_12mm',all(any(not h for _,h in v) for v in pull.values()),halves=pull,
                  note='one half of each slides 12 mm clear; shell removed, ties cut')
-    report.check('assumed_plug_sections_only',max((9.8**2+6**2)**.5,(12.2**2+6.5**2)**.5,(16**2+7**2)**.5)<18,
-                 servo_plug_diagonal_mm=(9.8**2+6**2)**.5,display_plug_diagonal_mm=(12.2**2+6.5**2)**.5,hdmi_diagonal_mm=(16**2+7**2)**.5,
-                 clear_bore_mm=18,physical_passage_qualified=False,
-                 note='ENVELOPE ARITHMETIC ONLY. Buy HDMI cable first; measure full housing/boot. If it fails18mm, do not print/order closed inserts; use head-end unplugging or redesign split inserts for the bare21mm bore.')
+    report.check('assumed_plug_sections_only',max((9.8**2+6**2)**.5,(12.2**2+6.5**2)**.5)<18,
+                 servo_plug_diagonal_mm=(9.8**2+6**2)**.5,display_plug_diagonal_mm=(12.2**2+6.5**2)**.5,
+                 clear_bore_mm=18,physical_passage_qualified=False,note='envelope arithmetic; measure the received neck plugs')
     labels=[lf.label for lf in leaves]
     old=[n for n in labels if n.startswith(('YAW_FFC_CASSETTE_STATOR','PCB14_JOINER_','YAW_CASSETTE_M2X6_POST_SCREW_'))]
     report.check('cassette_and_joiners_absent',not old,obsolete=old)

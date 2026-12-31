@@ -1,7 +1,7 @@
 {
  "script": "check_d107_body",
- "passed": 25,
- "total": 25,
+ "passed": 27,
+ "total": 27,
  "rows": [
   {
    "check": "D157_NECK_SHELF_PLASTIC_CARD_clear",
@@ -143,7 +143,7 @@
    "pi_face_hits": 0
   },
   {
-   "check": "B0091_BODY_HDMI_MATED_PLUG_E_clear",
+   "check": "B0091_BODY_HDMI_RIBBON_PLUG_E_clear",
    "ok": true,
    "clashes": [],
    "pi_face_hits": 0
@@ -228,15 +228,31 @@
       1.1925,
       "D107_PCB08_REMOVABLE_KEEPER"
      ]
-    ],
-    [
-     "W47_STRIPPED_HDMI_INNER_PAIRS_E",
-     [
-      1.95,
-      "YAW_ROTOR_CLAMP_DRUM_AND_STOP_DOG"
-     ]
     ]
    ]
+  },
+  {
+   "check": "camera_ribbon_body_run_clear",
+   "ok": true,
+   "nearest": {
+    "BODY_RUN": [
+     3.0,
+     null,
+     0
+    ],
+    "SURPLUS_FAN_FOLDED_E": [
+     2.1,
+     "BODY_FRAME_MAIN_PRINT",
+     0
+    ]
+   }
+  },
+  {
+   "check": "camera_ribbon_passes_the_18mm_bore",
+   "ok": true,
+   "half_width_mm": 5.35,
+   "room_beside_centre_mm": 7.2372,
+   "note": "only the ribbon and seven wires pass; both small HDMI plugs go on afterwards"
   },
   {
    "check": "body_camera_ribbon_continuous_valid",
@@ -308,10 +324,9 @@
    "ok": true,
    "servo_plug_diagonal_mm": 11.4909,
    "display_plug_diagonal_mm": 13.8235,
-   "hdmi_diagonal_mm": 17.4642,
    "clear_bore_mm": 18,
    "physical_passage_qualified": false,
-   "note": "ENVELOPE ARITHMETIC ONLY. Buy HDMI cable first; measure full housing/boot. If it fails18mm, do not print/order closed inserts; use head-end unplugging or redesign split inserts for the bare21mm bore."
+   "note": "envelope arithmetic; measure the received neck plugs"
   },
   {
    "check": "cassette_and_joiners_absent",

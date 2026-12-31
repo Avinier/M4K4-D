@@ -1,7 +1,6 @@
 """Chassis primary frame for the print review: the three frame prints and every joint on them.
 
 Left group, "1 assembled": the front module, rear module and battery hatch as they sit in the
-robot, with the parts each frame joint holds (J04 carriers, J11A/J11B hatch and pack, J12 ballast,
 J13 body bolts and pins, J15A IMU, J15B driver boards, the fuse holder). Right group, "2 exploded",
 moved 260 mm along -Y: the same parts pulled apart along the direction each one is fitted, so
 every insert, screw and seat can be seen. Printed frame parts are solid colours; bought parts
@@ -52,8 +51,6 @@ GROUPS = [
     ("J11A hatch screws, M3 x 6 button (CH-076), from below", ("J11A_HATCH_SCREW_M3X6_",), (0.0, 0.0, -95.0), False),
     ("J11B pack, straps and foam: drop out with the hatch",
      ("BATTERY_CELL_", "BATTERY_END_STRAP_", "BATTERY_BMS_", "PACK_STRAP_", "PACK_FOAM_"), (0.0, 0.0, -70.0), True),
-    ("J12 ballast bar (steel), fitted from below", ("BALLAST_STEEL_BAR",), (0.0, 0.0, -30.0), True),
-    ("J12 ballast screws, M3 x 12 CSK from the deck top", ("BALLAST_M3_",), (0.0, 0.0, 30.0), True),
     ("J13 body bolts M4 x 12 and pins (body side)", ("BODY_CHASSIS_M4_SHANK_", "BODY_CHASSIS_M4_HEAD_", "BODY_CHASSIS_LOCATING_PIN_"),
      (0.0, 0.0, 45.0), True),
     ("J13 M4 x 8 deck inserts (CH-095, D-077)", ("J13_DECK_INSERT_",), (0.0, 0.0, 0.0), False),

@@ -1,7 +1,7 @@
 """D-157: route the wires that replaced the custom boards, on a 1 mm occupancy grid of the droid (about 5 min).
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md. Prints each path's length beside the
-saved one; --write replaces d157-routes.json. check_body_harness, check_chassis_harness and check_d157_no_boards own
+saved one; names ("W25" "W40 off") re-route just those; --write replaces d157-routes.json. check_body_harness, check_chassis_harness and check_d157_no_boards own
 acceptance: this only proposes centrelines. Printed parts, modules, splices, keep-outs, the yaw rotor, the neck
 bundle and every wire already placed are obstacles; power wires repel signal wires, motor leads most of all.
 """
@@ -16,10 +16,11 @@ from scipy import ndimage
 import d107_umbilical as U
 import d109_body_parts as BP
 import d157_no_custom_boards as D
+import d158_home_build as D158
 import module_checks as C
 
 LO, HI = np.array([-66., -95., 28.]), np.array([104., 95., 142.])
-SIGNALS = re.compile(r"W(11_SS34|25|26|29|3[0-46]|40_PI|41|48|49)_")
+SIGNALS = re.compile(r"W(11_SS34|25|26|29|3[0-46]|40_PI|41|48|49)_")   # re-routed here or in route_d158.py
 hard = np.zeros((HI - LO).astype(int), bool)
 power, pwm = hard.copy(), hard.copy()
 near_part = near_power = near_pwm = None
@@ -144,17 +145,16 @@ def occupancy():
                 continue
             s = C.place(n, loc)
             surface(s, C._box(s), hard, *([] if re.search("W27|W28", p[-2]) else [power]), *([pwm] if re.search("W08|W09", "/".join(p)) else []))
-    for x, y, z in BP.SHARED_5V.values():
-        fill((x - 8, x + 8, y - 2.5, y + 2.5, z - 2.5, z + 2.5), hard)
-    for b in ((3, 21, -41.5, -35.5, 72.5, 78.5), BP.HUB_V2_BOARD, BP.MIC_HEADERS_MATED, (-40.8, -34.2, -37.3, -30.7, 70, 84),
+    for b in ((3, 21, -41.5, -35.5, 72.5, 78.5), BP.HUB_V2_BOARD, *D158.mic_pin_boxes(),
               (4.5, 9, -21.9, -16.6, 113.8, 115.4), (4.6, 8.4, -20.9, -17.1, 115.4, 116.7), (-6.3, 6.1, -47.9, -34.5, 92, 100.3),   # keeper, its screw, Pi power plug
               (-50, -26, -11, 11, 94.5, 116.5), (82, 97.5, -27, 27, 72, 126), (-40, -11.5, -54.3, -48.8, 99, 122),                   # button, speaker, ESP32 USB
-              (40.4, 65.6, -43.9, -16, 111.5, 125.6), (45, 61, -16.1, 6, 116, 123), (40, 54, -49, -23, 99, 117)):                  # camera adapter, HDMI plug, ribbon
+              (40.4, 65.6, -43.9, -16, 111.5, 125.6), (44, 62, -16.1, 1.7, 117, 122), (40, 54, -49, -23, 99, 117)):                  # camera adapter, HDMI plug, ribbon
         fill(b, hard)
     g = np.indices(hard.shape).transpose(1, 2, 3, 0) + LO + .5
     hard[((g[..., 0] - 16) ** 2 + g[..., 1] ** 2 < 32 ** 2) & (g[..., 2] > 120)] = True                                             # turning yaw stage
     tube([(28, -24, 118), *reversed(U.body_path()[1:4]), (16, 0, 140)], 4.2, hard)
-    tube([(53, 5.9, 120), (53, 14, 120), (42, 14, 118), (28, 8, 118), (28, 0, 118)], 2.0, hard)
+    for x0, x1, y0, y1, z0, z1 in ((10.5, 58.5, 6.5, 17.5, 116.6, 119), U.RIBBON_SURPLUS, (47.5, 58.5, 1.5, 17.5, 118, 120.5)):          # D-158: camera ribbon
+        fill((x0, x1, y0, y1, z0, z1), hard)
 
 
 def main():
@@ -162,7 +162,17 @@ def main():
     occupancy()
     fields()
 
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]          # names given: re-route just those, round all the saved ones
+    if only:
+        for kind in ("body", "chassis"):
+            for name, pts in old[kind].items():
+                if name not in only:
+                    tube(pts, 1.2, hard)
+
     def go(kind, name, pre, end, r, tail=(), **k):
+        if only and name not in only:
+            new[kind][name] = old[kind][name]
+            return
         p = astar(pre[-1], end, r, **k)
         full = None if p is None else [list(map(float, q)) for q in pre[:-1]] + p + [list(t) for t in tail]
         new[kind][name] = full or old[kind][name]
@@ -190,8 +200,7 @@ def main():
     go("body", "W11 dot", [(21.2, -38.5, 75.5)], (38.6, -55.6, 80.5), 1.3)
     go("body", "W49", [(40.7, -55.6, 82.5)], (-24.5, -31.5, 108.5), 1.2, tail=((-24.0, -31.8, 113.5), (-20.6, -32.1, 116.8)), sep=5)
     go("body", "W25", [pins(7, 9, 29)], (40.7, -55.6, 84.5), 1.1, sep=5)
-    go("body", "W48", [(-31.8, 12, 74.2), (-31.8, 10.5, 78)],   # straight up first: clears the frame corner
-        (43.6, -55.6, 80.5), .8, sep=1)
+    new["body"].pop("W48", None)                                        # D-158: from M5's input hole, route_d158.py
     go("body", "W26", [pins(12, 14, 15, 16, 17, 35, 38, 39, 40)], (64, 49.3, 122.6), 1.7, sep=5)
     go("body", "W40 off", [pins(33, 34)], (-42.0, -20.0, 92.6), .8, sep=5)
     new["body"]["W41"] = old["body"]["W41"]                             # hand-placed: fan corner straight to W12

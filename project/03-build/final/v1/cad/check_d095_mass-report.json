@@ -45,7 +45,7 @@
   {
    "check": "added_rows",
    "ok": true,
-   "total_g": 82.3872,
+   "total_g": 69.5331,
    "rows": [
     [
      "BODY_AUDIO: PCB-05 share",
@@ -228,7 +228,7 @@
      "D Pololu #2813 specs"
     ],
     [
-     "M2_POLOLU_2572_S18V20ALV_5V5_HEAD_STEP",
+     "M2_POLOLU_2572_S18V20ALV_6V3_HEAD_STEP",
      7.5,
      [
       41.6,
@@ -278,54 +278,14 @@
      "measured 23.6 mm3 x 7.85"
     ],
     [
-     "M3_POLOLU_2572_S18V20ALV_11V1_YAW_STEP",
-     7.5,
+     "M3_POLOLU_2890_U3V70A_11V1_YAW_BOARD",
+     3.9,
      [
-      64.6,
-      -0.4,
-      63.8
+      65.0,
+      0.0,
+      61.8
      ],
-     "D Pololu #2572 specs"
-    ],
-    [
-     "M3_M2X5_THREAD_FORMING_SCREW_1",
-     0.19,
-     [
-      73.3,
-      -19.4,
-      62.0
-     ],
-     "measured 23.6 mm3 x 7.85"
-    ],
-    [
-     "M3_M2X5_THREAD_FORMING_SCREW_2",
-     0.19,
-     [
-      56.7,
-      -19.4,
-      62.0
-     ],
-     "measured 23.6 mm3 x 7.85"
-    ],
-    [
-     "M3_M2X5_THREAD_FORMING_SCREW_3",
-     0.19,
-     [
-      73.3,
-      19.4,
-      62.0
-     ],
-     "measured 23.6 mm3 x 7.85"
-    ],
-    [
-     "M3_M2X5_THREAD_FORMING_SCREW_4",
-     0.19,
-     [
-      56.7,
-      19.4,
-      62.0
-     ],
-     "measured 23.6 mm3 x 7.85"
+     "D Pololu #2890 specs (D-132, D-158)"
     ],
     [
      "M4_POLOLU_4082_S13V30F5_PI5_STEP",
@@ -708,26 +668,6 @@
      "measured 21.8 mm3 x 7.85"
     ],
     [
-     "M12_XT30U_FEMALE_CHARGE_PORT",
-     1.5,
-     [
-      -53.5,
-      -8.0,
-      64.0
-     ],
-     "E AMASS XT30U-F with solder cups"
-    ],
-    [
-     "M12_JST_XHP_3_BALANCE_PORT_PLUG",
-     0.5,
-     [
-      -56.6,
-      8.5,
-      64.0
-     ],
-     "E XHP-3 with three SXH contacts"
-    ],
-    [
      "M12_JST_XHP_3_PACK_BALANCE_PLUG_PARKED",
      0.5,
      [
@@ -738,16 +678,6 @@
      "E XHP-3 with contacts, on the pack's short charge lead (D-156)"
     ],
     [
-     "CHARGE_SPLICE_HEATSHRUNK_AWG16",
-     4.4,
-     [
-      -45.6,
-      -34.0,
-      75.0
-     ],
-     "E butt splice 1.5 g + 2 x AWG16 x 150 mm XT30 leads 2.9 g"
-    ],
-    [
      "D109_AUDIO_HUB_V2_PERFBOARD",
      5.0,
      [
@@ -755,7 +685,7 @@
       49.2,
       111.0
      ],
-     "E D-109 hub v2: 18.5 x 23 perfboard, four 2x3 latching headers, SMD resistors, wire ends (was M13 3.0 g)"
+     "E D-109 hub v2: 18.5 x 23 perfboard, four pin blocks, resistors, wire ends (was M13 3.0 g)"
     ],
     [
      "CHARGE_LEAD_SHORT",
@@ -789,23 +719,23 @@
     ],
     [
      "BODY_SHELL change",
-     0.58,
+     0.51,
      [
-      -21.2,
-      -0.7,
-      104.7
+      -31.7,
+      -0.8,
+      103.8
      ],
-     "measured +484 mm3 x 1.2"
+     "measured +422 mm3 x 1.2"
     ],
     [
      "REAR_SERVICE_PANEL_OCTAGONAL change",
-     -0.65,
+     -2.69,
      [
-      -58.7,
-      0.9,
-      64.0
+      -57.5,
+      0.0,
+      64.5
      ],
-     "measured -543 mm3 x 1.2"
+     "measured -2243 mm3 x 1.2"
     ],
     [
      "COMPUTE_TRAY change",
@@ -832,15 +762,15 @@
   {
    "check": "neutral_a_tip_above_minimum",
    "ok": true,
-   "a_tip": 1.6825,
+   "a_tip": 1.6924,
    "before": 1.62,
    "minimum": 1.5823,
-   "mass_g": 2636.1978,
+   "mass_g": 2623.3437,
    "mass_before_g": 2647.8106,
    "com_mm": [
-    18.8375,
-    1.0816,
-    109.8371
+    18.9841,
+    1.1483,
+    110.0392
    ],
    "com_before_mm": [
     18.0749,
@@ -851,7 +781,7 @@
   {
    "check": "worst_head_pose_a_tip_above_minimum",
    "ok": true,
-   "worst_pose_a_tip": 1.6583,
+   "worst_pose_a_tip": 1.6682,
    "before": 1.596,
    "minimum": 1.5823
   }

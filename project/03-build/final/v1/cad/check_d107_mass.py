@@ -55,23 +55,22 @@ def main():
     printed('neck shelf cradle',U.neck_shelf())
     printed('neck shelf keeper',U.neck_keeper())
     add('neck shelf keeper screw',.15,(6.5,-19,114),'E M2×4')
-    add('B0091 body board and static HDMI share',10.8,U.BODY_BOARD,'E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g of the HDMI lead')
+    add('B0091 body board and static HDMI share',10.8,U.BODY_BOARD,'E 4.3 g populated adapter + .5 g 150mm Pi FPC + 6 g for the ribbon plug (4 g) and the folded half of the ribbon')
     # M006 already owns 8 g of CSI cable/relief. Replace this allowance with
     # the adapter, 150mm ribbon and a conservative half-cable share.
     old=(origin[0]-30,10,origin[2]+65)
     add('M006 prior CSI allowance removed',-8.,old,'E existing head mass-placement.json allowance',True)
     add('B0091 head board, ribbon and HDMI share',11.8,tuple(U.HEAD_BOARD[k]+origin[k] for k in range(3)),
-        'E 4.3 g adapter + .5 g static ribbon + 7 g HDMI share',True)
+        'E 4.3 g adapter + .5 g static ribbon + 7 g for the ribbon plug (4 g) and its share of the ribbon',True)
     # Use exact lower-skin delta recorded by the geometry check; retaining
     # its old centroid for this tiny delta is explicitly an E placement.
     neck={x['check']:x for x in json.loads((HERE/'check_d107_neck-report.json').read_text())['rows']}
     add('lower skin opening and collar',neck['lower_skin_and_collar_fused']['volume_delta_mm3']*1.2/1000,
-        (origin[0]-50.4,0,origin[2]+2),'E exact signed CAD volume change at collar centre',True)
-    for n,s in [('roof camera cradle',U.head_camera_mount()),('head clamp jaw',U.clamp_bar()),
+        (origin[0]-48.3,0,origin[2]+3),'E exact signed CAD volume change at collar centre',True)
+    for n,s in [('roof camera cradle',U.head_camera_mount()),
                 ('disc bore bushing',U.bushing(origin)),('rotor liner',U.rotor_liner(origin))]:
         printed(n,s,True)
-    add('head clamp screws and inserts',.7,(origin[0]-50.4,0,origin[2]+4),'E two M2×8 plus two M2×3 brass inserts',True)
-    add('head clamp silicone liners',.03,(origin[0]-50.4,0,origin[2]+5.5),'E two thin silicone half liners',True)
+    add('neck relief cable tie and foam',.3,(origin[0]-52.8,0,origin[2]+4),'E one 2.5 mm nylon tie, one foam strip (D-158)',True)
     add('B0091 retaining ties',.1,U.BODY_BOARD,'E one 2.5 mm nylon tie')
     add('B0091 head retaining tie',.1,tuple(U.HEAD_BOARD[k]+origin[k] for k in range(3)),'E one 2.5 mm nylon tie',True)
     # Retain the full 15 g M020 allowance for W47 and its internal fan-out.
@@ -104,9 +103,6 @@ def main():
         add(f'D-131 {n}',g,tuple(c[k]+origin[k] for k in range(3)),'E (check_d131_servo_hub)',True)
         pitch_rows.add(f'D-131 {n}')
     rows=base+[(n,g,c) for n,g,c,w in delta]
-    bal=e.D105_BALLAST
-    copper_g=M.BALLAST_BAR_G*(bal['density']/bal['was_density']-1)
-    copper=('copper ballast delta',copper_g,(sum(M.BALLAST_X)/2,0,sum(M.BALLAST_Z)/2))
     def sweep(extra,extra_camera_g=0.):
         import numpy as np
         from study_umbilical_span import Head
@@ -157,13 +153,17 @@ def main():
         out.update(margin_pct=100*(out['worst_pose_a_tip']/D.A_TIP_MIN-1),extra_camera_g=extra_camera_g,
                    method='D095 original register bound, unchanged source-head radii; final delta centroids stationary')
         return out
-    steel=sweep([]);cu=sweep([copper])
+    steel=sweep([])
+    # D-158: no bar. As built there is no weight; if the tip test asks, stick-on wheel weights in the same slot.
+    w=e._d158.WEIGHTS;at=((w[0]+w[1])/2,0,(w[4]+w[5])/2)
+    out=('balance bar and its screws out',-(M.BALLAST_BAR_G+M.BALLAST_SCREWS_G),(sum(M.BALLAST_X)/2,0,sum(M.BALLAST_Z)/2))
+    none=sweep([out]);strips=sweep([out,('steel wheel weights, two layers',68.,at)])
     r.check('mass_rows',True,rows=delta,net_delta_g=sum(g for n,g,c,w in delta),
             retained_allowances='M020 wires and fanout 15 g; M008 C2 20 g is taken out by D-157',
             note='D/E estimates only; D-095 baseline before D-104/105; full 360° yaw and actual 1° pitch/roll centroid sweep')
-    r.check('mass_and_tipping',steel['margin_pct']>=1.5,steel=steel,copper=cu,minimum=D.A_TIP_MIN,
-            ballast_choice='steel restored' if steel['margin_pct']>=3 else 'retain copper',
-            required_margin_pct=1.5,steel_release_margin_pct=3.)
+    r.check('mass_and_tipping',strips['margin_pct']>=1.5,steel=steel,no_weight=none,wheel_weights=strips,minimum=D.A_TIP_MIN,
+            required_margin_pct=1.5,note='steel: the old 80 g bar, kept as the reference the other checks read. no_weight is how the robot is built: '
+            'firmware caps the acceleration (FW-B5) until the tip test; the weights go in only if it asks for them')
     legacy=legacy_bound();legacy10=legacy_bound(10.);adverse=sweep([],10.)
     r.check('original_register_bound_and_camera_mass_sensitivity',legacy['margin_pct']>=3. and adverse['margin_pct']>=3. and legacy10['margin_pct']>=1.5,
             original_register_bound=legacy,original_register_extra10g=legacy10,

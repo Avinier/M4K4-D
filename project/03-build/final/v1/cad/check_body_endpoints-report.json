@@ -1,7 +1,7 @@
 {
  "script": "check_body_endpoints",
- "passed": 39,
- "total": 39,
+ "passed": 37,
+ "total": 37,
  "rows": [
   {
    "check": "endpoint NECK_SERVO",
@@ -229,81 +229,6 @@
    ]
   },
   {
-   "check": "endpoint CHARGE_SPLICE_POS",
-   "ok": true,
-   "label": "CHARGE_SPLICE_HEATSHRUNK_AWG16",
-   "matches": 1,
-   "mouth": [
-    -45.6,
-    -34.0,
-    88.0
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W03r W04 W05",
-   "box": [
-    -49.1,
-    -37.5,
-    62.0,
-    -42.1,
-    -30.5,
-    88.0
-   ]
-  },
-  {
-   "check": "endpoint STAR_POS",
-   "ok": true,
-   "label": "SWITCHED_STAR_POS_AWG16_SPLICE",
-   "matches": 1,
-   "mouth": [
-    -31.75,
-    12.0,
-    74.25
-   ],
-   "direction": [
-    0,
-    1,
-    0
-   ],
-   "wires": "W05 W05c W05b",
-   "box": [
-    -35.0,
-    -12.0,
-    71.0,
-    -28.5,
-    12.0,
-    77.5
-   ]
-  },
-  {
-   "check": "endpoint STAR_NEG",
-   "ok": true,
-   "label": "SWITCHED_STAR_NEG_AWG16_SPLICE",
-   "matches": 1,
-   "mouth": [
-    -25.25,
-    12.0,
-    74.25
-   ],
-   "direction": [
-    0,
-    1,
-    0
-   ],
-   "wires": "W05 W05c W05b",
-   "box": [
-    -28.5,
-    -12.0,
-    71.0,
-    -22.0,
-    12.0,
-    77.5
-   ]
-  },
-  {
    "check": "endpoint M1",
    "ok": true,
    "label": "M1_POLOLU_2813_PUSHBUTTON_POWER_SWITCH_HP_STEP",
@@ -318,7 +243,7 @@
     1,
     0
    ],
-   "wires": "W05 W40",
+   "wires": "W40",
    "box": [
     -46.1,
     -27.0,
@@ -326,31 +251,6 @@
     -42.13,
     -1.6,
     92.5
-   ]
-  },
-  {
-   "check": "endpoint XT30",
-   "ok": true,
-   "label": "M12_XT30U_FEMALE_CHARGE_PORT",
-   "matches": 1,
-   "mouth": [
-    -45.5,
-    -8.0,
-    64.0
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W04",
-   "box": [
-    -61.5,
-    -13.1,
-    61.4,
-    -45.5,
-    -2.9,
-    66.6
    ]
   },
   {
@@ -393,7 +293,7 @@
     0,
     -1
    ],
-   "wires": "W05b W10|W05s",
+   "wires": "W10",
    "box": [
     -19.0,
     -3.34,
@@ -418,7 +318,7 @@
     0,
     -1
    ],
-   "wires": "W05b W05s|W10",
+   "wires": "at the M5_PADS below",
    "box": [
     -19.0,
     -35.16,
@@ -481,12 +381,12 @@
   {
    "check": "endpoint HUB_MIC_HEADERS",
    "ok": true,
-   "label": "D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE",
-   "matches": 1,
+   "label": "D158_MIC_JUMPER_SOCKETS_1_E",
+   "matches": 4,
    "mouth": [
-    49.0,
-    49.25,
-    111.0
+    46.6,
+    49.35,
+    109.85
    ],
    "direction": [
     -1,
@@ -495,12 +395,12 @@
    ],
    "wires": "W27",
    "box": [
-    49.0,
-    40.5,
-    100.0,
+    46.6,
+    41.0,
+    101.5,
     63.2,
-    58.0,
-    122.0
+    57.7,
+    118.2
    ]
   },
   {
@@ -526,81 +426,6 @@
     64.8,
     58.5,
     122.5
-   ]
-  },
-  {
-   "check": "endpoint CHARGE_SPLICE_NEG",
-   "ok": true,
-   "label": "D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE",
-   "matches": 1,
-   "mouth": [
-    -37.5,
-    -34.0,
-    84.0
-   ],
-   "direction": [
-    0,
-    0,
-    1
-   ],
-   "wires": "W03r W04 W05",
-   "box": [
-    -40.75,
-    -37.25,
-    70.0,
-    -34.25,
-    -30.75,
-    84.0
-   ]
-  },
-  {
-   "check": "endpoint SHARED_5V_POS",
-   "ok": true,
-   "label": "D109_SHARED_5V_POS_SPLICE_ENVELOPE",
-   "matches": 1,
-   "mouth": [
-    -4.0,
-    -38.2,
-    77.6
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W05s W11 W12 W14",
-   "box": [
-    -20.0,
-    -40.7,
-    75.1,
-    -4.0,
-    -35.7,
-    80.1
-   ]
-  },
-  {
-   "check": "endpoint SHARED_5V_NEG",
-   "ok": true,
-   "label": "D109_SHARED_5V_NEG_SPLICE_ENVELOPE",
-   "matches": 1,
-   "mouth": [
-    -4.0,
-    -43.4,
-    77.6
-   ],
-   "direction": [
-    1,
-    0,
-    0
-   ],
-   "wires": "W05s W11 W12 W14",
-   "box": [
-    -20.0,
-    -45.9,
-    75.1,
-    -4.0,
-    -40.9,
-    80.1
    ]
   },
   {
@@ -901,6 +726,131 @@
     79.0,
     -71.61,
     107.5
+   ]
+  },
+  {
+   "check": "endpoint M1_IN",
+   "ok": true,
+   "label": "FIXED:M1_IN",
+   "matches": 1,
+   "mouth": [
+    -40.5,
+    -3.8,
+    87.4
+   ],
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "wires": "W03r",
+   "box": [
+    -43.5,
+    -5.3,
+    85.9,
+    -40.5,
+    -2.3,
+    88.9
+   ]
+  },
+  {
+   "check": "endpoint M1_OUT",
+   "ok": true,
+   "label": "FIXED:M1_OUT",
+   "matches": 1,
+   "mouth": [
+    -40.5,
+    -3.8,
+    77.3
+   ],
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "wires": "W05c",
+   "box": [
+    -43.5,
+    -5.3,
+    75.8,
+    -40.5,
+    -2.3,
+    78.8
+   ]
+  },
+  {
+   "check": "endpoint M1_SMALL",
+   "ok": true,
+   "label": "FIXED:M1_SMALL",
+   "matches": 1,
+   "mouth": [
+    -40.5,
+    -9.0,
+    74.0
+   ],
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "wires": "W05b",
+   "box": [
+    -43.5,
+    -10.5,
+    72.5,
+    -40.5,
+    -7.5,
+    75.5
+   ]
+  },
+  {
+   "check": "endpoint M4_PADS",
+   "ok": true,
+   "label": "FIXED:M4_PADS",
+   "matches": 1,
+   "mouth": [
+    -7.5,
+    18.5,
+    76.4
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "wires": "W05b W10",
+   "box": [
+    -9.0,
+    17.0,
+    76.4,
+    -6.0,
+    20.0,
+    79.4
+   ]
+  },
+  {
+   "check": "endpoint M5_PADS",
+   "ok": true,
+   "label": "FIXED:M5_PADS",
+   "matches": 1,
+   "mouth": [
+    -7.5,
+    -32.3,
+    76.4
+   ],
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "wires": "W05b W11 W12 W14 W48",
+   "box": [
+    -9.0,
+    -33.8,
+    76.4,
+    -6.0,
+    -30.8,
+    79.4
    ]
   },
   {

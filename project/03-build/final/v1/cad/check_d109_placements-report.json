@@ -4,33 +4,6 @@
  "total": 6,
  "rows": [
   {
-   "check": "D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE clear",
-   "ok": true,
-   "hits": [],
-   "gap": [
-    0.6135,
-    "COMPUTE_TRAY"
-   ]
-  },
-  {
-   "check": "D109_SHARED_5V_POS_SPLICE_ENVELOPE clear",
-   "ok": true,
-   "hits": [],
-   "gap": [
-    0.1,
-    "HARNESS_D106_JS18_BODY_LEADS"
-   ]
-  },
-  {
-   "check": "D109_SHARED_5V_NEG_SPLICE_ENVELOPE clear",
-   "ok": true,
-   "hits": [],
-   "gap": [
-    0.453,
-    "HARNESS_D106_JS18_BODY_LEADS"
-   ]
-  },
-  {
    "check": "D109_W11_SS34_POTTED_JOINT_ENVELOPE clear",
    "ok": true,
    "hits": [],
@@ -49,11 +22,38 @@
    ]
   },
   {
-   "check": "D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE clear",
+   "check": "D158_MIC_JUMPER_SOCKETS_1_E clear",
    "ok": true,
    "hits": [],
    "gap": [
-    1.0,
+    2.5,
+    "PACK_ATOF_FUSE_HOLDER_ENVELOPE"
+   ]
+  },
+  {
+   "check": "D158_MIC_JUMPER_SOCKETS_2_E clear",
+   "ok": true,
+   "hits": [],
+   "gap": [
+    1.3,
+    "BODY_FRAME_MAIN_PRINT"
+   ]
+  },
+  {
+   "check": "D158_MIC_JUMPER_SOCKETS_3_E clear",
+   "ok": true,
+   "hits": [],
+   "gap": [
+    1.6,
+    "BODY_FRAME_MAIN_PRINT"
+   ]
+  },
+  {
+   "check": "D158_MIC_JUMPER_SOCKETS_4_E clear",
+   "ok": true,
+   "hits": [],
+   "gap": [
+    1.3,
     "BODY_FRAME_MAIN_PRINT"
    ]
   }

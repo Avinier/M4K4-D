@@ -83,9 +83,10 @@ def main():
         r.check(name+'_purchased_length_reaches',stock>=need,stock_mm=stock,routed_mm=route,straight_mm=straight,
                 insertion_allowance_mm=H.FFC_INSERTION_ALLOWANCE,service_allowance_mm=H.FFC_SERVICE_ALLOWANCE,reserve_mm=stock-need,
                 kit60mm_reaches=60>=need,note='separate BOM ribbon; verify contact face/pin mapping and dress unused length at receipt, never tension the socket')
-    r.check('head_clamp_taped_size_specified',True,hard_bore_mm=7.2,pads_each_mm=.25,uncompressed_soft_bore_mm=6.7,
-            taped_target_mm=6.8,tolerance_mm=.05,nominal_pad_compression_percent=20.,
-            note='repack first, tape to measured size. If bare bundle exceeds6.85mm do not crush it; revise clamp/pads for the received bundle')
+    length=U.ribbon_length()   # D-158
+    r.check('camera_ribbon_stock_length_reaches',length['total']+40.<=U.RIBBON['length'],stock_mm=U.RIBBON['length'],routed_mm=length,
+            to_fold_away_mm=U.RIBBON['length']-length['total'],folded_layers=round((U.RIBBON['length']-length['total'])/26.,1),
+            note='the 200 mm stock ribbon is too short; the 500 mm one is folded away in the body')
     r.finish()
 
 

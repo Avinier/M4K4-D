@@ -1,7 +1,7 @@
 {
  "script": "check_assembly_paths",
- "passed": 44,
- "total": 44,
+ "passed": 43,
+ "total": 43,
  "rows": [
   {
    "phase": "axle",
@@ -677,33 +677,17 @@
   },
   {
    "phase": "chassis",
-   "part": "balance bar",
-   "state": "hatch off, from below",
+   "part": "balance weights",
+   "state": "hatch off, body on, from below",
    "want": "free",
    "got": "free",
    "ok": true,
    "straight_mm": {
-    "-X": 1.2,
-    "+X": 1.6,
+    "-X": 0.0,
+    "+X": 2.8,
     "-Y": 0.8,
     "+Y": 0.8,
     "-Z": "out",
-    "+Z": 0.0
-   }
-  },
-  {
-   "phase": "chassis",
-   "part": "balance-bar screw",
-   "state": "regulator plate on",
-   "want": "trapped",
-   "got": "trapped",
-   "ok": true,
-   "straight_mm": {
-    "-X": 0.0,
-    "+X": 0.0,
-    "-Y": 0.0,
-    "+Y": 0.0,
-    "-Z": 0.0,
     "+Z": 0.4
    }
   }

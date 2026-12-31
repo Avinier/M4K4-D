@@ -15,7 +15,7 @@ def check(parts,entry):
               and d['frame']=='R' and not any(re.fullmatch(p,n) for p in entry.DROID_REMOVES)}
     physical['main_octagonal_skin']+=U.head_camera_mount()
     physical['main_octagonal_skin_lower']=physical['main_octagonal_skin_lower']-U.opening()+U.collar()
-    physical['CLAMP_JAW']=U.clamp_bar()
+    physical['NECK_TIE']=U.neck_tie()
     hit=[]
     for name,sh in {**U.camera_parts(U.HEAD_BOARD),'RETAINING_TIE':U.camera_tie(U.HEAD_BOARD,True)}.items():
         for other,s in physical.items():

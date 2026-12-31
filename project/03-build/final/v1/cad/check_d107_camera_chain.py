@@ -2,7 +2,7 @@
 
 Run with the legacy CAD Python from this directory. Five nominal geometry
 screens are distinct from received-connector, strain-relief and electrical
-validation of a modified HDMI cable.
+validation of the flat ribbon link (D-158).
 """
 
 import json
@@ -19,30 +19,29 @@ def route_length(points):
 
 
 def main():
-    head_plug = U.camera_parts(U.HEAD_BOARD)['HDMI_MATED_PLUG_E'].bounding_box()
-    body_plug = U.camera_parts(U.BODY_BOARD)['HDMI_MATED_PLUG_E'].bounding_box()
-    head_path = H.lead_paths()['HEAD_CAMERA_HDMI']
-    head_before, head_end = head_path[-2:]
-    body_start, body_after = H.BODY_HDMI[:2]
+    head_plug = U.camera_parts(U.HEAD_BOARD)['HDMI_RIBBON_PLUG_E'].bounding_box()
+    body_plug = U.camera_parts(U.BODY_BOARD)['HDMI_RIBBON_PLUG_E'].bounding_box()
+    head_before, head_end = U.RIBBON_HEAD[-2:]
+    body_start, body_after = U.RIBBON_BODY[0][:2]
     head_route = route_length(H.HEAD_FFC_POINTS)
     body_route = route_length(H.BODY_FFC_POINTS)
     body_undressed = H.BODY_FFC_LENGTH - body_route - H.FFC_INSERTION_ALLOWANCE - H.FFC_SERVICE_ALLOWANCE
 
     checks = [
         {
-            'name': 'head_hdmi_cable_approaches_from_plug_rear',
-            'pass': head_before[1] > head_plug.max.Y and head_end[1] < head_plug.max.Y
-                    and head_before[2] >= head_plug.min.Z and head_before[2] <= head_plug.max.Z,
-            'head_plug_rear_y_mm': head_plug.max.Y,
-            'preterminal_xyz_mm': head_before,
-            'terminal_xyz_mm': head_end,
-            'finding': 'Head lead must approach the +Y rear face along -Y with boot room.',
+            'name': 'head_ribbon_enters_plug_from_its_rear',
+            'pass': head_before[1] < head_plug.min.Y and abs(head_end[1] - head_plug.min.Y) < 0.2
+                    and head_plug.min.Z <= head_end[2] <= head_plug.max.Z,
+            'head_plug_rear_y_mm': head_plug.min.Y,
+            'last_two_xyz_mm': [head_before, head_end],
+            'finding': 'The ribbon must come up behind the plug (-Y) and enter it along +Y.',
         },
         {
-            'name': 'body_hdmi_cable_leaves_plug_rear',
-            'pass': abs(body_start[1] - body_plug.max.Y) < 0.01 and body_after[1] > body_start[1],
+            'name': 'body_ribbon_leaves_plug_rear',
+            'pass': abs(body_start[1] - body_plug.max.Y) < 0.2 and body_after[1] > body_start[1],
             'body_plug_rear_y_mm': body_plug.max.Y,
             'first_two_xyz_mm': [body_start, body_after],
+            'finding': 'The ribbon must leave the plug along +Y.',
         },
         {
             'name': 'head_15way_envelope_is_one_continuous_part',
@@ -74,8 +73,8 @@ def main():
         'checks': checks,
         'physical_gates': [
             'Received B0091 connector positions/contact faces and board retention',
-            'Actual HDMI plug/boot through finished bore and intact-cable flex performance',
-            'Camera stream at all head poses after any HDMI jacket modification',
+            'Desk test: picture through both adapter boards, both ribbon plugs and the 500 mm ribbon',
+            'Camera stream while the ribbon is twisted 60 degrees each way by hand, then at all head poses',
             'Received 15-way and 15-to-22 ribbon fold, contact polarity and slack dress',
         ],
     }
@@ -83,8 +82,8 @@ def main():
     for name, shape in U.camera_parts(U.HEAD_BOARD).items():
         shape.label = 'B0091_HEAD_' + name
         focus.append(shape)
-    lead = U.tube(head_path, 1.8)
-    lead.label = 'W47_LEAD_HEAD_CAMERA_HDMI'
+    lead = U.strip(U.RIBBON_HEAD, [(1, 0, 0)] * (len(U.RIBBON_HEAD) - 1))
+    lead.label = 'W47_CAMERA_RIBBON_HEAD_RUN'
     focus.append(lead)
     for i, shape in enumerate(H.head_ffc(), 1):
         shape.label = f'HEAD_FFC_SEGMENT_{i}'

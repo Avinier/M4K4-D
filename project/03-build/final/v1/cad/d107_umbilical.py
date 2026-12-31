@@ -1,4 +1,8 @@
-"""D-107 centre umbilical: final-assembly-owned geometry, mm.
+"""D-107 centre umbilical: final-assembly-owned geometry, mm. D-158: the camera link is a flat ribbon.
+
+Waveshare DIY HDMI parts: a small HDMI plug at each adapter board and a loose 500 x 10.7 x 0.5 mm shielded
+ribbon between them. Only the ribbon and seven wires pass the 18 mm neck; nothing is stripped or crimped.
+UNPROVEN until the desk test (04-hand-wired sec 5): no neck part prints before it passes.
 
 Camera and mating-plug bodies are documented envelopes, not vendor solids.
 The replaceable wire route is a checked-in solver candidate; the geometry
@@ -9,13 +13,19 @@ from pathlib import Path
 from build123d import Box, Compound, Cone, Cylinder, Location, Plane, Solid, Sphere, Vector
 
 HERE = Path(__file__).resolve().parent
-CLAMP = (-50.4, 0., 6.)
+WALL_Y,WALL_TOP,FOAM = (0.,2.4),7.4,1.                     # strain-relief wall across the head opening
+TIE_SLOTS,TIE_SLOT_Z = ((-65.2,-63.6),(-42.0,-40.4)),(3.4,6.2)
+CLAMP = (-46.5,-1.75,6.)                                    # the seven wires, flat, on the wall's foam
+RIBBON_CLAMP = (-57.5,-1.25,6.)                             # the ribbon beside them
+RIBBON = dict(width=10.7,t=.5,length=500.,plug=(18.,17.6,4.5))   # Waveshare; plug 29.5 long, about 11.9 of it inside the socket
+RIBBON_RADIUS = 5.4                                         # half its width: the ribbon turns with the head
 OPENING = (-65.3, -31.3, -15.8, 14.4)  # initial oblique-passage allowance
 RADIUS, FREE_LENGTH = 3.5, 95.
 YAW_X = -42.41874076877715
-HEAD_BOARD = (-67., -20., 69.)
+HEAD_BOARD = (-65., 4., 70.8)                               # D-158: HDMI end toward -Y, above the ribbon; both servo leads pass 0.8-1.0 clear of it
 BODY_BOARD = (53., -30., 113.)
 BOARD_SIZE = (25.2, 27.83, 1.6)
+HEAD_TIE_Y = HEAD_BOARD[1]+BOARD_SIZE[1]/2-6.915
 
 
 def block(x0,x1,y0,y1,z0,z1):
@@ -37,8 +47,47 @@ def tube(points,radius):
     return Compound(children=pieces)
 
 
-def route_data():
-    return json.loads((HERE/'d107-routes.json').read_text())
+def route_data(ribbon=False):
+    return json.loads((HERE/('d158-ribbon-routes.json' if ribbon else 'd107-routes.json')).read_text())
+
+
+def strip(points,axes,width=None,t=None):
+    """Flat ribbon along a polyline: one thin box per leg, its width along the given axis (made square to the leg)."""
+    width,t=width or RIBBON['width'],t or RIBBON['t'];out=[]
+    for a,b,ax in zip(points,points[1:],axes):
+        a,b=Vector(*a),Vector(*b);v=b-a
+        if v.length<1e-6:continue
+        along=v.normalized();w=Vector(*ax);w=(w-along*w.dot(along)).normalized()
+        out.append(Box(v.length,width,t).moved(Plane(origin=(a+b)*.5,x_dir=along,z_dir=along.cross(w)).location))
+    return Compound(children=out)
+
+
+# Ribbon runs, width along X unless a leg says otherwise. World mm in the body, head-local in the head.
+RIBBON_BODY=[((53.,1.6,119.5),(53.,17.3,119.),'x'),((58.3,12.,117.6),(10.7,12.,117.6),'y'),((16.,17.3,118.1),(16.,6.,118.1),'x'),
+             ((16.,6.,118.1),(16.,3.,120.6),'x'),((16.,3.,120.6),(16.,2.,126.),'x'),((16.,2.,126.),(16.,1.,152.),'x')]
+RIBBON_SURPLUS=(47.,73.,6.65,17.35,119.4,123.9)             # the spare length, fan-folded, foam-taped up under the frame's front rail (Z 126)
+RIBBON_HEAD=[(-57.5,-1.25,1.),(-57.5,-1.25,8.),(-57.5,-4.,10.5),(-57.5,-22.,10.5),(-57.5,-26.5,15.),(-57.8,-27.,20.),
+             (-65.,-31.,74.3),(-65.,-27.6,77.3)]
+
+
+def ribbon_solids(origin):
+    """[(name, world shape)]: body run, folded surplus, neutral neck span, head run."""
+    ax=dict(x=(1,0,0),y=(0,1,0))
+    body=Compound(children=[s for a,b,w in RIBBON_BODY for s in strip([a,b],[ax[w]]).children])
+    row=next(r for r in route_data(True)['routes'] if r['pitch']==0 and r['roll']==0)['points']
+    pts=[row[k] for k in range(0,len(row),4)]
+    if pts[-1]!=row[-1]:pts.append(row[-1])
+    head=strip(RIBBON_HEAD,[ax['x']]*(len(RIBBON_HEAD)-1)).moved(Location(tuple(origin)))
+    return [('BODY_RUN',body),('SURPLUS_FAN_FOLDED_E',block(*RIBBON_SURPLUS)),('NECK_NEUTRAL',strip(pts,[ax['x']]*(len(pts)-1))),('HEAD_RUN',head)]
+
+
+def ribbon_length():
+    import math
+    legs=[math.dist(a,b) for a,b,_ in RIBBON_BODY]
+    # legs 1 to 3 are drawn past their folds by half a width at each fold
+    body=sum(legs)-4*(RIBBON['width']/2-.05)
+    head=sum(math.dist(a,b) for a,b in zip(RIBBON_HEAD[1:],RIBBON_HEAD[2:]))+abs(RIBBON_HEAD[1][2]-RIBBON_CLAMP[2])
+    return dict(body=body,neck=FREE_LENGTH,head=head,total=body+FREE_LENGTH+head)
 
 
 def neutral_points(origin):
@@ -54,49 +103,25 @@ def xc(r,x0,x1,y,z):
     return Solid.make_cylinder(r,x1-x0,Plane(origin=(x0,y,z),z_dir=(1,0,0)))
 
 
-def grip_bore():
-    x,y,z=CLAMP
-    # The rod's final2mm and the outgoing fan-out are straight. A bell
-    # beneath the3mm grip accommodates the bend before that straight land.
-    return zc(3.6,4.,8.,x,y)+Cone(6.,3.6,3.).moved(Location((x,y,2.5)))
-
-
 def collar():
-    x0,x1,y0,y1=OPENING;x,y,z=CLAMP
+    """Ring round the opening and one wall across it. The ribbon and the seven wires lie side by side on the wall's
+    -Y face on 1 mm foam; one 2.5 mm cable tie through the two slots holds both (D-158: no jaw, screws or inserts)."""
+    x0,x1,y0,y1=OPENING
     ring=block(x0-2,x1+2,y0-2,y1+2,.6,3.)-block(x0,x1,y0,y1,-1,4)
-    back=block(x-7,x,-13,13,1.,7.)-grip_bore()
-    for yy in (-14.,14.):back+=block(x-7,x,yy-2,yy+2,.6,3.)
-    for yy in (-9.5,9.5):
-        back-=xc(1.6,x-3.,x+.1,yy,4.)
-        back-=xc(1.1,x-5.2,x-2.9,yy,4.)
-    return ring+back
+    wall=block(x0-2,x1+2,*WALL_Y,.6,WALL_TOP)
+    for a,b in TIE_SLOTS:wall-=block(a,b,WALL_Y[0]-1,WALL_Y[1]+1,*TIE_SLOT_Z)
+    return ring+wall
 
 
-def clamp_bar():
-    x,y,z=CLAMP
-    jaw=block(x,x+7,-13,13,1.,7.)-grip_bore()
-    for yy in (-9.5,9.5):
-        jaw-=xc(1.1,x-.1,x+3.,yy,4.)
-        jaw-=xc(1.95,x+3.,x+7.1,yy,4.)
-    return jaw
+def neck_tie():
+    """The cable tie round the wall, foam, ribbon and wires. Head and nylon compliance are E."""
+    a,b=TIE_SLOTS[0][0]+.2,TIE_SLOTS[1][1]-.2;z0,z1=TIE_SLOT_Z[0]+.2,TIE_SLOT_Z[0]+2.7
+    y0,y1=WALL_Y[0]-FOAM-1.6,WALL_Y[1]
+    return block(a,b,y0-1.,y1+1.,z0,z1)-block(a+1.,b-1.,y0,y1,z0-1,z1+1)
 
 
-def clamp_screws():
-    x,y,z=CLAMP
-    # Heads recessed in the front jaw; one8mm-long shank reaches the
-    # M2x3 insert in the integral back half. Tools enter from the opening.
-    return [xc(1.,x-5.,x+3.,yy,4.)+xc(1.9,x+3.,x+4.3,yy,4.) for yy in (-9.5,9.5)]
-
-
-def clamp_inserts():
-    x,y,z=CLAMP
-    return [xc(1.8,x-3.,x,yy,4.)-xc(1.,x-3.1,x+.1,yy,4.) for yy in (-9.5,9.5)]
-
-
-def grip_pads():
-    x,y,z=CLAMP
-    ring=zc(3.6,4.,7.,x,y)-zc(3.35,3.9,7.1,x,y)
-    return [ring & block(x-4,x,-4,4,3.9,7.1),ring & block(x,x+4,-4,4,3.9,7.1)]
+def neck_foam():
+    return block(TIE_SLOTS[0][1]+.4,TIE_SLOTS[1][0]-.4,WALL_Y[0]-FOAM,WALL_Y[0],1.,WALL_TOP-.4)
 
 
 def bushing(origin):
@@ -121,13 +146,15 @@ def rotor_liner(origin):
 
 
 def camera_parts(centre):
-    """B0091 core/jack and slim straight plug; socket mouth faces +Y."""
-    x,y,z=centre;w,l,t=BOARD_SIZE
+    """B0091 core/jack and the Waveshare straight ribbon plug. The jack faces +Y in the body, -Y in the head."""
+    x,y,z=centre;w,l,t=BOARD_SIZE;s=-1 if tuple(centre)==HEAD_BOARD else 1
+    pw,pl,pt=RIBBON['plug']
+    span=lambda a,b:sorted((y+s*a,y+s*b))
     return {
         'BOARD':block(x-w/2,x+w/2,y-l/2,y+l/2,z,z+t),
-        'HDMI_SOCKET':block(x-7.5,x+7.5,y+l/2-15.,y+l/2,z+t,z+12.62),
-        'HDMI_MATED_PLUG_E':block(x-8.,x+8.,y+l/2,y+l/2+22.,z+3.,z+10.),
-        'CSI15_SOCKET_E':block(x-9.,x+9.,y-l/2,y-l/2+4.,z+t,z+t+2.),
+        'HDMI_SOCKET':block(x-7.5,x+7.5,*span(l/2-15.,l/2),z+t,z+12.62),
+        'HDMI_RIBBON_PLUG_E':block(x-pw/2,x+pw/2,*span(l/2,l/2+pl),z+6.5-pt/2,z+6.5+pt/2),
+        'CSI15_SOCKET_E':block(x-9.,x+9.,*span(-l/2,-l/2+4.),z+t,z+t+2.),
     }
 
 
@@ -141,9 +168,9 @@ def head_camera_mount():
         wall=block(xx-1,xx+1,y-l/2-1,y+l/2+1,z-1,85.1)
         lip=block(xx-2,xx+2,y-l/2-1,y+l/2+1,z-1,z)
         part=wall+lip if part is None else part+wall+lip
-    # Rear stop links both rails and prevents insertion into the FFC socket.
-    part+=block(x-w/2-2,x+w/2+2,y-l/2-2,y-l/2-1,z-1,z+2)
-    return part-block(x-w/2-3,x+w/2+3,-28.5,-25.5,70.5,71.3)
+    # Stop at the camera-socket end (+Y) links both rails; the board slides in from -Y.
+    part+=block(x-w/2-2,x+w/2+2,y+l/2+1,y+l/2+2,z-1,z+2)
+    return part-block(x-w/2-3,x+w/2+3,HEAD_TIE_Y-1.5,HEAD_TIE_Y+1.5,z+1.5,z+2.3)
 
 
 def body_camera_mount():
@@ -161,7 +188,7 @@ def camera_tie(centre,head=False):
     The edge lips support the PCB; this tie prevents forward withdrawal.
     The small ratchet head and actual nylon compliance remain E.
     """
-    x,y,z=centre;w=BOARD_SIZE[0];yy=-27. if head else -36.
+    x,y,z=centre;w=BOARD_SIZE[0];yy=HEAD_TIE_Y if head else -36.
     extra=4. if head else 3.  # head lips project1mm farther than body ledge
     outer=block(x-w/2-extra,x+w/2+extra,yy-1.25,yy+1.25,z-1.5,z+2.1)
     inner=block(x-w/2-extra+.5,x+w/2+extra-.5,yy-1.4,yy+1.4,z-1.,z+1.6)
@@ -244,15 +271,10 @@ def inserts(entry):
     paint=entry._tag;origin=entry.HEAD_ORIGIN_IN_CHASSIS;loc=Location(origin)
     out=[('Yaw mount',paint(bushing(origin).moved(loc),'D107_DISC_BORE_BUSHING','\x23536b78')),
          ('Yaw mount',paint(rotor_liner(origin).moved(loc),'D107_ROTOR_SMOOTH_LINER','\x23536b78')),
-         ('Shell and covers',paint(clamp_bar().moved(loc),'D107_HEAD_CLAMP_BAR','\x23536b78'))]
+         ('Shell and covers',paint(neck_foam().moved(loc),'D158_NECK_RELIEF_FOAM','\x23777a79')),
+         ('Fasteners',paint(neck_tie().moved(loc),'D158_NECK_RELIEF_CABLE_TIE_E','#383b3e'))]
     out.extend([('BODY_PRIMARY_FRAME',paint(neck_keeper(),'D107_PCB08_REMOVABLE_KEEPER','#536b78')),
                 ('BODY_PRIMARY_FRAME',paint(neck_keeper_screw(),'D107_PCB08_KEEPER_M2X4','#777777'))])
-    out.extend(('Fasteners',paint(sh.moved(loc),f'D107_HEAD_CLAMP_M2X8_{i}','#777777'))
-               for i,sh in enumerate(clamp_screws(),1))
-    out.extend(('Fasteners',paint(sh.moved(loc),f'D107_HEAD_CLAMP_M2_INSERT_{i}','#bd9462'))
-               for i,sh in enumerate(clamp_inserts(),1))
-    out.extend(('Shell and covers',paint(sh.moved(loc),f'D107_HEAD_CLAMP_SOFT_PAD_{i}','#777a79'))
-               for i,sh in enumerate(grip_pads(),1))
     for where,centre,at in (('Camera',HEAD_BOARD,loc),('BODY_PRIMARY_FRAME',BODY_BOARD,Location())):
         for name,shape in camera_parts(centre).items():
             out.append((where,paint(shape.moved(at),f'D107_B0091_{"HEAD" if where=="Camera" else "BODY"}_{name}',
@@ -261,9 +283,9 @@ def inserts(entry):
                                f'D107_B0091_{"HEAD" if where=="Camera" else "BODY"}_RETAINING_TIE_E','#383b3e')))
     # Swept reserve is populated from all 45 solver candidates, with endpoint
     # mounts intentionally included. It is hidden in the presentation export.
-    points=[p for r in route_data()['routes'] for p in r['points']]
-    lo=[min(p[k] for p in points)-RADIUS for k in range(3)]
-    hi=[max(p[k] for p in points)+RADIUS for k in range(3)]
+    points=[p for k in (False,True) for r in route_data(k)['routes'] for p in r['points']]
+    lo=[min(p[k] for p in points)-RIBBON_RADIUS for k in range(3)]
+    hi=[max(p[k] for p in points)+RIBBON_RADIUS for k in range(3)]
     out.append(('Yaw mount',paint(block(lo[0],hi[0],lo[1],hi[1],lo[2],hi[2]),
                                   'HARNESS_D107_NECK_SWEPT_ENVELOPE_RESERVE','\x23d3a860',.2)))
     return out

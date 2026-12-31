@@ -91,7 +91,7 @@ ROLL_OUT_RUN = [(-77.0, 38.5, 41.0), (-76.9, 36.8, 44.0), (-76.8, 36.6, 48.0), (
 SERVO_P_ANCHOR = (-33., -18., 64.)
 W47_CORNERS = [SERVO_P_ANCHOR, (-45.8, -8.2, 67.8), (-50.0, 4.0, 66.0), (-56.0, 14.5, 63.5),
                (-61.0, 16.5, 56.5), (-68.5, 16.6, 56.6), *_down_into('A')]
-SPLICE_FROM_PLUG = 21.         # E: tail kept on the plug, splice centre; 26 AWG loop drop ~20 mV at 2.8 A
+SPLICE_FROM_PLUG = 14.         # E: tail kept on the plug, splice centre (was 21; D-158 moved the camera board over that spot); 26 AWG loop drop ~20 mV at 2.8 A
 SPLICE_SLEEVE = dict(r=2.2, length=14.)   # E: three staggered soldered joints, each under 2:1 heat-shrink (D-124 amended 2026-12-08)
 SLACK_PACKING = .6             # E: folded Ø3 lead fills 60 % of its envelope
 

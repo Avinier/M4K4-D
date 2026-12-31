@@ -1,127 +1,7 @@
 {
  "note": "E: CAD centreline + 2 x 15 mm terminations + body-lift/service slack; conductor mass only",
- "total_conductor_g_E": 37.6,
+ "total_conductor_g_E": 32.0,
  "wires": [
-  {
-   "chain": "W03r",
-   "label": "W03r_JBAT_TO_CHARGE_SPLICE_POS_AWG16",
-   "cls": "power",
-   "group": "Rear-bay power",
-   "cad_mm": 44.5,
-   "slack_mm": 40.0,
-   "cut_mm_E": 115,
-   "mass_g_E": 1.6,
-   "centroid": [
-    -34.9,
-    -30.4,
-    76.8
-   ]
-  },
-  {
-   "chain": "W03r-",
-   "label": "W03r_JBAT_TO_CHARGE_SPLICE_NEG_AWG16",
-   "cls": "power",
-   "group": "Rear-bay power",
-   "cad_mm": 34.1,
-   "slack_mm": 40.0,
-   "cut_mm_E": 104,
-   "mass_g_E": 1.46,
-   "centroid": [
-    -29.5,
-    -30.1,
-    73.5
-   ]
-  },
-  {
-   "chain": "W04",
-   "label": "W04_CHARGE_SPLICES_TO_XT30_2XAWG16",
-   "cls": "power",
-   "group": "Rear panel",
-   "cad_mm": 46.0,
-   "slack_mm": 52.4,
-   "cut_mm_E": 128,
-   "mass_g_E": 3.6,
-   "centroid": [
-    -43.0,
-    -22.1,
-    75.5
-   ]
-  },
-  {
-   "chain": "W05 M1",
-   "label": "W05_POS_SPLICE_TO_M1_VIN_AWG16",
-   "cls": "power",
-   "group": "Rear-bay power",
-   "cad_mm": 39.1,
-   "slack_mm": 0.0,
-   "cut_mm_E": 69,
-   "mass_g_E": 0.97,
-   "centroid": [
-    -43.5,
-    -19.9,
-    84.5
-   ]
-  },
-  {
-   "chain": "W05 stars",
-   "label": "W05_M1_VOUT_TO_POS_STAR_AWG16",
-   "cls": "power",
-   "group": "Rear-bay power",
-   "cad_mm": 25.5,
-   "slack_mm": 0.0,
-   "cut_mm_E": 55,
-   "mass_g_E": 0.78,
-   "centroid": [
-    -37.8,
-    3.7,
-    79.9
-   ]
-  },
-  {
-   "chain": "W05c",
-   "label": "W05c_STARS_TO_JCHASSIS_2XAWG16",
-   "cls": "power",
-   "group": "Rear-bay power",
-   "cad_mm": 23.4,
-   "slack_mm": 40.0,
-   "cut_mm_E": 93,
-   "mass_g_E": 2.61,
-   "centroid": [
-    -22.8,
-    21.1,
-    69.3
-   ]
-  },
-  {
-   "chain": "W05b M4",
-   "label": "W05b_STARS_TO_M4_2XAWG18",
-   "cls": "power",
-   "group": "Tray 5 V",
-   "cad_mm": 20.1,
-   "slack_mm": 0.0,
-   "cut_mm_E": 50,
-   "mass_g_E": 0.9,
-   "centroid": [
-    -18.5,
-    10.6,
-    72.1
-   ]
-  },
-  {
-   "chain": "W05b M5",
-   "label": "W05b_STARS_TO_M5_2XAWG18",
-   "cls": "power",
-   "group": "Tray 5 V",
-   "cad_mm": 44.1,
-   "slack_mm": 0.0,
-   "cut_mm_E": 74,
-   "mass_g_E": 1.33,
-   "centroid": [
-    -18.5,
-    -3.2,
-    72.1
-   ]
-  },
   {
    "chain": "W10",
    "label": "W10_M4_TO_PI5_USBC_2XAWG18",
@@ -138,48 +18,33 @@
    ]
   },
   {
-   "chain": "W05s",
-   "label": "W05s_M5_TO_SHARED_5V_2XAWG18",
-   "cls": "power",
-   "group": "Tray 5 V",
-   "cad_mm": 19.4,
-   "slack_mm": 0.0,
-   "cut_mm_E": 49,
-   "mass_g_E": 0.89,
-   "centroid": [
-    -6.4,
-    -32.1,
-    73.7
-   ]
-  },
-  {
    "chain": "W11",
-   "label": "W11_SHARED_5V_TO_SS34_2XAWG22",
+   "label": "W11_M5_TO_SS34_2XAWG22",
    "cls": "power",
    "group": "Tray 5 V",
-   "cad_mm": 16.0,
+   "cad_mm": 23.1,
    "slack_mm": 0.0,
-   "cut_mm_E": 46,
-   "mass_g_E": 0.37,
+   "cut_mm_E": 53,
+   "mass_g_E": 0.42,
    "centroid": [
-    4.7,
-    -38.4,
-    78.2
+    0.8,
+    -36.2,
+    77.5
    ]
   },
   {
    "chain": "W14",
-   "label": "W14_SHARED_5V_TO_NECK_DISPLAY_PLUG_2XAWG22",
+   "label": "W14_M5_TO_NECK_DISPLAY_PLUG_2XAWG22",
    "cls": "power",
    "group": "Riser to the neck",
-   "cad_mm": 104.1,
+   "cad_mm": 105.0,
    "slack_mm": 0.0,
-   "cut_mm_E": 134,
-   "mass_g_E": 1.07,
+   "cut_mm_E": 135,
+   "mass_g_E": 1.08,
    "centroid": [
-    -24.6,
-    -35.6,
-    97.0
+    -22.6,
+    -34.7,
+    93.9
    ]
   },
   {
@@ -214,77 +79,77 @@
   },
   {
    "chain": "W12",
-   "label": "W12_SHARED_5V_TO_AMP_2XAWG22",
+   "label": "W12_M5_TO_AMP_2XAWG22",
    "cls": "power",
    "group": "Audio",
-   "cad_mm": 181.8,
+   "cad_mm": 189.2,
    "slack_mm": 0.0,
-   "cut_mm_E": 212,
-   "mass_g_E": 1.69,
+   "cut_mm_E": 219,
+   "mass_g_E": 1.75,
    "centroid": [
-    43.0,
-    21.1,
-    92.1
+    38.1,
+    16.5,
+    90.5
    ]
   },
   {
    "chain": "W27 FL",
-   "label": "W27_HUB_TO_MIC_FRONT_L_6XAWG28",
+   "label": "W27_HUB_TO_MIC_FRONT_L_5XAWG28",
    "cls": "audio",
    "group": "Audio",
-   "cad_mm": 130.6,
+   "cad_mm": 135.2,
    "slack_mm": 40.0,
-   "cut_mm_E": 201,
-   "mass_g_E": 1.44,
+   "cut_mm_E": 205,
+   "mass_g_E": 1.48,
    "centroid": [
-    65.7,
-    56.3,
-    114.8
+    63.6,
+    56.4,
+    115.7
    ]
   },
   {
    "chain": "W27 FR",
-   "label": "W27_HUB_TO_MIC_FRONT_R_6XAWG28",
+   "label": "W27_HUB_TO_MIC_FRONT_R_5XAWG28",
    "cls": "audio",
    "group": "Audio",
-   "cad_mm": 240.3,
+   "cad_mm": 244.9,
    "slack_mm": 40.0,
-   "cut_mm_E": 310,
-   "mass_g_E": 2.23,
+   "cut_mm_E": 315,
+   "mass_g_E": 2.27,
    "centroid": [
-    67.3,
-    0.4,
-    116.2
+    65.6,
+    0.5,
+    117.0
    ]
   },
   {
    "chain": "W27 RL",
-   "label": "W27_HUB_TO_MIC_REAR_L_6XAWG28",
+   "label": "W27_HUB_TO_MIC_REAR_L_5XAWG28",
    "cls": "audio",
    "group": "Audio",
-   "cad_mm": 199.5,
+   "cad_mm": 204.1,
    "slack_mm": 40.0,
-   "cut_mm_E": 270,
-   "mass_g_E": 1.94,
+   "cut_mm_E": 274,
+   "mass_g_E": 1.97,
    "centroid": [
-    65.7,
-    56.2,
-    115.2
+    63.6,
+    56.3,
+    116.2
    ]
   },
   {
    "chain": "W27 RR",
-   "label": "W27_HUB_TO_MIC_REAR_R_6XAWG28",
+   "label": "W27_HUB_TO_MIC_REAR_R_5XAWG28",
    "cls": "audio",
    "group": "Audio",
-   "cad_mm": 295.7,
+   "cad_mm": 300.3,
    "slack_mm": 40.0,
-   "cut_mm_E": 366,
-   "mass_g_E": 2.63,
+   "cut_mm_E": 370,
+   "mass_g_E": 2.67,
    "centroid": [
-    67.3,
-    0.5,
-    116.6
+    65.6,
+    0.6,
+    117.4
    ]
   },
   {
@@ -322,14 +187,14 @@
    "label": "W25_PI_PINS_TO_DOT_BOARD_3XAWG28",
    "cls": "signal",
    "group": "Compute signals",
-   "cad_mm": 159.3,
+   "cad_mm": 113.6,
    "slack_mm": 40.0,
-   "cut_mm_E": 229,
-   "mass_g_E": 0.83,
+   "cut_mm_E": 184,
+   "mass_g_E": 0.66,
    "centroid": [
-    43.6,
-    -20.4,
-    102.4
+    21.9,
+    -22.9,
+    106.0
    ]
   },
   {
@@ -367,14 +232,14 @@
    "label": "W40_PI_PIN33_TO_POWER_SWITCH_OFF_2XAWG28",
    "cls": "signal",
    "group": "Compute signals",
-   "cad_mm": 98.0,
+   "cad_mm": 109.7,
    "slack_mm": 40.0,
-   "cut_mm_E": 168,
-   "mass_g_E": 0.4,
+   "cut_mm_E": 180,
+   "mass_g_E": 0.43,
    "centroid": [
-    1.9,
-    1.1,
-    108.8
+    -3.4,
+    0.2,
+    110.4
    ]
   },
   {
@@ -393,21 +258,6 @@
    ]
   },
   {
-   "chain": "W48",
-   "label": "W48_PLUS_STAR_30K_TO_DOT_BOARD_BATTERY_AWG28",
-   "cls": "signal",
-   "group": "Compute signals",
-   "cad_mm": 154.5,
-   "slack_mm": 0.0,
-   "cut_mm_E": 185,
-   "mass_g_E": 0.22,
-   "centroid": [
-    9.8,
-    -14.1,
-    78.4
-   ]
-  },
-  {
    "chain": "W49",
    "label": "W49_DOT_BOARD_TO_NECK_SERVO_DATA_AND_RS485_4XAWG28",
    "cls": "signal",
@@ -420,6 +270,81 @@
     -1.3,
     -38.2,
     103.0
+   ]
+  },
+  {
+   "chain": "W03r",
+   "label": "W03r_JBAT_TO_POWER_SWITCH_2XAWG16",
+   "cls": "power",
+   "group": "Rear-bay power",
+   "cad_mm": 47.2,
+   "slack_mm": 40.0,
+   "cut_mm_E": 117,
+   "mass_g_E": 3.28,
+   "centroid": [
+    -31.0,
+    -14.6,
+    76.7
+   ]
+  },
+  {
+   "chain": "W05c",
+   "label": "W05c_POWER_SWITCH_TO_JCHASSIS_2XAWG16",
+   "cls": "power",
+   "group": "Rear-bay power",
+   "cad_mm": 48.5,
+   "slack_mm": 40.0,
+   "cut_mm_E": 119,
+   "mass_g_E": 3.32,
+   "centroid": [
+    -28.9,
+    12.5,
+    69.9
+   ]
+  },
+  {
+   "chain": "W05b M4",
+   "label": "W05b_POWER_SWITCH_TO_M4_2XAWG20",
+   "cls": "power",
+   "group": "Tray 5 V",
+   "cad_mm": 49.5,
+   "slack_mm": 0.0,
+   "cut_mm_E": 79,
+   "mass_g_E": 0.95,
+   "centroid": [
+    -22.1,
+    6.3,
+    74.2
+   ]
+  },
+  {
+   "chain": "W05b M5",
+   "label": "W05b_POWER_SWITCH_TO_M5_2XAWG20",
+   "cls": "power",
+   "group": "Tray 5 V",
+   "cad_mm": 50.8,
+   "slack_mm": 0.0,
+   "cut_mm_E": 81,
+   "mass_g_E": 0.97,
+   "centroid": [
+    -20.8,
+    -25.0,
+    74.8
+   ]
+  },
+  {
+   "chain": "W48",
+   "label": "W48_M5_INPUT_30K_TO_DOT_BOARD_BATTERY_AWG28",
+   "cls": "signal",
+   "group": "Compute signals",
+   "cad_mm": 75.9,
+   "slack_mm": 0.0,
+   "cut_mm_E": 106,
+   "mass_g_E": 0.13,
+   "centroid": [
+    18.1,
+    -36.9,
+    76.7
    ]
   }
  ]

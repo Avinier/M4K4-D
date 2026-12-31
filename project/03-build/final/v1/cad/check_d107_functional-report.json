@@ -92,11 +92,11 @@
    "check": "HEAD_15WAY_purchased_length_reaches",
    "ok": true,
    "stock_mm": 150.0,
-   "routed_mm": 111.1981,
-   "straight_mm": 63.3612,
+   "routed_mm": 107.6296,
+   "straight_mm": 54.2693,
    "insertion_allowance_mm": 10.0,
    "service_allowance_mm": 15.0,
-   "reserve_mm": 13.8019,
+   "reserve_mm": 17.3704,
    "kit60mm_reaches": false,
    "note": "separate BOM ribbon; verify contact face/pin mapping and dress unused length at receipt, never tension the socket"
   },
@@ -113,15 +113,18 @@
    "note": "separate BOM ribbon; verify contact face/pin mapping and dress unused length at receipt, never tension the socket"
   },
   {
-   "check": "head_clamp_taped_size_specified",
+   "check": "camera_ribbon_stock_length_reaches",
    "ok": true,
-   "hard_bore_mm": 7.2,
-   "pads_each_mm": 0.25,
-   "uncompressed_soft_bore_mm": 6.7,
-   "taped_target_mm": 6.8,
-   "tolerance_mm": 0.05,
-   "nominal_pad_compression_percent": 20.0,
-   "note": "repack first, tape to measured size. If bare bundle exceeds6.85mm do not crush it; revise clamp/pads for the received bundle"
+   "stock_mm": 500.0,
+   "routed_mm": {
+    "body": 88.8241,
+    "neck": 95.0,
+    "head": 94.5698,
+    "total": 278.3939
+   },
+   "to_fold_away_mm": 221.6061,
+   "folded_layers": 8.5,
+   "note": "the 200 mm stock ribbon is too short; the 500 mm one is folded away in the body"
   }
  ]
 }

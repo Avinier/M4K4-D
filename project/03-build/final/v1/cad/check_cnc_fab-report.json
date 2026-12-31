@@ -1,13 +1,13 @@
 {
  "script": "check_cnc_fab",
- "passed": 14,
- "total": 14,
+ "passed": 13,
+ "total": 13,
  "rows": [
   {
    "check": "pack_files_present",
    "ok": true,
    "missing": [],
-   "parts": 8
+   "parts": 7
   },
   {
    "check": "CH-013_ballast_bar_step_is_current",
@@ -38,12 +38,6 @@
    "ok": true,
    "symdiff_mm3": 0.0,
    "volume": 1233.3099
-  },
-  {
-   "check": "CH-013_matches_droid_bar",
-   "ok": true,
-   "symdiff_mm3": 0.0,
-   "droid_volume": 10132.7655
   },
   {
    "check": "BO-047_matches_droid_shaft_with_d125_flat",

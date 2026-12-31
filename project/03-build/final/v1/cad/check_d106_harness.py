@@ -2,8 +2,8 @@
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 3 min.
 Measures:
-1. every harness reserve on the chassis (the D-106 routes and the older motor-pigtail, GP2Y-lead,
-   charge-splice reserves; the balance lead went with D-156) clear of every part, and the D-106 routes outside every
+1. every harness reserve on the chassis (the D-106 routes and the older motor-pigtail and GP2Y-lead
+   reserves; the balance lead went with D-156, the charge splice with D-158) clear of every part, and the D-106 routes outside every
    non-harness reserve or keep-out (speaker cavity, plug corridors, PCB plug layers);
 2. each route chain continuous (consecutive boxes touch or overlap);
 3. room for the leads at both ends of every body-lift plug: 8 mm (XT30U, D-144) or 6 mm (Micro-Fit 3.0)
@@ -15,9 +15,8 @@ Measures:
 import module_checks as C
 
 OWN_GROUP = "D-106 chassis harness routes"
-OLDER = ("MOTOR_L_PIGTAIL_RESERVE", "MOTOR_R_PIGTAIL_RESERVE", "GP2Y_J10_8_SOLDERED_LEAD_RESERVE",
-         "CHARGE_SPLICE_AND_LEADS_RESERVE")
-HARNESS_LIKE = ("HARNESS", "PIGTAIL", "BALANCE", "LEAD_RESERVE", "CHARGE_SPLICE")
+OLDER = ("MOTOR_L_PIGTAIL_RESERVE", "MOTOR_R_PIGTAIL_RESERVE", "GP2Y_J10_8_SOLDERED_LEAD_RESERVE")
+HARNESS_LIKE = ("HARNESS", "PIGTAIL", "BALANCE", "LEAD_RESERVE")
 EXIT = {"XT30U": 8.0, "XH_3WAY": 6.0}   # D-144: XT30U keeps the AWG16 8 mm
 
 
@@ -36,8 +35,6 @@ def main():
     # 1. Clear of parts. A route may touch the part it enters (plug end, holder end, pigtail) but not overlap it.
     for lf in [*mine, *older]:
         hits = C.clashes(lf.shape, leaves, min_vol=1e-3)
-        if lf.label.startswith("CHARGE_SPLICE"):          # the reserve wraps its own splice
-            hits = [h for h in hits if not h[0].startswith("CHARGE_SPLICE")]
         r.check(f"clear_{lf.label}", not hits, clashes=hits)
     for lf in mine:
         rsv = [h for h in C.clashes(lf.shape, leaves, parts_only=False, min_vol=1e-3)

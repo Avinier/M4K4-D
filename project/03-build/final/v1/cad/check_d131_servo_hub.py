@@ -93,7 +93,7 @@ def main():
     for n, sh in U.camera_parts(U.HEAD_BOARD).items():
         extra["B0091_" + n] = sh
     extra["B0091_RETAINING_TIE"] = U.camera_tie(U.HEAD_BOARD, True)
-    extra.update(CLAMP_JAW=U.clamp_bar(), CLAMP_COLLAR=U.collar())
+    extra.update(NECK_TIE=U.neck_tie(), CLAMP_COLLAR=U.collar())
     inv = Location(tuple(-v for v in entry.HEAD_ORIGIN_IN_CHASSIS))
     for _, sh in D120.inserts(entry):
         extra[sh.label] = sh.moved(inv)
@@ -282,7 +282,10 @@ def main():
     want = {"D131_SCS_Y4_SERVO_BUS_HUB_WITH_SOCKETS", "D131_HUB_FOAM_TAPE_E"} | {f"D131_HUB_MATED_5264_PLUG_{k}_E" for k in D.SOCKETS}
     sad = found.get("connected_pitch_frame_roll_servo_saddle")
     grew = (C.volume(sad) - C.volume(saddle)) if sad is not None else 0.
-    r.check("droid_entry_applies_d131", want <= set(found) and abs(grew - (C.volume(fused) - C.volume(saddle))) < 1.,
+    full = fused                                   # D-158 lengthens the pitch pin's lug on the same part
+    for kind, shape in sorted(entry._d158._head_edits(entry)["connected_pitch_frame_roll_servo_saddle"], key=lambda k: k[0] != "cut"):
+        full = full - shape if kind == "cut" else full + shape
+    r.check("droid_entry_applies_d131", want <= set(found) and abs(grew - (C.volume(full) - C.volume(saddle))) < 1.,
             missing=sorted(want - set(found)), saddle_volume_added_mm3=grew)
 
     # --- Mass rows (head-local centres, pitch frame) -------------------------------

@@ -1,12 +1,12 @@
 {
  "script": "check_d096_bodylift",
- "passed": 26,
- "total": 26,
+ "passed": 21,
+ "total": 21,
  "rows": [
   {
    "check": "parts_present",
    "ok": true,
-   "count": 10
+   "count": 8
   },
   {
    "check": "clear_J_BAT_XT30U_1X2_BODY_HALF",
@@ -105,30 +105,6 @@
    "reserves": []
   },
   {
-   "check": "clear_SWITCHED_STAR_POS_AWG16_SPLICE",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 1.5,
-   "nearest": "BODY_FRAME_MAIN_PRINT"
-  },
-  {
-   "check": "outside_reserves_SWITCHED_STAR_POS_AWG16_SPLICE",
-   "ok": true,
-   "reserves": []
-  },
-  {
-   "check": "clear_SWITCHED_STAR_NEG_AWG16_SPLICE",
-   "ok": true,
-   "clashes": [],
-   "min_gap": 1.5,
-   "nearest": "BODY_FRAME_MAIN_PRINT"
-  },
-  {
-   "check": "outside_reserves_SWITCHED_STAR_NEG_AWG16_SPLICE",
-   "ok": true,
-   "reserves": []
-  },
-  {
    "check": "unmate_J_BAT",
    "ok": true,
    "route": "draw 40 mm",
@@ -191,12 +167,6 @@
     "body half -X": true,
     "chassis half +X": true
    }
-  },
-  {
-   "check": "stars_above_rail_below_tray",
-   "ok": true,
-   "star_bottom": 71.0,
-   "star_top": 77.5
   }
  ]
 }

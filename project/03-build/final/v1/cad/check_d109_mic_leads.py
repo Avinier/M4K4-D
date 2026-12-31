@@ -12,8 +12,8 @@ import module_checks as C
 from chassis_harness import _tube
 
 HERE = Path(__file__).resolve().parent
-R = 1.2
-MOVES_WITH_SHELL = ("BODY_SHELL", "M9_", "HARNESS_", "D109_", "REAR_SERVICE_PANEL", "POWER_BUTTON", "M12_XT30", "M12_JST_XHP")
+R = 1.2                 # the lead against the skin; D-158: five jumper wires, checked as a flat strip below
+MOVES_WITH_SHELL = ("BODY_SHELL", "M9_", "HARNESS_", "D109_", "REAR_SERVICE_PANEL", "POWER_BUTTON")
 
 
 def main():

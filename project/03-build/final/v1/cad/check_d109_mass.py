@@ -19,9 +19,8 @@ HERE = Path(__file__).resolve().parent
 ALLOWANCE = (95.0, (20.0, 0.0, 88.0))
 # D-109 connector/splice parts not counted elsewhere (E). The hub v2 board is in check_d095_mass.
 PARTS = {
-    "D109_CHARGE_SPLICE_NEG_AWG16_ENVELOPE": 1.5, "D109_SHARED_5V_POS_SPLICE_ENVELOPE": 1.2,
-    "D109_SHARED_5V_NEG_SPLICE_ENVELOPE": 1.2, "D109_W11_SS34_POTTED_JOINT_ENVELOPE": 0.8,
-    "D109_W27_FOUR_2X3_MIC_HEADERS_MATED_ENVELOPE": 2.4,
+    "D109_W11_SS34_POTTED_JOINT_ENVELOPE": 0.8,
+    **{f"D158_MIC_JUMPER_SOCKETS_{k}_E": 1.2 for k in range(1, 5)},   # five sockets at 0.2 g + the pins
 }
 TIES_G = 3.0                                   # ~15 x 2.5 mm ties and sleeve, at the wire centroid (E)
 G = 9.81

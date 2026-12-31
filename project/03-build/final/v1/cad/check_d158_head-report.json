@@ -1,0 +1,186 @@
+{
+ "script": "check_d158_head",
+ "passed": 17,
+ "total": 17,
+ "rows": [
+  {
+   "check": "old_cut_parts_gone",
+   "ok": true,
+   "new": [
+    "D158_DISPLAY_SCREW_M2X20_1",
+    "D158_DISPLAY_SCREW_M2X20_2",
+    "D158_DISPLAY_SCREW_M2X20_3",
+    "D158_DISPLAY_SCREW_M2X20_4",
+    "D158_NECK_RELIEF_CABLE_TIE_E",
+    "D158_PITCH_STOP_PIN_2X10",
+    "D158_ROLL_STOP_PIN_2X10"
+   ]
+  },
+  {
+   "check": "cradle_one_valid_solid",
+   "ok": true,
+   "solids": 1,
+   "volume_mm3": 11148.1785
+  },
+  {
+   "check": "saddle_one_valid_solid",
+   "ok": true,
+   "solids": 1,
+   "volume_mm3": 39415.232
+  },
+  {
+   "check": "leg_one_valid_solid",
+   "ok": true,
+   "solids": 1,
+   "volume_mm3": 11014.2498
+  },
+  {
+   "check": "D158_ROLL_STOP_PIN_2X10_whole_pin_held",
+   "ok": true,
+   "length": 10.0,
+   "tip": -40.8,
+   "tip_before": -40.8,
+   "held_mm": 8.0
+  },
+  {
+   "check": "D158_ROLL_STOP_PIN_2X10_clear",
+   "ok": true,
+   "nearest": [
+    0.0,
+    "bearing_cartridge_trial",
+    [
+     0.0,
+     -21.0
+    ]
+   ],
+   "note": "0 is right: at the end of travel the pin touches its stop"
+  },
+  {
+   "check": "D158_PITCH_STOP_PIN_2X10_whole_pin_held",
+   "ok": true,
+   "length": 10.0,
+   "tip": -54.0,
+   "tip_before": -54.0,
+   "held_mm": 6.8
+  },
+  {
+   "check": "D158_PITCH_STOP_PIN_2X10_clear",
+   "ok": true,
+   "nearest": [
+    0.0,
+    "yaw_yoke_leg_-55",
+    [
+     -25.0,
+     -21.0
+    ]
+   ],
+   "note": "0 is right: at the end of travel the pin touches its stop"
+  },
+  {
+   "check": "roll_pin_boss_clear",
+   "ok": true,
+   "nearest": [
+    0.6,
+    "roll_spindle_set_screw_M3x5",
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "check": "pitch_pin_lug_clear",
+   "ok": true,
+   "nearest": [
+    1.0,
+    "pitch_trunnion_D6x12_pin",
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "check": "display_screw_1_fits_uncut",
+   "ok": true,
+   "nearest": [
+    0.5,
+    "connected_rolling_cradle_flange_ear_stalks",
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "tip_x": -21.7,
+   "cradle_left_behind_relief_mm": [
+    0.5
+   ]
+  },
+  {
+   "check": "display_screw_2_fits_uncut",
+   "ok": true,
+   "nearest": [
+    0.5,
+    "connected_rolling_cradle_flange_ear_stalks",
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "tip_x": -21.7,
+   "cradle_left_behind_relief_mm": [
+    0.5
+   ]
+  },
+  {
+   "check": "display_screw_3_fits_uncut",
+   "ok": true,
+   "nearest": [
+    1.0,
+    "connected_rolling_cradle_flange_ear_stalks",
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "tip_x": -21.7,
+   "cradle_left_behind_relief_mm": [
+    0.0
+   ]
+  },
+  {
+   "check": "display_screw_4_fits_uncut",
+   "ok": true,
+   "nearest": [
+    1.0,
+    "connected_rolling_cradle_flange_ear_stalks",
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "tip_x": -21.7,
+   "cradle_left_behind_relief_mm": [
+    0.0
+   ]
+  },
+  {
+   "check": "pivot_screw_m2x4_uncut",
+   "ok": true,
+   "tip_y": -52.3,
+   "tip_longest": -52.06,
+   "leg_inner_face_y": -52.0,
+   "thread_in_insert_mm": 3.0
+  },
+  {
+   "check": "pivot_screw_relief_open",
+   "ok": true
+  },
+  {
+   "check": "neck_wall_one_piece_with_the_skin",
+   "ok": true,
+   "solids": 1,
+   "wall_mm": 2.4
+  }
+ ]
+}

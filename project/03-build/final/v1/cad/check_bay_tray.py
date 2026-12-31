@@ -70,7 +70,7 @@ def main():
         r.check(f"pin_row_solder_room_{name}", not hits, clashes=hits)
 
     # 6. The body comes down onto the chassis with the tray and modules on it: chassis parts only.
-    chassis_side = ("CHASSIS_V1_REFERENCE", "M2 head", "M3 yaw", "M7 IMU", "M12_JST_PA_3P")
+    chassis_side = ("CHASSIS_V1_REFERENCE", "M2 head", "M3 yaw", "M7 IMU")
     below = [lf for lf in leaves if any(k in "/".join(lf.path) for k in chassis_side)]
     group = [(lf.label, lf.shape) for lf in subjects]
     hit = C.sweep(group, below, (0, 0, 1), [1.0 * k for k in range(0, 81, 2)])

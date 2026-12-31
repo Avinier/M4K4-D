@@ -68,7 +68,7 @@ def main():
                 if score<g.get(nxt,float('inf')):
                     g[nxt]=score;previous[nxt]=node;heapq.heappush(queue,(score+mathdist(nxt,b),nxt))
         return None
-    targets={'HEAD_CAMERA_HDMI':(-67.,19.,75.),'SERVO_ROLL':(-25.8,-9.5,44.),'DISPLAY_POWER':(-18.,7.,26.),
+    targets={'SERVO_ROLL':(-25.8,-9.5,44.),'DISPLAY_POWER':(-18.,7.,26.),
              'DISPLAY_DATA':(-23.5,-47.,42.5)}   # D-157: the display's RS-485 pair (instead of PCB12_J1), to 9 mm behind its -Y socket strip
     import sys
     only=sys.argv[1:]                            # name leads to re-route just those; the rest keep their saved path

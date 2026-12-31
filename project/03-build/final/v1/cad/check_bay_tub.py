@@ -1,4 +1,4 @@
-"""D-095: the tub bay (was PCB-03) with the two S18V20ALVs on their printed plate.
+"""D-095: the tub bay (was PCB-03): the S18V20ALV and, since D-158, the U3V70A on their printed plate.
 
 Run from this folder with the legacy runtime and the PYTHONPATH in ../README.md; about 2 min.
 Measures: the plate seated on the deck strips, the four insert pilots and their walls, screw and
@@ -59,7 +59,7 @@ def main():
 
     # 5. Modules stay under the signal trunks; wire room at both terminal ends.
     trunk_z = min(C.find(leaves, t).box[2] for t in TRUNKS)
-    mod_top = max(lf.box[5] for lf in leaves if "S18V20ALV" in lf.label)
+    mod_top = max(lf.box[5] for lf in leaves if lf.label.startswith(("M2_POLOLU", "M3_POLOLU")))
     r.check("modules_under_signal_trunks", mod_top <= trunk_z - 0.3, module_top_z=mod_top, trunk_bottom_z=trunk_z)
     for name, x0 in m["modules"]:
         for sy in (1, -1):
@@ -68,7 +68,7 @@ def main():
             r.check(f"terminal_wire_room_{name}_{'+' if sy > 0 else '-'}y", not hits, box_6mm=hits)
 
     # 6. The plate and modules go on from above with the body off: chassis parts only.
-    chassis_side = ("CHASSIS_V1_REFERENCE", "M7 IMU", "M12_JST_PA_3P")
+    chassis_side = ("CHASSIS_V1_REFERENCE", "M7 IMU")
     body_off = [lf for lf in leaves if any(k in "/".join(lf.path) for k in chassis_side)]
     group = [(lf.label, lf.shape) for lf in subjects if "SCREW" not in lf.label and "INSERT" not in lf.label]
     hit = C.sweep(group, body_off, (0, 0, 1), [0.5 + 1.0 * k for k in range(40)], skip=OWN + ("CHASSIS_FRAME_FRONT_MODULE",))

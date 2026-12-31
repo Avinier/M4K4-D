@@ -16,14 +16,15 @@ from body_harness_endpoints import ENDPOINTS, resolve
 
 SEGREGATION = 5.0
 # B-09 named crossings: logic wires that pass power by design (not audio or the Pi link).
-# W48 is the battery-voltage wire: a slow DC level behind 30 k, averaged over a second, so the 5 V leads may pass it.
-NAMED_CROSSINGS = {("W48", "W10"), ("W48", "W12")}
-IGNORE = ("HARNESS_", "M12_BALANCE_", "CHARGE_SPLICE_AND_LEADS_RESERVE")
+# W48 is the battery-voltage wire: a slow DC level behind 30 k, averaged over a second, so power leads may pass it.
+NAMED_CROSSINGS = {("W48", "W10"), ("W48", "W12")}   # D-158: W48 now starts at M5's input, beside its other leads
+IGNORE = ("HARNESS_",)
 
 
 # Parts that belong to an endpoint but are not matched by its label regex.
 EXTRA_ENDPOINT_PARTS = {
     "DOT_BOARD": r"D157_(RESISTORS_FLAT_E|MAX485_\w+|74HC125_\w+)",   # parts on the board the wire is soldered to
+    **{p: rf"{p[:2]}_POLOLU_\w+" for p in ("M1_IN", "M1_OUT", "M1_SMALL", "M4_PADS", "M5_PADS")},   # D-158: soldered into the board's holes
     "PI_PINS": r"C0_RASPBERRY_PI5_EXACT_STEP",                       # its pins stand in the sockets
     "NECK_SERVO": r"D157_NECK_DISPLAY_RMC_4WAY_BODY_HALF_E",         # W49's four wires split between the two neck plugs
 }

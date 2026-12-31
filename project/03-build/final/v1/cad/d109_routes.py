@@ -7,18 +7,8 @@ Checked by check_d109_routes.py. All `E`.
 """
 
 ROUTES = {
-    # T1 rear bay: W03r, W04, W05, W05c body half
-    "T1_JBAT_AFT": (-42.0, -19.5, -31.0, -26.0, 72.0, 76.0),
-    "T1_POS_SPLICE_SIDE": (-45.0, -40.0, -33.0, -28.5, 72.0, 88.0),
-    "T1_SPLICE_TO_XT30": (-42.0, -38.0, -28.5, -13.0, 71.2, 76.0),
-    "T1_XT30_UP": (-43.5, -38.0, -16.0, -13.0, 61.5, 75.2),
-    "T1_XT30_LOW": (-45.5, -38.0, -16.0, -3.0, 61.5, 70.5),         # under the rear-plate cradle (Z 70.7)
-    "T1_M1_M6_FRONT": (-42.0, -37.5, -30.0, 3.0, 76.0, 92.0),
-    "T1_M1_M6_GAP": (-44.4, -37.5, -1.6, 3.0, 76.0, 90.0),
-    "T1_TO_STARS": (-37.5, -24.0, -14.0, 13.4, 77.5, 82.0),          # frame member at Y >= 13.5
-    "T1_STARS_TO_JCH": (-27.5, -20.0, 12.0, 26.0, 71.0, 77.5),
-    # T2 tray feed: W05b, W05s, W11
-    "T2_STARS_FWD": (-22.0, -19.0, -14.0, 13.4, 71.0, 79.0),
+    # T1 rear bay (W03r, W05c, W05b): polylines straight to the power switch since D-158 (d158-routes.json)
+    # T2 tray feed: W11, W12, W14 from M5's own holes
     "T2_M5_TO_S5": (-19.0, 6.0, -46.0, -35.4, 74.5, 80.0),
     "T2_W10_FROM_M4": (4.1, 10.0, -3.3, 21.7, 72.0, 84.4),
     "T2_W10_TO_DROP": (-3.0, 10.0, -46.0, -39.0, 80.5, 84.4),
@@ -39,7 +29,8 @@ ROUTES = {
     "T5_TAIL_CROSS_HIGH": (74.5, 80.1, -64.5, 62.0, 123.5, 132.0),   # over the Pi/PCB-09 (X 78) and the amp terminal (Z 121.4); shell front wall at X 80.2
     "T5_TAIL_UP": (74.5, 80.1, 53.2, 62.0, 106.0, 132.0),           # +Y of the amp terminal (Y 53)
     "T5_TAIL_OVER_HUB": (53.6, 80.1, 41.0, 58.5, 123.5, 132.0),     # over the hub bracket and amp; frame lip at X < 53.5
-    "T5_TAIL_DOWN": (53.6, 62.0, 41.0, 58.5, 110.0, 132.0),         # down to the hub headers' mouths
+    "T5_TAIL_OVER_PINS": (40.6, 62.0, 41.0, 58.5, 118.6, 126.0),     # D-158: over the upper jumper sockets
+    "T5_TAIL_AT_PINS": (40.6, 46.6, 41.0, 58.5, 101.0, 123.4),      # down behind them, sockets pushed on toward +X
     # W28 stays -X of the speaker acoustic cavity keep-out (X >= 82) except at its two ends
     # (2026-11-17: the old boxes ran the lead 2 mm inside the cavity along its whole length).
     "T5_W28_A": (79.9, 81.4, 34.0, 53.0, 104.0, 119.0),
@@ -64,27 +55,18 @@ ROUTES = {
 
 # chain: (start endpoint, [boxes], end endpoint)
 CHAINS = {
-    "W03r": ("J_BAT_BODY", ["D106:J_BAT_BODY_EXIT", "T1_JBAT_AFT", "T1_POS_SPLICE_SIDE"], "CHARGE_SPLICE_POS"),
-    "W03r-": ("J_BAT_BODY", ["D106:J_BAT_BODY_EXIT", "T1_JBAT_AFT"], "CHARGE_SPLICE_NEG"),
-    "W04": ("CHARGE_SPLICE_POS", ["T1_POS_SPLICE_SIDE", "T1_SPLICE_TO_XT30", "T1_XT30_UP", "T1_XT30_LOW"], "XT30"),
-    "W05 M1": ("CHARGE_SPLICE_POS", ["T1_POS_SPLICE_SIDE", "T1_M1_M6_FRONT"], "M1"),
-    "W05 stars": ("M1", ["T1_M1_M6_FRONT", "T1_M1_M6_GAP", "T1_TO_STARS"], "STAR_POS"),   # D-157: M6 is gone
-    "W05c": ("STAR_NEG", ["T1_STARS_TO_JCH", "D106:J_CHASSIS_BODY_EXIT"], "J_CHASSIS_BODY"),
-    "W05b M4": ("STAR_NEG", ["T2_STARS_FWD"], "M4"),
-    "W05b M5": ("STAR_NEG", ["T2_STARS_FWD"], "M5"),
     "W10": ("M4", ["T2_W10_FROM_M4", "T5_W12_CROSS", "T2_W10_TO_DROP", "T2_W10_TRAY_DROP"], "PI_USBC"),
-    "W05s": ("M5", ["T2_M5_TO_S5"], "SHARED_5V_POS"),
-    "W11": ("SHARED_5V_POS", ["T2_M5_TO_S5"], "SS34"),
-    "W14": ("SHARED_5V_POS", ["T2_M5_TO_S5", "T3_S5_TO_RISER", "T3_RISER", "T3_TO_NECK_PLUGS"], "NECK_DISPLAY"),
+    "W11": ("M5_PADS", ["T2_M5_TO_S5"], "SS34"),
+    "W14": ("M5_PADS", ["T2_M5_TO_S5", "T3_S5_TO_RISER", "T3_RISER", "T3_TO_NECK_PLUGS"], "NECK_DISPLAY"),
     "W13": ("J_S18_H_BODY", ["D106:JS18_BODY_LEADS", "T3_JS18_AFT", "T3_RISER", "T3_TO_NECK_PLUGS"], "NECK_SERVO"),
     "W17": ("J_S18_Y_BODY", ["D106:JS18_BODY_LEADS", "T3_JS18_AFT", "T3_RISER", "T3_TO_YAW_SPLICES"], "YAW_SPLICES"),
     "W40 switch": ("MUSHROOM", ["T6_SW_EXIT", "T6_SW_SIDE", "T6_SW_BACK", "T6_SW_DOWN", "T6_SW_TO_M1"], "M1"),
-    "W27 FL": ("HUB_MIC_HEADERS", ["T5_TAIL_DOWN", "T5_TAIL_OVER_HUB", "T5_TAIL_UP", "T5_TAIL_IN_PY"], "SKIN_EXIT_FRONT_L"),
-    "W27 FR": ("HUB_MIC_HEADERS", ["T5_TAIL_DOWN", "T5_TAIL_OVER_HUB", "T5_TAIL_CROSS_HIGH", "T5_TAIL_UP_NY", "T5_TAIL_IN_NY"], "SKIN_EXIT_FRONT_R"),
-    "W27 RL": ("HUB_MIC_HEADERS", ["T5_TAIL_DOWN", "T5_TAIL_OVER_HUB", "T5_TAIL_UP", "T5_TAIL_IN_PY"], "SKIN_EXIT_REAR_L"),
-    "W27 RR": ("HUB_MIC_HEADERS", ["T5_TAIL_DOWN", "T5_TAIL_OVER_HUB", "T5_TAIL_CROSS_HIGH", "T5_TAIL_UP_NY", "T5_TAIL_IN_NY"], "SKIN_EXIT_REAR_R"),
+    "W27 FL": ("HUB_MIC_HEADERS", ["T5_TAIL_AT_PINS", "T5_TAIL_OVER_PINS", "T5_TAIL_OVER_HUB", "T5_TAIL_UP", "T5_TAIL_IN_PY"], "SKIN_EXIT_FRONT_L"),
+    "W27 FR": ("HUB_MIC_HEADERS", ["T5_TAIL_AT_PINS", "T5_TAIL_OVER_PINS", "T5_TAIL_OVER_HUB", "T5_TAIL_CROSS_HIGH", "T5_TAIL_UP_NY", "T5_TAIL_IN_NY"], "SKIN_EXIT_FRONT_R"),
+    "W27 RL": ("HUB_MIC_HEADERS", ["T5_TAIL_AT_PINS", "T5_TAIL_OVER_PINS", "T5_TAIL_OVER_HUB", "T5_TAIL_UP", "T5_TAIL_IN_PY"], "SKIN_EXIT_REAR_L"),
+    "W27 RR": ("HUB_MIC_HEADERS", ["T5_TAIL_AT_PINS", "T5_TAIL_OVER_PINS", "T5_TAIL_OVER_HUB", "T5_TAIL_CROSS_HIGH", "T5_TAIL_UP_NY", "T5_TAIL_IN_NY"], "SKIN_EXIT_REAR_R"),
     "W28": ("AMP_TERMINAL", ["T5_W28_A", "T5_W28_B", "T5_W28_C"], "SPEAKER"),
-    "W12": ("SHARED_5V_POS", ["T2_M5_TO_S5", "T5_W12_CROSS", "T5_W12_UNDER_PY", "T5_W12_PY_RISE", "T5_W12_PY_FWD",
+    "W12": ("M5_PADS", ["T2_M5_TO_S5", "T5_W12_CROSS", "T5_W12_UNDER_PY", "T5_W12_PY_RISE", "T5_W12_PY_FWD",
                               "T5_W12_JOG", "T5_W12_TO_AMP", "T5_W12_AMP_PINS"], "AMP"),
 }
 
