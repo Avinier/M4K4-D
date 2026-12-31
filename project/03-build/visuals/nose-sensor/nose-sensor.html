@@ -93,6 +93,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .note h3{color:var(--muted)}
 .warn{background:var(--warn-soft)}
 .warn h3{color:var(--warn)}
+.skip{background:var(--accent-soft)}
+.skip h3{color:var(--accent)}
 .done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
 .done input{width:18px;height:18px;accent-color:var(--ok)}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -170,7 +172,7 @@ body{margin:0}
       <li><b>C · Into the nose</b><span>Thread, glue overnight, lid, cap</span></li>
       <li><b>D · Make it work</b><span>Teach it, then go, slow, stop</span></li>
     </ul>
-    <p class="later"><strong>Something not here yet?</strong> No touch chips: do part A, then wait, because the chip sits under the distance sensor. No springs: do everything except the cap. No 3-pin plug: start with part B and test in B7.</p>
+    <p class="later"><strong>Something not here yet?</strong> No touch chip, or its legs are too small to solder: go on without it. Skip B3, B4, B5 and C2, and follow the “No touch chip?” box in the other steps. It can go in later: take out one screw, and the lid and the sensor come out. No springs: do everything except the cap. No 3-pin plug: start with part B and test in B7.</p>
   </header>
 
   <section class="workspace" aria-label="Current step">
@@ -191,6 +193,7 @@ body{margin:0}
     <article class="card" id="card" aria-live="polite">
       <p class="card-part" id="cardPart">Part</p>
       <h2 id="cardTitle">Step</h2>
+      <div class="block skip" id="cardSkipWrap" hidden><h3>No touch chip?</h3><p id="cardSkip" style="margin:0"></p></div>
       <ol id="cardBody"></ol>
       <div id="cardWires" hidden></div>
       <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><p id="cardWarn" style="margin:0"></p></div>
@@ -245,7 +248,7 @@ body{margin:0}
       <tr><td>D2</td><td class="v">nose.presses()</td><td>Counts 20 presses, each one released</td></tr>
       <tr><td>D3</td><td class="v">nose.go()</td><td>Says GO, SLOW or STOP, and why</td></tr>
     </tbody></table></div>
-    <p class="cut-note">The file is bench/mpy/nose.py. It stops below 20 cm and only goes again past 30 cm. The 20, 30 and 40 cm are my starting values; we can change them after the first drive.</p>
+    <p class="cut-note">The file is bench/mpy/nose.py. It’s set to run without the touch chip for now; I switch that on once the chip is in. It stops below 20 cm and only goes again past 30 cm. The 20, 30 and 40 cm are my starting values; we can change them after the first drive.</p>
   </section>
 
   <footer>
@@ -300,6 +303,7 @@ const STEPS = [
   note:'The ears also stay clear of the cap, even when it’s pushed all the way in.',
   dur:12,size:70,cams:[[0,[218,132,112],[112,46,0]]]},
  {id:'b2',part:'B',title:'Cut five thin wires to 21 cm',summary:'And one short black piece of 6 cm.',
+  skip:'Cut only red, black and yellow. Leave out white, blue and the 6 cm piece.',
   body:['Take five whole thin wires, 30 cm: red, black, yellow, white and blue.',
    'Cut 9 cm off one end of each. Keep the short pieces.',
    'Strip and tin 2 mm at the cut ends of the long pieces.',
@@ -309,6 +313,7 @@ const STEPS = [
   note:'Why 21 cm: the path from the nose to its plug by the ESP32 is about 17 cm, plus 1 cm to solder and 3 cm to spare.',
   dur:10,size:240,cams:[[0,[30,285,285],[30,0,2]]]},
  {id:'b3',part:'B',title:'Solder three wires to the touch chip',summary:'White, blue, black. One second each.',
+  skip:'Skip this step.',
   body:['Hold the chip down on a bit of tape, printed side up, its two legs pointing away from you.',
    'Put a touch of solder on each leg.',
    'Lay a tinned wire on its leg and touch both for about one second. White, blue, then the long black.',
@@ -319,6 +324,7 @@ const STEPS = [
   note:'This chip is too small for the breadboard, so it gets its real wires before its first test. You ordered three, so one spoiled chip isn’t a problem.',
   dur:13,size:16,cams:[[0,[7,17,15],[0,.4,.4]]]},
  {id:'b4',part:'B',title:'Add the capacitor',summary:'Between white and black, 3 cm from the chip.',
+  skip:'Skip this step.',
   body:['Slide one wide sleeve (about 5 mm) onto the three wires from the contact end.',
    'Measure 3 cm from the chip. Take 3 mm of the coating off the white wire there, and off the black one.',
    'Solder one leg of the capacitor marked 104 to each bare spot. Either way round is fine.',
@@ -329,6 +335,7 @@ const STEPS = [
   note:'The capacitor keeps the chip’s supply steady. The nose has no room for it next to the chip, so it goes in the space behind the distance sensor.',
   dur:13,size:60,cams:[[0,[36,62,62],[24,2,0]]]},
  {id:'b5',part:'B',title:'Test the chip, mark the magnet',summary:'Find the side that makes the number go up.',
+  skip:'Skip this step.',
   body:['USB out. Stand three cut-off resistor legs in the ESP32 pins’ own holes and slide the contacts on.',
    'USB in, magnet far away. Tell me “go”: about 1.65 V.',
    'Bring the magnet’s flat side slowly towards the printed side of the chip.',
@@ -339,6 +346,7 @@ const STEPS = [
   note:'Why up and not down: a cut wire reads 0 V. If a press went down too, the robot couldn’t tell the two apart.',
   dur:12,size:120,sample:true,cams:[[0,[120,170,200],[52,14,10]],[5,[120,170,200],[52,14,10]],[6.6,[148,40,68],[109,8,24]]]},
  {id:'b6',part:'B',title:'Solder the distance sensor’s wires',summary:'On its back, behind the white socket.',
+  skip:'Solder the long black wire to the middle point. There’s no short one.',
   body:['Hold the sensor with its back to you and the white socket up. Find the three solder points on the small board behind the socket.',
    'Slide a thin sleeve onto the red, the yellow and the short black wire.',
    'Solder them as in the table, the wires pointing down. Two seconds each.',
@@ -348,6 +356,7 @@ const STEPS = [
   check:['Beep mode: no two of the three points are joined.','No bare metal touches the black case.'],
   dur:12,size:44,cams:[[0,[-58,46,34],[-4,13,0]]]},
  {id:'b7',part:'B',title:'Check both on the desk',summary:'The last easy moment to fix a joint.',
+  skip:'Connect only red, black and yellow, and check only the distance.',
   body:['USB out. The breadboard keeps its three resistors and the jumpers from rows 7 and 15. Take the row 1 jumper out.',
    'Slide the five contacts onto resistor legs, as in the table.',
    'USB in, and tell me “go”. Move your hand in front of the lenses, then the magnet near the chip.'],
@@ -357,6 +366,7 @@ const STEPS = [
   dur:10,size:170,sample:true,cams:[[0,[120,190,235],[52,6,18]]]},
 
  {id:'c1',part:'C',title:'Thread the wires through the nose',summary:'In at the nose, out on the front deck.',
+  skip:'You pull three contacts through, not five.',
   body:['USB out, contacts off. Lay the robot on its left side on a towel.',
    'Under the front crossmember, 3 cm to the robot’s right of the middle, there’s a small hole. The wires come out there first.',
    'Take 12 cm of stiff bare wire and bend its last 5 mm sideways. Push it through the channel at the back of the nose, bend pointing to the robot’s right, until you see it in that hole.',
@@ -366,6 +376,7 @@ const STEPS = [
   check:['Five contacts on the front deck.','The chip and the sensor hang just above the nose.'],
   dur:14,size:90,cams:[[0,[232,128,176],[104,48,8]]]},
  {id:'c2',part:'C',title:'Glue the chip and the magnet',summary:'Two small drops of Araldite, then overnight.',
+  skip:'Skip this step. Keep the magnet somewhere safe.',
   body:['Cut a 3 × 4 mm bit of cereal-box card (0.5 mm thick) and wrap it in clear tape. Set it in the small window low on the front of the nose, and hold it with tape from outside.',
    'Lower the chip into the slot behind it: printed side forward, against the card, two legs up.',
    'Lay its three wires side by side in the groove, then put a tiny drop of Araldite behind the chip.',
@@ -376,6 +387,7 @@ const STEPS = [
   note:'The window is 1 cm to the robot’s left of the middle. The wires’ groove runs back from it along the floor of the nose.',
   dur:15,size:44,cams:[[0,[188,72,-52],[124,36,-8]],[8.4,[188,72,-52],[124,36,-8]],[9.8,[128,52,-98],[201,11,-62]]]},
  {id:'c3',part:'C',title:'Fit the sensor and the lid',summary:'Straight down, then slide the lid back.',
+  skip:'There’s no capacitor to tuck in, and no chip wires in the groove. The rest is the same.',
   body:['Pull the slack wire up to the deck, gently. Tuck the capacitor into the space behind the sensor.',
    'Lower the sensor straight down: lenses forward, white socket up, wires behind it.',
    'Hold the lid 12 mm too far forward, lower it on, then slide it back until it stops.',
@@ -385,6 +397,7 @@ const STEPS = [
   note:'If the wires hold the sensor up by half a millimetre, that’s fine. The lid leaves it 1 mm.',
   dur:13,size:70,cams:[[0,[218,132,112],[112,46,0]]]},
  {id:'c4',part:'C',title:'Springs and cap',summary:'Both clip on from the front.',
+  skip:'The same, but without the magnet. The cap is then only a bumper.',
   body:['Put the two springs in the two round holes low on the front of the nose. They stick out about 9 mm.',
    'Hold the cap in front, magnet at the bottom, inside facing the robot.',
    'Spread its two side fingers by about a millimetre and slide it on until both click.',
@@ -395,6 +408,7 @@ const STEPS = [
   dur:12,size:70,cams:[[0,[236,92,120],[126,40,0]]]},
 
  {id:'d1',part:'D',title:'Connect it on the robot',summary:'The same five wires, now from the deck.',
+  skip:'Connect only red, black and yellow. Pushing the cap does nothing.',
   body:['USB out. Set the ESP32 in its breadboard beside the robot’s right front corner.',
    'Slide the five contacts onto their resistor legs again, as in the table.',
    'USB in, and tell me “go”. Hold a book 30 cm in front of the cap, then take it away.',
@@ -405,6 +419,7 @@ const STEPS = [
   note:'With the cap on, the touch number rests a little higher than before, near 1.9 V, because the magnet is close.',
   dur:11,size:190,sample:true,cams:[[0,[190,300,400],[92,14,84]]]},
  {id:'d2',part:'D',title:'Teach it distance and touch',summary:'Four distances, one rest value, twenty presses.',
+  skip:'Do the four distances and the two check distances. Leave out the resting value and the presses.',
   body:['Stand a box or a book upright in front of the cap, at 10, 20, 40 and 80 cm. I store the reading at each one.',
    'Hands off the cap: I store its resting value.',
    'Press the cap 20 times, some light, some all the way. I count.',
@@ -413,6 +428,7 @@ const STEPS = [
   note:'A light press should already count, somewhere in the first third of the travel. The values stay on the ESP32 when it’s switched off. The 2 cm limit is my proposal.',
   dur:13,size:420,sample:true,cams:[[0,[-30,420,620],[330,30,0]],[8,[-30,420,620],[330,30,0]],[9.6,[260,130,190],[122,42,0]]]},
  {id:'d3',part:'D',title:'Go, slow, stop',summary:'What the robot will do when it drives.',
+  skip:'Leave out the cap and the blue wire, but do pull yellow. The robot won’t feel a bump, and anything closer than about 8 cm looks farther away than it is. So drive slowly, with a hand on the supply switch.',
   body:['Bring the book in slowly from a metre away. The program says GO, then SLOW below 40 cm, then STOP below 20 cm.',
    'Take the book away: it says GO again.',
    'Press the cap: STOP at once.',
@@ -458,7 +474,7 @@ function renderCard(){
   const list = (el, a) => { el.innerHTML = ''; a.forEach(t => { const li = document.createElement('li'), sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); el.appendChild(li); }); };
   list($('#cardBody'), s.body); list($('#cardCheck'), s.check);
   const w = $('#cardWires'); w.innerHTML = ''; w.hidden = !s.wires; if (s.wires) w.appendChild(wireTable(s.wires));
-  $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || ''; $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
+  $('#cardSkipWrap').hidden = !s.skip; $('#cardSkip').textContent = s.skip || ''; $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || ''; $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
   $('#doneBox').checked = doneSet.has(s.id);
   $('#hudStep').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length + ' · ' + s.title; $('#hudSample').hidden = !s.sample;
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;

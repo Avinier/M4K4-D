@@ -14,7 +14,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | 4 | Floor sensor | Ready | – |
 | 5 | Front distance sensor | Ready | – |
 | 6 | Axles and wheels | **Right axle on and turning (31 Dec)**; wheels not on yet | Hold test; left axle |
-| 7 | Nose touch sensor | Blocked | 2 MISUMI springs; sensor chips not confirmed received |
+| 7 | Nose touch sensor | **Skipped for now (31 Dec):** the chip's legs are too small to solder by hand | Someone to solder it, or the version with long legs |
 | 8 | First drive | Blocked | Task 6 |
 | 9 | Battery | Parts of it can start now (guide A2, B4, D1) | Holder and fuses, ordered 30 Dec |
 
@@ -122,6 +122,8 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
 
 ## 7. Nose touch sensor
+**Skipped for now (31 Dec, builder):** the chip's legs are too small to solder by hand. Task 5 goes on without it: three wires (red, black, yellow), guide steps B3, B4, B5 and C2 left out. The first drive doesn't need it, but the robot won't feel a bump: drive slowly, hand on the supply switch. To add it later, take out the lid screw, the lid and the distance sensor, then set `TOUCH_FITTED = True` in `nose.py`. Ways: a phone repair shop solders the three wires, or the DRV5055 with long legs (TO-92). On paper that one fits the printed slot (4.0 × 1.5 mm body, 4.4 × 1.8 mm free) but sits about 1 mm deeper; check it in the CAD before buying.
+
 **Need:** 2 springs, magnet, touch cap, DRV5055 chip, 1 × 100 nF (marked 104), epoxy.
 
 **Decided 30 Dec (D-154): no circuit board**, the wires go straight on the chip. Steps B3 to D3 of the guide in task 5.

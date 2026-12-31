@@ -11,6 +11,7 @@ import time
 from machine import ADC, Pin
 
 DIST, TOUCH = 1, 2
+TOUCH_FITTED = False                       # no touch chip on the robot for now; True once it's wired (then run rest())
 GAIN = 3 / 2
 STOP_CM, SLOW_CM, CLEAR_CM = 20, 40, 30    # stop under 20; after a stop, go on only past 30
 PRESS_V, RELEASE_V = 0.18, 0.10            # rise over the resting volts (12 mT at 15 mV/mT)
@@ -71,9 +72,11 @@ def to_cm(v):
 
 def read():
     """One reading for the drive program: cm, pressed, fault, and say = GO, SLOW or STOP."""
-    vd, vt, rest = dist_volts(), touch_volts(), CAL["rest"]
+    vd, vt, rest = dist_volts(), touch_volts() if TOUCH_FITTED else None, CAL["rest"]
     fault = None
-    if rest is None:
+    if not TOUCH_FITTED:
+        _s["pressed"] = False
+    elif rest is None:
         fault = "touch not taught, run rest()"
     elif vt < 0.15:
         fault = "touch wire off"
@@ -122,7 +125,10 @@ def touch(seconds=30):
 
 def both(seconds=30):
     """B7 and D1: both sensors side by side."""
-    _watch(seconds, 300, lambda: "distance %.2f V   touch %.2f V" % (dist_volts(), touch_volts()))
+    if TOUCH_FITTED:
+        _watch(seconds, 300, lambda: "distance %.2f V   touch %.2f V" % (dist_volts(), touch_volts()))
+    else:
+        _watch(seconds, 300, lambda: "distance %.2f V" % dist_volts())
 
 
 def teach(cm):
@@ -170,5 +176,6 @@ def go(seconds=60):
     def line():
         r = read()
         why = r["fault"] or ("cap pressed" if r["pressed"] else "")
-        return "%-4s  %2d cm  touch %.2f V  %s" % (r["say"], r["cm"], r["touch_v"], why)
+        t = "touch %.2f V" % r["touch_v"] if TOUCH_FITTED else "no touch chip"
+        return "%-4s  %2d cm  %s  %s" % (r["say"], r["cm"], t, why)
     _watch(seconds, 150, line)
