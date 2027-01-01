@@ -8,6 +8,7 @@ Tools in this folder:
 - `feetech_check.py`: talks to one Feetech bus servo through the FE-URT-1 (scan, info, watch, move, setid). Set up once with `uv venv .venv && uv pip install --python .venv feetech-servo-sdk pyserial`.
 - `feetech_check.py talk --id N`: 1,000 position reads, counting missing or corrupted replies (Lesson 6, PCB-12 B5 at the 3.3V switch setting).
 - `three_servos.py` (`find`, `read`, `move`, `together`): desk test 1, neck, tilt and roll servo on one line. Refuses above 7.6 V or with a servo right on its zero point; switches torque off at the end of every move. Passed on the real servos on 2 January 2027.
+- `servos.sh` (`wires`, `live`, `find`, `read`, `move`, `together`) with `mpy/servo_line.py`: desk test 2, the same three servos from the ESP32. `wires` checks the breadboard with the supply off; `live` shows the same while you push wires in. The send pin is set to open drain through its register, because MicroPython's UART has no such option. It uses one pin for sending and hearing, and refuses to start if something holds the data row up. Passed on the real servos on 2 January 2027.
 - `mpy/`: MicroPython test programs for the ESP32-S3 DevKitC (Lesson 4). `board_check.py` prints the chip, flash and RAM and cycles the RGB LED; `encoder.py` runs the Lesson 4 encoder tests on GPIO15/16 (`handturn`, `turns`, `run`); `mpu6050.py` reads the base IMU on the D-126 pins (SCL GPIO8, SDA GPIO9, 100 kHz). Tools: `uv pip install --python .venv esptool mpremote`. Firmware: MicroPython 1.29.0 `ESP32_GENERIC_S3-SPIRAM_OCT-20260824-v1.29.0.bin` from micropython.org/download/ESP32_GENERIC_S3 (SHA-256 ab24eadf…1bd176), saved in `firmware/` (gitignored) and flashed at offset 0. It is a test firmware only; the robot's own firmware replaces it. For the ESP32-S3-Zero (4 MB flash, quad PSRAM): the standard `ESP32_GENERIC_S3-20260824-v1.29.0.bin` (SHA-256 1dd9dcd2…85e300), also in `firmware/`; micropython.org marks the separate 4 MB variant obsolete. `mpy/zero_pads.py` gives GPIO1–8 PWM at n × 10 % and GPIO9 a steady high, so a meter on DC names each pad (Lesson 6).
 
 ## Log
@@ -154,5 +155,24 @@ Mac USB → servo adapter (switch on 3V3, supply on V1/G) → neck servo → sma
 - **read:** 10,000 reads from each in 12.0 s, 0 failed.
 - **move**, one at a time, 18° each way, 30 % torque: 15,247 reads from each, 0 failed. Tilt and roll reached every goal exactly; the neck stopped 7 to 10 counts (under 1°) short, much as it did alone on 20 December. Movement seen by the builder on all three; the neck needed a second run to be seen (six swings each way, 17,752 reads from each, 0 failed).
 - **together**, all three in one message, both ways twice: 7,648 reads from each while they ran, 0 failed. 30 / 30 / 33 °C after.
+
+Highest supply current while all three moved: not reported yet.
+
+### Desk test 2: the same three servos from the ESP32, without the adapter (passed 2027-01-02)
+
+Guide: [Servo line on the ESP32](https://claude.ai/artifact/EjWogJ8ofTZxeMg1FFe73k), source `../visuals/servo-line-esp32/`. Programs: `servos.sh`, `mpy/servo_line.py`.
+
+ESP32 on its breadboard, USB from the Mac. 1 kΩ from the data row to 3V3, 100 Ω in the ground wire from the ESP32 to the supply's black clip. Supply 7.00 V, 1.000 A limit, straight into the neck servo's plug.
+
+**One pin is enough.** The wire on pin 11 kept losing contact in the breadboard, so the program sends and hears on **pin 12 alone** (open drain). With the servos off, 5,000 of 5,000 own messages came back right at 1 Mbps; with them on, 300 of 300 at each speed from 1 to 5 Mbps (measured during the fault below).
+
+- **find:** 1, 2 and 3 answer, nobody else. 7.0 / 6.9 / 7.1 V, 26 / 26 / 28 °C, no error flags.
+- **read:** 10,000 reads from each in 12.4 s, 0 failed.
+- **move**, one at a time, 18° each way, 30 % torque: 12,809 reads from each, 0 failed. Tilt and roll exact, neck 6 to 7 counts short. All three seen moving by the builder.
+- **together**, both ways twice: 6,184 reads from each while they ran, 0 failed. 28 / 29 / 31 °C after.
+
+**Fault on the way: about 7 V on the ESP32's data pin.** The servos' black wire went to row D (the 100 Ω) instead of straight to the supply's black clip. Nobody answered, and the pin at its weakest setting could not pull the row under 3.1 V (normal: 0.4 V). The servos' supply came out through their data wire, limited by roughly 200 Ω (estimated from four pull strengths). After the fix the pin measured normal again and all runs above passed on it. The program now checks for this before every run. In the robot a lost servo ground would do the same, at 11.1 V for the neck servo: see [TODO](../TODO.md).
+
+Breadboard: resistor legs are too thin to hold; pressing the ESP32 down and pushing the wires in again brought the contacts back.
 
 Highest supply current while all three moved: not reported yet.

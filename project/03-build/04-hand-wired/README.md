@@ -59,7 +59,7 @@ Two bought parts leave with them:
 
 **MAX485 (DIP-8), send only:** VCC 5 V; DE and RE both to 5 V; DI from GPIO17; A and B to the neck; RO left open. 100 nF across its supply.
 
-**Servo line.** The ESP32 pulls the line low; the 1 kΩ lets it rise. The ESP32 hears its own message first and throws it away. Before connecting it, meter each servo's signal wire with only the servo powered: **3.4 V at most.**
+**Servo line.** The ESP32 pulls the line low; the 1 kΩ lets it rise. The ESP32 hears its own message first and throws it away. One pin can do both: desk test 2 passed on GPIO12 alone, so the wire to GPIO11 is optional. Before connecting it, meter each servo's signal wire with only the servo powered: **3.4 V at most.**
 - **If it gives errors:** drop the servos to 250 kbps, or put a 74HC125 (DIP-14) on the free spot at the board's right. That is the circuit Feetech prints in its datasheet.
 - **Why not the servo adapter (FE-URT-1):** there is no room for it. My earlier fit check missed the two WAGO connectors under the tray. It stays the desk tool.
 
@@ -174,7 +174,7 @@ Decided 2026-12-31 ([D-158](../decisions.md#d-158)), **on trial until test 5 pas
 ## 7. Tests, in this order
 
 1. **All three servos on one line from the Mac: passed on 2 January 2027** ([log](../bench/README.md)). Adapter on 3V3, 7.0 V ([3D steps](https://claude.ai/artifact/6ybzm6wnNyj5yQjEVvxyXQ), `bench/three_servos.py`). Pass: 10,000 reads from each, no failures, also none while all three move.
-2. **The same from the ESP32**, no adapter: GPIO11 and 12, the 1 kΩ, the 100 Ω. Everything is in hand. Pass: the same.
+2. **The same from the ESP32: passed on 2 January 2027** ([log](../bench/README.md)), no adapter, on GPIO12 alone, with the 1 kΩ and the 100 Ω. Still to repeat with the drive motors on ([guide](https://claude.ai/artifact/EjWogJ8ofTZxeMg1FFe73k), `bench/servos.sh`). Pass: the same.
 3. **Freeze test:** wheels off the ground, motors on, freeze the program on purpose. Pass: both motors off within 0.1 s, and they stay off until the program starts them again.
 4. **Pi link and sound together**, with the drive motors running. Needs the Pi's microSD card. Pass: no bad message in 10 minutes, no crackle.
 5. **Camera ribbon, on the desk:** camera → adapter → plug, ribbon, plug → adapter → Pi. Needs the camera set, the ribbon and the Pi's microSD card. Pass: steady picture for 10 minutes, and still steady while you twist the ribbon 60° each way and bend it to a 1 cm curve. **No neck part of the head prints before this passes.**
