@@ -9,6 +9,7 @@ Tools in this folder:
 - `feetech_check.py talk --id N`: 1,000 position reads, counting missing or corrupted replies (Lesson 6, PCB-12 B5 at the 3.3V switch setting).
 - `three_servos.py` (`find`, `read`, `move`, `together`): desk test 1, neck, tilt and roll servo on one line. Refuses above 7.6 V or with a servo right on its zero point; switches torque off at the end of every move. Passed on the real servos on 2 January 2027.
 - `servos.sh` (`wires`, `live`, `find`, `read`, `move`, `together`) with `mpy/servo_line.py`: desk test 2, the same three servos from the ESP32. `wires` checks the breadboard with the supply off; `live` shows the same while you push wires in. The send pin is set to open drain through its register, because MicroPython's UART has no such option. It uses one pin for sending and hearing, and refuses to start if something holds the data row up. Passed on the real servos on 2 January 2027.
+- `head.sh` (`yes`, `no`, `wobble`, … or `show1`, `show2`; add `full` for the big version) with `mpy/expressions.py`: the [storyboard](../../02-prototypes/RP-01-head/storyboard.md)'s head expressions, played by the ESP32 on the wiring of desk test 2. A new goal for all three servos 100 times a second; prints how far each servo got and how far it was behind. All of them, small and big, passed on the real, unloaded servos on 2 January 2027.
 - `mpy/`: MicroPython test programs for the ESP32-S3 DevKitC (Lesson 4). `board_check.py` prints the chip, flash and RAM and cycles the RGB LED; `encoder.py` runs the Lesson 4 encoder tests on GPIO15/16 (`handturn`, `turns`, `run`); `mpu6050.py` reads the base IMU on the D-126 pins (SCL GPIO8, SDA GPIO9, 100 kHz). Tools: `uv pip install --python .venv esptool mpremote`. Firmware: MicroPython 1.29.0 `ESP32_GENERIC_S3-SPIRAM_OCT-20260824-v1.29.0.bin` from micropython.org/download/ESP32_GENERIC_S3 (SHA-256 ab24eadf…1bd176), saved in `firmware/` (gitignored) and flashed at offset 0. It is a test firmware only; the robot's own firmware replaces it. For the ESP32-S3-Zero (4 MB flash, quad PSRAM): the standard `ESP32_GENERIC_S3-20260824-v1.29.0.bin` (SHA-256 1dd9dcd2…85e300), also in `firmware/`; micropython.org marks the separate 4 MB variant obsolete. `mpy/zero_pads.py` gives GPIO1–8 PWM at n × 10 % and GPIO9 a steady high, so a meter on DC names each pad (Lesson 6).
 
 ## Log
@@ -176,3 +177,94 @@ ESP32 on its breadboard, USB from the Mac. 1 kΩ from the data row to 3V3, 100 �
 Breadboard: resistor legs are too thin to hold; pressing the ESP32 down and pushing the wires in again brought the contacts back.
 
 Highest supply current while all three moved: not reported yet.
+
+### Head expressions on the loose servos (started 2027-01-02)
+
+Programs: `head.sh`, `mpy/expressions.py`. Wiring and supply of desk test 2 (7.00 V, 1.000 A limit); nothing on the shafts but at most a paper pointer. Pass: each servo reaches at least 80 % of every move, or comes within 1.5°; no lost answer, no servo error. The 80 % is a starting value, not a project limit.
+
+**`show1`, small size, 80 % torque limit: PASS.** 2,298 reads from each servo, 0 failed; no goal late or unsent. Lowest supply 6.7 V (read by the servos). 27 / 27 / 29 °C after.
+
+| Move | Servo | Asked | Reached | Most behind | Hardest push |
+|---|---|---|---|---|---|
+| sleep | tilt | 0 to +28° | 0.0 to +28.0° | 1° | 6 % |
+| wake | tilt | 0 to +28° | 0.0 to +28.0° | 2° | 13 % |
+| search | neck | -35 to +35° | -34.6 to +34.6° | 10° | 48 % |
+| yes | tilt | -6 to +14° | -6.0 to +14.1° | 4° | 26 % |
+| no | neck | -16 to +16° | -15.3 to +15.1° | 14° | 60 % |
+| laugh | tilt | -1 to +4° | -1.1 to +4.0° | 2° | 13 % |
+| wobble | roll | -8 to +8° | -8.1 to +8.1° | 3° | 18 % |
+| stop, half way through a search | neck | -35 to +25° | -34.6 to +24.0° | 10° | 48 % |
+
+**`show2`, small size, 80 % torque limit: PASS.** 2,286 reads from each servo, 0 failed; no goal late or unsent. Lowest supply 6.6 V. 29 / 30 / 32 °C after. First moves with two and three servos at once.
+
+| Move | Servo | Asked | Reached | Most behind | Hardest push |
+|---|---|---|---|---|---|
+| curious | tilt, roll | -2°, +8° | -2.0°, +8.1° | 0°, 1° | 4 %, 8 % |
+| curious yes | tilt | -5 to +10° | -5.0 to +10.0° | 3° | 18 % |
+| curious no | neck | -13 to +13° | -12.5 to +12.5° | 9° | 44 % |
+| happy | tilt, roll | -6°, +4° | -6.0°, +4.0° | 1°, 0° | 6 %, 7 % |
+| angry | tilt | +7° | +7.0° | 1° | 7 % |
+| sad | tilt, roll | +16°, +3° | +16.0°, +3.0° | 0°, 0° | 5 %, 4 % |
+| startle | tilt, neck, roll | -10°, +5°, +4° | -10.0°, +4.5°, +4.0° | 1°, 2°, 0° | 10 %, 12 %, 7 % |
+| confused | tilt, roll | +2°, -5 to +6° | +2.0°, -5.0 to +6.0° | 0°, 1° | 4 %, 14 % |
+| love | tilt, roll | -2°, +5° | -2.0°, +5.0° | 0°, 0° | 4 %, 6 % |
+
+**`show1 full`, big versions, 100 % torque limit: PASS.** 1,894 reads from each servo, 0 failed; no goal late or unsent. Lowest supply 6.6 V. 29 / 30 / 32 °C after.
+
+| Move | Servo | Asked | Reached | Most behind | Hardest push |
+|---|---|---|---|---|---|
+| sleep | tilt, roll | +35°, +4° | +35.0°, +4.0° | 1°, 0° | 8 %, 5 % |
+| wake | tilt, roll | +35 to -3°, +4 to 0° | +35.0 to -3.1°, +4.0 to 0.0° | 4°, 0° | 22 %, 6 % |
+| search | neck | -50 to +50° | -49.6 to +49.5° | 11° | 52 % |
+| yes | tilt | -8 to +18° | -8.1 to +18.0° | 6° | 42 % |
+| no | neck | -22 to +22° | -21.2 to +21.1° | 23° | 86 % |
+| laugh | tilt | -2 to +6° | -2.1 to +6.1° | 2° | 16 % |
+| wobble | roll | -12 to +12° | -12.1 to +12.1° | 4° | 27 % |
+| stop, half way through a search | neck | -50 to +5° | -49.6 to +4.0° | 10° | 46 % |
+
+**`show2 full`, big versions, 100 % torque limit: PASS.** 2,272 reads from each servo, 0 failed; 1 goal late, none unsent. Lowest supply 6.5 V. 29 / 30 / 32 °C after.
+
+| Move | Servo | Asked | Reached | Most behind | Hardest push |
+|---|---|---|---|---|---|
+| curious | tilt, roll | -4°, +12° | -4.0°, +12.1° | 0°, 1° | 5 %, 14 % |
+| curious yes | tilt | -7 to +12° | -7.0 to +12.1° | 5° | 29 % |
+| curious no | neck | -18 to +18° | -17.2 to +17.1° | 16° | 66 % |
+| happy | tilt, roll | -10°, -3 to +6° | -10.0°, -3.1 to +6.0° | 2°, 2° | 11 %, 16 % |
+| angry | tilt, neck | +10°, +6° | +10.0°, +5.5° | 2°, 3° | 13 %, 17 % |
+| sad | tilt, roll | +22°, +4° | +22.0°, +4.0° | 1°, 0° | 5 %, 4 % |
+| startle | tilt, neck, roll | -15°, +8°, +6° | -15.1°, +7.3°, +6.1° | 3°, 3°, 1° | 19 %, 20 %, 10 % |
+| confused | tilt, roll | +3°, -7 to +8° | +3.0°, -7.0 to +8.1° | 0°, 2° | 5 %, 13 % |
+| love | tilt, roll | -3°, +8° | -3.0°, +8.0° | 0°, 1° | 4 %, 7 % |
+
+- **Neck:** it stops about 0.5° short of wherever it is sent, in both directions. Small moves lose the most: 4 of 5° in the startle.
+- **No load:** nothing was on the shafts. These are the numbers to compare with once the head is on (B1).
+- **Delay (`E`, degrees behind divided by the move's top speed):** tilt and roll about 0.03 s, neck about 0.06 s. In moves with several servos the neck trails; corrections below.
+- **Neck torque limit (`E`):** the limit also limits speed. The big "no" (354°/s) took 86 % at 7 V, so about 54 % at 11.1 V. Scaled from 106 rpm at 12 V, the small "no" (236°/s) needs about 40 % at 11.1 V and the small search (164°/s) about 28 %, without the head's weight. The 20 % of [FW-S7](../04-software/firmware-requirements.md#2-servos-c3-on-its-own-servo-line) allows about 118°/s.
+- **Not shown by this test:** play in gears and joints (B4), the head's weight (B1, B2), which way each servo turns its axis.
+- **Not reported yet:** whether the movement looked smooth, and the highest supply current.
+
+**First correction of the neck's delay: FAIL.** Each goal was sent ahead by speed times delay, and the neck aimed 0.5° further the way it was going. `no startle softyes softno full`: 778 reads from each servo, 0 failed; lowest supply 6.6 V; 29 / 30 / 32 °C.
+
+| Move | Servo | Asked | Reached | Most behind | Hardest push |
+|---|---|---|---|---|---|
+| no | neck | -22 to +22° | **-28.9 to +29.8°** | 37° | 100 % |
+| soft no | neck | -15 to +12° | **-18.4 to +15.9°** | 4° | 66 % |
+| startle | tilt, neck, roll | -15°, +8°, +6° | -15.4°, +9.0°, +6.2° | 1°, 1°, 0° | 32 %, 26 %, 13 % |
+| soft yes | tilt | -5 to +12° | -5.5 to +12.4° | 1° | 32 % |
+
+- **Why:** the servos repeat their goals late but at nearly full size (a plain delay). Aiming ahead by speed makes the goals themselves larger, and the neck followed them. The first runs already showed it: 23° behind, yet 21 of 22° reached. A simulated servo with a plain delay reproduces both the runs without correction and this one.
+
+**Second correction: PASS.** Tilt and roll wait 30 ms, so all three play equally late (`WAIT` in `mpy/expressions.py`); the neck still aims 0.5° further (`STICK`). Same command, 778 reads from each servo, 0 failed; no goal late or unsent; lowest supply 6.6 V; 29 / 30 / 32 °C. The program now finds each servo's delay itself, in steps of 10 ms.
+
+| Move | Servo | Asked | Reached | Delay | Largest error apart from the delay | Hardest push |
+|---|---|---|---|---|---|---|
+| no | neck | -22 to +22° | -21.7 to +21.5° | 80 ms | 4.4° | 87 % |
+| startle | tilt | -15° | -15.1° | 60 ms | 0.5° | 18 % |
+| startle | neck | +8° | +8.0° | 50 ms | 0.3° | 20 % |
+| startle | roll | +6° | +6.1° | 50 ms | 0.2° | 9 % |
+| soft yes | tilt | -5 to +12° | -5.1 to +12.0° | 60 ms | 0.7° | 24 % |
+| soft no | neck | -15 to +12° | -14.9 to +11.8° | 60 ms | 1.5° | 52 % |
+
+- In the startle all three are within 10 ms of each other, and the neck's half degree is gone.
+- In the big "no" the neck is later still: at 7 V it runs close to its top speed there. To see at 11.1 V.
+- `WAIT` and `STICK` hold for 7 V and bare shafts only. Measure both again with the head on.

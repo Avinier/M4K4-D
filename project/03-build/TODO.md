@@ -79,6 +79,8 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 ## Head
 
+- [ ] **Head expressions again with the head on** (`bench/head.sh`, small ones first). First which way each servo turns its axis (`SIGN` in `mpy/expressions.py`), then the delays and the neck's half degree (`WAIT`, `STICK`). Without weight all passed on 2 January ([log](bench/README.md)).
+- [ ] **Neck torque limit against neck speed**, once the neck is built: 20 % protects the printed gears but is too slow for "no" and the search ([FW-S7](04-software/firmware-requirements.md#2-servos-c3-on-its-own-servo-line)). Slow the moves or prove the gears.
 - [ ] **Print the fit test** (`head-fit-test.3mf`, 40 g, three small plates; the black one needs a hardened nozzle) and send me the picks ([03-head prints](../04-print/03-head/README.md)). Nothing else of the head prints before that.
 - [ ] **Try the metal parts now** ([assembly audit §3](final/v1/assembly-path-audit.md#3-metal-edges-check-before-assembly)): collar and bearings along the roll spindle, small bearing over the pivot pin, thin gear flat on glass and on the shaft. There are no spares.
 - [ ] **Servo centre screws:** turn one M3 × 6 into a bare servo shaft by hand. Ten full turns or more: use them. Fewer: buy two black M3 × 5.
