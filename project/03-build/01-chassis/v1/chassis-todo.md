@@ -121,7 +121,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [ ] Settle the housing by turning the stub, then tighten to 0.4 N·m with the motor **stopped**
 - [x] **Right side, as built (31 Dec, [D-159](../../decisions.md#d-159)):** the set screw wouldn't go in, so the stub is glued to the shaft. First run at half power, 6.0 V: smooth both ways, only the stub turns. The motor's rear end moved, so both motors got foam cushions in front and behind; second run "working well"
 - [ ] Look at the right motor's **rear bracket** where it meets the frame: the photo shows a lump of melted plastic there. A crack must be fixed before driving
-- [ ] Fit the battery hatch once: the front foam must not touch its edge
+- [ ] Fit the battery hatch once: the front foam must not touch its edge. Hold it by hand: its four inserts are full of melted plastic and the screws don't go all the way in (builder, 1 Jan, [D-161](../../decisions.md#d-161)). The first drive works without the hatch; clear the threads before the finished robot's battery rests on it
 - [ ] Right side, full power for a few seconds at 6.0 V: 0.19 A or less, foam in. Then the wheel, then the hold test
 - [x] **Left motor, first run from the program (31 Dec), axle not on:** 0.07–0.08 A at half power, 6.0 V, the same as the right one (0.07 A); motor screws checked (builder). It first looked slower and less smooth than the right; the builder now calls it fine. Wired with yellow AIN1 on 42, yellow AIN2 on 41, white SLP on 21, red GND on G. Speed not counted (task 2)
 - [ ] Left side: motor screws checked (31 Dec, builder). Axle on with glue, 24 h, then the same as the right side

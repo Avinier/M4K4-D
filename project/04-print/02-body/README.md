@@ -48,6 +48,8 @@ Times, weights and support are from the Bambu Studio 2.9.2 CLI (re-sliced 2026-1
 
 **CH-108 (B1):** its cradle rims are drawn round unmeasured board outlines. Under the exception it prints as drawn; check it against the power switch when it arrives. The INA226 cradle stays empty (D-157).
 
+**Don't send `body_a1_asa.3mf` yet (1 January 2027).** Its 14 insert holes (8 in the shell, 6 in the wheel-arch pods) leave only 0.5 mm for the melted plastic, the same fault that blocked the battery hatch's inserts. They get redrawn first ([D-161](../../03-build/decisions.md#d-161)).
+
 ### Settings
 
 All presets are Bambu Lab A1 0.4 nozzle, 0.20 mm Standard, on the textured PEI plate. The values below are set per object in the project.

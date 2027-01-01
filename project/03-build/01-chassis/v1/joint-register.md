@@ -182,7 +182,7 @@ How each part of the chassis is held to the next, and why. The table says how ea
 - **Location/joint:** four external bosses ([D-028](../../decisions.md#d-028)). The rear pair sits outside the side walls at (28, ±39.5), the front pair on the front wall's face at (71.5, ±34.35). All stop at Z 39.5. The hatch sits in a shell floor opening 0.5 mm larger all round.
 - **Hardware/clamp ([D-030](../../decisions.md#d-030)):** 4 × ISO 7380 M3 × 6 button heads from below (CH-076) through the 1.5 mm hatch into M3 × 6 inserts (CH-077) pressed up into the boss pilots, Ø4.0 in the final CAD ([D-075](../../decisions.md#d-075); Ø4.3 in the chassis source); 4.5 mm of thread. The tip stays 2 mm under the pilot roof. No washer. The heads stand 1.65 mm below the shell floor.
 - **Material/access/service:** candidate structural prints. Support the robot, open the pack disconnect (J11B), then reach all four screws from below. D-075 grows the bosses to leave 1.5 mm of wall round the insert in final CAD.
-- **Proof/state:** CAD defined; `check_frame_fasteners.py` checks the hardware and the drop-out path. **Open:** first-part boss insert fit (no separate coupon, D-075), hatch cycles, inversion/shock retention with the pack strapped on.
+- **Proof/state:** CAD defined; `check_frame_fasteners.py` checks the hardware and the drop-out path. **As built (builder, 1 Jan 2027):** melted plastic filled the four inserts, so the M3 × 6 screws don't go all the way in; the holes were too small and too shallow ([D-161](../../decisions.md#d-161)). **Open:** clear the threads before the battery tray rests on this hatch; hatch cycles, inversion/shock retention with the pack strapped on.
 
 ### J11B — battery pack to tub
 

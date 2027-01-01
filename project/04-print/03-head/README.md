@@ -40,7 +40,7 @@ For each row, find the **smallest** hole the part enters by hand, without rattli
 | F2: roll spindle, upright holes | 6.1–6.4 | | Cradle |
 | F2: pivot pin, holes in the raised edge (from the back) | 6.1–6.4 | | Pitch frame |
 | F2: Ø2 pin, both sets | 2.0–2.2 | | Roll and pitch stops |
-| F2: melt an M2 × 3 insert into each; pick the one that doesn't bulge | 3.2, 3.4 | | All head inserts |
+| F2: melt an M2 × 3 insert into each; pick the one that doesn't bulge **and that a screw still runs through by hand** ([D-161](../../03-build/decisions.md#d-161)) | 3.2, 3.4 | | All head inserts |
 | **F3:** 10 mm pivot bearing (MR106) | 10.1–10.4 | | −Y yoke leg |
 | F3: servo's round metal horn in the round pad, four M3 screws from behind | one size | fits / doesn't | +Y yoke leg |
 | F3: bar on two supports 100 mm apart, 1 kg in the middle | sag ≤ 1.20 mm | mm | Whether PLA-CF is stiff enough for the legs ([D-049](../../03-build/decisions.md#d-049)) |

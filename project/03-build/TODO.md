@@ -67,6 +67,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 ## Body
 
+- [ ] **Claude first: redraw the 14 insert holes** in the shell and the wheel-arch pods, wider and deeper, and add a small test block with M3 holes ([D-161](decisions.md#d-161)). The battery hatch showed why: melted plastic filled the inserts.
 - [ ] **Claude first: add the eight small wedge washers** that sit under the service panels' screws (BO-032). They are drawn, but in no print file.
 - [ ] **Then send Gaurav the new `body_a1_asa.3mf`** (rebuilt 31 December), not an older copy, and ask his ASA price ([02-body prints](../04-print/02-body/README.md)). Before it prints, measure the speaker and the small fan.
 - [ ] **Clean the PETG parts** ([receipt](../04-print/02-body/receipt-2026-12-14.md)): clear the neck shelf's slot and the camera ribbon's passage, sand the ring at the neck gear's roots flat.

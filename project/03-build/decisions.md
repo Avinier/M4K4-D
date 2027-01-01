@@ -81,7 +81,7 @@ The central record of every decision and change made during the build phase. New
 | [D-072](#d-072) | 2026-10-30 | Chassis / axle stack: motor-to-axle follow-up (CH-053, CH-055, CH-089; J01, J02, J03; final v1 CAD) | The housing screws go **M3 × 18 → M3 × 16**: an 18 mm screw at its long limit bottomed out in its blind hole before it clamped the cap; the alignment gets an **error budget** of 0.05 mm: the plug becomes a close sliding fit (Ø15.8 → Ø15.96) and the housing screws are tightened only after the set screw is in and the stub has turned; **tightening torques** for every axle screw (0.2–0.6 N·m) and one **check of the face screws after the run-in**; the motor's rear needs no support (closed by calculation); the **encoder plug's direction** joins the motor assumptions, with every direction checked (up is out: PCB-04), and PCB-04 gets an underside keep-out over the motor cables | ACTIVE; the motor's rear end by [D-159](#d-159) |
 | [D-073](#d-073) | 2026-10-31 | Body / electronics: PCB-09 header audit (CH-084; CA-06) | Preserve I²C1 on labelled SDA/SCL/GND service pads without added pull-ups; fit 4.7 kΩ pull-ups on both UART TX lines; retain GPIO24 and the 100 kΩ fan-gate pull-down | SUPERSEDED by [D-157](#d-157) |
 | [D-074](#d-074) | 2026-10-31 | Body / electronics: PCB-09 socket strip (CH-084; final v1 CAD) | Extend only the strip's +Y edge from world Y 20.9 to 22.4 mm so both socket rows carry full copper and edge margin; core Z, bridge and wide area unchanged | SUPERSEDED by [D-157](#d-157) |
-| [D-075](#d-075) | 2026-10-30 | Chassis / frame print: insert and screw holes | Holes for the melted-in inserts made 0.4 mm smaller than the insert and deeper; no test coupons | ACTIVE; printed |
+| [D-075](#d-075) | 2026-10-30 | Chassis / frame print: insert and screw holes | Holes for the melted-in inserts made 0.4 mm smaller than the insert and deeper; no test coupons | Printed. For new prints replaced by [D-161](#d-161) |
 | [D-076](#d-076) | 2026-10-30 | Chassis / frame print: which way up | Front module tub down, rear module deck down, hatch outer face down; undersides filled flat | ACTIVE; printed |
 | [D-077](#d-077) | 2026-10-31 | Chassis / body bolts | M4 × 8 inserts in the deck at three of the four body bolts; order of building the frame | ACTIVE; inserts in |
 | [D-078](#d-078) | 2026-10-31 | Chassis / frame details | Notch in the hatch so the front-left body bolt comes out; tightening torques | ACTIVE; printed |
@@ -166,6 +166,7 @@ The central record of every decision and change made during the build phase. New
 | [D-158](#d-158) | 2026-12-31 | **The rest of the home-build audit.** No rear joints or charge ports, a flat camera ribbon and a relief wall in the neck, mic jumper wires, yaw booster on its posts, screws and pins uncut, stick-on balance weights (CH-013, 038, 040, 101, 102, 106, 116; BO-006, 021, 047, 048, 067, 072; HN-001, 006; HD-003, 010, 014, 021 to 025, 028; new HD-040) | Builder: "the rest of the list, you need to do it rn". Each of these needed a tool, a crimp or a joint that can't be done at home | ACTIVE; nothing built yet, camera ribbon on trial until desk test 5 |
 | [D-159](#d-159) | 2026-12-31 | Chassis / drive motors: foam cushions in front of and behind each motor (new CH-121; CH-014; J01); stub glued on the shaft where the set screw would not go in (amends D-072, D-153) | On the first powered run with the axle on, the motor's rear end moved. Its two face screws are its only fixing, they sit on one horizontal line, and they can't be reached once the stub is glued | ACTIVE; fitted |
 | [D-160](#d-160) | 2026-12-31 | Records | One place for each kind of fact: one to-do list, one test list, one key to the codes, one parts list; finished plans in the archive | ACTIVE |
+| [D-161](#d-161) | 2027-01-01 | Printing / holes for melted-in inserts (changes D-075) | Holes for inserts get **wider and deeper**: 0.2 mm under the insert's diameter and 2 mm deeper than its length, and one insert is tried in a test block first. The battery hatch's four holes were too small: melted plastic filled the inserts and the screws don't go all the way in | ACTIVE as a rule; starting sizes, not tested yet. 14 holes in the white body parts must be redrawn before they print |
 
 **The last column is today; the entries below are as they were written.** What an entry calls open or on HOLD was open that day. What is open now is in [TODO.md](TODO.md) and [bench/register.md](bench/register.md).
 
@@ -5764,3 +5765,31 @@ The [audit](home-build-audit.md) of 30 December found 34 rows that needed a tool
 **Found on the way, still open:** the eight wedge washers for the service panels (BO-032) are in no print file, and the head's printed parts have no rows in the parts list. Both are in the to-do list.
 
 **No part, wire or shape was changed by this decision.**
+
+## D-161
+
+**2027-01-01 · Holes for melted-in inserts: wider, deeper, and one test insert first (changes D-075; CH-077, BO-011, BO-063, the head's M2 inserts) · ACTIVE as a rule, sizes not tested yet**
+
+**What happened.** On the battery hatch, the plastic pushed aside by the four M3 × 6 inserts ended up inside them and set there. The M3 × 6 screws don't go all the way in (builder, 1 January). Nothing was done wrong at the bench: the holes were too small.
+
+**Why.**
+- **Too shallow.** The four hatch holes are 6.5 mm deep for a 6 mm insert, so the plastic had 0.5 mm to go. D-075 made the frame's other holes 7 mm deep for exactly this reason, and left these four as they were.
+- **Probably too narrow as well.** They are drawn Ø4.0 for a 4.4 mm insert. Printed holes come out smaller than drawn: our bearing seats were 0.1 to 0.4 mm tight. These four were not measured.
+
+**Rule for every new print**
+1. **Width:** drawn 0.2 mm smaller than the insert (Ø4.2 for our M3). It was 0.4 mm.
+2. **Depth:** the insert's length plus 2 mm, or open at the far end. The wall around it stays 1.5 mm or more; if that doesn't fit, the boss grows.
+3. **Try one first:** one insert in a small block from the same printer and the same plastic. Pass: flush, no bulge, a screw runs through by hand over its full length, and the insert doesn't turn or pull out.
+4. **At the bench:** run a screw through every insert before the part goes on the robot.
+
+Widths and depths are starting values (`E`). Ø4.3 was once judged too loose on paper (D-075), so the test insert decides.
+
+**Same fault in parts not printed yet**
+
+| Part | Holes | Now | Room for plastic |
+|---|---|---|---|
+| Body shell, service panel bosses (BO-063) | 8 × M3 × 6 | Ø4.3 × 6.5 | 0.5 mm, then a Ø3.2 relief |
+| Wheel-arch pods (BO-011) | 6 × M3 × 4, set 0.5 mm deep | Ø4.0 × 5 (one Ø4.1) | 0.5 mm |
+| Head (M2 × 3) | 46 | Ø3.2 × 3.5 in most | 0.5 mm |
+
+**The print files are not changed yet.** `body_a1_asa.3mf` must not go out before its 14 holes are redrawn in `final/v1` ([to-do](TODO.md#body)). The head's holes follow its fit test.

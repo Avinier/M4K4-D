@@ -52,7 +52,13 @@ inspected and weighed.
 6. **Measure and weigh every print.** A part's mass and key dimensions go in
    its subsystem log. The mass registers in `03-build` are hand-kept tables, so
    a measured mass reaches them only when someone updates them.
-7. **Material and colour come from the [print guide](../03-build/final/v1/printguide.md).**
+7. **Holes for melted-in inserts** ([D-161](../03-build/decisions.md#d-161)):
+   drawn 0.2 mm smaller than the insert and 2 mm deeper than it is long, so the
+   melted plastic has somewhere to go. Before the real part prints, melt one
+   insert into a small block from the same printer and plastic, and run a screw
+   through it by hand. This is the one exception to rule 5. The battery hatch's
+   holes were too small and too shallow, and the plastic blocked the threads.
+8. **Material and colour come from the [print guide](../03-build/final/v1/printguide.md).**
    A part's material is not chosen again here.
 
 ## Plan
