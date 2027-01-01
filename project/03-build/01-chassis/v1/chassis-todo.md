@@ -9,16 +9,16 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | # | Task | Status | Waiting for |
 |---|---|---|---|
 | 1 | Driver boards mounted | **Done 23 Dec** | – |
-| 2 | Motor speed sensors (encoders) + first run of board L | Ready: do it just before task 6 | – |
+| 2 | Motor speed sensors (encoders) | **Moved to final integration (builder, 1 Jan)**: soldered once, not tested on the breadboard | The 6-way plug and the dot board |
 | 3 | Motion sensor | Ready | – |
 | 4 | Floor sensor | Ready | – |
 | 5 | Front distance sensor | **Paused 31 Dec (builder)**: no good signal on the breadboard yet | Beep test of its three wires (section 5) |
 | 6 | Axles and wheels | **Right axle on and turning (31 Dec)**; wheels not on yet | Hold test; left axle |
 | 7 | Nose touch sensor | **Left out (31 Dec, builder):** the chip's legs are too small to solder by hand | – |
-| 8 | First drive | Blocked | Task 6 |
+| 8 | First drive | **Paused 1 Jan (builder)**: the driver boards' wires don't hold in the breadboard, second breadboard tried | A new breadboard, or the 40-pack of socket-to-socket jumper wires already on the list (BO-006), which needs no breadboard |
 | 9 | Battery | Parts of it can start now (guide A2, B4, D1) | Holder and fuses, ordered 30 Dec |
 
-**Order:** the stubs are done (25 Dec), so 2, then 6, then 8. Tasks 3 → 4 → 5 carry on alongside; the first drive needs them too. Task 7 fits in whenever its parts arrive.
+**Order:** the stubs are done (25 Dec), so 6, then 8. Task 2 waits for final integration. Tasks 3 → 4 → 5 carry on alongside; the first drive needs them too. Task 7 fits in whenever its parts arrive.
 
 ## Rules for every sensor
 - **Test first without solder:** whole jumper wires pushed through the sensor's holes, or the sensor's own legs in the breadboard. Never solder jumper wires on just for a test.
@@ -42,6 +42,8 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 
 ## 2. Motor speed sensors (encoders)
 **When:** now that the stubs are done (25 Dec), just before the axles, so everything is wired to the ESP32 once and stays for the first drive. (The breadboard already made this test impractical on 16 Dec.)
+
+**Moved to final integration (builder, 1 January 2027):** loose wire ends don't hold in the breadboard, so these eight wires get soldered once, to the 6-way plug. Until then their ends stay taped. First check there: both sensors count, both ways, **before the body goes on**. The left motor's plug is hard to reach once its axle is on, so a fault on that side is easier fixed by splicing the wires above the deck.
 
 **Need:** ESP32 in its breadboard, laid on the rear deck. **No joints now:** the wires are 110 mm from the plug, about 89 mm of it above the deck, and the furthest pin is about 45 mm away.
 
@@ -144,6 +146,10 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** steady near 1.65 V when the chip has no magnet near it. With the cap on, it triggers after 0.4–1.2 mm of push and releases before it is fully back. The cap springs back 20 times out of 20 **(p)**.
 
 ## 8. First drive
+**Guide:** [3D steps](https://claude.ai/artifact/U4FQGP2rr7xpYbbuH4Y2db), 16 of them (1 Jan 2027); the speed sensors stay unconnected. Programs: `bench/mpy/drive.py` for steps C2 to C4, `bench/drive.sh` to drive by keys. Tested on the Mac with a simulated board, not on the ESP32 yet.
+
+**Pins for this drive only:** the ESP32 rides on its breadboard and the 10 cm wires don't reach across it. Left IN1, IN2, SLP → 8, 15, 10; right IN1, IN2, SLP → 40, 45, 42 (as plugged in on 1 Jan; `bench/wires.sh` shows live which wires make contact). The robot's own pins ([04-hand-wired §2](../../04-hand-wired/README.md#2-controller-dot-board-was-pcb-10)) don't change.
+
 **Need:** tasks 1–6 passed, long supply cable and USB cable, WAGO connectors, clear floor, a second person at the supply switch.
 - [ ] Join both boards' power leads in the WAGOs: all reds in one, all blacks in the other, plus a male XT30 on red 9 cm and black 15 cm. The bench supply gets a lead with a female XT30, so the battery fits the same plug later ([Battery guide](https://claude.ai/artifact/S5SxjYwu9TENKFtit7YoHK#d1), step D1). Check polarity with the meter
 - [ ] Tie both cables to the chassis so a pull can't reach a joint
@@ -166,12 +172,11 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 ## Chassis complete when
 - [ ] Both wheels obey forward, back and stop, every time
 - [ ] It drives 2 m forward and back, and turns on the spot both ways, without rubbing or snagging **(p)**. Write down the sideways drift; software corrects it later
-- [ ] Both speed sensors count while driving
 - [ ] Floor and distance sensors still read correctly with the motors running (motion sensor: once its plug is on)
 - [ ] After 30 minutes: painted lines on the set screws haven't moved, no cracks, nothing loose or too hot to touch
 - [ ] Results logged in [bench/README.md](../../bench/README.md)
 
-**May finish later:** the nose touch sensor (task 7), if only its parts are late.
+**May finish later:** the nose touch sensor (task 7), if only its parts are late; the speed sensors (task 2), at final integration.
 **Not part of this:** the battery (task 9, its own pass list), the five signal plugs, balance weight, painting.
 
 ## Parts to chase or check
@@ -180,6 +185,8 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [ ] In the box? DRV5055 chips, 3-pin white plug with wires, 3 × 10 kΩ, a capacitor marked 104, foam tape, 100 Ω
 
 ## Claude's jobs
-- [ ] Test programs: drive. Nose: `bench/mpy/nose.py` written 30 Dec, logic checked on the Mac with a fake sensor, not run on the ESP32 yet. Motor + encoder: `bench/mpy/drive_check.py` written 23 Dec, not run on the ESP32 yet (first use: task 2)
+- [x] Drive program: `bench/mpy/drive.py`, 1 Jan 2027, simulated board only; first real run is step C2 of the guide
+- [ ] Battery and breadboard want the same place on top: work out where both go before task 9 step D
+- [ ] Test programs. Nose: `bench/mpy/nose.py` written 30 Dec, logic checked on the Mac with a fake sensor, not run on the ESP32 yet. Motor + encoder: `bench/mpy/drive_check.py` written 23 Dec, not run on the ESP32 yet (first use: task 2)
 - [ ] Bring the 3D model in line with the real chassis: [list of differences](../../final/v1/README.md#where-the-model-differs-from-the-robot)
 - [ ] Mark phase 6 done in the chassis guide

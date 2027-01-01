@@ -62,7 +62,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 - [ ] **Power switch:** the bag of the 16 A one must read #2813 or HP. The 8 A one (#2812) stays on the bench.
 - [ ] **Set the two adjustable regulators** before any servo goes on them: head 6.3 V; neck 11.1 V, with its input under 4 V while you turn the screw.
 - [ ] **Plugs and dot board, when they come:** click and tug one of each kind. Send me their sizes; Claude checks them against the CAD.
-- [ ] **Build** the dot board and the five plugs ([04-hand-wired §2, §3](04-hand-wired/README.md#2-controller-dot-board-was-pcb-10)), then desk test 3 (freeze) and test 4 (Pi link and sound with the motors running).
+- [ ] **Build** the dot board and the five plugs ([04-hand-wired §2, §3](04-hand-wired/README.md#2-controller-dot-board-was-pcb-10)), check that both motors' speed sensors count both ways (never tested yet, moved here on 1 January), then desk test 3 (freeze) and test 4 (Pi link and sound with the motors running).
 - [ ] **Rear power:** each wire into its own hole on the power switch, on the desk ([04-hand-wired §5a](04-hand-wired/README.md#5a-rear-power-no-joints)). Practise one thick-wire XT30 joint first.
 
 ## Body
@@ -92,7 +92,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 ## Claude's jobs
 
-- [ ] Program for desk test 2; drive program for the first drive.
+- [ ] Program for desk test 2.
 - [ ] Parts list: the head's printed parts and the display window have no rows yet. Until now only their weights were listed ([old head list](../../archive/build-records/head/BOM.md#not-yet-registered)).
 - [ ] CAD: bring the model in line with the [list of differences](final/v1/README.md#where-the-model-differs-from-the-robot).
 - [ ] CAD: the two wheel-arch pods come out of the exported STEP file as invalid solids (the source is fine). Fix before anyone else uses that file.
