@@ -7,6 +7,7 @@ What was tried on the bench, part by part, and what came out. The formal tests t
 Tools in this folder:
 - `feetech_check.py`: talks to one Feetech bus servo through the FE-URT-1 (scan, info, watch, move, setid). Set up once with `uv venv .venv && uv pip install --python .venv feetech-servo-sdk pyserial`.
 - `feetech_check.py talk --id N`: 1,000 position reads, counting missing or corrupted replies (Lesson 6, PCB-12 B5 at the 3.3V switch setting).
+- `three_servos.py` (`find`, `read`, `move`, `together`): desk test 1, neck, tilt and roll servo on one line. Refuses above 7.6 V or with a servo right on its zero point; switches torque off at the end of every move. Passed on the real servos on 2 January 2027.
 - `mpy/`: MicroPython test programs for the ESP32-S3 DevKitC (Lesson 4). `board_check.py` prints the chip, flash and RAM and cycles the RGB LED; `encoder.py` runs the Lesson 4 encoder tests on GPIO15/16 (`handturn`, `turns`, `run`); `mpu6050.py` reads the base IMU on the D-126 pins (SCL GPIO8, SDA GPIO9, 100 kHz). Tools: `uv pip install --python .venv esptool mpremote`. Firmware: MicroPython 1.29.0 `ESP32_GENERIC_S3-SPIRAM_OCT-20260824-v1.29.0.bin` from micropython.org/download/ESP32_GENERIC_S3 (SHA-256 ab24eadf…1bd176), saved in `firmware/` (gitignored) and flashed at offset 0. It is a test firmware only; the robot's own firmware replaces it. For the ESP32-S3-Zero (4 MB flash, quad PSRAM): the standard `ESP32_GENERIC_S3-20260824-v1.29.0.bin` (SHA-256 1dd9dcd2…85e300), also in `firmware/`; micropython.org marks the separate 4 MB variant obsolete. `mpy/zero_pads.py` gives GPIO1–8 PWM at n × 10 % and GPIO9 a steady high, so a meter on DC names each pad (Lesson 6).
 
 ## Log
@@ -142,3 +143,16 @@ Guide: [visuals/lesson7-driver-boards.html](../visuals/lesson7-driver-boards.htm
 **Motion sensor bench test (2026-12-23).** No solder: 4 jumpers through the holes into the breadboard. Test pins were **SCL 10, SDA 11**, because the wires never made contact at 8/9 (one had been in 10 by mistake); the robot still uses 8/9, and those two pins were not proven with this sensor. Address 0x68, WHO_AM_I 0x68, 584 good reads and 0 failed in 45 s. Flat and still: X +0.02 g, Y 0.00 g, **Z +1.31 g** (steady 1.30 to 1.32; should be 1.00, the ±0.1 g pass limit is missed on Z), gyro about -2/+2/-1 deg/s. Not known yet whether Z is a constant offset or a scale error: the two-edge test failed because a wire slipped (SDA stuck low, all-zero reads). Accepted for soldering, since a steady error can be corrected; repeat the edge and upside-down test once the wires are soldered. The ESP32 enumerated as `/dev/cu.usbmodem101` (its own USB port, not the CH340) and froze once; RST brought it back.
 
 **Floor sensor bench test, on its module (2026-12-24).** VCC 3V3, GND G, AO 5, no solder, `mpy/floor_check.py` `module()`. AO swung over its full range while the builder moved it: lowest 0.11 V, highest 3.16 V, repeatedly, so LED, phototransistor and wiring work. The builder reported all surfaces done but the readings were not matched to surfaces, and a steady 2.7 V at the end was not identified. **Not shown yet:** the dark-floor margin (darkest floor at least 3x the no-floor signal); do it in step C4, with the sensor at its real height.
+
+### Desk test 1: neck, tilt and roll servo on one line, from the Mac (passed 2027-01-02)
+
+Guide: [Three servos, one wire](https://claude.ai/artifact/6ybzm6wnNyj5yQjEVvxyXQ), source `../visuals/three-servos/`. Program: `three_servos.py`. First time the neck servo shared a line with the others, and first time the two head servos ran on a 3.3 V signal.
+
+Mac USB → servo adapter (switch on 3V3, supply on V1/G) → neck servo → small 3-socket board → tilt and roll. Supply 7.00 V, 1.000 A limit; 0.061 A at rest with all three (builder).
+
+- **find:** 1, 2 and 3 answer, nobody else. 7.0 / 6.9 / 7.1 V, 30 / 30 / 32 °C, no error flags.
+- **read:** 10,000 reads from each in 12.0 s, 0 failed.
+- **move**, one at a time, 18° each way, 30 % torque: 15,247 reads from each, 0 failed. Tilt and roll reached every goal exactly; the neck stopped 7 to 10 counts (under 1°) short, much as it did alone on 20 December. Movement seen by the builder on all three; the neck needed a second run to be seen (six swings each way, 17,752 reads from each, 0 failed).
+- **together**, all three in one message, both ways twice: 7,648 reads from each while they ran, 0 failed. 30 / 30 / 33 °C after.
+
+Highest supply current while all three moved: not reported yet.

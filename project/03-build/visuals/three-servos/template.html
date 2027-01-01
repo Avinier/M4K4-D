@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three servos, one wire</title>
+<meta name="claude:search" content="Step-by-step 3D bench guide for running three serial bus servos on one data line: a red USB servo adapter, a neck servo, a small three-socket board and two head servos, powered by a bench supply. Shows the wiring, the switch and screws to use, and four tests: find, read, move and move together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: bench manual, same frame as the chassis tasks. A turnable 3D stage beside the step card, the step index, the wiring table, rules, faults and the kit. */
+:root{
+  --bg:#eceeec; --panel:#f8f9f8; --panel-2:#e3e7ea; --ink:#141b22; --muted:#55606b; --line:#cfd6dc;
+  --accent:#1d5c9e; --accent-ink:#ffffff; --accent-soft:#dbe6f3;
+  --stage:#dce1e3; --bench:#8f9390; --hud:rgba(248,249,248,.88); --hud-ink:#141b22;
+  --warn:#9b3412; --warn-soft:#f6e2d8; --ok:#2b6a3d; --ok-soft:#dcebdf;
+  --copper:#b56f2a; --w-red:#c8372f; --w-black:#272b31; --w-white:#fbfbf8; --w-blue:#2f65c2; --w-yellow:#e3b622; --w-orange:#e07526; --w-green:#2e9550; --w-grey:#9ba4ad;
+  --w-edge:rgba(20,27,34,.38); --housing:#1d2024; --pin:#a9b0b7; --shrink:#2a2e33; --enc:#2a5aa6; --tape:#e8dba6; --tape-ink:#3b3418; --screen:#c9d3c0; --screen-ink:#1d2618;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+    --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+    --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+    --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    --copper:#d38c47; --w-red:#d9463d; --w-black:#0d0f12; --w-white:#e9e9e4; --w-blue:#4a80dd; --w-yellow:#e8c03a; --w-orange:#ea8a3e; --w-green:#43ad66; --w-grey:#7f8993;
+    --w-edge:rgba(226,232,238,.42); --housing:#08090b; --pin:#c3c9cf; --shrink:#0b0d10; --enc:#2f5fae; --screen:#b9c4ae; --screen-ink:#1d2618;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --panel:#151a1f; --panel-2:#1c232a; --ink:#e2e8ee; --muted:#98a4b0; --line:#2a333c;
+  --accent:#82b3ef; --accent-ink:#0b1422; --accent-soft:#18263a;
+  --stage:#192026; --bench:#3a3f3c; --hud:rgba(17,22,27,.84); --hud-ink:#e2e8ee;
+  --warn:#f4a07a; --warn-soft:#3a2219; --ok:#86d29b; --ok-soft:#1c3324;
+    --copper:#d38c47; --w-red:#d9463d; --w-black:#0d0f12; --w-white:#e9e9e4; --w-blue:#4a80dd; --w-yellow:#e8c03a; --w-orange:#ea8a3e; --w-green:#43ad66; --w-grey:#7f8993;
+    --w-edge:rgba(226,232,238,.42); --housing:#08090b; --pin:#c3c9cf; --shrink:#0b0d10; --enc:#2f5fae; --screen:#b9c4ae; --screen-ink:#1d2618;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.page{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.08;max-width:22ch}
+.lede{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.closes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.closes li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.closes b{font-weight:600;line-height:1.3}
+.closes span{color:var(--muted);font-size:14px;line-height:1.45}
+.closes code{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+.later{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:86ch}
+.later strong{color:var(--ink);font-weight:600}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.stage-col{display:grid;gap:10px;min-width:0;align-content:start}
+.map{margin:0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.map[hidden]{display:none}
+.map figcaption{font-weight:600;font-size:15px;margin-bottom:8px}
+.map svg{display:block;width:100%;max-width:620px;margin:auto}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/11;background:var(--stage);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+@media (max-width:600px){.stage{aspect-ratio:4/3.6}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hud{position:absolute;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud-top{top:10px;left:10px;right:10px;justify-content:space-between}
+.hud-bottom{bottom:10px;left:10px;right:10px;justify-content:space-between;align-items:flex-end}
+.chip{background:var(--hud);color:var(--hud-ink);font-family:var(--f-mono);font-size:12px;padding:5px 9px;border-radius:6px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.chip strong{font-weight:600;color:var(--accent)}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px/1 var(--f-body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ix:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.stage canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#scrub{flex:1 1 140px;min-width:0;accent-color:var(--accent);height:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;display:grid;gap:14px;min-width:0}
+.card h2{font-size:1.55rem;font-weight:700;line-height:1.15}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;max-width:62ch}
+.card ol li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;font-weight:600;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:1px}
+.block{display:grid;gap:6px;padding:12px 14px;border-radius:10px}
+.block h3{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.block ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.block li{position:relative;padding-left:22px}
+.check{background:var(--ok-soft)}
+.check h3{color:var(--ok)}
+.check li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{background:var(--panel-2)}
+.note h3{color:var(--muted)}
+.warn{background:var(--warn-soft)}
+.warn h3{color:var(--warn)}
+.done{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;justify-self:start}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:1.35rem;font-weight:700}
+.section-head p{margin:0;color:var(--muted)}
+.parts{display:grid;gap:22px}
+.part h3{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ix:hover{border-color:var(--accent)}
+.ix[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.ix-n{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);grid-row:span 2;padding-top:1px}
+.ix-t{font-weight:600;line-height:1.3}
+.ix-s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.ix-d{grid-row:1;grid-column:3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.ix.is-done .ix-d{background:var(--ok);border-color:var(--ok)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kit h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.kit ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kit li::marker{color:var(--accent)}
+.cut-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 2px;overflow-x:auto;margin-top:12px}
+.cut{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+.cut th,.cut td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+.cut th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.cut tr:last-child td{border-bottom:0}
+.cut td.v{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.cut-note{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:86ch}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:18px;min-width:0}
+.table-wrap{overflow-x:auto}
+table.read{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+.read th,.read td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.read th{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.read th.rowhead{text-transform:none;font-family:var(--f-body);font-size:14px;letter-spacing:0;color:var(--ink);font-weight:500}
+.read td input{width:100%;min-width:80px;font:500 14px var(--f-mono);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:grid;gap:6px;align-content:start}
+.field label{font-weight:500}
+.field input,.field select,.field textarea{font:400 14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.field textarea{min-height:72px;resize:vertical}
+.sheet-note{margin:0;color:var(--muted);font-size:14px}
+.sheet-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#copyStatus{color:var(--muted);font-size:14px}
+#copyFallback{width:100%;min-height:150px;font:13px var(--f-mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{color:var(--muted);font-size:13px;max-width:80ch;border-top:1px solid var(--line);padding-top:16px}
+body{margin:0}
+.page{grid-template-columns:minmax(0,1fr)}
+@media (max-width:600px){.cut{min-width:0}.cut th,.cut td{padding:8px}.cut td.v{font-size:12.5px}}
+.card-part{margin:0;color:var(--muted)}
+.top h1{max-width:none}
+.wires{border-collapse:collapse;width:100%;font-size:14.5px}
+.wires th,.wires td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wires th{font-weight:600;color:var(--muted);font-size:13px}
+.wires tr:last-child td{border-bottom:0}
+.wires td:last-child{font-family:var(--f-mono);font-weight:600}
+.wires i{display:inline-block;width:18px;height:7px;border-radius:4px;margin-right:8px;border:1px solid var(--w-edge);vertical-align:1px}
+.btn{min-height:44px}
+.card-part,.part h3,.block h3{letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-size:13.5px}
+.block h3{font-size:14px}
+.chip{font-size:13px}
+.order{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.order li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.order b{display:block}
+.order span{color:var(--muted);font-size:14px}
+@media (max-width:600px){.order{grid-template-columns:repeat(2,minmax(0,1fr))}#hudHint{display:none}#scrub{order:9;flex-basis:100%}}
+.code{display:flex;gap:8px;align-items:center;background:var(--panel-2);border-radius:8px;padding:8px 8px 8px 12px}
+.card{grid-template-columns:minmax(0,1fr)}
+@media (max-width:600px){.wires td:last-child,.cut td.v{white-space:normal}.wires th,.wires td{padding:7px 5px}table.cut{table-layout:auto}}
+.code code{font-family:var(--f-mono);font-size:13px;overflow-wrap:anywhere;flex:1;min-width:0}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<div class="page">
+  <header class="top">
+    <h1>Three servos, one wire</h1>
+    <p class="lede">Plug the neck, tilt and roll servos into one line and check that each one answers and moves: 14 steps, no soldering and no breadboard. Drag the picture to turn it, scroll or pinch to zoom, arrow keys to change step.</p>
+    <ul class="order" aria-label="The four parts">
+      <li><b>A · The idea</b><span>What goes where, and how one wire serves three servos</span></li>
+      <li><b>B · Plug it together, power off</b><span>Switch, two screws, two cables, two plugs</span></li>
+      <li><b>C · Power on and test</b><span>Find them, read them, move them</span></li>
+      <li><b>D · Finish</b><span>Off, and ready for the ESP32</span></li>
+    </ul>
+    <p class="later"><strong>Two things are new here.</strong> The neck servo has never shared a line with the other two, and the two head servos have never run on a 3.3 V signal, which is what the ESP32 uses. If both work, the head and neck wiring can be built as planned.</p>
+  </header>
+
+  <section class="workspace" aria-label="Current step">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <div class="hud hud-top"><span class="chip" id="hudStep">Step</span><button type="button" class="chip" id="viewBtn" style="pointer-events:auto;border:0;cursor:pointer" hidden>Back to the guided view</button></div>
+        <div class="hud hud-bottom"><span class="chip" id="hudHint">Drag to turn, scroll to zoom</span><span class="chip" id="hudRead" hidden style="font-weight:600"></span><span class="chip" id="hudSample" hidden>Numbers are examples</span></div>
+        <div class="fallback" id="fallback" hidden><p>The 3D view needs WebGL, which this browser didn’t start. The step text works without it.</p></div>
+      </div>
+      <div class="transport" role="group" aria-label="Step controls">
+        <button class="btn" id="prev" type="button" aria-label="Previous step">&#8592; Prev</button>
+        <button class="btn primary" id="play" type="button">Pause</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position">
+        <button class="btn" id="replay" type="button">Replay</button>
+        <button class="btn" id="next" type="button" aria-label="Next step">Next &#8594;</button>
+      </div>
+    </div>
+    <article class="card" id="card" aria-live="polite">
+      <p class="card-part" id="cardPart">Part</p>
+      <h2 id="cardTitle">Step</h2>
+      <ol id="cardBody"></ol>
+      <div id="cardCode" class="code" hidden></div>
+      <div id="cardWires" hidden></div>
+      <div class="block warn" id="cardWarnWrap"><h3>Watch out</h3><p id="cardWarn" style="margin:0"></p></div>
+      <div class="block check" id="cardCheckWrap"><h3>Done when</h3><ul id="cardCheck"></ul></div>
+      <div class="block note" id="cardNoteWrap"><h3>Good to know</h3><p id="cardNote" style="margin:0"></p></div>
+      <label class="done"><input type="checkbox" id="doneBox"> Mark this step done</label>
+    </article>
+  </section>
+
+  <section aria-labelledby="ixHead">
+    <div class="section-head"><h2 id="ixHead">All steps</h2><p id="doneCount">0 of 14 done</p></div>
+    <div class="parts" id="index"></div>
+  </section>
+
+  <section aria-labelledby="wiHead">
+    <div class="section-head"><h2 id="wiHead">The whole wiring at a glance</h2><p>Six connections, in this order.</p></div>
+    <div class="cut-wrap"><table class="cut"><thead><tr><th>From</th><th>To</th><th>With</th></tr></thead><tbody>
+      <tr><td>Supply, red</td><td class="v">adapter screw V1</td><td>Clip lead and jumper wire</td></tr>
+      <tr><td>Supply, black</td><td class="v">adapter screw G, beside V1</td><td>Clip lead and jumper wire</td></tr>
+      <tr><td>Adapter, 3-pin socket G V S</td><td class="v">neck servo, either socket</td><td>The neck servo’s own cable</td></tr>
+      <tr><td>Neck servo, its other socket</td><td class="v">small board, any socket</td><td>A cable that came with the head servos</td></tr>
+      <tr><td>Tilt and roll servos</td><td class="v">small board, the two free sockets</td><td>Their own fixed leads</td></tr>
+      <tr><td>Adapter, mini USB</td><td class="v">Mac</td><td>USB cable and your USB-C converter</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section aria-labelledby="ruHead">
+    <div class="section-head"><h2 id="ruHead">Four rules for this test</h2></div>
+    <ul class="closes">
+      <li><b>7.0 V, never above 7.4 V</b><span>The neck servo could take more. The two head servos can’t.</span></li>
+      <li><b>Output off before you plug or unplug</b><span>Also for the little switch on the adapter.</span></li>
+      <li><b>Don’t turn a shaft by hand while it’s powered</b><span>If one got turned, switch the output off and on before the next move.</span></li>
+      <li><b>Don’t cut any cable</b><span>The neck servo’s cable gets cut later, for the robot. This test needs it whole.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="fxHead">
+    <div class="section-head"><h2 id="fxHead">If something doesn’t work</h2><p>Output off first, then look here.</p></div>
+    <div class="cut-wrap"><table class="cut"><thead><tr><th>You see</th><th>Look at</th></tr></thead><tbody>
+      <tr><td>No servo answers</td><td>Is the output on, and are V1 and G tight? Are you in a 3-pin socket, not a 4-pin one?</td></tr>
+      <tr><td>The Mac can’t open the port</td><td>Pull the adapter’s USB plug and put it back. That fixed it both times before</td></tr>
+      <tr><td>Only the neck answers</td><td>The cable from the neck servo to the small board. If both plugs sit well, tell me: then I want to know whether the head servos answer with the switch on 5V</td></tr>
+      <tr><td>Only tilt or only roll is missing</td><td>Its plug in the small board. Swap the two plugs: does the fault stay with the servo or with the socket?</td></tr>
+      <tr><td>Some reads fail</td><td>Press every plug in again and repeat. If it stays, we try a slower speed. That’s already planned for</td></tr>
+      <tr><td>A servo won’t move, “zero point”</td><td>Output off, turn that shaft a quarter turn by hand, output on, try again</td></tr>
+      <tr><td>The supply’s C.C. light comes on</td><td>It hit the 1 A limit: something is jammed or shorted. Leave the output off and send me a photo</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section aria-labelledby="kitHead">
+    <div class="section-head"><h2 id="kitHead">Get these ready</h2><p>You have all of it. Nothing to buy.</p></div>
+    <div class="kit-grid">
+      <div class="kit"><h3>Servos and cables</h3><ul>
+        <li>Neck servo (the big one) and its cable</li>
+        <li>Tilt servo, marked 2, and roll servo, marked 3</li>
+        <li>One of the two small boards with three sockets</li>
+        <li>One of the two cables that came with them</li></ul></div>
+      <div class="kit"><h3>Bench</h3><ul>
+        <li>Red servo adapter, its USB cable, the USB-C converter</li>
+        <li>Bench supply, its two clip leads, two jumper wires</li>
+        <li>Meter on DC volts</li>
+        <li>Small flat screwdriver for V1 and G</li></ul></div>
+      <div class="kit"><h3>To see it move</h3><ul>
+        <li>Three strips of paper, about 3 cm × 8 mm</li>
+        <li>Tape for the flags</li>
+        <li>Double-sided tape to hold the servos on the desk</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nuHead">
+    <div class="section-head"><h2 id="nuHead">What to send me</h2><p>I see the program’s results myself, if I run it from here.</p></div>
+    <div class="cut-wrap"><table class="cut"><thead><tr><th>Step</th><th>Send</th><th>What it decides</th></tr></thead><tbody>
+      <tr><td>B2</td><td class="v">volts between V1 and G</td><td>Whether the servos may be plugged in</td></tr>
+      <tr><td>B6</td><td class="v">two photos</td><td>Whether you can switch on</td></tr>
+      <tr><td>C1</td><td class="v">amps, nothing moving</td><td>About 0.06 A is right</td></tr>
+      <tr><td>C5</td><td class="v">highest amps, all three moving</td><td>A first number for the head’s regulator</td></tr>
+    </tbody></table></div>
+    <p class="cut-note">The program was tested on the Mac with simulated servos, including lost answers, a jammed servo and a wrong voltage. Step C2 is its first run on your real ones.</p>
+  </section>
+
+  <footer>
+    <p>The neck servo is Waveshare’s own 3D model, and the head servos are drawn from Feetech’s dimensions. The adapter follows the picture in its manual, the small board your calliper sizes. Cable curves, the supply and the Mac are drawn by eye.</p>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>const DATA = __DATA__;</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+// cams: [time in seconds, camera, target], millimetres, y up
+const RUNCMD = c => 'cd ~/robotics/makad/project/03-build/bench && .venv/bin/python three_servos.py ' + c;
+const STEPS = [
+ {id:'a1',part:'A',title:'What you’ll have at the end',summary:'All three servos on one line, moving together.',
+  body:['The red servo adapter stands between your Mac and the servos.',
+   'The neck servo comes first. It has two sockets, so the line runs through it.',
+   'The small board splits the line for the last two: tilt (head up and down) and roll (head sideways).',
+   'The bench supply feeds all three with 7.0 V.'],
+  check:['You have every part in the picture on your desk.'],
+  note:'In the robot, the ESP32 takes the place of the Mac and the adapter. The servos and their numbers stay as they are.',
+  dur:14,size:330,cams:[[0,[45,440,610],[28,34,-78]],[6.4,[45,440,610],[28,34,-78]],[8,[200,195,330],[183,14,12]]]},
+ {id:'a2',part:'A',title:'How one wire serves three servos',summary:'Everyone hears the question, one answers.',
+  body:['Every cable has three wires: ground, power, and one for data.',
+   'The Mac sends a question with a number in it: “2, where are you?” All three servos hear it.',
+   'Only servo 2 answers, on the same data wire. The others stay quiet.',
+   'You set the numbers last month: neck 1, tilt 2, roll 3.'],
+  check:['You know why two servos must never have the same number.'],
+  note:'One question and its answer take less than half a thousandth of a second. That’s how one wire can look after three moving servos.',
+  dur:17,size:330,cams:[[0,[60,400,620],[50,40,-85]],[2.6,[60,400,620],[50,40,-85]],[4.2,[105,290,420],[100,12,-26]]]},
+
+ {id:'b1',part:'B',title:'Set the adapter’s switch to 3V3',summary:'The signal level the ESP32 uses.',
+  body:['Nothing is plugged in yet.',
+   'Find the small slide switch in the corner. Beside it stands 3V3 – VCC – 5V.',
+   'Push it to 3V3. That’s the end towards the 3-pin sockets.'],
+  warn:'For the head servos it stood on 5V last time. Look at it once more before you go on.',
+  check:['The switch sits at 3V3.'],
+  note:'This switch only sets the data signal. The power for the servos comes from the two screws in the next step.',
+  dur:9,size:60,cams:[[0,[-92,105,92],[-71,6,22]]]},
+ {id:'b2',part:'B',title:'Power to the adapter, one check',summary:'7.00 V into V1 and G, then the meter.',
+  body:['Supply: 7.00 V, current limit 1.000 A, output off.',
+   'Red to the screw marked V1, black to the G beside it. That’s the blue terminal marked DC6V-9V. Same clips and jumper wires as last time.',
+   'Output on. Meter on DC volts, red probe on V1, black on G: +7.0 V.',
+   'Output off again.'],
+  warn:'The other blue terminal, marked 8V-24V, stays empty. And no servo goes in before the meter shows +7.0: swapped wires could damage all three at once.',
+  check:['+7.0 V, without a minus sign.','Output is off again.'],
+  note:'A minus sign means red and black are swapped. Output off, change the two wires, measure again.',
+  dur:14,size:130,sample:true,cams:[[0,[60,230,270],[0,14,-22]],[5.6,[60,230,270],[0,14,-22]],[7,[45,165,235],[20,12,8]]]},
+ {id:'b3',part:'B',title:'Plug in the neck servo',summary:'Its own cable, black, red and white.',
+  body:['One end goes into one of the adapter’s two 3-pin sockets, marked G V S.',
+   'The other end goes into either of the two sockets on the back of the neck servo. Inside they are the same.'],
+  warn:'The two 4-pin sockets, marked A B V G, stay empty. They are for another kind of servo.',
+  check:['Both plugs are fully in and hold when you tug lightly.'],
+  note:'Plug doesn’t go in? Turn it over. It only fits one way, so never force it.',
+  dur:12,size:120,cams:[[0,[-30,120,190],[-50,8,40]],[4.2,[-30,120,190],[-50,8,40]],[6,[-18,120,-75],[80,10,26]]]},
+ {id:'b4',part:'B',title:'Pass the line on to the small board',summary:'From the neck servo’s free socket.',
+  body:['Take one of the two cables that came with the head servos: black, red and white.',
+   'One end goes into the neck servo’s free socket.',
+   'The other end goes into any of the three sockets on the small board.'],
+  check:['Both plugs are fully in.'],
+  note:'The small board has no electronics on it. It only joins its three sockets, wire for wire. You have a second one as a spare.',
+  dur:12,size:120,cams:[[0,[0,130,-80],[82,10,24]],[4,[0,130,-80],[82,10,24]],[5.8,[130,140,150],[165,8,18]]]},
+ {id:'b5',part:'B',title:'Plug in tilt and roll',summary:'The last two sockets, in any order.',
+  body:['Plug the tilt servo (marked 2) into a free socket on the small board.',
+   'Plug the roll servo (marked 3) into the last one.',
+   'The order doesn’t matter. The servos know who they are by their number, not by the socket.'],
+  warn:'Their leads have two black wires and a white one, without red. That’s normal: the black wire in the middle is power. Only the shape of the plug keeps them apart.',
+  check:['All three sockets on the small board are taken.'],
+  dur:11,size:120,cams:[[0,[222,150,225],[222,10,18]]]},
+ {id:'b6',part:'B',title:'Flags on, then two photos',summary:'So you can see them move, and I can check.',
+  body:['Stick the three servos down with double-sided tape. The neck servo lies on its side, the small ones stand with the shaft up.',
+   'Tape a paper strip to each shaft. On the neck servo it points up, so it doesn’t hit the desk.',
+   'Check that nothing is in reach of the flags: no cable, no cup.',
+   'Send me two photos: the adapter close up, with its switch and screws, and the whole line from above.'],
+  warn:'Leave the supply’s output off until I’ve answered.',
+  check:['Each flag can swing a hand’s width.','I’ve seen both photos and said go.'],
+  dur:12,size:190,cams:[[0,[200,185,312],[185,20,-10]],[7,[200,185,312],[185,20,-10]],[8.6,[80,400,430],[55,14,-20]]]},
+
+ {id:'c1',part:'C',title:'Power on',summary:'USB first, then the supply.',
+  body:['Unplug the ESP32 if it’s on the Mac, so there’s only one thing to talk to.',
+   'The adapter’s USB cable goes into the Mac.',
+   'Supply: still 7.00 V and 1.000 A? Output on.',
+   'Read the amps.'],
+  warn:'More than 0.2 A with nothing moving, the C.C. light, or a strange smell: output off at once, then tell me.',
+  check:['About 0.06 A, and no servo moves.'],
+  note:'In December each servo drew about 0.02 A at rest, one at a time.',
+  dur:11,size:330,sample:true,cams:[[0,[20,330,520],[-5,40,-95]],[5.6,[20,330,520],[-5,40,-95]],[7,[-130,130,190],[-165,48,-60]]]},
+ {id:'c2',part:'C',title:'Find all three',summary:'Exactly 1, 2 and 3 must answer.',
+  body:['Tell me “find”. I ask every number from 0 to 252 who’s there.',
+   'It takes about ten seconds. Nothing moves.',
+   'Each servo that answers also sends its voltage, temperature and position.'],
+  code:RUNCMD('find'),
+  check:['1, 2 and 3 answer, and nobody else.','Each of them sees about 7.0 V.'],
+  note:'You can also run it yourself with the line above. This is the first time the two head servos hear a 3.3 V signal.',
+  dur:12,size:330,sample:true,cams:[[0,[150,270,590],[165,84,-90]]]},
+ {id:'c3',part:'C',title:'Read each one 10,000 times',summary:'Does any answer get lost?',
+  body:['Tell me “read”. I ask the three servos in turn where they are, 30,000 times in all.',
+   'That should take about 12 seconds. Nothing moves.'],
+  code:RUNCMD('read'),
+  check:['0 failed for all three.'],
+  note:'Why so many? In the robot they talk all day. One bad answer in a thousand would never show in a quick look, but it would in the robot.',
+  dur:12,size:330,sample:true,cams:[[0,[150,270,590],[165,84,-90]]]},
+ {id:'c4',part:'C',title:'Move them one at a time',summary:'Neck, tilt, roll: a small swing each.',
+  body:['Hands away from the flags, one finger near the OUTPUT button.',
+   'Tell me “move”. The neck servo swings 18° one way, 18° the other way, and back.',
+   'Then tilt does the same, then roll. About 20 seconds in all.',
+   'They run slowly and at 30 % of their force. At the end they go limp again.'],
+  code:RUNCMD('move'),
+  warn:'If a flag catches on something, press OUTPUT. The program also stops by itself if a servo runs too far.',
+  check:['The right servo moved each time: neck, tilt, roll.','Still 0 failed.'],
+  dur:15,size:190,cams:[[0,[200,185,312],[185,20,-10]]]},
+ {id:'c5',part:'C',title:'All three at once',summary:'The real test of the line.',
+  body:['Tell me “together”. One message starts all three at the same moment.',
+   'They swing both ways twice, about 9 seconds. I keep reading all three while they move.',
+   'Watch the supply and remember the highest amps.'],
+  code:RUNCMD('together'),
+  check:['All three flags swing together.','0 failed while they moved.','The C.C. light stayed off.'],
+  note:'Motors make electrical noise, and more so together. That’s why this run counts more than the quiet one.',
+  dur:13,size:230,sample:true,cams:[[0,[200,185,312],[185,20,-10]],[6.8,[200,185,312],[185,20,-10]],[8.4,[60,380,620],[32,62,-90]]]},
+
+ {id:'d1',part:'D',title:'Switch off, leave it plugged',summary:'The next test starts from here.',
+  body:['Supply output off first, then the USB cable.',
+   'Leave the servos, the small board and the cables plugged together.',
+   'Next time, the ESP32 takes the adapter’s place. I write that program now.'],
+  check:['Output off, USB out.','I’ve written the results into the bench log.'],
+  note:'When the ESP32 passes the same test, the servo part of the head and neck wiring is settled.',
+  dur:10,size:330,cams:[[0,[45,440,610],[28,34,-78]],[3.6,[45,440,610],[28,34,-78]],[5.4,[105,290,420],[100,12,-26]]]}
+];
+const PARTS = {A:'A · The idea',B:'B · Plug it together, power off',C:'C · Power on and test',D:'D · Finish'};
+const KEY = 'three-servos-done-1';
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e) {}
+const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...doneSet])); } catch(e) {} };
+let cur = 0;
+
+function renderIndex(){
+  const root = $('#index'); root.innerHTML = '';
+  Object.keys(PARTS).forEach(p => {
+    const wrap = document.createElement('div'); wrap.className = 'part';
+    const h = document.createElement('h3'); h.textContent = PARTS[p]; wrap.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'ix-grid';
+    STEPS.forEach((s, i) => { if (s.part !== p) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ix' + (doneSet.has(s.id) ? ' is-done' : ''); if (i === cur) b.setAttribute('aria-current', 'step');
+      b.innerHTML = '<span class="ix-n"></span><span class="ix-t"></span><span class="ix-d" aria-hidden="true"></span><span class="ix-s"></span>';
+      b.querySelector('.ix-n').textContent = s.id.toUpperCase(); b.querySelector('.ix-t').textContent = s.title; b.querySelector('.ix-s').textContent = s.summary;
+      b.setAttribute('aria-label', s.id.toUpperCase() + ', ' + s.title + (doneSet.has(s.id) ? ', done' : ''));
+      b.addEventListener('click', () => { go(i); $('#stage').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'}); }); grid.appendChild(b); });
+    wrap.appendChild(grid); root.appendChild(wrap);
+  });
+  $('#doneCount').textContent = STEPS.filter(s => doneSet.has(s.id)).length + ' of ' + STEPS.length + ' done';
+}
+const COLS = /^(white|yellow|red|black|green|blue)\b(?! rail)/;
+function wireTable(w){
+  const t = document.createElement('table'); t.className = 'wires';
+  const tr = (cells, tag) => { const r = document.createElement('tr'); cells.forEach(c => { const d = document.createElement(tag), m = tag === 'td' && COLS.exec(c); if (m){ const i = document.createElement('i'); i.style.background = 'var(--w-' + m[1] + ')'; d.appendChild(i); } d.appendChild(document.createTextNode(c)); r.appendChild(d); }); return r; };
+  const h = document.createElement('thead'), b = document.createElement('tbody'); h.appendChild(tr(w.head, 'th')); w.rows.forEach(r => b.appendChild(tr(r, 'td'))); t.append(h, b); return t;
+}
+function renderCard(){
+  const s = STEPS[cur];
+  $('#cardPart').textContent = PARTS[s.part]; $('#cardTitle').textContent = s.id.toUpperCase() + ' · ' + s.title;
+  const list = (el, a) => { el.innerHTML = ''; a.forEach(t => { const li = document.createElement('li'), sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); el.appendChild(li); }); };
+  list($('#cardBody'), s.body); list($('#cardCheck'), s.check);
+  const w = $('#cardWires'); w.innerHTML = ''; w.hidden = !s.wires; if (s.wires) w.appendChild(wireTable(s.wires));
+  const cb = $('#cardCode'); cb.innerHTML = ''; cb.hidden = !s.code; if (s.code){ const c = document.createElement('code'), b = document.createElement('button'); c.textContent = s.code; b.type = 'button'; b.className = 'btn'; b.textContent = 'Copy'; b.addEventListener('click', () => { const ok = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }, no = () => { const r = document.createRange(); r.selectNodeContents(c); const q = getSelection(); q.removeAllRanges(); q.addRange(r); b.textContent = 'Selected'; }; try { navigator.clipboard.writeText(s.code).then(ok, no); } catch(e) { no(); } }); cb.append(c, b); }
+  $('#cardNoteWrap').hidden = !s.note; $('#cardNote').textContent = s.note || ''; $('#cardWarnWrap').hidden = !s.warn; $('#cardWarn').textContent = s.warn || '';
+  $('#doneBox').checked = doneSet.has(s.id);
+  $('#hudStep').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length + ' · ' + s.title; $('#hudSample').hidden = !s.sample;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === STEPS.length - 1;
+}
+$('#doneBox').addEventListener('change', e => { const id = STEPS[cur].id; if (e.target.checked) doneSet.add(id); else doneSet.delete(id); saveDone(); renderIndex(); });
+const hashIdx = () => STEPS.findIndex(s => s.id === (location.hash || '').slice(1).toLowerCase());
+if (hashIdx() >= 0) cur = hashIdx();
+const stageEl = $('#stage');
+function go(i){ cur = Math.max(0, Math.min(STEPS.length - 1, i)); renderCard(); renderIndex(); try { history.replaceState(null, '', '#' + STEPS[cur].id); } catch(e) {} if (gl) gl.load(cur); }
+$('#prev').addEventListener('click', () => go(cur - 1)); $('#next').addEventListener('click', () => go(cur + 1));
+window.addEventListener('hashchange', () => { const i = hashIdx(); if (i >= 0 && i !== cur) go(i); });
+document.addEventListener('keydown', e => { const tag = (e.target && e.target.tagName) || ''; if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight'){ go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft'){ go(cur - 1); e.preventDefault(); } });
+renderCard(); renderIndex();
+let gl = null;
+try { if (window.THREE && THREE.OrbitControls) gl = initGL(); } catch(err) { gl = null; if (window.console) console.error(err); }
+if (gl) gl.load(cur); else { $('#fallback').hidden = false; $('#hudHint').hidden = true; ['#play','#replay','#scrub'].forEach(s => { $(s).disabled = true; }); }
+
+/* ================================================================ WebGL */
+function initGL(){
+  const T = THREE;
+  const V = (x=0, y=0, z=0) => new T.Vector3(x, y, z);
+  const UP = V(0, 1, 0), ZF = V(0, 0, 1);
+  const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+  const seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  const TIN = new T.Color('#dfe3e6');
+
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('tabindex', '0');
+  stageEl.prepend(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1.45, 0.3, 9000);
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = true;
+  controls.maxPolarAngle = Math.PI * 0.495;
+
+  (function(){
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    const g = new T.SphereGeometry(50, 32, 16);
+    const cols = []; const pos = g.attributes.position;
+    const top = new T.Color('#d4d9dc'), mid = new T.Color('#646b70'), bot = new T.Color('#1b1f22');
+    for (let i = 0; i < pos.count; i++){ const y = pos.getY(i) / 50; const c = y > 0 ? mid.clone().lerp(top, y) : mid.clone().lerp(bot, -y); cols.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    es.add(new T.Mesh(g, new T.MeshBasicMaterial({vertexColors:true, side:T.BackSide})));
+    const panel = (w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:0xffffff, side:T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(46, 16, 12, 40, 14); panel(22, 30, -42, 14, -10); panel(16, 16, 30, 10, -36);
+    scene.environment = pm.fromScene(es, 0.03).texture;
+    pm.dispose();
+  })();
+
+  const hemi = new T.HemisphereLight(0xf3f6f8, 0x2a2f32, 0.34); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xffffff, 1.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(sun); scene.add(sun.target);
+  const SUN_DIR = V(0.45, 1, 0.38).normalize();
+  function setShadow(target, size){
+    sun.position.copy(target).addScaledVector(SUN_DIR, size * 4); sun.target.position.copy(target);
+    const c = sun.shadow.camera; c.left = -size; c.right = size; c.top = size; c.bottom = -size; c.near = size * 0.2; c.far = size * 10; c.updateProjectionMatrix();
+    sun.shadow.bias = -0.0003; sun.shadow.normalBias = size * 0.002;
+  }
+
+  /* materials */
+  const std = (color, rough=.5, metal=0, extra={}) => new T.MeshStandardMaterial(Object.assign({color, roughness:rough, metalness:metal, envMapIntensity: metal >= .5 ? .85 : .32}, extra));
+  const M = {
+    tin:std('#dfe3e6',.16,1), chrome:std('#e7e9eb',.14,1), steel:std('#a8acb0',.35,1), rubber:std('#26292c',.82), copper:std('#c8733a',.32,1),
+    plasticBlack:std('#151617',.55), plasticRed:std('#b3261e',.45), gold:std('#d8ac45',.25,1), ic:std('#18191b',.4), smd:std('#c8b490',.6),
+    pcb:std('#1b2a45',.5,.05), pcbEdge:std('#24324a',.6,.05), pcbBlack:std('#141618',.45,.05), modBase:std('#1d2731',.5,.05), shield:std('#c7cacd',.3,.95), usb:std('#d4d7da',.22,1), btnBody:std('#e6e5df',.5),
+    tbGreen:std('#2f8a4f',.55), bboard:std('#f0efe9',.72), groove:std('#d6d5ce',.8), bbHole:new T.MeshBasicMaterial({color:'#3a3d40'}),
+    can:std('#c2c5c8',.26,.95), gearbox:std('#b7b1a1',.38,.85), encPcb:std('#215a8e',.5,.05), conn:std('#efe9da',.55), magnet:std('#2a2b2e',.6,.2),
+    dupont:std('#141516',.6), capTop:std('#c9ccd0',.3,.9), ceramic:std('#d8a02a',.55), tvs:std('#2e3036',.45), band:std('#e3e5e7',.4),
+    handle:std('#4b5056',.6), brass:std('#c9a24a',.42,1), foam:std('#2a2e33',.92), shrink:std('#171819',.62,0,{side:T.DoubleSide}),
+    wRed:std('#c42b23',.45), wBlack:std('#1d1e20',.5), wYellow:std('#e0ae00',.45), wGreen:std('#2f8f4e',.45), wBlue:std('#2d63c4',.45), wWhite:std('#e8e8e4',.5), wOrange:std('#cf4a08',.45), wPurple:std('#7d4fc4',.45),
+    mat:std('#2f6a4e',.88), bench:std('#8f9390',.78), supply:std('#c9ccce',.55,.3), tape:std('#e7dcc0',.85), tapeDS:std('#e7dcc0',.85,0,{side:T.DoubleSide}),
+    hole:new T.MeshBasicMaterial({color:'#120d09'}), ghost:std('#9fc4ff',.5,0,{transparent:true, opacity:.28, depthWrite:false})
+  };
+  Object.values(M).forEach(m => { m.userData.shared = true; });
+  const own = m => { m.userData.shared = false; return m; };
+
+  /* geometry helpers */
+  const mesh = (geo, mat, cast=true) => { const m = new T.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; };
+  const box = (w, h, d, mat) => mesh(new T.BoxGeometry(w, h, d), mat);
+  const cylX = (r, len, mat, seg=24) => { const m = mesh(new T.CylinderGeometry(r, r, len, seg), mat); m.rotation.z = Math.PI / 2; return m; };
+  const cylY = (r, len, mat, seg=24) => mesh(new T.CylinderGeometry(r, r, len, seg), mat);
+  const tube = (pts, r, mat, seg=64, rs=10) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false), mat);
+  const setTube = (m, pts, r, seg=64, rs=10) => { m.geometry.dispose(); m.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(pts), seg, r, rs, false); };
+  const aim = (obj, tip, dir) => { obj.position.copy(tip); obj.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); };
+  function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); draw(ctx, w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; t.userData = {canvas:c, ctx, draw}; return t; }
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function screenPlane(w, h, tex){ return new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshBasicMaterial({map:tex, toneMapped:false}))); }
+  const circ = (ctx, x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+
+  /* labels: screen-constant sprites */
+  const SANS = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+  function makeLabel(text, o={}){
+    const fs = 34, pad = 16, lh = fs * 1.22, dot = o.dot !== false;
+    const c = document.createElement('canvas'); let ctx = c.getContext('2d');
+    const font = '600 ' + fs + 'px ' + SANS; ctx.font = font;
+    const lines = String(text).split('\n');
+    const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width));
+    const lx = pad + (dot ? 24 : 0);
+    c.width = Math.ceil(lx + tw + pad); c.height = Math.ceil(lines.length * lh + pad * 1.1);
+    ctx = c.getContext('2d'); ctx.font = font;
+    ctx.fillStyle = o.bg || 'rgba(14,19,24,0.9)'; rr(ctx, 0, 0, c.width, c.height, 12); ctx.fill();
+    if (dot){ ctx.fillStyle = o.dotColor || '#7fb6f5'; ctx.beginPath(); ctx.arc(pad + 7, c.height / 2, 7, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = o.color || '#f2f5f7'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => ctx.fillText(l, lx, pad * 0.55 + lh * (i + 0.5)));
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.42);
+    return s;
+  }
+  function dynTag(at, o={}){
+    const c = document.createElement('canvas'); c.width = 980; c.height = 64; const ctx = c.getContext('2d');
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1000; s.position.copy(at); s.userData.aspect = c.width / c.height; s.userData.px = c.height * (o.scale || 0.46);
+    let last = null;
+    s.userData.set = text => {
+      if (text === last) return; last = text;
+      ctx.font = '600 32px ' + MONO; const W = Math.ceil(ctx.measureText(text).width + 34);
+      ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = 'rgba(14,19,24,0.92)'; rr(ctx, (c.width - W) / 2, 0, W, c.height, 12); ctx.fill();
+      ctx.fillStyle = '#8fe0ae'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText(text, c.width / 2, c.height / 2 + 1);
+      tex.needsUpdate = true;
+    };
+    s.userData.set(o.text || ' ');
+    const g = new T.Group(); g.add(s); g.userData.set = s.userData.set; return g;
+  }
+  function dotSprite(){
+    const c = document.createElement('canvas'); c.width = c.height = 32; const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(14,19,24,0.85)'; ctx.beginPath(); ctx.arc(16, 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(16, 16, 9, 0, Math.PI * 2); ctx.fill();
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+    s.renderOrder = 1001; s.userData.aspect = 1; s.userData.px = 10; return s;
+  }
+  const lineMat = () => new T.LineBasicMaterial({color:0xffcf4a, transparent:true, depthTest:false, depthWrite:false, toneMapped:false});
+  function callout(text, anchor, offset, o={}){
+    const g = new T.Group(); const s = makeLabel(text, o); const p = anchor.clone().add(offset); s.position.copy(p);
+    const ln = new T.Line(new T.BufferGeometry().setFromPoints([anchor, p]), lineMat()); ln.renderOrder = 999;
+    ln.frustumCulled = false; const d = dotSprite(); d.position.copy(anchor); g.add(ln, d, s); g.userData.call = {p:p.clone(), s, ln}; return g;
+  }
+  function tag(text, at, o={}){ const g = new T.Group(); const s = makeLabel(text, o); s.position.copy(at); g.add(s); return g; }
+  function fade(g, k){ g.visible = k > 0.005; g.traverse(o => { if (o.material && !o.material.userData.shared){ o.material.transparent = true; o.material.opacity = k; } }); }
+
+  /* ----------------------------------------------------- the bench, hidden in the floor steps */
+  const BENCH = new T.Group(); scene.add(BENCH);
+  (function(){
+    const scene = BENCH, bench = mesh(new T.PlaneGeometry(5000, 5000), M.bench, false); bench.rotation.x = -Math.PI / 2; bench.position.y = -2.02; scene.add(bench);
+    const mat = box(610, 2, 457, M.mat); mat.position.y = -1; mat.castShadow = false; scene.add(mat);
+    const minor = [], major = [];
+    for (let x = -300; x <= 300; x += 10) (x % 50 === 0 ? major : minor).push(x, .06, -226, x, .06, 226);
+    for (let z = -220; z <= 220; z += 10) (z % 50 === 0 ? major : minor).push(-302, .06, z, 302, .06, z);
+    const mk = (arr, col, op) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const l = new T.LineSegments(g, new T.LineBasicMaterial({color:col, transparent:true, opacity:op})); scene.add(l); };
+    mk(minor, 0x6fa98a, .45); mk(major, 0x9fd0b4, .75);
+  })();
+
+  const stage = new T.Group(); scene.add(stage);
+
+  /* ------------------------------------------------- supply, meter, labels: shared with the other guides */
+  function drawSupplyFace(ctx, w, h, st){
+    ctx.fillStyle = '#2a2d30'; ctx.fillRect(0, 0, w, h);
+    const win = (x, y, ww, hh) => { ctx.fillStyle = '#0b0c0d'; rr(ctx, x, y, ww, hh, 8); ctx.fill(); };
+    win(26, 26, 266, 118); win(308, 26, 266, 118);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    ctx.font = '600 62px ' + MONO; ctx.fillStyle = '#ffb02e'; ctx.fillText(st.v, 250, 84);
+    ctx.fillStyle = '#58f08a'; ctx.fillText(st.a, 532, 84);
+    ctx.font = '600 30px ' + SANS; ctx.fillStyle = '#ffb02e'; ctx.fillText('V', 280, 112); ctx.fillStyle = '#58f08a'; ctx.fillText('A', 562, 112);
+    const lamp = (x, label, on, col) => { ctx.fillStyle = on ? col : '#3b3f43'; ctx.beginPath(); ctx.arc(x, 182, 9, 0, Math.PI * 2); ctx.fill(); ctx.textAlign = 'left'; ctx.font = '600 22px ' + SANS; ctx.fillStyle = '#c9cdd0'; ctx.fillText(label, x + 16, 183); };
+    lamp(40, 'CV', st.cv, '#58f08a'); lamp(130, 'CC', st.cc, '#ff5a4a');
+    ctx.textAlign = 'center'; ctx.font = '600 20px ' + SANS; ctx.fillStyle = '#aeb3b7';
+    ctx.fillText('VOLTAGE', 90, 380); ctx.fillText('CURRENT', 230, 380); ctx.fillText('OUTPUT', 470, 270);
+    ctx.fillStyle = st.out ? '#58f08a' : '#3b3f43'; ctx.beginPath(); ctx.arc(520, 230, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#aeb3b7'; ctx.fillText('+', 430, 384); ctx.fillText('−', 510, 384);
+  }
+  function makeSupply(){
+    const g = new T.Group();
+    const body = box(150, 110, 220, M.supply); body.position.set(0, 55, 0); g.add(body);
+    const tex = canvasTex(600, 440, (ctx, w, h) => drawSupplyFace(ctx, w, h, {v:'06.00', a:'0.500', cv:false, cc:false, out:false}));
+    const face = screenPlane(150, 110, tex); face.position.set(0, 55, 110.15); g.add(face);
+    const knob = x => { const k = mesh(new T.CylinderGeometry(11, 12, 12, 32), M.rubber); k.rotation.x = Math.PI / 2; k.position.set(x, 35, 116); g.add(k); };
+    knob(-52.5); knob(-17.5);
+    const post = (x, mat) => { const p = mesh(new T.CylinderGeometry(4.5, 5, 10, 20), mat); p.rotation.x = Math.PI / 2; p.position.set(x, 27.5, 115); g.add(p); const n = mesh(new T.CylinderGeometry(2, 2, 6, 12), M.chrome); n.rotation.x = Math.PI / 2; n.position.set(x, 27.5, 122); g.add(n); };
+    post(32.5, M.plasticRed); post(52.5, M.plasticBlack);
+    const btn = box(16, 9, 5, M.rubber); btn.position.set(42.5, 52, 112); g.add(btn);
+    let last = '';
+    g.userData.set = st => { const key = JSON.stringify(st); if (key === last) return; last = key; const d = tex.userData; drawSupplyFace(d.ctx, d.canvas.width, d.canvas.height, st); tex.needsUpdate = true; };
+    g.userData.posts = {red:V(32.5, 27.5, 125), black:V(52.5, 27.5, 125)};
+    return g;
+  }
+  const C = (x, y, z) => V(x, z, -y);                 // CAD mm (X forward, Y left, Z up) -> three
+  renderer.toneMappingExposure = 0.6; sun.intensity = 1.0;
+  M.tbGreen.color.set('#17181a');                     // both screw terminals are black
+  Object.assign(M, {
+    note:std('#c9d63a', .85), tapeC:std('#d8b43c', .5, 0, {transparent:true, opacity:.62, depthWrite:false, side:T.DoubleSide}),
+    slvPink:std('#d9707a', .5, 0, {transparent:true, opacity:.85}), slvYel:std('#d9b52a', .55), slvOr:std('#d8641e', .55), tie:std('#f1efe6', .5),
+    meterBoot:std('#d99a1c', .7), face:std('#24272a', .6), key:std('#4a4f55', .35, .9), foamB:std('#59636b', .95), ghostG:std('#4fbf7a', .5, 0, {transparent:true, opacity:.35, depthWrite:false})
+  });
+  ['note','tapeC','slvPink','slvYel','slvOr','tie','meterBoot','face','key','foamB','ghostG'].forEach(k => { M[k].userData.shared = true; });
+  const readout = v => { const e = $('#hudRead'); e.hidden = !v; if (e.textContent !== (v || '')) e.textContent = v || ''; };
+  function paper(text, w, h, bg='#c9d63a'){
+    const tex = canvasTex(Math.round(w * 40), Math.round(h * 40), (ctx, ww, hh) => { ctx.fillStyle = bg; ctx.fillRect(0, 0, ww, hh); ctx.fillStyle = '#22261a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 ' + Math.round(hh * .62) + 'px ' + SANS; ctx.fillText(text, ww / 2, hh / 2 + 3); });
+    return new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshStandardMaterial({map:tex, roughness:.85, side:T.DoubleSide})));
+  }
+  function makeMeter(){
+    const g = new T.Group(), body = box(82, 30, 160, M.meterBoot); body.position.y = 15; g.add(body);
+    const face = box(70, 1, 146, M.face); face.position.y = 30.5; g.add(face);
+    const draw = (v, md) => (ctx, w, h) => { ctx.fillStyle = '#a9b3a3'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#1c1f1b'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = '600 92px ' + MONO; ctx.fillText(v, w / 2, h / 2 + 10); ctx.font = '600 24px ' + SANS; ctx.textAlign = 'left'; ctx.fillText(md || 'beep mode', 16, 24); };
+    const tex = canvasTex(400, 190, draw('OL')), scr = screenPlane(60, 28.5, tex); scr.rotation.x = -Math.PI / 2; scr.position.set(0, 31.1, -52); g.add(scr);
+    const dial = mesh(new T.CylinderGeometry(22, 23, 5, 36), M.rubber); dial.position.set(0, 33, 6); g.add(dial);
+    let last = 'OL'; g.userData.set = (v, md) => { if (v + md === last) return; last = v + md; const d = tex.userData; draw(v, md)(d.ctx, 400, 190); tex.needsUpdate = true; };
+    return g;
+  }
+  function makeProbe(mat){
+    const g = new T.Group(), tip = mesh(new T.CylinderGeometry(.8, .25, 16, 12), M.chrome); tip.position.y = 8; g.add(tip);
+    const gd = cylY(6, 2.5, mat, 20); gd.position.y = 17; g.add(gd); const h = mesh(new T.CylinderGeometry(4.6, 4.2, 72, 20), mat); h.position.y = 54; g.add(h); return g;
+  }
+  Object.assign(M, {xt:std('#e3b51e', .5), wago:std('#dfe3e6', .25, 0, {transparent:true, opacity:.55}), wagoL:std('#e8761b', .5), gel:std('#cfe3e8', .3, 0, {transparent:true, opacity:.6}), pad:std('#2b2b2e', .95), card:std('#c9a677', .9), book:std('#3f6f8f', .7), bookP:std('#efe9da', .9),
+    alu:std('#b9bdc1', .35, .8), keysM:std('#1c1e21', .7), floor:std('#c9b79c', .8), line:new T.MeshBasicMaterial({color:'#2f65c2', toneMapped:false}), skin:std('#d9a27c', .7), melt:std('#8a5a2c', .6)});
+  ['xt','wago','wagoL','gel','pad','card','book','bookP','alu','keysM','floor','line','skin','melt'].forEach(k => { M[k].userData.shared = true; });
+  function meterRig(S, pos=V(-150, 0, 70), dirs){
+    const m = makeMeter(); m.position.copy(pos); S.add(m); const pr = {red:makeProbe(M.plasticRed), black:makeProbe(M.plasticBlack)}, cb = {red:mesh(new T.BufferGeometry(), M.plasticRed), black:mesh(new T.BufferGeometry(), M.plasticBlack)}, D = dirs || {red:V(-.35, .85, .4).normalize(), black:V(-.6, .75, .3).normalize()}, J = {red:V(16, 32, 62).add(pos), black:V(-16, 32, 62).add(pos)}; Object.keys(pr).forEach(k => S.add(pr[k], cb[k])); const lk = {};
+    const put = (k, tip, d) => { const q = d || D[k], key = [tip.x, tip.y, tip.z].map(n => n.toFixed(2)).join(); if (lk[k] === key) return; lk[k] = key; aim(pr[k], tip, q); const e = tip.clone().addScaledVector(q, 92), j = J[k]; setTube(cb[k], [e, e.clone().addScaledVector(q, 14), e.clone().lerp(j, .5).add(V(0, 20, 0)), j.clone().add(V(0, 16, 6)), j], 1.6, 60, 8); };
+    return {m, put, set:(v, md) => m.userData.set(v, md)};
+  }
+  const track = (K, t) => { let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1]; if (!b) return a[1].clone(); const k = seg(t, b[0] - .7, b[0]); return a[1].clone().lerp(b[1], k).add(V(0, 16 * Math.sin(Math.PI * k), 0)); };
+  function handArrow(S, from, to, col='#ffcf4a'){ const g = new T.Group(), d = to.clone().sub(from), L = d.length(), m = own(new T.MeshBasicMaterial({color:col, toneMapped:false, depthTest:false, transparent:true})); d.normalize();
+    const a = new T.Mesh(new T.CylinderGeometry(.9, .9, L - 6, 12), m), h = new T.Mesh(new T.ConeGeometry(2.6, 7, 16), m); a.quaternion.setFromUnitVectors(UP, d); h.quaternion.copy(a.quaternion); a.position.copy(from).addScaledVector(d, (L - 6) / 2); h.position.copy(from).addScaledVector(d, L - 3.5); a.renderOrder = h.renderOrder = 900; g.add(a, h); S.add(g); return g; }
+  const show = (g, k) => { g.visible = k > .02; };
+  const SC = {};
+  const setCall = (c, p, off) => { const s = c.userData.call; s.p.copy(p).add(off); s.s.position.copy(s.p); c.children[1].position.copy(p); const a = s.ln.geometry.attributes.position; a.setXYZ(0, p.x, p.y, p.z); a.needsUpdate = true; };
+  const io = (t, a, b) => seg(t, a, a + .4) * (b ? 1 - seg(t, b, b + .4) : 1);          // label in, label out
+  const drop = (g, t, a, h=18, d=.7) => { g.visible = t > a; g.position.y = (g.userData.y0 || 0) + h * (1 - seg(t, a, a + d)); };
+
+  /* ------------------------------------------------- servos, from the CAD files in servos.json */
+  Object.assign(M, {
+    adptEdge:std('#8f1a1b', .55, .05), tbBlue:std('#1d4ed8', .45), cream:std('#efe9da', .55), servo:std('#25272b', .5, .1), alloy:std('#3a3d42', .42, .55), horn:std('#dfe2e4', .3, .85), hubPcb:std('#1e6b45', .5, .05), slot:std('#8d9297', .5, .6),
+    flag1:std('#e07526', .8, 0, {side:T.DoubleSide}), flag2:std('#2f65c2', .8, 0, {side:T.DoubleSide}), flag3:std('#2e9550', .8, 0, {side:T.DoubleSide}),
+    ask:new T.MeshBasicMaterial({color:'#ffb02e', toneMapped:false, depthTest:false, transparent:true}), reply:new T.MeshBasicMaterial({color:'#37d07a', toneMapped:false, depthTest:false, transparent:true})
+  });
+  ['adptEdge','tbBlue','cream','servo','alloy','horn','hubPcb','slot','flag1','flag2','flag3','ask','reply'].forEach(k => { M[k].userData.shared = true; });
+  const b64 = (s, Ty) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Ty(u.buffer); };
+  /* CAD frame -> local three frame. Neck servo: lying on its side, horn towards +x, sockets towards -x. Head servos: shaft up, lead towards -x. */
+  const FRAME = {y:(x, y, z) => [y + 9.3, 12.4 - z, -x - 13], h:(x, y, z) => [x, z, -y]}, GEO = {};
+  for (const p of DATA.parts){
+    const q = b64(p.p, Int16Array), pos = new Float32Array(q.length), f = FRAME[p.k[0]];
+    for (let k = 0; k < q.length; k += 3) pos.set(f(q[k] / 100, q[k + 1] / 100, q[k + 2] / 100), k);
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(p.i32 ? b64(p.i, Uint32Array) : b64(p.i, Uint16Array), 1)); g.computeVertexNormals(); (GEO[p.k] = GEO[p.k] || []).push(g);
+  }
+  const edgeMat = new T.LineBasicMaterial({color:0x8d949b, transparent:true, opacity:.35, depthWrite:false}); edgeMat.userData.shared = true;
+  /* clones, because a stage is thrown away with its geometry */
+  const solid = (G, k, mat, edges) => GEO[k].forEach(g => { const c = g.clone(); G.add(mesh(c, mat)); if (edges) G.add(new T.LineSegments(new T.EdgesGeometry(c, 35), edgeMat)); });
+  const sticker = (text, w, h, bg) => { const s = paper(text, w, h, bg); s.receiveShadow = true; return s; };
+  const grp = (G, at) => { const g = new T.Group(); if (at) g.position.copy(at); G.add(g); return g; };
+
+  const NECKPIV = V(0, 12.4, 12.5);
+  function makeNeck(){
+    const g = new T.Group(); solid(g, 'y_case', M.servo, 1); solid(g, 'y_idler', M.horn); solid(g, 'y_socket', M.cream);
+    [5, -5].forEach(y => { const o = box(.3, 8.4, 3.4, M.hole); o.position.set(-11.3, 12.4 + y, -1.4); g.add(o); [-2.5, 0, 2.5].forEach(d => { const p = cylX(.32, 3, M.gold, 8); p.position.set(-12.2, 12.4 + y + d, -1.4); g.add(p); }); });
+    const spin = grp(g, NECKPIV), horn = grp(spin, NECKPIV.clone().negate()); solid(horn, 'y_horn', M.horn, 1);
+    const fl = grp(spin, V(19.6, 0, 0)), s = box(.35, 32, 8, M.flag1); s.position.y = 20; fl.add(s); const tp = box(.5, 8, 12, M.tapeDS); tp.position.set(.15, 5, 0); fl.add(tp);
+    const n = sticker('1', 11, 9, '#f6e8d9'); n.rotation.x = -Math.PI / 2; n.rotation.z = .7; n.position.set(1, 25.05, -2); g.add(n);
+    g.userData = {spin, flag:fl}; return g;
+  }
+  function makeHead(num, flagMat, bg){
+    const g = new T.Group(); solid(g, 'h_case', M.alloy, 1); solid(g, 'h_exit', M.rubber);
+    const spin = grp(g); solid(spin, 'h_shaft', M.chrome);
+    const fl = grp(spin, V(0, 33.5, 0)), s = box(32, .35, 8, flagMat); s.position.x = 13; fl.add(s); const tp = box(11, .5, 11, M.tapeDS); tp.position.y = .2; fl.add(tp);
+    const n = sticker(num, 9, 9, bg); n.position.set(13, 10.5, 7.56); g.add(n);
+    const pad = box(36, .8, 15, M.tapeDS); pad.position.set(6, .1, 0); g.add(pad);
+    g.userData = {spin, flag:fl}; return g;
+  }
+
+  /* ------------------------------------------------- the FE-URT-1, from the picture in Feetech's manual: 55.8 x 36.6 mm.
+     bx to the right, by down as printed; the 3-pin sockets are on the lower (front) edge. */
+  const AD = {w:55.8, h:36.6, top:6.6}, ad = (bx, by, y=0) => V(bx - AD.w / 2, AD.top + y, by - AD.h / 2);
+  const TERM = {V2:10.1, G2:15.3, V1:21.2, G1:25.9}, SOCK3 = [33.65, 44.25], SOCK4 = [29.4, 42.6];
+  function adapterTex(){
+    return canvasTex(1116, 732, (ctx, w, h) => {
+      const t = (s, x, y, size, rot=0, col='#fff') => { ctx.save(); ctx.translate(x * 20, y * 20); ctx.rotate(rot * Math.PI / 180); ctx.fillStyle = col; ctx.font = '700 ' + size * 20 + 'px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 0); ctx.restore(); };
+      ctx.fillStyle = '#b32022'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(255,150,140,.25)'; ctx.lineWidth = 9; [[[17, 12], [24, 12], [31, 15]], [[20, 27], [25, 22], [33, 22], [36, 28]], [[37, 15], [45, 12], [47, 11]]].forEach(P => { ctx.beginPath(); P.forEach(([x, y], i) => i ? ctx.lineTo(x * 20, y * 20) : ctx.moveTo(x * 20, y * 20)); ctx.stroke(); });
+      [[3.4, 3.7], [52.3, 3.7], [3.4, 32.9], [52.3, 32.9]].forEach(([x, y]) => { ctx.fillStyle = '#d9dcde'; circ(ctx, x * 20, y * 20, 54); ctx.fillStyle = '#4a4e50'; circ(ctx, x * 20, y * 20, 33); });
+      ['TXD', 'RXD', '5V', 'GND', 'DTR'].forEach((s, i) => t(s, 2.6, 8.8 + i * 2.54, 1.35)); t('URT-1', 2.6, 24.6, 1.9, -90);
+      t('5V', 7.3, 22.6, 1.6, -90); t('VCC', 7.3, 27.2, 1.25, -90); t('3V3', 7.3, 32, 1.6, -90);
+      [['8V-24V', 12.8], ['DC6V-9V', 23.6]].forEach(([s, y]) => { ctx.fillStyle = '#fff'; ctx.fillRect(43.4 * 20, (y - 4.4) * 20, 36, 176); t(s, 44.3, y, 1.5, -90, '#a01a1c'); });
+      t('V2', 47, TERM.V2, 1.5, -90); t('G', 47, TERM.G2, 1.5, -90); t('V1', 47, TERM.V1, 1.5, -90); t('G', 47, TERM.G1, 1.5, -90);
+      SOCK3.forEach(x => ['G', 'V', 'S'].forEach((s, i) => t(s, x + (i - 1) * 2.5, 27.7, 1.5))); SOCK4.forEach(x => ['A', 'B', 'V', 'G'].forEach((s, i) => t(s, x + (i - 1.5) * 2.5, 8.1, 1.4)));
+      t('SCS', 26.6, 33, 1.4, -90); t('SMS', 21.6, 3.6, 1.4, -90); t('USB', 13.2, 8, 1.3);
+    });
+  }
+  const nameTop = (names, w, h) => { const s = new T.Mesh(new T.PlaneGeometry(w, h), own(new T.MeshStandardMaterial({roughness:.6, map:canvasTex(Math.round(w * 30), Math.round(h * 30), (ctx, cw, ch) => { ctx.fillStyle = '#efe9da'; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = '#26282b'; ctx.font = '700 62px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; names.forEach((n, i) => ctx.fillText(n, cw / 2 + (i - (names.length - 1) / 2) * 75, ch * .55)); })}))); s.rotation.x = -Math.PI / 2; return s; };
+  function makeAdapter(){
+    const g = new T.Group(), foam = box(50, 5, 31, M.foam), pcb = box(AD.w, 1.6, AD.h, M.adptEdge); foam.position.y = 2.5; pcb.position.y = AD.top - .8; g.add(foam, pcb);
+    const top = new T.Mesh(new T.PlaneGeometry(AD.w, AD.h), own(new T.MeshStandardMaterial({map:adapterTex(), roughness:.5}))); top.rotation.x = -Math.PI / 2; top.position.y = AD.top + .02; top.receiveShadow = true; g.add(top);
+    const at = (o, bx, by, y) => { o.position.copy(ad(bx, by, y)); g.add(o); return o; };
+    at(box(6.9, 3.9, 6.5, M.usb), 13.25, 3, 1.95); at(box(5.2, 2.6, .3, M.hole), 13.25, -.3, 1.95);
+    at(box(2.5, 2.5, 12.7, M.plasticBlack), 5.7, 13.9, 1.25); for (let i = 0; i < 5; i++) at(box(.64, 8, .64, M.gold), 5.7, 8.8 + i * 2.54, 5);
+    SOCK4.forEach(x => { at(box(12.3, 5, 7.2, M.cream), x, 2.9, 2.5); at(nameTop(['A', 'B', 'V', 'G'], 11.8, 5), x, 2.4, 5.03); at(box(10.6, 3.4, .3, M.hole), x, -.72, 2.5); });
+    SOCK3.forEach(x => { at(box(9.9, 5, 8, M.cream), x, 33.6, 2.5); at(nameTop(['G', 'V', 'S'], 9.4, 5), x, 34, 5.03); at(box(8.2, 3.4, .3, M.hole), x, 37.5, 2.5); });
+    [[12.7, 10.5], [23.5, 10.5]].forEach(([y, l]) => at(box(8.7, 9.9, l, M.tbBlue), 52.7, y, 4.95));
+    Object.values(TERM).forEach(y => { at(cylY(1.9, .6, M.steel, 22), 52.4, y, 9.9); const s = at(box(3.2, .3, .55, M.hole), 52.4, y, 10.15); s.rotation.y = .5; at(box(.3, 3.2, 3.2, M.hole), 57.1, y, 3.2); });
+    [[17.2, 14, 4, 10], [28.5, 15.4, 3, 2], [32.5, 14.5, 5, 5], [18, 26, 3, 3], [31, 19, 3, 2], [38, 20.5, 2.6, 3]].forEach(([x, y, w, d]) => at(box(w, 1.3, d, M.ic), x, y, .65)); [[22, 15], [24, 15], [25, 27], [22, 30], [37, 12]].forEach(([x, y]) => at(box(1.2, .6, 2, M.smd), x, y, .3));
+    at(box(5.9, 4.4, 12.7, M.usb), 11.45, 27.85, 2.2); at(box(2.8, .3, 9.6, M.slot), 11.45, 27.85, 4.45); const knob = at(box(2.6, 4, 4.2, M.plasticBlack), 11.45, 30.5, 5.4);
+    g.userData = {sw:k => { knob.position.z = ad(0, 30.5 - 5.3 * k).z; }}; return g;          // 0: 3V3, 1: 5V
+  }
+
+  /* ------------------------------------------------- the small 3-socket board (20.5 x 16.5 x 8.5 mm by calliper), layout by eye */
+  const HB = {cx:-4.2, z:[-5.1, 0, 5.1], top:8.4};
+  function makeHub(){
+    const g = new T.Group(), b = box(20.5, 1.6, 16.5, M.hubPcb); b.position.y = 1.2; g.add(b);
+    HB.z.forEach(z => { const s = box(10.2, 6.4, 4.9, M.cream); s.position.set(HB.cx, 5.2, z); g.add(s); const o = box(8.4, .3, 3.2, M.hole); o.position.set(HB.cx, HB.top - .05, z); g.add(o); });
+    [-3, 3].forEach(z => { const r = mesh(new T.TorusGeometry(1, .35, 8, 20), M.tin); r.rotation.x = Math.PI / 2; r.position.set(5.6, 2.05, z); g.add(r); }); return g;
+  }
+
+  /* ------------------------------------------------- 5264 plug and three-wire cables. Plug: origin at its mating face, cable leaves along +z, pins G V S along +x */
+  const BRW = ['wBlack', 'wRed', 'wWhite'], BBW = ['wBlack', 'wBlack', 'wWhite'];
+  const basis = (x, z) => new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, z.clone().cross(x), z));
+  function plug(G, at, x, z){ const g = grp(G, at); g.quaternion.copy(basis(x, z)); const b = box(7.9, 3, 12, M.cream); b.position.z = 3.5; g.add(b); const c = box(9.6, 4.4, 6, M.cream); c.position.z = 6.6; g.add(c); const k = box(3, 1, 5, M.cream); k.position.set(0, 2.4, 4.6); g.add(k); return g; }
+  /* ends: {p, x, z} in world. mid: points between. Returns the group and the middle line, from a to b */
+  function cable(G, a, b, mid, cols){
+    const g = grp(G), out = 9.4, st = e => e.p.clone().addScaledVector(e.z, out), P = [st(a), st(a).addScaledVector(a.z, 9), ...mid, st(b).addScaledVector(b.z, b.fixed ? 7 : 9), st(b)], cv = new T.CatmullRomCurve3(P, false, 'centripetal');
+    const n = 90, pts = cv.getPoints(n), tg = pts.map((_, j) => pts[Math.min(n, j + 1)].clone().sub(pts[Math.max(0, j - 1)]).normalize()), sd = []; let u = a.x.clone();
+    tg.forEach(d => { u = u.clone().addScaledVector(d, -u.dot(d)).normalize(); sd.push(u); });
+    const last = tg[n], want = b.x.clone().addScaledVector(last, -b.x.dot(last)).normalize(), tw = Math.atan2(sd[n].clone().cross(want).dot(last), sd[n].dot(want));
+    cols.forEach((m, i) => { const q = pts.map((p, j) => { const k = j / n, w = k < .5 ? 1 - seg(k, 0, .2) : seg(k, .8, 1), e = k < .5 ? a : b; return p.clone().addScaledVector(sd[j].clone().applyAxisAngle(tg[j], tw * ease(k)), (i - 1) * lerp(1.45, e.fixed ? 1.2 : 2.4, w)); }); g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(q), 130, .78, 8, false), M[m])); });
+    const ends = [a, b].map(e => e.fixed ? null : plug(g, e.p, e.x, e.z)); LEN[G.userData.n = (G.userData.n || 0) + 1] = Math.round(cv.getLength()); return {g, cv, ends};
+  }
+  const LEN = {};
+
+  /* ------------------------------------------------- the whole bench. AP, NP, HP, TP, RP: where the parts stand */
+  const AP = V(-70, 0, 20), NP = V(95, 0, 42), HP = V(178, 0, 22), TP = V(262, 0, -8), RP = V(262, 0, 60), TH = -.7;
+  const SUPPLY = V(-190, 0, -170), MACP = V(160, 0, -196);
+  const OFF7 = {v:'07.00', a:'1.000', cv:false, cc:false, out:false}, ON7 = a => ({v:'07.00', a:a.toFixed(3).padStart(5, '0'), cv:true, cc:false, out:true});
+  function croc(G, tip, dir, mat){ const g = grp(G, tip); g.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); const j = mesh(new T.CylinderGeometry(1.1, 2.4, 13, 10), M.chrome); j.position.y = -6; g.add(j); const b = mesh(new T.CylinderGeometry(3.2, 3.6, 24, 14), M[mat]); b.position.y = -24; g.add(b); return tip.clone().addScaledVector(dir.clone().normalize(), -36); }
+  function macbook(S){
+    const g = grp(S, MACP), b = box(304, 11, 212, M.alu); b.position.y = 5.6; g.add(b); const kb = box(262, .6, 92, M.keysM); kb.position.set(0, 11.2, -28); g.add(kb); const tp = box(110, .5, 66, M.alu); tp.position.set(0, 11.3, 62); g.add(tp);
+    const lid = grp(g, V(0, 11, -104)); lid.rotation.x = -.32; const l = box(304, 206, 5, M.alu); l.position.y = 103; lid.add(l);
+    const draw = L => (ctx, w, h) => { ctx.fillStyle = '#10151a'; ctx.fillRect(0, 0, w, h); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; L.forEach((s, i) => { ctx.fillStyle = /^PASS/.test(s) ? '#58f08a' : i ? '#d7e2ea' : '#ffcf4a'; ctx.font = (/^PASS/.test(s) ? '700 50px ' : '600 42px ') + MONO; ctx.fillText(s, 44, 70 + i * 68); }); };
+    const tx = canvasTex(860, 560, draw([])), f = screenPlane(286, 186, tx); f.position.set(0, 104, 2.8); lid.add(f); let last = ''; g.show = L => { const k = L.join('\n'); if (k === last) return; last = k; draw(L)(tx.userData.ctx, 860, 560); tx.needsUpdate = true; }; return g;
+  }
+  function rig(S, o={}){
+    const R = {}, all = o.all, A = R.adapter = makeAdapter(); A.position.copy(AP); S.add(A); A.userData.sw(0);
+    R.neck = makeNeck(); R.neck.position.copy(NP); R.neck.rotation.y = TH; S.add(R.neck); R.hub = makeHub(); R.hub.position.copy(HP); S.add(R.hub);
+    R.tilt = makeHead('2', M.flag2, '#dde8f8'); R.tilt.position.copy(TP); S.add(R.tilt); R.roll = makeHead('3', M.flag3, '#dcefe2'); R.roll.position.copy(RP); S.add(R.roll); S.updateMatrixWorld(true);
+    const rot = new T.Quaternion().setFromAxisAngle(UP, TH), nw = p => p.applyQuaternion(rot).add(NP), nd = V(-1, 0, 0).applyQuaternion(rot);
+    R.s3 = i => ({p:AP.clone().add(ad(SOCK3[i], 37.6, 2.5)), x:V(1, 0, 0), z:V(0, 0, 1)}); R.nk = i => ({p:nw(V(-12.5, i ? 7.4 : 17.4, -1.4)), x:V(0, 1, 0), z:nd.clone()}); R.hb = i => ({p:HP.clone().add(V(HB.cx, HB.top, HB.z[i])), x:V(1, 0, 0), z:UP.clone()});
+    const hd = P => ({p:P.clone().add(V(-6, 2.9, 0)), x:V(0, 0, 1), z:V(-1, 0, 0), fixed:1});
+    R.c1 = cable(S, R.s3(0), R.nk(0), [V(-58, 3, 84), V(-20, 2, 90), V(26, 3, 62), V(42, 8, 26)], BRW);
+    R.c2 = cable(S, R.nk(1), R.hb(0), [V(54, 3, 0), V(84, 2, -18), V(138, 3, -22), V(166, 16, -2)], BRW);
+    R.lt = cable(S, R.hb(1), hd(TP), [V(186, 31, 12), V(212, 14, -14), V(232, 3, -12)], BBW); R.lr = cable(S, R.hb(2), hd(RP), [V(184, 30, 36), V(206, 12, 62), V(232, 3, 62)], BBW);
+    R.sup = makeSupply(); R.sup.position.copy(SUPPLY); S.add(R.sup); R.sup.userData.set(OFF7); R.mac = macbook(S); R.mac.show([]);
+    /* supply leads: banana to crocodile, then a jumper wire into each screw */
+    R.pw = grp(S); [['red', 'wRed', V1W(0), V(18, 6, -16), V(.75, .05, .66), 0], ['black', 'wBlack', V1W(1), V(34, 6, 6), V(.75, .05, .66), 1]].forEach(([k, m, scr, tip, dir, i]) => {
+      const post = SUPPLY.clone().add(R.sup.userData.posts[k]), e = croc(R.pw, tip, dir, k === 'red' ? 'plasticRed' : 'plasticBlack'), bp = mesh(new T.CylinderGeometry(3.4, 3.4, 22, 16), k === 'red' ? M.plasticRed : M.plasticBlack); bp.rotation.x = Math.PI / 2; bp.position.copy(post).add(V(0, 0, 8)); R.pw.add(bp);
+      R.pw.add(tube([post.clone().add(V(0, 0, 18)), post.clone().add(V(4, -10, 30)), V(-112 + i * 8, 4, -14 - i * 10), V(-60, 11 - i, -24 - i * 8), e.clone().addScaledVector(dir, -12), e], 1.7, M[m], 110, 8));
+      R.pw.add(tube([tip.clone().addScaledVector(dir, -4), tip.clone().addScaledVector(dir, 8), tip.clone().add(V(12 - i * 6, 2, 20)), scr.clone().add(V(26, 1, 2 + i * 3)), scr.clone().add(V(8, 0, 0)), scr], .85, M[m], 70, 8)); });
+    /* USB: mini plug, cable, the USB-C converter at the Mac's left side */
+    R.usb = grp(S); const up = AP.clone().add(ad(13.25, -1, 1.95)), mp = MACP.clone().add(V(-152, 6, -70)), ub = box(9.5, 6.5, 17, M.rubber); ub.position.copy(up).add(V(0, 0, -8)); R.usb.add(ub); const cn = box(24, 7, 13, M.alu); cn.position.copy(mp).add(V(-14, 0, 0)); R.usb.add(cn); const cp = box(20, 7, 14, M.rubber); cp.position.copy(mp).add(V(-36, 0, 0)); R.usb.add(cp);
+    const uP = [up.clone().add(V(0, 0, -16)), up.clone().add(V(0, -2, -30)), V(-76, 3, -70), V(-66, 3, -170), V(-60, 3, -248), mp.clone().add(V(-52, -2, 0)), mp.clone().add(V(-44, 0, 0))]; R.usb.add(tube(uP, 2.1, M.rubber, 120, 10)); R.ucv = new T.CatmullRomCurve3(uP);
+    const F = R.flags = [R.neck, R.tilt, R.roll].map(q => q.userData.flag); R.turn = (i, a) => { const s = [R.neck, R.tilt, R.roll][i].userData.spin; if (i) s.rotation.y = a; else s.rotation.x = a; }; R.turn(1, -.5); R.turn(2, .5);
+    if (!all){ const on = new Set(o.on || []); ['neck', 'hub', 'tilt', 'roll', 'sup', 'mac', 'pw', 'usb'].forEach(k => { R[k].visible = on.has(k); }); ['c1', 'c2', 'lt', 'lr'].forEach(k => { R[k].g.visible = on.has(k); }); F.forEach(f => { f.visible = on.has('flags'); }); if (!on.has('adapter')) A.visible = true; }
+    R.v1 = AP.clone().add(ad(52.4, TERM.V1, 10.2)); R.g1 = AP.clone().add(ad(52.4, TERM.G1, 10.2)); R.tN = nw(V(0, 24, 4)); R.tT = TP.clone().add(V(6, 30, 0)); R.tR = RP.clone().add(V(6, 30, 0)); R.tH = HP.clone().add(V(2, 8, 0)); R.scr = MACP.clone().add(V(0, 120, -140)); R.amps = SUPPLY.clone().add(V(32, 76, 110));
+    return R;
+  }
+  function V1W(i){ return AP.clone().add(ad(57, i ? TERM.G1 : TERM.V1, 3.2)); }
+
+  /* ------------------------------------------------------------- scenes */
+  const SW = 18 * Math.PI / 180, swing = (t, a) => { const u = t - a; return u < 0 || u > 4.2 ? 0 : SW * (seg(u, 0, .8) - 2 * seg(u, 1.1, 2.3) + seg(u, 2.7, 3.5)); };
+  const poseFlags = (R, a) => { R.turn(0, a[0]); R.turn(1, -.5 + a[1]); R.turn(2, .5 + a[2]); };
+  const ball = (S, m, r=3.2) => { const b = new T.Mesh(new T.SphereGeometry(r, 18, 12), M[m]); b.renderOrder = 950; S.add(b); return b; };
+  const ring = (S, at, r=26) => { const g = new T.Mesh(new T.TorusGeometry(r, 1.1, 8, 60), own(new T.MeshBasicMaterial({color:'#37d07a', toneMapped:false, transparent:true}))); g.rotation.x = Math.PI / 2; g.position.copy(at).setY(1.2); S.add(g); return g; };
+
+  SC.a1 = S => {
+    const R = rig(S, {all:1}), L = [callout('Your Mac', R.scr, V(60, 30, 0)), callout('Servo adapter', AP.clone().add(V(0, 8, 0)), V(-60, 50, 50)), callout('Bench supply, 7.0 V', R.amps, V(-30, 60, 0)), callout('1 Neck', R.tN, V(0, 56, 20)), callout('Small board: splits the line', R.tH, V(-10, 62, 40)), callout('2 Tilt', R.tT, V(40, 50, -20)), callout('3 Roll', R.tR, V(44, 44, 40))]; S.add(...L);
+    return t => { L.forEach((c, i) => fade(c, i < 3 ? io(t, .4 + i * .8, 7) : io(t, 2.8 + (i - 3) * .7))); const a = swing(t, 9); poseFlags(R, [a, a, a]); R.sup.userData.set(t > 8.4 ? ON7(a ? .21 : .06) : OFF7); R.mac.show(t > 8.4 ? ['together', 'neck, tilt, roll moving'] : []); };
+  };
+  SC.a2 = S => {
+    const R = rig(S, {all:1}); R.sup.userData.set(ON7(.06)); const at = (c, u) => c.getPointAt(clamp(u));
+    /* one trip from the Mac to everybody: k 0..1 */
+    const legs = [[0, .26, u => at(R.ucv, 1 - u)], [.3, .55, u => at(R.c1.cv, u)], [.58, .78, u => at(R.c2.cv, u)]], tail = [[.8, 1, u => at(R.lt.cv, u)], [.8, 1, u => at(R.lr.cv, u)]];
+    const q = [ball(S, 'ask'), ball(S, 'ask')], r = ball(S, 'reply', 3.8), rings = [ring(S, NP.clone().add(V(0, 0, 0)), 36), ring(S, TP.clone().add(V(6, 0, 0)), 34), ring(S, RP.clone().add(V(6, 0, 0)), 34)];
+    const run = (b, k, list) => { const l = list.find(x => k >= x[0] && k <= x[1]); b.visible = !!l && k > 0 && k < 1; if (b.visible) b.position.copy(l[2]((k - l[0]) / (l[1] - l[0]))); };
+    const ask = k => { run(q[0], k, legs.concat([tail[0]])); run(q[1], k, k < .79 ? [] : [tail[1]]); };
+    const L = [callout('Mac: “2, where are you?”', MACP.clone().add(V(-60, 12, 30)), V(-20, 50, 0)), callout('1: not for me', R.tN, V(-10, 60, 20)), callout('2: “at 180°”', R.tT, V(30, 60, -20), {dotColor:'#37d07a'}), callout('3: not for me', R.tR, V(44, 44, 40)), callout('Mac: “1, where are you?”', MACP.clone().add(V(-60, 12, 30)), V(-20, 50, 0)), callout('1: “at 17°”', R.tN, V(-10, 60, 20), {dotColor:'#37d07a'}), callout('2: not for me', R.tT, V(30, 60, -20))]; S.add(...L);
+    return t => {
+      const k1 = clamp((t - 1) / 4), k2 = clamp((t - 11) / 2.6), a1 = clamp((t - 6.2) / 3.2), a2 = clamp((t - 14) / 1.8); if (t < 8) ask(k1); else ask(k2);
+      if (a1 > 0 && a1 < 1) run(r, 1 - a1, legs.concat([tail[0]])); else if (a2 > 0 && a2 < 1) run(r, (1 - a2) * .55, legs.slice(0, 2)); else r.visible = false;
+      rings[0].visible = t > 13.4; rings[1].visible = t > 5.2 && t < 10.4; rings[2].visible = false; R.mac.show(t < 1 ? [] : t < 9.4 ? ['ask 2: where are you?'] : t < 11 ? ['ask 2: where are you?', '2: at 180°'] : t < 15.8 ? ['ask 2: where are you?', '2: at 180°', 'ask 1: where are you?'] : ['ask 2: where are you?', '2: at 180°', 'ask 1: where are you?', '1: at 17°']);
+      fade(L[0], io(t, .6, 4.6)); fade(L[1], io(t, 3.2, 9.6)); fade(L[2], io(t, 5.2, 10.4)); fade(L[3], io(t, 5, 9.6)); fade(L[4], io(t, 10.8, 13.2)); fade(L[5], io(t, 13.5)); fade(L[6], io(t, 14));
+    };
+  };
+  SC.b1 = S => {
+    const R = rig(S), p = AP.clone().add(ad(11.45, 30.1, 7)), L = [callout('3V3: here', p, V(-30, 26, 14)), callout('5V: not here', AP.clone().add(ad(11.45, 25.6, 5)), V(-36, 22, -22)), callout('3-pin sockets', AP.clone().add(ad(39, 36, 5)), V(14, 18, 24)), callout('Mini USB', AP.clone().add(ad(13.2, 2, 4)), V(0, 22, -20))]; S.add(...L);
+    const ar = handArrow(S, AP.clone().add(ad(17.5, 23.5, 10)), AP.clone().add(ad(17.5, 33, 10)));
+    return t => { R.adapter.userData.sw(1 - seg(t, 2.6, 3.4)); show(ar, t > 1.6 && t < 4.4 ? 1 : 0); ar.position.z = 1.5 * Math.sin(t * 6); fade(L[1], io(t, .4, 3)); fade(L[0], io(t, 3.3)); fade(L[2], io(t, 5)); fade(L[3], io(t, 1, 5)); };
+  };
+  SC.b2 = S => {
+    const R = rig(S, {on:['sup', 'pw']}), mg = grp(S), m = meterRig(mg, V(112, 0, 48), {red:V(-.3, .8, -.55).normalize(), black:V(.3, .8, -.5).normalize()}), L = [callout('7.00 V, 1.000 A, output off', R.amps, V(0, 70, 0)), callout('Red to V1', V1W(0), V(20, 34, -30)), callout('Black to G beside it', V1W(1), V(44, 26, 26)), callout('8V-24V: leave it empty', AP.clone().add(ad(52.4, 12.7, 10)), V(-50, 40, -20)), callout('+7.0 V between V1 and G', R.v1, V(-50, 40, 30)), callout('Output off again', R.amps, V(0, 70, 0))]; S.add(...L);
+    const rest = {red:V(20, 34, 60), black:V(40, 34, 70)};
+    return t => { const on = t > 6.4 && t < 11.6; mg.visible = t > 5.4; R.pw.visible = t > 2; R.pw.position.set(20 * (1 - seg(t, 2, 3.2)), 8 * (1 - seg(t, 2, 3.2)), 0); R.sup.userData.set(on ? ON7(0) : OFF7); m.put('red', track([[0, rest.red], [8.4, R.v1], [12.6, rest.red]], t)); m.put('black', track([[0, rest.black], [7.6, R.g1], [12.6, rest.black]], t)); const v = t > 8.4 && t < 11.6; m.set(v ? '7.00' : '0.00', 'volts DC'); readout(v ? 'meter: +7.00 V' : ''); fade(L[0], io(t, .4, 4)); fade(L[1], io(t, 3, 6.4)); fade(L[2], io(t, 3.5, 6.4)); fade(L[3], io(t, 4.4, 7.4)); fade(L[4], io(t, 8.6, 11.8)); fade(L[5], io(t, 12)); };
+  };
+  /* a plug slides out of its socket by k (0 in, 1 out) */
+  const slide = (c, i, e, k) => { c.ends[i].position.copy(e.p).addScaledVector(e.z, 16 * k); };
+  SC.b3 = S => {
+    const R = rig(S, {on:['neck', 'c1', 'pw', 'sup']}), a = R.s3(0), b = R.nk(0), g = R.c1.g, L = [callout('3-pin socket, G V S', a.p, V(-44, 30, 30)), callout('4-pin sockets stay empty', AP.clone().add(ad(42.6, 2, 5)), V(30, 40, -40)), callout('Either of these two sockets', b.p, V(-50, 46, -30)), callout('1 Neck', R.tN, V(30, 40, 20))]; S.add(...L); const A1 = handArrow(S, a.p.clone().add(V(-9, 8, 44)), a.p.clone().add(V(-9, 8, 14))), A2 = handArrow(S, b.p.clone().addScaledVector(b.z, 44).add(V(0, 9, 0)), b.p.clone().addScaledVector(b.z, 16).add(V(0, 9, 0)));
+    return t => { g.visible = t > .8; const k = 1 - seg(t, 1.6, 2.8); g.position.copy(a.z).multiplyScalar(22 * k).setY(6 * k); show(A1, t > .8 && t < 2.8 ? 1 : 0); const j = 1 - seg(t, 7, 8.2); g.children.forEach(() => {}); if (t >= 2.8) slide(R.c1, 1, b, j); show(A2, t > 5.8 && t < 8.2 ? 1 : 0); fade(L[0], io(t, .4, 5)); fade(L[1], io(t, 3, 5.4)); fade(L[2], io(t, 6)); fade(L[3], io(t, 8.6)); };
+  };
+  SC.b4 = S => {
+    const R = rig(S, {on:['neck', 'hub', 'c1', 'c2', 'pw', 'sup']}), a = R.nk(1), b = R.hb(0), L = [callout('The neck servo’s free socket', a.p, V(-50, 40, -30)), callout('Cable from the head servos’ box', R.c2.cv.getPointAt(.45), V(-10, 36, -30)), callout('Any of the three sockets', b.p, V(-30, 44, -20)), callout('Small board: only joins them', R.tH, V(50, 26, 40))]; S.add(...L); const A1 = handArrow(S, a.p.clone().addScaledVector(a.z, 44), a.p.clone().addScaledVector(a.z, 18)), A2 = handArrow(S, b.p.clone().add(V(-9, 44, 0)), b.p.clone().add(V(-9, 16, 0)));
+    return t => { R.c2.g.visible = t > .8; slide(R.c2, 0, a, 1 - seg(t, 1.6, 2.8)); slide(R.c2, 1, b, 1 - seg(t, 7, 8.2)); show(A1, t > .8 && t < 2.8 ? 1 : 0); show(A2, t > 5.8 && t < 8.2 ? 1 : 0); fade(L[0], io(t, .4, 5)); fade(L[1], io(t, 2.8, 7)); fade(L[2], io(t, 6)); fade(L[3], io(t, 8.4)); };
+  };
+  SC.b5 = S => {
+    const R = rig(S, {on:['neck', 'hub', 'tilt', 'roll', 'c1', 'c2', 'lt', 'lr']}), a = R.hb(1), b = R.hb(2), L = [callout('2 Tilt', R.tT, V(36, 40, -20)), callout('3 Roll', R.tR, V(40, 30, 30)), callout('Two black wires are normal here', R.lr.cv.getPointAt(.6), V(-20, 34, 50)), callout('All three sockets taken', R.tH, V(-40, 52, 10))]; S.add(...L);
+    return t => { R.lt.g.visible = t > .8; R.lr.g.visible = t > 3.8; slide(R.lt, 0, a, 1 - seg(t, 1.6, 2.8)); slide(R.lr, 0, b, 1 - seg(t, 4.6, 5.8)); fade(L[0], io(t, .5)); fade(L[1], io(t, 3.6)); fade(L[2], io(t, 6, 9)); fade(L[3], io(t, 8.6)); };
+  };
+  SC.b6 = S => {
+    const R = rig(S, {all:1}), L = [callout('Paper strip, pointing up', R.tN.clone().add(V(14, 12, 12)), V(-40, 40, 20)), callout('Paper strips on both shafts', R.tT.clone().add(V(0, 4, 0)), V(30, 50, -20)), callout('Double-sided tape under each', RP.clone().add(V(8, 1, 8)), V(30, -4, 44)), callout('Photo 1: switch and screws', AP.clone().add(V(10, 10, 0)), V(-50, 80, 20)), callout('Photo 2: the whole line from above', R.tH, V(0, 110, 30)), callout('Output stays off', R.amps, V(0, 70, 0))]; S.add(...L);
+    return t => { R.flags.forEach((f, i) => { const k = seg(t, .8 + i * .9, 1.7 + i * .9); f.visible = k > .01; if (i) f.position.y = 33.5 + 26 * (1 - k); else f.position.x = 19.6 + 26 * (1 - k); }); fade(L[0], io(t, 1.4, 5)); fade(L[1], io(t, 3.2, 6.8)); fade(L[2], io(t, 5, 7.6)); fade(L[3], io(t, 8.6)); fade(L[4], io(t, 9.4)); fade(L[5], io(t, 10.2)); };
+  };
+  SC.c1 = S => {
+    const R = rig(S, {all:1}), L = [callout('1. USB into the Mac', MACP.clone().add(V(-176, 8, -70)), V(-20, 60, 0)), callout('2. Output on', SUPPLY.clone().add(V(42, 54, 114)), V(70, 30, 20)), callout('About 0.06 A at rest', R.amps, V(20, 50, 0))]; S.add(...L);
+    return t => { const k = 1 - seg(t, 1, 2.2); R.usb.visible = t > .6; R.usb.position.set(-26 * k, 0, 0); const on = t > 5; R.sup.userData.set(on ? ON7(t < 5.5 ? .031 : .056) : OFF7); readout(t > 5.5 ? 'supply: 0.056 A' : ''); fade(L[0], io(t, .6, 4.6)); fade(L[1], io(t, 4, 7.2)); fade(L[2], io(t, 7.4)); };
+  };
+  const who = (S, R) => [callout('1 Neck', R.tN, V(-20, 54, 30)), callout('2 Tilt', R.tT, V(36, 44, -10)), callout('3 Roll', R.tR, V(44, 34, 40))].map(c => { S.add(c); return c; });
+  SC.c2 = S => {
+    const R = rig(S, {all:1}), L = who(S, R), G = [ring(S, NP, 36), ring(S, TP.clone().add(V(6, 0, 0)), 34), ring(S, RP.clone().add(V(6, 0, 0)), 34)], row = ['1 neck  7.0 V  29 °C', '2 tilt  7.0 V  31 °C', '3 roll  7.0 V  30 °C']; R.sup.userData.set(ON7(.056));
+    return t => { const n = clamp(Math.floor((t - 1) * 30), 0, 252), h = [2.6, 4.6, 6.6].filter(x => t > x).length, S1 = ['find']; if (t > 1) S1.push(t < 9.4 ? 'asking ' + n + ' of 252' : 'asked 0 to 252'); S1.push(...row.slice(0, h)); if (t > 9.4) S1.push('', 'PASS'); R.mac.show(S1); G.forEach((g, i) => { g.visible = i < h; }); L.forEach((c, i) => fade(c, io(t, [2.6, 4.6, 6.6][i]))); readout(t > 9.4 ? 'found: 1, 2 and 3' : h ? 'found so far: ' + h : ''); };
+  };
+  SC.c3 = S => {
+    const R = rig(S, {all:1}), L = who(S, R), b = ball(S, 'reply', 3.4); R.sup.userData.set(ON7(.056));
+    return t => { const k = clamp((t - 1) / 8.4), n = Math.round(k * 10000), f = x => String(x).replace(/\B(?=(\d{3})+$)/g, ','); R.mac.show(t < 1 ? ['read'] : ['read', '1 neck ' + f(n).padStart(7) + '  0 failed', '2 tilt ' + f(n).padStart(7) + '  0 failed', '3 roll ' + f(n).padStart(7) + '  0 failed'].concat(k >= 1 ? ['', 'PASS'] : [])); const u = (t * 2.2) % 1, w = Math.floor(t * 2.2) % 3, go = t > 1 && k < 1; b.visible = go; if (go) b.position.copy(w === 0 ? R.c1.cv.getPointAt(1 - u) : (w === 1 ? R.lt : R.lr).cv.getPointAt(1 - u)); L.forEach((c, i) => fade(c, io(t, .3 + i * .3))); readout(t > 1 ? f(n * 3) + ' reads, 0 failed' : ''); };
+  };
+  SC.c4 = S => {
+    const R = rig(S, {all:1}), L = who(S, R), T0 = [1, 5.4, 9.8];
+    return t => { const a = T0.map(x => swing(t, x)); poseFlags(R, a); const i = t >= T0[2] ? 2 : t >= T0[1] ? 1 : t >= T0[0] ? 0 : -1; L.forEach((c, j) => fade(c, io(t, T0[j] - .3, j < 2 ? T0[j + 1] - .4 : null))); R.sup.userData.set(ON7(a.some(x => x) ? .11 : .06)); readout(i < 0 || t > 14 ? (t > 14 ? 'done, all limp again' : '') : ['neck', 'tilt', 'roll'][i] + ': ' + (a[i] > 0 ? '+' : '') + Math.round(a[i] * 180 / Math.PI) + '°'); R.mac.show(['move'].concat(['neck moving', 'tilt moving', 'roll moving'].slice(0, i + 1), t > 14 ? ['', 'PASS'] : [])); };
+  };
+  SC.c5 = S => {
+    const R = rig(S, {all:1}), L = who(S, R).concat([callout('Highest amps?', R.amps, V(0, 70, 0))]); S.add(L[3]);
+    return t => { const a = swing(t, 1) + swing(t, 5.2), go = t > 1 && t < 8.8; poseFlags(R, [a, a, a]); R.sup.userData.set(ON7(go ? .18 + .05 * Math.abs(Math.sin(t * 2)) : .06)); readout(go ? 'all three: ' + (a > 0 ? '+' : '') + Math.round(a * 180 / Math.PI) + '°' : t > 9 ? '0 failed while moving' : ''); R.mac.show(['together'].concat(t > 1 ? ['neck, tilt, roll moving'] : [], t > 9 ? ['0 failed', '', 'PASS'] : [])); L.slice(0, 3).forEach(c => fade(c, io(t, .3, 7))); fade(L[3], io(t, 8.8)); };
+  };
+  SC.d1 = S => {
+    const R = rig(S, {all:1}), L = [callout('1. Output off', SUPPLY.clone().add(V(42, 54, 114)), V(60, 60, 20)), callout('2. USB out', MACP.clone().add(V(-176, 8, -70)), V(-20, 60, 0)), callout('Next time the ESP32 goes here', AP.clone().add(V(0, 10, 0)), V(-30, 70, 30)), callout('This part stays as it is', R.tH, V(0, 80, 20))]; S.add(...L);
+    return t => { R.sup.userData.set(t < 1 ? ON7(.056) : OFF7); const k = seg(t, 2.4, 3.4); R.usb.position.x = -30 * k; R.usb.visible = t < 4; fade(L[0], io(t, .4, 3.8)); fade(L[1], io(t, 2, 4.6)); fade(L[2], io(t, 5.4)); fade(L[3], io(t, 6.2)); };
+  };
+
+  /* ------------------------------------------------------- load + loop */
+  const tmp = V();
+  let update = null, t = 0, playing = !reduced, camFree = false, tween = null;
+  const playBtn = $('#play'), scrub = $('#scrub'), viewBtn = $('#viewBtn');
+  const setPlaying = p => { playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; }; setPlaying(playing);
+  controls.addEventListener('start', () => { camFree = true; tween = null; viewBtn.hidden = false; });
+  viewBtn.addEventListener('click', () => { startTween(); });
+  function startTween(){ camFree = false; viewBtn.hidden = true; tween = {p0:camera.position.clone(), t0:controls.target.clone(), start:performance.now(), dur:reduced ? 1 : 800}; }
+  const camPt = (p, c) => c ? C(...p) : V(...p);
+  function camAt(s, u){ const K = s.cams; let i = 0; while (i < K.length - 1 && u >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], k = b === a ? 0 : seg(u, a[0], b[0]);
+    const tg = camPt(a[2], a[3]).lerp(camPt(b[2], b[3]), k), p = camPt(a[1], a[3]).lerp(camPt(b[1], b[3]), k), f = camera.aspect < 1.4 ? Math.min(1.5, 1.4 / camera.aspect) : 1; return [p.sub(tg).multiplyScalar(f).add(tg), tg]; }
+  function clearStage(){
+    stage.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m && !m.userData.shared){ if (m.map) m.map.dispose(); m.dispose(); } }); });
+    while (stage.children.length) stage.remove(stage.children[0]);
+  }
+  function load(i, keep){
+    const s = STEPS[i]; clearStage(); readout(''); update = SC[s.id](stage);
+    t = (reduced && !playing) ? s.dur : 0; setShadow(camAt(s, 0)[1], s.size);
+    renderer.domElement.setAttribute('aria-label', '3D picture: ' + s.title);
+    if (!keep) startTween(); update(t);
+  }
+  function applyTheme(){ const css = getComputedStyle(document.documentElement), c = new T.Color(css.getPropertyValue('--stage').trim() || '#dce1e3'); renderer.setClearColor(c, 1); M.bench.color.set(css.getPropertyValue('--bench').trim() || '#8f9390'); }
+  applyTheme(); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch(e) {}
+  const themeObs = new MutationObserver(applyTheme); themeObs.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  playBtn.addEventListener('click', () => { if (!playing && t >= STEPS[cur].dur) t = 0; setPlaying(!playing); });
+  $('#replay').addEventListener('click', () => { t = 0; setPlaying(true); startTween(); });
+  scrub.addEventListener('input', () => { setPlaying(false); t = scrub.value / 1000 * STEPS[cur].dur; });
+  renderer.domElement.addEventListener('keydown', e => { if (e.key === ' '){ setPlaying(!playing); e.preventDefault(); } });
+  function resize(){ const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  const sizeObs = new ResizeObserver(resize); sizeObs.observe(stageEl); resize();
+
+  /* labels keep their size, stay inside the picture and move apart */
+  const cr = V(), cu = V(), topEl = stageEl.querySelector('.hud-top'), botEl = stageEl.querySelector('.hud-bottom');
+  function layoutLabels(){
+    const H = renderer.domElement.clientHeight || 1, W = renderer.domElement.clientWidth || 1, k = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / H, ui = W < 600 ? .74 : 1, L = [];
+    camera.updateMatrixWorld(); cr.setFromMatrixColumn(camera.matrixWorld, 0); cu.setFromMatrixColumn(camera.matrixWorld, 1);
+    stage.traverse(o => { if (o.isSprite && o.userData.px){ const d = camera.position.distanceTo(o.getWorldPosition(tmp)), hh = o.userData.px * ui * d * k; o.scale.set(hh * o.userData.aspect, hh, 1); } });
+    stage.children.forEach(g => { const c = g.userData.call; if (!c || !g.visible) return; tmp.copy(c.p).project(camera); const h = c.s.userData.px * ui, w = h * c.s.userData.aspect, x = (tmp.x + 1) / 2 * W, y = (1 - tmp.y) / 2 * H; L.push({c, w, h, x, y, sx:x, sy:y}); });
+    const top = topEl.offsetHeight + 16, bot = H - botEl.offsetHeight - 16;
+    const cl = l => { l.x = Math.min(Math.max(l.x, 6 + l.w / 2), W - 6 - l.w / 2); l.y = Math.min(Math.max(l.y, top + l.h / 2), bot - l.h / 2); }; L.forEach(cl);
+    for (let n = 0; n < 5; n++){ L.sort((a, b) => a.y - b.y); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){ const a = L[i], b = L[j], ox = (a.w + b.w) / 2 + 5 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 4 - Math.abs(a.y - b.y); if (ox > 0 && oy > 0){ if (b.y + oy + b.h / 2 <= bot) b.y += oy; else a.y -= oy; cl(a); cl(b); } } }
+    L.forEach(l => { const wpp = camera.position.distanceTo(l.c.p) * k; tmp.copy(l.c.p).addScaledVector(cr, (l.x - l.sx) * wpp).addScaledVector(cu, -(l.y - l.sy) * wpp); l.c.s.position.copy(tmp); const a = l.c.ln.geometry.attributes.position; a.setXYZ(1, tmp.x, tmp.y, tmp.z); a.needsUpdate = true; });
+  }
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000), s = STEPS[cur]; last = now;
+    if (playing){ t += dt; if (t > s.dur + 2) t = 0; }
+    const u = Math.min(t, s.dur); update(u); if (document.activeElement !== scrub || playing) scrub.value = Math.round(u / s.dur * 1000);
+    if (!camFree){ const [p, g] = camAt(s, u); if (tween){ const k = ease(clamp((now - tween.start) / tween.dur)); camera.position.copy(tween.p0).lerp(p, k); controls.target.copy(tween.t0).lerp(g, k); if (k >= 1) tween = null; } else { camera.position.copy(p); controls.target.copy(g); } }
+    const near = clamp(camera.position.distanceTo(controls.target) * .04, .3, 60); if (Math.abs(near - camera.near) > near * .05){ camera.near = near; camera.updateProjectionMatrix(); }
+    controls.update(); layoutLabels(); renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  { const [p, g] = camAt(STEPS[cur], 0); camera.position.copy(p); controls.target.copy(g); }
+  requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => load(cur, true));
+  if (/[?&]debug/.test(location.search)) window.__servos = {LEN, scene, camera, seek:x => { t = x; setPlaying(false); update(Math.min(t, STEPS[cur].dur)); }, go, cur:() => cur, THREE:T, stage};
+  return {load: i => load(i, false)};
+}
+})();
+</script>
+</body></html>

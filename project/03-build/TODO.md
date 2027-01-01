@@ -56,8 +56,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 ## Wiring and electronics
 
-- [ ] **Desk test 1:** all three servos on one line from the Mac. Everything is in hand ([04-hand-wired §7](04-hand-wired/README.md#7-tests-in-this-order)).
-- [ ] **Desk test 2:** the same from the ESP32. Claude writes the program first.
+- [ ] **Desk test 2, next:** the three servos on one line again (test 1 passed on 2 January, [log](bench/README.md)), now from the ESP32 without the adapter. Claude writes the program first.
 - [ ] **Desk test 5:** the camera ribbon, once camera, adapters, ribbon and microSD card are here. **No neck part of the head prints before it passes.**
 - [ ] **Power switch:** the bag of the 16 A one must read #2813 or HP. The 8 A one (#2812) stays on the bench.
 - [ ] **Set the two adjustable regulators** before any servo goes on them: head 6.3 V; neck 11.1 V, with its input under 4 V while you turn the screw.

@@ -173,7 +173,7 @@ Decided 2026-12-31 ([D-158](../decisions.md#d-158)), **on trial until test 5 pas
 
 ## 7. Tests, in this order
 
-1. **All three servos on one line from the Mac:** adapter on 3V3, 7.0 V. Everything is in hand. Pass: 10,000 reads, no failures.
+1. **All three servos on one line from the Mac: passed on 2 January 2027** ([log](../bench/README.md)). Adapter on 3V3, 7.0 V ([3D steps](https://claude.ai/artifact/6ybzm6wnNyj5yQjEVvxyXQ), `bench/three_servos.py`). Pass: 10,000 reads from each, no failures, also none while all three move.
 2. **The same from the ESP32**, no adapter: GPIO11 and 12, the 1 kΩ, the 100 Ω. Everything is in hand. Pass: the same.
 3. **Freeze test:** wheels off the ground, motors on, freeze the program on purpose. Pass: both motors off within 0.1 s, and they stay off until the program starts them again.
 4. **Pi link and sound together**, with the drive motors running. Needs the Pi's microSD card. Pass: no bad message in 10 minutes, no crackle.
