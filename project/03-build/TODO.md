@@ -18,11 +18,10 @@ Wheel and hold test on the right side, axle on the left side, then the first dri
 
 ## To buy
 
-- [ ] **The hand-wired parts, about ₹750:** plugs with wires, 2 dot boards, one chip, 40 cm jumper wires, the camera ribbon with 2 small HDMI plugs, 3 tiny grub screws. List with links: [04-hand-wired §10](04-hand-wired/README.md#10-to-buy).
+- [ ] **The hand-wired parts, about ₹675:** plugs with wires, one chip, 40 cm jumper wires, the flat 20-pin neck ribbon with 2 small HDMI plugs. List with links: [04-hand-wired §10](04-hand-wired/README.md#10-to-buy).
 - [ ] **Wire:** soft silicone, red and black: AWG20, 2 m of each; AWG22, 3 m of each, less what you have ([05-harness §6.1](05-harness/README.md#61-thinner-fewer-wires-2026-12-23-d-149)). The two adjustable regulators wait for it.
-- [ ] **Red push button**, 16 mm, springs back. Did the Tanotis order from November ever come? If not, any 16 mm one works.
 - [ ] **microSD card** for the Pi, if you don't have a spare. Desk tests 4 and 5 need it.
-- [ ] **Shop job:** one spare 60 mm D-shaft to Super Cut, cut to 26.0–26.5 mm. The message is in [D-158](decisions.md#d-158). Not urgent: only the neck needs it.
+- [ ] **Shop job:** one spare 60 mm D-shaft to Super Cut, cut to 26.0–26.5 mm. The message is in [D-158](decisions.md#d-158). The neck gear can't go together without it; the gear's spring is here.
 - [ ] element14: cancel the leftover Micro-Fit+ parts (215759-1002, 206460-0041) if they haven't shipped. Nothing uses them.
 
 ## In the box?
@@ -33,21 +32,18 @@ Ordered, but nobody has said they arrived. Tick what you find; tell me what's mi
 |---|---|---|---|---|
 | ☐ | Battery holder, 5 A glass fuses | 30 Dec | Battery | Battery guide step A3: five measurements. They release the printed battery tray |
 | ☐ | Araldite | 30 Dec | Neck hub | Both tubes in the pack |
-| ☐ | 2 small nose springs (MISUMI) | 9 Dec | Nose touch, later | Drop into the 3.3 mm pockets |
-| ☐ | Neck gear spring (MISUMI) | 9 Dec | Neck | Slides on the 5 mm shaft, 4 coils, 1 mm wire. Send me the angle between its arms and the coil height, before the neck goes together |
-| ☐ | 3 touch chips DRV5055 (Mouser) | 19 Nov | Nose touch, later | Left out for now: the legs are too small to solder by hand ([task 7](01-chassis/v1/chassis-todo.md#7-nose-touch-sensor)) |
-| ☐ | Amplifier board MAX98357A | 8 Nov | Sound | Size against its printed cradle |
+| ☐ | Amplifier board MAX98357A (Robu 3827078) | 23 Nov | Sound | Size against its printed cradle |
 | ☐ | 5 microphones INMP441 | 8 Nov | Sound | Size and which side the hole is on |
 | ☐ | Sound hub bits: perfboard, 33–100 Ω, 100 kΩ | 8 Nov | Sound | – |
-| ☐ | 3 A diode SS34 | 8 Nov | ESP32's supply | – |
+| ☐ | 3 A diodes SS34, 10 (Robu 3827078) | 23 Nov | ESP32's supply | – |
 | ☐ | Pi 5 Active Cooler | 19 Nov | Pi | Two push pins, 4-pin plug |
 | ☐ | Small case fan, 30 mm, with its 2 screws | 4 Oct | Body | Distance between its holes: 26 mm by the listing, 24 in the drawing |
-| ☐ | Camera Module 3, Standard | 19 Nov | Camera | Not the Wide or NoIR |
+| ☐ | Camera Module 3, Standard (Robu 3827078) | 23 Nov | Camera | Not the Wide or NoIR |
 | ☐ | Camera adapter pair, Arducam B0091 | 20 Nov | Camera | – |
-| ☐ | 150 mm camera cable, 15-way | 20 Nov | Camera | Contacts on the same side as the camera's own cable |
 | ☐ | Metal servo horns, 25 teeth (Probots) | 19 Nov | Head | Four M3 holes; the hub at most 9.6 mm across. The servo box had one too |
 | ☐ | Head bearings: 6 × 10 × 3 and 6 × 15 × 5 mm | 19, 21 Nov | Head | Spin smoothly |
-| ☐ | Thin silicone wire, AWG22, 26, 28 (fioparts) | 20 Nov | Neck | – |
+| ☐ | Red push button, 16 mm (Tanotis) | 1 Nov, sent again 30 Nov | Power | Springs back. If it never came, any 16 mm one works |
+| ☐ | Dot board, 9 × 15 cm (Robu 3827078) | 23 Nov | Controller | About 1.6 mm thick. Cut two 5 × 7 cm pieces. If it isn't there, buy two 5 × 7 cm boards |
 | ☐ | Spools: white ASA, dark grey PLA | 21 Nov | Prints | The black PLA-CF is here |
 | ☐ | Silicone sealant Anabond 666T | 21 Nov | Speaker | Doesn't smell of vinegar |
 | ☐ | Cable clips, foam tape, 56 kΩ resistors | 21 Nov | Wiring | – |
@@ -58,6 +54,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 - [ ] **Desk test 2 once more, with the drive motors running**, when the drive test goes on (`bench/servos.sh read`). It passed without them on 2 January.
 - [ ] **Desk test 5:** the camera ribbon, once camera, adapters, ribbon and microSD card are here. **No neck part of the head prints before it passes.**
+- [ ] **Camera cable, 15-way (here):** at least 136 mm long, contacts on the same side as the camera's own cable.
 - [ ] **Power switch:** the bag of the 16 A one must read #2813 or HP. The 8 A one (#2812) stays on the bench.
 - [ ] **Set the two adjustable regulators** before any servo goes on them: head 6.3 V; neck 11.1 V, with its input under 4 V while you turn the screw.
 - [ ] **Plugs and dot board, when they come:** click and tug one of each kind. Send me their sizes; Claude checks them against the CAD.
@@ -70,6 +67,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 - [ ] **Claude first: add the eight small wedge washers** that sit under the service panels' screws (BO-032). They are drawn, but in no print file.
 - [ ] **Then send Gaurav the new `body_a1_asa.3mf`** (rebuilt 31 December), not an older copy, and ask his ASA price ([02-body prints](../04-print/02-body/README.md)). Before it prints, measure the speaker and the small fan.
 - [ ] **Clean the PETG parts** ([receipt](../04-print/02-body/receipt-2026-12-14.md)): clear the neck shelf's slot and the camera ribbon's passage, sand the ring at the neck gear's roots flat.
+- [ ] **Neck gear spring (here since 2 January):** don't cut its arms yet. Lay it flat on squared paper and photograph it straight from above; measure the height of the coil and the wire. Claude puts the real values into the 3D model, then the gear's printed half can print.
 - [ ] **Three fits by hand** ([table](../04-print/03-head/README.md#before-it-prints-three-checks-with-parts-in-hand)): neck bearing in its housing, gear in the bearing, spring seat on the shaft. Stop if tight.
 - [ ] **Neck servo in its frame cradle:** its walls are only 0.2 to 0.6 mm round the four screws. Pi, ESP32 and M4 nut fits at the same time.
 - [ ] **Neck shelf pull test** before it carries wires ([register](bench/register.md#before-the-neck-and-body-are-loaded)).

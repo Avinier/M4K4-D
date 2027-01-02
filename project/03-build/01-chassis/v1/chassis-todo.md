@@ -14,11 +14,11 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 | 4 | Floor sensor | Ready | – |
 | 5 | Front distance sensor | **Paused 31 Dec (builder)**: no good signal on the breadboard yet | Beep test of its three wires (section 5) |
 | 6 | Axles and wheels | **Right axle on and turning (31 Dec)**; wheels not on yet | Hold test; left axle |
-| 7 | Nose touch sensor | **Left out (31 Dec, builder):** the chip's legs are too small to solder by hand | – |
+| 7 | Nose touch sensor | **Dropped (2 Jan, builder, [D-164](../../decisions.md#d-164))** | – |
 | 8 | First drive | **Paused 1 Jan (builder)**: the driver boards' wires don't hold in the breadboard, second breadboard tried | A new breadboard, or the 40-pack of socket-to-socket jumper wires already on the list (BO-006), which needs no breadboard |
 | 9 | Battery | Parts of it can start now (guide A2, B4, D1) | Holder and fuses, ordered 30 Dec |
 
-**Order:** the stubs are done (25 Dec), so 6, then 8. Task 2 waits for final integration. Tasks 3 → 4 → 5 carry on alongside; the first drive needs them too. Task 7 fits in whenever its parts arrive.
+**Order:** the stubs are done (25 Dec), so 6, then 8. Task 2 waits for final integration. Tasks 3 → 4 → 5 carry on alongside; the first drive needs them too.
 
 ## Rules for every sensor
 - **Test first without solder:** whole jumper wires pushed through the sensor's holes, or the sensor's own legs in the breadboard. Never solder jumper wires on just for a test.
@@ -132,18 +132,7 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 **Pass:** turns freely, no play you can feel, no rubbing. Tyre wobble 0.3 mm or less. Each motor draws **0.19 A or less** at 6.0 V, wheels off the ground.
 
 ## 7. Nose touch sensor
-**Left out (31 Dec, builder):** the chip's legs are too small to solder by hand. Task 5 goes on without it, on three wires (red, black, yellow), and the guide no longer has the touch steps; the version that does is in Git at `5a086a07`. The first drive doesn't need it, but the robot won't feel a bump: drive slowly, hand on the supply switch. To add it later, take out the lid screw, the lid and the distance sensor, then set `TOUCH_FITTED = True` in `nose.py`. Ways: a phone repair shop solders the three wires, or the DRV5055 with long legs (TO-92). On paper that one fits the printed slot (4.0 × 1.5 mm body, 4.4 × 1.8 mm free) but sits about 1 mm deeper; check it in the CAD before buying.
-
-**Need:** 2 springs, magnet, touch cap, DRV5055 chip, 1 × 100 nF (marked 104), epoxy.
-
-**Decided 30 Dec (D-154): no circuit board**, the wires go straight on the chip.
-
-**Wires:** power → 3V3, GND → G, signal → pin 2.
-- [ ] Solder the thin wires, then test with the magnet (the chip is too small for the breadboard). Mark the magnet side that makes the reading go up: it faces the chip
-- [ ] Glue the chip in its slot, before the distance sensor goes in
-- [ ] Fit the magnet, springs and cap
-
-**Pass:** steady near 1.65 V when the chip has no magnet near it. With the cap on, it triggers after 0.4–1.2 mm of push and releases before it is fully back. The cap springs back 20 times out of 20 **(p)**.
+**Dropped (2 Jan, builder, [D-164](../../decisions.md#d-164)).** No chip, magnet or springs. The robot can't feel a bump: drive slowly, hand on the supply switch. The touch cap stays as a cover; put foam tape behind it so it doesn't slide.
 
 ## 8. First drive
 **Guide:** [3D steps](https://claude.ai/artifact/U4FQGP2rr7xpYbbuH4Y2db), 16 of them (1 Jan 2027); the speed sensors stay unconnected. Programs: `bench/mpy/drive.py` for steps C2 to C4, `bench/drive.sh` to drive by keys. Tested on the Mac with a simulated board, not on the ESP32 yet.
@@ -176,13 +165,12 @@ Limits marked **(p)** are proposed today; the rest come from the design files.
 - [ ] After 30 minutes: painted lines on the set screws haven't moved, no cracks, nothing loose or too hot to touch
 - [ ] Results logged in [bench/README.md](../../bench/README.md)
 
-**May finish later:** the nose touch sensor (task 7), if only its parts are late; the speed sensors (task 2), at final integration.
+**May finish later:** the speed sensors (task 2), at final integration.
 **Not part of this:** the battery (task 9, its own pass list), the five signal plugs, balance weight, painting.
 
 ## Parts to chase or check
 - [x] Umesh CNC: 2 stubs and the roll collar drilled and tapped (25 Dec, builder)
-- [ ] MISUMI: the 2 nose springs, ordered 9 Dec
-- [ ] In the box? DRV5055 chips, 3-pin white plug with wires, 3 × 10 kΩ, a capacitor marked 104, foam tape, 100 Ω
+- [ ] In the box? 3-pin white plug with wires, 3 × 10 kΩ, foam tape, 100 Ω
 
 ## Claude's jobs
 - [x] Drive program: `bench/mpy/drive.py`, 1 Jan 2027, simulated board only; first real run is step C2 of the guide

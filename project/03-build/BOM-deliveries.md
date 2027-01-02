@@ -6,6 +6,29 @@ What arrived, when, and what was wrong with it, newest first. **Whether we have 
 
 **Not logged here:** the drilled stubs and collar (25 December, [04-cnc §8](../04-print/04-cnc/README.md#8-quotes-and-orders)), the display (30 December) and the battery parts (list of 30 December, `BOM.csv` rows CH-022 to CH-029, CH-100, HN-002).
 
+## 2027-01-02: MISUMI order
+
+Source: the builder's chat message of 2027-01-02 ("misumi order is here").
+
+| Article | BOM row | Note |
+|---|---|---|
+| Neck gear spring C-UA90R6-4-1 × 1 | BO-048 | Here. Label, arm angle and coil height not checked |
+| Nose springs C-UY3-15 × 2 | CH-066 | Rejected by the builder, not used: the nose touch sensor is dropped ([D-164](decisions.md#d-164)) |
+
+## 2027-01-02: camera cable, and what the order emails show
+
+Source: the builder's chat message of 2027-01-02, and the shops' order emails read the same day.
+
+| Article | BOM row | Note |
+|---|---|---|
+| 15-pin, 1.0 mm pitch FFC cable, Lamington Road | HD-026 | Here. Length and contact side not checked. Not the 20-pin neck ribbon HD-028, which is still to buy |
+| Silicone wire, fioparts FP-1226-0029: AWG22 1 m, AWG26 2 m (both red and black), AWG28 2 m (white and yellow) | HD-021, HN-007 | Delivered 21 December |
+| AWG16 wire, 4 m, and right-angle USB cable, Lamington Road | HN-007, HN-010 | Already on record since 24 November |
+
+**Probably here, not found yet:** the MAX98357A amplifier (BO-007), 10 × SS34 (CH-105), Camera Module 3 (HD-030) and a 9 × 15 cm dot board (CH-119) were in Robu order 3827078, sent 23 November. Its charger, 45 W supply and XT30 plugs are in hand.
+
+**No delivery email:** the red button (Tanotis, sent again 30 November, BO-018) and the 3idea spools (HD-036 and BO-071).
+
 ## 2026-12-14: yaw step-up regulator
 
 Source: the builder's chat message of 2026-12-14 ("U3V70A came from Robu, it's here").
@@ -161,7 +184,7 @@ This is the order pasted on 2026-11-01 and reconciled in [04-print hardware-orde
 
 | Supplier | Article | Qty | Status | BOM consequence |
 |---|---|---:|---|---|
-| Tanotis | 16 mm red metal mushroom-head pushbutton | 1 | Pending | BO-018 |
+| Tanotis | 16 mm red metal mushroom-head pushbutton | 1 | Pending; sent again 2026-11-30, arrival not confirmed (2027-01-02) | BO-018 |
 | Fab.to.Lab | Adafruit #3297 DRV8833 breakout | 2 | **Payment failed**; re-ordered 2026-11-20 (builder) | CH-017 received 2026-12-07 (Fab.to.Lab, above) |
 | element14 | Infineon IM73D122V01XTMA1 PDM mic | 4 | Cancelled | Fine: BO-012 is `SUPERSEDED` (D-093) |
 | element14 | ADAU7002ACBZ-R7 | 4 | Cancelled | Fine: BO-004 is `SUPERSEDED` (D-093) |

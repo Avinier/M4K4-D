@@ -1,6 +1,6 @@
 # Fastener and insert count, whole robot
 
-**State (2026-12-31): everything here is in hand.** The third OnlyScrews order arrived on 21 December and every count matched (builder). Only three M2 × 4 grub screws are still to buy, for the neck's gear ([D-158](decisions.md#d-158)).
+**State (2026-12-31): everything here is in hand.** The third OnlyScrews order arrived on 21 December and every count matched (builder). For the pin in the neck's gear, first try a spare M2 × 6 with its head cut off; if that fails, buy one M2 × 4 grub screw (`BOM.csv` BO-072).
 
 How it was counted, on 17 December: every screw, insert, standoff, washer, nut and pin, from the 3D model where it is drawn and from the parts list where it isn't, against the builder's own list of what was there. Spares are 3 to 5 of each, more for small ones that get lost.
 
@@ -39,7 +39,7 @@ How it was counted, on 17 December: every screw, insert, standoff, washer, nut a
 | M3 washer, galvanised, 3.2 × 6.5 × 0.8 (servo ears) | 8 | 0 | **12** |
 | M3 washer, SS304, 3.2 × 7 × 0.5 (mic boards) | 8 | 0 | **12** |
 | Ø2 × 10 hard dowel, cut to 4, 5 and 8 mm | 3 | 0 | **6** |
-| Ø3 × 1.5 N35 magnet | 1 | 1 | 0 (no spare) |
+| Ø3 × 1.5 N35 magnet (not used, D-164) | 0 | 1 | 0 |
 
 297 pieces in all (OnlyScrews substitutes of 17 Dec applied). Need and Have are whole-robot totals; Buy is the shortfall plus spares.
 
@@ -182,12 +182,11 @@ The 8 service-panel screws are counted as M3 × 8 **pan** heads from the 20 in h
 | M2.5 washer, Ø6 × 0.5 | head | servo ears (HD-007) | 8 |
 | M2.5 washer, Ø6 × 0.5 | body | mic boards (BO-068) | 8 |
 | M2×6 F-F hex standoff | body | 5 V boards (CH-110) | 4 |
-| M2 × 4 grub screw | body | yaw pinion pre-wind peg (BO-072): **to buy** | 1 |
+| M2 × 4 grub screw | body | yaw pinion pre-wind peg (BO-072): first try a cut M2 × 6 | 1 |
 | Ø2 × 10 steel pin | head | roll hard stop (HD-040) | 1 |
 | Ø2 × 10 steel pin | head | pitch hard stop (HD-040) | 1 |
 | Ø4 × 8 dowel pin | chassis | body locating pins | 2 |
 | 688ZZ bearing | chassis | wheel axles | 4 |
-| Ø3 × 1.5 N35 magnet | chassis | nose touch sensor | 1 |
 
 ## Method
 

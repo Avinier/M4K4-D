@@ -21,6 +21,7 @@ Last full build of both STEP files: 2026-12-31, 13:04, with every decision up to
 | Right driver board's protection parts | On top of the board | Under it: the small capacitor clashed with the screw terminal |
 | Left driver board's protection parts | Standing on their own legs | Standing on two short wires, a little higher |
 | Front distance sensor | Without its mounting ears | Ears left on; they fit ([D-154](../../decisions.md#d-154)) |
+| Nose touch sensor | Chip, magnet and two springs drawn | Dropped; the cap is only a cover, held by foam tape ([D-164](../../decisions.md#d-164)) |
 | Foam round the motors | Heights guessed from a photo | The left rear stack sits about 4 mm further out, and one small piece by the right front bracket isn't drawn |
 | Keel | The new one, with a socket for the floor sensor ([D-150](../../decisions.md#d-150)) | Still the old one; the new one has to be printed |
 | Hub caps and one rim | With their locating pegs | Both caps lost the ring round the pegs, one rim lost a peg. Accepted: the centre screw holds the cap |

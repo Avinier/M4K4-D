@@ -117,7 +117,7 @@ At every module, solder to its *marked* VIN/GND/VOUT or signal pad, photograph p
 | `W29` | MPU-6050 breakout → MOTION plug: 3V3, ground, GPIO8 SCL, GPIO9 SDA | Wires already on the sensor, 150. INT not used: sleeve it. AD0 low |
 | `W30/31` | MOT3001 encoder → SPEED plug | Motor cable cut at 110 (§5): **yellow ground, green 3V3, black A, red B**; left and right share the 3V3 and ground ways. 10 kΩ pull-ups on the dot board (outputs are open-collector) |
 | `W32/33` | #3297 logic → MOTORS plug | IN1, IN2 each side; sleep, fault and ground shared by both boards |
-| `W34` | Nose sensors → NOSE plug: 5V, ground, distance, 3V3, touch. For now only the first three: the touch chip is left out ([D-154](../decisions.md#d-154)) | 5×AWG28, 210. Thread them first; the plug joins on the deck (it can't pass the 5 mm hole) |
+| `W34` | Nose sensors → NOSE plug: 5V, ground, distance. No touch sensor ([D-164](../decisions.md#d-164)) | 3×AWG28, 210. Thread them first; the plug joins on the deck (it can't pass the 5 mm hole) |
 | `W36` | Floor sensor → FLOOR plug: light (red), ground (black + yellow), sensor (blue) | Wires already on the sensor, 230 |
 | `W40` | Red button NO contacts → power switch M1's own A and B pads; Pi pin 33 (GPIO13) → 1 kΩ → M1 OFF, pin 34 → M1 GND | 2×AWG24 with 50 slack for the panel; 2×AWG28. **A press cuts power at once**; the normal way off is a shutdown on the Pi, which pulses OFF at the end (N1) |
 | `W41` | Fan → amplifier's 5 V pair W12 | Always on, about 0.5 W |

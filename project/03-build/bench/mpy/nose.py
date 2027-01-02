@@ -12,7 +12,7 @@ import time
 from machine import ADC, Pin
 
 DIST, TOUCH = 1, 2
-TOUCH_FITTED = False                       # no touch chip on the robot for now; True once it's wired (then run rest())
+TOUCH_FITTED = False                       # the touch sensor is dropped (D-164); pin 2 is free
 GAIN = 3 / 2
 STOP_CM, SLOW_CM, CLEAR_CM = 20, 40, 30    # stop under 20; after a stop, go on only past 30
 PRESS_V, RELEASE_V = 0.18, 0.10            # rise over the resting volts (12 mT at 15 mV/mT)

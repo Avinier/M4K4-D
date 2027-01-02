@@ -6,7 +6,7 @@ Everything about building Makad: what it is made of, how it is wired, what is le
 
 | Part | State |
 |---|---|
-| **Chassis** | Being built. Frame, motors, caster, keel, driver boards and motion sensor are on, and the wheels are assembled. Both motors run from the ESP32. Right axle glued on, left one next, then the first drive on the bench supply. The nose gets its distance sensor; its touch chip is left out for now |
+| **Chassis** | Being built. Frame, motors, caster, keel, driver boards and motion sensor are on, and the wheels are assembled. Both motors run from the ESP32. Right axle glued on, left one next, then the first drive on the bench supply. The nose gets its distance sensor; no touch sensor ([D-164](decisions.md#d-164)) |
 | **Battery** | Two cells, protection board and charger are here. Holder and fuses ordered. Not needed for the first drive |
 | **Electronics** | No circuit boards of our own ([D-157](decisions.md#d-157)). Regulators, power switch, ESP32 and Pi are here. The dot board, its plugs and the wires are designed, not built |
 | **Body** | All PETG parts printed. The white skins (ASA) go to Gaurav next |

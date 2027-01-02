@@ -73,7 +73,7 @@ Read these by where they stand. Don't add new ones.
 | Axle stub | CH-012 | The turned metal piece that carries a wheel |
 | Bearing cap | CH-052 | Thin metal ring, cut in two, that holds the axle bearings in |
 | Keel | CH-008 | The tail under the back that stops the robot falling backwards; holds the floor sensor |
-| Touch cap | CH-007 | The nose: push it and the robot knows it hit something (once its touch chip is in) |
+| Touch cap | CH-007 | The printed cover on the nose. It no longer senses anything ([D-164](decisions.md#d-164)) |
 | Battery holder, battery tray | CH-117, CH-118 | Holder: on top, chassis only. Tray: inside, for the finished robot |
 | Dot board | CH-119 | Carries the ESP32 and its small parts |
 | Signal plugs | CH-120 | Five plugs of five sizes between body and chassis |

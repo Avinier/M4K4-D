@@ -18,7 +18,7 @@
 | PCB-08, yaw junction | Passes power and signals to the neck | **Two neck plugs of two sizes** and three splices, on a plastic card in the printed cradle (§5) |
 | PCB-12, head controller | Servo line, display link | **The ESP32 drives the servos itself**; one MAX485 chip on the dot board feeds the display (§2, §6). The ESP32-S3-Zero is a spare |
 | PCB-11, status light | One light | **A yellow 3 mm LED** in the crown's window hole, on the display's own pin. Optional (§6) |
-| PCB-15, nose touch board | Holds the touch chip | **The bare chip, glued in its slot** ([D-154](../decisions.md#d-154), [guide](../visuals/README.md)). Left out for now: its legs are too small to solder by hand |
+| PCB-15, nose touch board | Holds the touch chip | **Nothing:** the nose has no touch sensor ([D-164](../decisions.md#d-164)) |
 | PCB-17, battery fuse cards | Fuses on the balance lead | Gone with the long balance lead ([D-155](../decisions.md#d-155), [D-156](../decisions.md#d-156)) |
 | PCB-02 to 07, 13, 14, 16 | Power, sound, sensors, joints | Bought modules, or gone, since [D-093](../decisions.md#d-093) and [D-107](../decisions.md#d-107) |
 
@@ -49,7 +49,7 @@ Two bought parts leave with them:
 | Floor sensor light | 4 | 100 Ω in line. High = on |
 | Floor sensor | 5 | 10 kΩ to 3.3 V |
 | Nose distance | 1 | 10 kΩ in line, then 2 × 10 kΩ in a row to ground (two thirds) |
-| Nose touch | 2 | 1 MΩ to ground |
+| Free (was nose touch) | 2 | – |
 | From the Pi, to the Pi | 13, 14 | 220 Ω in line each |
 | Servo line: send, hear | 11, 12 | Both on the line; **1 kΩ from the line to 3.3 V**. Send is an open-drain pin |
 | Display data | 17 | To the MAX485's DI |
@@ -71,7 +71,7 @@ Relimate (RMC) 2.54 mm pairs with wires on both halves. **Each has a different n
 |---|---:|---|---|
 | Motors | 8 | IN1 left, IN2 left, IN1 right, IN2 right, sleep, fault, ground, ground | W32, W33. Sleep is one wire to both drivers; so is fault |
 | Speed sensors | 6 | 3.3 V, ground, A left, B left, A right, B right | W30, W31 |
-| Nose | 5 | 5 V, ground, distance, 3.3 V, touch. The last two stay empty until the touch chip is in | W34 |
+| Nose | 5 | 5 V, ground, distance. The last two stay empty ([D-164](../decisions.md#d-164)); still 5-way, so it can't be swapped with another plug | W34 |
 | Motion sensor | 4 | 3.3 V, ground, SCL, SDA | W29. Its green INT wire is not used: sleeve the end |
 | Floor sensor | 3 | light (red), ground (black + yellow together), sensor (blue) | W36 |
 
@@ -192,7 +192,7 @@ CAD checks prove room, not that a circuit works.
 | PCB-08 | Yes; printed cradle kept | Card, both plugs and the splices clear; both plugs pass the 18 mm neck | Plug sizes; the 1 m servo line |
 | PCB-12 | Yes; its two bosses and screws too | Nothing to fit; display wires reach the connector strip | Where exactly the RS-485 socket is |
 | PCB-11 | Yes | LED block prints as part of the crown, walls 1.3 mm | Optional |
-| PCB-15 | Yes | Bare chip sits where the board held it, 0.5 mm behind the face | Glue joint, touch test |
+| PCB-15 | Yes | Dropped with the touch sensor ([D-164](../decisions.md#d-164)) | – |
 
 ## 9. Limits accepted
 
@@ -207,15 +207,15 @@ CAD checks prove room, not that a circuit works.
 | Part | Qty | About |
 |---|---:|---:|
 | Relimate pairs with wires on both halves: 3, 4, 4, 5, 6 and 8-way ([3](https://www.electroncomponents.com/3pin-relimate-rmc-connector-creame-with-wire-male-female), [4](https://www.electroncomponents.com/4pin-relimate-rmc-connector-creame-with-wire-male-female), [5](https://www.electroncomponents.com/5pin-relimate-rmc-connector-creame-with-wire-male-female), [6](https://www.electroncomponents.com/6pin-relimate-rmc-connector-creame-with-wire-male-female); 8-way ₹12–26, check that both halves have wires) | 6 | ₹75 |
-| Dot board, 5 × 7 cm | 2 | ₹60 |
+| Dot board, 5 × 7 cm: cut two from the 9 × 15 cm board of Robu order 3827078. Buy only if it can't be found (₹60) | 0 | – |
 | MAX485CPA, DIP-8 ([about ₹35](https://geekobot.in/in/products/max485-rs485-transceiver-ic)) | 1 | ₹35 |
-| Yellow 3 mm LED (optional) | 1 | ₹2 |
+| Yellow 3 mm LED (optional): the builder has LEDs from the Elegoo kit; measure one, the hole takes 3 mm | 0 | – |
 | Socket-to-socket jumper wires, **40 cm**, 40 pack: 20 for the mics, 14 for the Pi ([₹85](https://robu.in/product/female-to-female-dupont-line-40-pin-40cm/)) | 1 | ₹85 |
 | Pin strip 2 × 40, for the hub's mic pins (a spare strip from any board will do) | 1 | ₹20 |
 | Camera ribbon 0.5 m ([₹66](https://evelta.com/diy-hdmi-cable-0-5m-ffc/)) and straight HDMI plug boards × 2 ([₹160–195 each](https://robu.in/product/waveshare-diy-hdmi-cable-straight-hdmi-plug-adapter/)) | 1 + 2 | ₹460 |
-| M2 × 4 grub screw, the yaw peg ([₹5.80](https://onlyscrews.in/products/m2-x-4mm-grub-screw-ss304-dia-4mm-length-4mm)) | 3 | ₹18 |
+| M2 × 4 grub screw, the yaw peg ([₹5.80](https://onlyscrews.in/products/m2-x-4mm-grub-screw-ss304-dia-4mm-length-4mm)): first try a spare M2 × 6 with its head cut off, 3.5 to 4 mm long; buy 1 only if that fails | 0 | – |
 | 74HC125, DIP-14 ([₹55](https://compoden.com/products/74hc125-quad-bus-buffer-tri-state-dip14-package)); only if test 2 fails | 0 | – |
 
-About ₹750 plus shipping, ₹460 of it for the camera ribbon, against ₹8,200 to 8,800 for the four boards. Dot board, LED and jumper prices are typical, not quoted. Resistors, the 100 nF capacitors, heat-shrink and the XH leads are in hand.
+About ₹675 plus shipping, ₹460 of it for the camera ribbon, against ₹8,200 to 8,800 for the four boards. Dot board, LED and jumper prices are typical, not quoted. Resistors, the 100 nF capacitors, heat-shrink and the XH leads are in hand.
 
 **Now spare:** ESP32-S3-Zero, servo adapter (desk tool), 12 × SN65HVD31, 3 × Samtec Pi socket, TPS3436, the Micro-Fit lot, the GH housings and leads (use the leads as thin wire), the XH 5S lead, the two nylon Pi standoffs, the INA226 and its shunt.
