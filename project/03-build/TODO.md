@@ -52,6 +52,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 ## Wiring and electronics
 
+- [ ] **Expressions while looking somewhere**, on the loose servos: `bench/head.sh show3`, then `bench/head.sh follow yes curious wobble`.
 - [ ] **Desk test 2 once more, with the drive motors running**, when the drive test goes on (`bench/servos.sh read`). It passed without them on 2 January.
 - [ ] **Desk test 5:** the camera ribbon, once camera, adapters, ribbon and microSD card are here. **No neck part of the head prints before it passes.**
 - [ ] **Camera cable, 15-way (here):** at least 136 mm long, contacts on the same side as the camera's own cable.

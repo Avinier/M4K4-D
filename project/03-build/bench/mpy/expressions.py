@@ -9,6 +9,9 @@ Same wiring and supply as desk test 2. Run from project/03-build/bench:
     ./head.sh show1                 the first half of them, show2 the second
     ./head.sh show1 full            the big version
     ./head.sh stop                  a search that is stopped half way: it must glide to rest
+    ./head.sh right30 yes up10 no   look somewhere first, then play from there; front = back to the middle
+    ./head.sh follow yes curious    the same while the gaze slowly moves from left to right, as if someone walks past
+    ./head.sh show3                 a tour of these
 
 Every run first turns the servos slowly to the middle of their range (2048), and switches torque off at the end.
 Ctrl-C glides to rest, then switches off.
@@ -60,8 +63,15 @@ MOVES = {
     'love': (((0, 0, 0, 0), (850, -2, 0, 5), (1650, -2, 0, 5)),
              ((0, 0, 0, 0), (650, -3, 0, 8), (1650, -3, 0, 8))),
 }
+# The wobble with a little neck, a quarter swing out of step with the roll (an option in the storyboard; compare on the head)
+MOVES['wobble2'] = MOVES['wobble']
+SWAY = {'wobble2': (((0, 0), (353, 3), (636, -3), (889, 2), (1150, 0)),
+                    ((0, 0), (322, 3), (584, -3), (824, 2), (1080, 0)))}
+FRONT = ('sleep', 'wake', 'search', 'stop')    # these start from the middle; all others play from wherever it looks
+LOOKS = {'left': (1, -1), 'right': (1, 1), 'up': (0, -1), 'down': (0, 1)}
 SHOWS = {'show1': ('sleep', 'wake', 'search', 'yes', 'no', 'laugh', 'wobble', 'stop'),
-         'show2': ('curious', 'curiousyes', 'curiousno', 'happy', 'angry', 'sad', 'startle', 'confused', 'love')}
+         'show2': ('curious', 'curiousyes', 'curiousno', 'happy', 'angry', 'sad', 'startle', 'confused', 'love'),
+         'show3': ('right30', 'yes', 'curious', 'left30', 'no', 'wobble', 'up15', 'yes', 'front', 'wobble', 'wobble2')}
 STOP_AT = 1250                       # ms into 'search', at its fastest
 
 AXES = (2, 1, 3)                     # the order of the angles above: tilt, neck, roll servo
@@ -96,22 +106,45 @@ def slope(c, s):
     return c[1] + s * (2 * c[2] + s * (3 * c[3] + s * (4 * c[4] + s * 5 * c[5])))
 
 
+def bend(c, s):
+    return 2 * c[2] + s * (6 * c[3] + s * (12 * c[4] + s * 20 * c[5]))
+
+
 def soft(s):
     """Even the jerk is zero at both ends. Only from rest to rest."""
     return s * s * s * s * (35 + s * (-84 + s * (70 - 20 * s)))
 
 
+def track(frames, t):
+    """Place and speed (per ms) at t ms on a path that rests at every frame."""
+    for (t0, a), (t1, b) in zip(frames, frames[1:]):
+        if t < t1:
+            c, s = quintic(a, 0, 0, b, t1 - t0), (t - t0) / (t1 - t0)
+            return place(c, s), slope(c, s) / (t1 - t0)
+    return frames[-1][1], 0
+
+
+def brake(p, v, a, goal, ms):
+    """Where to come to rest: as far as the speed carries it, never past the goal."""
+    e = p + v * ms / 2 + a * ms * ms / 12
+    return min(max(e, min(p, goal)), max(p, goal))
+
+
 class Head:
     def __init__(self, line, push):
         self.line, self.push = line, push
-        self.look = {s: packet(s, 2, (56, 8)) for s in IDS}    # position, speed, push, volts, temperature in one answer
-        self.p, self.v, self.a = [0.0] * 3, [0.0] * 3, [0.0] * 3
+        self.question = {s: packet(s, 2, (56, 8)) for s in IDS}    # position, speed, push, volts, temperature in one answer
+        self.p, self.v, self.a = [0.0] * 3, [0.0] * 3, [0.0] * 3     # the expression, counted from the gaze
+        self.gaze = [0.0, 0.0]             # tilt and neck: where it looks
+        self.turn = None                   # a turn of the gaze under way: curves, start, ms, goal
+        self.sway = self.began = None
         self.goal, self.left = (0, 0, 0), 0
         self.silent = [0] * 3
         self.aim = [0.0] * 3               # the part of STICK in use now
         self.past = None                   # the last poses, newest first
         self.unsent = self.late = 0
         self.volts = 99                    # the lowest seen
+        self.on = False                    # torque, on any of them
         self.wild = True                   # not at the middle yet: no travel limits
         self.clear()
 
@@ -128,6 +161,7 @@ class Head:
         for s in IDS:
             centre_for(line, s)            # its reasons not to move
         self.p = [(line.r2(s, 56) - MIDDLE) * 360 / TURN * SIGN[i] for i, s in enumerate(AXES)]
+        self.on = True
         for s in IDS:
             line.w(s, TORQUE_LIMIT, self.push & 0xFF, self.push >> 8)
             line.w(s, TORQUE_ON, 1)        # first torque, then goals: torque-on resets the goal
@@ -138,6 +172,8 @@ class Head:
         self.wild = False
 
     def off(self):
+        if not self.on:
+            return True
         ok = True
         for s in IDS:
             for _ in range(5):
@@ -156,8 +192,34 @@ class Head:
         self.mark = self.due = time.ticks_us()
         self.waited = False
 
+    def look(self, goal, ms):
+        """Turn the gaze, from wherever it is and however fast it moves, while anything else plays on."""
+        now = self.gaze_now(True)
+        goal = [min(max(g, lo), hi) for g, (lo, hi) in zip(goal, LIMIT)]
+        self.turn = [quintic(p, v, a, g, ms) for (p, v, a), g in zip(now, goal)], self.due, ms, goal
+
+    def gaze_now(self, all_of_it=False):
+        """Tilt and neck as (place, speed[, acceleration])."""
+        if self.turn:
+            curves, start, ms, goal = self.turn
+            s = time.ticks_diff(self.due, start) / 1000 / ms
+            if s < 1:
+                if all_of_it:
+                    return [(place(c, s), slope(c, s) / ms, bend(c, s) / ms / ms) for c in curves]
+                return [(place(c, s), slope(c, s) / ms) for c in curves]
+            self.gaze, self.turn = [float(g) for g in goal], None
+        return [(g, 0, 0) for g in self.gaze]
+
     def tick(self, pose, speed):
-        """Send the three goals, then look at the three servos. Speed in degrees per ms."""
+        """Add gaze and sway to the expression, send the three goals, look at the servos. Speed in degrees per ms."""
+        pose, speed = list(pose), list(speed)
+        for i, now in enumerate(self.gaze_now()):
+            pose[i] += now[0]
+            speed[i] += now[1]
+        if self.sway:
+            p, v = track(self.sway, time.ticks_diff(self.due, self.began) / 1000)
+            pose[1] += p
+            speed[1] += v
         par = [ACC, 7]
         if self.past is None:
             self.past = [pose] * SHIFTS
@@ -180,7 +242,7 @@ class Head:
                 raise
         for i, s in enumerate(AXES):
             try:
-                a = self.line.ask(self.look[s], 8)
+                a = self.line.ask(self.question[s], 8)
             except Lost as e:
                 bad = self.line.bad[s]
                 bad[str(e)] = bad.get(str(e), 0) + 1
@@ -212,7 +274,10 @@ class Head:
     def go(self, goal, ms, is_soft=False, until=None):
         """One stroke. False if it was cut short after `until` ms; the next stroke then takes over in mid-move."""
         if not self.wild:
-            goal = tuple([min(max(g, lo), hi) for g, (lo, hi) in zip(goal, LIMIT)])
+            away = [[n[0]] for n in self.gaze_now()] + [[0]]        # keep gaze + expression inside the travel
+            if self.turn:
+                away = [a + [g] for a, g in zip(away, self.turn[3] + [0])]
+            goal = tuple([min(max(g, lo - min(a)), hi - max(a)) for g, (lo, hi), a in zip(goal, LIMIT, away)])
         is_soft = is_soft and not any(self.v) and not any(self.a)
         begin = list(self.p)
         c = [quintic(self.p[i], self.v[i], self.a[i], goal[i], ms) for i in range(3)]
@@ -260,38 +325,53 @@ class Head:
         else:
             self.p = [place(k, s) for k in c]
             self.v = [slope(k, s) / ms for k in c]
-            self.a = [(2 * k[2] + s * (6 * k[3] + s * (12 * k[4] + s * 20 * k[5]))) / ms / ms for k in c]
+            self.a = [bend(k, s) / ms / ms for k in c]
 
     def glide(self):
-        """Stop cleanly: finish a stroke that is nearly over, otherwise brake, never past the stroke's own goal."""
-        if self.left <= 0:
-            return
+        """Stop cleanly: finish a stroke that is nearly over, otherwise brake. Gaze and sway brake too."""
         if not self.waited:
             self.now()                     # after Ctrl-C the clock still belongs to the broken-off stroke
-        if self.left <= GLIDE:
-            goal, ms = self.goal, max(20, int(self.left))
-        else:
-            ms, goal = GLIDE, []
-            for p, v, a, g in zip(self.p, self.v, self.a, self.goal):
-                e = p + v * ms / 2 + a * ms * ms / 12
-                goal.append(min(max(e, min(p, g)), max(p, g)))
-        self.go(goal, ms)
+        if self.sway:
+            p, v = track(self.sway, time.ticks_diff(self.due, self.began) / 1000)
+            self.p[1] += p
+            self.v[1] += v
+            self.sway, self.left = None, max(self.left, GLIDE + 1)
+        if self.turn:
+            self.look([brake(p, v, a, g, GLIDE) for (p, v, a), g in zip(self.gaze_now(True), self.turn[3])], GLIDE)
+        if 0 < self.left <= GLIDE and not self.turn:
+            self.go(self.goal, max(20, int(self.left)))
+        elif self.left > 0 or self.turn:
+            self.go([brake(p, v, a, g, GLIDE) for p, v, a, g in zip(self.p, self.v, self.a, self.goal)], GLIDE)
+
+    def face(self, tilt, neck):
+        """Look there and wait until it does; an expression still held is dropped on the way."""
+        if self.turn:
+            self.go(tuple(self.p), max(20, self.turn[2] - time.ticks_diff(self.due, self.turn[1]) // 1000 + 20))
+        ms = max(700, int(12 * max(abs(tilt - self.gaze[0]), abs(neck - self.gaze[1]))))
+        self.look((tilt, neck), ms)
+        self.go((0, 0, 0), ms + 20, True)
+        self.gaze_now()
 
     def play(self, name, full):
         """One expression from its first frame to its last, then a quarter second to settle."""
         frames = MOVES['search' if name == 'stop' else name][full]
         first = frames[0][1:]
+        if name in FRONT and (self.turn or any(self.gaze)):
+            self.face(0, 0)
         if tuple(self.p) != tuple([float(x) for x in first]):
             self.go(first, 700, True)
         gc.collect()                       # now, not in the middle of a nod
         self.now()
         self.go(first, 400)
         self.clear()
+        if name in SWAY:
+            self.sway, self.began = SWAY[name][full], self.mark
         for (t0, *_), (t1, *pose) in zip(frames, frames[1:]):
             until = STOP_AT - t0 if name == 'stop' and t1 > STOP_AT else None
             if not self.go(pose, t1 - t0, name in SOFT or (name == 'wake' and t0 == 0), until):
                 self.glide()
                 break
+        self.sway = None
         self.go(tuple(self.p), 250)
         return self.verdict(name)
 
@@ -314,15 +394,24 @@ class Head:
         return ok
 
 
+def looks(word):
+    """'right30' -> (1, 30): axis and degrees. None for any other word."""
+    for w, (axis, sign) in LOOKS.items():
+        if word.startswith(w) and word[len(w):].isdigit():
+            return axis, sign * int(word[len(w):])
+    return None
+
+
 def run(*words):
     full = 'full' in words
     names = []
     for w in words:
         if w != 'full':
             names += SHOWS.get(w, (w,))
-    unknown = [n for n in names if n not in MOVES and n != 'stop']
+    unknown = [n for n in names if n not in MOVES and n not in ('stop', 'front', 'follow') and not looks(n)]
     if unknown or not names:
-        print('FAIL: say one or more of: ' + ' '.join(list(MOVES) + ['stop'] + list(SHOWS)) + ', and full for the big version.')
+        print('FAIL: say one or more of: ' + ' '.join(list(MOVES) + ['stop'] + list(SHOWS)) +
+              ', full for the big version, and left30 right30 up10 down10 front follow to look around.')
         return False
     line = head = None
     fault = None
@@ -333,10 +422,25 @@ def run(*words):
             head.start()
             print('In the middle. %s, torque limit %d %%' % ('Full size' if full else 'Small size', head.push // 10))
             short = []
-            for n in names:
-                if not head.play(n, full):
-                    short.append(n)
-            head.go((0, 0, 0), 700, True)
+            tilt = neck = 0
+            for k, n in enumerate(names):
+                at = looks(n)
+                if at or n == 'front':
+                    tilt, neck = (at[1], neck) if at and at[0] == 0 else (tilt, at[1]) if at else (0, 0)
+                    head.face(tilt, neck)
+                    print('looks %.0f %s, %.0f %s' % (abs(head.gaze[0]), 'down' if head.gaze[0] > 0 else 'up',
+                                                       abs(head.gaze[1]), 'left' if head.gaze[1] < 0 else 'right'))
+                elif n == 'follow':
+                    head.face(tilt, -25)
+                    ms = sum([1350 + MOVES[m][full][-1][0] for m in names[k + 1:] if m in MOVES])
+                    head.look((tilt, 25), max(ms, 1000))
+                    neck = 25
+                else:
+                    if n in FRONT:
+                        tilt = neck = 0
+                    if not head.play(n, full):
+                        short.append(n)
+            head.face(0, 0)
             head.go((0, 0, 0), 300)
             if short:
                 fault = 'a servo went too short or too far in: ' + ', '.join(short)
