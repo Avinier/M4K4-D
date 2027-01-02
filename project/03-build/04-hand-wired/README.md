@@ -57,7 +57,7 @@ Two bought parts leave with them:
 
 **Power:** 5 V through the SS34 diode (CH-105) to the ESP32's 5V pin, the MAX485 and the nose plug. 3.3 V comes from the ESP32's own regulator.
 
-**MAX485 (DIP-8), send only:** VCC 5 V; DE and RE both to 5 V; DI from GPIO17; A and B to the neck; RO left open. 100 nF across its supply.
+**MAX485 (DIP-8), send only:** VCC 5 V; DE and RE both to 5 V; DI from GPIO17; A and B to the neck; RO left open. 100 nF across its supply. Checked 2027-01-02 on paper, not tried: the display's RS-485 socket sits on its own SP3485 chip and switches direction by itself ([Waveshare](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3)); the MAX485 takes 2.0 V or more as high, so the ESP32's 3.3 V is enough. Its datasheet asks for 4.75 to 5.25 V, and behind the SS34 it may get a little less (about 4.7 V, `E`). **So try it on the breadboard first, through the diode:** messages to the display for a few minutes without a mistake, then solder.
 
 **Servo line.** The ESP32 pulls the line low; the 1 kΩ lets it rise. The ESP32 hears its own message first and throws it away. One pin can do both: desk test 2 passed on GPIO12 alone, so the wire to GPIO11 is optional. Before connecting it, meter each servo's signal wire with only the servo powered: **3.4 V at most.**
 - **If it gives errors:** drop the servos to 250 kbps, or put a 74HC125 (DIP-14) on the free spot at the board's right. That is the circuit Feetech prints in its datasheet.

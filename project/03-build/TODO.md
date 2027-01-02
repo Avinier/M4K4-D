@@ -19,7 +19,6 @@ Wheel and hold test on the right side, axle on the left side, then the first dri
 ## To buy
 
 - [ ] **The hand-wired parts, about ₹675:** plugs with wires, one chip, 40 cm jumper wires, the flat 20-pin neck ribbon with 2 small HDMI plugs. List with links: [04-hand-wired §10](04-hand-wired/README.md#10-to-buy).
-- [ ] **Wire:** soft silicone, red and black: AWG20, 2 m of each; AWG22, 3 m of each, less what you have ([05-harness §6.1](05-harness/README.md#61-thinner-fewer-wires-2026-12-23-d-149)). The two adjustable regulators wait for it.
 - [ ] **microSD card** for the Pi, if you don't have a spare. Desk tests 4 and 5 need it.
 - [ ] **Shop job:** one spare 60 mm D-shaft to Super Cut, cut to 26.0–26.5 mm. The message is in [D-158](decisions.md#d-158). The neck gear can't go together without it; the gear's spring is here.
 - [ ] element14: cancel the leftover Micro-Fit+ parts (215759-1002, 206460-0041) if they haven't shipped. Nothing uses them.
@@ -36,7 +35,6 @@ Ordered, but nobody has said they arrived. Tick what you find; tell me what's mi
 | ☐ | 5 microphones INMP441 | 8 Nov | Sound | Size and which side the hole is on |
 | ☐ | Sound hub bits: perfboard, 33–100 Ω, 100 kΩ | 8 Nov | Sound | – |
 | ☐ | 3 A diodes SS34, 10 (Robu 3827078) | 23 Nov | ESP32's supply | – |
-| ☐ | Pi 5 Active Cooler | 19 Nov | Pi | Two push pins, 4-pin plug |
 | ☐ | Small case fan, 30 mm, with its 2 screws | 4 Oct | Body | Distance between its holes: 26 mm by the listing, 24 in the drawing |
 | ☐ | Camera Module 3, Standard (Robu 3827078) | 23 Nov | Camera | Not the Wide or NoIR |
 | ☐ | Camera adapter pair, Arducam B0091 | 20 Nov | Camera | – |
@@ -57,7 +55,7 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 - [ ] **Desk test 5:** the camera ribbon, once camera, adapters, ribbon and microSD card are here. **No neck part of the head prints before it passes.**
 - [ ] **Camera cable, 15-way (here):** at least 136 mm long, contacts on the same side as the camera's own cable.
 - [ ] **Power switch:** the bag of the 16 A one must read #2813 or HP. The 8 A one (#2812) stays on the bench.
-- [ ] **Set the two adjustable regulators** before any servo goes on them: head 6.3 V; neck 11.1 V, with its input under 4 V while you turn the screw.
+- [ ] **Set the two adjustable regulators** before any servo goes on them (inputs in the spare AWG16, no wire to buy, [05-harness §6.1](05-harness/README.md#61-thinner-fewer-wires-2026-12-23-d-149)): head 6.3 V; neck 11.1 V, with its input under 4 V while you turn the screw.
 - [ ] **Plugs and dot board, when they come:** click and tug one of each kind. Send me their sizes; Claude checks them against the CAD.
 - [ ] **Build** the dot board and the five plugs ([04-hand-wired §2, §3](04-hand-wired/README.md#2-controller-dot-board-was-pcb-10)), check that both motors' speed sensors count both ways (never tested yet, moved here on 1 January), then desk test 3 (freeze) and test 4 (Pi link and sound with the motors running).
 - [ ] **Rear power:** each wire into its own hole on the power switch, on the desk ([04-hand-wired §5a](04-hand-wired/README.md#5a-rear-power-no-joints)). Practise one thick-wire XT30 joint first.

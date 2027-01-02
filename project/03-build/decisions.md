@@ -5490,6 +5490,8 @@ D-146 is skipped: the budget plan on branch `pcb-budget-mii` holds that number.
 
 **Numbers:** 05-harness/README.md §6.1, `05-harness/wire_recalc.py`. CAD tubes unchanged (thinner wire only adds clearance).
 
+**Amendment, 2027-01-02 (builder asked to use the wire in hand):** W05t in the spare AWG16; W11, W12, W14 and W28 in AWG26. No wire to buy ([05-harness §6.1](05-harness/README.md#61-thinner-fewer-wires-2026-12-23-d-149)).
+
 **Amendment, 2026-12-23 (builder): no throwaway joints.** Sensors are bench-tested without solder (whole jumpers through the holes, or the legs in the breadboard). Only the final pre-crimped GH leads are soldered on, so nothing is spliced later. W29 is 5 × 150 mm (INT path about 90 mm + 10 + 40 mm lift slack).
 
 ## D-150

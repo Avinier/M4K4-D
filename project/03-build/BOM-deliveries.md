@@ -29,6 +29,14 @@ Source: the builder's chat message of 2027-01-02, and the shops' order emails re
 
 **No delivery email:** the red button (Tanotis, sent again 30 November, BO-018) and the 3idea spools (HD-036 and BO-071).
 
+## 2027-01-02: Pi cooler
+
+Source: the builder's chat message of 2027-01-02 ("the cooler fan has come").
+
+| Article | BOM row | Note |
+|---|---|---|
+| Raspberry Pi 5 Active Cooler × 1, Robu, ₹569 | BO-035 | Not checked. Should have a metal heatsink, two push pins and a 4-pin plug |
+
 ## 2026-12-14: yaw step-up regulator
 
 Source: the builder's chat message of 2026-12-14 ("U3V70A came from Robu, it's here").

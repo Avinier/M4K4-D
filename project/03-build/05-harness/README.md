@@ -251,7 +251,18 @@ Builder, after mounting both driver boards: too many wires, too thick, too stiff
 
 **Floor: nothing thinner than AWG20 on the 15 A-fused battery side.** At 15 A held just below the fuse, AWG20 rises about 90 °C and AWG22 about 180 °C (estimates). AWG20 there is a fault margin, not a running limit.
 
-**Result:** AWG18 drops out (not bought yet). AWG16 2.2 → 1.9 m, total 28.2 → 27.1 m, 189 → 185 conductors, about 107 → 96 g (`E`). Most of the length is thin AWG28 signal wire. **Still to buy:** flexible silicone AWG20 2 m + 2 m and AWG22 3 m + 3 m, red and black, less whatever is in hand. **Cutting:** routed path + 30 mm, + 40 mm more at body-lift plugs. W13 and W17 are soldered to XH leads (D-157). CAD tubes stay, since thinner wire only adds clearance.
+**Result:** AWG18 drops out (not bought yet). AWG16 2.2 → 1.9 m, total 28.2 → 27.1 m, 189 → 185 conductors, about 107 → 96 g (`E`). Most of the length is thin AWG28 signal wire. **Nothing left to buy (2027-01-02): see the table below.** **Cutting:** routed path + 30 mm, + 40 mm more at body-lift plugs. W13 and W17 are soldered to XH leads (D-157). CAD tubes stay, since thinner wire only adds clearance.
+
+**From the wire in hand (2027-01-02).** Lengths per colour, from the cut list:
+
+| Wire in hand | Use it for | Needs | Have |
+|---|---|---:|---:|
+| AWG16 | M2 and M3 inputs (W05t, was AWG20) | 0.22 m red, 0.29 m black | about 1 m each spare |
+| AWG22 silicone | Head and neck servo power (W13, W17, W47) | 0.92 m, less the XH plugs' own wires, about 10 cm per half | 1 m, less what the motor leads took, if they were cut from it |
+| AWG26 silicone | Display (W14, W47), ESP32 (W11), amplifier (W12), speaker (W28); all but W47 were AWG22 | 0.83 m | 2 m |
+| AWG28 silicone and the 70 GH leads | Signal wires | about 3.3 m | 4 m, and 70 × 30 cm |
+
+AWG26 costs about 0.1 V at 1.5 A on the amplifier's 22 cm, and less on the others (`E`). M2's large holes are 2.18 mm in Pololu's model, the same as the power switch's, which take AWG16. M3's are not on record: push the bare wire in first. AWG16 is thicker than the AWG18 drawn for W05t; the 3D model was not run again.
 
 **W36 correction (2026-12-23):** the CAD tube starts at the tie lug, so the cut list's 175 mm (145 mm path) leaves out about 43 mm from the sensor's legs through the keel to the lug. The full path is about 182 mm: cut W36 at **230 mm** (path + 10 solder + 40 slack). **Rechecked 2026-12-24:** sensor back to keel top 17, to the tie 30, tie to the plug 145 = about 193 mm. 230 mm stands: 10 to solder, about 27 spare. The plug opens before the body lifts, so no extra lift slack is needed.
 
