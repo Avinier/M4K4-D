@@ -56,7 +56,6 @@ The nose's small parts are on the [chassis page](01-chassis/v1/chassis-todo.md#p
 
 ## Wiring and electronics
 
-- [ ] **Claude: protect the ESP32's servo pin against a lost ground wire.** On 2 January a wrong black wire put about 7 V on it ([log](bench/README.md)); in the robot the neck servo runs on 11.1 V. Check a resistor in the data wire, before the dot board is soldered.
 - [ ] **Desk test 2 once more, with the drive motors running**, when the drive test goes on (`bench/servos.sh read`). It passed without them on 2 January.
 - [ ] **Desk test 5:** the camera ribbon, once camera, adapters, ribbon and microSD card are here. **No neck part of the head prints before it passes.**
 - [ ] **Power switch:** the bag of the 16 A one must read #2813 or HP. The 8 A one (#2812) stays on the bench.

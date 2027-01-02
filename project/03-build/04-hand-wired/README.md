@@ -199,6 +199,7 @@ CAD checks prove room, not that a circuit works.
 - **No separate watchdog chip.** If the program freezes, the ESP32's own watchdog restarts it. Set it to 50 ms: that is about 14 mm more rolling at 0.5 m/s than the chip gave. The driver boards also switch off by themselves when their sleep pin is not driven.
 - **One ESP32 runs wheels and head.** If it restarts, the head servos hold their last position. Store angle and torque limits in the servos.
 - **Plain wires pick up more noise than the old links.** Calculated ([numbers.py](numbers.py)): 0.02 to 0.13 V on the Pi link against 0.42 V allowed, and up to 0.47 V on the resting servo line against 1.3 V allowed. Test 4 decides for the Pi link; test 2 is run once more with the drive motors on.
+- **Nothing guards the servo pin against a servo without its ground wire** (builder, 2 January 2027; a protection board was looked at and dropped). The white wire then carries the servo's supply: about 7 V on the desk, up to 11.1 V from the neck servo. So: black wire first, the 3.4 V meter check of §2, and a tug on the black joints in the neck.
 - **The XH plugs run near their rating.** Each contact is rated 3 A; both head servos stalled together draw 2.4 to 2.8 A. Fine for moments, so set the servos' torque limit before the first move and feel the plugs for warmth.
 
 ## 10. To buy
