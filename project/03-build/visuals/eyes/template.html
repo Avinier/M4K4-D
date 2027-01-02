@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Makad's eyes</title>
+<meta name="claude:search" content="Interactive preview of a small robot's screen face. Pick one of three eye shapes and one of four colours, then play expressions such as yes, no, curious, happy, sad, startled and sleep on a 3D robot head. Ivory robot head on a deep teal wall; also called robot eyes, face designer or expression tester.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color-scheme:light;background:#1d4241;color:#1b2424;font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,46px);color:#f4ecd8}
+h2{font-size:18px;margin:0 0 10px}
+p{margin:0}
+button{font:500 16px/1.2 Barlow,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;border-radius:8px;min-height:44px}
+:focus-visible{outline:3px solid #e8890c;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:min(100vh,860px)}
+#wall{position:relative;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#2c605d 0 76%,#173837 76%)}
+#wall header{padding:clamp(20px,3vw,36px) clamp(16px,3vw,40px) 0;color:#cfe0da;position:relative;z-index:0}
+#wall header p{margin-top:8px;max-width:46ch}
+#stage{flex:1;min-height:330px;position:relative;z-index:1;perspective:1100px;touch-action:pan-y}
+#head,#head *{position:absolute;transform-style:preserve-3d}
+#head{left:50%;top:54%;width:0;height:0}
+#head .f{backface-visibility:visible}
+#scr{background:#000;display:block}
+#post{position:absolute;left:50%;top:54%;background:linear-gradient(90deg,#1c2526,#465556 40%,#1c2526)}
+#foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:0 clamp(16px,3vw,40px) 18px;color:#dbe8e3}
+#foot button{background:#0e2726;color:#f4ecd8;padding:0 16px}
+#foot button[aria-pressed=true]{background:#f4ecd8;color:#1b2424}
+#card{display:none;flex-basis:100%;gap:6px;flex-direction:column}
+#card.on{display:flex}
+#bar{height:22px;border-radius:4px;background:#f4ecd8;color:#1b2424;font-size:13px;line-height:22px;padding-left:8px;white-space:nowrap;max-width:100%;overflow:hidden}
+input[type=range]{width:min(100%,340px);height:44px;margin:0;accent-color:#f5a623}
+#side{background:#f4ecd8;padding:clamp(20px,2.6vw,34px) clamp(16px,2.4vw,32px);display:flex;flex-direction:column;gap:22px;justify-content:center}
+#shapes{display:grid;gap:8px}
+#shapes button{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:#e4d9bf;padding:8px}
+#shapes canvas{width:100%;display:block;border-radius:5px;background:#000}
+#shapes b{display:block;font-weight:600}
+#shapes span span{font-weight:400;font-size:15px;line-height:1.3;display:block;color:#47504c}
+#shapes button[aria-pressed=true]{background:#1b2424;color:#f4ecd8}
+#shapes button[aria-pressed=true] span span{color:#c9cfc4}
+#cols{display:flex;flex-wrap:wrap;gap:8px}
+#cols button{display:flex;align-items:center;gap:9px;padding:0 14px 0 8px;background:#e4d9bf}
+#cols i{width:28px;height:28px;border-radius:50%;border:5px solid #000}
+#cols button[aria-pressed=true]{background:#1b2424;color:#f4ecd8}
+#plays{display:flex;flex-wrap:wrap;gap:8px}
+#plays button{padding:0 14px;background:#e4d9bf}
+#plays button:hover,#cols button:hover{filter:brightness(.95)}
+#plays button.now{background:#f5a623}
+#plays #all{background:#1d4241;color:#f4ecd8}
+#sheet{background:#101615;color:#e8e2d0;padding:clamp(28px,4vw,52px) clamp(16px,4vw,48px)}
+#sheet h2{font-size:26px;margin-bottom:6px}
+#sheet>div{max-width:1240px;margin:auto}
+#sheet p{color:#aebbb5}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px;margin-top:22px}
+#grid canvas{width:100%;display:block;background:#000;border-radius:4px}
+#grid div{font-size:15px;color:#aebbb5}
+#grid div canvas{margin-bottom:5px}
+#pick{margin-top:26px;font-size:18px;color:#e8e2d0!important}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#stage{min-height:min(78vw,420px)}}
+@media(max-width:600px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<main>
+<section id="wall">
+  <header><h1>Makad's eyes</h1><p>Pick a shape and a colour, then play the moves. Move over the head and the eyes follow you.</p></header>
+  <div id="stage"><div id="post"></div><div id="head"></div></div>
+  <div id="foot">
+    <button id="real" aria-pressed="false">Real size</button>
+    <button id="still" aria-pressed="false">Keep head still</button>
+    <button id="big" aria-pressed="false">Big moves</button>
+    <div id="card"><div id="bar">Bank card, long side</div>
+      <label for="mm">Hold a bank card to the bar and slide until they match. The face is then as big as the real one.</label>
+      <input id="mm" type="range" min="3" max="8" step=".02"></div>
+  </div>
+</section>
+<section id="side">
+  <div><h2>Shape</h2><div id="shapes"></div></div>
+  <div><h2>Colour</h2><div id="cols"></div></div>
+  <div><h2>Play</h2><div id="plays"></div></div>
+</section>
+</main>
+<section id="sheet"><div>
+  <h2>Same feelings, all three shapes</h2>
+  <p>Step back two metres. Which row can you still read?</p>
+  <div id="grid"></div>
+  <p id="pick"></p>
+</div></section>
+<script>
+{
+const MOVES = /*MOVES*/{}, SOFT = /*SOFT*/[];
+const $ = i => document.getElementById(i);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* The screen is 800 x 480. Sizes in its pixels; 8.4 of them are 1 mm. */
+const SHAPES = {
+  solid: {name:'Solid', say:'The whole eye slides to look.', w:205, h:240, r:88, gap:160, slide:105, slideY:62},
+  pupils:{name:'Pupils', say:'The eye stays, the pupil looks.', w:262, h:262, r:131, gap:158, slide:46, slideY:30, pupil:132, go:42},
+  rings: {name:'Rings', say:'Like the amber rings on its ears.', w:250, h:250, r:125, gap:158, slide:60, slideY:40, ring:42, dot:86, go:25}
+};
+const COLS = {amber:['Amber','#ffab1f'], white:['Warm white','#ffe8c4'], mint:['Mint','#6ff0c0'], red:['Coral','#ff6a4d']};
+
+/* One eye: w, h size; gx, gy gaze -1..1 (+ = right and down as you see it); ti, to upper lid at the inner and outer
+   corner; cb, ct curved cut from below and above; b brightness; p pupil size. All the screen's own computer has to draw. */
+const REST = {w:1,h:1,gx:0,gy:0,ti:0,to:0,cb:0,ct:0,b:1,p:1};
+const shade = (hex,b) => 'rgb('+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*b)).join()+')';
+function oval(c,x,y,rx,ry,f){ if(rx<=0||ry<=0) return; c.fillStyle=f; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
+function eye(c,s,hex,e,side,shut){
+  const w=s.w*e.w*(1-.09*e.gx*side), q=1-.94*shut, h=s.h*e.h*q, f=shade(hex,e.b);
+  const x=400+side*s.gap+e.gx*s.slide, y=240+e.gy*s.slideY, up=y-h/2, lo=y+h/2;
+  c.save(); c.beginPath(); c.rect(x-w/2-4,up-4,w+8,h+8); c.clip();
+  if(s.r*2>=s.w) oval(c,x,y,w/2,h/2,f); else { c.fillStyle=f; c.beginPath(); c.roundRect(x-w/2,up,w,h,Math.min(s.r,w/2,h/2)); c.fill(); }
+  if(s.pupil){ const r=s.pupil/2*e.p, px=x+e.gx*s.go, py=y+e.gy*s.go*q; oval(c,px,py,r,r*q,'#000'); oval(c,px-r*.34,py-r*.38*q,r*.24,r*.24*q,f); }
+  if(s.ring){ oval(c,x,y,w/2-s.ring,h/2-s.ring*Math.max(q,.3),'#000'); oval(c,x+e.gx*s.go,y+e.gy*s.go*q,s.dot/2*e.p,s.dot/2*e.p*q,f); }
+  if(e.ti>.004||e.to>.004){ const a=up+h*(side<0?e.to:e.ti), b=up+h*(side<0?e.ti:e.to);
+    c.fillStyle='#000'; c.beginPath(); c.moveTo(x-w/2-6,up-9); c.lineTo(x+w/2+6,up-9); c.lineTo(x+w/2+6,b); c.lineTo(x-w/2-6,a); c.fill(); }
+  if(e.cb>.004) oval(c,x,lo-e.cb*h+h*.8,w*.74,h*.8,'#000');
+  if(e.ct>.004) oval(c,x,up+e.ct*h-h*.8,w*.74,h*.8,'#000');
+  c.restore();
+}
+function face(cv,shape,hex,L,R,shut){
+  const c=cv.getContext('2d'), k=cv.width/800; c.setTransform(k,0,0,k,0,0); c.fillStyle='#000'; c.fillRect(0,0,800,480);
+  eye(c,SHAPES[shape],hex,L,-1,shut); eye(c,SHAPES[shape],hex,R,1,shut);
+}
+
+/* Each step: ms, both eyes, then what differs in the left and right one (as you see them). `blink` shuts them once.
+   head: the same moves the ESP32 plays; wait: how long the head waits, so the eyes go first; stay: how much they hold your gaze. */
+const SAD={to:.44,ti:.06,b:.62,gy:.4,h:.94}, MAD={ti:.46,to:.1,h:.86,w:1.04}, GLAD={cb:.42,w:1.06,h:1.02}, HA={cb:.72,w:1.08};
+const NAP={ct:.8,b:.3,gy:.5,h:.8,p:0};
+const PLAY = {
+  yes:{name:'Yes',head:'yes',stay:1,eyes:[[0,{h:1.04}],[950,{},0,0,1],[1100,{}]]},
+  no:{name:'No',head:'no',stay:.8,eyes:[[0,{ti:.16,to:.12}],[1000,{}]]},
+  search:{name:'Look around',head:'search',wait:170,eyes:[[0,{gx:1}],[700,{gx:.5}],[950,{gx:-1},0,0,1],[1750,{gx:-.5}],[2000,{}]]},
+  curious:{name:'Curious',head:'curious',wait:130,hold:700,eyes:[[0,{gx:.35,gy:-.2},{h:.86,ti:.1},{h:1.14,w:1.04}],[1300,{gx:.35,gy:-.2},{h:.86,ti:.1},{h:1.14,w:1.04},1]]},
+  happy:{name:'Happy',head:'happy',hold:900,eyes:[[0,{h:1.16,w:1.06}],[260,GLAD]]},
+  laugh:{name:'Laugh',head:'laugh',hold:500,eyes:[[0,HA],[280,{...HA,cb:.6}],[430,HA],[620,{...HA,cb:.56}],[760,HA]]},
+  angry:{name:'Angry',head:'angry',hold:500,eyes:[[0,MAD]]},
+  sad:{name:'Sad',head:'sad',hold:900,eyes:[[0,{b:.85,gy:.15}],[500,SAD],[1900,SAD,0,0,1]]},
+  startle:{name:'Startled',head:'startle',eyes:[[0,{h:1.24,w:.94,p:.55}],[900,{h:1.14,p:.7},0,0,1],[1500,{}]]},
+  confused:{name:'Confused',head:'confused',wait:120,eyes:[[0,{gx:-.5,gy:-.4},{h:1.1},{h:.74,ti:.16}],[750,{gx:.5,gy:-.4},{h:.74,ti:.16},{h:1.1}],[1500,{},0,0,1]]},
+  love:{name:'Fond',head:'love',hold:900,eyes:[[0,{cb:.28,w:1.06,h:.98,p:1.25}],[1200,{cb:.28,w:1.06,h:.98,p:1.25},0,0,1]]},
+  wobble:{name:'Indian wobble',head:'wobble',hold:200,eyes:[[0,{cb:.16}]]},
+  think:{name:'Think',hold:500,eyes:[[0,{gx:.55,gy:-.8,h:.92}],[900,{gx:.55,gy:-.8,h:.92},0,0,1],[1500,{},0,0,1]]},
+  sleep:{name:'Sleep',head:'sleep',stop:1,eyes:[[0,{ti:.3,to:.3,b:.9}],[700,{ti:.18,to:.18,b:.95}],[1300,{ti:.5,to:.5,b:.75,gy:.3}],[2300,NAP]]},
+  wake:{name:'Wake up',head:'wake',from:NAP,eyes:[[0,NAP],[260,{ti:.45,to:.45,b:.8}],[620,{h:1.14}],[900,{},0,0,1],[1150,{},0,0,1]]}
+};
+
+let shape='solid', col='amber', mmpx=matchMedia('(pointer:coarse)').matches?6:5;
+try{ const v=JSON.parse(localStorage.makadEyes||'{}'); if(SHAPES[v.shape])shape=v.shape; if(COLS[v.col])col=v.col; if(v.mmpx>=3&&v.mmpx<=8)mmpx=v.mmpx; }catch(_){}
+const keep=()=>{ try{ localStorage.makadEyes=JSON.stringify({shape,col,mmpx}); }catch(_){} };
+
+/* The head, in mm: front 120 x 82 with cut corners, camera on top, 95 x 54 mm of picture. */
+const head=$('head'), cv=document.createElement('canvas'); cv.width=800; cv.height=480; cv.id='scr';
+const OCT=[[-50.5,-41],[50.5,-41],[60,-31.5],[60,31.5],[50.5,41],[-50.5,41],[-60,31.5],[-60,-31.5]], TOP=[[-22,-41],[-17,-61],[17,-61],[22,-41]];
+const parts=[];   // [element, left, top, width, height, transform(mm -> string)]
+const put=(el,x,y,w,h,t)=>{ el.classList.add('f'); head.append(el); parts.push([el,x,y,w,h,t]); return el; };
+const div=(bg,css='')=>{ const d=document.createElement('div'); d.style.cssText='background:'+bg+';transform-origin:0 0;'+css; return d; };
+function wall(pts,depth,tone){ pts.forEach((p,i)=>{ const q=pts[(i+1)%pts.length]; if(pts===TOP&&i===3)return;
+  const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy),a=Math.atan2(dy,dx),lit=tone+14*Math.cos(a)-5*Math.sin(a);
+  put(div(`hsl(42 30% ${lit}%)`),0,0,n+.3,depth,m=>`translate3d(${p[0]*m}px,${p[1]*m}px,0) rotateZ(${a}rad) rotateX(-90deg)`); }); }
+wall(OCT,108,66); wall(TOP,30,66);
+const poly=p=>p.map(q=>q.join()).join(' ');
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','-61 -62 122 104');
+svg.innerHTML=`<polygon points="${poly(TOP)}" fill="#e6dcc4"/><polygon points="${poly(OCT)}" fill="#eee5d0"/>
+<path d="M-50.5-41H50.5" stroke="#fffaf0" stroke-width=".7"/><path d="M-38-41v14M38-41v14" stroke="#cfc4a8" stroke-width=".5"/>
+<polygon points="-46.5,-29 46.5,-29 49.5,-26 49.5,26 46.5,29 -46.5,29 -49.5,26 -49.5,-26" fill="#0b0d0d" stroke="#bfb396" stroke-width=".9"/>
+<circle cy="-48.5" r="6.6" fill="#1c2224"/><circle cy="-48.5" r="3.4" fill="#06090a"/><circle cx="-1.3" cy="-50" r=".9" fill="#8fb0b6"/><circle cx="14.6" cy="-49" r="1.7" fill="#f0b048"/>`;
+put(svg,-61,-62,122,104,()=>'translateZ(.2px)'); put(cv,-47.52,-26.93,95.04,53.86,()=>'translateZ(1px)');
+for(const s of [-1,1]) for(let i=0;i<25;i++){ const r=i<24?23:22, ring=i===24;
+  const d=div(ring?'radial-gradient(#333d3f 0 46%,#d9952c 47% 64%,#e6dcc4 65%)':i<12?'#303a3c':'#cfc5ab','border-radius:50%'); d.style.transformOrigin='50% 50%';
+  put(d,-r,-r,2*r,2*r,m=>`translate3d(${s*(60+i*.5)*m}px,0,${-55*m}px) rotateY(90deg)`); }
+function size(){
+  const big=$('real').ariaPressed==='true'; $('stage').style.minHeight=big?150*mmpx+'px':'';
+  const r=$('stage').getBoundingClientRect(), m=big?mmpx:Math.min(r.width/172,r.height/136,6);
+  for(const [el,x,y,w,h,t] of parts){ el.style.left=x*m+'px'; el.style.top=y*m+'px'; el.style.width=w*m+'px'; el.style.height=h*m+'px'; el.style.transform=t(m); }
+  const p=$('post').style; p.width=34*m+'px'; p.marginLeft=-17*m+'px'; p.height=r.height+'px'; p.marginTop=34*m+'px';
+  $('bar').style.width=85.6*mmpx+'px';
+}
+const ro=new ResizeObserver(size); ro.observe($('stage'));
+
+/* Running it */
+let now={L:{...REST},R:{...REST}}, pose=[0,0,0], shut=0, blinkAt=-1e9, run=null, queue=[], asleep=false, look=[0,0], nextBlink=1500, last=0, glance=[0,0], nextGlance=3000;
+const ease=(s,soft)=>soft?s*s*s*s*(35+s*(-84+s*(70-20*s))):s*s*s*(10+s*(-15+6*s));
+function at(name,t,big){ const f=MOVES[name][big?1:0]; let a=f[0]; if(t<=0) return a.slice(1);
+  for(const b of f.slice(1)){ if(t<b[0]){ const s=ease((t-a[0])/(b[0]-a[0]),SOFT.includes(name)); return [1,2,3].map(i=>a[i]+(b[i]-a[i])*s); } a=b; } return a.slice(1); }
+function play(k){ const p=PLAY[k], big=$('big').ariaPressed==='true'; run={k,p,t0:performance.now(),step:-1,big};
+  const f=p.head?MOVES[p.head][big?1:0]:null; run.end=Math.max(f?f.at(-1)[0]+(p.wait||0):0,p.eyes.at(-1)[0])+(p.hold||250);
+  if(p.from&&!asleep){ for(const s of 'LR') now[s]={...REST,...p.from}; pose=at(p.head,0,big); } asleep=false; mark(k); }
+function mark(k){ for(const b of $('plays').children) b.classList.toggle('now',b.dataset.k===k); }
+function frame(t){
+  const dt=Math.min(t-last,60); last=t; let want={L:{...REST},R:{...REST}}, goal=[0,0,0], stay=0;
+  if(run){ const u=t-run.t0, p=run.p, i=p.eyes.findLastIndex(e=>u>=e[0]);
+    if(i>=0){ const e=p.eyes[i]; want={L:{...REST,...e[1],...(e[2]||0)},R:{...REST,...e[1],...(e[3]||0)}}; if(i!==run.step){ run.step=i; if(e[4]||e[3]===1) blinkAt=t; } }
+    if(p.head) goal=at(p.head,u-(p.wait||0),run.big); stay=p.stay||0;
+    if(u>run.end){ if(p.stop) asleep=true; if(!p.stop||queue.length||u>run.end+1500){ const k=queue.shift(); if(k) play(k); else if(!p.stop){ run=null; mark(); nextBlink=t+900; nextGlance=t+2500; } } }
+  } else { let g=look;
+    if(!calm&&t>nextGlance){ glance=Math.random()<.55?[0,0]:[(Math.random()-.5)*1.1,(Math.random()-.6)*.5]; nextGlance=t+900+Math.random()*3200; }
+    if(!over) g=glance; want.L.gx=want.R.gx=g[0]; want.L.gy=want.R.gy=g[1];
+    if(!calm&&t>nextBlink){ blinkAt=t; nextBlink=t+(Math.random()<.16?260:1900+Math.random()*4600); } }
+  if($('still').ariaPressed==='true') goal=[0,0,0];
+  const kh=run?1-Math.exp(-dt/22):1-Math.exp(-dt/140); pose=pose.map((v,i)=>v+(goal[i]-v)*kh);
+  const ke=1-Math.exp(-dt/48); for(const s of 'LR') for(const k in REST){ let w=want[s][k]; if(k==='gx')w+=stay*pose[1]/38; if(k==='gy')w-=stay*pose[0]/30; now[s][k]+=(w-now[s][k])*(k==='b'?ke*.35:ke); }
+  const b=t-blinkAt; shut=b<75?b/75:b<110?1:b<250?1-(b-110)/140:0; if(asleep) shut=0;
+  const L={...now.L},R={...now.R}; if(asleep&&!calm) L.b=R.b=now.L.b*(1+.28*Math.sin(t/900));
+  head.style.transform=`rotateY(${-pose[1]}deg) rotateX(${-pose[0]}deg) rotateZ(${pose[2]}deg)`;
+  face(cv,shape,COLS[col][1],L,R,shut); for(const c of document.querySelectorAll('#shapes canvas')) face(c,c.dataset.s,COLS[col][1],L,R,shut);
+  requestAnimationFrame(frame);
+}
+let over=false; const st=$('stage');
+st.addEventListener('pointermove',e=>{ const r=st.getBoundingClientRect(); over=true; look=[Math.max(-1,Math.min(1,(e.clientX-r.x-r.width/2)/(r.width*.42))),Math.max(-1,Math.min(1,(e.clientY-r.y-r.height*.54)/(r.height*.42)))]; });
+st.addEventListener('pointerleave',()=>over=false);
+
+$('shapes').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<button id="s-${k}" data-k="${k}"><canvas width="232" height="139" data-s="${k}"></canvas><span><b>${s.name}</b><span>${s.say}</span></span></button>`).join('');
+$('cols').innerHTML=Object.entries(COLS).map(([k,c])=>`<button id="c-${k}" data-k="${k}"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('');
+$('plays').innerHTML='<button id="all">Play all</button>'+Object.entries(PLAY).map(([k,p])=>`<button id="p-${k}" data-k="${k}">${p.name}</button>`).join('');
+const SHOW=[['Calm',{}],['Happy',GLAD],['Sad',SAD],['Angry',MAD],['Startled',{h:1.24,w:.94,p:.55}],['Asleep',NAP]];
+$('grid').innerHTML=Object.keys(SHAPES).map(k=>SHOW.map(([n],i)=>`<div><canvas width="400" height="240" data-s="${k}" data-i="${i}"></canvas>${n}</div>`).join('')).join('');
+function draw(){
+  for(const b of $('shapes').children) b.ariaPressed=b.dataset.k===shape; for(const b of $('cols').children) b.ariaPressed=b.dataset.k===col;
+  for(const c of document.querySelectorAll('#grid canvas')){ const e={...REST,...SHOW[c.dataset.i][1]}; face(c,c.dataset.s,COLS[col][1],e,e,0); }
+  $('pick').textContent=`Your pick so far: ${SHAPES[shape].name}, ${COLS[col][0].toLowerCase()}. Tell Claude those two words.`; $('mm').value=mmpx; keep();
+}
+$('shapes').onclick=e=>{ const b=e.target.closest('button'); if(b){ shape=b.dataset.k; draw(); } };
+$('cols').onclick=e=>{ const b=e.target.closest('button'); if(b){ col=b.dataset.k; draw(); } };
+$('plays').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; queue=b.id==='all'?Object.keys(PLAY):[b.dataset.k]; play(queue.shift()); };
+for(const i of ['real','still','big']) $(i).onclick=()=>{ $(i).ariaPressed=String($(i).ariaPressed!=='true'); if(i==='real') $('card').classList.toggle('on',$(i).ariaPressed==='true'); size(); };
+$('mm').oninput=e=>{ mmpx=+e.target.value; size(); keep(); };
+draw(); size(); requestAnimationFrame(t=>{ last=t; nextBlink=t+1500; nextGlance=t+2600; frame(t); });
+}
+</script>
+</body></html>
