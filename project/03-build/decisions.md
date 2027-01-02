@@ -167,6 +167,8 @@ The central record of every decision and change made during the build phase. New
 | [D-159](#d-159) | 2026-12-31 | Chassis / drive motors: foam cushions in front of and behind each motor (new CH-121; CH-014; J01); stub glued on the shaft where the set screw would not go in (amends D-072, D-153) | On the first powered run with the axle on, the motor's rear end moved. Its two face screws are its only fixing, they sit on one horizontal line, and they can't be reached once the stub is glued | ACTIVE; fitted |
 | [D-160](#d-160) | 2026-12-31 | Records | One place for each kind of fact: one to-do list, one test list, one key to the codes, one parts list; finished plans in the archive | ACTIVE |
 | [D-161](#d-161) | 2027-01-01 | Printing / holes for melted-in inserts (changes D-075) | Holes for inserts get **wider and deeper**: 0.2 mm under the insert's diameter and 2 mm deeper than its length, and one insert is tried in a test block first. The battery hatch's four holes were too small: melted plastic filled the inserts and the screws don't go all the way in | ACTIVE as a rule; starting sizes, not tested yet. 14 holes in the white body parts must be redrawn before they print |
+| [D-162](#d-162) | 2027-01-02 | Head / printed frames (changes D-049's material; HD-036, HD-037) | The head's frames (cradle, pitch frame, bearing block) print in the **black PLA-CF** in hand, like the yoke legs, not in dark grey PLA. One fit test bed for both | SUPERSEDED the same day by [D-163](#d-163): no hardened hot end at home |
+| [D-163](#d-163) | 2027-01-02 | Head / printed frames and yoke legs; printing at home (replaces D-162, changes D-049) | The head's frames **and** the yoke legs print in **normal PLA on the builder's own Snapmaker U1**. The fit test is rebuilt for it | ACTIVE; the stiffness bar decides whether the legs may stay PLA. Nothing printed yet |
 | [D-164](#d-164) | 2027-01-02 | Chassis / nose touch sensor dropped (ends D-013 and D-134; CH-019, CH-065, CH-066) | No touch chip, magnet or return springs. The nose has its distance sensor only; the printed touch cap stays as a cover | ACTIVE |
 
 **The last column is today; the entries below are as they were written.** What an entry calls open or on HOLD was open that day. What is open now is in [TODO.md](TODO.md) and [bench/register.md](bench/register.md).
@@ -5794,6 +5796,55 @@ Widths and depths are starting values (`E`). Ø4.3 was once judged too loose on 
 | Head (M2 × 3) | 46 | Ø3.2 × 3.5 in most | 0.5 mm |
 
 **The print files are not changed yet.** `body_a1_asa.3mf` must not go out before its 14 holes are redrawn in `final/v1` ([to-do](TODO.md#body)). The head's holes follow its fit test.
+
+## D-162
+
+**Superseded the same day by [D-163](#d-163).**
+
+**2027-01-02 · The head's frames print in PLA-CF, like the yoke legs (changes D-049's material; HD-036, HD-037) · ACTIVE if the stiffness bar passes, nothing printed yet**
+
+**Decision** (builder: "why not just print them both in pla-cf, since we have a lot of that"). Cradle, pitch frame and bearing block move from eSUN dark grey PLA to the 3Idea black PLA-CF. 1 kg of it is here; the grey spool was never confirmed as arrived.
+
+**Why it holds**
+- **Stiffness:** the nod needs 30 Hz or more. With D-049's numbers and the *same* plastic in frame and legs, 3.5 GPa gives 31.6 Hz and 3.2 GPa about 30.2 Hz (`E`, scaled with the square root). So the legs no longer need D-049's 4.5 GPa, which was there to make up for a soft 2.3 GPa frame.
+- **One bar decides for both:** 1 kg in the middle of a 100 mm span, sag 1.20 mm or less (3.2 GPa). Little margin, so a fail means another filament and both blocks again.
+- **Weight:** about the same. Bambu's generic profiles use 1.24 g/cm³ for both; our spool's density isn't stated. No row of the weight table changed.
+
+**What gets worse**
+- PLA-CF is usually more brittle and no stronger between layers. Look at the thin walls round the inserts and the stops first.
+- It softens near 55 °C, like the PLA it replaces. No gain near the servos.
+- Every frame now needs a hardened nozzle; before, only the legs did.
+- The frames are black instead of dark grey.
+
+**Not decided:** the small parts that were also planned in grey PLA (display rear frame, ear mounts and centres). Chosen when they are exported.
+
+**Changed:** `head-fit-test.3mf` now has two plates: the neck drive hub in PETG, and both fit blocks with the bar in PLA-CF. The hub stays PETG because it sits on the warm neck servo (D-152). Shapes and hole sizes are as before.
+
+**Next:** the builder sends the file to Gaurav and asks whether he has a hardened nozzle.
+
+## D-163
+
+**2027-01-02 · The head's frames and yoke legs print in normal PLA on the builder's own Snapmaker U1 (replaces D-162, changes D-049; HD-036, HD-037) · ACTIVE, the stiffness bar decides about the legs, nothing printed yet**
+
+**Decision** (builder: "the head fit test thing, print it in normal pla only, not placf, since we cant do that at home"). The U1 comes with stainless steel hot ends, and Snapmaker asks for a hardened one for carbon fibre. The fit test only counts in the plastic and on the printer that make the real parts, so frames and legs go to normal PLA with it.
+
+**Stiffness, calculated (`E`, D-049's numbers, scaled with the square root). Target: the nod at 30 Hz or more**
+
+| Plastic | Bar sag, 1 kg | Nod |
+|---|---|---|
+| 3.2 GPa, the limit | 1.20 mm | 30.2 Hz |
+| Snapmaker SnapSpeed PLA, 2.87 GPa on its data sheet | 1.34 mm | 28.6 Hz |
+| Frames in that PLA, legs in a PLA-CF of 3.5 GPa | – | 30.6 Hz |
+
+**So the bar will probably miss its limit by a little.** That is about wobble after quick nods, not about strength.
+
+**After the bar**
+- 1.20 mm or less: everything in PLA.
+- More: the frames stay PLA. For the legs the builder chooses: PLA anyway and look at the wobble, or PLA-CF from Gaurav, if his P1S has a hardened nozzle. Then the legs block and the bar print there again; that bar has to sag 1.10 mm or less.
+
+**As before:** PLA softens near 55 °C. The hub stays PETG.
+
+**Changed:** `head-fit-test.3mf` is now an OrcaSlicer project for the U1, two plates, built by `04-print/tools/make_u1_project.py`. It is no longer a Bambu file. Shapes, hole sizes and per-part settings are as before.
 
 ## D-164
 

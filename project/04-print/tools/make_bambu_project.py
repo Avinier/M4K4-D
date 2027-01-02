@@ -355,25 +355,9 @@ PARTS_KEEL_SOCKET = [
 ]
 PLATE_NAMES_KEEL_SOCKET = {1: "Keel with floor sensor socket (PETG)"}
 
-# head-fit-test (builder 2026-12-28): graded holes for the head's bearings, spindle and pins, one block per
-# head filament, plus the PLA-CF stiffness bar and the redrawn yaw drive hub (D-152). Nothing else of the head
-# prints until these are read (03-head/README.md). One plate per filament; yaw-stage settings (0.16, slow walls).
-HEAD_STL = PRINT / "03-head" / "stl"
-HEAD_SLICER = PRINT / "03-head" / "slicer"
-PLA_GREY = ("Generic PLA @BBL A1", "#5A5F63")      # eSUN ePLA-Matte dark grey (filament log #3a)
-PLA_CF = ("Generic PLA-CF @BBL A1", "#2A2C2E")     # 3Idea PLA-CF black (filament log #8); hardened nozzle
-PARTS_HEAD_FIT = [
-    (1, "Yaw drive hub - BO-056 (D-152)", "../../02-body/stl/BO-056_YAW_DRIVE_HUB_ON_ST3215_HS_HORN.stl", 128.0, 128.0, 1, YAW_TREE),
-    (2, "Head fit block, frames (PLA)", "HEAD_FIT_PLA.stl", 128.0, 128.0, 2, YAW),
-    (3, "Head fit block, yoke legs (PLA-CF)", "HEAD_FIT_PLACF.stl", 128.0, 110.0, 3, YAW),
-    (3, "Leg stiffness bar (PLA-CF)", "LEG_BAR_PLACF.stl", 128.0, 145.0, 3, {**YAW, "sparse_infill_density": "100%"}),
-]
-PLATE_NAMES_HEAD_FIT = {1: "F1 Yaw drive hub (PETG)", 2: "F2 Fit block for the head frames (PLA)",
-                        3: "F3 Fit block and stiffness bar for the yoke legs (PLA-CF)"}
+# head-fit-test is built for the builder's own Snapmaker U1 since 2027-01-02: make_u1_project.py (D-163).
 
 PROJECTS = {  # name -> options; not lab visits
-    "head-fit-test": dict(parts=PARTS_HEAD_FIT, plates=PLATE_NAMES_HEAD_FIT, stl=HEAD_STL, out=HEAD_SLICER,
-                          filaments=[PETG_OAK, PLA_GREY, PLA_CF], density=1.25),
     "keel-sensor-socket": dict(parts=PARTS_KEEL_SOCKET, plates=PLATE_NAMES_KEEL_SOCKET, stl=STL, out=SLICER,
                                filaments=[PETG_OAK], density=1.27),
     "keel-reprint": dict(parts=PARTS_KEEL, plates=PLATE_NAMES_KEEL, stl=STL, out=SLICER,

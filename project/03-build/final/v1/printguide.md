@@ -89,7 +89,7 @@ Resin is optional.
 | **ASA** | 1.07 | Naturally dead matte; UV-stable; takes primer and paint well | ~95 °C | ~2.0 | Every visible skin: body shell and panels, head skins and covers, ear caps | **Proposed** (§3); body BOM records PETG today. Spool chosen 2026-11-16: 3Idea white ASA, painted ([filament log #1](../../../04-print/filament-log.md)); brand approval pending |
 | **PETG** | 1.27 | Satin to gloss; layer lines visible; paint needs a primer | ~75 °C | ~2.0 | Hidden or working parts: chassis frame, wheel rims, keel parts, body frame, compute tray, the whole yaw stage | Recorded (D-017, D-033, D-044, body BOM) |
 | **TPU 95A** | 1.21 | Soft semi-matte rubber; reads as a real tyre | ~80 °C | — (flexible) | Tyres | Recorded (D-005); HOLD on the lab printing it |
-| **PLA** | 1.24 | Matte grades available; hides layer lines well | ~55 °C | ~3.5 (2.3 worst case) | Head frames, cradle and turntable disc (the parts the head FEA is based on) | Recorded in the head mass tree |
+| **PLA** | 1.24 | Matte grades available; hides layer lines well | ~55 °C | ~3.5 (2.3 worst case) | Head frames, cradle and turntable disc (the parts the head FEA is based on) | Recorded in the head mass tree. The yoke legs too, if the test bar allows ([D-163](../../decisions.md#d-163)) |
 | **CF-filled filament** | ~1.15–1.30, grade dependent | Matte, slightly textured; **black or dark grey only** for the stiff grades | Grade dependent: PLA-CF ~55 °C, PA-CF ~100 °C+ | Must be ≥ 4.5 along the layers | Head yoke legs | Recorded (D-049); grade proposed 2026-11-16: 3Idea PLA-CF black, below the 4.5 GPa target, so a bar test and a new decision come first ([filament log #8](../../../04-print/filament-log.md)) |
 | **Resin (tough / standard)** | ~1.15–1.20 | Smooth, no layer lines | ~50–60 °C (standard) | — | Small cosmetic head details only | Optional |
 
@@ -114,9 +114,8 @@ pitch frame (30.8 Hz against a 30 Hz floor). So the head splits:
 - **Skins** (bezel and camera crown, octagonal skin halves, rear cover, ear
   caps) carry no structural load. They move to ASA to match the body.
 - **Frames** (cradle, pitch frame and saddle, bearing cartridge, turntable disc)
-  stay PLA, the FEA basis. If heat creep shows up at inserts, the fallback is the
-  CF grade chosen for the legs. That makes these parts black and needs a mass
-  update.
+  stay PLA, the FEA basis. The yoke legs try PLA too; PLA-CF is their fallback
+  ([D-163](../../decisions.md#d-163), 2027-01-02).
 
 ## 3. Finish and texture
 

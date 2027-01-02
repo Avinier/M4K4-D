@@ -152,6 +152,9 @@ if used, is optional and cosmetic; it is not needed for function.
 
 ## 3a. Deep slate: the head PLA spool (2026-11-16)
 
+**2027-01-02 (builder, [D-163](../03-build/decisions.md#d-163)): the head prints at home in normal PLA, yoke legs included if
+the bar allows.** Any normal PLA does, as long as fit test and head use the same spool.
+
 The head frames stay PLA, not PETG or ASA: the head FEA used PLA at about 3.5 GPa
 (2.3 GPa worst case), and the pitch frame has only 30.8 Hz against a 30 Hz floor, while
 PETG and ASA are about 2.0 GPa ([print guide §2](../03-build/final/v1/printguide.md#head-stiffness-limits-the-material-choice)).
@@ -207,6 +210,9 @@ red button: keep the paint durable and check it does not fade.
 - Depends on entry 1 (white ASA brand approval and ASA permission).
 
 ## 8. Carbon: the yoke-leg spool (2026-11-16)
+
+**2027-01-02 (builder, [D-163](../03-build/decisions.md#d-163)): only the fallback now.** The legs try normal PLA first; the
+3.2 GPa floor below (bar sag 1.20 mm or less) is for frames and legs in the same plastic.
 
 The yoke legs need a carbon-fibre-filled filament ([D-049](../03-build/decisions.md#d-049)).
 The builder's budget is **₹2,000 at most**, which rules out PA-CF (eSUN ePA-CF ~₹4,600,

@@ -6,12 +6,12 @@ these blocks find the allowance for each filament, with the real bearings, spind
 
 - HEAD_FIT_PLA (frames: cradle, pitch frame, bearing block): Ø15 roll-bearing seats, Ø6 D-holes and Ø2 pin
   holes, both upright and lying (a sideways hole sags differently), M2 insert pilots Ø3.2 / Ø3.4;
-- HEAD_FIT_PLACF (yoke legs): Ø10 pivot-bearing seats and the +Y leg's real horn pad;
+- HEAD_FIT_PLACF (yoke legs; normal PLA since D-163): Ø10 pivot-bearing seats and the +Y leg's real horn pad;
 - LEG_BAR_PLACF: the D-049 stiffness bar, 120 x 10 x 4 (1 kg at mid of a 100 mm span: sag <= 1.20 mm);
 - BO-056, the redrawn yaw drive hub (d152_yaw_drive_hub.py), through its own module.
 
 Run from this folder with the legacy runtime and PYTHONPATH of ../README.md. Seconds. Then
-04-print/tools/make_bambu_project.py --visit head-fit-test --check DIR.
+04-print/tools/make_u1_project.py head-fit-test --check DIR.
 """
 import json
 import math
@@ -106,9 +106,9 @@ def main():
     r = C.Report("export_head_fit_test")
     head, body = PRINT / "03-head" / "stl", PRINT / "02-body" / "stl"
     files = {
-        head / "HEAD_FIT_PLA.stl": (pla_block(), "PLA, eSUN ePLA-Matte dark grey", "Flat face down, numbers up"),
-        head / "HEAD_FIT_PLACF.stl": (placf_block(), "PLA-CF, 3Idea black", "Flat face down, numbers up"),
-        head / "LEG_BAR_PLACF.stl": (block(0, 120, 0, 10, 0, 4), "PLA-CF, 3Idea black", "Flat, as the legs' layers run"),
+        head / "HEAD_FIT_PLA.stl": (pla_block(), "Normal PLA (D-163)", "Flat face down, numbers up"),
+        head / "HEAD_FIT_PLACF.stl": (placf_block(), "Normal PLA (D-163)", "Flat face down, numbers up"),
+        head / "LEG_BAR_PLACF.stl": (block(0, 120, 0, 10, 0, 4), "Normal PLA (D-163)", "Flat, as the legs' layers run"),
         body / "BO-056_YAW_DRIVE_HUB_ON_ST3215_HS_HORN.stl": (H.hub(), "PETG, Sunlu Oak (structure spool, hidden: no paint)", "Horn face (-Z), as installed"),
     }
     rows = []

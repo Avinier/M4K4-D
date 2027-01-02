@@ -4,7 +4,7 @@
   "bom": "fit test",
   "cad_label": "HEAD_FIT_PLA",
   "quantity": 1,
-  "material": "PLA, eSUN ePLA-Matte dark grey",
+  "material": "Normal PLA (D-163)",
   "bed_down": "Flat face down, numbers up",
   "size_mm": [
    84.0,
@@ -19,7 +19,7 @@
   "bom": "fit test",
   "cad_label": "HEAD_FIT_PLACF",
   "quantity": 1,
-  "material": "PLA-CF, 3Idea black",
+  "material": "Normal PLA (D-163)",
   "bed_down": "Flat face down, numbers up",
   "size_mm": [
    81.2,
@@ -34,7 +34,7 @@
   "bom": "fit test",
   "cad_label": "LEG_BAR_PLACF",
   "quantity": 1,
-  "material": "PLA-CF, 3Idea black",
+  "material": "Normal PLA (D-163)",
   "bed_down": "Flat, as the legs' layers run",
   "size_mm": [
    120.0,

@@ -1,6 +1,16 @@
 # Where we print
 
-**Now: Gaurav Bohra Designs,** an outside print service, since 7 December 2026.
+**At home: the builder's own Snapmaker U1,** since 2 January 2027. 270 × 270 × 270 mm, four tool heads with 0.4 mm stainless steel hot ends.
+
+| Plastic | On the U1 |
+|---|---|
+| PETG, PLA, TPU 95A | Yes |
+| PLA-CF | Not without a hardened hot end, which isn't here |
+| ASA | Snapmaker asks for the separate top cover. Not known to be here |
+
+Files: `tools/make_u1_project.py`, for OrcaSlicer. Bambu projects are not for this printer.
+
+**For white ASA: Gaurav Bohra Designs,** an outside print service, since 7 December 2026.
 
 | | |
 |---|---|

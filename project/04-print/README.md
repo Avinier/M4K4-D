@@ -73,7 +73,7 @@ the parts that depend on it are printed.
 | 1. Chassis | [Frame, axle, wheels, nose and keel](01-chassis/README.md), 20 kinds of part, mostly PETG | Lab, then the print service | [Chassis complete](../03-build/01-chassis/v1/chassis-todo.md#chassis-complete-when) | **Printed**, except the new keel; being put together |
 | 2. Body structure | Body frame and foot, compute tray, neck stage and gears (PETG) | Print service | Frame on the chassis; the neck turns | **Printed**, received 14 December; clean-up and fits open |
 | 3. Body skins | Shell, service panels, wheel-arch pods, trims (white ASA, painted) | Print service, enclosed P1S | Shell lowered over the frame; panels and microphones fitted | **Next.** File rebuilt 31 December ([D-158](../03-build/decisions.md#d-158)); eight small washers still have to be added |
-| 4. Head | Frames (PLA), yoke legs (PLA-CF, if the test bar is stiff enough), skins (white ASA), ears | To be asked; PLA-CF needs a hardened nozzle | Head assembled on the neck disc | Fit test ready to print. No neck part before the camera ribbon's desk test |
+| 4. Head | Frames and yoke legs (PLA; legs in PLA-CF if the test bar is too soft), skins (white ASA), ears | Own Snapmaker U1; white ASA at the print service | Head assembled on the neck disc | Fit test ready to print. No neck part before the camera ribbon's desk test |
 | 5. Finish | Primer, paint, clear coat, weathering | — | The finished look in the print guide §3 | Not started |
 
 Phases 2 and 4 can overlap with phase 1 once the chassis small parts have shown
@@ -86,7 +86,7 @@ See [lab.md § Cost](lab.md#cost).
 **Spools (2026-11-16):** five, chosen by the builder and logged in
 [filament-log.md](filament-log.md): white ASA (ivory and taupe skins, painted),
 Sunlu PETG Oak (all PETG structure; wheels, yaw disc and keel painted; was grey until 2026-11-21), eSUN ePLA-Matte dark
-grey (head frames), 3Idea PLA-CF black (yoke legs, bar test first) and the lab's
+grey (head frames; any normal PLA does, [D-163](../03-build/decisions.md#d-163)), 3Idea PLA-CF black (fallback for the yoke legs) and the lab's
 black TPU 95A. Amber, taupe, slate blue and gunmetal are paint, not spools.
 
 ## D-107 source update
